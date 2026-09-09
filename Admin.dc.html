@@ -845,20 +845,74 @@ class Component extends DCLogic {
     return { 'apikey': SUPABASE_ANON_KEY, 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' };
   }
 
+  // Supabase access tokens are short-lived (~1h). Nothing here ever refreshed one — a session just
+  // silently died mid-use, surfacing as a cryptic "JWT expired" (PGRST303) on whatever write
+  // happened to run next. Called before every authenticated request (see mutate/fetchTable/etc
+  // below); refreshes via the stored refresh_token if the access token is at or near expiry.
+  // this._refreshPromise dedupes concurrent callers onto a single in-flight refresh — Supabase
+  // rotates refresh tokens on use, so firing several refresh calls in parallel (e.g. loadAll's
+  // Promise.all of fetchTable calls) would make all but the first fail.
+  ensureFreshSession = async (session) => {
+    const s = session || this.state.session;
+    if (!s) return null;
+    if (Date.now() < (s.expires_at || 0) - 60000) return s; // still good for at least another minute
+    if (!s.refresh_token) return s; // nothing we can do — let the request fail and surface a real error
+    if (!this._refreshPromise) {
+      this._refreshPromise = this._doRefreshSession(s).finally(() => { this._refreshPromise = null; });
+    }
+    return this._refreshPromise;
+  };
+
+  _doRefreshSession = async (s) => {
+    try {
+      const res = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=refresh_token`, {
+        method: 'POST',
+        headers: { apikey: SUPABASE_ANON_KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ refresh_token: s.refresh_token })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.access_token) {
+        console.error('[admin] token refresh failed', res.status, data);
+        return s;
+      }
+      const refreshed = {
+        access_token: data.access_token,
+        refresh_token: data.refresh_token || s.refresh_token,
+        expires_at: Date.now() + (data.expires_in || 3600) * 1000,
+        email: s.email
+      };
+      localStorage.setItem('aerisq_admin_session', JSON.stringify(refreshed));
+      this.setState({ session: refreshed });
+      return refreshed;
+    } catch (e) {
+      console.error('[admin] token refresh network error', e);
+      return s;
+    }
+  };
+
   // Generic Supabase REST write with error surfacing (see the mutationError comment on state
   // above). Returns true/false; callers should only clear their form / treat the action as done
   // on true, but it's fine to unconditionally re-run loadAll() afterward either way (a no-op
   // refetch on failure, a real resync on success).
   async mutate(method, path, body, preferHeader = 'return=minimal') {
+    const session = await this.ensureFreshSession();
     try {
       const res = await fetch(`${SUPABASE_URL}${path}`, {
         method,
-        headers: { ...this.authHeaders(), 'Prefer': preferHeader },
+        headers: { ...this.authHeaders(session), 'Prefer': preferHeader },
         body: body !== undefined ? JSON.stringify(body) : undefined
       });
       if (!res.ok) {
         const text = await res.text().catch(() => '');
         console.error(`[admin] ${method} ${path} failed`, res.status, text);
+        if (res.status === 401) {
+          // Still unauthorized even after a refresh attempt — the session is genuinely dead
+          // (refresh token itself expired/revoked, or logged out elsewhere). A raw PGRST303 isn't
+          // actionable for whoever's looking at it; log out and ask for a fresh login instead.
+          this.logout();
+          this.setState({ loginError: 'Přihlášení vypršelo. Přihlaste se prosím znovu.' });
+          return false;
+        }
         this.setState({ mutationError: `Uložení selhalo (${res.status}): ${text.slice(0, 300) || 'neznámá chyba'}` });
         return false;
       }
@@ -888,7 +942,12 @@ class Component extends DCLogic {
       });
       const data = await res.json();
       if (res.ok && data.access_token) {
-        const session = { access_token: data.access_token, email: data.user?.email || email };
+        const session = {
+          access_token: data.access_token,
+          refresh_token: data.refresh_token,
+          expires_at: Date.now() + (data.expires_in || 3600) * 1000,
+          email: data.user?.email || email
+        };
         localStorage.setItem('aerisq_admin_session', JSON.stringify(session));
         this.setState({ session, loginError: '' });
         this.loadAll(session);
@@ -908,7 +967,8 @@ class Component extends DCLogic {
   setActiveTab = (tab) => this.setState({ activeTab: tab });
 
   async fetchTable(table, session, query = '') {
-    const res = await fetch(`${SUPABASE_URL}/rest/v1/${table}?select=*${query}`, { headers: this.authHeaders(session) });
+    const freshSession = await this.ensureFreshSession(session);
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/${table}?select=*${query}`, { headers: this.authHeaders(freshSession) });
     if (!res.ok) return [];
     return res.json();
   }
@@ -1031,9 +1091,10 @@ class Component extends DCLogic {
     }
     this.setState({ newUserBusy: true, newUserError: '' });
     try {
+      const freshSession = await this.ensureFreshSession();
       const res = await fetch('/api/admin-create-user', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${s.session?.access_token || ''}` },
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${freshSession?.access_token || ''}` },
         body: JSON.stringify({ fullName: s.newUserFullName, email: s.newUserEmail, password: s.newUserPassword, role: s.newUserRole })
       });
       const data = await res.json().catch(() => ({}));
@@ -1143,9 +1204,10 @@ class Component extends DCLogic {
     this.setState(s => ({ inviteBusyByClient: { ...s.inviteBusyByClient, [id]: true }, inviteErrorByClient: { ...s.inviteErrorByClient, [id]: '' } }));
     let ok = false;
     try {
+      const freshSession = await this.ensureFreshSession();
       const res = await fetch('/api/invite-client', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${this.state.session.access_token}` },
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${freshSession?.access_token || ''}` },
         body: JSON.stringify({ clientId: id })
       });
       ok = res.ok;
@@ -1248,10 +1310,11 @@ class Component extends DCLogic {
   uploadDocument = async () => {
     const s = this.state;
     if (!s.newDocFile || !s.newDocProjectId || !s.newDocTitle) return;
+    const freshSession = await this.ensureFreshSession();
     const path = `${s.newDocProjectId}/${Date.now()}-${s.newDocFile.name}`;
     const upRes = await fetch(`${SUPABASE_URL}/storage/v1/object/documents/${path}`, {
       method: 'POST',
-      headers: { 'apikey': SUPABASE_ANON_KEY, 'Authorization': `Bearer ${s.session.access_token}`, 'Content-Type': s.newDocFile.type || 'application/octet-stream' },
+      headers: { 'apikey': SUPABASE_ANON_KEY, 'Authorization': `Bearer ${freshSession?.access_token || ''}`, 'Content-Type': s.newDocFile.type || 'application/octet-stream' },
       body: s.newDocFile
     });
     if (!upRes.ok) {
@@ -1274,8 +1337,9 @@ class Component extends DCLogic {
 
   openDocument = async (doc) => {
     try {
+      const freshSession = await this.ensureFreshSession();
       const res = await fetch(`/api/portal-document-url?documentId=${encodeURIComponent(doc.id)}`, {
-        headers: { Authorization: `Bearer ${this.state.session.access_token}` }
+        headers: { Authorization: `Bearer ${freshSession?.access_token || ''}` }
       });
       const data = await res.json().catch(() => ({}));
       if (data.url) window.open(data.url, '_blank', 'noopener');
