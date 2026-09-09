@@ -63,6 +63,13 @@
     </div>
   </nav>
 
+  <sc-if value="{{ mutationError }}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px clamp(20px,4vw,40px);background:rgba(248,113,113,.1);border-bottom:1px solid rgba(248,113,113,.3)">
+      <span style="color:#f87171;font-size:13px;font-family:'JetBrains Mono',monospace">⚠ {{ mutationError }}</span>
+      <button onClick="{{ dismissMutationError }}" style="background:transparent;border:1px solid rgba(248,113,113,.4);color:#f87171;border-radius:4px;padding:5px 10px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer">Zavřít</button>
+    </div>
+  </sc-if>
+
   <div style="display:flex;border-bottom:1px solid rgba(255,255,255,.08);padding:0 clamp(20px,4vw,40px);overflow-x:auto">
     <sc-for list="{{ tabs }}" as="tab" hint-placeholder-count="4">
       <button onClick="{{ tab.onClick }}" style="{{ tab.style }}">{{ tab.label }}</button>
@@ -813,7 +820,13 @@ class Component extends DCLogic {
     ],
     newRoleTitle: '', newRoleStack: '', newRoleDesc: '',
 
-    teamMembers: [], newUserFullName: '', newUserEmail: '', newUserPassword: '', newUserRole: 'admin', newUserError: '', newUserBusy: false
+    teamMembers: [], newUserFullName: '', newUserEmail: '', newUserPassword: '', newUserRole: 'admin', newUserError: '', newUserBusy: false,
+
+    // Every direct-to-Supabase write in this file used to ignore fetch failures completely —
+    // network errors AND HTTP-level ones (a blocked RLS write resolves fine, res.ok is just
+    // false). A blocked write looked exactly like a successful one: form cleared, nothing new
+    // showed up, no error anywhere. mutate() (below) surfaces failures here instead.
+    mutationError: ''
   };
 
   componentDidMount() {
@@ -831,6 +844,34 @@ class Component extends DCLogic {
     const token = (session || this.state.session)?.access_token || SUPABASE_ANON_KEY;
     return { 'apikey': SUPABASE_ANON_KEY, 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' };
   }
+
+  // Generic Supabase REST write with error surfacing (see the mutationError comment on state
+  // above). Returns true/false; callers should only clear their form / treat the action as done
+  // on true, but it's fine to unconditionally re-run loadAll() afterward either way (a no-op
+  // refetch on failure, a real resync on success).
+  async mutate(method, path, body, preferHeader = 'return=minimal') {
+    try {
+      const res = await fetch(`${SUPABASE_URL}${path}`, {
+        method,
+        headers: { ...this.authHeaders(), 'Prefer': preferHeader },
+        body: body !== undefined ? JSON.stringify(body) : undefined
+      });
+      if (!res.ok) {
+        const text = await res.text().catch(() => '');
+        console.error(`[admin] ${method} ${path} failed`, res.status, text);
+        this.setState({ mutationError: `Uložení selhalo (${res.status}): ${text.slice(0, 300) || 'neznámá chyba'}` });
+        return false;
+      }
+      this.setState({ mutationError: '' });
+      return true;
+    } catch (e) {
+      console.error(`[admin] ${method} ${path} network error`, e);
+      this.setState({ mutationError: 'Chyba připojení. Zkuste to prosím znovu.' });
+      return false;
+    }
+  }
+
+  dismissMutationError = () => this.setState({ mutationError: '' });
 
   setLoginEmail = (e) => this.setState({ loginEmail: e.target.value });
   setLoginPassword = (e) => this.setState({ loginPassword: e.target.value });
@@ -876,50 +917,40 @@ class Component extends DCLogic {
     this.setState(s => ({
       applications: s.applications.map(a => a.id === id ? { ...a, status } : a)
     }));
-    await fetch(`${SUPABASE_URL}/rest/v1/applications?id=eq.${id}`, {
-      method: 'PATCH', headers: { ...this.authHeaders(), 'Prefer': 'return=minimal' },
-      body: JSON.stringify({ status })
-    });
+    const ok = await this.mutate('PATCH', `/rest/v1/applications?id=eq.${id}`, { status });
+    if (!ok) this.loadAll(this.state.session); // revert the optimistic update to server truth
   };
 
   updateAppNotes = async (id, notes) => {
     this.setState(s => ({
       applications: s.applications.map(a => a.id === id ? { ...a, notes } : a)
     }));
-    await fetch(`${SUPABASE_URL}/rest/v1/applications?id=eq.${id}`, {
-      method: 'PATCH', headers: { ...this.authHeaders(), 'Prefer': 'return=minimal' },
-      body: JSON.stringify({ notes })
-    });
+    const ok = await this.mutate('PATCH', `/rest/v1/applications?id=eq.${id}`, { notes });
+    if (!ok) this.loadAll(this.state.session);
   };
 
   updateLeadStatus = async (id, status) => {
     this.setState(s => ({
       auditRequests: s.auditRequests.map(a => a.id === id ? { ...a, status } : a)
     }));
-    await fetch(`${SUPABASE_URL}/rest/v1/audit_requests?id=eq.${id}`, {
-      method: 'PATCH', headers: { ...this.authHeaders(), 'Prefer': 'return=minimal' },
-      body: JSON.stringify({ status })
-    });
+    const ok = await this.mutate('PATCH', `/rest/v1/audit_requests?id=eq.${id}`, { status });
+    if (!ok) this.loadAll(this.state.session);
   };
 
   updateLeadNotes = async (id, notes) => {
     this.setState(s => ({
       auditRequests: s.auditRequests.map(a => a.id === id ? { ...a, notes } : a)
     }));
-    await fetch(`${SUPABASE_URL}/rest/v1/audit_requests?id=eq.${id}`, {
-      method: 'PATCH', headers: { ...this.authHeaders(), 'Prefer': 'return=minimal' },
-      body: JSON.stringify({ notes })
-    });
+    const ok = await this.mutate('PATCH', `/rest/v1/audit_requests?id=eq.${id}`, { notes });
+    if (!ok) this.loadAll(this.state.session);
   };
 
   updateBookingNotes = async (id, notes) => {
     this.setState(s => ({
       bookings: s.bookings.map(b => b.id === id ? { ...b, notes } : b)
     }));
-    await fetch(`${SUPABASE_URL}/rest/v1/bookings?id=eq.${id}`, {
-      method: 'PATCH', headers: { ...this.authHeaders(), 'Prefer': 'return=minimal' },
-      body: JSON.stringify({ notes })
-    });
+    const ok = await this.mutate('PATCH', `/rest/v1/bookings?id=eq.${id}`, { notes });
+    if (!ok) this.loadAll(this.state.session);
   };
 
   loadAll = async (session) => {
@@ -1018,15 +1049,12 @@ class Component extends DCLogic {
   };
 
   updateUserRole = async (id, role) => {
-    await fetch(`${SUPABASE_URL}/rest/v1/team_members?id=eq.${id}`, {
-      method: 'PATCH', headers: { ...this.authHeaders(), 'Prefer': 'return=minimal' },
-      body: JSON.stringify({ role })
-    });
+    await this.mutate('PATCH', `/rest/v1/team_members?id=eq.${id}`, { role });
     this.loadAll(this.state.session);
   };
 
   deleteTeamMember = async (id) => {
-    await fetch(`${SUPABASE_URL}/rest/v1/team_members?id=eq.${id}`, { method: 'DELETE', headers: this.authHeaders() });
+    await this.mutate('DELETE', `/rest/v1/team_members?id=eq.${id}`);
     this.loadAll(this.state.session);
   };
 
@@ -1037,16 +1065,13 @@ class Component extends DCLogic {
   createBlogPost = async () => {
     const s = this.state;
     if (!s.newBlogTitle.trim()) return;
-    await fetch(`${SUPABASE_URL}/rest/v1/blog_posts`, {
-      method: 'POST', headers: { ...this.authHeaders(), 'Prefer': 'return=minimal' },
-      body: JSON.stringify({ title: s.newBlogTitle, excerpt: s.newBlogExcerpt, content: s.newBlogContent })
-    });
-    this.setState({ newBlogTitle: '', newBlogExcerpt: '', newBlogContent: '' });
+    const ok = await this.mutate('POST', '/rest/v1/blog_posts', { title: s.newBlogTitle, excerpt: s.newBlogExcerpt, content: s.newBlogContent });
+    if (ok) this.setState({ newBlogTitle: '', newBlogExcerpt: '', newBlogContent: '' });
     this.loadAll(s.session);
   };
 
   deleteBlogPost = async (id) => {
-    await fetch(`${SUPABASE_URL}/rest/v1/blog_posts?id=eq.${id}`, { method: 'DELETE', headers: this.authHeaders() });
+    await this.mutate('DELETE', `/rest/v1/blog_posts?id=eq.${id}`);
     this.loadAll(this.state.session);
   };
 
@@ -1060,19 +1085,16 @@ class Component extends DCLogic {
   createCaseStudy = async () => {
     const s = this.state;
     if (!s.newCaseTitle.trim()) return;
-    await fetch(`${SUPABASE_URL}/rest/v1/case_studies`, {
-      method: 'POST', headers: { ...this.authHeaders(), 'Prefer': 'return=minimal' },
-      body: JSON.stringify({
-        title: s.newCaseTitle, subhead: s.newCaseSubhead, problem: s.newCaseProblem,
-        solution: s.newCaseSolution, tags: s.newCaseTags, show_on_home: !!s.newCaseShowOnHome
-      })
+    const ok = await this.mutate('POST', '/rest/v1/case_studies', {
+      title: s.newCaseTitle, subhead: s.newCaseSubhead, problem: s.newCaseProblem,
+      solution: s.newCaseSolution, tags: s.newCaseTags, show_on_home: !!s.newCaseShowOnHome
     });
-    this.setState({ newCaseTitle: '', newCaseSubhead: '', newCaseProblem: '', newCaseSolution: '', newCaseTags: '', newCaseShowOnHome: false });
+    if (ok) this.setState({ newCaseTitle: '', newCaseSubhead: '', newCaseProblem: '', newCaseSolution: '', newCaseTags: '', newCaseShowOnHome: false });
     this.loadAll(s.session);
   };
 
   deleteCaseStudy = async (id) => {
-    await fetch(`${SUPABASE_URL}/rest/v1/case_studies?id=eq.${id}`, { method: 'DELETE', headers: this.authHeaders() });
+    await this.mutate('DELETE', `/rest/v1/case_studies?id=eq.${id}`);
     this.loadAll(this.state.session);
   };
 
@@ -1083,16 +1105,13 @@ class Component extends DCLogic {
   createJobRole = async () => {
     const s = this.state;
     if (!s.newRoleTitle.trim()) return;
-    await fetch(`${SUPABASE_URL}/rest/v1/job_roles`, {
-      method: 'POST', headers: { ...this.authHeaders(), 'Prefer': 'return=minimal' },
-      body: JSON.stringify({ title: s.newRoleTitle, stack: s.newRoleStack, description: s.newRoleDesc })
-    });
-    this.setState({ newRoleTitle: '', newRoleStack: '', newRoleDesc: '' });
+    const ok = await this.mutate('POST', '/rest/v1/job_roles', { title: s.newRoleTitle, stack: s.newRoleStack, description: s.newRoleDesc });
+    if (ok) this.setState({ newRoleTitle: '', newRoleStack: '', newRoleDesc: '' });
     this.loadAll(s.session);
   };
 
   deleteJobRole = async (id) => {
-    await fetch(`${SUPABASE_URL}/rest/v1/job_roles?id=eq.${id}`, { method: 'DELETE', headers: this.authHeaders() });
+    await this.mutate('DELETE', `/rest/v1/job_roles?id=eq.${id}`);
     this.loadAll(this.state.session);
   };
 
@@ -1102,11 +1121,8 @@ class Component extends DCLogic {
 
   createClient = async () => {
     const s = this.state;
-    await fetch(`${SUPABASE_URL}/rest/v1/clients`, {
-      method: 'POST', headers: { ...this.authHeaders(), 'Prefer': 'return=minimal' },
-      body: JSON.stringify({ name: s.newClientName, company: s.newClientCompany, email: s.newClientEmail })
-    });
-    this.setState({ newClientName: '', newClientCompany: '', newClientEmail: '' });
+    const ok = await this.mutate('POST', '/rest/v1/clients', { name: s.newClientName, company: s.newClientCompany, email: s.newClientEmail });
+    if (ok) this.setState({ newClientName: '', newClientCompany: '', newClientEmail: '' });
     this.loadAll(s.session);
   };
 
@@ -1116,10 +1132,7 @@ class Component extends DCLogic {
   // stay intact for history even after the engagement ends (see SETUP.md).
   toggleClientArchive = async (id, currentStatus) => {
     const nextStatus = currentStatus === 'archived' ? 'active' : 'archived';
-    await fetch(`${SUPABASE_URL}/rest/v1/clients?id=eq.${id}`, {
-      method: 'PATCH', headers: { ...this.authHeaders(), 'Prefer': 'return=minimal' },
-      body: JSON.stringify({ status: nextStatus })
-    });
+    await this.mutate('PATCH', `/rest/v1/clients?id=eq.${id}`, { status: nextStatus });
     this.loadAll(this.state.session);
   };
 
@@ -1156,21 +1169,18 @@ class Component extends DCLogic {
 
   createProject = async () => {
     const s = this.state;
-    await fetch(`${SUPABASE_URL}/rest/v1/projects`, {
-      method: 'POST', headers: { ...this.authHeaders(), 'Prefer': 'return=minimal' },
-      body: JSON.stringify({ name: s.newProjectName, client_id: s.newProjectClientId, phase: Number(s.newProjectPhase), target_date: s.newProjectTargetDate || null })
-    });
-    this.setState({ newProjectName: '', newProjectClientId: '', newProjectPhase: '1', newProjectTargetDate: '' });
+    const ok = await this.mutate('POST', '/rest/v1/projects', { name: s.newProjectName, client_id: s.newProjectClientId, phase: Number(s.newProjectPhase), target_date: s.newProjectTargetDate || null });
+    if (ok) this.setState({ newProjectName: '', newProjectClientId: '', newProjectPhase: '1', newProjectTargetDate: '' });
     this.loadAll(s.session);
   };
 
   deleteProject = async (id) => {
-    await fetch(`${SUPABASE_URL}/rest/v1/projects?id=eq.${id}`, { method: 'DELETE', headers: this.authHeaders() });
+    await this.mutate('DELETE', `/rest/v1/projects?id=eq.${id}`);
     this.loadAll(this.state.session);
   };
 
   updateProjectPhase = async (id, phase) => {
-    await fetch(`${SUPABASE_URL}/rest/v1/projects?id=eq.${id}`, { method: 'PATCH', headers: { ...this.authHeaders(), 'Prefer': 'return=minimal' }, body: JSON.stringify({ phase: Number(phase) }) });
+    await this.mutate('PATCH', `/rest/v1/projects?id=eq.${id}`, { phase: Number(phase) });
     this.loadAll(this.state.session);
   };
 
@@ -1183,10 +1193,7 @@ class Component extends DCLogic {
   saveProjectOffer = async (projectId) => {
     const p = this.state.projects.find(x => x.id === projectId);
     if (!p) return;
-    await fetch(`${SUPABASE_URL}/rest/v1/projects?id=eq.${projectId}`, {
-      method: 'PATCH', headers: { ...this.authHeaders(), 'Prefer': 'return=minimal' },
-      body: JSON.stringify({ phase_0_visible: !!p.phase_0_visible, offer_summary: p.offer_summary || null })
-    });
+    await this.mutate('PATCH', `/rest/v1/projects?id=eq.${projectId}`, { phase_0_visible: !!p.phase_0_visible, offer_summary: p.offer_summary || null });
   };
 
   getDraft(projectId) {
@@ -1199,32 +1206,26 @@ class Component extends DCLogic {
   addMilestone = async (projectId) => {
     const draft = this.getDraft(projectId);
     if (!draft.milestoneTitle.trim()) return;
-    await fetch(`${SUPABASE_URL}/rest/v1/milestones`, {
-      method: 'POST', headers: { ...this.authHeaders(), 'Prefer': 'return=minimal' },
-      body: JSON.stringify({ project_id: projectId, title: draft.milestoneTitle, due_date: draft.milestoneDate || null })
-    });
-    this.setDraft(projectId, { milestoneTitle: '', milestoneDate: '' });
+    const ok = await this.mutate('POST', '/rest/v1/milestones', { project_id: projectId, title: draft.milestoneTitle, due_date: draft.milestoneDate || null });
+    if (ok) this.setDraft(projectId, { milestoneTitle: '', milestoneDate: '' });
     this.loadAll(this.state.session);
   };
 
   deleteMilestone = async (id) => {
-    await fetch(`${SUPABASE_URL}/rest/v1/milestones?id=eq.${id}`, { method: 'DELETE', headers: this.authHeaders() });
+    await this.mutate('DELETE', `/rest/v1/milestones?id=eq.${id}`);
     this.loadAll(this.state.session);
   };
 
   addInvoice = async (projectId) => {
     const draft = this.getDraft(projectId);
     if (!draft.invoiceAmount) return;
-    await fetch(`${SUPABASE_URL}/rest/v1/invoices`, {
-      method: 'POST', headers: { ...this.authHeaders(), 'Prefer': 'return=minimal' },
-      body: JSON.stringify({ project_id: projectId, amount: Number(draft.invoiceAmount), currency: 'EUR', status: draft.invoiceStatus, due_date: draft.invoiceDueDate || null })
-    });
-    this.setDraft(projectId, { invoiceAmount: '', invoiceStatus: 'draft', invoiceDueDate: '' });
+    const ok = await this.mutate('POST', '/rest/v1/invoices', { project_id: projectId, amount: Number(draft.invoiceAmount), currency: 'EUR', status: draft.invoiceStatus, due_date: draft.invoiceDueDate || null });
+    if (ok) this.setDraft(projectId, { invoiceAmount: '', invoiceStatus: 'draft', invoiceDueDate: '' });
     this.loadAll(this.state.session);
   };
 
   deleteInvoice = async (id) => {
-    await fetch(`${SUPABASE_URL}/rest/v1/invoices?id=eq.${id}`, { method: 'DELETE', headers: this.authHeaders() });
+    await this.mutate('DELETE', `/rest/v1/invoices?id=eq.${id}`);
     this.loadAll(this.state.session);
   };
 
@@ -1234,11 +1235,8 @@ class Component extends DCLogic {
     const draft = this.getDraft(projectId);
     const text = (draft.messageText || '').trim();
     if (!text) return;
-    await fetch(`${SUPABASE_URL}/rest/v1/messages`, {
-      method: 'POST', headers: { ...this.authHeaders(), 'Prefer': 'return=minimal' },
-      body: JSON.stringify({ project_id: projectId, sender: 'team', body: text })
-    });
-    this.setDraft(projectId, { messageText: '' });
+    const ok = await this.mutate('POST', '/rest/v1/messages', { project_id: projectId, sender: 'team', body: text });
+    if (ok) this.setDraft(projectId, { messageText: '' });
     this.loadAll(this.state.session);
   };
 
@@ -1256,19 +1254,21 @@ class Component extends DCLogic {
       headers: { 'apikey': SUPABASE_ANON_KEY, 'Authorization': `Bearer ${s.session.access_token}`, 'Content-Type': s.newDocFile.type || 'application/octet-stream' },
       body: s.newDocFile
     });
-    if (!upRes.ok) return;
+    if (!upRes.ok) {
+      const text = await upRes.text().catch(() => '');
+      console.error('[admin] document upload failed', upRes.status, text);
+      this.setState({ mutationError: `Nahrání souboru selhalo (${upRes.status}): ${text.slice(0, 300) || 'neznámá chyba'}` });
+      return;
+    }
     // `documents` is a private bucket — storage_path is what portal-document-url.js signs on
     // request; no public URL is stored anymore (see SETUP.md).
-    await fetch(`${SUPABASE_URL}/rest/v1/documents`, {
-      method: 'POST', headers: { ...this.authHeaders(), 'Prefer': 'return=minimal' },
-      body: JSON.stringify({ project_id: s.newDocProjectId, title: s.newDocTitle, category: s.newDocCategory, storage_path: path })
-    });
-    this.setState({ newDocTitle: '', newDocFile: null, newDocProjectId: '', newDocCategory: 'general' });
+    const ok = await this.mutate('POST', '/rest/v1/documents', { project_id: s.newDocProjectId, title: s.newDocTitle, category: s.newDocCategory, storage_path: path });
+    if (ok) this.setState({ newDocTitle: '', newDocFile: null, newDocProjectId: '', newDocCategory: 'general' });
     this.loadAll(s.session);
   };
 
   deleteDocument = async (id) => {
-    await fetch(`${SUPABASE_URL}/rest/v1/documents?id=eq.${id}`, { method: 'DELETE', headers: this.authHeaders() });
+    await this.mutate('DELETE', `/rest/v1/documents?id=eq.${id}`);
     this.loadAll(this.state.session);
   };
 
@@ -1346,14 +1346,10 @@ class Component extends DCLogic {
       ecomTextEn: this.state.ecomTextEn
     };
     localStorage.setItem('aerisq_custom_cms', JSON.stringify(payload));
-    try {
-      await fetch(`${SUPABASE_URL}/rest/v1/site_settings`, {
-        method: 'POST',
-        headers: { ...this.authHeaders(), 'Prefer': 'resolution=merge-duplicates' },
-        body: JSON.stringify({ id: 'main', settings: payload })
-      });
-    } catch (e) {}
-    this.setState({ cmsSaved: true });
+    // This used to be a bare try/catch{} that unconditionally set cmsSaved:true regardless of
+    // whether the write actually succeeded — an RLS-blocked save looked identical to a real one.
+    const ok = await this.mutate('POST', '/rest/v1/site_settings', { id: 'main', settings: payload }, 'resolution=merge-duplicates');
+    this.setState({ cmsSaved: ok });
   };
 
   renderVals() {
@@ -1503,6 +1499,7 @@ class Component extends DCLogic {
       loginBtnStyle: `width:100%;padding:13px;background:#34d399;color:#000;border:none;border-radius:4px;font-weight:700;font-size:14px;cursor:pointer;opacity:${loginCanSubmit?1:0.4}`,
       loginError: s.loginError,
       logout: this.logout,
+      mutationError: s.mutationError, dismissMutationError: this.dismissMutationError,
       tabs,
       isLeadsTab: s.activeTab === 'leads', isClientsTab: s.activeTab === 'clients',
       isProjectsTab: s.activeTab === 'projects', isDocumentsTab: s.activeTab === 'documents',

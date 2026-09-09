@@ -1,5 +1,95 @@
 # Setup checklist — po dnešních změnách
 
+## 🆕 9. 9. 2026 — opraveno: admin tiše ignoroval selhané zápisy (vytvoření klienta, CMS uložení, …)
+
+Nahlášený problém: „nefunguje propis z webu a na web, nefunguje vytvoření nového klienta". Skutečná
+příčina: **`admin.html` u téměř každého zápisu do Supabase (`createClient`, `saveCmsChanges`,
+`createProject`, `addMilestone`, mazání čehokoliv, …) nikdy nekontroloval, jestli se to opravdu
+povedlo.** `fetch()` se zavolal, formulář se vždycky vyčistil a tvářil se jako úspěch — i kdyby
+Supabase odpověděl 401/403 kvůli chybějící RLS politice. Typický projev: kliknete Add, políčka se
+vyprázdní, ale po refreshi tam nový klient není — beze stopy, bez chyby.
+
+**Opraveno v kódu:** přidán sdílený `mutate()` helper, který kontroluje `res.ok` a při chybě ukáže
+červený banner nahoře v adminu s HTTP stavem a tělem chyby (a `saveCmsChanges` teď `cmsSaved`
+nastaví jen když se opravdu uložilo). Přepojeno všech ~25 přímých zápisů do Supabase v `admin.html`.
+Tohle samo o sobě `createClient`/CMS uložení nezprovozní, pokud RLS opravdu blokuje — ale teď to
+aspoň **uvidíte**, místo tichého selhání.
+
+**Podezření na skutečnou příčinu:** web se 3. 9. 2026 přepojil na správný Supabase projekt
+(`kwgpwbpgpxztcndhvixe` — viz commit „Point at the correct Supabase project"), ale RLS politiky pro
+`clients`/`projects`/`milestones`/`invoices`/`documents`/`messages`/`site_settings` z historie tohoto
+souboru se psaly a spouštěly ještě na **starém, chybném projektu** (`multgoxlzarxexeeapuo`). Ověřte
+v Supabase SQL Editoru (na správném projektu!) — čistě čtecí dotaz, nic nerozbije:
+
+```sql
+select tablename, policyname
+from pg_policies
+where tablename in ('clients','projects','milestones','invoices','documents','messages','site_settings')
+order by tablename, policyname;
+```
+
+Pokud u `site_settings` nevidíte žádný řádek (skoro jistě — v repozitáři pro ni nikdy žádný
+`create policy` nebyl) nebo u ostatních tabulek chybí `staff_full_access_*`, spusťte (bezpečné i
+opakovaně — nejdřív se pokusí starou politiku smazat, pak založí novou):
+
+```sql
+alter table site_settings enable row level security;
+drop policy if exists staff_full_access_site_settings on site_settings;
+create policy staff_full_access_site_settings on site_settings for all
+  using (exists (select 1 from team_members where id = auth.uid()))
+  with check (exists (select 1 from team_members where id = auth.uid()));
+
+drop policy if exists staff_full_access_clients on clients;
+create policy staff_full_access_clients on clients for all
+  using (exists (select 1 from team_members where id = auth.uid()))
+  with check (exists (select 1 from team_members where id = auth.uid()));
+drop policy if exists staff_full_access_projects on projects;
+create policy staff_full_access_projects on projects for all
+  using (exists (select 1 from team_members where id = auth.uid()))
+  with check (exists (select 1 from team_members where id = auth.uid()));
+drop policy if exists staff_full_access_milestones on milestones;
+create policy staff_full_access_milestones on milestones for all
+  using (exists (select 1 from team_members where id = auth.uid()))
+  with check (exists (select 1 from team_members where id = auth.uid()));
+drop policy if exists staff_full_access_invoices on invoices;
+create policy staff_full_access_invoices on invoices for all
+  using (exists (select 1 from team_members where id = auth.uid()))
+  with check (exists (select 1 from team_members where id = auth.uid()));
+drop policy if exists staff_full_access_documents on documents;
+create policy staff_full_access_documents on documents for all
+  using (exists (select 1 from team_members where id = auth.uid()))
+  with check (exists (select 1 from team_members where id = auth.uid()));
+drop policy if exists staff_full_access_messages on messages;
+create policy staff_full_access_messages on messages for all
+  using (exists (select 1 from team_members where id = auth.uid()))
+  with check (exists (select 1 from team_members where id = auth.uid()));
+
+drop policy if exists client_read_own_self on clients;
+create policy client_read_own_self on clients for select
+  using (auth_user_id = auth.uid());
+drop policy if exists client_read_own_projects on projects;
+create policy client_read_own_projects on projects for select
+  using (client_id in (select id from clients where auth_user_id = auth.uid()));
+drop policy if exists client_read_own_milestones on milestones;
+create policy client_read_own_milestones on milestones for select
+  using (project_id in (select p.id from projects p join clients c on c.id = p.client_id where c.auth_user_id = auth.uid()));
+drop policy if exists client_read_own_invoices on invoices;
+create policy client_read_own_invoices on invoices for select
+  using (project_id in (select p.id from projects p join clients c on c.id = p.client_id where c.auth_user_id = auth.uid()));
+drop policy if exists client_read_own_documents on documents;
+create policy client_read_own_documents on documents for select
+  using (project_id in (select p.id from projects p join clients c on c.id = p.client_id where c.auth_user_id = auth.uid()));
+drop policy if exists client_read_own_messages on messages;
+create policy client_read_own_messages on messages for select
+  using (project_id in (select p.id from projects p join clients c on c.id = p.client_id where c.auth_user_id = auth.uid()));
+```
+
+**Jak ověřit, že je to fakt spravené:** v adminu zkuste znovu založit testovacího klienta a uložit
+libovolnou CMS změnu. Buď to teď projde (a nový klient/CMS text se po refreshi/reloadu webu objeví
+skutečně), nebo pořád ne — ale teď se vám nahoře v adminu ukáže červený banner s přesnou HTTP chybou
+místo tichého nic. Pošlete mi obsah toho banneru, pokud se objeví — bude v něm přesně napsáno, co
+Supabase odmítl a proč.
+
 ## 🆕 3. 9. 2026 (2) — rezervace z Calendly viditelné v adminu, s poznámkami
 
 Tlačítka „Rezervovat hovor" na nabídkových a oborových stránkách otevírají Calendly rovnou. Aby se
