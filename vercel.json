@@ -3,18 +3,6 @@
   "proxy": {
     "entrypoint": "proxy.js"
   },
-  "redirects": [
-    {
-      "source": "/clients",
-      "destination": "/portal",
-      "permanent": true
-    },
-    {
-      "source": "/clients/(.*)",
-      "destination": "/portal",
-      "permanent": true
-    }
-  ],
   "rewrites": [
     {
       "source": "/admin",
@@ -23,6 +11,10 @@
     {
       "source": "/portal/(.*)",
       "destination": "/portal.html"
+    },
+    {
+      "source": "/clients/(.*)",
+      "destination": "/clients.html"
     },
     {
       "source": "/(.*)",
