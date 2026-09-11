@@ -3444,7 +3444,17 @@ const MFG_DEMO = {
 };
 
 class Component extends DCLogic {
-  budgetMeta = ['$7,000 – $15,000', '$15,000 – $40,000', '$40,000 – $100,000', '$100,000+'];
+  // Same tiers, priced per language — the en/USD list used to show regardless of language, even
+  // to a cs visitor. cs values are a rounded conversion (~23 CZK/$), not pulled from the same
+  // constant as the ROI calculator's HOURLY_RATE_CZK since these are project-budget bands, not an
+  // hourly rate — adjust the numbers directly here if the actual pricing tiers differ.
+  budgetMetaByLang = {
+    en: ['$7,000 – $15,000', '$15,000 – $40,000', '$40,000 – $100,000', '$100,000+'],
+    cs: ['150 000 – 350 000 Kč', '350 000 – 900 000 Kč', '900 000 – 2 300 000 Kč', '2 300 000 Kč+']
+  };
+  getBudgetMeta(lang) {
+    return this.budgetMetaByLang[lang === 'en' ? 'en' : 'cs'];
+  }
 
   state = {
     page: pathToPage(window.location.pathname),
@@ -4077,8 +4087,12 @@ class Component extends DCLogic {
   setCompact = (v) => this.setState({ compact: v });
   setEmployees = (e) => this.setState({ employees: Number(e.target.value) });
   setHoursPerDay = (e) => this.setState({ hoursPerDay: Number(e.target.value) });
-  setLangCs = () => { this.setState({ lang: 'cs' }); this.syncLangUrl('cs'); };
-  setLangEn = () => { this.setState({ lang: 'en' }); this.syncLangUrl('en'); };
+  // budget: null on a language switch — its value is one of the currency-specific labels from
+  // getBudgetMeta() (e.g. "150 000 – 350 000 Kč" vs "$7,000 – $15,000"), so switching language
+  // mid-audit-form would otherwise leave a selection that matches neither the newly-shown options
+  // nor tierIdx's lookup in estimateFor().
+  setLangCs = () => { this.setState({ lang: 'cs', budget: null }); this.syncLangUrl('cs'); };
+  setLangEn = () => { this.setState({ lang: 'en', budget: null }); this.syncLangUrl('en'); };
   syncLangUrl(lang) {
     const qs = new URLSearchParams(window.location.search);
     if (lang === 'en') qs.set('lang', 'en'); else qs.delete('lang');
@@ -4361,7 +4375,7 @@ class Component extends DCLogic {
 
   estimateFor(focus, budget, lang) {
     const cs = lang === 'cs';
-    const tierIdx = budget ? this.budgetMeta.indexOf(budget) : -1;
+    const tierIdx = budget ? this.getBudgetMeta(lang).indexOf(budget) : -1;
     const speed = tierIdx <= 0 ? (cs ? 'užší rozsah' : 'narrower scope') : tierIdx >= 2 ? (cs ? 'plný rozsah' : 'full scope') : (cs ? 'střední rozsah' : 'mid scope');
     if (focus === 'mvp') {
       const weeks = tierIdx <= 0 ? '3–4' : tierIdx === 1 ? '5–7' : '8–12';
@@ -4981,7 +4995,7 @@ class Component extends DCLogic {
       }))
     }));
     const noQualify = qualifyQuestionsRaw.some(q => !s.qualAnswers[q.key]);
-    const budgetOptions = this.budgetMeta.map(label => ({ label, onClick: () => this.selectBudget(label), style: this.baseChoiceStyle(s.budget === label, accent) + ';text-align:center;justify-content:center' }));
+    const budgetOptions = this.getBudgetMeta(s.lang).map(label => ({ label, onClick: () => this.selectBudget(label), style: this.baseChoiceStyle(s.budget === label, accent) + ';text-align:center;justify-content:center' }));
 
     const noFocus = !s.focus;
     const noBudget = !s.budget;
