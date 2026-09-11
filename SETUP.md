@@ -1,5 +1,37 @@
 # Setup checklist — po dnešních změnách
 
+## 🆕 11. 9. 2026 (4) — opraveno: nový obchodník vznikne v Supabase, ale není vidět v adminu
+
+Chyběl mi kus RLS na `team_members` — přidal jsem politiku „vidím sám sebe" (`self_read_team_members`),
+ale nikdy politiku „admin/editor vidí všechny", na rozdíl od ostatních tabulek. Řádek v Supabase
+vznikne správně, ale admin si ho nesmí přečíst zpátky.
+
+Tahle politika je na `team_members` citlivější než na ostatních tabulkách — kontrola role vyžaduje
+dotaz do stejné tabulky `team_members`, což by při naivním zápisu (stejný vzor jako všude jinde)
+mohlo skončit chybou „infinite recursion detected in policy". Řeší se to `security definer` funkcí,
+která běží s vyššími právy a RLS uvnitř sebe obchází:
+
+```sql
+create or replace function is_staff()
+returns boolean
+language sql
+security definer
+stable
+as $$
+  select exists (
+    select 1 from team_members where id = auth.uid() and role in ('admin', 'editor')
+  );
+$$;
+
+drop policy if exists staff_full_access_team_members on team_members;
+create policy staff_full_access_team_members on team_members for all
+  using (is_staff())
+  with check (is_staff());
+```
+
+**Ověření:** po spuštění obnovte (F5) admin a zkontrolujte Team & Permissions — nově vytvořený
+obchodník by se teď měl objevit v seznamu.
+
 ## 🆕 11. 9. 2026 (3) — role „Obchodník" v adminu (vlastní leady/klienti/odměny)
 
 Nová role `sales` v Team & Permissions. Kdo se pod ní přihlásí, uvidí místo plného adminu jen svoje
