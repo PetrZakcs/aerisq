@@ -72,12 +72,60 @@ prázdný admin panel na každé záložce. Teď má vlastní read-only politiku
 
 ### Supabase SQL Editor — spustit jednorázově
 
-Pro každou z tabulek `audit_requests, applications, newsletter_subscribers, bookings, clients,
-projects, milestones, invoices, documents, messages, site_settings, rep_rewards, project_team,
-weekly_updates` spusťte (nahraďte `<tabulka>`):
+drop policy if exists staff_read_only_audit_requests on audit_requests;
+create policy staff_read_only_audit_requests on audit_requests for select
+  using (exists (select 1 from team_members where id = auth.uid() and role = 'viewer'));
 
-drop policy if exists staff_read_only_<tabulka> on <tabulka>;
-create policy staff_read_only_<tabulka> on <tabulka> for select
+drop policy if exists staff_read_only_applications on applications;
+create policy staff_read_only_applications on applications for select
+  using (exists (select 1 from team_members where id = auth.uid() and role = 'viewer'));
+
+drop policy if exists staff_read_only_newsletter_subscribers on newsletter_subscribers;
+create policy staff_read_only_newsletter_subscribers on newsletter_subscribers for select
+  using (exists (select 1 from team_members where id = auth.uid() and role = 'viewer'));
+
+drop policy if exists staff_read_only_bookings on bookings;
+create policy staff_read_only_bookings on bookings for select
+  using (exists (select 1 from team_members where id = auth.uid() and role = 'viewer'));
+
+drop policy if exists staff_read_only_clients on clients;
+create policy staff_read_only_clients on clients for select
+  using (exists (select 1 from team_members where id = auth.uid() and role = 'viewer'));
+
+drop policy if exists staff_read_only_projects on projects;
+create policy staff_read_only_projects on projects for select
+  using (exists (select 1 from team_members where id = auth.uid() and role = 'viewer'));
+
+drop policy if exists staff_read_only_milestones on milestones;
+create policy staff_read_only_milestones on milestones for select
+  using (exists (select 1 from team_members where id = auth.uid() and role = 'viewer'));
+
+drop policy if exists staff_read_only_invoices on invoices;
+create policy staff_read_only_invoices on invoices for select
+  using (exists (select 1 from team_members where id = auth.uid() and role = 'viewer'));
+
+drop policy if exists staff_read_only_documents on documents;
+create policy staff_read_only_documents on documents for select
+  using (exists (select 1 from team_members where id = auth.uid() and role = 'viewer'));
+
+drop policy if exists staff_read_only_messages on messages;
+create policy staff_read_only_messages on messages for select
+  using (exists (select 1 from team_members where id = auth.uid() and role = 'viewer'));
+
+drop policy if exists staff_read_only_site_settings on site_settings;
+create policy staff_read_only_site_settings on site_settings for select
+  using (exists (select 1 from team_members where id = auth.uid() and role = 'viewer'));
+
+drop policy if exists staff_read_only_rep_rewards on rep_rewards;
+create policy staff_read_only_rep_rewards on rep_rewards for select
+  using (exists (select 1 from team_members where id = auth.uid() and role = 'viewer'));
+
+drop policy if exists staff_read_only_project_team on project_team;
+create policy staff_read_only_project_team on project_team for select
+  using (exists (select 1 from team_members where id = auth.uid() and role = 'viewer'));
+
+drop policy if exists staff_read_only_weekly_updates on weekly_updates;
+create policy staff_read_only_weekly_updates on weekly_updates for select
   using (exists (select 1 from team_members where id = auth.uid() and role = 'viewer'));
 
 A `audit_log` (má dnes jen jednu select politiku pro admin/editor — rozšířit o viewer):
