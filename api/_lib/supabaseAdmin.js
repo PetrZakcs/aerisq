@@ -93,7 +93,14 @@ async function signStorageUrl(bucket, path, expiresIn = 300) {
 // client accounts are only ever created explicitly via adminCreateUser (see inviteClient flow).
 async function sendMagicLink(email, redirectTo) {
   const key = requireServiceKey();
-  const res = await fetch(`${SUPABASE_URL}/auth/v1/otp`, {
+  // GoTrue (Supabase Auth) reads redirect_to from a header or from form/query data — NOT from the
+  // JSON body (see internal/utilities/request.go's getRedirectTo: r.Header.Get("redirect_to"), then
+  // r.ParseForm()/r.Form.Get("redirect_to"), which never parses an application/json body). Passing
+  // it only as options.email_redirect_to in the JSON body (the old code here) is silently ignored,
+  // so the confirmation email always falls back to the bare Site URL. Pass it as a query param too,
+  // which ParseForm() does read regardless of content type.
+  const url = `${SUPABASE_URL}/auth/v1/otp?redirect_to=${encodeURIComponent(redirectTo)}`;
+  const res = await fetch(url, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', apikey: key, Authorization: `Bearer ${key}` },
     body: JSON.stringify({ email, create_user: false, options: { email_redirect_to: redirectTo } })
