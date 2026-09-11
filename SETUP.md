@@ -1,5 +1,55 @@
 # Setup checklist — po dnešních změnách
 
+## 🆕 11. 9. 2026 (8) — audit log, RLS ověřovací skript, sdílené popisky, staging workflow
+
+Bezpečnostní/údržbový balík, žádná nová klientská funkce:
+
+**Audit log.** Nová tabulka `audit_log` zaznamenává citlivé akce — mazání leadu/přihlášky/klienta/
+projektu/faktury/dokumentu, přidání faktury, a klientem nastavený stav dokumentu. Vidíte to v
+adminu na nové záložce **Audit log** (jen admin/editor — RLS, ne jen UI). Zápisy jdou přes server
+(`api/_lib/auditLog.js`), nikdy přímo z prohlížeče, takže je nejde obejít.
+
+**RLS ověřovací skript.** Dnešní ruční kontrolní SQL dotaz je teď trvale v repozitáři jako
+`scripts/verify-rls.sql` — spusťte ho v Supabase SQL Editoru po každé migraci, co se týká RLS
+(nová tabulka, nová role, nový sloupec). Druhá část skriptu navíc kontroluje, že má RLS **vůbec
+zapnuté** každá tabulka — přesně tenhle typ mezery byl příčinou dřívějšího `team_members` bugu.
+
+**Sdílené popisky.** Nový `shared-constants.js` (načtený `<script src>` v `admin.html`,
+`clients.html`, `portal.html`) — texty jako "Ke schválení"/"Schváleno" nebo "Nabídka"/"Smlouva" teď
+existují jen na jednom místě. Mimochodem tím opravilo skutečnou drobnou nesrovnalost — admin dřív
+zobrazoval "Obecný dokument", klientský portál jen "Dokument", pro tu samou kategorii.
+
+**Staging workflow (proces, ne kód).** Od teď nasazuju nové změny nejdřív na tuhle branch (Vercel
+už automaticky vytváří preview URL nezávisle na `aerisq.tech`), ověřím tam, a teprve pak to jde na
+produkční doménu. Dnešní půlhodinový lov `redirect_to` bugu byl přesně ten typ chyby, co by tenhle
+krok odhalil za minutu, ne za hodinu.
+
+### Supabase SQL Editor — spustit jednorázově
+
+create table if not exists audit_log (
+  id uuid primary key default gen_random_uuid(),
+  created_at timestamptz not null default now(),
+  actor_id uuid,
+  actor_type text not null check (actor_type in ('staff','client')),
+  action text not null,
+  table_name text not null,
+  record_id text,
+  detail jsonb
+);
+alter table audit_log enable row level security;
+
+drop policy if exists staff_full_access_audit_log on audit_log;
+create policy staff_full_access_audit_log on audit_log for select
+  using (exists (select 1 from team_members where id = auth.uid() and role in ('admin','editor')));
+
+Žádná `insert`/`update`/`delete` politika pro `authenticated` záměrně neexistuje — zápisy jdou vždy
+přes service_role klíč ze serveru (`api/_lib/auditLog.js`), nikdy přímo z prohlížeče, takže je
+nejde obejít ani si audit log sám smazat.
+
+### Ověření
+
+Spusťte `scripts/verify-rls.sql` a zkontrolujte, že se `staff_full_access_audit_log` objevila.
+
 ## 🆕 11. 9. 2026 (7) — klient může schvalovat dokumenty, dotazovat se na faktury
 
 Klient v portálu u každého dokumentu nastaví stav (*Ke schválení / Schváleno / Potřebuje úpravy*)

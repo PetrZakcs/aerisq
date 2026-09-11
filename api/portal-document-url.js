@@ -12,6 +12,12 @@
 //                                                          + optional note (client-only; the row's
 //                                                          other columns are never touched, since
 //                                                          this never does a raw table PATCH)
+// POST ?kind=audit-log                  -> { ok }        records a staff-initiated sensitive
+//                                                          action (delete, invoice edit, ...) that
+//                                                          admin.html performed directly against
+//                                                          Supabase REST, where there's no other
+//                                                          server-side hook to log it from
+//                                                          (staff-only)
 //
 // Same dual-auth pattern throughout the GET handlers: an explicit id param (documentId's owning
 // project, or clientId/projectId directly) is checked against staff (any authenticated team
@@ -20,6 +26,7 @@ const { selectRows, updateRow, signStorageUrl, getUserFromToken } = require('./_
 const { getCallerClient, assertOwnsProject } = require('./_lib/portalAuth');
 const { listInvoicesForSubject } = require('./_lib/fakturoid');
 const { getBoardItems } = require('./_lib/monday');
+const { writeAuditLog } = require('./_lib/auditLog');
 const { sendEmail } = require('./_lib/resend');
 
 const PORTAL_URL = process.env.PORTAL_URL || 'https://aerisq.tech/clients';
@@ -114,6 +121,7 @@ async function handleSetDocumentStatus(req, res) {
   }
 
   await updateRow('documents', `id=eq.${encodeURIComponent(documentId)}`, { status, client_note: note });
+  await writeAuditLog({ actorId: client.id, actorType: 'client', action: 'set_document_status', tableName: 'documents', recordId: documentId, detail: { status, note } });
 
   // Best-effort, same pattern as portal-send-message.js — a dead/unset webhook must never make the
   // client think their change failed to save, since the row above already saved it.
@@ -132,6 +140,39 @@ async function handleSetDocumentStatus(req, res) {
     }
   }
 
+  res.status(200).json({ ok: true });
+}
+
+// Whitelisted so admin.html can't be tricked (or a bug can't accidentally) log an arbitrary
+// free-text action against an arbitrary table — this endpoint only ever logs, it never itself
+// performs the mutation, so keeping the vocabulary closed is cheap insurance.
+const AUDIT_ACTIONS = new Set(['delete_lead', 'delete_application', 'delete_client', 'delete_project', 'add_invoice', 'delete_invoice', 'delete_milestone', 'delete_document']);
+
+async function handleAuditLog(req, res) {
+  const authHeader = req.headers.authorization || '';
+  const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7) : '';
+  const staffUser = await getUserFromToken(token);
+  if (!staffUser || !staffUser.id) {
+    res.status(401).json({ error: 'not_authenticated' });
+    return;
+  }
+
+  const body = req.body || {};
+  const action = AUDIT_ACTIONS.has(body.action) ? body.action : null;
+  const tableName = String(body.tableName || '');
+  if (!action || !tableName) {
+    res.status(400).json({ error: 'invalid_input' });
+    return;
+  }
+
+  await writeAuditLog({
+    actorId: staffUser.id,
+    actorType: 'staff',
+    action,
+    tableName,
+    recordId: body.recordId,
+    detail: body.detail
+  });
   res.status(200).json({ ok: true });
 }
 
@@ -240,6 +281,7 @@ module.exports = async (req, res) => {
     try {
       if (kind === 'notify-client') return await handleNotifyClient(req, res);
       if (kind === 'set-document-status') return await handleSetDocumentStatus(req, res);
+      if (kind === 'audit-log') return await handleAuditLog(req, res);
       res.status(405).json({ error: 'method_not_allowed' });
       return;
     } catch (e) {
