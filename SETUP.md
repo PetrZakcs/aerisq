@@ -1,5 +1,65 @@
 # Setup checklist — po dnešních změnách
 
+## 🆕 12. 9. 2026 (1) — KRITICKÉ: opravena díra umožňující cizímu účtu založit si admin přístup
+
+Při dnešní kontrole práv jsem našel vážnou chybu: **`api/admin-create-user.js` a
+`api/invite-client.js` kontrolovaly jen "je to platně přihlášený Supabase účet"**, ne "je to
+skutečně náš zaměstnanec". Prakticky to znamenalo, že kdokoliv s platným přihlášením — klidně i
+přihlášený klient v portálu — mohl zavolat `/api/admin-create-user` přímo (ne přes tlačítko v
+adminu, ale jako syrový HTTP požadavek) a **založit si vlastní účet s rolí `admin`**, tedy plný
+přístup ke všem datům. Stejná chyba byla i u čtyř "staff" větví v `api/portal-document-url.js`
+(signed URL k libovolnému dokumentu, cizí faktury, cizí monday.com progres, notifikace/audit log) —
+tam šlo číst cizí data, ne rovnou přebrat účet, ale pořád to byl obchvat RLS.
+
+**Opraveno beze zbytku** — kód je už nasazený (viz commit), žádná databázová migrace není potřeba,
+je to čistě aplikační oprava:
+- `admin-create-user.js` — teď smí zakládat nové účty jen role `admin`.
+- `invite-client.js` — teď jen role `admin`/`editor`.
+- `portal-document-url.js` — všechny "staff" větve teď ověřují skutečnou roli v `team_members`
+  (`admin`/`editor`), ne jen platné přihlášení.
+
+**Doporučení**: pokud jste za dnešek/včerejšek s někým sdílel přístupový token nebo testoval
+cokoliv přes cizí prohlížeč/zařízení, dnešní commit to uzavírá, ale nemám žádný způsob, jak zjistit
+zpětně, jestli tuhle díru někdo skutečně využil — v `audit_log` bohužel nejsou zaznamenané pokusy o
+neautorizovaný přístup, jen úspěšné akce. Pokud chcete jistotu, doporučuju zkontrolovat
+`team_members` v Supabase (Table Editor), jestli tam není nějaký `role='admin'` řádek, který jste
+sám nezaložil.
+
+## 🆕 12. 9. 2026 (2) — role `viewer` dostala skutečné (read-only) oprávnění
+
+`viewer` role dosud v RLS politikách nebyla zmíněná vůbec — `staff_full_access_*` politiky
+kontrolují `role in ('admin','editor')`, takže "Viewer (Pouze čtení)" účet po přihlášení viděl
+prázdný admin panel na každé záložce. Teď má vlastní read-only politiku na stejných tabulkách.
+
+### Supabase SQL Editor — spustit jednorázově
+
+Pro každou z tabulek `audit_requests, applications, newsletter_subscribers, bookings, clients,
+projects, milestones, invoices, documents, messages, site_settings, rep_rewards, project_team,
+weekly_updates` spusťte (nahraďte `<tabulka>`):
+
+drop policy if exists staff_read_only_<tabulka> on <tabulka>;
+create policy staff_read_only_<tabulka> on <tabulka> for select
+  using (exists (select 1 from team_members where id = auth.uid() and role = 'viewer'));
+
+A `audit_log` (má dnes jen jednu select politiku pro admin/editor — rozšířit o viewer):
+
+drop policy if exists staff_full_access_audit_log on audit_log;
+create policy staff_full_access_audit_log on audit_log for select
+  using (exists (select 1 from team_members where id = auth.uid() and role in ('admin','editor','viewer')));
+
+**Poznámka k `weekly_updates`:** viewer touhle politikou uvidí i `internal_todo` — to je v pořádku,
+je to pořád jen váš zaměstnanec (i když s nižším oprávněním), ne klient. Bezpečnostní hranice z
+Fáze 3 (žádná RLS politika pro klienty) zůstává nedotčená.
+
+**Známé omezení, co jsem teď nedodělal:** tlačítka Smazat/Přidat/Uložit se viewerovi v UI pořád
+zobrazují (jen mu při kliknutí RLS write zamítne a ukáže se chybová hláška) — plné schování
+tlačítek podle role v celém adminu je vizuální dolaďování navíc, řekněte, jestli to chcete taky.
+
+### Ověření
+
+`scripts/verify-rls.sql` — přidejte `staff_read_only_%` do hledaného vzoru, nebo spusťte ručně:
+`select tablename, policyname from pg_policies where policyname like 'staff_read_only_%';`
+
 ## 🆕 11. 9. 2026 (11) — denní e-mailový přehled ("co potřebuje pozornost")
 
 Jednou denně (Vercel Cron, `vercel.json` → `crons`) přijde na váš e-mail souhrn: kolik projektů

@@ -1,10 +1,10 @@
 // Turns a CRM-only `clients` row into a client who can actually log into the portal: creates a
 // real Supabase Auth account for their email (no password — portal login is magic-link only),
 // links it back onto the clients row via auth_user_id, then sends the first magic link so they
-// don't have to separately request one. Callable by any authenticated caller, same trust model
-// admin-create-user.js already uses (see SETUP.md for the RLS follow-up that tightens this to
-// role='admin' specifically).
-const { getUserFromToken, adminCreateUser, getUserByEmail, updateRow, selectRows, sendMagicLink } = require('./_lib/supabaseAdmin');
+// don't have to separately request one. Staff-only (admin/editor, same as staff_full_access_clients'
+// RLS scope) -- this creates real login accounts and emails arbitrary addresses on the caller's
+// behalf, so "any authenticated user" (the old check here) is not a strict enough gate.
+const { getUserFromToken, getStaffRole, adminCreateUser, getUserByEmail, updateRow, selectRows, sendMagicLink } = require('./_lib/supabaseAdmin');
 
 const PORTAL_URL = process.env.PORTAL_URL || 'https://aerisq.tech/clients';
 
@@ -19,6 +19,11 @@ module.exports = async (req, res) => {
     const caller = await getUserFromToken(callerToken);
     if (!caller || !caller.id) {
       res.status(401).json({ error: 'not_authenticated' });
+      return;
+    }
+    const callerRole = await getStaffRole(caller.id);
+    if (!['admin', 'editor'].includes(callerRole)) {
+      res.status(403).json({ error: 'forbidden' });
       return;
     }
 

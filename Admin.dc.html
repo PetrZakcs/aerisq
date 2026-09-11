@@ -81,6 +81,10 @@
     </div>
   </sc-if>
 
+  <sc-if value="{{ isViewerRole }}" hint-placeholder-val="{{ false }}">
+    <div style="padding:10px clamp(20px,4vw,40px);background:rgba(255,255,255,.03);border-bottom:1px solid rgba(255,255,255,.08);color:#71717a;font-size:12px;font-family:'JetBrains Mono',monospace">👁 Režim jen pro čtení — úpravy a mazání zde nejsou uložena.</div>
+  </sc-if>
+
   <!-- Sales reps get a narrow, purpose-built view below instead of the full staff admin — see
        isSalesRole/isStaffRole in renderVals. This whole tab bar + content block never renders for
        them; RLS (see SETUP.md) is the actual security boundary, this is just the matching UI. -->
@@ -2373,6 +2377,7 @@ class Component extends DCLogic {
       logout: this.logout,
       mutationError: s.mutationError, dismissMutationError: this.dismissMutationError,
       isSalesRole: s.myRole === 'sales', isStaffRole: !!s.session && !!s.myRole && s.myRole !== 'sales',
+      isViewerRole: s.myRole === 'viewer',
       tabs,
       isLeadsTab: s.activeTab === 'leads', isClientsTab: s.activeTab === 'clients',
       isDocumentsTab: s.activeTab === 'documents',

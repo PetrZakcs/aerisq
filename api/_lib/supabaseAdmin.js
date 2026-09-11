@@ -110,6 +110,17 @@ async function sendMagicLink(email, redirectTo) {
   return res.ok;
 }
 
+// Looks up a caller's role in team_members. Used by endpoints that must check *authorization*
+// (is this specific staff role allowed to do this?), not just *authentication* (is this a valid
+// logged-in Supabase user at all?) -- getUserFromToken alone answers the second question, which is
+// NOT enough to gate privileged actions like creating a new staff account. Returns null for anyone
+// without a team_members row (e.g. a client), which callers should treat as "not staff".
+async function getStaffRole(userId) {
+  if (!userId) return null;
+  const rows = await selectRows('team_members', `id=eq.${encodeURIComponent(userId)}&select=role`);
+  return rows[0]?.role || null;
+}
+
 // Verifies a user's Supabase access_token and returns the auth user, or null if invalid.
 async function getUserFromToken(accessToken) {
   if (!accessToken) return null;
@@ -160,4 +171,4 @@ async function getUserByEmail(email) {
   return users.find(u => (u.email || '').toLowerCase() === email.toLowerCase()) || null;
 }
 
-module.exports = { SUPABASE_URL, insertRow, updateRow, selectRows, rpc, signStorageUrl, sendMagicLink, getUserFromToken, adminCreateUser, getUserByEmail };
+module.exports = { SUPABASE_URL, insertRow, updateRow, selectRows, rpc, signStorageUrl, sendMagicLink, getUserFromToken, getStaffRole, adminCreateUser, getUserByEmail };

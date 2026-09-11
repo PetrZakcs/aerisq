@@ -33,7 +33,7 @@
 // Same dual-auth pattern throughout the GET handlers: an explicit id param (documentId's owning
 // project, or clientId/projectId directly) is checked against staff (any authenticated team
 // member) OR the calling client's own ownership via getCallerClient/assertOwnsProject.
-const { selectRows, updateRow, signStorageUrl, getUserFromToken } = require('./_lib/supabaseAdmin');
+const { selectRows, updateRow, signStorageUrl, getUserFromToken, getStaffRole } = require('./_lib/supabaseAdmin');
 const { getCallerClient, assertOwnsProject } = require('./_lib/portalAuth');
 const { listInvoicesForSubject } = require('./_lib/fakturoid');
 const { getBoardItems } = require('./_lib/monday');
@@ -41,6 +41,21 @@ const { writeAuditLog } = require('./_lib/auditLog');
 const { sendEmail } = require('./_lib/resend');
 
 const PORTAL_URL = process.env.PORTAL_URL || 'https://aerisq.tech/clients';
+
+// Every "staff" branch below used to check only getUserFromToken -- i.e. "is this ANY valid
+// Supabase session", which a logged-in *client* also satisfies. That let a client pass an
+// arbitrary documentId/projectId/clientId and read another client's private documents, live
+// invoices, or monday.com progress through the "staff" path, completely bypassing RLS (these
+// handlers use the service-role key). This checks actual team_members role instead -- the same
+// admin/editor bar every staff_full_access_* RLS policy already enforces for direct table access.
+async function requireStaff(req) {
+  const authHeader = req.headers.authorization || '';
+  const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7) : '';
+  const user = await getUserFromToken(token);
+  if (!user || !user.id) return null;
+  const role = await getStaffRole(user.id);
+  return ['admin', 'editor'].includes(role) ? user : null;
+}
 
 const EVENT_COPY = {
   message: { subject: 'Nová zpráva v projektu', lead: 'Tým AerisQ vám napsal novou zprávu.' },
@@ -64,10 +79,8 @@ function notifyEmailHtml(lead, projectName) {
 }
 
 async function handleNotifyClient(req, res) {
-  const authHeader = req.headers.authorization || '';
-  const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7) : '';
-  const staffUser = await getUserFromToken(token);
-  if (!staffUser || !staffUser.id) {
+  const staffUser = await requireStaff(req);
+  if (!staffUser) {
     res.status(401).json({ error: 'not_authenticated' });
     return;
   }
@@ -161,10 +174,8 @@ async function handleSetDocumentStatus(req, res) {
 const AUDIT_ACTIONS = new Set(['delete_lead', 'delete_application', 'delete_client', 'delete_project', 'add_invoice', 'delete_invoice', 'delete_milestone', 'delete_document']);
 
 async function handleAuditLog(req, res) {
-  const authHeader = req.headers.authorization || '';
-  const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7) : '';
-  const staffUser = await getUserFromToken(token);
-  if (!staffUser || !staffUser.id) {
+  const staffUser = await requireStaff(req);
+  if (!staffUser) {
     res.status(401).json({ error: 'not_authenticated' });
     return;
   }
@@ -204,13 +215,9 @@ async function handleDocumentUrl(req, res) {
     return;
   }
 
-  const authHeader = req.headers.authorization || '';
-  const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7) : '';
-
-  // A team member (any authenticated Supabase user, matching the trust level the rest of
-  // admin.html already relies on) may always fetch a signed URL.
-  const staffUser = await getUserFromToken(token);
-  let authorized = !!(staffUser && staffUser.id);
+  // A staff member (admin/editor) may always fetch a signed URL for any document.
+  const staffUser = await requireStaff(req);
+  let authorized = !!staffUser;
 
   // Otherwise, this must be a client who owns the document's project.
   if (!authorized) {
@@ -233,14 +240,12 @@ async function handleDocumentUrl(req, res) {
 }
 
 async function handleInvoices(req, res) {
-  const authHeader = req.headers.authorization || '';
-  const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7) : '';
   const explicitClientId = String((req.query || {}).clientId || '');
 
   let client = null;
   if (explicitClientId) {
-    const staffUser = await getUserFromToken(token);
-    if (!staffUser || !staffUser.id) {
+    const staffUser = await requireStaff(req);
+    if (!staffUser) {
       res.status(401).json({ error: 'not_authenticated' });
       return;
     }
@@ -265,12 +270,9 @@ async function handleProgress(req, res) {
     return;
   }
 
-  const authHeader = req.headers.authorization || '';
-  const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7) : '';
-
-  const staffUser = await getUserFromToken(token);
+  const staffUser = await requireStaff(req);
   let project = null;
-  if (staffUser && staffUser.id) {
+  if (staffUser) {
     const rows = await selectRows('projects', `id=eq.${encodeURIComponent(projectId)}&select=id,monday_board_id`);
     project = rows[0] || null;
   } else {

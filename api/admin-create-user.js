@@ -1,13 +1,10 @@
-const { getUserFromToken, adminCreateUser, insertRow } = require('./_lib/supabaseAdmin');
+const { getUserFromToken, getStaffRole, adminCreateUser, insertRow } = require('./_lib/supabaseAdmin');
 
 // Creates a real Supabase Auth user (so the new team member can actually log in) and mirrors
-// them into team_members. Only callable by a caller who already holds a valid Supabase session —
-// pass the admin's own access_token in the Authorization header (the client already keeps this in
-// state.session.access_token after loginWithPassword()).
-//
-// NOTE: this checks the caller is a *known, authenticated Supabase user*, but does not yet check a
-// `role` column against Supabase itself (team_members isn't gated by real auth today — see SETUP.md
-// for the Supabase RLS policies you should add so only rows where role='admin' can call this).
+// them into team_members. This creates staff accounts (including other admins), so it is
+// admin-only — checked here against team_members.role, not just "is this any valid Supabase
+// session" (which used to be the entire check: ANY authenticated user, including a logged-in
+// *client*, could previously call this directly and grant themselves role:'admin').
 module.exports = async (req, res) => {
   if (req.method !== 'POST') {
     res.status(405).json({ error: 'method_not_allowed' });
@@ -19,6 +16,11 @@ module.exports = async (req, res) => {
     const caller = await getUserFromToken(callerToken);
     if (!caller || !caller.id) {
       res.status(401).json({ error: 'not_authenticated' });
+      return;
+    }
+    const callerRole = await getStaffRole(caller.id);
+    if (callerRole !== 'admin') {
+      res.status(403).json({ error: 'forbidden' });
       return;
     }
 
