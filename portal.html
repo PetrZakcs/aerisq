@@ -73,9 +73,30 @@
     </div>
     <div style="display:flex;align-items:center;gap:16px">
       <span style="color:#71717a;font-size:12px;font-family:'JetBrains Mono',monospace">{{ clientName }}</span>
+      <button onClick="{{ onToggleAccountPanel }}" style="background:transparent;border:1px solid rgba(255,255,255,.14);color:#a1a1aa;border-radius:4px;padding:8px 14px;font-family:'JetBrains Mono',monospace;font-size:12px;cursor:pointer">Můj účet</button>
       <button onClick="{{ logout }}" style="background:transparent;border:1px solid rgba(255,255,255,.14);color:#a1a1aa;border-radius:4px;padding:8px 14px;font-family:'JetBrains Mono',monospace;font-size:12px;cursor:pointer">Odhlásit</button>
     </div>
   </nav>
+
+  <sc-if value="{{ showAccountPanel }}" hint-placeholder-val="{{ false }}">
+    <div style="max-width:420px;margin:24px auto 0;padding:0 clamp(20px,4vw,40px)">
+      <div style="border:1px solid rgba(255,255,255,.1);border-radius:8px;background:#0a0a0a;padding:20px">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399;letter-spacing:.04em;margin-bottom:14px">// MŮJ ÚČET</div>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px">
+          <input placeholder="Jméno" value="{{ accountNameValue }}" onChange="{{ onAccountNameChange }}" style="padding:11px 12px;background:#000;border:1px solid rgba(255,255,255,.14);border-radius:4px;color:#fafafa;font-size:13px;font-family:'Manrope',sans-serif" />
+          <input placeholder="Telefon (nepovinné)" value="{{ accountPhoneValue }}" onChange="{{ onAccountPhoneChange }}" style="padding:11px 12px;background:#000;border:1px solid rgba(255,255,255,.14);border-radius:4px;color:#fafafa;font-size:13px;font-family:'Manrope',sans-serif" />
+        </div>
+        <button onClick="{{ onSaveMyProfile }}" disabled="{{ accountSaveBusy }}" style="padding:10px 20px;background:#34d399;color:#000;border:none;border-radius:4px;font-weight:700;font-size:13px;cursor:pointer">Uložit</button>
+        <sc-if value="{{ accountSaved }}" hint-placeholder-val="{{ false }}">
+          <p style="color:#34d399;font-size:12px;font-family:'JetBrains Mono',monospace;margin:10px 0 0">✓ Uloženo.</p>
+        </sc-if>
+        <sc-if value="{{ accountError }}" hint-placeholder-val="{{ false }}">
+          <p style="color:#f87171;font-size:12px;font-family:'JetBrains Mono',monospace;margin:10px 0 0">{{ accountError }}</p>
+        </sc-if>
+        <p style="color:#52525b;font-size:11px;margin:12px 0 0">Přihlášení do portálu funguje jen přes odkaz e-mailem — heslo tu nemáte.</p>
+      </div>
+    </div>
+  </sc-if>
 
   <div style="max-width:960px;margin:0 auto;padding:32px clamp(20px,4vw,40px) 80px">
 
@@ -312,6 +333,8 @@ class Component extends DCLogic {
     activeProjectId: '',
     messageDrafts: {}, messageBusy: {},
     docNoteDrafts: {}, docStatusBusy: {},
+    accountNameDraft: undefined, accountPhoneDraft: undefined, accountSaveBusy: false, accountSaved: false, accountError: '',
+    showAccountPanel: false,
     // Live data pulled from external tools (see the ?kind=invoices/progress handlers in
     // api/portal-document-url.js) — not the manually entered Supabase invoices/milestones above.
     // Client-level (Fakturoid pairing is per-client)
@@ -342,7 +365,7 @@ class Component extends DCLogic {
       try {
         const session = JSON.parse(stored);
         this.setState({ session });
-        this.loadAll(session);
+        this.ensureFreshSession(session).then(fresh => this.loadAll(fresh));
       } catch (e) {}
     }
   }
@@ -364,13 +387,64 @@ class Component extends DCLogic {
         this.setState({ authPhase: 'request', requestError: 'Odkaz je neplatný nebo vypršel. Vyžádejte si prosím nový.' });
         return;
       }
-      const session = { access_token: accessToken, email: user.email };
+      // The magic-link callback also carries refresh_token/expires_in in the same fragment —
+      // storing only access_token (the old behavior) meant the session silently died after ~1h and
+      // the client had to click a brand new email link every time. Same fix as admin.html's
+      // ensureFreshSession/_doRefreshSession below, just also capturing it at first login here.
+      const session = {
+        access_token: accessToken,
+        refresh_token: params.get('refresh_token') || '',
+        expires_at: Date.now() + (Number(params.get('expires_in')) || 3600) * 1000,
+        email: user.email
+      };
       localStorage.setItem('aerisq_portal_session', JSON.stringify(session));
       history.replaceState(null, '', window.location.pathname + window.location.search);
       this.setState({ session, authPhase: 'request' });
       this.loadAll(session);
     } catch (e) {
       this.setState({ authPhase: 'request', requestError: 'Chyba připojení. Zkuste přihlašovací odkaz znovu.' });
+    }
+  };
+
+  // Same pattern as admin.html's ensureFreshSession/_doRefreshSession — refreshes the access token
+  // via the stored refresh_token when it's at or near expiry, instead of letting the session just
+  // die mid-use. this._refreshPromise dedupes concurrent callers onto one in-flight refresh
+  // (Supabase rotates refresh tokens on use, so parallel refreshes would make all but one fail).
+  ensureFreshSession = async (session) => {
+    const s = session || this.state.session;
+    if (!s) return null;
+    if (Date.now() < (s.expires_at || 0) - 60000) return s;
+    if (!s.refresh_token) return s;
+    if (!this._refreshPromise) {
+      this._refreshPromise = this._doRefreshSession(s).finally(() => { this._refreshPromise = null; });
+    }
+    return this._refreshPromise;
+  };
+
+  _doRefreshSession = async (s) => {
+    try {
+      const res = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=refresh_token`, {
+        method: 'POST',
+        headers: { apikey: SUPABASE_ANON_KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ refresh_token: s.refresh_token })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.access_token) {
+        console.error('[portal] token refresh failed', res.status, data);
+        return s;
+      }
+      const refreshed = {
+        access_token: data.access_token,
+        refresh_token: data.refresh_token || s.refresh_token,
+        expires_at: Date.now() + (data.expires_in || 3600) * 1000,
+        email: s.email
+      };
+      localStorage.setItem('aerisq_portal_session', JSON.stringify(refreshed));
+      this.setState({ session: refreshed });
+      return refreshed;
+    } catch (e) {
+      console.error('[portal] token refresh network error', e);
+      return s;
     }
   };
 
@@ -408,7 +482,8 @@ class Component extends DCLogic {
   };
 
   async fetchTable(table, session, query = '') {
-    const res = await fetch(`${SUPABASE_URL}/rest/v1/${table}?select=*${query}`, { headers: this.authHeaders(session) });
+    const fresh = await this.ensureFreshSession(session);
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/${table}?select=*${query}`, { headers: this.authHeaders(fresh) });
     if (!res.ok) return [];
     return res.json();
   }
@@ -497,9 +572,10 @@ class Component extends DCLogic {
     if (!text || this.state.messageBusy[projectId]) return;
     this.setState(s => ({ messageBusy: { ...s.messageBusy, [projectId]: true } }));
     try {
+      const session = await this.ensureFreshSession();
       const res = await fetch('/api/portal-send-message', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${this.state.session.access_token}` },
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session?.access_token || ''}` },
         body: JSON.stringify({ projectId, body: text })
       });
       if (res.ok) {
@@ -520,9 +596,10 @@ class Component extends DCLogic {
   setDocumentStatus = async (doc, status, note) => {
     this.setState(s => ({ docStatusBusy: { ...s.docStatusBusy, [doc.id]: true } }));
     try {
+      const session = await this.ensureFreshSession();
       const res = await fetch('/api/portal-document-url?kind=set-document-status', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${this.state.session.access_token}` },
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session?.access_token || ''}` },
         body: JSON.stringify({ documentId: doc.id, status, note: note !== undefined ? note : doc.client_note })
       });
       if (res.ok) {
@@ -542,10 +619,36 @@ class Component extends DCLogic {
     this.setMessageDraft(projectId, `Ohledně faktury ${inv.amount} ${inv.currency} (splatnost ${inv.due_date || '—'}): `);
   };
 
+  // "Můj účet" — no password field here (portal login is magic-link only), just contact info.
+  // Same server endpoint as admin.html's account panel — it figures out client-vs-staff itself.
+  setAccountName = (e) => this.setState({ accountNameDraft: e.target.value, accountSaved: false });
+  setAccountPhone = (e) => this.setState({ accountPhoneDraft: e.target.value, accountSaved: false });
+
+  saveMyProfile = async () => {
+    const s = this.state;
+    const name = s.accountNameDraft !== undefined ? s.accountNameDraft : (s.client?.name || '');
+    const phone = s.accountPhoneDraft !== undefined ? s.accountPhoneDraft : (s.client?.phone || '');
+    this.setState({ accountSaveBusy: true, accountError: '' });
+    try {
+      const session = await this.ensureFreshSession();
+      const res = await fetch('/api/portal-document-url?kind=update-my-profile', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session?.access_token || ''}` },
+        body: JSON.stringify({ name, phone })
+      });
+      if (res.ok) { this.setState({ accountSaved: true }); this.loadAll(session); }
+      else this.setState({ accountError: 'Uložení se nezdařilo, zkuste to prosím znovu.' });
+    } catch (e) {
+      this.setState({ accountError: 'Chyba připojení.' });
+    }
+    this.setState({ accountSaveBusy: false });
+  };
+
   openDocument = async (doc) => {
     try {
+      const session = await this.ensureFreshSession();
       const res = await fetch(`/api/portal-document-url?documentId=${encodeURIComponent(doc.id)}`, {
-        headers: { Authorization: `Bearer ${this.state.session.access_token}` }
+        headers: { Authorization: `Bearer ${session?.access_token || ''}` }
       });
       const data = await res.json().catch(() => ({}));
       if (data.url) window.open(data.url, '_blank', 'noopener');
@@ -689,7 +792,15 @@ class Component extends DCLogic {
       hasMultipleProjects: s.projects.length > 1 && !showWelcome,
       projectTabs,
       hasActiveProject: !!activeProject && !showWelcome,
-      activeProject
+      activeProject,
+
+      showAccountPanel: s.showAccountPanel,
+      onToggleAccountPanel: () => this.setState(st => ({ showAccountPanel: !st.showAccountPanel })),
+      accountNameValue: s.accountNameDraft !== undefined ? s.accountNameDraft : (s.client?.name || ''),
+      accountPhoneValue: s.accountPhoneDraft !== undefined ? s.accountPhoneDraft : (s.client?.phone || ''),
+      onAccountNameChange: this.setAccountName, onAccountPhoneChange: this.setAccountPhone,
+      onSaveMyProfile: this.saveMyProfile, accountSaveBusy: s.accountSaveBusy,
+      accountSaved: s.accountSaved, accountError: s.accountError
     };
   }
 }

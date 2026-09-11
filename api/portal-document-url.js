@@ -24,6 +24,10 @@
 //                                                          Supabase REST, where there's no other
 //                                                          server-side hook to log it from
 //                                                          (staff-only)
+// POST ?kind=update-my-profile          -> { ok }        self-service name/phone edit for the
+//                                                          caller's own row (staff or client,
+//                                                          whichever they are) -- never any other
+//                                                          column, see the handler's comment
 // GET  ?kind=daily-digest               -> { ok }        Vercel Cron only (CRON_SECRET bearer
 //                                                          token, see vercel.json's `crons`) --
 //                                                          emails the admin a summary of what
@@ -65,17 +69,55 @@ const EVENT_COPY = {
   weekly_update: { subject: 'Nový týdenní update v projektu', lead: 'Tým AerisQ přidal shrnutí tohoto týdne.' }
 };
 
-function notifyEmailHtml(lead, projectName) {
+function notifyEmailHtml(lead, projectName, detailText) {
+  const detailBlock = detailText
+    ? `<tr><td style="color:#d4d4d8;font-size:14px;line-height:1.6;background:rgba(255,255,255,.03);border-radius:6px;padding:14px 16px;margin-bottom:24px;white-space:pre-wrap">${detailText}</td></tr><tr><td style="padding-bottom:24px"></td></tr>`
+    : '';
   return `<body style="margin:0;background:#0a0a0b;font-family:-apple-system,Helvetica,Arial,sans-serif;">
 <table width="100%" style="background:#0a0a0b;padding:40px 0;"><tr><td align="center">
 <table width="480" style="background:#111113;border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:40px;">
 <tr><td style="color:#fafafa;font-size:20px;font-weight:600;padding-bottom:24px;">AerisQ</td></tr>
 <tr><td style="color:#fafafa;font-size:16px;padding-bottom:12px;">${lead}</td></tr>
-<tr><td style="color:#a1a1aa;font-size:14px;line-height:1.6;padding-bottom:24px;">Projekt: ${projectName}</td></tr>
+<tr><td style="color:#a1a1aa;font-size:14px;line-height:1.6;padding-bottom:${detailText ? '16' : '24'}px;">Projekt: ${projectName}</td></tr>
+${detailBlock}
 <tr><td style="padding-bottom:24px;"><a href="${PORTAL_URL}" style="background:#34d399;color:#0a0a0b;text-decoration:none;padding:12px 24px;border-radius:6px;font-size:14px;font-weight:600;display:inline-block;">Otevřít portál</a></td></tr>
 </table>
 </td></tr></table>
 </body>`;
+}
+
+// Best-effort content preview for the notification email -- never blocks/fails the send if the
+// lookup comes back empty, just falls back to the generic "something changed" copy.
+async function fetchNotifyDetail(event, projectId) {
+  try {
+    if (event === 'message') {
+      const rows = await selectRows('messages', `project_id=eq.${encodeURIComponent(projectId)}&sender=eq.team&select=body&order=created_at.desc&limit=1`);
+      return rows[0]?.body || '';
+    }
+    if (event === 'weekly_update') {
+      const rows = await selectRows('weekly_updates', `project_id=eq.${encodeURIComponent(projectId)}&select=summary,client_todo&order=week_start.desc&limit=1`);
+      const w = rows[0];
+      if (!w) return '';
+      return w.client_todo ? `${w.summary}\n\nNa vás: ${w.client_todo}` : (w.summary || '');
+    }
+    if (event === 'invoice') {
+      const rows = await selectRows('invoices', `project_id=eq.${encodeURIComponent(projectId)}&select=amount,currency,due_date&order=created_at.desc&limit=1`);
+      const i = rows[0];
+      return i ? `${i.amount} ${i.currency}${i.due_date ? ` — splatnost ${i.due_date}` : ''}` : '';
+    }
+    if (event === 'document') {
+      const rows = await selectRows('documents', `project_id=eq.${encodeURIComponent(projectId)}&select=title&order=created_at.desc&limit=1`);
+      return rows[0]?.title || '';
+    }
+    if (event === 'milestone') {
+      const rows = await selectRows('milestones', `project_id=eq.${encodeURIComponent(projectId)}&select=title,due_date&order=created_at.desc&limit=1`);
+      const m = rows[0];
+      return m ? `${m.title}${m.due_date ? ` — ${m.due_date}` : ''}` : '';
+    }
+  } catch (e) {
+    console.error('[portal-document-url] fetchNotifyDetail failed', event, e);
+  }
+  return '';
 }
 
 async function handleNotifyClient(req, res) {
@@ -107,10 +149,11 @@ async function handleNotifyClient(req, res) {
   }
 
   const { subject, lead } = EVENT_COPY[event];
+  const detailText = await fetchNotifyDetail(event, projectId);
   const sent = await sendEmail({
     to: client.email,
     subject: `${subject}: ${project.name}`,
-    html: notifyEmailHtml(lead, project.name)
+    html: notifyEmailHtml(lead, project.name, detailText)
   });
   res.status(200).json({ ok: sent });
 }
@@ -171,7 +214,7 @@ async function handleSetDocumentStatus(req, res) {
 // Whitelisted so admin.html can't be tricked (or a bug can't accidentally) log an arbitrary
 // free-text action against an arbitrary table — this endpoint only ever logs, it never itself
 // performs the mutation, so keeping the vocabulary closed is cheap insurance.
-const AUDIT_ACTIONS = new Set(['delete_lead', 'delete_application', 'delete_client', 'delete_project', 'add_invoice', 'delete_invoice', 'delete_milestone', 'delete_document']);
+const AUDIT_ACTIONS = new Set(['delete_lead', 'delete_application', 'delete_client', 'delete_project', 'add_invoice', 'delete_invoice', 'delete_milestone', 'delete_document', 'add_team_member', 'delete_team_member', 'add_weekly_update', 'delete_weekly_update']);
 
 async function handleAuditLog(req, res) {
   const staffUser = await requireStaff(req);
@@ -288,6 +331,50 @@ async function handleProgress(req, res) {
   res.status(200).json({ items });
 }
 
+// Self-service profile edit for BOTH staff and clients (whichever the caller turns out to be) --
+// deliberately only ever writes name/phone on the caller's OWN row, never role/email/anything
+// else, even though the caller supplies the values themselves. A raw RLS UPDATE policy can't make
+// that column-level promise (see the documents.status precedent above), so this goes through the
+// service role with an explicit, closed field list instead.
+async function handleUpdateMyProfile(req, res) {
+  const authHeader = req.headers.authorization || '';
+  const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7) : '';
+  const user = await getUserFromToken(token);
+  if (!user || !user.id) {
+    res.status(401).json({ error: 'not_authenticated' });
+    return;
+  }
+
+  const body = req.body || {};
+  const name = body.name !== undefined ? String(body.name).trim().slice(0, 200) : undefined;
+  const phone = body.phone !== undefined ? String(body.phone).trim().slice(0, 40) : undefined;
+  if (!name && phone === undefined) {
+    res.status(400).json({ error: 'invalid_input' });
+    return;
+  }
+
+  const role = await getStaffRole(user.id);
+  if (role) {
+    const patch = {};
+    if (name) patch.full_name = name;
+    if (phone !== undefined) patch.phone = phone || null;
+    await updateRow('team_members', `id=eq.${encodeURIComponent(user.id)}`, patch);
+    res.status(200).json({ ok: true });
+    return;
+  }
+
+  const client = await getCallerClient(req);
+  if (!client) {
+    res.status(403).json({ error: 'forbidden' });
+    return;
+  }
+  const patch = {};
+  if (name) patch.name = name;
+  if (phone !== undefined) patch.phone = phone || null;
+  await updateRow('clients', `id=eq.${encodeURIComponent(client.id)}`, patch);
+  res.status(200).json({ ok: true });
+}
+
 // Client-only (staff reads weekly_updates directly via Supabase REST -- their RLS policy already
 // grants full access, see SETUP.md). This is deliberately the ONLY path a client ever sees this
 // table through: there is no client_read_own_weekly_updates RLS policy at all, so a client's own
@@ -320,13 +407,14 @@ async function handleDailyDigest(req, res) {
     return;
   }
 
-  const [projects, clients, messages, invoices, leads, adminRows] = await Promise.all([
+  const [projects, clients, messages, invoices, leads, adminRows, weeklyUpdates] = await Promise.all([
     selectRows('projects', 'select=id,name,client_id'),
     selectRows('clients', 'select=id,name'),
     selectRows('messages', 'select=project_id,sender,created_at&order=project_id.asc,created_at.asc'),
     selectRows('invoices', 'select=project_id,amount,currency,status,due_date'),
     selectRows('audit_requests', `select=name,company,status,created_at&status=in.(new,contacted,qualified)`),
-    selectRows('team_members', 'select=email,created_at&role=eq.admin&order=created_at.asc&limit=1')
+    selectRows('team_members', 'select=email,created_at&role=eq.admin&order=created_at.asc&limit=1'),
+    selectRows('weekly_updates', 'select=project_id,week_start&order=project_id.asc,week_start.desc')
   ]);
   const clientNameById = Object.fromEntries(clients.map(c => [c.id, c.name]));
   const projectById = Object.fromEntries(projects.map(p => [p.id, p]));
@@ -344,7 +432,17 @@ async function handleDailyDigest(req, res) {
   const fiveDaysAgo = new Date(Date.now() - 5 * 86400000).toISOString();
   const staleLeads = leads.filter(l => l.created_at && l.created_at < fiveDaysAgo);
 
-  if (needsReply.length === 0 && overdueInvoices.length === 0 && staleLeads.length === 0) {
+  // Weekly updates going stale (no update ever, or the latest one is 7+ days old) -- a nudge so
+  // the feature actually gets used week over week instead of quietly falling out of habit.
+  const latestUpdateByProject = {};
+  weeklyUpdates.forEach(w => { if (!latestUpdateByProject[w.project_id]) latestUpdateByProject[w.project_id] = w; }); // sorted desc per project, first write wins
+  const sevenDaysAgoIso = new Date(Date.now() - 7 * 86400000).toISOString().slice(0, 10);
+  const staleWeeklyUpdates = projects.filter(p => {
+    const latest = latestUpdateByProject[p.id];
+    return !latest || latest.week_start < sevenDaysAgoIso;
+  });
+
+  if (needsReply.length === 0 && overdueInvoices.length === 0 && staleLeads.length === 0 && staleWeeklyUpdates.length === 0) {
     res.status(200).json({ ok: true, sent: false });
     return;
   }
@@ -364,12 +462,13 @@ async function handleDailyDigest(req, res) {
 ${section(`💬 Čeká na odpověď (${needsReply.length})`, needsReply.map(p => `${p.name} — ${clientNameById[p.client_id] || '—'}`))}
 ${section(`💸 Faktury po splatnosti (${overdueInvoices.length})`, overdueInvoices.map(i => `${clientNameById[projectById[i.project_id]?.client_id] || '—'} — ${i.amount} ${i.currency} (splatnost ${i.due_date})`))}
 ${section(`🐢 Leady beze změny 5+ dní (${staleLeads.length})`, staleLeads.map(l => `${l.name}${l.company ? ' — ' + l.company : ''}`))}
+${section(`📅 Chybí týdenní update 7+ dní (${staleWeeklyUpdates.length})`, staleWeeklyUpdates.map(p => `${p.name} — ${clientNameById[p.client_id] || '—'}`))}
 <tr><td style="padding-top:24px"><a href="https://aerisq.tech/admin" style="background:#34d399;color:#0a0a0b;text-decoration:none;padding:12px 24px;border-radius:6px;font-size:14px;font-weight:600;display:inline-block;">Otevřít admin</a></td></tr>
 </table>
 </td></tr></table>
 </body>`;
 
-  const sent = await sendEmail({ to: adminEmail, subject: `AerisQ denní přehled — ${needsReply.length + overdueInvoices.length + staleLeads.length} položek`, html });
+  const sent = await sendEmail({ to: adminEmail, subject: `AerisQ denní přehled — ${needsReply.length + overdueInvoices.length + staleLeads.length + staleWeeklyUpdates.length} položek`, html });
   res.status(200).json({ ok: sent, sent });
 }
 
@@ -381,6 +480,7 @@ module.exports = async (req, res) => {
       if (kind === 'notify-client') return await handleNotifyClient(req, res);
       if (kind === 'set-document-status') return await handleSetDocumentStatus(req, res);
       if (kind === 'audit-log') return await handleAuditLog(req, res);
+      if (kind === 'update-my-profile') return await handleUpdateMyProfile(req, res);
       res.status(405).json({ error: 'method_not_allowed' });
       return;
     } catch (e) {

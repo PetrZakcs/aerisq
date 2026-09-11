@@ -870,6 +870,31 @@
       </div>
     </sc-if>
 
+    <sc-if value="{{ isMyAccountTab }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:24px;max-width:480px">
+        <div style="border:1px solid rgba(255,255,255,.1);border-radius:6px;background:#0a0a0a;padding:24px">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399;letter-spacing:.04em;margin-bottom:14px">// KONTAKT</div>
+          <div style="color:#71717a;font-size:12px;font-family:'JetBrains Mono',monospace;margin-bottom:14px">{{ myEmail }}</div>
+          <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:14px">
+            <input placeholder="Jméno a příjmení" value="{{ accountNameValue }}" onChange="{{ onAccountNameChange }}" style="{{ inputStyle }}" />
+            <input placeholder="Telefon (nepovinné)" value="{{ accountPhoneValue }}" onChange="{{ onAccountPhoneChange }}" style="{{ inputStyle }}" />
+          </div>
+          <button onClick="{{ onSaveMyProfile }}" disabled="{{ accountSaveBusy }}" style="{{ primaryBtnStyle }}">Uložit</button>
+        </div>
+        <div style="border:1px solid rgba(255,255,255,.1);border-radius:6px;background:#0a0a0a;padding:24px">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399;letter-spacing:.04em;margin-bottom:14px">// ZMĚNA HESLA</div>
+          <input type="password" placeholder="Nové heslo (min. 8 znaků)" value="{{ newPasswordDraft }}" onChange="{{ onNewPasswordChange }}" style="{{ inputStyle }};width:100%;box-sizing:border-box;margin-bottom:14px" />
+          <button onClick="{{ onChangeMyPassword }}" disabled="{{ accountSaveBusy }}" style="{{ primaryBtnStyle }}">Změnit heslo</button>
+        </div>
+        <sc-if value="{{ accountSaved }}" hint-placeholder-val="{{ false }}">
+          <p style="color:#34d399;font-size:13px;font-family:'JetBrains Mono',monospace;margin:0">✓ Uloženo.</p>
+        </sc-if>
+        <sc-if value="{{ accountError }}" hint-placeholder-val="{{ false }}">
+          <p style="color:#f87171;font-size:13px;font-family:'JetBrains Mono',monospace;margin:0">{{ accountError }}</p>
+        </sc-if>
+      </div>
+    </sc-if>
+
     <sc-if value="{{ isStatsTab }}" hint-placeholder-val="{{ false }}">
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:28px">
         <sc-for list="{{ statTiles }}" as="tile" hint-placeholder-count="4">
@@ -1048,6 +1073,30 @@
         </div>
       </div>
 
+      <div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;letter-spacing:.04em;margin-bottom:12px">MŮJ ÚČET</div>
+        <div style="display:flex;flex-direction:column;gap:16px;max-width:420px">
+          <div style="border:1px solid rgba(255,255,255,.1);border-radius:6px;background:#0a0a0a;padding:18px">
+            <div style="color:#71717a;font-size:12px;font-family:'JetBrains Mono',monospace;margin-bottom:12px">{{ myEmail }}</div>
+            <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px">
+              <input placeholder="Jméno a příjmení" value="{{ accountNameValue }}" onChange="{{ onAccountNameChange }}" style="{{ inputStyle }}" />
+              <input placeholder="Telefon (nepovinné)" value="{{ accountPhoneValue }}" onChange="{{ onAccountPhoneChange }}" style="{{ inputStyle }}" />
+            </div>
+            <button onClick="{{ onSaveMyProfile }}" disabled="{{ accountSaveBusy }}" style="{{ primaryBtnStyle }}">Uložit</button>
+          </div>
+          <div style="border:1px solid rgba(255,255,255,.1);border-radius:6px;background:#0a0a0a;padding:18px">
+            <input type="password" placeholder="Nové heslo (min. 8 znaků)" value="{{ newPasswordDraft }}" onChange="{{ onNewPasswordChange }}" style="{{ inputStyle }};width:100%;box-sizing:border-box;margin-bottom:12px" />
+            <button onClick="{{ onChangeMyPassword }}" disabled="{{ accountSaveBusy }}" style="{{ primaryBtnStyle }}">Změnit heslo</button>
+          </div>
+          <sc-if value="{{ accountSaved }}" hint-placeholder-val="{{ false }}">
+            <p style="color:#34d399;font-size:13px;font-family:'JetBrains Mono',monospace;margin:0">✓ Uloženo.</p>
+          </sc-if>
+          <sc-if value="{{ accountError }}" hint-placeholder-val="{{ false }}">
+            <p style="color:#f87171;font-size:13px;font-family:'JetBrains Mono',monospace;margin:0">{{ accountError }}</p>
+          </sc-if>
+        </div>
+      </div>
+
     </div>
   </sc-if>
 </sc-if>
@@ -1149,6 +1198,8 @@ class Component extends DCLogic {
     myRole: null, myTeamMemberId: null,
     repRewards: [],
     auditLog: [],
+    accountNameDraft: undefined, accountPhoneDraft: undefined, newPasswordDraft: '',
+    accountSaveBusy: false, accountError: '', accountSaved: false,
     newSalesLeadName: '', newSalesLeadEmail: '', newSalesLeadCompany: '',
     newSalesClientName: '', newSalesClientCompany: '', newSalesClientEmail: '',
     newRewardDraftsByRep: {},
@@ -1286,6 +1337,59 @@ class Component extends DCLogic {
     } catch (e) {
       console.error('[admin] notifyClient failed', e);
     }
+  };
+
+  // "Můj účet" — every staff role (including sales, which has no tab bar) can edit their own
+  // display name/phone and change their own password. Name/phone go through
+  // /api/portal-document-url?kind=update-my-profile (server-enforced: only ever writes the
+  // caller's own row, only those two columns — see that handler). Password change calls Supabase
+  // Auth directly with the caller's own token; Supabase itself only ever lets a token holder
+  // change *their own* password this way, so no server proxy is needed for that part.
+  setAccountName = (e) => this.setState({ accountNameDraft: e.target.value, accountSaved: false });
+  setAccountPhone = (e) => this.setState({ accountPhoneDraft: e.target.value, accountSaved: false });
+  setNewPasswordDraft = (e) => this.setState({ newPasswordDraft: e.target.value, accountSaved: false, accountError: '' });
+
+  saveMyProfile = async () => {
+    const s = this.state;
+    const me = s.teamMembers.find(t => t.id === s.myTeamMemberId);
+    const name = s.accountNameDraft !== undefined ? s.accountNameDraft : (me?.full_name || '');
+    const phone = s.accountPhoneDraft !== undefined ? s.accountPhoneDraft : (me?.phone || '');
+    this.setState({ accountSaveBusy: true, accountError: '' });
+    try {
+      const session = await this.ensureFreshSession();
+      const res = await fetch('/api/portal-document-url?kind=update-my-profile', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session?.access_token || ''}` },
+        body: JSON.stringify({ name, phone })
+      });
+      if (res.ok) { this.setState({ accountSaved: true }); this.loadAll(this.state.session); }
+      else this.setState({ accountError: 'Uložení se nezdařilo, zkuste to prosím znovu.' });
+    } catch (e) {
+      this.setState({ accountError: 'Chyba připojení.' });
+    }
+    this.setState({ accountSaveBusy: false });
+  };
+
+  changeMyPassword = async () => {
+    if (this.state.newPasswordDraft.length < 8) {
+      this.setState({ accountError: 'Nové heslo musí mít alespoň 8 znaků.' });
+      return;
+    }
+    this.setState({ accountSaveBusy: true, accountError: '' });
+    try {
+      const session = await this.ensureFreshSession();
+      const res = await fetch(`${SUPABASE_URL}/auth/v1/user`, {
+        method: 'PUT',
+        headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${session?.access_token || ''}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password: this.state.newPasswordDraft })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok) this.setState({ newPasswordDraft: '', accountSaved: true });
+      else this.setState({ accountError: data.msg || data.message || 'Změna hesla se nezdařila.' });
+    } catch (e) {
+      this.setState({ accountError: 'Chyba připojení.' });
+    }
+    this.setState({ accountSaveBusy: false });
   };
 
   // Shared by mutate() and every other place that calls an authenticated endpoint directly
@@ -1910,7 +2014,26 @@ class Component extends DCLogic {
     this.loadAll(this.state.session);
   };
 
-  setTeamMemberFile = (projectId, e) => this.setDraft(projectId, { teamMemberFile: e.target.files[0] || null });
+  // Client-side check is just a fast, friendly error message — the real enforcement is the
+  // team-photos bucket's own file_size_limit/allowed_mime_types config (see SETUP.md), which
+  // Supabase Storage enforces server-side regardless of what this check does or doesn't catch.
+  setTeamMemberFile = (projectId, e) => {
+    const file = e.target.files[0] || null;
+    if (file) {
+      const allowed = ['image/png', 'image/jpeg', 'image/webp', 'image/gif'];
+      if (!allowed.includes(file.type)) {
+        this.setState({ mutationError: 'Fotka musí být PNG, JPEG, WebP nebo GIF.' });
+        e.target.value = '';
+        return;
+      }
+      if (file.size > 3 * 1024 * 1024) {
+        this.setState({ mutationError: 'Fotka je moc velká — limit je 3 MB.' });
+        e.target.value = '';
+        return;
+      }
+    }
+    this.setDraft(projectId, { teamMemberFile: file });
+  };
 
   // team-photos is a public bucket (see SETUP.md) — just name+photo+role, nothing sensitive, so
   // unlike uploadDocument above this never needs a signed URL: the public object path is stored
@@ -1937,12 +2060,13 @@ class Component extends DCLogic {
       photoPath = path;
     }
     const ok = await this.mutate('POST', '/rest/v1/project_team', { project_id: projectId, name: draft.teamMemberName.trim(), role_label: draft.teamMemberRole.trim(), photo_path: photoPath, sort_order: (this.state.projectTeamByProject[projectId] || []).length });
-    if (ok) this.setDraft(projectId, { teamMemberName: '', teamMemberRole: '', teamMemberFile: null });
+    if (ok) { this.setDraft(projectId, { teamMemberName: '', teamMemberRole: '', teamMemberFile: null }); this.logAudit('add_team_member', 'project_team', null, { projectId, name: draft.teamMemberName.trim() }); }
     this.loadAll(this.state.session);
   };
 
   deleteProjectTeamMember = async (id) => {
-    await this.mutate('DELETE', `/rest/v1/project_team?id=eq.${id}`);
+    const ok = await this.mutate('DELETE', `/rest/v1/project_team?id=eq.${id}`);
+    if (ok) this.logAudit('delete_team_member', 'project_team', id);
     this.loadAll(this.state.session);
   };
 
@@ -1958,12 +2082,13 @@ class Component extends DCLogic {
       client_todo: draft.weekClientTodo.trim() || null, internal_todo: draft.weekInternalTodo.trim() || null,
       created_by: this.state.myTeamMemberId
     });
-    if (ok) { this.setDraft(projectId, { weekStart: '', weekSummary: '', weekClientTodo: '', weekInternalTodo: '' }); this.notifyClient(projectId, 'weekly_update'); }
+    if (ok) { this.setDraft(projectId, { weekStart: '', weekSummary: '', weekClientTodo: '', weekInternalTodo: '' }); this.notifyClient(projectId, 'weekly_update'); this.logAudit('add_weekly_update', 'weekly_updates', null, { projectId, weekStart: draft.weekStart }); }
     this.loadAll(this.state.session);
   };
 
   deleteWeeklyUpdate = async (id) => {
-    await this.mutate('DELETE', `/rest/v1/weekly_updates?id=eq.${id}`);
+    const ok = await this.mutate('DELETE', `/rest/v1/weekly_updates?id=eq.${id}`);
+    if (ok) this.logAudit('delete_weekly_update', 'weekly_updates', id);
     this.loadAll(this.state.session);
   };
 
@@ -2066,7 +2191,8 @@ class Component extends DCLogic {
       { key: 'sales_team', label: 'Obchodníci' },
       { key: 'site_content', label: 'Website CMS' },
       { key: 'users', label: 'Team & Permissions' },
-      { key: 'audit_log', label: 'Audit log' }
+      { key: 'audit_log', label: 'Audit log' },
+      { key: 'my_account', label: 'Můj účet' }
     ];
     const salesReps = s.teamMembers.filter(t => t.role === 'sales');
     // Used by the "Přidělený obchodník" <select> on leads/clients — "—" (unassigned) plus one
@@ -2261,7 +2387,9 @@ class Component extends DCLogic {
     const AUDIT_ACTION_LABELS = {
       delete_lead: 'Smazal poptávku', delete_application: 'Smazal přihlášku', delete_client: 'Smazal klienta',
       delete_project: 'Smazal projekt', add_invoice: 'Přidal fakturu', delete_invoice: 'Smazal fakturu',
-      delete_milestone: 'Smazal milník', delete_document: 'Smazal dokument', set_document_status: 'Nastavil stav dokumentu'
+      delete_milestone: 'Smazal milník', delete_document: 'Smazal dokument', set_document_status: 'Nastavil stav dokumentu',
+      add_team_member: 'Přidal člena týmu', delete_team_member: 'Odebral člena týmu',
+      add_weekly_update: 'Přidal týdenní update', delete_weekly_update: 'Smazal týdenní update'
     };
     const auditLogRows = s.auditLog.map(entry => ({
       ...entry,
@@ -2364,6 +2492,12 @@ class Component extends DCLogic {
       if (missing.length) newUserMissingFieldsHint = `Tlačítko se odemkne, jakmile vyplníte: ${missing.join(', ')}.`;
     }
 
+    // "Můj účet" — same draft-with-fallback pattern as client/lead notes elsewhere: shows the
+    // freshly typed value while editing, falls back to the saved row otherwise.
+    const me = s.teamMembers.find(t => t.id === s.myTeamMemberId);
+    const accountNameValue = s.accountNameDraft !== undefined ? s.accountNameDraft : (me?.full_name || '');
+    const accountPhoneValue = s.accountPhoneDraft !== undefined ? s.accountPhoneDraft : (me?.phone || '');
+
     return {
       isLoggedOut: !s.session,
       isLoggedIn: !!s.session,
@@ -2386,6 +2520,14 @@ class Component extends DCLogic {
       isCmsTab: s.activeTab === 'site_content',
       isUsersTab: s.activeTab === 'users',
       isAuditLogTab: s.activeTab === 'audit_log', auditLogRows, hasNoAuditLog: auditLogRows.length === 0,
+      isMyAccountTab: s.activeTab === 'my_account',
+      myEmail: s.session?.email || '',
+      accountNameValue, onAccountNameChange: this.setAccountName,
+      accountPhoneValue, onAccountPhoneChange: this.setAccountPhone,
+      onSaveMyProfile: this.saveMyProfile,
+      newPasswordDraft: s.newPasswordDraft, onNewPasswordChange: this.setNewPasswordDraft,
+      onChangeMyPassword: this.changeMyPassword,
+      accountSaveBusy: s.accountSaveBusy, accountError: s.accountError, accountSaved: s.accountSaved,
       statTiles, phaseBreakdown, invoiceBreakdown,
       heroTitleEn: s.heroTitleEn, setHeroTitleEn: this.setHeroTitleEn,
       heroSubEn: s.heroSubEn, setHeroSubEn: this.setHeroSubEn,

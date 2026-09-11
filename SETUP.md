@@ -1,5 +1,44 @@
 # Setup checklist — po dnešních změnách
 
+## 🆕 12. 9. 2026 (3) — trvalé přihlášení klienta, "Můj účet" pro všechny role, bohatší e-maily
+
+**Klient se už nemusí pokaždé přihlašovat přes nový odkaz z mailu.** Portál dřív ukládal jen
+`access_token` (platnost ~1 hodina) — po vypršení nezbylo než čekat na další magic link. Teď se
+ukládá i `refresh_token` a session se automaticky obnovuje na pozadí (stejný mechanismus, co dnes
+používá admin.html) — přihlášení tak vydrží, dokud se klient sám neodhlásí.
+
+**"Můj účet"** — nová sekce pro úplně všechny role:
+- Staff (admin/editor/viewer/obchodník): jméno, telefon, změna hesla — nová záložka "Můj účet" v
+  plném adminu, kompaktní verze i v úzkém pohledu pro obchodníky.
+- Klient: jméno, telefon (bez hesla — přihlášení je pořád jen přes magic link) — tlačítko "Můj
+  účet" v horní liště portálu.
+
+Jméno/telefon jde přes nový `POST /api/portal-document-url?kind=update-my-profile` — píše
+výhradně do **vlastního** řádku volajícího a jen do těch dvou sloupců (nikdy `role`, `email` atd.),
+ať je to staff nebo klient. Změna hesla jde přímo na Supabase Auth (`PUT /auth/v1/user` s vlastním
+tokenem) — Supabase sám zaručuje, že tímhle způsobem lze měnit jen svoje vlastní heslo.
+
+**Bohatší e-maily** — notifikace o zprávě/faktuře/dokumentu/milníku/týdenním update teď v těle
+mailu obsahují skutečný obsah (text zprávy, částku faktury, shrnutí týdne...), ne jen obecné "něco
+se změnilo". Denní přehled navíc hlásí i projekty, kde týdenní update chybí 7+ dní.
+
+**Audit log** teď zaznamenává i přidání/odebrání člověka z týmu projektu a založení/smazání
+týdenního update (dřív jen mazání leadů/klientů/projektů/faktur/dokumentů).
+
+**Ochrana nahrávání fotek** — bucket `team-photos` má teď server-side limit (3 MB, jen obrázkové
+formáty) vynucený přímo Supabase Storage, ne jen našim kódem v prohlížeči (ten se dá obejít).
+
+### Supabase SQL Editor — spustit jednorázově
+
+alter table team_members add column if not exists phone text;
+alter table clients add column if not exists phone text;
+
+update storage.buckets set file_size_limit = 3145728, allowed_mime_types = array['image/png','image/jpeg','image/webp','image/gif']
+  where id = 'team-photos';
+
+Žádné nové RLS politiky nejsou potřeba — `phone` spadá pod existující `select *`-styl politiky
+(self_read_team_members, client_read_own_self), zápis jde vždy přes výše popsaný endpoint.
+
 ## 🆕 12. 9. 2026 (1) — KRITICKÉ: opravena díra umožňující cizímu účtu založit si admin přístup
 
 Při dnešní kontrole práv jsem našel vážnou chybu: **`api/admin-create-user.js` a
