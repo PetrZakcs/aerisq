@@ -26,7 +26,7 @@ module.exports = async (req, res) => {
     const fullName = String(body.fullName || '').trim();
     const email = String(body.email || '').trim();
     const password = String(body.password || '');
-    const role = ['admin', 'editor', 'viewer'].includes(body.role) ? body.role : 'admin';
+    const role = ['admin', 'editor', 'viewer', 'sales'].includes(body.role) ? body.role : 'admin';
 
     if (!fullName || !/^\S+@\S+\.\S+$/.test(email) || password.length < 8) {
       res.status(400).json({ error: 'invalid_input', message: 'Full name, valid email, and a password of at least 8 characters are required.' });

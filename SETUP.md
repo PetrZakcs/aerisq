@@ -1,5 +1,140 @@
 # Setup checklist — po dnešních změnách
 
+## 🆕 11. 9. 2026 (3) — role „Obchodník" v adminu (vlastní leady/klienti/odměny)
+
+Nová role `sales` v Team & Permissions. Kdo se pod ní přihlásí, uvidí místo plného adminu jen svoje
+leady, svoje klienty (s možností přidat vlastní) a svoje odměny — žádné jiné záložky. Admin/editor
+navíc dostávají novou záložku **Obchodníci** (přiřazování, zápis odměn, přehled po jednotlivci i
+souhrnně). Kód je hotový a nasazený, ale **bez SQL kroku níže role `sales` nefunguje bezpečně** —
+bez přepsaných RLS politik by obchodník sice v UI viděl jen svoje, ale přes syrové REST volání se
+stejným tokenem by pořád dosáhl na data všech klientů.
+
+### Supabase SQL Editor — spustit jednorázově
+
+**Důležité:** psal jsem jen politiky, které jsem sám v téhle session zaváděl (seznam níže). Pokud
+existují další `staff_full_access_*`-styl politiky mimo tenhle seznam (typicky na `blog_posts`,
+`case_studies`, `job_roles`, nebo existující politika na `team_members`, kterou jsem nepsal já),
+potřebují stejný upgrade na `role in ('admin','editor')` — zkontrolujte prosím ověřovacím dotazem
+na konci a případné další mi pošlete, doplním.
+
+```sql
+-- === Nové sloupce a tabulka ===
+alter table audit_requests add column if not exists assigned_to uuid references team_members(id);
+alter table clients add column if not exists assigned_to uuid references team_members(id);
+
+create table if not exists rep_rewards (
+  id uuid primary key default gen_random_uuid(),
+  created_at timestamptz not null default now(),
+  team_member_id uuid not null references team_members(id) on delete cascade,
+  amount numeric not null,
+  currency text not null default 'CZK',
+  note text
+);
+alter table rep_rewards enable row level security;
+
+-- === team_members: obchodník musí vidět aspoň svůj vlastní řádek (jinak nejde poznat, kdo je
+-- přihlášený — viz loadAll v admin.html) ===
+drop policy if exists self_read_team_members on team_members;
+create policy self_read_team_members on team_members for select
+  using (id = auth.uid());
+
+-- === Zpřísnění existujících staff_full_access_* politik na admin/editor (ne libovolný
+-- team_members řádek) — bezpečné spustit i opakovaně ===
+drop policy if exists staff_full_access_audit_requests on audit_requests;
+create policy staff_full_access_audit_requests on audit_requests for all
+  using (exists (select 1 from team_members where id = auth.uid() and role in ('admin','editor')))
+  with check (exists (select 1 from team_members where id = auth.uid() and role in ('admin','editor')));
+
+drop policy if exists staff_full_access_applications on applications;
+create policy staff_full_access_applications on applications for all
+  using (exists (select 1 from team_members where id = auth.uid() and role in ('admin','editor')))
+  with check (exists (select 1 from team_members where id = auth.uid() and role in ('admin','editor')));
+
+drop policy if exists staff_full_access_newsletter_subscribers on newsletter_subscribers;
+create policy staff_full_access_newsletter_subscribers on newsletter_subscribers for all
+  using (exists (select 1 from team_members where id = auth.uid() and role in ('admin','editor')))
+  with check (exists (select 1 from team_members where id = auth.uid() and role in ('admin','editor')));
+
+drop policy if exists staff_full_access_bookings on bookings;
+create policy staff_full_access_bookings on bookings for all
+  using (exists (select 1 from team_members where id = auth.uid() and role in ('admin','editor')))
+  with check (exists (select 1 from team_members where id = auth.uid() and role in ('admin','editor')));
+
+drop policy if exists staff_full_access_clients on clients;
+create policy staff_full_access_clients on clients for all
+  using (exists (select 1 from team_members where id = auth.uid() and role in ('admin','editor')))
+  with check (exists (select 1 from team_members where id = auth.uid() and role in ('admin','editor')));
+
+drop policy if exists staff_full_access_projects on projects;
+create policy staff_full_access_projects on projects for all
+  using (exists (select 1 from team_members where id = auth.uid() and role in ('admin','editor')))
+  with check (exists (select 1 from team_members where id = auth.uid() and role in ('admin','editor')));
+
+drop policy if exists staff_full_access_milestones on milestones;
+create policy staff_full_access_milestones on milestones for all
+  using (exists (select 1 from team_members where id = auth.uid() and role in ('admin','editor')))
+  with check (exists (select 1 from team_members where id = auth.uid() and role in ('admin','editor')));
+
+drop policy if exists staff_full_access_invoices on invoices;
+create policy staff_full_access_invoices on invoices for all
+  using (exists (select 1 from team_members where id = auth.uid() and role in ('admin','editor')))
+  with check (exists (select 1 from team_members where id = auth.uid() and role in ('admin','editor')));
+
+drop policy if exists staff_full_access_documents on documents;
+create policy staff_full_access_documents on documents for all
+  using (exists (select 1 from team_members where id = auth.uid() and role in ('admin','editor')))
+  with check (exists (select 1 from team_members where id = auth.uid() and role in ('admin','editor')));
+
+drop policy if exists staff_full_access_messages on messages;
+create policy staff_full_access_messages on messages for all
+  using (exists (select 1 from team_members where id = auth.uid() and role in ('admin','editor')))
+  with check (exists (select 1 from team_members where id = auth.uid() and role in ('admin','editor')));
+
+drop policy if exists staff_full_access_site_settings on site_settings;
+create policy staff_full_access_site_settings on site_settings for all
+  using (exists (select 1 from team_members where id = auth.uid() and role in ('admin','editor')))
+  with check (exists (select 1 from team_members where id = auth.uid() and role in ('admin','editor')));
+
+drop policy if exists staff_full_access_rep_rewards on rep_rewards;
+create policy staff_full_access_rep_rewards on rep_rewards for all
+  using (exists (select 1 from team_members where id = auth.uid() and role in ('admin','editor')))
+  with check (exists (select 1 from team_members where id = auth.uid() and role in ('admin','editor')));
+
+-- === Nové, řádkově omezené politiky pro roli sales ===
+drop policy if exists sales_own_leads on audit_requests;
+create policy sales_own_leads on audit_requests for all
+  using (assigned_to = auth.uid() and exists (select 1 from team_members where id = auth.uid() and role = 'sales'))
+  with check (assigned_to = auth.uid() and exists (select 1 from team_members where id = auth.uid() and role = 'sales'));
+
+drop policy if exists sales_own_clients on clients;
+create policy sales_own_clients on clients for all
+  using (assigned_to = auth.uid() and exists (select 1 from team_members where id = auth.uid() and role = 'sales'))
+  with check (assigned_to = auth.uid() and exists (select 1 from team_members where id = auth.uid() and role = 'sales'));
+
+drop policy if exists sales_own_rewards on rep_rewards;
+create policy sales_own_rewards on rep_rewards for select
+  using (team_member_id = auth.uid());
+-- rep_rewards insert/update/delete zůstává jen pro admin/editor (staff_full_access_rep_rewards výše)
+-- — obchodník si nemůže sám zapsat vlastní odměnu.
+```
+
+### Ověření
+
+```sql
+select tablename, policyname from pg_policies
+where policyname like 'staff_full_access_%' or policyname like 'sales_%' or policyname like 'self_read_%'
+order by tablename, policyname;
+```
+
+Zkontrolujte, že tenhle výpis sedí s tím, co je výše, a že žádná jiná `staff_full_access_*`-styl
+politika (na tabulce, kterou jsem výše nezmínil) nezůstala se starou, širší podmínkou.
+
+**Manuální test:** založte testovacího `team_members` s `role='sales'` (Team & Permissions →
+vytvořit uživatele → role „Obchodník"), přihlaste se jako on → mělo by se objevit jen „Moje leady /
+Moji klienti / Moje odměny", žádný tab bar. Přidejte si vlastní testovací lead — měl by se rovnou
+objevit s vaším jménem jako obchodníkem. Jako admin pak ověřte, že se stejný lead objeví v
+Leads i v novém výběru „Obchodník" u záložky Obchodníci.
+
 ## 🆕 11. 9. 2026 (2) — živá data v portálu: Fakturoid (faktury) a monday.com (pokrok)
 
 Portál teď umí zobrazit klientovi živé faktury z Fakturoidu a živý pokrok z monday.com — kód je

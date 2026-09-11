@@ -70,6 +70,10 @@
     </div>
   </sc-if>
 
+  <!-- Sales reps get a narrow, purpose-built view below instead of the full staff admin — see
+       isSalesRole/isStaffRole in renderVals. This whole tab bar + content block never renders for
+       them; RLS (see SETUP.md) is the actual security boundary, this is just the matching UI. -->
+  <sc-if value="{{ isStaffRole }}" hint-placeholder-val="{{ true }}">
   <div style="display:flex;border-bottom:1px solid rgba(255,255,255,.08);padding:0 clamp(20px,4vw,40px);overflow-x:auto">
     <sc-for list="{{ tabs }}" as="tab" hint-placeholder-count="4">
       <button onClick="{{ tab.onClick }}" style="{{ tab.style }}">{{ tab.label }}</button>
@@ -141,6 +145,12 @@
                       <option value="qualified">✅ Kvalifikováno</option>
                       <option value="resolved">🏁 Vyřešeno</option>
                       <option value="not_interested">❌ Nezájem</option>
+                    </select>
+                    <label style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399;margin-left:12px">OBCHODNÍK:</label>
+                    <select value="{{ lead.assignedToDraft }}" onChange="{{ lead.onAssignedToChange }}" style="{{ smallSelectStyle }}">
+                      <sc-for list="{{ lead.salesRepOptions }}" as="rep" hint-placeholder-count="2">
+                        <option value="{{ rep.id }}">{{ rep.name }}</option>
+                      </sc-for>
                     </select>
                     <button onClick="{{ lead.onDelete }}" style="margin-left:auto;background:transparent;border:1px solid rgba(248,113,113,.3);color:#f87171;border-radius:4px;padding:6px 12px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer">Smazat poptávku</button>
                   </div>
@@ -302,6 +312,12 @@
                 <label style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#52525b;white-space:nowrap">Fakturoid subject ID</label>
                 <input placeholder="např. 16" value="{{ client.fakturoidSubjectIdDraft }}" onChange="{{ client.onFakturoidIdChange }}" style="{{ smallSelectStyle }};width:90px" />
                 <button onClick="{{ client.onSaveFakturoidId }}" style="background:transparent;border:1px solid rgba(255,255,255,.14);color:#71717a;border-radius:4px;padding:6px 12px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer">Uložit</button>
+                <label style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#52525b;white-space:nowrap;margin-left:12px">Obchodník</label>
+                <select value="{{ client.assignedToDraft }}" onChange="{{ client.onAssignedToChange }}" style="{{ smallSelectStyle }}">
+                  <sc-for list="{{ client.salesRepOptions }}" as="rep" hint-placeholder-count="2">
+                    <option value="{{ rep.id }}">{{ rep.name }}</option>
+                  </sc-for>
+                </select>
               </div>
             </div>
 
@@ -677,6 +693,7 @@
             <option value="admin">Super Admin (Plný přístup)</option>
             <option value="editor">Editor (Správa obsahu & Leads)</option>
             <option value="viewer">Viewer (Pouze čtení)</option>
+            <option value="sales">Obchodník (jen vlastní leady/klienti)</option>
           </select>
         </div>
         <button onClick="{{ createUserAccount }}" disabled="{{ newUserCannotSubmit }}" style="{{ primaryBtnStyle }}">{{ newUserBtnLabel }}</button>
@@ -698,6 +715,7 @@
                 <option value="admin">Super Admin</option>
                 <option value="editor">Editor</option>
                 <option value="viewer">Viewer</option>
+                <option value="sales">Obchodník</option>
               </select>
               <button onClick="{{ member.onDelete }}" style="background:transparent;border:1px solid rgba(255,255,255,.14);color:#71717a;border-radius:4px;padding:6px 12px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer">Smazat</button>
             </div>
@@ -739,7 +757,144 @@
       </div>
     </sc-if>
 
+    <sc-if value="{{ isSalesTeamTab }}" hint-placeholder-val="{{ false }}">
+      <div style="border:1px solid rgba(255,255,255,.1);border-radius:6px;background:#0a0a0a;padding:20px;margin-bottom:24px">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;letter-spacing:.04em;margin-bottom:8px">CELKEM VYPLACENO (VŠICHNI OBCHODNÍCI)</div>
+        <div style="font-size:26px;font-weight:800;color:#fafafa">{{ repRewardsGrandTotal }}</div>
+      </div>
+
+      <sc-if value="{{ hasNoSalesReps }}" hint-placeholder-val="{{ false }}">
+        <div style="border:1px solid rgba(255,255,255,.1);border-radius:8px;background:#0a0a0a;padding:40px;text-align:center;color:#71717a">
+          Zatím žádný člen týmu s rolí „sales" — založte ho v Team &amp; Permissions.
+        </div>
+      </sc-if>
+
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <sc-for list="{{ salesRepCards }}" as="rep" hint-placeholder-count="2">
+          <div style="border:1px solid rgba(255,255,255,.1);border-radius:6px;background:#0a0a0a;padding:22px">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:14px">
+              <div>
+                <div style="font-size:15px;font-weight:700;color:#fafafa">{{ rep.full_name }}</div>
+                <div style="color:#71717a;font-size:12px;font-family:'JetBrains Mono',monospace">{{ rep.email }}</div>
+              </div>
+              <div style="display:flex;gap:16px;font-family:'JetBrains Mono',monospace;font-size:12px;color:#a1a1aa">
+                <span>{{ rep.leadCount }} leadů</span>
+                <span>{{ rep.clientCount }} klientů</span>
+                <span style="color:#34d399">{{ rep.rewardsTotal }}</span>
+              </div>
+            </div>
+
+            <div style="border-top:1px solid rgba(255,255,255,.08);padding-top:14px">
+              <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#52525b;letter-spacing:.04em;margin-bottom:8px">ODMĚNY</div>
+              <sc-if value="{{ rep.hasNoRewards }}" hint-placeholder-val="{{ false }}">
+                <p style="color:#52525b;font-size:13px;margin:0 0 8px">Zatím žádné odměny.</p>
+              </sc-if>
+              <sc-for list="{{ rep.rewards }}" as="rw" hint-placeholder-count="1">
+                <div style="display:flex;justify-content:space-between;padding:6px 0;font-size:13px;color:#a1a1aa">
+                  <span>{{ rw.note }}</span>
+                  <span style="font-family:'JetBrains Mono',monospace;color:#71717a">{{ rw.amount }} {{ rw.currency }} · {{ rw.created_at }}</span>
+                </div>
+              </sc-for>
+              <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+                <input placeholder="Částka" value="{{ rep.newRewardAmount }}" onChange="{{ rep.onRewardAmountChange }}" style="{{ inputStyle }};width:100px" />
+                <select value="{{ rep.newRewardCurrency }}" onChange="{{ rep.onRewardCurrencyChange }}" style="{{ inputStyle }}">
+                  <option value="CZK">CZK</option>
+                  <option value="EUR">EUR</option>
+                </select>
+                <input placeholder="Poznámka (za co)" value="{{ rep.newRewardNote }}" onChange="{{ rep.onRewardNoteChange }}" style="{{ inputStyle }};flex:1" />
+                <button onClick="{{ rep.onAddReward }}" style="background:#34d399;color:#000;border:none;border-radius:4px;padding:0 14px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;font-weight:700">+</button>
+              </div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+
   </div>
+</sc-if>
+
+  <!-- Sales rep view — everything below is scoped by RLS (assigned_to = auth.uid()), not by this
+       template; a sales session's auditRequests/clients arrays already only ever contain their
+       own rows (see loadAll + SETUP.md's sales_own_leads/sales_own_clients policies). -->
+  <sc-if value="{{ isSalesRole }}" hint-placeholder-val="{{ false }}">
+    <div style="max-width:900px;margin:0 auto;padding:32px clamp(20px,4vw,40px) 80px;display:flex;flex-direction:column;gap:32px">
+
+      <div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;letter-spacing:.04em;margin-bottom:12px">MOJE LEADY ({{ auditRequests.length }})</div>
+        <div style="border:1px solid rgba(255,255,255,.1);border-radius:6px;background:#0a0a0a;padding:18px;margin-bottom:14px">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:12px">
+            <input placeholder="Jméno" value="{{ newSalesLeadName }}" onChange="{{ setNewSalesLeadName }}" style="{{ inputStyle }}" />
+            <input placeholder="E-mail" value="{{ newSalesLeadEmail }}" onChange="{{ setNewSalesLeadEmail }}" style="{{ inputStyle }}" />
+            <input placeholder="Firma" value="{{ newSalesLeadCompany }}" onChange="{{ setNewSalesLeadCompany }}" style="{{ inputStyle }}" />
+          </div>
+          <button onClick="{{ createSalesLead }}" disabled="{{ newSalesLeadCannotSubmit }}" style="{{ primaryBtnStyle }}">+ Přidat lead</button>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <sc-for list="{{ auditRequests }}" as="lead" hint-placeholder-count="2">
+            <div style="border:1px solid rgba(255,255,255,.1);border-radius:6px;background:#0a0a0a;padding:16px 18px">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px">
+                <div>
+                  <strong style="color:#fafafa;font-size:14px">{{ lead.name }}</strong>
+                  <div style="color:#71717a;font-size:12px;font-family:'JetBrains Mono',monospace">{{ lead.email }} · {{ lead.company }}</div>
+                </div>
+                <span style="{{ lead.statusBadgeStyle }}">{{ lead.statusBadgeLabel }}</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px">
+                <select value="{{ lead.status }}" onChange="{{ lead.onStatusChange }}" style="{{ smallSelectStyle }}">
+                  <option value="new">🆕 Nová</option>
+                  <option value="contacted">📞 Kontaktováno</option>
+                  <option value="qualified">✅ Kvalifikováno</option>
+                  <option value="resolved">🏁 Vyřešeno</option>
+                  <option value="not_interested">❌ Nezájem</option>
+                </select>
+                <button onClick="{{ lead.onDelete }}" style="margin-left:auto;background:transparent;border:1px solid rgba(248,113,113,.3);color:#f87171;border-radius:4px;padding:6px 12px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer">Smazat</button>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;letter-spacing:.04em;margin-bottom:12px">MOJI KLIENTI ({{ myClients.length }})</div>
+        <div style="border:1px solid rgba(255,255,255,.1);border-radius:6px;background:#0a0a0a;padding:18px;margin-bottom:14px">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:12px">
+            <input placeholder="Jméno" value="{{ newSalesClientName }}" onChange="{{ setNewSalesClientName }}" style="{{ inputStyle }}" />
+            <input placeholder="Firma" value="{{ newSalesClientCompany }}" onChange="{{ setNewSalesClientCompany }}" style="{{ inputStyle }}" />
+            <input placeholder="E-mail" value="{{ newSalesClientEmail }}" onChange="{{ setNewSalesClientEmail }}" style="{{ inputStyle }}" />
+          </div>
+          <button onClick="{{ createSalesClient }}" disabled="{{ newSalesClientCannotSubmit }}" style="{{ primaryBtnStyle }}">+ Přidat klienta</button>
+        </div>
+        <div style="border:1px solid rgba(255,255,255,.1);border-radius:6px;overflow:hidden">
+          <sc-for list="{{ myClients }}" as="mc" hint-placeholder-count="2">
+            <div style="padding:14px 18px;border-bottom:1px solid rgba(255,255,255,.06);background:#0a0a0a;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+              <div>
+                <strong style="color:#fafafa;font-size:14px">{{ mc.name }}</strong>
+                <div style="color:#71717a;font-size:12px;font-family:'JetBrains Mono',monospace">{{ mc.company }} · {{ mc.email }}</div>
+              </div>
+              <span style="{{ mc.statusBadgeStyle }}">{{ mc.statusBadgeLabel }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;letter-spacing:.04em;margin-bottom:12px">MOJE ODMĚNY</div>
+        <div style="border:1px solid rgba(255,255,255,.1);border-radius:6px;background:#0a0a0a;padding:20px">
+          <div style="font-size:26px;font-weight:800;color:#34d399;margin-bottom:14px">{{ myRewardsTotal }}</div>
+          <sc-if value="{{ hasNoMyRewards }}" hint-placeholder-val="{{ false }}">
+            <p style="color:#52525b;font-size:13px;margin:0">Zatím žádné odměny.</p>
+          </sc-if>
+          <sc-for list="{{ myRewards }}" as="rw" hint-placeholder-count="2">
+            <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:13px">
+              <span style="color:#d4d4d8">{{ rw.note }}</span>
+              <span style="color:#71717a;font-family:'JetBrains Mono',monospace">{{ rw.amount }} {{ rw.currency }} · {{ rw.created_at }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+    </div>
+  </sc-if>
 </sc-if>
 
 </div>
@@ -831,6 +986,15 @@ class Component extends DCLogic {
     newRoleTitle: '', newRoleStack: '', newRoleDesc: '',
 
     teamMembers: [], newUserFullName: '', newUserEmail: '', newUserPassword: '', newUserRole: 'admin', newUserError: '', newUserBusy: false,
+
+    // Which role is logged in — derived after teamMembers loads (see loadAll), not decoded from
+    // the JWT: RLS already restricts what a 'sales' row can even see, so whichever team_members
+    // row matches this session's email is "me", regardless of how many rows came back.
+    myRole: null, myTeamMemberId: null,
+    repRewards: [],
+    newSalesLeadName: '', newSalesLeadEmail: '', newSalesLeadCompany: '',
+    newSalesClientName: '', newSalesClientCompany: '', newSalesClientEmail: '',
+    newRewardDraftsByRep: {},
 
     // Every direct-to-Supabase write in this file used to ignore fetch failures completely —
     // network errors AND HTTP-level ones (a blocked RLS write resolves fine, res.ok is just
@@ -1046,8 +1210,73 @@ class Component extends DCLogic {
     this.loadAll(this.state.session);
   };
 
+  // Which sales rep a lead/client belongs to — admin/editor only (the <select> that calls this
+  // isn't rendered for a sales-role viewer, and RLS's sales_own_* policies wouldn't let a sales
+  // row change assigned_to to anyone but itself anyway).
+  updateLeadAssignment = async (id, repId) => {
+    await this.mutate('PATCH', `/rest/v1/audit_requests?id=eq.${id}`, { assigned_to: repId || null });
+    this.loadAll(this.state.session);
+  };
+  updateClientAssignment = async (id, repId) => {
+    await this.mutate('PATCH', `/rest/v1/clients?id=eq.${id}`, { assigned_to: repId || null });
+    this.loadAll(this.state.session);
+  };
+
+  // A rep logging their own self-sourced lead/client — assigned_to is set to their own id up
+  // front, not left for an admin to pick up later (see plan: "ruční přiřazení, ale rep si může
+  // přidat vlastní"). sales_own_leads/sales_own_clients RLS policies require assigned_to =
+  // auth.uid() on insert anyway, so this couldn't be pointed at anyone else even if it tried.
+  setNewSalesLeadName = (e) => this.setState({ newSalesLeadName: e.target.value });
+  setNewSalesLeadEmail = (e) => this.setState({ newSalesLeadEmail: e.target.value });
+  setNewSalesLeadCompany = (e) => this.setState({ newSalesLeadCompany: e.target.value });
+
+  createSalesLead = async () => {
+    const s = this.state;
+    if (!s.newSalesLeadName.trim()) return;
+    const ok = await this.mutate('POST', '/rest/v1/audit_requests', {
+      name: s.newSalesLeadName, email: s.newSalesLeadEmail, company: s.newSalesLeadCompany,
+      assigned_to: s.myTeamMemberId, status: 'new', lang: 'cs'
+    });
+    if (ok) this.setState({ newSalesLeadName: '', newSalesLeadEmail: '', newSalesLeadCompany: '' });
+    this.loadAll(s.session);
+  };
+
+  setNewSalesClientName = (e) => this.setState({ newSalesClientName: e.target.value });
+  setNewSalesClientEmail = (e) => this.setState({ newSalesClientEmail: e.target.value });
+  setNewSalesClientCompany = (e) => this.setState({ newSalesClientCompany: e.target.value });
+
+  createSalesClient = async () => {
+    const s = this.state;
+    if (!s.newSalesClientName.trim()) return;
+    const ok = await this.mutate('POST', '/rest/v1/clients', {
+      name: s.newSalesClientName, company: s.newSalesClientCompany, email: s.newSalesClientEmail,
+      assigned_to: s.myTeamMemberId
+    });
+    if (ok) this.setState({ newSalesClientName: '', newSalesClientCompany: '', newSalesClientEmail: '' });
+    this.loadAll(s.session);
+  };
+
+  // Rewards ("odměna") are a manually-entered number the admin/editor types in — not a computed
+  // commission. Draft keyed by rep id (getNewProjectDraft/getDraft pattern used throughout).
+  getNewRewardDraft(repId) {
+    return this.state.newRewardDraftsByRep[repId] || { amount: '', currency: 'CZK', note: '' };
+  }
+  setNewRewardDraft(repId, patch) {
+    this.setState(s => ({ newRewardDraftsByRep: { ...s.newRewardDraftsByRep, [repId]: { ...this.getNewRewardDraft(repId), ...patch } } }));
+  }
+
+  createReward = async (repId) => {
+    const draft = this.getNewRewardDraft(repId);
+    if (!draft.amount) return;
+    const ok = await this.mutate('POST', '/rest/v1/rep_rewards', {
+      team_member_id: repId, amount: Number(draft.amount), currency: draft.currency, note: draft.note || null
+    });
+    if (ok) this.setNewRewardDraft(repId, { amount: '', note: '' });
+    this.loadAll(this.state.session);
+  };
+
   loadAll = async (session) => {
-    const [audit, newsletter, apps, bookings, clients, projects, milestones, invoices, docs, msgs, blog, cases, roles, team, settingsRows] = await Promise.all([
+    const [audit, newsletter, apps, bookings, clients, projects, milestones, invoices, docs, msgs, blog, cases, roles, team, settingsRows, rewards] = await Promise.all([
       this.fetchTable('audit_requests', session, '&order=created_at.desc'),
       this.fetchTable('newsletter_subscribers', session, '&order=created_at.desc'),
       this.fetchTable('applications', session, '&order=created_at.desc'),
@@ -1062,8 +1291,13 @@ class Component extends DCLogic {
       this.fetchTable('case_studies', session, '&order=created_at.desc'),
       this.fetchTable('job_roles', session, '&order=created_at.desc'),
       this.fetchTable('team_members', session, '&order=created_at.desc'),
-      this.fetchTable('site_settings', session, '&id=eq.main')
+      this.fetchTable('site_settings', session, '&id=eq.main'),
+      this.fetchTable('rep_rewards', session, '&order=created_at.desc')
     ]);
+    // RLS restricts a 'sales' row to selecting only its own team_members row (self_read_team_members
+    // policy — see SETUP.md), so whichever row's email matches this session is "me", regardless of
+    // how many rows came back (one for sales, all of them for admin/editor).
+    const me = team.find(t => t.email === session.email);
     const milestonesByProject = {};
     milestones.forEach(m => { (milestonesByProject[m.project_id] = milestonesByProject[m.project_id] || []).push(m); });
     const invoicesByProject = {};
@@ -1080,6 +1314,7 @@ class Component extends DCLogic {
       auditRequests: audit, newsletterSubs: newsletter, applications: apps, bookings,
       clients, projects, milestonesByProject, invoicesByProject, documents: docs, messagesByProject,
       blogPosts: blog, caseStudiesList: cases, jobRoles: roles.length > 0 ? roles : this.state.jobRoles, teamMembers: team,
+      repRewards: rewards, myRole: me?.role || null, myTeamMemberId: me?.id || null,
       heroTitleEn: cmsData.heroTitleEn || this.state.heroTitleEn,
       heroSubEn: cmsData.heroSubEn || this.state.heroSubEn,
       heroTitleCs: cmsData.heroTitleCs || this.state.heroTitleCs,
@@ -1500,9 +1735,14 @@ class Component extends DCLogic {
       { key: 'clients', label: 'Clients & Projects' },
       { key: 'documents', label: 'Documents' },
       { key: 'stats', label: 'Stats' },
+      { key: 'sales_team', label: 'Obchodníci' },
       { key: 'site_content', label: 'Website CMS' },
       { key: 'users', label: 'Team & Permissions' }
     ];
+    const salesReps = s.teamMembers.filter(t => t.role === 'sales');
+    // Used by the "Přidělený obchodník" <select> on leads/clients — "—" (unassigned) plus one
+    // option per sales rep.
+    const salesRepSelectOptions = [{ id: '', name: '—' }, ...salesReps.map(r => ({ id: r.id, name: r.full_name }))];
     const tabs = tabDefs.map(td => ({
       label: td.label,
       onClick: () => this.setActiveTab(td.key),
@@ -1541,7 +1781,10 @@ class Component extends DCLogic {
         onDelete: () => this.deleteClient(c.id),
         fakturoidSubjectIdDraft: c.fakturoid_subject_id ?? '',
         onFakturoidIdChange: (e) => this.setClientFakturoidId(c.id, e.target.value),
-        onSaveFakturoidId: () => this.saveClientFakturoidId(c.id)
+        onSaveFakturoidId: () => this.saveClientFakturoidId(c.id),
+        assignedToDraft: c.assigned_to || '',
+        onAssignedToChange: (e) => this.updateClientAssignment(c.id, e.target.value),
+        salesRepOptions: salesRepSelectOptions
       };
     });
     const clientNameById = Object.fromEntries(s.clients.map(c => [c.id, c.name]));
@@ -1651,6 +1894,38 @@ class Component extends DCLogic {
 
     const loginCanSubmit = s.loginEmail.trim().length > 0 && s.loginPassword.length > 0;
 
+    // Sales rep's own reduced view (s.clients/s.auditRequests already RLS-scoped to their own rows
+    // when myRole === 'sales' — see loadAll). Kept minimal on purpose (no invite/archive/delete,
+    // no Fakturoid pairing) per the plan: reps get leads/clients/rewards, nothing else.
+    const myClients = s.clients.map(c => ({
+      ...c,
+      statusBadgeLabel: c.status === 'archived' ? 'Archivováno' : 'Aktivní',
+      statusBadgeStyle: `font-family:'JetBrains Mono',monospace;font-size:10px;padding:2px 8px;border-radius:10px;background:${c.status === 'archived' ? 'rgba(255,255,255,.06)' : 'rgba(52,211,153,.12)'};color:${c.status === 'archived' ? '#71717a' : '#34d399'}`
+    }));
+    const formatMoney = (amount, currency) => `${Number(amount).toLocaleString('cs-CZ')} ${currency}`;
+    const myRewards = s.repRewards.filter(r => r.team_member_id === s.myTeamMemberId).map(r => ({ ...r, note: r.note || '—' }));
+    const myRewardsTotal = formatMoney(myRewards.reduce((sum, r) => sum + Number(r.amount || 0), 0), 'CZK');
+
+    // Admin-only "Obchodníci" tab — same underlying s.clients/s.auditRequests/s.repRewards arrays,
+    // but here (staff role) they hold everyone's rows, so counting/filtering by rep works directly.
+    const salesRepCards = salesReps.map(rep => {
+      const rewards = s.repRewards.filter(r => r.team_member_id === rep.id).map(r => ({ ...r, note: r.note || '—' }));
+      const draft = this.getNewRewardDraft(rep.id);
+      return {
+        ...rep,
+        leadCount: s.auditRequests.filter(a => a.assigned_to === rep.id).length,
+        clientCount: s.clients.filter(c => c.assigned_to === rep.id).length,
+        rewards, hasNoRewards: rewards.length === 0,
+        rewardsTotal: formatMoney(rewards.reduce((sum, r) => sum + Number(r.amount || 0), 0), 'CZK'),
+        newRewardAmount: draft.amount, newRewardCurrency: draft.currency, newRewardNote: draft.note,
+        onRewardAmountChange: (e) => this.setNewRewardDraft(rep.id, { amount: e.target.value }),
+        onRewardCurrencyChange: (e) => this.setNewRewardDraft(rep.id, { currency: e.target.value }),
+        onRewardNoteChange: (e) => this.setNewRewardDraft(rep.id, { note: e.target.value }),
+        onAddReward: () => this.createReward(rep.id)
+      };
+    });
+    const repRewardsGrandTotal = formatMoney(s.repRewards.reduce((sum, r) => sum + Number(r.amount || 0), 0), 'CZK');
+
     return {
       isLoggedOut: !s.session,
       isLoggedIn: !!s.session,
@@ -1663,10 +1938,12 @@ class Component extends DCLogic {
       loginError: s.loginError,
       logout: this.logout,
       mutationError: s.mutationError, dismissMutationError: this.dismissMutationError,
+      isSalesRole: s.myRole === 'sales', isStaffRole: !!s.session && !!s.myRole && s.myRole !== 'sales',
       tabs,
       isLeadsTab: s.activeTab === 'leads', isClientsTab: s.activeTab === 'clients',
       isDocumentsTab: s.activeTab === 'documents',
       isStatsTab: s.activeTab === 'stats',
+      isSalesTeamTab: s.activeTab === 'sales_team',
       isCmsTab: s.activeTab === 'site_content',
       isUsersTab: s.activeTab === 'users',
       statTiles, phaseBreakdown, invoiceBreakdown,
@@ -1716,6 +1993,15 @@ class Component extends DCLogic {
       createJobRole: this.createJobRole, newRoleCannotSubmit: !s.newRoleTitle.trim(),
 
       teamMembers: s.teamMembers.map(m => ({ ...m, onDelete: () => this.deleteTeamMember(m.id), onRoleChange: (e) => this.updateUserRole(m.id, e.target.value) })),
+      myClients,
+      newSalesLeadName: s.newSalesLeadName, newSalesLeadEmail: s.newSalesLeadEmail, newSalesLeadCompany: s.newSalesLeadCompany,
+      setNewSalesLeadName: this.setNewSalesLeadName, setNewSalesLeadEmail: this.setNewSalesLeadEmail, setNewSalesLeadCompany: this.setNewSalesLeadCompany,
+      createSalesLead: this.createSalesLead, newSalesLeadCannotSubmit: !s.newSalesLeadName.trim(),
+      newSalesClientName: s.newSalesClientName, newSalesClientEmail: s.newSalesClientEmail, newSalesClientCompany: s.newSalesClientCompany,
+      setNewSalesClientName: this.setNewSalesClientName, setNewSalesClientEmail: this.setNewSalesClientEmail, setNewSalesClientCompany: this.setNewSalesClientCompany,
+      createSalesClient: this.createSalesClient, newSalesClientCannotSubmit: !s.newSalesClientName.trim(),
+      myRewards, myRewardsTotal, hasNoMyRewards: myRewards.length === 0,
+      salesRepCards, repRewardsGrandTotal, hasNoSalesReps: salesRepCards.length === 0,
       newUserFullName: s.newUserFullName, newUserEmail: s.newUserEmail, newUserPassword: s.newUserPassword, newUserRole: s.newUserRole,
       setNewUserFullName: this.setNewUserFullName, setNewUserEmail: this.setNewUserEmail, setNewUserPassword: this.setNewUserPassword, setNewUserRole: this.setNewUserRole,
       createUserAccount: this.createUserAccount, newUserCannotSubmit: s.newUserBusy || !(s.newUserFullName.trim() && s.newUserEmail.trim() && s.newUserPassword.length >= 8),
@@ -1745,7 +2031,10 @@ class Component extends DCLogic {
             this.setState(st => ({ leadNotesDrafts: { ...st.leadNotesDrafts, [a.id]: val } }));
           },
           onSaveNotes: () => this.updateLeadNotes(a.id, notesValue),
-          onDelete: () => this.deleteLead(a.id)
+          onDelete: () => this.deleteLead(a.id),
+          assignedToDraft: a.assigned_to || '',
+          onAssignedToChange: (e) => this.updateLeadAssignment(a.id, e.target.value),
+          salesRepOptions: salesRepSelectOptions
         };
       }),
       newsletterSubs: s.newsletterSubs,
