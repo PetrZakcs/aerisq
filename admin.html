@@ -708,6 +708,9 @@
           </select>
         </div>
         <button onClick="{{ createUserAccount }}" disabled="{{ newUserCannotSubmit }}" style="{{ primaryBtnStyle }}">{{ newUserBtnLabel }}</button>
+        <sc-if value="{{ newUserMissingFieldsHint }}" hint-placeholder-val="{{ false }}">
+          <p style="color:#71717a;font-size:11px;font-family:'JetBrains Mono',monospace;margin:10px 0 0">{{ newUserMissingFieldsHint }}</p>
+        </sc-if>
         <sc-if value="{{ newUserError }}" hint-placeholder-val="{{ false }}">
           <p style="color:#f87171;font-size:12px;font-family:'JetBrains Mono',monospace;margin:10px 0 0">{{ newUserError }}</p>
         </sc-if>
@@ -1951,6 +1954,18 @@ class Component extends DCLogic {
     });
     const repRewardsGrandTotal = formatMoney(s.repRewards.reduce((sum, r) => sum + Number(r.amount || 0), 0), 'CZK');
 
+    // "Vytvořit účet uživatele" being disabled looks identical to it silently doing nothing (a
+    // disabled button just doesn't fire onClick at all) — spell out which field is still missing
+    // instead of leaving that a mystery, same reasoning as the mutationError banner elsewhere.
+    let newUserMissingFieldsHint = '';
+    if (!s.newUserBusy) {
+      const missing = [];
+      if (!s.newUserFullName.trim()) missing.push('jméno a příjmení');
+      if (!s.newUserEmail.trim()) missing.push('e-mail');
+      if (s.newUserPassword.length < 8) missing.push('heslo (aspoň 8 znaků)');
+      if (missing.length) newUserMissingFieldsHint = `Tlačítko se odemkne, jakmile vyplníte: ${missing.join(', ')}.`;
+    }
+
     return {
       isLoggedOut: !s.session,
       isLoggedIn: !!s.session,
@@ -2030,6 +2045,7 @@ class Component extends DCLogic {
       newUserFullName: s.newUserFullName, newUserEmail: s.newUserEmail, newUserPassword: s.newUserPassword, newUserRole: s.newUserRole,
       setNewUserFullName: this.setNewUserFullName, setNewUserEmail: this.setNewUserEmail, setNewUserPassword: this.setNewUserPassword, setNewUserRole: this.setNewUserRole,
       createUserAccount: this.createUserAccount, newUserCannotSubmit: s.newUserBusy || !(s.newUserFullName.trim() && s.newUserEmail.trim() && s.newUserPassword.length >= 8),
+      newUserMissingFieldsHint,
       newUserError: s.newUserError, newUserBtnLabel: s.newUserBusy ? 'Vytvářím…' : 'Vytvořit účet uživatele',
       auditRequests: s.auditRequests.map(a => {
         const notesValue = (s.leadNotesDrafts[a.id] !== undefined) ? s.leadNotesDrafts[a.id] : (a.notes || '');
