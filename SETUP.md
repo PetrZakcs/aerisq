@@ -1,5 +1,44 @@
 # Setup checklist — po dnešních změnách
 
+## 🆕 11. 9. 2026 (2) — živá data v portálu: Fakturoid (faktury) a monday.com (pokrok)
+
+Portál teď umí zobrazit klientovi živé faktury z Fakturoidu a živý pokrok z monday.com — kód je
+hotový a nasazený, ale **bez kroků níže se nic nezobrazí** (žádná chyba, sekce se v portálu prostě
+nezobrazí, dokud pro daného klienta/projekt nebude nastavené párování).
+
+### 1. Supabase SQL Editor — spustit jednorázově
+
+```sql
+alter table clients add column if not exists fakturoid_subject_id integer;
+alter table projects add column if not exists monday_board_id text;
+```
+
+Bezpečné spustit i opakovaně. Žádná nová RLS politika není potřeba — oba sloupce spadají pod
+stávající `staff_full_access_*`/`client_read_own_*` politiky na `clients`/`projects`.
+
+### 2. Vercel — nové environment variables
+
+| Klíč | Kde ho vzít | Poznámka |
+|---|---|---|
+| `FAKTUROID_SLUG` | Vaše přihlašovací URL do Fakturoidu — `https://app.fakturoid.cz/<slug>/...` | Např. pro `app.fakturoid.cz/aerisq/...` je slug `aerisq`. |
+| `FAKTUROID_CLIENT_ID` | Fakturoid → Nastavení → Uživatelský účet → OAuth aplikace (Client Credentials Flow) | Založte novou OAuth aplikaci, pokud tam ještě žádná není. |
+| `FAKTUROID_CLIENT_SECRET` | Stejné místo jako výše | **TAJNÉ** — jen do Vercel env vars, nikam jinam. |
+| `MONDAY_API_TOKEN` | monday.com → avatar vlevo dole → Administrace → API | Osobní token, sdílený pro celý účet — vidí ho jen server, nikdy prohlížeč. |
+
+Po přidání proměnných je potřeba **redeploy** (Vercel je nenačte do běžících instancí automaticky).
+
+### 3. Párování klient ↔ Fakturoid subjekt, projekt ↔ monday.com tabule
+
+V adminu (`/admin`):
+- **Clients** → u klienta vyplňte pole **„Fakturoid subject ID"** (číslo — najdete ho v URL subjektu
+  ve Fakturoidu, `.../subjects/<id>`, nebo přes API `GET /accounts/{slug}/subjects.json`) → Uložit.
+- **Projects** → u projektu vyplňte pole **„monday.com Board ID"** (najdete ho v URL tabule,
+  `monday.com/boards/<id>`) → Uložit.
+
+**Jak ověřit, že to funguje:** přihlaste se do portálu jako ten klient (nebo v adminu použijte
+stejný endpoint s `?clientId=`) — pokud párování sedí, objeví se nová sekce POKROK a/nebo FAKTURY
+nad stávajícími ručně vedenými sekcemi. Bez párování portál vypadá úplně stejně jako dřív.
+
 ## 🆕 9. 9. 2026 — opraveno: admin tiše ignoroval selhané zápisy (vytvoření klienta, CMS uložení, …)
 
 Nahlášený problém: „nefunguje propis z webu a na web, nefunguje vytvoření nového klienta". Skutečná

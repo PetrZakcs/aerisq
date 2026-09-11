@@ -113,6 +113,36 @@
         </div>
       </sc-if>
 
+      <sc-if value="{{ activeProject.hasLiveProgress }}" hint-placeholder-val="{{ false }}">
+        <div style="border:1px solid rgba(255,255,255,.1);border-radius:8px;background:#0a0a0a;padding:20px;margin-bottom:24px">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;letter-spacing:.04em;margin-bottom:14px">POKROK</div>
+          <sc-for list="{{ activeProject.liveProgress }}" as="it" hint-placeholder-count="2">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:13px">
+              <span style="color:#d4d4d8">{{ it.name }}</span>
+              <span style="display:flex;align-items:center;gap:10px">
+                <span style="color:#71717a;font-family:'JetBrains Mono',monospace;font-size:11px">{{ it.date }}</span>
+                <span style="{{ it.statusStyle }}">{{ it.status }}</span>
+              </span>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ activeProject.hasLiveInvoices }}" hint-placeholder-val="{{ false }}">
+        <div style="border:1px solid rgba(255,255,255,.1);border-radius:8px;background:#0a0a0a;padding:20px;margin-bottom:24px">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;letter-spacing:.04em;margin-bottom:14px">FAKTURY</div>
+          <sc-for list="{{ activeProject.liveInvoices }}" as="inv" hint-placeholder-count="2">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:13px">
+              <span style="color:#d4d4d8">{{ inv.number }} — {{ inv.total }} {{ inv.currency }}</span>
+              <span style="display:flex;align-items:center;gap:10px">
+                <span style="{{ inv.statusStyle }}">{{ inv.statusLabel }}</span>
+                <a href="{{ inv.public_html_url }}" target="_blank" rel="noopener" style="color:#34d399;font-family:'JetBrains Mono',monospace;font-size:11px;text-decoration:none">Otevřít →</a>
+              </span>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+
       <div style="display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin-bottom:24px">
         <div style="border:1px solid rgba(255,255,255,.1);border-radius:8px;background:#0a0a0a;padding:20px">
           <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;letter-spacing:.04em;margin-bottom:14px">MILNÍKY</div>
@@ -203,7 +233,11 @@ class Component extends DCLogic {
     client: null,
     projects: [], milestonesByProject: {}, invoicesByProject: {}, documentsByProject: {}, messagesByProject: {},
     activeProjectId: '',
-    messageDrafts: {}, messageBusy: {}
+    messageDrafts: {}, messageBusy: {},
+    // Live data pulled from external tools (see api/portal-live-data.js) — not the manually
+    // entered Supabase invoices/milestones above. Client-level (Fakturoid pairing is per-client)
+    // and per-project (monday.com board is per-project) respectively.
+    liveInvoices: [], liveProgressByProject: {}
   };
 
   componentDidMount() {
@@ -316,6 +350,37 @@ class Component extends DCLogic {
       projects, milestonesByProject, invoicesByProject, documentsByProject, messagesByProject,
       activeProjectId: projects.find(p => p.id === s.activeProjectId) ? s.activeProjectId : (projects[0]?.id || '')
     }));
+
+    // Live data is best-effort and separate from the core load above — a slow/broken external API
+    // must never block the rest of the portal from showing. Fire-and-forget, one call for
+    // invoices (client-level), one per project for progress (each board is project-level).
+    this.loadLiveInvoices(session);
+    projects.forEach(p => this.loadLiveProgress(session, p.id));
+  };
+
+  loadLiveInvoices = async (session) => {
+    try {
+      const res = await fetch('/api/portal-live-data?kind=invoices', {
+        headers: { Authorization: `Bearer ${session.access_token}` }
+      });
+      const data = await res.json().catch(() => ({}));
+      this.setState({ liveInvoices: Array.isArray(data.invoices) ? data.invoices : [] });
+    } catch (e) {
+      console.error('[portal] loadLiveInvoices failed', e);
+    }
+  };
+
+  loadLiveProgress = async (session, projectId) => {
+    try {
+      const res = await fetch(`/api/portal-live-data?kind=progress&projectId=${encodeURIComponent(projectId)}`, {
+        headers: { Authorization: `Bearer ${session.access_token}` }
+      });
+      const data = await res.json().catch(() => ({}));
+      const items = Array.isArray(data.items) ? data.items : [];
+      this.setState(s => ({ liveProgressByProject: { ...s.liveProgressByProject, [projectId]: items } }));
+    } catch (e) {
+      console.error('[portal] loadLiveProgress failed', e);
+    }
   };
 
   selectProject = (id) => this.setState({ activeProjectId: id });
@@ -391,6 +456,16 @@ class Component extends DCLogic {
       const offerDoc = documents.find(d => d.category === 'offer');
       const busy = !!s.messageBusy[active.id];
 
+      const liveInvoices = s.liveInvoices.map(inv => ({
+        ...inv,
+        statusLabel: INVOICE_STATUS_LABELS[inv.status] || inv.status,
+        statusStyle: `font-family:'JetBrains Mono',monospace;font-size:11px;padding:3px 8px;border-radius:10px;background:${inv.status === 'paid' ? 'rgba(52,211,153,.12)' : 'rgba(255,255,255,.06)'};color:${inv.status === 'paid' ? '#34d399' : '#a1a1aa'}`
+      }));
+      const liveProgress = (s.liveProgressByProject[active.id] || []).map(it => ({
+        ...it,
+        statusStyle: `font-family:'JetBrains Mono',monospace;font-size:11px;padding:3px 8px;border-radius:10px;background:rgba(255,255,255,.06);color:#a1a1aa`
+      }));
+
       activeProject = {
         ...active,
         phaseLabel: active.phase_0_visible ? 'Nabídka' : (PHASE_LABELS[active.phase] || `Fáze ${active.phase}`),
@@ -399,6 +474,8 @@ class Component extends DCLogic {
         showOffer: !!(active.phase_0_visible && active.offer_summary),
         hasOfferDoc: !!offerDoc,
         onOpenOfferDoc: offerDoc ? () => this.openDocument(offerDoc) : null,
+        liveInvoices, hasLiveInvoices: liveInvoices.length > 0,
+        liveProgress, hasLiveProgress: liveProgress.length > 0,
         milestones, hasNoMilestones: milestones.length === 0,
         invoices, hasNoInvoices: invoices.length === 0,
         documents, hasNoDocuments: documents.length === 0,

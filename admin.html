@@ -294,6 +294,11 @@
             <sc-if value="{{ client.hasInviteError }}" hint-placeholder-val="{{ false }}">
               <div style="width:100%;font-family:'JetBrains Mono',monospace;font-size:11px;color:#f87171">{{ client.inviteError }}</div>
             </sc-if>
+            <div style="width:100%;display:flex;align-items:center;gap:8px;margin-top:4px">
+              <label style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#52525b;white-space:nowrap">Fakturoid subject ID</label>
+              <input placeholder="např. 16" value="{{ client.fakturoidSubjectIdDraft }}" onChange="{{ client.onFakturoidIdChange }}" style="{{ smallSelectStyle }};width:90px" />
+              <button onClick="{{ client.onSaveFakturoidId }}" style="background:transparent;border:1px solid rgba(255,255,255,.14);color:#71717a;border-radius:4px;padding:6px 12px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer">Uložit</button>
+            </div>
           </div>
         </sc-for>
       </div>
@@ -346,6 +351,14 @@
               <div style="display:flex;gap:8px">
                 <textarea placeholder="Text nabídky zobrazený klientovi v portálu…" value="{{ project.offerSummaryDraft }}" onChange="{{ project.onOfferSummaryChange }}" rows="2" style="{{ inputStyle }};flex:1;resize:vertical"></textarea>
                 <button onClick="{{ project.onSaveOffer }}" style="{{ primaryBtnStyle }}">Uložit</button>
+              </div>
+            </div>
+
+            <div style="border-top:1px solid rgba(255,255,255,.08);padding-top:14px;margin-bottom:14px">
+              <label style="display:block;font-family:'JetBrains Mono',monospace;font-size:10px;color:#52525b;letter-spacing:.04em;margin-bottom:8px">MONDAY.COM BOARD ID (živý pokrok v portálu)</label>
+              <div style="display:flex;gap:8px">
+                <input placeholder="Board ID" value="{{ project.mondayBoardIdDraft }}" onChange="{{ project.onMondayBoardIdChange }}" style="{{ inputStyle }};flex:1" />
+                <button onClick="{{ project.onSaveMondayBoardId }}" style="{{ primaryBtnStyle }}">Uložit</button>
               </div>
             </div>
 
@@ -1207,6 +1220,19 @@ class Component extends DCLogic {
     this.loadAll(this.state.session);
   };
 
+  // Local-only edit to a client's Fakturoid pairing, applied optimistically so the input feels
+  // immediate; saveClientFakturoidId (below) is what actually persists it.
+  setClientFakturoidId = (clientId, value) => {
+    this.setState(s => ({ clients: s.clients.map(c => c.id === clientId ? { ...c, fakturoid_subject_id: value } : c) }));
+  };
+
+  saveClientFakturoidId = async (clientId) => {
+    const c = this.state.clients.find(x => x.id === clientId);
+    if (!c) return;
+    const raw = String(c.fakturoid_subject_id ?? '').trim();
+    await this.mutate('PATCH', `/rest/v1/clients?id=eq.${clientId}`, { fakturoid_subject_id: raw ? Number(raw) : null });
+  };
+
   // Creates (or, if already invited, just resends a link for) the client's portal login via
   // /api/invite-client — see that file for why this can't be a direct Supabase call (needs the
   // service_role key to create an Auth user).
@@ -1270,6 +1296,12 @@ class Component extends DCLogic {
     const p = this.state.projects.find(x => x.id === projectId);
     if (!p) return;
     await this.mutate('PATCH', `/rest/v1/projects?id=eq.${projectId}`, { phase_0_visible: !!p.phase_0_visible, offer_summary: p.offer_summary || null });
+  };
+
+  saveProjectMondayBoardId = async (projectId) => {
+    const p = this.state.projects.find(x => x.id === projectId);
+    if (!p) return;
+    await this.mutate('PATCH', `/rest/v1/projects?id=eq.${projectId}`, { monday_board_id: (p.monday_board_id || '').trim() || null });
   };
 
   getDraft(projectId) {
@@ -1480,7 +1512,10 @@ class Component extends DCLogic {
         hasInviteError: !!s.inviteErrorByClient[c.id],
         onInvite: () => this.inviteClient(c.id),
         archiveBtnLabel: status === 'archived' ? 'Obnovit' : 'Archivovat',
-        onToggleArchive: () => this.toggleClientArchive(c.id, status)
+        onToggleArchive: () => this.toggleClientArchive(c.id, status),
+        fakturoidSubjectIdDraft: c.fakturoid_subject_id ?? '',
+        onFakturoidIdChange: (e) => this.setClientFakturoidId(c.id, e.target.value),
+        onSaveFakturoidId: () => this.saveClientFakturoidId(c.id)
       };
     });
     const clientNameById = Object.fromEntries(s.clients.map(c => [c.id, c.name]));
@@ -1505,6 +1540,9 @@ class Component extends DCLogic {
         onOfferVisibleChange: (e) => this.setProjectOfferField(p.id, 'phase_0_visible', e.target.checked),
         onOfferSummaryChange: (e) => this.setProjectOfferField(p.id, 'offer_summary', e.target.value),
         onSaveOffer: () => this.saveProjectOffer(p.id),
+        mondayBoardIdDraft: p.monday_board_id || '',
+        onMondayBoardIdChange: (e) => this.setProjectOfferField(p.id, 'monday_board_id', e.target.value),
+        onSaveMondayBoardId: () => this.saveProjectMondayBoardId(p.id),
         messages,
         newMessageText: draft.messageText,
         onMessageTextChange: (e) => this.setDraft(p.id, { messageText: e.target.value }),
