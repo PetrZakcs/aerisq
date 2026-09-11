@@ -19,17 +19,17 @@ jeho přesný název):
 ```sql
 do $$
 declare
-  con record;
+  r record;
 begin
-  for con in
-    select con.conname
-    from pg_constraint con
-    join pg_class rel on rel.oid = con.conrelid
-    where rel.relname = 'team_members'
-      and con.contype = 'c'
-      and pg_get_constraintdef(con.oid) ilike '%role%'
+  for r in
+    select c.conname
+    from pg_constraint c
+    join pg_class t on t.oid = c.conrelid
+    where t.relname = 'team_members'
+      and c.contype = 'c'
+      and pg_get_constraintdef(c.oid) ilike '%role%'
   loop
-    execute format('alter table team_members drop constraint %I', con.conname);
+    execute format('alter table team_members drop constraint %I', r.conname);
   end loop;
 end $$;
 
