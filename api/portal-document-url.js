@@ -6,6 +6,12 @@
 //                                                          with existing callers)
 // GET  ?kind=invoices [&clientId=<id>]  -> { invoices }  live Fakturoid data
 // GET  ?kind=progress&projectId=<id>    -> { items }     live monday.com data
+// GET  ?kind=weekly-update&projectId=<id> -> { update }   latest weekly update, client-only, and
+//                                                          deliberately only 3 columns (week_start/
+//                                                          summary/client_todo) -- internal_todo is
+//                                                          staff-only and never leaves this
+//                                                          handler, since Postgres RLS can't hide
+//                                                          individual columns the way it hides rows
 // POST ?kind=notify-client              -> { ok }        emails the project's client that
 //                                                          something changed (staff-only)
 // POST ?kind=set-document-status        -> { ok }        client sets a document's review status
@@ -35,7 +41,8 @@ const EVENT_COPY = {
   message: { subject: 'Nová zpráva v projektu', lead: 'Tým AerisQ vám napsal novou zprávu.' },
   invoice: { subject: 'Nová faktura v projektu', lead: 'V portálu přibyla nová faktura.' },
   document: { subject: 'Nový dokument v projektu', lead: 'V portálu přibyl nový dokument ke stažení.' },
-  milestone: { subject: 'Aktualizace milníku v projektu', lead: 'V portálu se změnil stav milníku.' }
+  milestone: { subject: 'Aktualizace milníku v projektu', lead: 'V portálu se změnil stav milníku.' },
+  weekly_update: { subject: 'Nový týdenní update v projektu', lead: 'Tým AerisQ přidal shrnutí tohoto týdne.' }
 };
 
 function notifyEmailHtml(lead, projectName) {
@@ -274,6 +281,26 @@ async function handleProgress(req, res) {
   res.status(200).json({ items });
 }
 
+// Client-only (staff reads weekly_updates directly via Supabase REST -- their RLS policy already
+// grants full access, see SETUP.md). This is deliberately the ONLY path a client ever sees this
+// table through: there is no client_read_own_weekly_updates RLS policy at all, so a client's own
+// token can never pull internal_todo out via a raw REST call, only the 3 columns selected below.
+async function handleWeeklyUpdate(req, res) {
+  const projectId = String((req.query || {}).projectId || '');
+  if (!projectId) {
+    res.status(400).json({ error: 'missing_project_id' });
+    return;
+  }
+  const client = await getCallerClient(req);
+  const project = client ? await assertOwnsProject(client, projectId) : null;
+  if (!project) {
+    res.status(200).json({ update: null });
+    return;
+  }
+  const rows = await selectRows('weekly_updates', `project_id=eq.${encodeURIComponent(projectId)}&select=week_start,summary,client_todo&order=week_start.desc&limit=1`);
+  res.status(200).json({ update: rows[0] || null });
+}
+
 module.exports = async (req, res) => {
   const kind = (req.query || {}).kind;
 
@@ -298,11 +325,13 @@ module.exports = async (req, res) => {
   try {
     if (kind === 'invoices') return await handleInvoices(req, res);
     if (kind === 'progress') return await handleProgress(req, res);
+    if (kind === 'weekly-update') return await handleWeeklyUpdate(req, res);
     return await handleDocumentUrl(req, res);
   } catch (e) {
     console.error('[portal-document-url]', kind || 'document', 'failed', e);
     if (kind === 'invoices') { res.status(200).json({ invoices: [] }); return; }
     if (kind === 'progress') { res.status(200).json({ items: [] }); return; }
+    if (kind === 'weekly-update') { res.status(200).json({ update: null }); return; }
     res.status(500).json({ error: 'server_error' });
   }
 };

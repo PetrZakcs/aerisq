@@ -165,16 +165,33 @@
         </div>
       </sc-if>
 
+      <sc-if value="{{ activeProject.hasWeeklyUpdate }}" hint-placeholder-val="{{ false }}">
+        <div style="border:1px solid rgba(52,211,153,.25);border-radius:8px;background:rgba(52,211,153,.03);padding:20px;margin-bottom:24px">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399;letter-spacing:.04em;margin-bottom:10px">TENTO TÝDEN</div>
+          <p style="color:#d4d4d8;font-size:14px;line-height:1.6;margin:0 0 10px">{{ activeProject.weeklyUpdate.summary }}</p>
+          <sc-if value="{{ activeProject.weeklyUpdate.client_todo }}" hint-placeholder-val="{{ false }}">
+            <p style="color:#a1a1aa;font-size:13px;line-height:1.6;margin:0 0 16px"><strong style="color:#fafafa">Na vás:</strong> {{ activeProject.weeklyUpdate.client_todo }}</p>
+          </sc-if>
+          <a href="{{ activeProject.calendlyUrl }}" target="_blank" rel="noopener" style="display:inline-block;padding:10px 20px;background:#34d399;color:#000;border-radius:4px;font-weight:700;font-size:13px;text-decoration:none">Domluvit call</a>
+        </div>
+      </sc-if>
+
       <div style="display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin-bottom:24px">
         <div style="border:1px solid rgba(255,255,255,.1);border-radius:8px;background:#0a0a0a;padding:20px">
-          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;letter-spacing:.04em;margin-bottom:14px">MILNÍKY</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;letter-spacing:.04em;margin-bottom:14px">ROADMAPA</div>
           <sc-if value="{{ activeProject.hasNoMilestones }}" hint-placeholder-val="{{ false }}">
             <p style="color:#52525b;font-size:13px;margin:0">Zatím žádné milníky.</p>
           </sc-if>
           <sc-for list="{{ activeProject.milestones }}" as="m" hint-placeholder-count="2">
-            <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:13px">
-              <span style="color:#d4d4d8">{{ m.title }}</span>
-              <span style="color:#71717a;font-family:'JetBrains Mono',monospace;font-size:12px">{{ m.due_date }}</span>
+            <div style="display:flex;gap:10px">
+              <div style="display:flex;flex-direction:column;align-items:center">
+                <div style="{{ m.dotStyle }}"></div>
+                <div style="{{ m.lineStyle }}"></div>
+              </div>
+              <div style="padding-bottom:16px">
+                <div style="color:#d4d4d8;font-size:13px">{{ m.title }}</div>
+                <div style="color:#71717a;font-family:'JetBrains Mono',monospace;font-size:11px">{{ m.due_date }}</div>
+              </div>
             </div>
           </sc-for>
         </div>
@@ -264,6 +281,9 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script>
 const SUPABASE_URL = 'https://kwgpwbpgpxztcndhvixe.supabase.co';
+// Same booking link as the marketing site (index.html) — one persistent "book a call" CTA, not a
+// different link generated per weekly update.
+const CALENDLY_URL = 'https://calendly.com/petr-aerisq/aerisq';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt3Z3B3YnBncHh6dGNuZGh2aXhlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzA1Mzg3MjksImV4cCI6MjA4NjExNDcyOX0.9zYItaDCfpeKKDFaAZ_VAL4useWNWrsez2EKMwrEm9c';
 
 // Kept in sync with the phase concept in admin.html (project.phase: 1 Discovery / 2 Engineering /
@@ -296,7 +316,7 @@ class Component extends DCLogic {
     // api/portal-document-url.js) — not the manually entered Supabase invoices/milestones above.
     // Client-level (Fakturoid pairing is per-client)
     // and per-project (monday.com board is per-project) respectively.
-    liveInvoices: [], liveProgressByProject: {},
+    liveInvoices: [], liveProgressByProject: {}, weeklyUpdateByProject: {},
     // First-run welcome screen (team + what-to-expect) — shown once per browser, same storage
     // pattern as the session itself. Wrapped in try/catch like every other localStorage read here:
     // a private window or blocked site data must never crash the app, just show the welcome again.
@@ -382,7 +402,7 @@ class Component extends DCLogic {
     localStorage.removeItem('aerisq_portal_session');
     this.setState({
       session: null, client: null, projects: [],
-      milestonesByProject: {}, invoicesByProject: {}, documentsByProject: {}, messagesByProject: {}, teamByProject: {},
+      milestonesByProject: {}, invoicesByProject: {}, documentsByProject: {}, messagesByProject: {}, teamByProject: {}, weeklyUpdateByProject: {},
       activeProjectId: ''
     });
   };
@@ -426,7 +446,7 @@ class Component extends DCLogic {
     // must never block the rest of the portal from showing. Fire-and-forget, one call for
     // invoices (client-level), one per project for progress (each board is project-level).
     this.loadLiveInvoices(session);
-    projects.forEach(p => this.loadLiveProgress(session, p.id));
+    projects.forEach(p => { this.loadLiveProgress(session, p.id); this.loadWeeklyUpdate(session, p.id); });
   };
 
   loadLiveInvoices = async (session) => {
@@ -451,6 +471,18 @@ class Component extends DCLogic {
       this.setState(s => ({ liveProgressByProject: { ...s.liveProgressByProject, [projectId]: items } }));
     } catch (e) {
       console.error('[portal] loadLiveProgress failed', e);
+    }
+  };
+
+  loadWeeklyUpdate = async (session, projectId) => {
+    try {
+      const res = await fetch(`/api/portal-document-url?kind=weekly-update&projectId=${encodeURIComponent(projectId)}`, {
+        headers: { Authorization: `Bearer ${session.access_token}` }
+      });
+      const data = await res.json().catch(() => ({}));
+      this.setState(s => ({ weeklyUpdateByProject: { ...s.weeklyUpdateByProject, [projectId]: data.update || null } }));
+    } catch (e) {
+      console.error('[portal] loadWeeklyUpdate failed', e);
     }
   };
 
@@ -535,7 +567,26 @@ class Component extends DCLogic {
     const active = s.projects.find(p => p.id === s.activeProjectId) || null;
     let activeProject = null;
     if (active) {
-      const milestones = s.milestonesByProject[active.id] || [];
+      // Visual timeline instead of a flat list — status is inferred purely from due_date (there's
+      // no separate "done" flag on milestones today): past due_date = done, due within 14 days =
+      // current, further out or no date = upcoming.
+      const todayMs = new Date().setHours(0, 0, 0, 0);
+      const milestones = (s.milestonesByProject[active.id] || []).map((m, idx, arr) => {
+        let status = 'upcoming';
+        if (m.due_date) {
+          const dueMs = new Date(m.due_date).setHours(0, 0, 0, 0);
+          if (dueMs < todayMs) status = 'done';
+          else if ((dueMs - todayMs) / 86400000 <= 14) status = 'current';
+        }
+        const dotColor = status === 'done' ? '#34d399' : status === 'current' ? '#fbbf24' : '#3f3f46';
+        return {
+          ...m, status,
+          dotStyle: `width:14px;height:14px;border-radius:50%;flex-shrink:0;background:${status === 'upcoming' ? 'transparent' : dotColor};border:2px solid ${dotColor}${status === 'current' ? ';animation:pulseDot 1.6s ease-in-out infinite' : ''}`,
+          lineStyle: `width:2px;flex:1;min-height:20px;background:${status === 'done' ? 'rgba(52,211,153,.4)' : 'rgba(255,255,255,.1)'}`,
+          isLast: idx === arr.length - 1
+        };
+      });
+      const weeklyUpdate = s.weeklyUpdateByProject[active.id] || null;
       const invoices = (s.invoicesByProject[active.id] || []).map(inv => ({
         ...inv,
         statusLabel: INVOICE_STATUS_LABELS[inv.status] || inv.status,
@@ -592,6 +643,7 @@ class Component extends DCLogic {
         liveInvoices, hasLiveInvoices: liveInvoices.length > 0,
         liveProgress, hasLiveProgress: liveProgress.length > 0,
         milestones, hasNoMilestones: milestones.length === 0,
+        weeklyUpdate, hasWeeklyUpdate: !!weeklyUpdate, calendlyUrl: CALENDLY_URL,
         invoices, hasNoInvoices: invoices.length === 0,
         documents, hasNoDocuments: documents.length === 0,
         messages, hasNoMessages: messages.length === 0,

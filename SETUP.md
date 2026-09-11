@@ -1,5 +1,45 @@
 # Setup checklist — po dnešních změnách
 
+## 🆕 11. 9. 2026 (10) — vizuální roadmapa, týdenní update (shrnutí + úkoly + call), "co je na nás"
+
+V detailu projektu v adminu jde teď zapsat týdenní update — shrnutí týdne, co je na klientovi, co
+je na nás (interní). Klient v portálu vidí jen první dva (shrnutí + "na vás") jako kartu "Tento
+týden" spolu s tlačítkem "Domluvit call" (vede na stejný Calendly odkaz co web). Nahoře v adminu na
+záložce Clients & Projects je navíc souhrn "Co je na nás tento týden" napříč všemi projekty. Milníky
+v portálu jsou teď vizuální timeline (zelená = hotovo, žlutá pulzující = aktuální ~2 týdny, šedá =
+plánované) místo plochého seznamu — čistě vizuální změna, žádná nová data.
+
+**Bezpečnostní detail:** `internal_todo` (interní poznámky pro tým) klient nikdy nevidí — ne jen
+proto, že to UI neukazuje, ale protože pro `weekly_updates` **neexistuje žádná RLS politika pro
+klienty vůbec**. Klient k datům přistupuje výhradně přes nový endpoint
+`GET /api/portal-document-url?kind=weekly-update`, který natvrdo vybírá jen 3 sloupce
+(`week_start, summary, client_todo`) — `internal_todo` se přes tenhle endpoint nedá získat, ani
+kdyby si klient endpoint zavolal ručně se svým tokenem.
+
+### Supabase SQL Editor — spustit jednorázově
+
+create table if not exists weekly_updates (
+  id uuid primary key default gen_random_uuid(),
+  project_id uuid not null references projects(id) on delete cascade,
+  week_start date not null,
+  summary text,
+  client_todo text,
+  internal_todo text,
+  created_by uuid references team_members(id),
+  created_at timestamptz not null default now()
+);
+alter table weekly_updates enable row level security;
+
+drop policy if exists staff_full_access_weekly_updates on weekly_updates;
+create policy staff_full_access_weekly_updates on weekly_updates for all
+  using (exists (select 1 from team_members where id = auth.uid() and role in ('admin','editor')))
+  with check (exists (select 1 from team_members where id = auth.uid() and role in ('admin','editor')));
+
+### Ověření
+
+Spusťte `scripts/verify-rls.sql` — mělo by přibýt jen `staff_full_access_weekly_updates`. Žádný
+`client_read_own_weekly_updates` řádek tam být nemá — to je záměr, viz bezpečnostní detail výše.
+
 ## 🆕 11. 9. 2026 (9) — tým na projektu (fotky + role) a uvítací obrazovka pro klienta
 
 U každého projektu jde teď v adminu (Clients & Projects → rozklikněte projekt → "Tým na
