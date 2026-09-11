@@ -1,5 +1,28 @@
 # Setup checklist — po dnešních změnách
 
+## 🆕 11. 9. 2026 (11) — denní e-mailový přehled ("co potřebuje pozornost")
+
+Jednou denně (Vercel Cron, `vercel.json` → `crons`) přijde na váš e-mail souhrn: kolik projektů
+čeká na vaši odpověď, kolik faktur je po splatnosti, kolik leadů je 5+ dní beze změny. Pokud není
+co hlásit, mail se vůbec nepošle (žádný prázdný šum). Čas spuštění je 7:00 UTC (≈ 9:00 SEČ/SELČ),
+s přesností ±59 minut (Hobby plán).
+
+### Vercel — dvě nové environment variables
+
+| Klíč | Hodnota | Poznámka |
+|---|---|---|
+| `CRON_SECRET` | náhodný řetězec 16+ znaků | Vercel ho sám posílá jako `Authorization: Bearer <hodnota>` při spuštění cronu — endpoint bez shody odmítne cokoliv jiného. Vygenerujte třeba přes 1Password/`openssl rand -hex 16`. |
+| `ADMIN_EMAIL` | váš e-mail | Volitelné — bez něj se použije e-mail prvního `role='admin'` řádku v `team_members`. |
+
+Po přidání proměnných je potřeba **redeploy** (Deployments → poslední nasazení → Redeploy).
+
+### Ověření
+
+V Supabase SQL Editoru zkontrolujte, že tabulky `messages`, `invoices`, `audit_requests` mají
+alespoň nějaká data, pak si endpoint vyzkoušejte ručně: `curl -H "Authorization: Bearer <CRON_SECRET>" https://aerisq.tech/api/portal-document-url?kind=daily-digest` — mělo by vrátit `{"ok":true,...}` a
+pokud je co hlásit, dorazí e-mail. Bez správné hlavičky endpoint vrátí 401 — to je záměr, cron je
+jediný, kdo ho smí spustit.
+
 ## 🆕 11. 9. 2026 (10) — vizuální roadmapa, týdenní update (shrnutí + úkoly + call), "co je na nás"
 
 V detailu projektu v adminu jde teď zapsat týdenní update — shrnutí týdne, co je na klientovi, co

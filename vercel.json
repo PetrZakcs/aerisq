@@ -3,6 +3,12 @@
   "proxy": {
     "entrypoint": "proxy.js"
   },
+  "crons": [
+    {
+      "path": "/api/portal-document-url?kind=daily-digest",
+      "schedule": "0 7 * * *"
+    }
+  ],
   "rewrites": [
     {
       "source": "/admin",

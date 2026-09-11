@@ -24,6 +24,11 @@
 //                                                          Supabase REST, where there's no other
 //                                                          server-side hook to log it from
 //                                                          (staff-only)
+// GET  ?kind=daily-digest               -> { ok }        Vercel Cron only (CRON_SECRET bearer
+//                                                          token, see vercel.json's `crons`) --
+//                                                          emails the admin a summary of what
+//                                                          needs attention (unanswered client
+//                                                          messages, overdue invoices, stale leads)
 //
 // Same dual-auth pattern throughout the GET handlers: an explicit id param (documentId's owning
 // project, or clientId/projectId directly) is checked against staff (any authenticated team
@@ -301,6 +306,71 @@ async function handleWeeklyUpdate(req, res) {
   res.status(200).json({ update: rows[0] || null });
 }
 
+// Vercel Cron invokes this once a day (see vercel.json's `crons`) with an Authorization header
+// Vercel itself sets from the CRON_SECRET env var -- see
+// https://vercel.com/docs/cron-jobs/manage-cron-jobs#securing-cron-jobs. Without CRON_SECRET set,
+// this endpoint refuses every request (fails closed, not open).
+async function handleDailyDigest(req, res) {
+  const cronSecret = process.env.CRON_SECRET;
+  const authHeader = req.headers.authorization || '';
+  if (!cronSecret || authHeader !== `Bearer ${cronSecret}`) {
+    res.status(401).json({ error: 'not_authenticated' });
+    return;
+  }
+
+  const [projects, clients, messages, invoices, leads, adminRows] = await Promise.all([
+    selectRows('projects', 'select=id,name,client_id'),
+    selectRows('clients', 'select=id,name'),
+    selectRows('messages', 'select=project_id,sender,created_at&order=project_id.asc,created_at.asc'),
+    selectRows('invoices', 'select=project_id,amount,currency,status,due_date'),
+    selectRows('audit_requests', `select=name,company,status,created_at&status=in.(new,contacted,qualified)`),
+    selectRows('team_members', 'select=email,created_at&role=eq.admin&order=created_at.asc&limit=1')
+  ]);
+  const clientNameById = Object.fromEntries(clients.map(c => [c.id, c.name]));
+  const projectById = Object.fromEntries(projects.map(p => [p.id, p]));
+
+  const lastMessageByProject = {};
+  messages.forEach(m => { lastMessageByProject[m.project_id] = m; }); // sorted asc, so last write wins
+  const needsReply = Object.entries(lastMessageByProject)
+    .filter(([, m]) => m.sender === 'client')
+    .map(([projectId]) => projectById[projectId])
+    .filter(Boolean);
+
+  const todayIso = new Date().toISOString().slice(0, 10);
+  const overdueInvoices = invoices.filter(i => i.status !== 'paid' && i.due_date && i.due_date < todayIso);
+
+  const fiveDaysAgo = new Date(Date.now() - 5 * 86400000).toISOString();
+  const staleLeads = leads.filter(l => l.created_at && l.created_at < fiveDaysAgo);
+
+  if (needsReply.length === 0 && overdueInvoices.length === 0 && staleLeads.length === 0) {
+    res.status(200).json({ ok: true, sent: false });
+    return;
+  }
+
+  const adminEmail = process.env.ADMIN_EMAIL || adminRows[0]?.email;
+  if (!adminEmail) {
+    res.status(200).json({ ok: false, sent: false, reason: 'no_admin_email' });
+    return;
+  }
+
+  const section = (title, rows) => rows.length === 0 ? '' : `<tr><td style="color:#a1a1aa;font-size:13px;padding:16px 0 6px;font-weight:600">${title}</td></tr>` + rows.map(r => `<tr><td style="color:#d4d4d8;font-size:13px;padding:2px 0">${r}</td></tr>`).join('');
+  const html = `<body style="margin:0;background:#0a0a0b;font-family:-apple-system,Helvetica,Arial,sans-serif;">
+<table width="100%" style="background:#0a0a0b;padding:40px 0;"><tr><td align="center">
+<table width="480" style="background:#111113;border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:40px;">
+<tr><td style="color:#fafafa;font-size:20px;font-weight:600;padding-bottom:6px;">AerisQ — denní přehled</td></tr>
+<tr><td style="color:#71717a;font-size:12px;padding-bottom:16px;">${todayIso}</td></tr>
+${section(`💬 Čeká na odpověď (${needsReply.length})`, needsReply.map(p => `${p.name} — ${clientNameById[p.client_id] || '—'}`))}
+${section(`💸 Faktury po splatnosti (${overdueInvoices.length})`, overdueInvoices.map(i => `${clientNameById[projectById[i.project_id]?.client_id] || '—'} — ${i.amount} ${i.currency} (splatnost ${i.due_date})`))}
+${section(`🐢 Leady beze změny 5+ dní (${staleLeads.length})`, staleLeads.map(l => `${l.name}${l.company ? ' — ' + l.company : ''}`))}
+<tr><td style="padding-top:24px"><a href="https://aerisq.tech/admin" style="background:#34d399;color:#0a0a0b;text-decoration:none;padding:12px 24px;border-radius:6px;font-size:14px;font-weight:600;display:inline-block;">Otevřít admin</a></td></tr>
+</table>
+</td></tr></table>
+</body>`;
+
+  const sent = await sendEmail({ to: adminEmail, subject: `AerisQ denní přehled — ${needsReply.length + overdueInvoices.length + staleLeads.length} položek`, html });
+  res.status(200).json({ ok: sent, sent });
+}
+
 module.exports = async (req, res) => {
   const kind = (req.query || {}).kind;
 
@@ -326,6 +396,7 @@ module.exports = async (req, res) => {
     if (kind === 'invoices') return await handleInvoices(req, res);
     if (kind === 'progress') return await handleProgress(req, res);
     if (kind === 'weekly-update') return await handleWeeklyUpdate(req, res);
+    if (kind === 'daily-digest') return await handleDailyDigest(req, res);
     return await handleDocumentUrl(req, res);
   } catch (e) {
     console.error('[portal-document-url]', kind || 'document', 'failed', e);
