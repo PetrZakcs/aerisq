@@ -273,28 +273,39 @@
     </sc-if>
 
     <sc-if value="{{ isClientsTab }}" hint-placeholder-val="{{ false }}">
-      <div style="border:1px solid rgba(255,255,255,.1);border-radius:6px;background:#0a0a0a;padding:24px;margin-bottom:24px">
-        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;letter-spacing:.04em;margin-bottom:14px">NEW CLIENT</div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:14px">
-          <input placeholder="Name" value="{{ newClientName }}" onChange="{{ setNewClientName }}" style="{{ inputStyle }}" />
-          <input placeholder="Company" value="{{ newClientCompany }}" onChange="{{ setNewClientCompany }}" style="{{ inputStyle }}" />
-          <input placeholder="Email" value="{{ newClientEmail }}" onChange="{{ setNewClientEmail }}" style="{{ inputStyle }}" />
-        </div>
-        <button onClick="{{ createClient }}" disabled="{{ newClientCannotSubmit }}" style="{{ primaryBtnStyle }}">Add Client</button>
-      </div>
+      <sc-if value="{{ hasSelectedClient }}" hint-placeholder-val="{{ false }}">
+        <button onClick="{{ clearSelectedClient }}" style="margin-bottom:16px;background:transparent;border:1px solid rgba(255,255,255,.14);color:#a1a1aa;border-radius:4px;padding:8px 14px;font-family:'JetBrains Mono',monospace;font-size:12px;cursor:pointer">← Zpět na seznam klientů</button>
+      </sc-if>
 
-      <div style="display:flex;gap:8px;margin-bottom:14px">
-        <sc-for list="{{ clientFilterTabs }}" as="cf" hint-placeholder-count="2">
-          <button onClick="{{ cf.onClick }}" style="{{ cf.style }}">{{ cf.label }}</button>
-        </sc-for>
-      </div>
+      <sc-if value="{{ noSelectedClient }}" hint-placeholder-val="{{ true }}">
+        <div style="border:1px solid rgba(255,255,255,.1);border-radius:6px;background:#0a0a0a;padding:24px;margin-bottom:24px">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;letter-spacing:.04em;margin-bottom:14px">NEW CLIENT</div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:14px">
+            <input placeholder="Name" value="{{ newClientName }}" onChange="{{ setNewClientName }}" style="{{ inputStyle }}" />
+            <input placeholder="Company" value="{{ newClientCompany }}" onChange="{{ setNewClientCompany }}" style="{{ inputStyle }}" />
+            <input placeholder="Email" value="{{ newClientEmail }}" onChange="{{ setNewClientEmail }}" style="{{ inputStyle }}" />
+          </div>
+          <button onClick="{{ createClient }}" disabled="{{ newClientCannotSubmit }}" style="{{ primaryBtnStyle }}">Add Client</button>
+        </div>
+
+        <div style="display:flex;gap:8px;margin-bottom:14px">
+          <sc-for list="{{ clientFilterTabs }}" as="cf" hint-placeholder-count="2">
+            <button onClick="{{ cf.onClick }}" style="{{ cf.style }}">{{ cf.label }}</button>
+          </sc-for>
+        </div>
+      </sc-if>
 
       <div style="border:1px solid rgba(255,255,255,.1);border-radius:6px;overflow:hidden">
         <sc-for list="{{ clients }}" as="client" hint-placeholder-count="3">
           <div style="border-bottom:1px solid rgba(255,255,255,.06);background:#0a0a0a">
             <div style="padding:16px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
               <div>
-                <strong style="color:#fafafa;font-size:14px">{{ client.name }}</strong>
+                <sc-if value="{{ noSelectedClient }}" hint-placeholder-val="{{ true }}">
+                  <button onClick="{{ client.onSelectClient }}" style="background:transparent;border:none;padding:0;color:#fafafa;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:2px;cursor:pointer;font-family:inherit">{{ client.name }} →</button>
+                </sc-if>
+                <sc-if value="{{ hasSelectedClient }}" hint-placeholder-val="{{ false }}">
+                  <strong style="color:#fafafa;font-size:14px">{{ client.name }}</strong>
+                </sc-if>
                 <span style="{{ client.statusBadgeStyle }}">{{ client.statusBadgeLabel }}</span>
                 <div style="color:#71717a;font-size:12px;font-family:'JetBrains Mono',monospace">{{ client.company }} · {{ client.email }}</div>
               </div>
@@ -941,6 +952,7 @@ class Component extends DCLogic {
     clients: [], projects: [], milestonesByProject: {}, invoicesByProject: {}, documents: [], messagesByProject: {},
     newClientName: '', newClientCompany: '', newClientEmail: '',
     clientFilter: 'active', inviteBusyByClient: {}, inviteErrorByClient: {},
+    selectedClientId: null,
     newProjectDraftsByClient: {},
     newDocProjectId: '', newDocTitle: '', newDocCategory: 'general', newDocFile: null,
     projectDrafts: {},
@@ -1458,6 +1470,13 @@ class Component extends DCLogic {
 
   setClientFilter = (filter) => this.setState({ clientFilter: filter });
 
+  // Opens one client as its own full-page view instead of the scrolling list — see clientsToShow
+  // in renderVals, which swaps the whole list for just this one client when selectedClientId is
+  // set. No new markup needed for the detail view itself; it's the exact same client-card template
+  // the list already uses, just fed a one-item array.
+  selectClient = (id) => this.setState({ selectedClientId: id });
+  clearSelectedClient = () => this.setState({ selectedClientId: null });
+
   // Archiving (not deleting) is still the recommended way to end an engagement — it keeps
   // projects/invoices/documents/messages intact for history (see SETUP.md). deleteClient below is
   // the actual hard delete, for when a client record genuinely shouldn't exist anymore (e.g. it
@@ -1846,9 +1865,15 @@ class Component extends DCLogic {
         onNewProjectPhaseChange: (e) => this.setNewProjectDraft(c.id, { phase: e.target.value }),
         onNewProjectTargetDateChange: (e) => this.setNewProjectDraft(c.id, { targetDate: e.target.value }),
         onCreateProject: () => this.createProjectForClient(c.id),
-        newProjectCannotSubmit: !newProjectDraft.name.trim()
+        newProjectCannotSubmit: !newProjectDraft.name.trim(),
+        onSelectClient: () => this.selectClient(c.id)
       };
     });
+
+    // Viewing one client as its own page: same client-card template as the list, just fed a
+    // one-item array instead of the whole (filtered) list.
+    const selectedClient = s.selectedClientId ? clientsWithProjects.find(c => c.id === s.selectedClientId) : null;
+    const clientsToShow = selectedClient ? [selectedClient] : clientsWithProjects;
 
     const projectNameById = Object.fromEntries(s.projects.map(p => [p.id, p.name]));
     const docCategoryLabels = { offer: 'Nabídka', contract: 'Smlouva', deliverable: 'Výstup', general: 'Obecný dokument' };
@@ -2078,7 +2103,8 @@ class Component extends DCLogic {
           onSaveNotes: () => this.updateBookingNotes(b.id, notesValue)
         };
       }),
-      clients: clientsWithProjects, clientFilterTabs,
+      clients: clientsToShow, clientFilterTabs,
+      hasSelectedClient: !!selectedClient, noSelectedClient: !selectedClient, clearSelectedClient: this.clearSelectedClient,
       newClientName: s.newClientName, newClientCompany: s.newClientCompany, newClientEmail: s.newClientEmail,
       setNewClientName: this.setNewClientName, setNewClientCompany: this.setNewClientCompany, setNewClientEmail: this.setNewClientEmail,
       createClient: this.createClient, newClientCannotSubmit: !s.newClientName.trim(),
