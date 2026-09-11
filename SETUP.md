@@ -9,6 +9,34 @@ souhrnně). Kód je hotový a nasazený, ale **bez SQL kroku níže role `sales`
 bez přepsaných RLS politik by obchodník sice v UI viděl jen svoje, ale přes syrové REST volání se
 stejným tokenem by pořád dosáhl na data všech klientů.
 
+### 0. Pokud „Vytvořit účet uživatele" s rolí Obchodník nic neudělá
+
+`team_members.role` má skoro jistě `CHECK` omezení povolující jen `admin`/`editor`/`viewer` (typické
+pro sloupec vytvořený přes Supabase Table Editor s předvyplněnými hodnotami) — nová role `sales` by
+ho porušila. Spusťte nejdřív tohle (dynamicky najde a nahradí existující omezení, ať nemusíte znát
+jeho přesný název):
+
+```sql
+do $$
+declare
+  con record;
+begin
+  for con in
+    select con.conname
+    from pg_constraint con
+    join pg_class rel on rel.oid = con.conrelid
+    where rel.relname = 'team_members'
+      and con.contype = 'c'
+      and pg_get_constraintdef(con.oid) ilike '%role%'
+  loop
+    execute format('alter table team_members drop constraint %I', con.conname);
+  end loop;
+end $$;
+
+alter table team_members add constraint team_members_role_check
+  check (role in ('admin', 'editor', 'viewer', 'sales'));
+```
+
 ### Supabase SQL Editor — spustit jednorázově
 
 **Důležité:** psal jsem jen politiky, které jsem sám v téhle session zaváděl (seznam níže). Pokud
