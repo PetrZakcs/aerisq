@@ -10,15 +10,15 @@
     },
     {
       "source": "/clients",
-      "destination": "/portal"
+      "destination": "/portal.html"
     },
     {
       "source": "/clients/(.*)",
-      "destination": "/portal"
+      "destination": "/portal.html"
     },
     {
       "source": "/portal/(.*)",
-      "destination": "/portal"
+      "destination": "/portal.html"
     },
     {
       "source": "/(.*)",
