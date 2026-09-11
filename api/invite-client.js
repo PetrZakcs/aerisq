@@ -4,7 +4,7 @@
 // don't have to separately request one. Callable by any authenticated caller, same trust model
 // admin-create-user.js already uses (see SETUP.md for the RLS follow-up that tightens this to
 // role='admin' specifically).
-const { getUserFromToken, adminCreateUser, updateRow, selectRows, sendMagicLink } = require('./_lib/supabaseAdmin');
+const { getUserFromToken, adminCreateUser, getUserByEmail, updateRow, selectRows, sendMagicLink } = require('./_lib/supabaseAdmin');
 
 const PORTAL_URL = process.env.PORTAL_URL || 'https://aerisq.tech/clients';
 
@@ -38,8 +38,21 @@ module.exports = async (req, res) => {
     // Already invited: just resend the magic link instead of trying (and failing) to create a
     // second auth account for the same email.
     if (!client.auth_user_id) {
-      const created = await adminCreateUser({ email: client.email, emailConfirm: true });
-      await updateRow('clients', `id=eq.${encodeURIComponent(clientId)}`, { auth_user_id: created.id });
+      let authUserId;
+      try {
+        const created = await adminCreateUser({ email: client.email, emailConfirm: true });
+        authUserId = created.id;
+      } catch (e) {
+        // The email already has a Supabase Auth account — most commonly a staff member's own
+        // address being (re)used as a test client, or a client invited once before whose
+        // auth_user_id link got lost. Recover by linking to that existing account instead of
+        // failing the whole invite.
+        if (!e.isDuplicateEmail) throw e;
+        const existing = await getUserByEmail(client.email);
+        if (!existing) throw e;
+        authUserId = existing.id;
+      }
+      await updateRow('clients', `id=eq.${encodeURIComponent(clientId)}`, { auth_user_id: authUserId });
     }
 
     const emailSent = await sendMagicLink(client.email, PORTAL_URL);

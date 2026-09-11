@@ -1630,7 +1630,7 @@ class Component extends DCLogic {
         }
         const data = await res.json().catch(() => ({}));
         console.error('inviteClient failed', res.status, data);
-        this.setState(s => ({ inviteErrorByClient: { ...s.inviteErrorByClient, [id]: `Nepodařilo se (${res.status}): ${data.error || 'neznámá chyba'}` } }));
+        this.setState(s => ({ inviteErrorByClient: { ...s.inviteErrorByClient, [id]: `Nepodařilo se (${res.status}): ${data.message || data.error || 'neznámá chyba'}` } }));
       }
     } catch (e) {
       console.error('inviteClient failed', e);
