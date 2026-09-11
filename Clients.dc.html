@@ -163,9 +163,10 @@
             <p style="color:#52525b;font-size:13px;margin:0">Zatím žádné faktury.</p>
           </sc-if>
           <sc-for list="{{ activeProject.invoices }}" as="inv" hint-placeholder-count="2">
-            <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:13px">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:13px;gap:8px">
               <span style="color:#d4d4d8">{{ inv.amount }} {{ inv.currency }}</span>
               <span style="{{ inv.statusStyle }}">{{ inv.statusLabel }}</span>
+              <button onClick="{{ inv.onAskQuestion }}" style="background:transparent;border:1px solid rgba(255,255,255,.14);color:#71717a;border-radius:4px;padding:4px 8px;font-family:'JetBrains Mono',monospace;font-size:10px;cursor:pointer">❓ Dotaz</button>
             </div>
           </sc-for>
         </div>
@@ -177,12 +178,23 @@
           <p style="color:#52525b;font-size:13px;margin:0">Zatím žádné dokumenty.</p>
         </sc-if>
         <sc-for list="{{ activeProject.documents }}" as="doc" hint-placeholder-count="2">
-          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.06)">
-            <div>
-              <div style="color:#fafafa;font-size:13px">{{ doc.title }}</div>
-              <div style="color:#52525b;font-size:11px;font-family:'JetBrains Mono',monospace">{{ doc.categoryLabel }}</div>
+          <div style="padding:10px 0;border-bottom:1px solid rgba(255,255,255,.06)">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+              <div>
+                <div style="color:#fafafa;font-size:13px">{{ doc.title }}</div>
+                <div style="color:#52525b;font-size:11px;font-family:'JetBrains Mono',monospace">{{ doc.categoryLabel }}</div>
+              </div>
+              <button onClick="{{ doc.onOpen }}" style="background:transparent;border:1px solid rgba(255,255,255,.14);color:#34d399;border-radius:4px;padding:6px 12px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer">Otevřít →</button>
             </div>
-            <button onClick="{{ doc.onOpen }}" style="background:transparent;border:1px solid rgba(255,255,255,.14);color:#34d399;border-radius:4px;padding:6px 12px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer">Otevřít →</button>
+            <div style="display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap">
+              <select value="{{ doc.reviewStatus }}" onChange="{{ doc.onStatusChange }}" disabled="{{ doc.statusBusy }}" style="padding:5px 8px;background:#000;border:1px solid rgba(255,255,255,.14);border-radius:4px;color:{{ doc.reviewStatusColor }};font-size:11px;font-family:'JetBrains Mono',monospace">
+                <option value="pending_review">Ke schválení</option>
+                <option value="approved">Schváleno</option>
+                <option value="changes_requested">Potřebuje úpravy</option>
+              </select>
+              <input placeholder="Poznámka k dokumentu (nepovinné)…" value="{{ doc.noteDraft }}" onChange="{{ doc.onNoteChange }}" style="flex:1;min-width:160px;padding:5px 8px;background:#000;border:1px solid rgba(255,255,255,.14);border-radius:4px;color:#fafafa;font-size:11px;font-family:'Manrope',sans-serif" />
+              <button onClick="{{ doc.onSaveNote }}" disabled="{{ doc.statusBusy }}" style="background:transparent;border:1px solid rgba(255,255,255,.14);color:#71717a;border-radius:4px;padding:5px 10px;font-family:'JetBrains Mono',monospace;font-size:10px;cursor:pointer">Uložit</button>
+            </div>
           </div>
         </sc-for>
       </div>
@@ -224,6 +236,12 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 const PHASE_LABELS = { 1: 'Discovery', 2: 'Engineering', 3: 'Deployment' };
 const DOC_CATEGORY_LABELS = { offer: 'Nabídka', contract: 'Smlouva', deliverable: 'Výstup', general: 'Dokument' };
 const INVOICE_STATUS_LABELS = { draft: 'Koncept', sent: 'Odesláno', paid: 'Zaplaceno' };
+// Client-settable review status — kept separate from the admin-only document fields (title,
+// category, storage_path); the write goes through /api/portal-document-url?kind=set-document-status
+// (service-role backed, ownership-checked server-side) rather than a direct table PATCH, so a
+// client can never touch any other column on the row.
+const DOC_STATUS_LABELS = { pending_review: 'Ke schválení', approved: 'Schváleno', changes_requested: 'Potřebuje úpravy' };
+const DOC_STATUS_COLORS = { pending_review: '#a1a1aa', approved: '#34d399', changes_requested: '#fbbf24' };
 
 class Component extends DCLogic {
   state = {
@@ -234,6 +252,7 @@ class Component extends DCLogic {
     projects: [], milestonesByProject: {}, invoicesByProject: {}, documentsByProject: {}, messagesByProject: {},
     activeProjectId: '',
     messageDrafts: {}, messageBusy: {},
+    docNoteDrafts: {}, docStatusBusy: {},
     // Live data pulled from external tools (see the ?kind=invoices/progress handlers in
     // api/portal-document-url.js) — not the manually entered Supabase invoices/milestones above.
     // Client-level (Fakturoid pairing is per-client)
@@ -411,6 +430,35 @@ class Component extends DCLogic {
     this.setState(s => ({ messageBusy: { ...s.messageBusy, [projectId]: false } }));
   };
 
+  setDocumentNoteDraft(docId, val) {
+    this.setState(s => ({ docNoteDrafts: { ...s.docNoteDrafts, [docId]: val } }));
+  }
+
+  setDocumentStatus = async (doc, status, note) => {
+    this.setState(s => ({ docStatusBusy: { ...s.docStatusBusy, [doc.id]: true } }));
+    try {
+      const res = await fetch('/api/portal-document-url?kind=set-document-status', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${this.state.session.access_token}` },
+        body: JSON.stringify({ documentId: doc.id, status, note: note !== undefined ? note : doc.client_note })
+      });
+      if (res.ok) {
+        const documents = await this.fetchTable('documents', this.state.session, `&project_id=eq.${doc.project_id}&order=created_at.desc`);
+        this.setState(s => ({ documentsByProject: { ...s.documentsByProject, [doc.project_id]: documents } }));
+      }
+    } catch (e) {
+      console.error('[portal] setDocumentStatus failed', e);
+    }
+    this.setState(s => ({ docStatusBusy: { ...s.docStatusBusy, [doc.id]: false } }));
+  };
+
+  // A client never changes an invoice's status directly (that stays authoritative — live Fakturoid
+  // data or admin-entered) — this just pre-fills the existing message box with a reference so the
+  // question lands in the same thread the team already watches (and already gets Slack-pinged).
+  askInvoiceQuestion = (projectId, inv) => {
+    this.setMessageDraft(projectId, `Ohledně faktury ${inv.amount} ${inv.currency} (splatnost ${inv.due_date || '—'}): `);
+  };
+
   openDocument = async (doc) => {
     try {
       const res = await fetch(`/api/portal-document-url?documentId=${encodeURIComponent(doc.id)}`, {
@@ -440,12 +488,21 @@ class Component extends DCLogic {
       const invoices = (s.invoicesByProject[active.id] || []).map(inv => ({
         ...inv,
         statusLabel: INVOICE_STATUS_LABELS[inv.status] || inv.status,
-        statusStyle: `font-family:'JetBrains Mono',monospace;font-size:11px;padding:3px 8px;border-radius:10px;background:${inv.status === 'paid' ? 'rgba(52,211,153,.12)' : 'rgba(255,255,255,.06)'};color:${inv.status === 'paid' ? '#34d399' : '#a1a1aa'}`
+        statusStyle: `font-family:'JetBrains Mono',monospace;font-size:11px;padding:3px 8px;border-radius:10px;background:${inv.status === 'paid' ? 'rgba(52,211,153,.12)' : 'rgba(255,255,255,.06)'};color:${inv.status === 'paid' ? '#34d399' : '#a1a1aa'}`,
+        onAskQuestion: () => this.askInvoiceQuestion(active.id, inv)
       }));
       const documents = (s.documentsByProject[active.id] || []).map(doc => ({
         ...doc,
         categoryLabel: DOC_CATEGORY_LABELS[doc.category] || 'Dokument',
-        onOpen: () => this.openDocument(doc)
+        onOpen: () => this.openDocument(doc),
+        reviewStatus: doc.status || 'pending_review',
+        reviewStatusLabel: DOC_STATUS_LABELS[doc.status || 'pending_review'],
+        reviewStatusColor: DOC_STATUS_COLORS[doc.status || 'pending_review'],
+        statusBusy: !!s.docStatusBusy[doc.id],
+        onStatusChange: (e) => this.setDocumentStatus(doc, e.target.value),
+        noteDraft: (s.docNoteDrafts[doc.id] !== undefined) ? s.docNoteDrafts[doc.id] : (doc.client_note || ''),
+        onNoteChange: (e) => this.setDocumentNoteDraft(doc.id, e.target.value),
+        onSaveNote: () => this.setDocumentStatus(doc, doc.status || 'pending_review', (s.docNoteDrafts[doc.id] !== undefined) ? s.docNoteDrafts[doc.id] : (doc.client_note || ''))
       }));
       const messages = (s.messagesByProject[active.id] || []).map(msg => ({
         ...msg,

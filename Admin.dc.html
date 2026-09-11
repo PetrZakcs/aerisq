@@ -317,6 +317,9 @@
                   <strong style="color:#fafafa;font-size:14px">{{ client.name }}</strong>
                 </sc-if>
                 <span style="{{ client.statusBadgeStyle }}">{{ client.statusBadgeLabel }}</span>
+                <sc-if value="{{ client.hasNeedsReply }}" hint-placeholder-val="{{ false }}">
+                  <span style="background:rgba(251,191,36,.12);color:#fbbf24;border:1px solid rgba(251,191,36,.3);border-radius:20px;padding:2px 8px;font-family:'JetBrains Mono',monospace;font-size:10px;margin-left:6px">💬 čeká na odpověď ({{ client.needsReplyCount }})</span>
+                </sc-if>
                 <div style="color:#71717a;font-size:12px;font-family:'JetBrains Mono',monospace">{{ client.company }} · {{ client.email }}</div>
               </div>
               <div style="display:flex;align-items:center;gap:8px">
@@ -364,7 +367,11 @@
               <sc-for list="{{ client.projects }}" as="project" hint-placeholder-count="1">
                 <details style="border:1px solid rgba(255,255,255,.08);border-radius:6px;background:#050505;overflow:hidden">
                   <summary style="cursor:pointer;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;list-style:none">
-                    <div style="font-size:14px;font-weight:700;color:#fafafa">{{ project.name }}</div>
+                    <div style="font-size:14px;font-weight:700;color:#fafafa">{{ project.name }}
+                      <sc-if value="{{ project.needsReply }}" hint-placeholder-val="{{ false }}">
+                        <span style="background:rgba(251,191,36,.12);color:#fbbf24;border:1px solid rgba(251,191,36,.3);border-radius:20px;padding:2px 8px;font-family:'JetBrains Mono',monospace;font-size:10px;margin-left:6px;font-weight:400">💬 čeká na odpověď</span>
+                      </sc-if>
+                    </div>
                     <div style="color:#71717a;font-size:11px;font-family:'JetBrains Mono',monospace">Fáze {{ project.phase }} · cíl {{ project.target_date }}</div>
                   </summary>
                   <div style="padding:14px 16px;border-top:1px solid rgba(255,255,255,.06)">
@@ -507,7 +514,11 @@
           <div style="padding:16px 18px;border-bottom:1px solid rgba(255,255,255,.06);background:#0a0a0a;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
             <div>
               <strong style="color:#fafafa;font-size:14px">{{ doc.title }}</strong>
+              <span style="{{ doc.reviewStatusStyle }}">{{ doc.reviewStatusLabel }}</span>
               <div style="color:#71717a;font-size:12px;font-family:'JetBrains Mono',monospace">{{ doc.projectName }} · {{ doc.categoryLabel }}</div>
+              <sc-if value="{{ doc.hasClientNote }}" hint-placeholder-val="{{ false }}">
+                <div style="color:#a1a1aa;font-size:12px;margin-top:4px">💬 {{ doc.client_note }}</div>
+              </sc-if>
             </div>
             <div style="display:flex;gap:10px;align-items:center">
               <button onClick="{{ doc.onOpen }}" style="background:transparent;border:none;color:#34d399;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer">Open →</button>
@@ -1158,6 +1169,23 @@ class Component extends DCLogic {
 
   dismissMutationError = () => this.setState({ mutationError: '' });
 
+  // Fire-and-forget: tells the client by email that something changed in their project (new
+  // message/invoice/document/milestone). Never awaited by callers and never surfaces an error —
+  // a missing RESEND_API_KEY or a flaky send must not block or fail the admin action that
+  // triggered it (the underlying write already succeeded by the time this runs).
+  notifyClient = async (projectId, event) => {
+    try {
+      const session = await this.ensureFreshSession();
+      await fetch('/api/portal-document-url?kind=notify-client', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session?.access_token || ''}` },
+        body: JSON.stringify({ projectId, event })
+      });
+    } catch (e) {
+      console.error('[admin] notifyClient failed', e);
+    }
+  };
+
   // Shared by mutate() and every other place that calls an authenticated endpoint directly
   // (inviteClient, createUserAccount, uploadDocument, openDocument). A request that still comes
   // back 401 even after ensureFreshSession() tried to refresh means the session is genuinely dead
@@ -1697,7 +1725,7 @@ class Component extends DCLogic {
     const draft = this.getDraft(projectId);
     if (!draft.milestoneTitle.trim()) return;
     const ok = await this.mutate('POST', '/rest/v1/milestones', { project_id: projectId, title: draft.milestoneTitle, due_date: draft.milestoneDate || null });
-    if (ok) this.setDraft(projectId, { milestoneTitle: '', milestoneDate: '' });
+    if (ok) { this.setDraft(projectId, { milestoneTitle: '', milestoneDate: '' }); this.notifyClient(projectId, 'milestone'); }
     this.loadAll(this.state.session);
   };
 
@@ -1710,7 +1738,7 @@ class Component extends DCLogic {
     const draft = this.getDraft(projectId);
     if (!draft.invoiceAmount) return;
     const ok = await this.mutate('POST', '/rest/v1/invoices', { project_id: projectId, amount: Number(draft.invoiceAmount), currency: 'EUR', status: draft.invoiceStatus, due_date: draft.invoiceDueDate || null });
-    if (ok) this.setDraft(projectId, { invoiceAmount: '', invoiceStatus: 'draft', invoiceDueDate: '' });
+    if (ok) { this.setDraft(projectId, { invoiceAmount: '', invoiceStatus: 'draft', invoiceDueDate: '' }); this.notifyClient(projectId, 'invoice'); }
     this.loadAll(this.state.session);
   };
 
@@ -1726,7 +1754,7 @@ class Component extends DCLogic {
     const text = (draft.messageText || '').trim();
     if (!text) return;
     const ok = await this.mutate('POST', '/rest/v1/messages', { project_id: projectId, sender: 'team', body: text });
-    if (ok) this.setDraft(projectId, { messageText: '' });
+    if (ok) { this.setDraft(projectId, { messageText: '' }); this.notifyClient(projectId, 'message'); }
     this.loadAll(this.state.session);
   };
 
@@ -1755,7 +1783,7 @@ class Component extends DCLogic {
     // `documents` is a private bucket — storage_path is what portal-document-url.js signs on
     // request; no public URL is stored anymore (see SETUP.md).
     const ok = await this.mutate('POST', '/rest/v1/documents', { project_id: s.newDocProjectId, title: s.newDocTitle, category: s.newDocCategory, storage_path: path });
-    if (ok) this.setState({ newDocTitle: '', newDocFile: null, newDocProjectId: '', newDocCategory: 'general' });
+    if (ok) { this.notifyClient(s.newDocProjectId, 'document'); this.setState({ newDocTitle: '', newDocFile: null, newDocProjectId: '', newDocCategory: 'general' }); }
     this.loadAll(s.session);
   };
 
@@ -1851,9 +1879,13 @@ class Component extends DCLogic {
     const inputStyle = "padding:11px 12px;background:#000;border:1px solid rgba(255,255,255,.14);border-radius:4px;color:#fafafa;font-size:13px;font-family:'Manrope',sans-serif";
     const smallSelectStyle = inputStyle + ";padding:6px 8px;font-size:12px";
     const primaryBtnStyle = (enabled) => `padding:11px 20px;background:#34d399;color:#000;border:none;border-radius:4px;font-weight:700;font-size:13px;cursor:pointer;opacity:${enabled?1:0.4}`;
+    // Projects whose last message was from the client and nobody on the team has replied yet —
+    // computed straight from state here (before the fuller `projects` list below exists) just to
+    // badge the tab; needsReply on each project itself is computed again down there.
+    const needsReplyTotal = Object.values(s.messagesByProject || {}).filter(msgs => msgs.length > 0 && msgs[msgs.length - 1].sender === 'client').length;
     const tabDefs = [
       { key: 'leads', label: 'Leads' },
-      { key: 'clients', label: 'Clients & Projects' },
+      { key: 'clients', label: needsReplyTotal > 0 ? `Clients & Projects (${needsReplyTotal})` : 'Clients & Projects' },
       { key: 'documents', label: 'Documents' },
       { key: 'stats', label: 'Stats' },
       { key: 'sales_team', label: 'Obchodníci' },
@@ -1943,6 +1975,10 @@ class Component extends DCLogic {
         onSaveMondayBoardId: () => this.saveProjectMondayBoardId(p.id),
         liveProgress: s.adminLiveProgressByProject[p.id] || [],
         hasLiveProgress: (s.adminLiveProgressByProject[p.id] || []).length > 0,
+        // Client spoke last in this thread and nobody from the team has replied yet — surfaced as
+        // a badge on the client card and a total count on the tab, since there's no separate
+        // "unread" tracking (no per-viewer read receipts table) and this is a good enough proxy.
+        needsReply: messages.length > 0 && messages[messages.length - 1].sender === 'client',
         messages,
         newMessageText: draft.messageText,
         onMessageTextChange: (e) => this.setDraft(p.id, { messageText: e.target.value }),
@@ -1967,9 +2003,12 @@ class Component extends DCLogic {
     // createProjectForClient above).
     const clientsWithProjects = clientsWithActions.map(c => {
       const newProjectDraft = this.getNewProjectDraft(c.id);
+      const clientProjects = projects.filter(p => p.client_id === c.id);
       return {
         ...c,
-        projects: projects.filter(p => p.client_id === c.id),
+        projects: clientProjects,
+        needsReplyCount: clientProjects.filter(p => p.needsReply).length,
+        hasNeedsReply: clientProjects.some(p => p.needsReply),
         newProjectNameDraft: newProjectDraft.name,
         newProjectPhaseDraft: newProjectDraft.phase,
         newProjectTargetDateDraft: newProjectDraft.targetDate,
@@ -1989,13 +2028,24 @@ class Component extends DCLogic {
 
     const projectNameById = Object.fromEntries(s.projects.map(p => [p.id, p.name]));
     const docCategoryLabels = { offer: 'Nabídka', contract: 'Smlouva', deliverable: 'Výstup', general: 'Obecný dokument' };
-    const documents = s.documents.map(d => ({
-      ...d,
-      projectName: projectNameById[d.project_id] || '—',
-      categoryLabel: docCategoryLabels[d.category] || 'Obecný dokument',
-      onOpen: () => this.openDocument(d),
-      onDelete: () => this.deleteDocument(d.id)
-    }));
+    // Client-settable review status (see api/portal-document-url.js's set-document-status) — read
+    // only here, admin never writes doc.status/client_note directly.
+    const docReviewLabels = { pending_review: 'Ke schválení', approved: 'Schváleno', changes_requested: 'Potřebuje úpravy' };
+    const docReviewColors = { pending_review: 'rgba(255,255,255,.06)|#a1a1aa', approved: 'rgba(52,211,153,.12)|#34d399', changes_requested: 'rgba(251,191,36,.12)|#fbbf24' };
+    const documents = s.documents.map(d => {
+      const reviewStatus = d.status || 'pending_review';
+      const [bg, fg] = (docReviewColors[reviewStatus] || docReviewColors.pending_review).split('|');
+      return {
+        ...d,
+        projectName: projectNameById[d.project_id] || '—',
+        categoryLabel: docCategoryLabels[d.category] || 'Obecný dokument',
+        reviewStatusLabel: docReviewLabels[reviewStatus] || reviewStatus,
+        reviewStatusStyle: `margin-left:8px;font-family:'JetBrains Mono',monospace;font-size:10px;padding:2px 8px;border-radius:10px;background:${bg};color:${fg}`,
+        hasClientNote: !!d.client_note,
+        onOpen: () => this.openDocument(d),
+        onDelete: () => this.deleteDocument(d.id)
+      };
+    });
 
     // Stats tab — computed client-side from data already loaded for the other tabs, no extra
     // endpoint/query needed.

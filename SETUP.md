@@ -1,5 +1,52 @@
 # Setup checklist — po dnešních změnách
 
+## 🆕 11. 9. 2026 (7) — klient může schvalovat dokumenty, dotazovat se na faktury
+
+Klient v portálu u každého dokumentu nastaví stav (*Ke schválení / Schváleno / Potřebuje úpravy*)
+a napíše poznámku — vy to uvidíte jako barevný štítek + poznámku v adminu na záložce Documents, a
+pokud máte nastavený `SLACK_WEBHOOK_URL`, přijde i ping do Slacku. Stav faktur klient **neupravuje
+přímo** (zůstává autoritativní — živá data z Fakturoidu nebo ručně zadaná ve vás) — místo toho má
+u každé faktury tlačítko „❓ Dotaz", co jen přednastaví zprávu v existujícím vlákně zpráv (žádný
+nový mechanismus, znovupoužívá `portal-send-message.js` a tedy i Slack notifikaci, co už existuje).
+
+### Supabase SQL Editor — spustit jednorázově
+
+alter table documents add column if not exists status text not null default 'pending_review'
+  check (status in ('pending_review','approved','changes_requested'));
+alter table documents add column if not exists client_note text;
+
+Žádné nové RLS politiky nejsou potřeba — zápis jde přes `/api/portal-document-url?kind=set-document-status`
+(service-role, ověřuje vlastnictví projektu na serveru), ne přímý PATCH z portálu, takže klient
+nemůže sáhnout na žádný jiný sloupec dokumentu (title, category, storage_path zůstávají jen vaše).
+
+## 🆕 11. 9. 2026 (6) — notifikace: e-mail klientovi při nové zprávě/faktuře/dokumentu/milníku, „čeká na odpověď" v adminu
+
+Dvě věci:
+
+1. **Klient dostane e-mail**, kdykoliv mu tým přidá zprávu, fakturu, dokument nebo milník — posílá
+   se přes Resend (stejný klíč jako u magic-linku, ale Resend teď voláme přímo z vlastního API, ne
+   přes Supabase SMTP). Odkaz v mailu vede na `/clients`.
+2. **V adminu se objeví žlutý odznak** „💬 čeká na odpověď" u klienta i u konkrétního projektu,
+   kdykoliv poslední zprávu v tom vlákně napsal klient a tým na ni ještě neodpověděl — plus počet
+   v záhlaví záložky „Clients & Projects". Žádná nová tabulka, počítá se to jen z existujících zpráv.
+
+### Vercel — jedna nová environment variable
+
+Bez tohohle se e-maily o změnách tiše neodešlou (žádná chyba se neukáže, jen se nic nestane —
+`sendEmail()` v `api/_lib/resend.js` to schválně nechává být best-effort, ať se kvůli chybějícímu
+klíči nerozbije samotné přidání faktury/zprávy).
+
+| Klíč | Hodnota | Poznámka |
+|---|---|---|
+| `RESEND_API_KEY` | (stejný klíč, co jste zadal do Supabase SMTP Settings) | Settings → Environment Variables → Add. Po uložení je potřeba **redeploy** (Deployments → poslední nasazení → Redeploy), jinak se nová hodnota do běžících funkcí nepropíše. |
+
+### Co dělá nový endpoint
+
+`POST /api/portal-document-url?kind=notify-client` (jen pro přihlášené staff) — body
+`{ projectId, event }`, kde `event` je `message` / `invoice` / `document` / `milestone`. Volá se
+automaticky z `admin.html` po úspěšném přidání zprávy/faktury/dokumentu/milníku (fire-and-forget,
+nic neblokuje a chybu neukazuje adminovi — write do Supabase už proběhl, e-mail je jen navíc).
+
 ## 🆕 11. 9. 2026 (5) — poznámky k obchodníkům, objem zakázek, a „mozek" klientské stránky
 
 Tři rozšíření na dnešní práci:
