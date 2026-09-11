@@ -281,138 +281,132 @@
 
       <div style="border:1px solid rgba(255,255,255,.1);border-radius:6px;overflow:hidden">
         <sc-for list="{{ clients }}" as="client" hint-placeholder-count="3">
-          <div style="padding:16px 18px;border-bottom:1px solid rgba(255,255,255,.06);background:#0a0a0a;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
-            <div>
-              <strong style="color:#fafafa;font-size:14px">{{ client.name }}</strong>
-              <span style="{{ client.statusBadgeStyle }}">{{ client.statusBadgeLabel }}</span>
-              <div style="color:#71717a;font-size:12px;font-family:'JetBrains Mono',monospace">{{ client.company }} · {{ client.email }}</div>
-            </div>
-            <div style="display:flex;align-items:center;gap:8px">
-              <sc-if value="{{ client.canInvite }}" hint-placeholder-val="{{ false }}">
-                <button onClick="{{ client.onInvite }}" disabled="{{ client.inviteBusy }}" style="{{ client.inviteBtnStyle }}">{{ client.inviteBtnLabel }}</button>
-              </sc-if>
-              <button onClick="{{ client.onToggleArchive }}" style="background:transparent;border:1px solid rgba(255,255,255,.14);color:#71717a;border-radius:4px;padding:6px 12px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer">{{ client.archiveBtnLabel }}</button>
-              <button onClick="{{ client.onDelete }}" style="background:transparent;border:1px solid rgba(248,113,113,.3);color:#f87171;border-radius:4px;padding:6px 12px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer">Smazat natrvalo</button>
-            </div>
-            <sc-if value="{{ client.hasInviteError }}" hint-placeholder-val="{{ false }}">
-              <div style="width:100%;font-family:'JetBrains Mono',monospace;font-size:11px;color:#f87171">{{ client.inviteError }}</div>
-            </sc-if>
-            <div style="width:100%;display:flex;align-items:center;gap:8px;margin-top:4px">
-              <label style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#52525b;white-space:nowrap">Fakturoid subject ID</label>
-              <input placeholder="např. 16" value="{{ client.fakturoidSubjectIdDraft }}" onChange="{{ client.onFakturoidIdChange }}" style="{{ smallSelectStyle }};width:90px" />
-              <button onClick="{{ client.onSaveFakturoidId }}" style="background:transparent;border:1px solid rgba(255,255,255,.14);color:#71717a;border-radius:4px;padding:6px 12px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer">Uložit</button>
-            </div>
-          </div>
-        </sc-for>
-      </div>
-    </sc-if>
-
-    <sc-if value="{{ isProjectsTab }}" hint-placeholder-val="{{ false }}">
-      <div style="border:1px solid rgba(255,255,255,.1);border-radius:6px;background:#0a0a0a;padding:24px;margin-bottom:24px">
-        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;letter-spacing:.04em;margin-bottom:14px">NEW PROJECT</div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:14px">
-          <input placeholder="Project name" value="{{ newProjectName }}" onChange="{{ setNewProjectName }}" style="{{ inputStyle }}" />
-          <select value="{{ newProjectClientId }}" onChange="{{ setNewProjectClientId }}" style="{{ inputStyle }}">
-            <option value="">Select client</option>
-            <sc-for list="{{ clients }}" as="c" hint-placeholder-count="3">
-              <option value="{{ c.id }}">{{ c.name }}</option>
-            </sc-for>
-          </select>
-          <select value="{{ newProjectPhase }}" onChange="{{ setNewProjectPhase }}" style="{{ inputStyle }}">
-            <option value="1">Phase 1 — Discovery</option>
-            <option value="2">Phase 2 — Engineering</option>
-            <option value="3">Phase 3 — Deployment</option>
-          </select>
-          <input type="date" value="{{ newProjectTargetDate }}" onChange="{{ setNewProjectTargetDate }}" style="{{ inputStyle }}" />
-        </div>
-        <button onClick="{{ createProject }}" disabled="{{ newProjectCannotSubmit }}" style="{{ primaryBtnStyle }}">Add Project</button>
-      </div>
-
-      <div style="display:flex;flex-direction:column;gap:16px">
-        <sc-for list="{{ projects }}" as="project" hint-placeholder-count="3">
-          <div style="border:1px solid rgba(255,255,255,.1);border-radius:6px;background:#0a0a0a;padding:22px">
-            <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:14px">
+          <div style="border-bottom:1px solid rgba(255,255,255,.06);background:#0a0a0a">
+            <div style="padding:16px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
               <div>
-                <div style="font-size:15px;font-weight:700;color:#fafafa">{{ project.name }}</div>
-                <div style="color:#71717a;font-size:12px;font-family:'JetBrains Mono',monospace">{{ project.clientName }} · target {{ project.target_date }}</div>
+                <strong style="color:#fafafa;font-size:14px">{{ client.name }}</strong>
+                <span style="{{ client.statusBadgeStyle }}">{{ client.statusBadgeLabel }}</span>
+                <div style="color:#71717a;font-size:12px;font-family:'JetBrains Mono',monospace">{{ client.company }} · {{ client.email }}</div>
               </div>
               <div style="display:flex;align-items:center;gap:8px">
-                <select value="{{ project.phase }}" onChange="{{ project.onPhaseChange }}" style="{{ smallSelectStyle }}">
-                  <option value="1">Phase 1</option>
-                  <option value="2">Phase 2</option>
-                  <option value="3">Phase 3</option>
-                </select>
-                <button onClick="{{ project.onDelete }}" style="background:transparent;border:1px solid rgba(255,255,255,.14);color:#71717a;border-radius:4px;padding:6px 12px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer">Delete</button>
+                <sc-if value="{{ client.canInvite }}" hint-placeholder-val="{{ false }}">
+                  <button onClick="{{ client.onInvite }}" disabled="{{ client.inviteBusy }}" style="{{ client.inviteBtnStyle }}">{{ client.inviteBtnLabel }}</button>
+                </sc-if>
+                <button onClick="{{ client.onToggleArchive }}" style="background:transparent;border:1px solid rgba(255,255,255,.14);color:#71717a;border-radius:4px;padding:6px 12px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer">{{ client.archiveBtnLabel }}</button>
+                <button onClick="{{ client.onDelete }}" style="background:transparent;border:1px solid rgba(248,113,113,.3);color:#f87171;border-radius:4px;padding:6px 12px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer">Smazat natrvalo</button>
+              </div>
+              <sc-if value="{{ client.hasInviteError }}" hint-placeholder-val="{{ false }}">
+                <div style="width:100%;font-family:'JetBrains Mono',monospace;font-size:11px;color:#f87171">{{ client.inviteError }}</div>
+              </sc-if>
+              <div style="width:100%;display:flex;align-items:center;gap:8px;margin-top:4px">
+                <label style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#52525b;white-space:nowrap">Fakturoid subject ID</label>
+                <input placeholder="např. 16" value="{{ client.fakturoidSubjectIdDraft }}" onChange="{{ client.onFakturoidIdChange }}" style="{{ smallSelectStyle }};width:90px" />
+                <button onClick="{{ client.onSaveFakturoidId }}" style="background:transparent;border:1px solid rgba(255,255,255,.14);color:#71717a;border-radius:4px;padding:6px 12px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer">Uložit</button>
               </div>
             </div>
 
-            <div style="border-top:1px solid rgba(255,255,255,.08);padding-top:14px;margin-bottom:14px">
-              <label style="display:flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#a1a1aa;margin-bottom:10px;cursor:pointer">
-                <input type="checkbox" checked="{{ project.offerVisible }}" onChange="{{ project.onOfferVisibleChange }}" />
-                Viditelné klientovi jako nabídka (fáze 0, před podpisem)
-              </label>
-              <div style="display:flex;gap:8px">
-                <textarea placeholder="Text nabídky zobrazený klientovi v portálu…" value="{{ project.offerSummaryDraft }}" onChange="{{ project.onOfferSummaryChange }}" rows="2" style="{{ inputStyle }};flex:1;resize:vertical"></textarea>
-                <button onClick="{{ project.onSaveOffer }}" style="{{ primaryBtnStyle }}">Uložit</button>
-              </div>
-            </div>
+            <!-- Projekty tohoto klienta — dřív samostatná záložka Projects, teď zanořené sem, ať je
+                 vše na jednom místě. Sbalitelné, ať stránka nepřeroste u klientů s víc projekty
+                 (stejný vzor jako u Leads). -->
+            <div style="padding:0 18px 18px;display:flex;flex-direction:column;gap:10px">
+              <sc-for list="{{ client.projects }}" as="project" hint-placeholder-count="1">
+                <details style="border:1px solid rgba(255,255,255,.08);border-radius:6px;background:#050505;overflow:hidden">
+                  <summary style="cursor:pointer;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;list-style:none">
+                    <div style="font-size:14px;font-weight:700;color:#fafafa">{{ project.name }}</div>
+                    <div style="color:#71717a;font-size:11px;font-family:'JetBrains Mono',monospace">Fáze {{ project.phase }} · cíl {{ project.target_date }}</div>
+                  </summary>
+                  <div style="padding:14px 16px;border-top:1px solid rgba(255,255,255,.06)">
+                    <div style="display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-bottom:14px">
+                      <select value="{{ project.phase }}" onChange="{{ project.onPhaseChange }}" style="{{ smallSelectStyle }}">
+                        <option value="1">Phase 1</option>
+                        <option value="2">Phase 2</option>
+                        <option value="3">Phase 3</option>
+                      </select>
+                      <button onClick="{{ project.onDelete }}" style="background:transparent;border:1px solid rgba(255,255,255,.14);color:#71717a;border-radius:4px;padding:6px 12px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer">Delete</button>
+                    </div>
 
-            <div style="border-top:1px solid rgba(255,255,255,.08);padding-top:14px;margin-bottom:14px">
-              <label style="display:block;font-family:'JetBrains Mono',monospace;font-size:10px;color:#52525b;letter-spacing:.04em;margin-bottom:8px">MONDAY.COM BOARD ID (živý pokrok v portálu)</label>
-              <div style="display:flex;gap:8px">
-                <input placeholder="Board ID" value="{{ project.mondayBoardIdDraft }}" onChange="{{ project.onMondayBoardIdChange }}" style="{{ inputStyle }};flex:1" />
-                <button onClick="{{ project.onSaveMondayBoardId }}" style="{{ primaryBtnStyle }}">Uložit</button>
-              </div>
-            </div>
+                    <div style="border-top:1px solid rgba(255,255,255,.08);padding-top:14px;margin-bottom:14px">
+                      <label style="display:flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#a1a1aa;margin-bottom:10px;cursor:pointer">
+                        <input type="checkbox" checked="{{ project.offerVisible }}" onChange="{{ project.onOfferVisibleChange }}" />
+                        Viditelné klientovi jako nabídka (fáze 0, před podpisem)
+                      </label>
+                      <div style="display:flex;gap:8px">
+                        <textarea placeholder="Text nabídky zobrazený klientovi v portálu…" value="{{ project.offerSummaryDraft }}" onChange="{{ project.onOfferSummaryChange }}" rows="2" style="{{ inputStyle }};flex:1;resize:vertical"></textarea>
+                        <button onClick="{{ project.onSaveOffer }}" style="{{ primaryBtnStyle }}">Uložit</button>
+                      </div>
+                    </div>
 
-            <div style="border-top:1px solid rgba(255,255,255,.08);padding-top:14px;margin-bottom:14px">
-              <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#52525b;letter-spacing:.04em;margin-bottom:8px">MILESTONES</div>
-              <sc-for list="{{ project.milestones }}" as="m" hint-placeholder-count="2">
-                <div style="display:flex;justify-content:space-between;padding:6px 0;font-size:13px;color:#a1a1aa">
-                  <span>{{ m.title }} — {{ m.due_date }}</span>
-                  <button onClick="{{ m.onDelete }}" style="background:none;border:none;color:#52525b;cursor:pointer;font-size:11px;font-family:'JetBrains Mono',monospace">✕</button>
-                </div>
-              </sc-for>
-              <div style="display:flex;gap:8px;margin-top:8px">
-                <input placeholder="Milestone" value="{{ project.newMilestoneTitle }}" onChange="{{ project.onMilestoneTitleChange }}" style="{{ inputStyle }};flex:1" />
-                <input type="date" value="{{ project.newMilestoneDate }}" onChange="{{ project.onMilestoneDateChange }}" style="{{ inputStyle }}" />
-                <button onClick="{{ project.onAddMilestone }}" style="background:#34d399;color:#000;border:none;border-radius:4px;padding:0 14px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;font-weight:700">+</button>
-              </div>
-            </div>
+                    <div style="border-top:1px solid rgba(255,255,255,.08);padding-top:14px;margin-bottom:14px">
+                      <label style="display:block;font-family:'JetBrains Mono',monospace;font-size:10px;color:#52525b;letter-spacing:.04em;margin-bottom:8px">MONDAY.COM BOARD ID (živý pokrok v portálu)</label>
+                      <div style="display:flex;gap:8px">
+                        <input placeholder="Board ID" value="{{ project.mondayBoardIdDraft }}" onChange="{{ project.onMondayBoardIdChange }}" style="{{ inputStyle }};flex:1" />
+                        <button onClick="{{ project.onSaveMondayBoardId }}" style="{{ primaryBtnStyle }}">Uložit</button>
+                      </div>
+                    </div>
 
-            <div style="border-top:1px solid rgba(255,255,255,.08);padding-top:14px">
-              <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#52525b;letter-spacing:.04em;margin-bottom:8px">INVOICES</div>
-              <sc-for list="{{ project.invoices }}" as="inv" hint-placeholder-count="2">
-                <div style="display:flex;justify-content:space-between;padding:6px 0;font-size:13px;color:#a1a1aa">
-                  <span>{{ inv.amount }} {{ inv.currency }} — {{ inv.status }} (due {{ inv.due_date }})</span>
-                  <button onClick="{{ inv.onDelete }}" style="background:none;border:none;color:#52525b;cursor:pointer;font-size:11px;font-family:'JetBrains Mono',monospace">✕</button>
-                </div>
-              </sc-for>
-              <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
-                <input placeholder="Amount" value="{{ project.newInvoiceAmount }}" onChange="{{ project.onInvoiceAmountChange }}" style="{{ inputStyle }};width:100px" />
-                <select value="{{ project.newInvoiceStatus }}" onChange="{{ project.onInvoiceStatusChange }}" style="{{ inputStyle }}">
-                  <option value="draft">Draft</option>
-                  <option value="sent">Sent</option>
-                  <option value="paid">Paid</option>
-                </select>
-                <input type="date" value="{{ project.newInvoiceDueDate }}" onChange="{{ project.onInvoiceDueDateChange }}" style="{{ inputStyle }}" />
-                <button onClick="{{ project.onAddInvoice }}" style="background:#34d399;color:#000;border:none;border-radius:4px;padding:0 14px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;font-weight:700">+</button>
-              </div>
-            </div>
+                    <div style="border-top:1px solid rgba(255,255,255,.08);padding-top:14px;margin-bottom:14px">
+                      <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#52525b;letter-spacing:.04em;margin-bottom:8px">MILESTONES</div>
+                      <sc-for list="{{ project.milestones }}" as="m" hint-placeholder-count="2">
+                        <div style="display:flex;justify-content:space-between;padding:6px 0;font-size:13px;color:#a1a1aa">
+                          <span>{{ m.title }} — {{ m.due_date }}</span>
+                          <button onClick="{{ m.onDelete }}" style="background:none;border:none;color:#52525b;cursor:pointer;font-size:11px;font-family:'JetBrains Mono',monospace">✕</button>
+                        </div>
+                      </sc-for>
+                      <div style="display:flex;gap:8px;margin-top:8px">
+                        <input placeholder="Milestone" value="{{ project.newMilestoneTitle }}" onChange="{{ project.onMilestoneTitleChange }}" style="{{ inputStyle }};flex:1" />
+                        <input type="date" value="{{ project.newMilestoneDate }}" onChange="{{ project.onMilestoneDateChange }}" style="{{ inputStyle }}" />
+                        <button onClick="{{ project.onAddMilestone }}" style="background:#34d399;color:#000;border:none;border-radius:4px;padding:0 14px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;font-weight:700">+</button>
+                      </div>
+                    </div>
 
-            <div style="border-top:1px solid rgba(255,255,255,.08);padding-top:14px">
-              <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#52525b;letter-spacing:.04em;margin-bottom:8px">MESSAGES</div>
-              <div style="max-height:220px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:8px">
-                <sc-for list="{{ project.messages }}" as="msg" hint-placeholder-count="2">
-                  <div style="{{ msg.bubbleStyle }}">
-                    <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#52525b;margin-bottom:2px">{{ msg.senderLabel }} · {{ msg.timeLabel }}</div>
-                    <div style="font-size:13px;color:#d4d4d8;white-space:pre-wrap">{{ msg.body }}</div>
+                    <div style="border-top:1px solid rgba(255,255,255,.08);padding-top:14px">
+                      <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#52525b;letter-spacing:.04em;margin-bottom:8px">INVOICES</div>
+                      <sc-for list="{{ project.invoices }}" as="inv" hint-placeholder-count="2">
+                        <div style="display:flex;justify-content:space-between;padding:6px 0;font-size:13px;color:#a1a1aa">
+                          <span>{{ inv.amount }} {{ inv.currency }} — {{ inv.status }} (due {{ inv.due_date }})</span>
+                          <button onClick="{{ inv.onDelete }}" style="background:none;border:none;color:#52525b;cursor:pointer;font-size:11px;font-family:'JetBrains Mono',monospace">✕</button>
+                        </div>
+                      </sc-for>
+                      <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+                        <input placeholder="Amount" value="{{ project.newInvoiceAmount }}" onChange="{{ project.onInvoiceAmountChange }}" style="{{ inputStyle }};width:100px" />
+                        <select value="{{ project.newInvoiceStatus }}" onChange="{{ project.onInvoiceStatusChange }}" style="{{ inputStyle }}">
+                          <option value="draft">Draft</option>
+                          <option value="sent">Sent</option>
+                          <option value="paid">Paid</option>
+                        </select>
+                        <input type="date" value="{{ project.newInvoiceDueDate }}" onChange="{{ project.onInvoiceDueDateChange }}" style="{{ inputStyle }}" />
+                        <button onClick="{{ project.onAddInvoice }}" style="background:#34d399;color:#000;border:none;border-radius:4px;padding:0 14px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;font-weight:700">+</button>
+                      </div>
+                    </div>
+
+                    <div style="border-top:1px solid rgba(255,255,255,.08);padding-top:14px">
+                      <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#52525b;letter-spacing:.04em;margin-bottom:8px">MESSAGES</div>
+                      <div style="max-height:220px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:8px">
+                        <sc-for list="{{ project.messages }}" as="msg" hint-placeholder-count="2">
+                          <div style="{{ msg.bubbleStyle }}">
+                            <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#52525b;margin-bottom:2px">{{ msg.senderLabel }} · {{ msg.timeLabel }}</div>
+                            <div style="font-size:13px;color:#d4d4d8;white-space:pre-wrap">{{ msg.body }}</div>
+                          </div>
+                        </sc-for>
+                      </div>
+                      <div style="display:flex;gap:8px">
+                        <textarea placeholder="Odpovědět klientovi…" value="{{ project.newMessageText }}" onChange="{{ project.onMessageTextChange }}" rows="2" style="{{ inputStyle }};flex:1;resize:vertical"></textarea>
+                        <button onClick="{{ project.onSendMessage }}" style="{{ primaryBtnStyle }}">Odeslat</button>
+                      </div>
+                    </div>
                   </div>
-                </sc-for>
-              </div>
-              <div style="display:flex;gap:8px">
-                <textarea placeholder="Odpovědět klientovi…" value="{{ project.newMessageText }}" onChange="{{ project.onMessageTextChange }}" rows="2" style="{{ inputStyle }};flex:1;resize:vertical"></textarea>
-                <button onClick="{{ project.onSendMessage }}" style="{{ primaryBtnStyle }}">Odeslat</button>
+                </details>
+              </sc-for>
+
+              <div style="border:1px dashed rgba(255,255,255,.15);border-radius:6px;padding:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px">
+                <input placeholder="Název nového projektu" value="{{ client.newProjectNameDraft }}" onChange="{{ client.onNewProjectNameChange }}" style="{{ inputStyle }}" />
+                <select value="{{ client.newProjectPhaseDraft }}" onChange="{{ client.onNewProjectPhaseChange }}" style="{{ inputStyle }}">
+                  <option value="1">Phase 1 — Discovery</option>
+                  <option value="2">Phase 2 — Engineering</option>
+                  <option value="3">Phase 3 — Deployment</option>
+                </select>
+                <input type="date" value="{{ client.newProjectTargetDateDraft }}" onChange="{{ client.onNewProjectTargetDateChange }}" style="{{ inputStyle }}" />
+                <button onClick="{{ client.onCreateProject }}" disabled="{{ client.newProjectCannotSubmit }}" style="{{ primaryBtnStyle }}">+ Nový projekt</button>
               </div>
             </div>
           </div>
@@ -792,7 +786,7 @@ class Component extends DCLogic {
     clients: [], projects: [], milestonesByProject: {}, invoicesByProject: {}, documents: [], messagesByProject: {},
     newClientName: '', newClientCompany: '', newClientEmail: '',
     clientFilter: 'active', inviteBusyByClient: {}, inviteErrorByClient: {},
-    newProjectName: '', newProjectClientId: '', newProjectPhase: '1', newProjectTargetDate: '',
+    newProjectDraftsByClient: {},
     newDocProjectId: '', newDocTitle: '', newDocCategory: 'general', newDocFile: null,
     projectDrafts: {},
     heroTitleEn: 'We replace your manual workflows with AI agents that run in production.',
@@ -1290,16 +1284,22 @@ class Component extends DCLogic {
     this.loadAll(this.state.session);
   };
 
-  setNewProjectName = (e) => this.setState({ newProjectName: e.target.value });
-  setNewProjectClientId = (e) => this.setState({ newProjectClientId: e.target.value });
-  setNewProjectPhase = (e) => this.setState({ newProjectPhase: e.target.value });
-  setNewProjectTargetDate = (e) => this.setState({ newProjectTargetDate: e.target.value });
+  // "New project" is now a per-client inline form (Clients & Projects tab is unified — see
+  // renderVals) rather than one shared form with a client picker, so its draft is keyed by client
+  // id the same way milestone/invoice/message drafts are keyed by project id (getDraft/setDraft).
+  getNewProjectDraft(clientId) {
+    return this.state.newProjectDraftsByClient[clientId] || { name: '', phase: '1', targetDate: '' };
+  }
+  setNewProjectDraft(clientId, patch) {
+    this.setState(s => ({ newProjectDraftsByClient: { ...s.newProjectDraftsByClient, [clientId]: { ...this.getNewProjectDraft(clientId), ...patch } } }));
+  }
 
-  createProject = async () => {
-    const s = this.state;
-    const ok = await this.mutate('POST', '/rest/v1/projects', { name: s.newProjectName, client_id: s.newProjectClientId, phase: Number(s.newProjectPhase), target_date: s.newProjectTargetDate || null });
-    if (ok) this.setState({ newProjectName: '', newProjectClientId: '', newProjectPhase: '1', newProjectTargetDate: '' });
-    this.loadAll(s.session);
+  createProjectForClient = async (clientId) => {
+    const draft = this.getNewProjectDraft(clientId);
+    if (!draft.name.trim()) return;
+    const ok = await this.mutate('POST', '/rest/v1/projects', { name: draft.name, client_id: clientId, phase: Number(draft.phase), target_date: draft.targetDate || null });
+    if (ok) this.setNewProjectDraft(clientId, { name: '', phase: '1', targetDate: '' });
+    this.loadAll(this.state.session);
   };
 
   deleteProject = async (id) => {
@@ -1497,8 +1497,7 @@ class Component extends DCLogic {
     const primaryBtnStyle = (enabled) => `padding:11px 20px;background:#34d399;color:#000;border:none;border-radius:4px;font-weight:700;font-size:13px;cursor:pointer;opacity:${enabled?1:0.4}`;
     const tabDefs = [
       { key: 'leads', label: 'Leads' },
-      { key: 'clients', label: 'Clients' },
-      { key: 'projects', label: 'Projects' },
+      { key: 'clients', label: 'Clients & Projects' },
       { key: 'documents', label: 'Documents' },
       { key: 'stats', label: 'Stats' },
       { key: 'site_content', label: 'Website CMS' },
@@ -1589,6 +1588,25 @@ class Component extends DCLogic {
       };
     });
 
+    // Clients & Projects tab is unified — each client carries its own projects plus the
+    // per-client "new project" inline form draft (getNewProjectDraft/setNewProjectDraft/
+    // createProjectForClient above).
+    const clientsWithProjects = clientsWithActions.map(c => {
+      const newProjectDraft = this.getNewProjectDraft(c.id);
+      return {
+        ...c,
+        projects: projects.filter(p => p.client_id === c.id),
+        newProjectNameDraft: newProjectDraft.name,
+        newProjectPhaseDraft: newProjectDraft.phase,
+        newProjectTargetDateDraft: newProjectDraft.targetDate,
+        onNewProjectNameChange: (e) => this.setNewProjectDraft(c.id, { name: e.target.value }),
+        onNewProjectPhaseChange: (e) => this.setNewProjectDraft(c.id, { phase: e.target.value }),
+        onNewProjectTargetDateChange: (e) => this.setNewProjectDraft(c.id, { targetDate: e.target.value }),
+        onCreateProject: () => this.createProjectForClient(c.id),
+        newProjectCannotSubmit: !newProjectDraft.name.trim()
+      };
+    });
+
     const projectNameById = Object.fromEntries(s.projects.map(p => [p.id, p.name]));
     const docCategoryLabels = { offer: 'Nabídka', contract: 'Smlouva', deliverable: 'Výstup', general: 'Obecný dokument' };
     const documents = s.documents.map(d => ({
@@ -1647,7 +1665,7 @@ class Component extends DCLogic {
       mutationError: s.mutationError, dismissMutationError: this.dismissMutationError,
       tabs,
       isLeadsTab: s.activeTab === 'leads', isClientsTab: s.activeTab === 'clients',
-      isProjectsTab: s.activeTab === 'projects', isDocumentsTab: s.activeTab === 'documents',
+      isDocumentsTab: s.activeTab === 'documents',
       isStatsTab: s.activeTab === 'stats',
       isCmsTab: s.activeTab === 'site_content',
       isUsersTab: s.activeTab === 'users',
@@ -1771,14 +1789,11 @@ class Component extends DCLogic {
           onSaveNotes: () => this.updateBookingNotes(b.id, notesValue)
         };
       }),
-      clients: clientsWithActions, clientFilterTabs,
+      clients: clientsWithProjects, clientFilterTabs,
       newClientName: s.newClientName, newClientCompany: s.newClientCompany, newClientEmail: s.newClientEmail,
       setNewClientName: this.setNewClientName, setNewClientCompany: this.setNewClientCompany, setNewClientEmail: this.setNewClientEmail,
       createClient: this.createClient, newClientCannotSubmit: !s.newClientName.trim(),
       projects,
-      newProjectName: s.newProjectName, newProjectClientId: s.newProjectClientId, newProjectPhase: s.newProjectPhase, newProjectTargetDate: s.newProjectTargetDate,
-      setNewProjectName: this.setNewProjectName, setNewProjectClientId: this.setNewProjectClientId, setNewProjectPhase: this.setNewProjectPhase, setNewProjectTargetDate: this.setNewProjectTargetDate,
-      createProject: this.createProject, newProjectCannotSubmit: !(s.newProjectName.trim() && s.newProjectClientId),
       documents,
       newDocProjectId: s.newDocProjectId, newDocTitle: s.newDocTitle, newDocCategory: s.newDocCategory,
       setNewDocProjectId: this.setNewDocProjectId, setNewDocTitle: this.setNewDocTitle, setNewDocCategory: this.setNewDocCategory,
