@@ -142,6 +142,7 @@
                       <option value="resolved">🏁 Vyřešeno</option>
                       <option value="not_interested">❌ Nezájem</option>
                     </select>
+                    <button onClick="{{ lead.onDelete }}" style="margin-left:auto;background:transparent;border:1px solid rgba(248,113,113,.3);color:#f87171;border-radius:4px;padding:6px 12px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer">Smazat poptávku</button>
                   </div>
 
                   <div style="border-top:1px solid rgba(255,255,255,.08);padding-top:12px">
@@ -191,6 +192,7 @@
                     <sc-if value="{{ app.noCv }}" hint-placeholder-val="{{ false }}">
                       <span style="padding:6px 10px;background:rgba(255,255,255,.05);color:#71717a;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:11px">Bez přiloženého CV</span>
                     </sc-if>
+                    <button onClick="{{ app.onDelete }}" style="background:transparent;border:1px solid rgba(248,113,113,.3);color:#f87171;border-radius:4px;padding:6px 12px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer">Smazat přihlášku</button>
                   </div>
                 </div>
 
@@ -290,6 +292,7 @@
                 <button onClick="{{ client.onInvite }}" disabled="{{ client.inviteBusy }}" style="{{ client.inviteBtnStyle }}">{{ client.inviteBtnLabel }}</button>
               </sc-if>
               <button onClick="{{ client.onToggleArchive }}" style="background:transparent;border:1px solid rgba(255,255,255,.14);color:#71717a;border-radius:4px;padding:6px 12px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer">{{ client.archiveBtnLabel }}</button>
+              <button onClick="{{ client.onDelete }}" style="background:transparent;border:1px solid rgba(248,113,113,.3);color:#f87171;border-radius:4px;padding:6px 12px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer">Smazat natrvalo</button>
             </div>
             <sc-if value="{{ client.hasInviteError }}" hint-placeholder-val="{{ false }}">
               <div style="width:100%;font-family:'JetBrains Mono',monospace;font-size:11px;color:#f87171">{{ client.inviteError }}</div>
@@ -1035,6 +1038,20 @@ class Component extends DCLogic {
     if (!ok) this.loadAll(this.state.session);
   };
 
+  // Hard deletes — irreversible, so each asks for confirmation first (plain window.confirm is
+  // enough here; these aren't actions someone stumbles into from a single click).
+  deleteLead = async (id) => {
+    if (!window.confirm('Opravdu trvale smazat tuto poptávku? Tuto akci nelze vrátit.')) return;
+    await this.mutate('DELETE', `/rest/v1/audit_requests?id=eq.${id}`);
+    this.loadAll(this.state.session);
+  };
+
+  deleteApplication = async (id) => {
+    if (!window.confirm('Opravdu trvale smazat tuto přihlášku (včetně odkazu na CV)? Tuto akci nelze vrátit.')) return;
+    await this.mutate('DELETE', `/rest/v1/applications?id=eq.${id}`);
+    this.loadAll(this.state.session);
+  };
+
   loadAll = async (session) => {
     const [audit, newsletter, apps, bookings, clients, projects, milestones, invoices, docs, msgs, blog, cases, roles, team, settingsRows] = await Promise.all([
       this.fetchTable('audit_requests', session, '&order=created_at.desc'),
@@ -1212,11 +1229,20 @@ class Component extends DCLogic {
 
   setClientFilter = (filter) => this.setState({ clientFilter: filter });
 
-  // Clients are archived, never hard-deleted — their projects/invoices/documents/messages must
-  // stay intact for history even after the engagement ends (see SETUP.md).
+  // Archiving (not deleting) is still the recommended way to end an engagement — it keeps
+  // projects/invoices/documents/messages intact for history (see SETUP.md). deleteClient below is
+  // the actual hard delete, for when a client record genuinely shouldn't exist anymore (e.g. it
+  // was created by mistake) — it cascades to their projects/milestones/invoices/documents/messages
+  // at the database level (on delete cascade), which is exactly why it asks for confirmation.
   toggleClientArchive = async (id, currentStatus) => {
     const nextStatus = currentStatus === 'archived' ? 'active' : 'archived';
     await this.mutate('PATCH', `/rest/v1/clients?id=eq.${id}`, { status: nextStatus });
+    this.loadAll(this.state.session);
+  };
+
+  deleteClient = async (id) => {
+    if (!window.confirm('Opravdu trvale smazat tohoto klienta? Smažou se i všechny jeho projekty, faktury, dokumenty a zprávy. Tuto akci nelze vrátit — pro dočasné ukončení spolupráce použijte raději Archivovat.')) return;
+    await this.mutate('DELETE', `/rest/v1/clients?id=eq.${id}`);
     this.loadAll(this.state.session);
   };
 
@@ -1513,6 +1539,7 @@ class Component extends DCLogic {
         onInvite: () => this.inviteClient(c.id),
         archiveBtnLabel: status === 'archived' ? 'Obnovit' : 'Archivovat',
         onToggleArchive: () => this.toggleClientArchive(c.id, status),
+        onDelete: () => this.deleteClient(c.id),
         fakturoidSubjectIdDraft: c.fakturoid_subject_id ?? '',
         onFakturoidIdChange: (e) => this.setClientFakturoidId(c.id, e.target.value),
         onSaveFakturoidId: () => this.saveClientFakturoidId(c.id)
@@ -1699,7 +1726,8 @@ class Component extends DCLogic {
             const val = e.target.value;
             this.setState(st => ({ leadNotesDrafts: { ...st.leadNotesDrafts, [a.id]: val } }));
           },
-          onSaveNotes: () => this.updateLeadNotes(a.id, notesValue)
+          onSaveNotes: () => this.updateLeadNotes(a.id, notesValue),
+          onDelete: () => this.deleteLead(a.id)
         };
       }),
       newsletterSubs: s.newsletterSubs,
@@ -1721,7 +1749,8 @@ class Component extends DCLogic {
             const val = e.target.value;
             this.setState(st => ({ appNotesDrafts: { ...st.appNotesDrafts, [a.id]: val } }));
           },
-          onSaveNotes: () => this.updateAppNotes(a.id, notesValue)
+          onSaveNotes: () => this.updateAppNotes(a.id, notesValue),
+          onDelete: () => this.deleteApplication(a.id)
         };
       }),
       bookings: s.bookings.map(b => {
