@@ -1,5 +1,29 @@
 # Setup checklist — po dnešních změnách
 
+## 🆕 11. 9. 2026 (5) — poznámky k obchodníkům, objem zakázek, a „mozek" klientské stránky
+
+Tři rozšíření na dnešní práci:
+
+- **Obchodníci** (admin): karta obchodníka teď ukazuje **objem zakázek** (počítá se automaticky ze
+  skutečných faktur jeho klientů, ne ručně zadávaná částka — nemůže se to rozejít s realitou) a má
+  pole na **volné poznámky k obchodníkovi**.
+- **Detail klienta** (admin, po rozkliknutí — viz předchozí commit): nové pole **„Spolupráce od"**
+  (datum) a **„Historie a poznámky"** (volný text pro vás/kolegy, odděleně od zpráv, co vidí i
+  klient v portálu).
+- **Živý roadmap z monday.com přímo v adminu**, ne jen v klientském portálu — pokud má projekt
+  vyplněné Board ID, uvidíte stejná živá data i tady.
+
+### Supabase SQL Editor — spustit jednorázově
+
+```sql
+alter table clients add column if not exists collaboration_start_date date;
+alter table clients add column if not exists notes text;
+alter table team_members add column if not exists notes text;
+```
+
+Bezpečné spustit i opakovaně. Žádná nová RLS politika není potřeba — nové sloupce spadají pod
+existující politiky na `clients`/`team_members`.
+
 ## 🆕 11. 9. 2026 (4) — opraveno: nový obchodník vznikne v Supabase, ale není vidět v adminu
 
 Chyběl mi kus RLS na `team_members` — přidal jsem politiku „vidím sám sebe" (`self_read_team_members`),

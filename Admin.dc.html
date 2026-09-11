@@ -330,6 +330,21 @@
                   </sc-for>
                 </select>
               </div>
+
+              <!-- "Mozek" klienta — jen na jeho vlastní stránce (ne v seznamu), ať tam nezabírá -->
+              <sc-if value="{{ hasSelectedClient }}" hint-placeholder-val="{{ false }}">
+                <div style="width:100%;border-top:1px solid rgba(255,255,255,.08);margin-top:14px;padding-top:14px">
+                  <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px">
+                    <label style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#52525b;white-space:nowrap">Spolupráce od</label>
+                    <input type="date" value="{{ client.startDateDraft }}" onChange="{{ client.onStartDateChange }}" style="{{ smallSelectStyle }}" />
+                  </div>
+                  <label style="display:block;font-family:'JetBrains Mono',monospace;font-size:10px;color:#52525b;letter-spacing:.04em;margin-bottom:8px">HISTORIE A POZNÁMKY</label>
+                  <div style="display:flex;gap:8px">
+                    <textarea value="{{ client.notesDraft }}" onChange="{{ client.onNotesChange }}" placeholder="Co se s klientem dělo, dohody, kontext pro kolegy…" rows="4" style="{{ inputStyle }};width:100%;resize:vertical"></textarea>
+                    <button onClick="{{ client.onSaveNotes }}" style="{{ primaryBtnStyle }}">Uložit</button>
+                  </div>
+                </div>
+              </sc-if>
             </div>
 
             <!-- Projekty tohoto klienta — dřív samostatná záložka Projects, teď zanořené sem, ať je
@@ -364,12 +379,24 @@
                     </div>
 
                     <div style="border-top:1px solid rgba(255,255,255,.08);padding-top:14px;margin-bottom:14px">
-                      <label style="display:block;font-family:'JetBrains Mono',monospace;font-size:10px;color:#52525b;letter-spacing:.04em;margin-bottom:8px">MONDAY.COM BOARD ID (živý pokrok v portálu)</label>
+                      <label style="display:block;font-family:'JetBrains Mono',monospace;font-size:10px;color:#52525b;letter-spacing:.04em;margin-bottom:8px">MONDAY.COM BOARD ID (živý pokrok v portálu i tady)</label>
                       <div style="display:flex;gap:8px">
                         <input placeholder="Board ID" value="{{ project.mondayBoardIdDraft }}" onChange="{{ project.onMondayBoardIdChange }}" style="{{ inputStyle }};flex:1" />
                         <button onClick="{{ project.onSaveMondayBoardId }}" style="{{ primaryBtnStyle }}">Uložit</button>
                       </div>
                     </div>
+
+                    <sc-if value="{{ project.hasLiveProgress }}" hint-placeholder-val="{{ false }}">
+                      <div style="border-top:1px solid rgba(255,255,255,.08);padding-top:14px;margin-bottom:14px">
+                        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#52525b;letter-spacing:.04em;margin-bottom:8px">ŽIVÝ ROADMAP (MONDAY.COM)</div>
+                        <sc-for list="{{ project.liveProgress }}" as="it" hint-placeholder-count="2">
+                          <div style="display:flex;justify-content:space-between;padding:6px 0;font-size:13px;color:#a1a1aa">
+                            <span>{{ it.name }}</span>
+                            <span style="font-family:'JetBrains Mono',monospace;color:#71717a">{{ it.status }} · {{ it.date }}</span>
+                          </div>
+                        </sc-for>
+                      </div>
+                    </sc-if>
 
                     <div style="border-top:1px solid rgba(255,255,255,.08);padding-top:14px;margin-bottom:14px">
                       <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#52525b;letter-spacing:.04em;margin-bottom:8px">MILESTONES</div>
@@ -794,7 +821,16 @@
               <div style="display:flex;gap:16px;font-family:'JetBrains Mono',monospace;font-size:12px;color:#a1a1aa">
                 <span>{{ rep.leadCount }} leadů</span>
                 <span>{{ rep.clientCount }} klientů</span>
-                <span style="color:#34d399">{{ rep.rewardsTotal }}</span>
+                <span>Zakázky: {{ rep.dealValueLabel }}</span>
+                <span style="color:#34d399">Vyplaceno: {{ rep.rewardsTotal }}</span>
+              </div>
+            </div>
+
+            <div style="border-top:1px solid rgba(255,255,255,.08);padding-top:14px;margin-bottom:14px">
+              <label style="display:block;font-family:'JetBrains Mono',monospace;font-size:10px;color:#52525b;letter-spacing:.04em;margin-bottom:8px">POZNÁMKY K OBCHODNÍKOVI</label>
+              <div style="display:flex;gap:8px">
+                <textarea value="{{ rep.notes }}" onChange="{{ rep.onNotesChange }}" placeholder="Hodnocení, dohody, cokoliv k záznamu…" rows="2" style="{{ inputStyle }};width:100%;resize:vertical"></textarea>
+                <button onClick="{{ rep.onSaveNotes }}" style="{{ primaryBtnStyle }}">Uložit</button>
               </div>
             </div>
 
@@ -1010,6 +1046,9 @@ class Component extends DCLogic {
     newSalesLeadName: '', newSalesLeadEmail: '', newSalesLeadCompany: '',
     newSalesClientName: '', newSalesClientCompany: '', newSalesClientEmail: '',
     newRewardDraftsByRep: {},
+    repNotesDrafts: {},
+    clientNotesDrafts: {},
+    adminLiveProgressByProject: {},
 
     // Every direct-to-Supabase write in this file used to ignore fetch failures completely —
     // network errors AND HTTP-level ones (a blocked RLS write resolves fine, res.ok is just
@@ -1290,6 +1329,52 @@ class Component extends DCLogic {
     this.loadAll(this.state.session);
   };
 
+  // Free-text admin note per rep — "co je za tím obchodníkem" (nezávisí na leadech/klientech,
+  // spíš celkové hodnocení/poznámky k jeho práci). Same optimistic-update + mutate() pattern as
+  // lead/application/booking notes.
+  updateRepNotes = async (id, notes) => {
+    this.setState(s => ({
+      teamMembers: s.teamMembers.map(m => m.id === id ? { ...m, notes } : m)
+    }));
+    const ok = await this.mutate('PATCH', `/rest/v1/team_members?id=eq.${id}`, { notes });
+    if (!ok) this.loadAll(this.state.session);
+  };
+
+  // "Mozek" klientské stránky: volná historie/poznámky za celý vztah (na rozdíl od zpráv, které
+  // jde klient sám číst v portálu) a datum, odkdy spolu vůbec pracujeme.
+  updateClientNotes = async (id, notes) => {
+    this.setState(s => ({
+      clients: s.clients.map(c => c.id === id ? { ...c, notes } : c)
+    }));
+    const ok = await this.mutate('PATCH', `/rest/v1/clients?id=eq.${id}`, { notes });
+    if (!ok) this.loadAll(this.state.session);
+  };
+
+  updateClientStartDate = async (id, date) => {
+    this.setState(s => ({
+      clients: s.clients.map(c => c.id === id ? { ...c, collaboration_start_date: date } : c)
+    }));
+    await this.mutate('PATCH', `/rest/v1/clients?id=eq.${id}`, { collaboration_start_date: date || null });
+  };
+
+  // Živý roadmap z monday.com přímo v adminu, ne jen v klientském portálu — stejný endpoint
+  // (?kind=progress), jen s admin session tokenem místo klientova (portal-document-url.js bere
+  // obojí, viz jeho dual staff/client auth). Voláno jen pro projekty, co mají monday_board_id
+  // nastavené, ať nezahlcujeme monday.com API zbytečnými dotazy na projekty bez párování.
+  loadAdminLiveProgress = async (projectId) => {
+    try {
+      const freshSession = await this.ensureFreshSession();
+      const res = await fetch(`/api/portal-document-url?kind=progress&projectId=${encodeURIComponent(projectId)}`, {
+        headers: { Authorization: `Bearer ${freshSession?.access_token || ''}` }
+      });
+      const data = await res.json().catch(() => ({}));
+      const items = Array.isArray(data.items) ? data.items : [];
+      this.setState(s => ({ adminLiveProgressByProject: { ...s.adminLiveProgressByProject, [projectId]: items } }));
+    } catch (e) {
+      console.error('[admin] loadAdminLiveProgress failed', e);
+    }
+  };
+
   loadAll = async (session) => {
     const [audit, newsletter, apps, bookings, clients, projects, milestones, invoices, docs, msgs, blog, cases, roles, team, settingsRows, rewards] = await Promise.all([
       this.fetchTable('audit_requests', session, '&order=created_at.desc'),
@@ -1359,6 +1444,10 @@ class Component extends DCLogic {
       ecomTitleEn: cmsData.ecomTitleEn || this.state.ecomTitleEn,
       ecomTextEn: cmsData.ecomTextEn || this.state.ecomTextEn
     });
+
+    // Fire-and-forget, same as portal.html's own loadLiveProgress — only for projects that
+    // actually have a monday.com board configured, so we're not spamming their API for nothing.
+    projects.forEach(p => { if (p.monday_board_id) this.loadAdminLiveProgress(p.id); });
   };
 
   setNewUserFullName = (e) => this.setState({ newUserFullName: e.target.value });
@@ -1806,7 +1895,15 @@ class Component extends DCLogic {
         onSaveFakturoidId: () => this.saveClientFakturoidId(c.id),
         assignedToDraft: c.assigned_to || '',
         onAssignedToChange: (e) => this.updateClientAssignment(c.id, e.target.value),
-        salesRepOptions: salesRepSelectOptions
+        salesRepOptions: salesRepSelectOptions,
+        startDateDraft: c.collaboration_start_date || '',
+        onStartDateChange: (e) => this.updateClientStartDate(c.id, e.target.value),
+        notesDraft: (s.clientNotesDrafts[c.id] !== undefined) ? s.clientNotesDrafts[c.id] : (c.notes || ''),
+        onNotesChange: (e) => {
+          const val = e.target.value;
+          this.setState(st => ({ clientNotesDrafts: { ...st.clientNotesDrafts, [c.id]: val } }));
+        },
+        onSaveNotes: () => this.updateClientNotes(c.id, (s.clientNotesDrafts[c.id] !== undefined) ? s.clientNotesDrafts[c.id] : (c.notes || ''))
       };
     });
     const clientNameById = Object.fromEntries(s.clients.map(c => [c.id, c.name]));
@@ -1834,6 +1931,8 @@ class Component extends DCLogic {
         mondayBoardIdDraft: p.monday_board_id || '',
         onMondayBoardIdChange: (e) => this.setProjectOfferField(p.id, 'monday_board_id', e.target.value),
         onSaveMondayBoardId: () => this.saveProjectMondayBoardId(p.id),
+        liveProgress: s.adminLiveProgressByProject[p.id] || [],
+        hasLiveProgress: (s.adminLiveProgressByProject[p.id] || []).length > 0,
         messages,
         newMessageText: draft.messageText,
         onMessageTextChange: (e) => this.setDraft(p.id, { messageText: e.target.value }),
@@ -1939,17 +2038,32 @@ class Component extends DCLogic {
     const salesRepCards = salesReps.map(rep => {
       const rewards = s.repRewards.filter(r => r.team_member_id === rep.id).map(r => ({ ...r, note: r.note || '—' }));
       const draft = this.getNewRewardDraft(rep.id);
+      // "Za kolik přivedl zakázky" — not a manually typed number, počítá se přímo z reálných faktur
+      // jeho klientů (assigned_to -> jejich projekty -> jejich invoices), ať se to nerozejde s
+      // realitou. Nerozlišuje měnu (invoices dnes můžou být EUR i CZK) — u smíšených měn to bude
+      // jen orientační součet, ne přesná částka.
+      const repClientIds = new Set(s.clients.filter(c => c.assigned_to === rep.id).map(c => c.id));
+      const repProjectIds = s.projects.filter(p => repClientIds.has(p.client_id)).map(p => p.id);
+      const dealValue = repProjectIds.reduce((sum, pid) => sum + (s.invoicesByProject[pid] || []).reduce((s2, inv) => s2 + Number(inv.amount || 0), 0), 0);
+      const notesValue = (s.repNotesDrafts[rep.id] !== undefined) ? s.repNotesDrafts[rep.id] : (rep.notes || '');
       return {
         ...rep,
         leadCount: s.auditRequests.filter(a => a.assigned_to === rep.id).length,
         clientCount: s.clients.filter(c => c.assigned_to === rep.id).length,
+        dealValueLabel: `${dealValue.toLocaleString('cs-CZ')} (faktury napříč měnami)`,
         rewards, hasNoRewards: rewards.length === 0,
         rewardsTotal: formatMoney(rewards.reduce((sum, r) => sum + Number(r.amount || 0), 0), 'CZK'),
         newRewardAmount: draft.amount, newRewardCurrency: draft.currency, newRewardNote: draft.note,
         onRewardAmountChange: (e) => this.setNewRewardDraft(rep.id, { amount: e.target.value }),
         onRewardCurrencyChange: (e) => this.setNewRewardDraft(rep.id, { currency: e.target.value }),
         onRewardNoteChange: (e) => this.setNewRewardDraft(rep.id, { note: e.target.value }),
-        onAddReward: () => this.createReward(rep.id)
+        onAddReward: () => this.createReward(rep.id),
+        notes: notesValue,
+        onNotesChange: (e) => {
+          const val = e.target.value;
+          this.setState(st => ({ repNotesDrafts: { ...st.repNotesDrafts, [rep.id]: val } }));
+        },
+        onSaveNotes: () => this.updateRepNotes(rep.id, notesValue)
       };
     });
     const repRewardsGrandTotal = formatMoney(s.repRewards.reduce((sum, r) => sum + Number(r.amount || 0), 0), 'CZK');
