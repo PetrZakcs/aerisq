@@ -1,5 +1,58 @@
 # Setup checklist — po dnešních změnách
 
+## 🆕 11. 9. 2026 (9) — tým na projektu (fotky + role) a uvítací obrazovka pro klienta
+
+U každého projektu jde teď v adminu (Clients & Projects → rozklikněte projekt → "Tým na
+projektu") přidat kdokoliv, kdo se na něm podílí — jméno, role (volný text, takže klidně "Product
+Manager", "Developer", cokoliv), volitelně fotka. Klient to uvidí jako kartu "Váš tým" v portálu,
+a při úplně prvním přihlášení (jednou za prohlížeč) i na uvítací obrazovce spolu s vysvětlením fází
+projektu.
+
+### Supabase SQL Editor — spustit jednorázově
+
+create table if not exists project_team (
+  id uuid primary key default gen_random_uuid(),
+  project_id uuid not null references projects(id) on delete cascade,
+  name text not null,
+  role_label text not null,
+  photo_path text,
+  sort_order int not null default 0,
+  created_at timestamptz not null default now()
+);
+alter table project_team enable row level security;
+
+drop policy if exists staff_full_access_project_team on project_team;
+create policy staff_full_access_project_team on project_team for all
+  using (exists (select 1 from team_members where id = auth.uid() and role in ('admin','editor')))
+  with check (exists (select 1 from team_members where id = auth.uid() and role in ('admin','editor')));
+
+drop policy if exists client_read_own_project_team on project_team;
+create policy client_read_own_project_team on project_team for select
+  using (project_id in (select p.id from projects p join clients c on c.id = p.client_id where c.auth_user_id = auth.uid()));
+
+insert into storage.buckets (id, name, public) values ('team-photos', 'team-photos', true) on conflict (id) do nothing;
+
+drop policy if exists staff_upload_team_photos on storage.objects;
+create policy staff_upload_team_photos on storage.objects for insert
+  with check (bucket_id = 'team-photos' and exists (select 1 from team_members where id = auth.uid() and role in ('admin','editor')));
+
+drop policy if exists staff_delete_team_photos on storage.objects;
+create policy staff_delete_team_photos on storage.objects for delete
+  using (bucket_id = 'team-photos' and exists (select 1 from team_members where id = auth.uid() and role in ('admin','editor')));
+
+drop policy if exists public_read_team_photos on storage.objects;
+create policy public_read_team_photos on storage.objects for select
+  using (bucket_id = 'team-photos');
+
+Bucket je **veřejný** (na rozdíl od `documents`) — jde jen o jméno, roli a fotku, nic citlivého, a
+díky tomu se dá zobrazit rovnou přes `<img src>` bez podepisování URL. Nahrávat/mazat smí jen
+staff (admin/editor), číst kdokoliv se zná URL — což je v pořádku, jsou to jen headshoty.
+
+### Ověření
+
+Spusťte `scripts/verify-rls.sql` — mělo by přibýt `staff_full_access_project_team` a
+`client_read_own_project_team`.
+
 ## 🆕 11. 9. 2026 (8) — audit log, RLS ověřovací skript, sdílené popisky, staging workflow
 
 Bezpečnostní/údržbový balík, žádná nová klientská funkce:

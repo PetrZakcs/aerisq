@@ -79,6 +79,27 @@
 
   <div style="max-width:960px;margin:0 auto;padding:32px clamp(20px,4vw,40px) 80px">
 
+    <sc-if value="{{ showWelcome }}" hint-placeholder-val="{{ false }}">
+      <div style="border:1px solid rgba(255,255,255,.1);border-radius:8px;background:#0a0a0a;padding:clamp(24px,5vw,40px);text-align:center;max-width:560px;margin:40px auto">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399;letter-spacing:.04em;margin-bottom:10px">// VÍTEJTE</div>
+        <h1 style="font-size:22px;margin:0 0 12px">Vítejte v AerisQ portálu, {{ clientName }}</h1>
+        <p style="color:#a1a1aa;font-size:14px;line-height:1.6;margin:0 0 24px">Tady budete sledovat postup na projektu <strong style="color:#fafafa">{{ welcomeProjectName }}</strong> — milníky, faktury, dokumenty ke schválení a zprávy s týmem. Fáze projektu: <strong>Discovery</strong> (zadání a plán) → <strong>Engineering</strong> (vývoj) → <strong>Deployment</strong> (nasazení a předání).</p>
+        <sc-if value="{{ hasWelcomeTeam }}" hint-placeholder-val="{{ false }}">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;letter-spacing:.04em;margin-bottom:12px">VÁŠ TÝM</div>
+          <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:16px;margin-bottom:28px">
+            <sc-for list="{{ welcomeTeam }}" as="tm" hint-placeholder-count="2">
+              <div style="text-align:center">
+                <img src="{{ tm.photoUrl }}" style="width:56px;height:56px;border-radius:50%;object-fit:cover;background:#222;margin-bottom:6px" />
+                <div style="font-size:13px;color:#fafafa">{{ tm.name }}</div>
+                <div style="font-size:11px;color:#71717a;font-family:'JetBrains Mono',monospace">{{ tm.role_label }}</div>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+        <button onClick="{{ onDismissWelcome }}" style="padding:12px 28px;background:#34d399;color:#000;border:none;border-radius:4px;font-weight:700;font-size:14px;cursor:pointer">Pokračovat do projektu</button>
+      </div>
+    </sc-if>
+
     <sc-if value="{{ hasNoProjects }}" hint-placeholder-val="{{ false }}">
       <div style="border:1px solid rgba(255,255,255,.1);border-radius:8px;background:#0a0a0a;padding:40px;text-align:center;color:#71717a;font-size:14px">
         Zatím k vám není přiřazený žádný projekt. Ozvěte se svému kontaktu v AerisQ.
@@ -173,6 +194,21 @@
         </div>
       </div>
 
+      <sc-if value="{{ activeProject.hasTeamMembers }}" hint-placeholder-val="{{ false }}">
+        <div style="border:1px solid rgba(255,255,255,.1);border-radius:8px;background:#0a0a0a;padding:20px;margin-bottom:24px">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;letter-spacing:.04em;margin-bottom:14px">VÁŠ TÝM</div>
+          <div style="display:flex;flex-wrap:wrap;gap:16px">
+            <sc-for list="{{ activeProject.teamMembers }}" as="tm" hint-placeholder-count="2">
+              <div style="text-align:center;width:72px">
+                <img src="{{ tm.photoUrl }}" style="width:48px;height:48px;border-radius:50%;object-fit:cover;background:#222;margin-bottom:6px" />
+                <div style="font-size:12px;color:#fafafa">{{ tm.name }}</div>
+                <div style="font-size:10px;color:#71717a;font-family:'JetBrains Mono',monospace">{{ tm.role_label }}</div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+
       <div style="border:1px solid rgba(255,255,255,.1);border-radius:8px;background:#0a0a0a;padding:20px;margin-bottom:24px">
         <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;letter-spacing:.04em;margin-bottom:14px">DOKUMENTY</div>
         <sc-if value="{{ activeProject.hasNoDocuments }}" hint-placeholder-val="{{ false }}">
@@ -252,7 +288,7 @@ class Component extends DCLogic {
     authPhase: 'request', // 'request' | 'sent' | 'exchanging'
     requestEmail: '', requestError: '', portalHp: '',
     client: null,
-    projects: [], milestonesByProject: {}, invoicesByProject: {}, documentsByProject: {}, messagesByProject: {},
+    projects: [], milestonesByProject: {}, invoicesByProject: {}, documentsByProject: {}, messagesByProject: {}, teamByProject: {},
     activeProjectId: '',
     messageDrafts: {}, messageBusy: {},
     docNoteDrafts: {}, docStatusBusy: {},
@@ -260,7 +296,16 @@ class Component extends DCLogic {
     // api/portal-document-url.js) — not the manually entered Supabase invoices/milestones above.
     // Client-level (Fakturoid pairing is per-client)
     // and per-project (monday.com board is per-project) respectively.
-    liveInvoices: [], liveProgressByProject: {}
+    liveInvoices: [], liveProgressByProject: {},
+    // First-run welcome screen (team + what-to-expect) — shown once per browser, same storage
+    // pattern as the session itself. Wrapped in try/catch like every other localStorage read here:
+    // a private window or blocked site data must never crash the app, just show the welcome again.
+    welcomeDismissed: (() => { try { return localStorage.getItem('aerisq_seen_welcome') === '1'; } catch (e) { return false; } })()
+  };
+
+  dismissWelcome = () => {
+    try { localStorage.setItem('aerisq_seen_welcome', '1'); } catch (e) {}
+    this.setState({ welcomeDismissed: true });
   };
 
   componentDidMount() {
@@ -337,7 +382,7 @@ class Component extends DCLogic {
     localStorage.removeItem('aerisq_portal_session');
     this.setState({
       session: null, client: null, projects: [],
-      milestonesByProject: {}, invoicesByProject: {}, documentsByProject: {}, messagesByProject: {},
+      milestonesByProject: {}, invoicesByProject: {}, documentsByProject: {}, messagesByProject: {}, teamByProject: {},
       activeProjectId: ''
     });
   };
@@ -351,13 +396,14 @@ class Component extends DCLogic {
   loadAll = async (session) => {
     // No explicit "where client_id = me" filters below — RLS on each table restricts every one
     // of these to rows this client's own auth_user_id is allowed to see (see SETUP.md).
-    const [clients, projects, milestones, invoices, documents, messages] = await Promise.all([
+    const [clients, projects, milestones, invoices, documents, messages, projectTeam] = await Promise.all([
       this.fetchTable('clients', session),
       this.fetchTable('projects', session, '&order=created_at.desc'),
       this.fetchTable('milestones', session, '&order=due_date.asc'),
       this.fetchTable('invoices', session, '&order=due_date.asc'),
       this.fetchTable('documents', session, '&order=created_at.desc'),
-      this.fetchTable('messages', session, '&order=created_at.asc')
+      this.fetchTable('messages', session, '&order=created_at.asc'),
+      this.fetchTable('project_team', session, '&order=sort_order.asc')
     ]);
     const milestonesByProject = {};
     milestones.forEach(m => { (milestonesByProject[m.project_id] = milestonesByProject[m.project_id] || []).push(m); });
@@ -367,10 +413,12 @@ class Component extends DCLogic {
     documents.forEach(d => { (documentsByProject[d.project_id] = documentsByProject[d.project_id] || []).push(d); });
     const messagesByProject = {};
     messages.forEach(m => { (messagesByProject[m.project_id] = messagesByProject[m.project_id] || []).push(m); });
+    const teamByProject = {};
+    projectTeam.forEach(t => { (teamByProject[t.project_id] = teamByProject[t.project_id] || []).push(t); });
 
     this.setState(s => ({
       client: clients[0] || null,
-      projects, milestonesByProject, invoicesByProject, documentsByProject, messagesByProject,
+      projects, milestonesByProject, invoicesByProject, documentsByProject, messagesByProject, teamByProject,
       activeProjectId: projects.find(p => p.id === s.activeProjectId) ? s.activeProjectId : (projects[0]?.id || '')
     }));
 
@@ -527,8 +575,14 @@ class Component extends DCLogic {
         statusStyle: `font-family:'JetBrains Mono',monospace;font-size:11px;padding:3px 8px;border-radius:10px;background:rgba(255,255,255,.06);color:#a1a1aa`
       }));
 
+      const teamMembers = (s.teamByProject[active.id] || []).map(t => ({
+        ...t,
+        photoUrl: t.photo_path ? `${SUPABASE_URL}/storage/v1/object/public/team-photos/${t.photo_path}` : null
+      }));
+
       activeProject = {
         ...active,
+        teamMembers, hasTeamMembers: teamMembers.length > 0,
         phaseLabel: active.phase_0_visible ? 'Nabídka' : (PHASE_LABELS[active.phase] || `Fáze ${active.phase}`),
         phaseBadgeStyle: `font-family:'JetBrains Mono',monospace;font-size:11px;padding:4px 10px;border-radius:12px;background:${active.phase_0_visible ? 'rgba(251,191,36,.12)' : 'rgba(52,211,153,.12)'};color:${active.phase_0_visible ? '#fbbf24' : '#34d399'}`,
         hasTargetDate: !!active.target_date,
@@ -549,6 +603,11 @@ class Component extends DCLogic {
       };
     }
 
+    // Gates the whole normal logged-in view off while the first-run welcome screen is showing —
+    // see showWelcome below. Simpler than wrapping the existing hasNoProjects/hasMultipleProjects/
+    // hasActiveProject markup in an extra sc-if: they just report false for one extra render.
+    const showWelcome = !!s.session && !s.welcomeDismissed && !!activeProject;
+
     return {
       isLoggedOut: !s.session,
       isLoggedIn: !!s.session,
@@ -565,10 +624,19 @@ class Component extends DCLogic {
       clientName: s.client?.name || s.session?.email || '',
       logout: this.logout,
 
-      hasNoProjects: s.projects.length === 0,
-      hasMultipleProjects: s.projects.length > 1,
+      // First-run welcome screen — shown once (per browser) right after login, before the project
+      // detail, introducing the team from Fáze 2 above and what each phase means. Reuses
+      // activeProject's own team/phase data, so no separate fetch.
+      showWelcome,
+      welcomeProjectName: activeProject?.name || '',
+      welcomeTeam: activeProject?.teamMembers || [],
+      hasWelcomeTeam: !!(activeProject?.teamMembers?.length),
+      onDismissWelcome: this.dismissWelcome,
+
+      hasNoProjects: s.projects.length === 0 && !showWelcome,
+      hasMultipleProjects: s.projects.length > 1 && !showWelcome,
       projectTabs,
-      hasActiveProject: !!activeProject,
+      hasActiveProject: !!activeProject && !showWelcome,
       activeProject
     };
   }
