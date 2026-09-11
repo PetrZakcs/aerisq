@@ -15,7 +15,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>html{scroll-behavior:smooth}body{margin:0;background:#000}
-@keyframes pulseDot{0%,100%{opacity:1}50%{opacity:.6}}</style>
+@keyframes pulseDot{0%,100%{opacity:1}50%{opacity:.6}}
+/* Admin was built with zero responsive treatment — every row is inline-styled display:flex with
+   no wrap, so on a phone it just overflows/squishes instead of stacking. Rather than hand-edit the
+   ~45 flex rows across the file (see grid-template-columns:repeat(auto-fit,minmax(...)) patterns,
+   which already ARE responsive and don't need this), force wrapping globally: !important is
+   required here because inline style="" attributes otherwise always win over a stylesheet rule. */
+@media (max-width: 680px) {
+  [style*="display:flex"] { flex-wrap: wrap !important; }
+  button, input, select, textarea { min-height: 40px; }
+  input[type="checkbox"] { min-height: 0; }
+}</style>
 </helmet>
 
 <div style="background:#000;color:#fafafa;min-height:100vh;font-family:'Manrope',system-ui,sans-serif;-webkit-font-smoothing:antialiased">
