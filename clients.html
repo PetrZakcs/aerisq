@@ -234,8 +234,9 @@ class Component extends DCLogic {
     projects: [], milestonesByProject: {}, invoicesByProject: {}, documentsByProject: {}, messagesByProject: {},
     activeProjectId: '',
     messageDrafts: {}, messageBusy: {},
-    // Live data pulled from external tools (see api/portal-live-data.js) — not the manually
-    // entered Supabase invoices/milestones above. Client-level (Fakturoid pairing is per-client)
+    // Live data pulled from external tools (see the ?kind=invoices/progress handlers in
+    // api/portal-document-url.js) — not the manually entered Supabase invoices/milestones above.
+    // Client-level (Fakturoid pairing is per-client)
     // and per-project (monday.com board is per-project) respectively.
     liveInvoices: [], liveProgressByProject: {}
   };
@@ -360,7 +361,7 @@ class Component extends DCLogic {
 
   loadLiveInvoices = async (session) => {
     try {
-      const res = await fetch('/api/portal-live-data?kind=invoices', {
+      const res = await fetch('/api/portal-document-url?kind=invoices', {
         headers: { Authorization: `Bearer ${session.access_token}` }
       });
       const data = await res.json().catch(() => ({}));
@@ -372,7 +373,7 @@ class Component extends DCLogic {
 
   loadLiveProgress = async (session, projectId) => {
     try {
-      const res = await fetch(`/api/portal-live-data?kind=progress&projectId=${encodeURIComponent(projectId)}`, {
+      const res = await fetch(`/api/portal-document-url?kind=progress&projectId=${encodeURIComponent(projectId)}`, {
         headers: { Authorization: `Bearer ${session.access_token}` }
       });
       const data = await res.json().catch(() => ({}));
