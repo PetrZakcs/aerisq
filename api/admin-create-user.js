@@ -1,26 +1,22 @@
-const { getUserFromToken, getStaffRole, adminCreateUser, insertRow } = require('./_lib/supabaseAdmin');
+const { adminCreateUser, insertRow } = require('./_lib/supabaseAdmin');
+const { getCallerStaff } = require('./_lib/portalAuth');
 
 // Creates a real Supabase Auth user (so the new team member can actually log in) and mirrors
 // them into team_members. This creates staff accounts (including other admins), so it is
-// admin-only — checked here against team_members.role, not just "is this any valid Supabase
-// session" (which used to be the entire check: ANY authenticated user, including a logged-in
-// *client*, could previously call this directly and grant themselves role:'admin').
+// admin-only — checked here against team_members.role via getCallerStaff(), not just "is this any
+// valid Supabase session" (which used to be the entire check: ANY authenticated user, including a
+// logged-in *client*, could previously call this directly and grant themselves role:'admin'). This
+// is the same shared check portal-document-url.js and invite-client.js use — one implementation,
+// not three that can quietly drift out of sync with each other.
 module.exports = async (req, res) => {
   if (req.method !== 'POST') {
     res.status(405).json({ error: 'method_not_allowed' });
     return;
   }
   try {
-    const authHeader = req.headers.authorization || '';
-    const callerToken = authHeader.startsWith('Bearer ') ? authHeader.slice(7) : '';
-    const caller = await getUserFromToken(callerToken);
-    if (!caller || !caller.id) {
+    const caller = await getCallerStaff(req, ['admin']);
+    if (!caller) {
       res.status(401).json({ error: 'not_authenticated' });
-      return;
-    }
-    const callerRole = await getStaffRole(caller.id);
-    if (callerRole !== 'admin') {
-      res.status(403).json({ error: 'forbidden' });
       return;
     }
 

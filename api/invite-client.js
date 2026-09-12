@@ -4,7 +4,8 @@
 // don't have to separately request one. Staff-only (admin/editor, same as staff_full_access_clients'
 // RLS scope) -- this creates real login accounts and emails arbitrary addresses on the caller's
 // behalf, so "any authenticated user" (the old check here) is not a strict enough gate.
-const { getUserFromToken, getStaffRole, adminCreateUser, getUserByEmail, updateRow, selectRows, sendMagicLink } = require('./_lib/supabaseAdmin');
+const { adminCreateUser, getUserByEmail, updateRow, selectRows, sendMagicLink } = require('./_lib/supabaseAdmin');
+const { getCallerStaff } = require('./_lib/portalAuth');
 
 const PORTAL_URL = process.env.PORTAL_URL || 'https://aerisq.tech/clients';
 
@@ -14,16 +15,9 @@ module.exports = async (req, res) => {
     return;
   }
   try {
-    const authHeader = req.headers.authorization || '';
-    const callerToken = authHeader.startsWith('Bearer ') ? authHeader.slice(7) : '';
-    const caller = await getUserFromToken(callerToken);
-    if (!caller || !caller.id) {
+    const caller = await getCallerStaff(req);
+    if (!caller) {
       res.status(401).json({ error: 'not_authenticated' });
-      return;
-    }
-    const callerRole = await getStaffRole(caller.id);
-    if (!['admin', 'editor'].includes(callerRole)) {
-      res.status(403).json({ error: 'forbidden' });
       return;
     }
 

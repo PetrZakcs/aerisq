@@ -48,7 +48,7 @@
 // member) OR the calling client's own ownership via getCallerClient/assertOwnsProject.
 const { selectRows, insertRow, updateRow, signStorageUrl, getUserFromToken, getStaffRole, adminCreateUser, getUserByEmail, adminSetUserPassword } = require('./_lib/supabaseAdmin');
 const { createReport } = require('./_lib/googleDocs');
-const { getCallerClient, assertOwnsProject } = require('./_lib/portalAuth');
+const { getCallerClient, assertOwnsProject, getCallerStaff } = require('./_lib/portalAuth');
 const { listInvoicesForSubject } = require('./_lib/fakturoid');
 const { getBoardItems } = require('./_lib/trello');
 const { writeAuditLog } = require('./_lib/auditLog');
@@ -60,16 +60,11 @@ const PORTAL_URL = process.env.PORTAL_URL || 'https://aerisq.tech/clients';
 // Supabase session", which a logged-in *client* also satisfies. That let a client pass an
 // arbitrary documentId/projectId/clientId and read another client's private documents, live
 // invoices, or Trello progress through the "staff" path, completely bypassing RLS (these
-// handlers use the service-role key). This checks actual team_members role instead -- the same
-// admin/editor bar every staff_full_access_* RLS policy already enforces for direct table access.
-async function requireStaff(req) {
-  const authHeader = req.headers.authorization || '';
-  const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7) : '';
-  const user = await getUserFromToken(token);
-  if (!user || !user.id) return null;
-  const role = await getStaffRole(user.id);
-  return ['admin', 'editor'].includes(role) ? user : null;
-}
+// handlers use the service-role key). getCallerStaff() (in _lib/portalAuth.js, shared with
+// admin-create-user.js and invite-client.js so this check exists in exactly one place) checks
+// actual team_members role instead -- the same admin/editor bar every staff_full_access_* RLS
+// policy already enforces for direct table access.
+const requireStaff = (req) => getCallerStaff(req);
 
 const EVENT_COPY = {
   message: { subject: 'Nová zpráva v projektu', lead: 'Tým AerisQ vám napsal novou zprávu.' },
