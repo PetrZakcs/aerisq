@@ -201,12 +201,21 @@
             </div>
           </div>
         </sc-if>
-        </div>
         <sc-if value="{{ activeProject.hasTargetDate }}" hint-placeholder-val="{{ false }}">
           <div style="color:#71717a;font-size:12px;font-family:'JetBrains Mono',monospace">Cílový termín: {{ activeProject.target_date }}</div>
         </sc-if>
       </div>
 
+      <!-- Content tabs -- splits what used to be one long scroll of 8+ sections into three focused
+           groups (see selectProject/setActiveTab). Underline style, deliberately distinct from the
+           pill-shaped project switcher above. -->
+      <div style="display:flex;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:24px;overflow-x:auto">
+        <button onClick="{{ onShowOverviewTab }}" style="{{ overviewTabStyle }}">Přehled</button>
+        <button onClick="{{ onShowBillingTab }}" style="{{ billingTabStyle }}">Faktury a dokumenty</button>
+        <button onClick="{{ onShowMessagesTab }}" style="{{ messagesTabStyle }}">Zprávy</button>
+      </div>
+
+      <sc-if value="{{ isOverviewTab }}" hint-placeholder-val="{{ true }}">
       <sc-if value="{{ activeProject.showOffer }}" hint-placeholder-val="{{ false }}">
         <div style="border:1px solid rgba(52,211,153,.3);border-radius:8px;background:rgba(52,211,153,.05);padding:22px;margin-bottom:24px">
           <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399;letter-spacing:.04em;margin-bottom:10px">NABÍDKA</div>
@@ -232,21 +241,6 @@
         </div>
       </sc-if>
 
-      <sc-if value="{{ activeProject.hasLiveInvoices }}" hint-placeholder-val="{{ false }}">
-        <div style="border:1px solid rgba(255,255,255,.1);border-radius:8px;background:#0a0a0a;padding:20px;margin-bottom:24px">
-          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;letter-spacing:.04em;margin-bottom:14px">FAKTURY</div>
-          <sc-for list="{{ activeProject.liveInvoices }}" as="inv" hint-placeholder-count="2">
-            <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:13px">
-              <span style="color:#d4d4d8">{{ inv.number }} — {{ inv.total }} {{ inv.currency }}</span>
-              <span style="display:flex;align-items:center;gap:10px">
-                <span style="{{ inv.statusStyle }}">{{ inv.statusLabel }}</span>
-                <a href="{{ inv.public_html_url }}" target="_blank" rel="noopener" style="color:#34d399;font-family:'JetBrains Mono',monospace;font-size:11px;text-decoration:none">Otevřít →</a>
-              </span>
-            </div>
-          </sc-for>
-        </div>
-      </sc-if>
-
       <sc-if value="{{ activeProject.hasWeeklyUpdate }}" hint-placeholder-val="{{ false }}">
         <div style="border:1px solid rgba(52,211,153,.25);border-radius:8px;background:rgba(52,211,153,.03);padding:20px;margin-bottom:24px">
           <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399;letter-spacing:.04em;margin-bottom:10px">TENTO TÝDEN</div>
@@ -263,45 +257,23 @@
         </div>
       </sc-if>
 
-      <div style="display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin-bottom:24px">
-        <div style="border:1px solid rgba(255,255,255,.1);border-radius:8px;background:#0a0a0a;padding:20px">
-          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;letter-spacing:.04em;margin-bottom:14px">KLÍČOVÉ MILNÍKY</div>
-          <sc-if value="{{ activeProject.hasNoMilestones }}" hint-placeholder-val="{{ false }}">
-            <p style="color:#52525b;font-size:13px;margin:0">Zatím žádné milníky.</p>
-          </sc-if>
-          <sc-for list="{{ activeProject.milestones }}" as="m" hint-placeholder-count="2">
-            <div style="display:flex;gap:10px">
-              <div style="display:flex;flex-direction:column;align-items:center">
-                <div style="{{ m.dotStyle }}"></div>
-                <div style="{{ m.lineStyle }}"></div>
-              </div>
-              <div style="padding-bottom:16px">
-                <div style="color:#d4d4d8;font-size:13px">{{ m.title }}</div>
-                <div style="color:#71717a;font-family:'JetBrains Mono',monospace;font-size:11px">{{ m.due_date }}</div>
-              </div>
-            </div>
-          </sc-for>
-        </div>
-
-        <!-- Only shown when there's no live Fakturoid data (see hasLiveInvoices above) -- showing
-             both the live feed and these manually-entered rows at once risked the client seeing
-             two different numbers for "what I owe", which is the opposite of clear. Manually
-             entered invoices stay fully visible for clients who aren't paired with Fakturoid. -->
-        <sc-if value="{{ activeProject.showManualInvoices }}" hint-placeholder-val="{{ true }}">
-          <div style="border:1px solid rgba(255,255,255,.1);border-radius:8px;background:#0a0a0a;padding:20px">
-            <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;letter-spacing:.04em;margin-bottom:14px">FAKTURY</div>
-            <sc-if value="{{ activeProject.hasNoInvoices }}" hint-placeholder-val="{{ false }}">
-              <p style="color:#52525b;font-size:13px;margin:0">Zatím žádné faktury.</p>
-            </sc-if>
-            <sc-for list="{{ activeProject.invoices }}" as="inv" hint-placeholder-count="2">
-              <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:13px;gap:8px">
-                <span style="color:#d4d4d8">{{ inv.amount }} {{ inv.currency }}</span>
-                <span style="{{ inv.statusStyle }}">{{ inv.statusLabel }}</span>
-                <button onClick="{{ inv.onAskQuestion }}" style="background:transparent;border:1px solid rgba(255,255,255,.14);color:#71717a;border-radius:4px;padding:4px 8px;font-family:'JetBrains Mono',monospace;font-size:10px;cursor:pointer">❓ Dotaz</button>
-              </div>
-            </sc-for>
-          </div>
+      <div style="border:1px solid rgba(255,255,255,.1);border-radius:8px;background:#0a0a0a;padding:20px;margin-bottom:24px">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;letter-spacing:.04em;margin-bottom:14px">KLÍČOVÉ MILNÍKY</div>
+        <sc-if value="{{ activeProject.hasNoMilestones }}" hint-placeholder-val="{{ false }}">
+          <p style="color:#52525b;font-size:13px;margin:0">Zatím žádné milníky.</p>
         </sc-if>
+        <sc-for list="{{ activeProject.milestones }}" as="m" hint-placeholder-count="2">
+          <div style="display:flex;gap:10px">
+            <div style="display:flex;flex-direction:column;align-items:center">
+              <div style="{{ m.dotStyle }}"></div>
+              <div style="{{ m.lineStyle }}"></div>
+            </div>
+            <div style="padding-bottom:16px">
+              <div style="color:#d4d4d8;font-size:13px">{{ m.title }}</div>
+              <div style="color:#71717a;font-family:'JetBrains Mono',monospace;font-size:11px">{{ m.due_date }}</div>
+            </div>
+          </div>
+        </sc-for>
       </div>
 
       <sc-if value="{{ activeProject.hasTeamMembers }}" hint-placeholder-val="{{ false }}">
@@ -330,8 +302,45 @@
           </sc-for>
         </div>
       </sc-if>
+      </sc-if>
 
-      <div style="border:1px solid rgba(255,255,255,.1);border-radius:8px;background:#0a0a0a;padding:20px;margin-bottom:24px">
+      <sc-if value="{{ isBillingTab }}" hint-placeholder-val="{{ false }}">
+      <sc-if value="{{ activeProject.hasLiveInvoices }}" hint-placeholder-val="{{ false }}">
+        <div style="border:1px solid rgba(255,255,255,.1);border-radius:8px;background:#0a0a0a;padding:20px;margin-bottom:24px">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;letter-spacing:.04em;margin-bottom:14px">FAKTURY</div>
+          <sc-for list="{{ activeProject.liveInvoices }}" as="inv" hint-placeholder-count="2">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:13px">
+              <span style="color:#d4d4d8">{{ inv.number }} — {{ inv.total }} {{ inv.currency }}</span>
+              <span style="display:flex;align-items:center;gap:10px">
+                <span style="{{ inv.statusStyle }}">{{ inv.statusLabel }}</span>
+                <a href="{{ inv.public_html_url }}" target="_blank" rel="noopener" style="color:#34d399;font-family:'JetBrains Mono',monospace;font-size:11px;text-decoration:none">Otevřít →</a>
+              </span>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <!-- Only shown when there's no live Fakturoid data (see hasLiveInvoices above) -- showing
+           both the live feed and these manually-entered rows at once risked the client seeing
+           two different numbers for "what I owe", which is the opposite of clear. Manually
+           entered invoices stay fully visible for clients who aren't paired with Fakturoid. -->
+      <sc-if value="{{ activeProject.showManualInvoices }}" hint-placeholder-val="{{ true }}">
+        <div style="border:1px solid rgba(255,255,255,.1);border-radius:8px;background:#0a0a0a;padding:20px;margin-bottom:24px">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;letter-spacing:.04em;margin-bottom:14px">FAKTURY</div>
+          <sc-if value="{{ activeProject.hasNoInvoices }}" hint-placeholder-val="{{ false }}">
+            <p style="color:#52525b;font-size:13px;margin:0">Zatím žádné faktury.</p>
+          </sc-if>
+          <sc-for list="{{ activeProject.invoices }}" as="inv" hint-placeholder-count="2">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:13px;gap:8px">
+              <span style="color:#d4d4d8">{{ inv.amount }} {{ inv.currency }}</span>
+              <span style="{{ inv.statusStyle }}">{{ inv.statusLabel }}</span>
+              <button onClick="{{ inv.onAskQuestion }}" style="background:transparent;border:1px solid rgba(255,255,255,.14);color:#71717a;border-radius:4px;padding:4px 8px;font-family:'JetBrains Mono',monospace;font-size:10px;cursor:pointer">❓ Dotaz</button>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <div style="border:1px solid rgba(255,255,255,.1);border-radius:8px;background:#0a0a0a;padding:20px">
         <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;letter-spacing:.04em;margin-bottom:14px">DOKUMENTY</div>
         <sc-if value="{{ activeProject.hasNoDocuments }}" hint-placeholder-val="{{ false }}">
           <p style="color:#52525b;font-size:13px;margin:0">Zatím žádné dokumenty.</p>
@@ -357,7 +366,9 @@
           </div>
         </sc-for>
       </div>
+      </sc-if>
 
+      <sc-if value="{{ isMessagesTab }}" hint-placeholder-val="{{ false }}">
       <div style="border:1px solid rgba(255,255,255,.1);border-radius:8px;background:#0a0a0a;padding:20px">
         <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;letter-spacing:.04em;margin-bottom:14px">ZPRÁVY</div>
         <div style="max-height:320px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;margin-bottom:14px">
@@ -376,6 +387,7 @@
           <button onClick="{{ activeProject.onSend }}" disabled="{{ activeProject.sendCannotSubmit }}" style="{{ activeProject.sendBtnStyle }}">Odeslat</button>
         </div>
       </div>
+      </sc-if>
     </sc-if>
 
   </div>
@@ -419,6 +431,10 @@ class Component extends DCLogic {
     client: null,
     projects: [], milestonesByProject: {}, invoicesByProject: {}, documentsByProject: {}, messagesByProject: {}, teamByProject: {}, reportsByProject: {},
     activeProjectId: '',
+    // Content tabs within a project (not to be confused with the project-switcher pills above) --
+    // splits what used to be one long scroll of 8+ sections into three focused groups so a client
+    // can jump straight to what they came for instead of scrolling past everything else.
+    activeTab: 'overview', // 'overview' | 'billing' | 'messages'
     messageDrafts: {}, messageBusy: {},
     docNoteDrafts: {}, docStatusBusy: {},
     accountNameDraft: undefined, accountPhoneDraft: undefined, accountSaveBusy: false, accountSaved: false, accountError: '',
@@ -699,7 +715,10 @@ class Component extends DCLogic {
     }
   };
 
-  selectProject = (id) => this.setState({ activeProjectId: id });
+  // Reset to the Overview tab on switching projects -- landing on e.g. Zprávy from the previous
+  // project while looking at a brand new one would be a confusing carry-over.
+  selectProject = (id) => this.setState({ activeProjectId: id, activeTab: 'overview' });
+  setActiveTab = (tab) => this.setState({ activeTab: tab });
 
   setMessageDraft(projectId, val) {
     this.setState(s => ({ messageDrafts: { ...s.messageDrafts, [projectId]: val } }));
@@ -826,6 +845,10 @@ class Component extends DCLogic {
     const s = this.state;
 
     const projectTabStyle = (active) => `padding:9px 16px;white-space:nowrap;background:${active ? 'rgba(52,211,153,.1)' : 'transparent'};border:1px solid ${active ? 'rgba(52,211,153,.35)' : 'rgba(255,255,255,.1)'};color:${active ? 'var(--brand-accent,#34d399)' : '#a1a1aa'};border-radius:20px;font-family:'JetBrains Mono',monospace;font-size:12px;cursor:pointer`;
+    // Underline style for content tabs (Přehled / Faktury a dokumenty / Zprávy) -- visually
+    // distinct from the pill-shaped project switcher above so the two controls don't look like the
+    // same kind of thing (one picks a project, the other picks a view within it).
+    const contentTabStyle = (active) => `padding:10px 4px;margin-right:24px;white-space:nowrap;background:none;border:none;border-bottom:2px solid ${active ? 'var(--brand-accent,#34d399)' : 'transparent'};color:${active ? '#fafafa' : '#71717a'};font-family:'Manrope',sans-serif;font-size:14px;font-weight:${active ? 700 : 500};cursor:pointer`;
     const projectTabs = s.projects.map(p => ({
       label: p.name,
       style: projectTabStyle(p.id === s.activeProjectId),
@@ -992,6 +1015,15 @@ class Component extends DCLogic {
       projectTabs,
       hasActiveProject: !!activeProject && !showWelcome,
       activeProject,
+      // Content tabs -- underline style (deliberately distinct from the pill-shaped project
+      // switcher above) so the two kinds of tab don't read as the same control.
+      isOverviewTab: s.activeTab === 'overview', isBillingTab: s.activeTab === 'billing', isMessagesTab: s.activeTab === 'messages',
+      overviewTabStyle: contentTabStyle(s.activeTab === 'overview'),
+      billingTabStyle: contentTabStyle(s.activeTab === 'billing'),
+      messagesTabStyle: contentTabStyle(s.activeTab === 'messages'),
+      onShowOverviewTab: () => this.setActiveTab('overview'),
+      onShowBillingTab: () => this.setActiveTab('billing'),
+      onShowMessagesTab: () => this.setActiveTab('messages'),
 
       showAccountPanel: s.showAccountPanel,
       onToggleAccountPanel: () => this.setState(st => ({ showAccountPanel: !st.showAccountPanel })),

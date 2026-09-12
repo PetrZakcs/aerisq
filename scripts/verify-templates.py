@@ -40,6 +40,18 @@ def check_balance(path):
             failures.append(f'{path}: <{tag}> open={opens} close={closes} (mismatched)')
         else:
             print(f'  {path}: <{tag}> {opens}/{opens} ok')
+    # Plain <div>/</div> balance -- added after a real bug (12 Sep 2026) slipped past the sc-if/
+    # sc-for check above: an edit closed the wrong wrapping <div> early, leaving one orphaned
+    # closing tag later in the same block. sc-if/sc-for counts stayed balanced throughout (the bug
+    # was entirely inside plain markup), so this file would have shipped broken without a separate
+    # check on ordinary divs. Doesn't verify correct *nesting*, just that the total count matches --
+    # still catches this exact class of mistake without needing a real HTML parser.
+    div_opens = len(re.findall(r'<div\b', content))
+    div_closes = len(re.findall(r'</div>', content))
+    if div_opens != div_closes:
+        failures.append(f'{path}: <div> open={div_opens} close={div_closes} (mismatched)')
+    else:
+        print(f'  {path}: <div> {div_opens}/{div_opens} ok')
 
 
 def check_synced(a, b):
