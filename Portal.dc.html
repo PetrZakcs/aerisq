@@ -265,6 +265,18 @@
         </div>
       </sc-if>
 
+      <sc-if value="{{ activeProject.hasReports }}" hint-placeholder-val="{{ false }}">
+        <div style="border:1px solid rgba(255,255,255,.1);border-radius:8px;background:#0a0a0a;padding:20px;margin-bottom:24px">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;letter-spacing:.04em;margin-bottom:14px">REPORTY</div>
+          <sc-for list="{{ activeProject.reports }}" as="rep" hint-placeholder-count="1">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:13px">
+              <span style="color:#d4d4d8">{{ rep.title }}</span>
+              <a href="{{ rep.google_doc_url }}" target="_blank" rel="noopener" style="color:#34d399;font-family:'JetBrains Mono',monospace;font-size:11px;text-decoration:none">Otevřít →</a>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+
       <div style="border:1px solid rgba(255,255,255,.1);border-radius:8px;background:#0a0a0a;padding:20px;margin-bottom:24px">
         <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;letter-spacing:.04em;margin-bottom:14px">DOKUMENTY</div>
         <sc-if value="{{ activeProject.hasNoDocuments }}" hint-placeholder-val="{{ false }}">
@@ -351,7 +363,7 @@ class Component extends DCLogic {
     // heslo" action) as a way in that doesn't depend on email arriving at all.
     authMode: 'link', loginEmail: '', loginPassword: '', loginError: '',
     client: null,
-    projects: [], milestonesByProject: {}, invoicesByProject: {}, documentsByProject: {}, messagesByProject: {}, teamByProject: {},
+    projects: [], milestonesByProject: {}, invoicesByProject: {}, documentsByProject: {}, messagesByProject: {}, teamByProject: {}, reportsByProject: {},
     activeProjectId: '',
     messageDrafts: {}, messageBusy: {},
     docNoteDrafts: {}, docStatusBusy: {},
@@ -361,7 +373,7 @@ class Component extends DCLogic {
     // Live data pulled from external tools (see the ?kind=invoices/progress handlers in
     // api/portal-document-url.js) — not the manually entered Supabase invoices/milestones above.
     // Client-level (Fakturoid pairing is per-client)
-    // and per-project (monday.com board is per-project) respectively.
+    // and per-project (Trello board is per-project) respectively.
     liveInvoices: [], liveProgressByProject: {}, weeklyUpdateByProject: {},
     // First-run welcome screen (team + what-to-expect) — shown once per browser, same storage
     // pattern as the session itself. Wrapped in try/catch like every other localStorage read here:
@@ -535,7 +547,7 @@ class Component extends DCLogic {
     localStorage.removeItem('aerisq_portal_session');
     this.setState({
       session: null, client: null, projects: [],
-      milestonesByProject: {}, invoicesByProject: {}, documentsByProject: {}, messagesByProject: {}, teamByProject: {}, weeklyUpdateByProject: {},
+      milestonesByProject: {}, invoicesByProject: {}, documentsByProject: {}, messagesByProject: {}, teamByProject: {}, weeklyUpdateByProject: {}, reportsByProject: {},
       activeProjectId: ''
     });
   };
@@ -550,14 +562,15 @@ class Component extends DCLogic {
   loadAll = async (session) => {
     // No explicit "where client_id = me" filters below — RLS on each table restricts every one
     // of these to rows this client's own auth_user_id is allowed to see (see SETUP.md).
-    const [clients, projects, milestones, invoices, documents, messages, projectTeam] = await Promise.all([
+    const [clients, projects, milestones, invoices, documents, messages, projectTeam, projectReports] = await Promise.all([
       this.fetchTable('clients', session),
       this.fetchTable('projects', session, '&order=created_at.desc'),
       this.fetchTable('milestones', session, '&order=due_date.asc'),
       this.fetchTable('invoices', session, '&order=due_date.asc'),
       this.fetchTable('documents', session, '&order=created_at.desc'),
       this.fetchTable('messages', session, '&order=created_at.asc'),
-      this.fetchTable('project_team', session, '&order=sort_order.asc')
+      this.fetchTable('project_team', session, '&order=sort_order.asc'),
+      this.fetchTable('project_reports', session, '&order=created_at.desc')
     ]);
     const milestonesByProject = {};
     milestones.forEach(m => { (milestonesByProject[m.project_id] = milestonesByProject[m.project_id] || []).push(m); });
@@ -569,10 +582,12 @@ class Component extends DCLogic {
     messages.forEach(m => { (messagesByProject[m.project_id] = messagesByProject[m.project_id] || []).push(m); });
     const teamByProject = {};
     projectTeam.forEach(t => { (teamByProject[t.project_id] = teamByProject[t.project_id] || []).push(t); });
+    const reportsByProject = {};
+    projectReports.forEach(r => { (reportsByProject[r.project_id] = reportsByProject[r.project_id] || []).push(r); });
 
     this.setState(s => ({
       client: clients[0] || null,
-      projects, milestonesByProject, invoicesByProject, documentsByProject, messagesByProject, teamByProject,
+      projects, milestonesByProject, invoicesByProject, documentsByProject, messagesByProject, teamByProject, reportsByProject,
       activeProjectId: projects.find(p => p.id === s.activeProjectId) ? s.activeProjectId : (projects[0]?.id || '')
     }));
 
@@ -819,10 +834,12 @@ class Component extends DCLogic {
         ...t,
         photoUrl: t.photo_path ? `${SUPABASE_URL}/storage/v1/object/public/team-photos/${t.photo_path}` : null
       }));
+      const reports = s.reportsByProject[active.id] || [];
 
       activeProject = {
         ...active,
         teamMembers, hasTeamMembers: teamMembers.length > 0,
+        reports, hasReports: reports.length > 0,
         phaseLabel: active.phase_0_visible ? 'Nabídka' : (PHASE_LABELS[active.phase] || `Fáze ${active.phase}`),
         phaseBadgeStyle: `font-family:'JetBrains Mono',monospace;font-size:11px;padding:4px 10px;border-radius:12px;background:${active.phase_0_visible ? 'rgba(251,191,36,.12)' : 'rgba(52,211,153,.12)'};color:${active.phase_0_visible ? '#fbbf24' : '#34d399'}`,
         hasTargetDate: !!active.target_date,

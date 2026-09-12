@@ -18,6 +18,7 @@ window.AERISQ_LABELS = {
     offer: 'Nabídka',
     contract: 'Smlouva',
     deliverable: 'Výstup',
+    invoice_file: 'Faktura',
     general: 'Obecný dokument'
   },
   invoiceStatus: {

@@ -1,5 +1,84 @@
 # Setup checklist — po dnešních změnách
 
+## 🆕 12. 9. 2026 (6) — Trello místo monday.com (zdarma), reporty přes Google Docs, viditelnější faktury
+
+Tři věci:
+
+1. **Trello nahradilo monday.com** — stejná funkce (živý "roadmap" v portálu i adminu), jen zdarma.
+   `MONDAY_API_TOKEN` už nikde nepoužíváme (soubor `api/_lib/monday.js` zůstal v repozitáři nedotčený,
+   ale nic ho nevolá).
+2. **Reporty přes Google Docs** — v adminu u projektu (sekce "REPORTY") tlačítko "+ Vytvořit"
+   založí nový Google Doc (ze šablony, pokud ji nastavíte, jinak prázdný), automaticky ho nasdílí
+   ("kdokoliv s odkazem může komentovat") a odkaz uloží. Klient ho vidí v portálu jako kartu
+   "Reporty" s odkazem "Otevřít →".
+3. **Faktury viditelnější** — v Documents tabu přibyla kategorie "Faktura" (pro nahrání PDF), a
+   sekce pro ruční záznam faktury (částka/splatnost) v detailu projektu je teď orámovaná a
+   nadepsaná, ne schovaná v obyčejném řádku.
+
+### Supabase SQL Editor — spustit jednorázově
+
+alter table projects rename column monday_board_id to trello_board_id;
+
+create table if not exists project_reports (
+  id uuid primary key default gen_random_uuid(),
+  project_id uuid not null references projects(id) on delete cascade,
+  title text not null,
+  google_doc_id text not null,
+  google_doc_url text not null,
+  created_by uuid references team_members(id),
+  created_at timestamptz not null default now()
+);
+alter table project_reports enable row level security;
+
+drop policy if exists staff_full_access_project_reports on project_reports;
+create policy staff_full_access_project_reports on project_reports for all
+  using (exists (select 1 from team_members where id = auth.uid() and role in ('admin','editor')))
+  with check (exists (select 1 from team_members where id = auth.uid() and role in ('admin','editor')));
+
+drop policy if exists client_read_own_project_reports on project_reports;
+create policy client_read_own_project_reports on project_reports for select
+  using (project_id in (select p.id from projects p join clients c on c.id = p.client_id where c.auth_user_id = auth.uid()));
+
+drop policy if exists staff_read_only_project_reports on project_reports;
+create policy staff_read_only_project_reports on project_reports for select
+  using (exists (select 1 from team_members where id = auth.uid() and role = 'viewer'));
+
+### Vercel — Trello (2 nové proměnné)
+
+1. Otevřete https://trello.com/power-ups/admin (přihlášeni jako vy) — nebo jednodušeji
+   https://trello.com/app-key — zkopírujte pole **Key**.
+2. Na téže stránce je odkaz **"Token"** (nebo "manually generate a Token") — klikněte, odsouhlaste
+   přístup, zkopírujte vygenerovaný **Token**.
+3. Vercel → Environment Variables:
+   - `TRELLO_API_KEY` = ten Key
+   - `TRELLO_API_TOKEN` = ten Token
+4. U každého projektu v adminu pak do pole "TRELLO BOARD ID" vložte ID z URL nástěnky —
+   `trello.com/b/`**`TOTO`**`/nazev-nastenky`.
+
+### Vercel — Google Docs (service account, 10 minut jednorázově)
+
+1. https://console.cloud.google.com → vyberte/založte projekt.
+2. **APIs & Services → Library** → najděte a zapněte **Google Docs API** a **Google Drive API**
+   (zvlášť, obě).
+3. **APIs & Services → Credentials → Create Credentials → Service Account** — pojmenujte
+   (např. "aerisq-reports"), Create and Continue → Done (role nejsou potřeba).
+4. Klikněte na nově vzniklý service account → záložka **Keys → Add Key → Create new key → JSON** —
+   stáhne se soubor.
+5. Otevřete stažený JSON soubor, najdete v něm:
+   - `"client_email"` → Vercel env `GOOGLE_SERVICE_ACCOUNT_EMAIL`
+   - `"private_key"` → Vercel env `GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY` — vložte **celou hodnotu
+     přesně tak, jak je** (včetně `-----BEGIN PRIVATE KEY-----`, `\n` a `-----END PRIVATE KEY-----`).
+6. **Volitelné**, ale doporučené: vytvořte si v Google Docs šablonu reportu (logo, styl, nadpisy),
+   sdílejte ji s e-mailem service accountu (z `client_email` výše) jako **Editor**, zkopírujte její
+   ID z URL (`docs.google.com/document/d/`**`TOTO`**`/edit`) → Vercel env `GOOGLE_DOC_TEMPLATE_ID`.
+   Bez tohohle kroku se každý nový report založí jako prázdný dokument.
+7. Redeploy po přidání proměnných.
+
+### Ověření
+
+`scripts/verify-rls.sql` by mělo ukázat `staff_full_access_project_reports`,
+`client_read_own_project_reports` a `staff_read_only_project_reports`.
+
 ## 🆕 12. 9. 2026 (5) — heslo jako záložní přihlášení pro klienty (bez SQL)
 
 Když magic-link e-mail nedorazí (SMTP problém, rate limit...), klient dřív neměl žádnou jinou

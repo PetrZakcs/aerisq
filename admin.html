@@ -466,10 +466,10 @@
                     </div>
 
                     <div style="border-top:1px solid rgba(255,255,255,.08);padding-top:14px;margin-bottom:14px">
-                      <label style="display:block;font-family:'JetBrains Mono',monospace;font-size:10px;color:#52525b;letter-spacing:.04em;margin-bottom:8px">MONDAY.COM BOARD ID (živý pokrok v portálu i tady)</label>
+                      <label style="display:block;font-family:'JetBrains Mono',monospace;font-size:10px;color:#52525b;letter-spacing:.04em;margin-bottom:8px">TRELLO BOARD ID (živý pokrok v portálu i tady) — najdete v URL nástěnky: trello.com/b/<strong>TOTO</strong>/nazev</label>
                       <div style="display:flex;gap:8px">
-                        <input placeholder="Board ID" value="{{ project.mondayBoardIdDraft }}" onChange="{{ project.onMondayBoardIdChange }}" style="{{ inputStyle }};flex:1" />
-                        <button onClick="{{ project.onSaveMondayBoardId }}" style="{{ primaryBtnStyle }}">Uložit</button>
+                        <input placeholder="Např. aBcD1234" value="{{ project.trelloBoardIdDraft }}" onChange="{{ project.onTrelloBoardIdChange }}" style="{{ inputStyle }};flex:1" />
+                        <button onClick="{{ project.onSaveTrelloBoardId }}" style="{{ primaryBtnStyle }}">Uložit</button>
                       </div>
                     </div>
 
@@ -526,9 +526,31 @@
                       <button onClick="{{ project.onAddWeeklyUpdate }}" disabled="{{ project.addWeeklyUpdateCannotSubmit }}" style="{{ primaryBtnStyle }}">+ Přidat týdenní update</button>
                     </div>
 
+                    <div style="border-top:1px solid rgba(255,255,255,.08);padding-top:14px;margin-bottom:14px">
+                      <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#52525b;letter-spacing:.04em;margin-bottom:8px">REPORTY (GOOGLE DOCS)</div>
+                      <sc-if value="{{ project.hasNoReports }}" hint-placeholder-val="{{ false }}">
+                        <p style="color:#52525b;font-size:12px;margin:0 0 8px">Zatím žádné reporty.</p>
+                      </sc-if>
+                      <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:10px">
+                        <sc-for list="{{ project.reports }}" as="rep" hint-placeholder-count="1">
+                          <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px">
+                            <a href="{{ rep.google_doc_url }}" target="_blank" rel="noopener" style="color:#34d399;text-decoration:underline">{{ rep.title }} →</a>
+                            <button onClick="{{ rep.onDelete }}" style="background:none;border:none;color:#52525b;cursor:pointer;font-size:11px;font-family:'JetBrains Mono',monospace">✕</button>
+                          </div>
+                        </sc-for>
+                      </div>
+                      <div style="display:flex;gap:8px">
+                        <input placeholder="Název reportu (např. 'Q1 shrnutí produktu')" value="{{ project.newReportTitle }}" onChange="{{ project.onReportTitleChange }}" style="{{ inputStyle }};flex:1" />
+                        <button onClick="{{ project.onCreateReport }}" disabled="{{ project.createReportCannotSubmit }}" style="{{ primaryBtnStyle }}">+ Vytvořit</button>
+                      </div>
+                      <sc-if value="{{ project.reportError }}" hint-placeholder-val="{{ false }}">
+                        <p style="color:#f87171;font-size:11px;font-family:'JetBrains Mono',monospace;margin:8px 0 0">{{ project.reportError }}</p>
+                      </sc-if>
+                    </div>
+
                     <sc-if value="{{ project.hasLiveProgress }}" hint-placeholder-val="{{ false }}">
                       <div style="border-top:1px solid rgba(255,255,255,.08);padding-top:14px;margin-bottom:14px">
-                        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#52525b;letter-spacing:.04em;margin-bottom:8px">ŽIVÝ ROADMAP (MONDAY.COM)</div>
+                        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#52525b;letter-spacing:.04em;margin-bottom:8px">ŽIVÝ ROADMAP (TRELLO)</div>
                         <sc-for list="{{ project.liveProgress }}" as="it" hint-placeholder-count="2">
                           <div style="display:flex;justify-content:space-between;padding:6px 0;font-size:13px;color:#a1a1aa">
                             <span>{{ it.name }}</span>
@@ -553,8 +575,8 @@
                       </div>
                     </div>
 
-                    <div style="border-top:1px solid rgba(255,255,255,.08);padding-top:14px">
-                      <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#52525b;letter-spacing:.04em;margin-bottom:8px">INVOICES</div>
+                    <div style="border:1px solid rgba(52,211,153,.3);border-radius:6px;padding:14px;margin-top:14px;background:rgba(52,211,153,.03)">
+                      <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399;letter-spacing:.04em;margin-bottom:8px">💸 FAKTURY (záznam částky/splatnosti — pro soubor PDF použijte záložku Documents)</div>
                       <sc-for list="{{ project.invoices }}" as="inv" hint-placeholder-count="2">
                         <div style="display:flex;justify-content:space-between;padding:6px 0;font-size:13px;color:#a1a1aa">
                           <span>{{ inv.amount }} {{ inv.currency }} — {{ inv.status }} (due {{ inv.due_date }})</span>
@@ -569,7 +591,7 @@
                           <option value="paid">Paid</option>
                         </select>
                         <input type="date" value="{{ project.newInvoiceDueDate }}" onChange="{{ project.onInvoiceDueDateChange }}" style="{{ inputStyle }}" />
-                        <button onClick="{{ project.onAddInvoice }}" style="background:#34d399;color:#000;border:none;border-radius:4px;padding:0 14px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;font-weight:700">+</button>
+                        <button onClick="{{ project.onAddInvoice }}" style="background:#34d399;color:#000;border:none;border-radius:4px;padding:0 16px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;font-weight:700">+ Přidat fakturu</button>
                       </div>
                     </div>
 
@@ -609,8 +631,9 @@
     </sc-if>
 
     <sc-if value="{{ isDocumentsTab }}" hint-placeholder-val="{{ false }}">
-      <div style="border:1px solid rgba(255,255,255,.1);border-radius:6px;background:#0a0a0a;padding:24px;margin-bottom:24px">
-        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;letter-spacing:.04em;margin-bottom:14px">UPLOAD DOCUMENT</div>
+      <div style="border:1px solid rgba(52,211,153,.3);border-radius:6px;background:#0a0a0a;padding:24px;margin-bottom:24px">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399;letter-spacing:.04em;margin-bottom:6px">NAHRÁT DOKUMENT (i faktura jako soubor — vyberte kategorii "Faktura")</div>
+        <p style="color:#71717a;font-size:12px;margin:0 0 14px">Tohle je pro soubor ke stažení (PDF faktury, smlouvy...). Pro ruční záznam částky/splatnosti faktury bez souboru jděte do Clients & Projects → rozklikněte projekt → FAKTURY.</p>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:14px">
           <select value="{{ newDocProjectId }}" onChange="{{ setNewDocProjectId }}" style="{{ inputStyle }}">
             <option value="">Select project</option>
@@ -620,6 +643,7 @@
           </select>
           <input placeholder="Title" value="{{ newDocTitle }}" onChange="{{ setNewDocTitle }}" style="{{ inputStyle }}" />
           <select value="{{ newDocCategory }}" onChange="{{ setNewDocCategory }}" style="{{ inputStyle }}">
+            <option value="invoice_file">💸 Faktura</option>
             <option value="general">Obecný dokument</option>
             <option value="offer">Nabídka</option>
             <option value="contract">Smlouva</option>
@@ -1235,10 +1259,11 @@ class Component extends DCLogic {
     activeTab: 'leads',
     auditRequests: [], leadNotesDrafts: {}, newsletterSubs: [], applications: [], appNotesDrafts: {},
     bookings: [], bookingNotesDrafts: {},
-    clients: [], projects: [], milestonesByProject: {}, invoicesByProject: {}, documents: [], messagesByProject: {}, projectTeamByProject: {}, weeklyUpdatesByProject: {},
+    clients: [], projects: [], milestonesByProject: {}, invoicesByProject: {}, documents: [], messagesByProject: {}, projectTeamByProject: {}, weeklyUpdatesByProject: {}, projectReportsByProject: {},
     newClientName: '', newClientCompany: '', newClientEmail: '',
     clientFilter: 'active', inviteBusyByClient: {}, inviteErrorByClient: {},
     setPasswordVisibleFor: {}, newClientPasswordDrafts: {}, setPasswordBusyByClient: {}, setPasswordDoneByClient: {}, setPasswordErrorByClient: {},
+    reportBusyByProject: {}, reportErrorByProject: {},
     selectedClientId: null,
     newProjectDraftsByClient: {},
     newDocProjectId: '', newDocTitle: '', newDocCategory: 'general', newDocFile: null,
@@ -1798,10 +1823,10 @@ class Component extends DCLogic {
     await this.mutate('PATCH', `/rest/v1/clients?id=eq.${id}`, { collaboration_start_date: date || null });
   };
 
-  // Živý roadmap z monday.com přímo v adminu, ne jen v klientském portálu — stejný endpoint
+  // Živý roadmap z Trello přímo v adminu, ne jen v klientském portálu — stejný endpoint
   // (?kind=progress), jen s admin session tokenem místo klientova (portal-document-url.js bere
-  // obojí, viz jeho dual staff/client auth). Voláno jen pro projekty, co mají monday_board_id
-  // nastavené, ať nezahlcujeme monday.com API zbytečnými dotazy na projekty bez párování.
+  // obojí, viz jeho dual staff/client auth). Voláno jen pro projekty, co mají trello_board_id
+  // nastavené, ať nezahlcujeme Trello API zbytečnými dotazy na projekty bez párování.
   loadAdminLiveProgress = async (projectId) => {
     try {
       const freshSession = await this.ensureFreshSession();
@@ -1817,7 +1842,7 @@ class Component extends DCLogic {
   };
 
   loadAll = async (session) => {
-    const [audit, newsletter, apps, bookings, clients, projects, milestones, invoices, docs, msgs, blog, cases, roles, team, settingsRows, rewards, auditLogRows, projectTeam, weeklyUpdates] = await Promise.all([
+    const [audit, newsletter, apps, bookings, clients, projects, milestones, invoices, docs, msgs, blog, cases, roles, team, settingsRows, rewards, auditLogRows, projectTeam, weeklyUpdates, projectReports] = await Promise.all([
       this.fetchTable('audit_requests', session, '&order=created_at.desc'),
       this.fetchTable('newsletter_subscribers', session, '&order=created_at.desc'),
       this.fetchTable('applications', session, '&order=created_at.desc'),
@@ -1838,7 +1863,8 @@ class Component extends DCLogic {
       // empty, which is fine, no need to special-case the fetch.
       this.fetchTable('audit_log', session, '&order=created_at.desc&limit=200'),
       this.fetchTable('project_team', session, '&order=sort_order.asc'),
-      this.fetchTable('weekly_updates', session, '&order=week_start.desc')
+      this.fetchTable('weekly_updates', session, '&order=week_start.desc'),
+      this.fetchTable('project_reports', session, '&order=created_at.desc')
     ]);
     // RLS restricts a 'sales' row to selecting only its own team_members row (self_read_team_members
     // policy — see SETUP.md), so whichever row's email matches this session is "me", regardless of
@@ -1854,6 +1880,8 @@ class Component extends DCLogic {
     projectTeam.forEach(t => { (projectTeamByProject[t.project_id] = projectTeamByProject[t.project_id] || []).push(t); });
     const weeklyUpdatesByProject = {};
     weeklyUpdates.forEach(w => { (weeklyUpdatesByProject[w.project_id] = weeklyUpdatesByProject[w.project_id] || []).push(w); });
+    const projectReportsByProject = {};
+    projectReports.forEach(r => { (projectReportsByProject[r.project_id] = projectReportsByProject[r.project_id] || []).push(r); });
 
     let cmsData = {};
     if (settingsRows && settingsRows.length > 0 && settingsRows[0].settings) {
@@ -1862,7 +1890,7 @@ class Component extends DCLogic {
 
     this.setState({
       auditRequests: audit, newsletterSubs: newsletter, applications: apps, bookings,
-      clients, projects, milestonesByProject, invoicesByProject, documents: docs, messagesByProject, projectTeamByProject, weeklyUpdatesByProject,
+      clients, projects, milestonesByProject, invoicesByProject, documents: docs, messagesByProject, projectTeamByProject, weeklyUpdatesByProject, projectReportsByProject,
       blogPosts: blog, caseStudiesList: cases, jobRoles: roles.length > 0 ? roles : this.state.jobRoles, teamMembers: team,
       repRewards: rewards, myRole: me?.role || null, myTeamMemberId: me?.id || null,
       auditLog: auditLogRows,
@@ -1897,8 +1925,8 @@ class Component extends DCLogic {
     });
 
     // Fire-and-forget, same as portal.html's own loadLiveProgress — only for projects that
-    // actually have a monday.com board configured, so we're not spamming their API for nothing.
-    projects.forEach(p => { if (p.monday_board_id) this.loadAdminLiveProgress(p.id); });
+    // actually have a Trello board configured, so we're not spamming their API for nothing.
+    projects.forEach(p => { if (p.trello_board_id) this.loadAdminLiveProgress(p.id); });
     this.loadMfaStatus();
   };
 
@@ -2159,14 +2187,14 @@ class Component extends DCLogic {
     await this.mutate('PATCH', `/rest/v1/projects?id=eq.${projectId}`, { phase_0_visible: !!p.phase_0_visible, offer_summary: p.offer_summary || null });
   };
 
-  saveProjectMondayBoardId = async (projectId) => {
+  saveProjectTrelloBoardId = async (projectId) => {
     const p = this.state.projects.find(x => x.id === projectId);
     if (!p) return;
-    await this.mutate('PATCH', `/rest/v1/projects?id=eq.${projectId}`, { monday_board_id: (p.monday_board_id || '').trim() || null });
+    await this.mutate('PATCH', `/rest/v1/projects?id=eq.${projectId}`, { trello_board_id: (p.trello_board_id || '').trim() || null });
   };
 
   getDraft(projectId) {
-    return this.state.projectDrafts[projectId] || { milestoneTitle: '', milestoneDate: '', invoiceAmount: '', invoiceStatus: 'draft', invoiceDueDate: '', messageText: '', teamMemberName: '', teamMemberRole: '', teamMemberFile: null, weekStart: '', weekSummary: '', weekClientTodo: '', weekInternalTodo: '' };
+    return this.state.projectDrafts[projectId] || { milestoneTitle: '', milestoneDate: '', invoiceAmount: '', invoiceStatus: 'draft', invoiceDueDate: '', messageText: '', teamMemberName: '', teamMemberRole: '', teamMemberFile: null, weekStart: '', weekSummary: '', weekClientTodo: '', weekInternalTodo: '', reportTitle: '' };
   }
   setDraft(projectId, patch) {
     this.setState(s => ({ projectDrafts: { ...s.projectDrafts, [projectId]: { ...this.getDraft(projectId), ...patch } } }));
@@ -2320,6 +2348,42 @@ class Component extends DCLogic {
   deleteWeeklyUpdate = async (id) => {
     const ok = await this.mutate('DELETE', `/rest/v1/weekly_updates?id=eq.${id}`);
     if (ok) this.logAudit('delete_weekly_update', 'weekly_updates', id);
+    this.loadAll(this.state.session);
+  };
+
+  // Creates + shares a Google Doc via the server (needs the service account, see SETUP.md) and
+  // records it on project_reports. Unlike documents (private bucket, signed URLs), a report is
+  // shared "anyone with the link" at the Google Drive level — the link only ever goes out through
+  // this already-access-controlled portal, same trust model as e.g. a Calendly link.
+  createProjectReport = async (projectId) => {
+    const draft = this.getDraft(projectId);
+    const title = draft.reportTitle.trim();
+    if (!title) return;
+    this.setState(s => ({ reportBusyByProject: { ...s.reportBusyByProject, [projectId]: true }, reportErrorByProject: { ...s.reportErrorByProject, [projectId]: '' } }));
+    try {
+      const session = await this.ensureFreshSession();
+      const res = await fetch('/api/portal-document-url?kind=create-report', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session?.access_token || ''}` },
+        body: JSON.stringify({ projectId, title })
+      });
+      if (res.status === 401 && this.handleAuthFailure(401)) return;
+      const data = await res.json().catch(() => ({}));
+      if (res.ok) {
+        this.setDraft(projectId, { reportTitle: '' });
+        this.loadAll(this.state.session);
+        if (data.url) window.open(data.url, '_blank', 'noopener');
+      } else {
+        this.setState(s => ({ reportErrorByProject: { ...s.reportErrorByProject, [projectId]: data.message || data.error || 'Vytvoření reportu se nezdařilo.' } }));
+      }
+    } catch (e) {
+      this.setState(s => ({ reportErrorByProject: { ...s.reportErrorByProject, [projectId]: 'Chyba připojení.' } }));
+    }
+    this.setState(s => ({ reportBusyByProject: { ...s.reportBusyByProject, [projectId]: false } }));
+  };
+
+  deleteProjectReport = async (id) => {
+    await this.mutate('DELETE', `/rest/v1/project_reports?id=eq.${id}`);
     this.loadAll(this.state.session);
   };
 
@@ -2507,6 +2571,7 @@ class Component extends DCLogic {
         onDelete: () => this.deleteProjectTeamMember(t.id)
       }));
       const weeklyUpdates = (s.weeklyUpdatesByProject[p.id] || []).map(w => ({ ...w, onDelete: () => this.deleteWeeklyUpdate(w.id) }));
+      const reports = (s.projectReportsByProject[p.id] || []).map(r => ({ ...r, onDelete: () => this.deleteProjectReport(r.id) }));
       return {
         ...p,
         clientName: clientNameById[p.client_id] || '—',
@@ -2520,6 +2585,12 @@ class Component extends DCLogic {
         onAddTeamMember: () => this.addProjectTeamMember(p.id),
         addTeamMemberCannotSubmit: !draft.teamMemberName.trim() || !draft.teamMemberRole.trim(),
         weeklyUpdates, hasNoWeeklyUpdates: weeklyUpdates.length === 0,
+        reports, hasNoReports: reports.length === 0,
+        newReportTitle: draft.reportTitle,
+        onReportTitleChange: (e) => this.setDraft(p.id, { reportTitle: e.target.value }),
+        onCreateReport: () => this.createProjectReport(p.id),
+        createReportCannotSubmit: !draft.reportTitle.trim() || !!s.reportBusyByProject[p.id],
+        reportError: s.reportErrorByProject[p.id] || '',
         newWeekStart: draft.weekStart, newWeekSummary: draft.weekSummary,
         newWeekClientTodo: draft.weekClientTodo, newWeekInternalTodo: draft.weekInternalTodo,
         onWeekStartChange: (e) => this.setDraft(p.id, { weekStart: e.target.value }),
@@ -2537,9 +2608,9 @@ class Component extends DCLogic {
         onOfferVisibleChange: (e) => this.setProjectOfferField(p.id, 'phase_0_visible', e.target.checked),
         onOfferSummaryChange: (e) => this.setProjectOfferField(p.id, 'offer_summary', e.target.value),
         onSaveOffer: () => this.saveProjectOffer(p.id),
-        mondayBoardIdDraft: p.monday_board_id || '',
-        onMondayBoardIdChange: (e) => this.setProjectOfferField(p.id, 'monday_board_id', e.target.value),
-        onSaveMondayBoardId: () => this.saveProjectMondayBoardId(p.id),
+        trelloBoardIdDraft: p.trello_board_id || '',
+        onTrelloBoardIdChange: (e) => this.setProjectOfferField(p.id, 'trello_board_id', e.target.value),
+        onSaveTrelloBoardId: () => this.saveProjectTrelloBoardId(p.id),
         liveProgress: s.adminLiveProgressByProject[p.id] || [],
         hasLiveProgress: (s.adminLiveProgressByProject[p.id] || []).length > 0,
         // Client spoke last in this thread and nobody from the team has replied yet — surfaced as
@@ -2640,7 +2711,7 @@ class Component extends DCLogic {
       delete_milestone: 'Smazal milník', delete_document: 'Smazal dokument', set_document_status: 'Nastavil stav dokumentu',
       add_team_member: 'Přidal člena týmu', delete_team_member: 'Odebral člena týmu',
       add_weekly_update: 'Přidal týdenní update', delete_weekly_update: 'Smazal týdenní update',
-      set_client_password: 'Nastavil heslo klientovi'
+      set_client_password: 'Nastavil heslo klientovi', create_report: 'Vytvořil report'
     };
     const auditLogRows = s.auditLog.map(entry => ({
       ...entry,

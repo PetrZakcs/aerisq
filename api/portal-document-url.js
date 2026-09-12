@@ -5,7 +5,7 @@
 // GET  ?documentId=<id>                -> { url }       (default/no `kind`, for backward compat
 //                                                          with existing callers)
 // GET  ?kind=invoices [&clientId=<id>]  -> { invoices }  live Fakturoid data
-// GET  ?kind=progress&projectId=<id>    -> { items }     live monday.com data
+// GET  ?kind=progress&projectId=<id>    -> { items }     live Trello data (see api/_lib/trello.js)
 // GET  ?kind=weekly-update&projectId=<id> -> { update }   latest weekly update, client-only, and
 //                                                          deliberately only 3 columns (week_start/
 //                                                          summary/client_todo) -- internal_todo is
@@ -32,6 +32,11 @@
 //                                                          client's portal login (fallback when
 //                                                          magic-link email delivery is broken) --
 //                                                          admin/editor only
+// POST ?kind=create-report              -> { ok, url }   creates a new Google Doc (from
+//                                                          GOOGLE_DOC_TEMPLATE_ID if set) via a
+//                                                          service account, shares it link-only,
+//                                                          and records it on project_reports --
+//                                                          admin/editor only
 // GET  ?kind=daily-digest               -> { ok }        Vercel Cron only (CRON_SECRET bearer
 //                                                          token, see vercel.json's `crons`) --
 //                                                          emails the admin a summary of what
@@ -41,10 +46,11 @@
 // Same dual-auth pattern throughout the GET handlers: an explicit id param (documentId's owning
 // project, or clientId/projectId directly) is checked against staff (any authenticated team
 // member) OR the calling client's own ownership via getCallerClient/assertOwnsProject.
-const { selectRows, updateRow, signStorageUrl, getUserFromToken, getStaffRole, adminCreateUser, getUserByEmail, adminSetUserPassword } = require('./_lib/supabaseAdmin');
+const { selectRows, insertRow, updateRow, signStorageUrl, getUserFromToken, getStaffRole, adminCreateUser, getUserByEmail, adminSetUserPassword } = require('./_lib/supabaseAdmin');
+const { createReport } = require('./_lib/googleDocs');
 const { getCallerClient, assertOwnsProject } = require('./_lib/portalAuth');
 const { listInvoicesForSubject } = require('./_lib/fakturoid');
-const { getBoardItems } = require('./_lib/monday');
+const { getBoardItems } = require('./_lib/trello');
 const { writeAuditLog } = require('./_lib/auditLog');
 const { sendEmail } = require('./_lib/resend');
 
@@ -53,7 +59,7 @@ const PORTAL_URL = process.env.PORTAL_URL || 'https://aerisq.tech/clients';
 // Every "staff" branch below used to check only getUserFromToken -- i.e. "is this ANY valid
 // Supabase session", which a logged-in *client* also satisfies. That let a client pass an
 // arbitrary documentId/projectId/clientId and read another client's private documents, live
-// invoices, or monday.com progress through the "staff" path, completely bypassing RLS (these
+// invoices, or Trello progress through the "staff" path, completely bypassing RLS (these
 // handlers use the service-role key). This checks actual team_members role instead -- the same
 // admin/editor bar every staff_full_access_* RLS policy already enforces for direct table access.
 async function requireStaff(req) {
@@ -320,7 +326,7 @@ async function handleProgress(req, res) {
   const staffUser = await requireStaff(req);
   let project = null;
   if (staffUser) {
-    const rows = await selectRows('projects', `id=eq.${encodeURIComponent(projectId)}&select=id,monday_board_id`);
+    const rows = await selectRows('projects', `id=eq.${encodeURIComponent(projectId)}&select=id,trello_board_id`);
     project = rows[0] || null;
   } else {
     const client = await getCallerClient(req);
@@ -331,7 +337,7 @@ async function handleProgress(req, res) {
     res.status(200).json({ items: [] });
     return;
   }
-  const items = await getBoardItems(project.monday_board_id);
+  const items = await getBoardItems(project.trello_board_id);
   res.status(200).json({ items });
 }
 
@@ -430,6 +436,37 @@ async function handleSetClientPassword(req, res) {
 
   await writeAuditLog({ actorId: staffUser.id, actorType: 'staff', action: 'set_client_password', tableName: 'clients', recordId: clientId });
   res.status(200).json({ ok: true });
+}
+
+async function handleCreateReport(req, res) {
+  const staffUser = await requireStaff(req);
+  if (!staffUser) {
+    res.status(401).json({ error: 'not_authenticated' });
+    return;
+  }
+
+  const body = req.body || {};
+  const projectId = String(body.projectId || '');
+  const title = String(body.title || '').trim().slice(0, 200);
+  if (!projectId || !title) {
+    res.status(400).json({ error: 'invalid_input' });
+    return;
+  }
+
+  let report;
+  try {
+    report = await createReport({ title });
+  } catch (e) {
+    console.error('[portal-document-url] create-report failed', e);
+    res.status(502).json({ error: 'google_docs_failed', message: String(e.message || e) });
+    return;
+  }
+
+  await insertRow('project_reports', {
+    project_id: projectId, title, google_doc_id: report.id, google_doc_url: report.url, created_by: staffUser.id
+  });
+  await writeAuditLog({ actorId: staffUser.id, actorType: 'staff', action: 'create_report', tableName: 'project_reports', recordId: report.id, detail: { title, projectId } });
+  res.status(200).json({ ok: true, url: report.url });
 }
 
 // Client-only (staff reads weekly_updates directly via Supabase REST -- their RLS policy already
@@ -539,6 +576,7 @@ module.exports = async (req, res) => {
       if (kind === 'audit-log') return await handleAuditLog(req, res);
       if (kind === 'update-my-profile') return await handleUpdateMyProfile(req, res);
       if (kind === 'set-client-password') return await handleSetClientPassword(req, res);
+      if (kind === 'create-report') return await handleCreateReport(req, res);
       res.status(405).json({ error: 'method_not_allowed' });
       return;
     } catch (e) {
