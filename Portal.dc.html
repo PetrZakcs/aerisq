@@ -168,6 +168,9 @@
     </sc-if>
 
     <sc-if value="{{ hasActiveProject }}" hint-placeholder-val="{{ false }}">
+      <sc-if value="{{ hasFirstName }}" hint-placeholder-val="{{ false }}">
+        <div style="color:#71717a;font-size:13px;margin-bottom:6px">{{ greeting }}, {{ firstName }} 👋</div>
+      </sc-if>
       <div style="margin-bottom:28px">
         <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:6px">
           <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
@@ -182,6 +185,22 @@
             <span style="width:7px;height:7px;border-radius:50%;background:var(--brand-accent,#34d399);animation:pulseDot 1.6s ease-in-out infinite;flex-shrink:0"></span>
             {{ activeProject.pulseText }}
           </div>
+        </div>
+        <!-- Friendly progress bar derived from the same milestone done/current/upcoming status as
+             the timeline below — gives an instant, honest sense of forward motion (nothing new is
+             tracked here, just a percentage view of data that already exists), instead of the
+             client having to read the whole milestone list to gauge how far along things are. -->
+        <sc-if value="{{ activeProject.hasMilestoneProgress }}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top:14px">
+            <div style="display:flex;justify-content:space-between;margin-bottom:6px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a">
+              <span>Postup projektu</span>
+              <span>{{ activeProject.progressLabel }}</span>
+            </div>
+            <div style="height:6px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden">
+              <div style="{{ activeProject.progressBarStyle }}"></div>
+            </div>
+          </div>
+        </sc-if>
         </div>
         <sc-if value="{{ activeProject.hasTargetDate }}" hint-placeholder-val="{{ false }}">
           <div style="color:#71717a;font-size:12px;font-family:'JetBrains Mono',monospace">Cílový termín: {{ activeProject.target_date }}</div>
@@ -200,7 +219,7 @@
 
       <sc-if value="{{ activeProject.hasLiveProgress }}" hint-placeholder-val="{{ false }}">
         <div style="border:1px solid rgba(255,255,255,.1);border-radius:8px;background:#0a0a0a;padding:20px;margin-bottom:24px">
-          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;letter-spacing:.04em;margin-bottom:14px">POKROK</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;letter-spacing:.04em;margin-bottom:14px">ŽIVĚ Z TRELLO — DENNÍ ÚKOLY</div>
           <sc-for list="{{ activeProject.liveProgress }}" as="it" hint-placeholder-count="2">
             <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:13px">
               <span style="color:#d4d4d8">{{ it.name }}</span>
@@ -246,7 +265,7 @@
 
       <div style="display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin-bottom:24px">
         <div style="border:1px solid rgba(255,255,255,.1);border-radius:8px;background:#0a0a0a;padding:20px">
-          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;letter-spacing:.04em;margin-bottom:14px">ROADMAPA</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;letter-spacing:.04em;margin-bottom:14px">KLÍČOVÉ MILNÍKY</div>
           <sc-if value="{{ activeProject.hasNoMilestones }}" hint-placeholder-val="{{ false }}">
             <p style="color:#52525b;font-size:13px;margin:0">Zatím žádné milníky.</p>
           </sc-if>
@@ -264,19 +283,25 @@
           </sc-for>
         </div>
 
-        <div style="border:1px solid rgba(255,255,255,.1);border-radius:8px;background:#0a0a0a;padding:20px">
-          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;letter-spacing:.04em;margin-bottom:14px">FAKTURY</div>
-          <sc-if value="{{ activeProject.hasNoInvoices }}" hint-placeholder-val="{{ false }}">
-            <p style="color:#52525b;font-size:13px;margin:0">Zatím žádné faktury.</p>
-          </sc-if>
-          <sc-for list="{{ activeProject.invoices }}" as="inv" hint-placeholder-count="2">
-            <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:13px;gap:8px">
-              <span style="color:#d4d4d8">{{ inv.amount }} {{ inv.currency }}</span>
-              <span style="{{ inv.statusStyle }}">{{ inv.statusLabel }}</span>
-              <button onClick="{{ inv.onAskQuestion }}" style="background:transparent;border:1px solid rgba(255,255,255,.14);color:#71717a;border-radius:4px;padding:4px 8px;font-family:'JetBrains Mono',monospace;font-size:10px;cursor:pointer">❓ Dotaz</button>
-            </div>
-          </sc-for>
-        </div>
+        <!-- Only shown when there's no live Fakturoid data (see hasLiveInvoices above) -- showing
+             both the live feed and these manually-entered rows at once risked the client seeing
+             two different numbers for "what I owe", which is the opposite of clear. Manually
+             entered invoices stay fully visible for clients who aren't paired with Fakturoid. -->
+        <sc-if value="{{ activeProject.showManualInvoices }}" hint-placeholder-val="{{ true }}">
+          <div style="border:1px solid rgba(255,255,255,.1);border-radius:8px;background:#0a0a0a;padding:20px">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;letter-spacing:.04em;margin-bottom:14px">FAKTURY</div>
+            <sc-if value="{{ activeProject.hasNoInvoices }}" hint-placeholder-val="{{ false }}">
+              <p style="color:#52525b;font-size:13px;margin:0">Zatím žádné faktury.</p>
+            </sc-if>
+            <sc-for list="{{ activeProject.invoices }}" as="inv" hint-placeholder-count="2">
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:13px;gap:8px">
+                <span style="color:#d4d4d8">{{ inv.amount }} {{ inv.currency }}</span>
+                <span style="{{ inv.statusStyle }}">{{ inv.statusLabel }}</span>
+                <button onClick="{{ inv.onAskQuestion }}" style="background:transparent;border:1px solid rgba(255,255,255,.14);color:#71717a;border-radius:4px;padding:4px 8px;font-family:'JetBrains Mono',monospace;font-size:10px;cursor:pointer">❓ Dotaz</button>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
       </div>
 
       <sc-if value="{{ activeProject.hasTeamMembers }}" hint-placeholder-val="{{ false }}">
@@ -835,6 +860,10 @@ class Component extends DCLogic {
       const pulseText = nextMilestone
         ? `Další milník: ${nextMilestone.title}${nextMilestone.due_date ? ' · ' + nextMilestone.due_date : ''}`
         : (milestones.length > 0 ? 'Všechny milníky splněny' : 'Zatím žádné milníky');
+      // Same underlying data as the timeline below, just condensed into one honest number — done
+      // is only ever a real past due_date, never a guess, so this can't overstate progress.
+      const doneMilestoneCount = milestones.filter(m => m.status === 'done').length;
+      const milestoneProgressPct = milestones.length > 0 ? Math.round((doneMilestoneCount / milestones.length) * 100) : 0;
       const weeklyUpdate = s.weeklyUpdateByProject[active.id] || null;
       const invoices = (s.invoicesByProject[active.id] || []).map(inv => ({
         ...inv,
@@ -894,8 +923,14 @@ class Component extends DCLogic {
         liveInvoices, hasLiveInvoices: liveInvoices.length > 0,
         liveProgress, hasLiveProgress: liveProgress.length > 0,
         milestones, hasNoMilestones: milestones.length === 0,
+        hasMilestoneProgress: milestones.length > 0,
+        progressLabel: `${milestoneProgressPct}% (${doneMilestoneCount}/${milestones.length} milníků)`,
+        progressBarStyle: `height:100%;border-radius:3px;background:var(--brand-accent,#34d399);width:${milestoneProgressPct}%;transition:width .3s ease`,
         weeklyUpdate, hasWeeklyUpdate: !!weeklyUpdate, calendlyUrl: CALENDLY_URL, pulseText,
-        invoices, hasNoInvoices: invoices.length === 0,
+        // Manually-entered invoices are only shown when there's no live Fakturoid feed for this
+        // client (see hasLiveInvoices) -- otherwise the client would see two different invoice
+        // lists that can disagree, which is the opposite of the "mega přehledný" goal.
+        invoices, hasNoInvoices: invoices.length === 0, showManualInvoices: liveInvoices.length === 0,
         documents, hasNoDocuments: documents.length === 0,
         messages, hasNoMessages: messages.length === 0,
         draftMessage,
@@ -910,6 +945,12 @@ class Component extends DCLogic {
     // see showWelcome below. Simpler than wrapping the existing hasNoProjects/hasMultipleProjects/
     // hasActiveProject markup in an extra sc-if: they just report false for one extra render.
     const showWelcome = !!s.session && !s.welcomeDismissed && !!activeProject;
+
+    // Small warmth touch on every return visit (the one-time welcome screen already greets by name
+    // on the very first login, so this is skipped while that's showing to avoid greeting twice).
+    const hourNow = new Date().getHours();
+    const greeting = hourNow < 12 ? 'Dobré ráno' : hourNow < 18 ? 'Dobrý den' : 'Dobrý večer';
+    const firstName = (s.client?.name || '').trim().split(/\s+/)[0] || '';
 
     return {
       isLoggedOut: !s.session,
@@ -934,6 +975,7 @@ class Component extends DCLogic {
       clientName: s.client?.name || s.session?.email || '',
       hasClientLogo: !!s.client?.logo_url, clientLogoUrl: s.client?.logo_url || '',
       logout: this.logout,
+      greeting, firstName, hasFirstName: !!firstName,
 
       // First-run welcome screen — shown once (per browser) right after login, before the project
       // detail, introducing the team from Fáze 2 above and what each phase means. Reuses
