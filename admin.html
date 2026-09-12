@@ -493,10 +493,10 @@
                       <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px">
                         <sc-for list="{{ project.teamMembers }}" as="tm" hint-placeholder-count="2">
                           <div style="display:flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:4px 10px 4px 4px">
-                            <img src="{{ tm.photoUrl }}" style="width:28px;height:28px;border-radius:50%;object-fit:cover;background:#222" />
+                            <img src="{{ tm.photoUrl }}" alt="{{ tm.name }}" style="width:28px;height:28px;border-radius:50%;object-fit:cover;background:#222" />
                             <span style="font-size:12px;color:#fafafa">{{ tm.name }}</span>
                             <span style="font-size:10px;color:#71717a;font-family:'JetBrains Mono',monospace">{{ tm.role_label }}</span>
-                            <button onClick="{{ tm.onDelete }}" style="background:none;border:none;color:#52525b;cursor:pointer;font-size:11px">✕</button>
+                            <button onClick="{{ tm.onDelete }}" aria-label="Odebrat člena týmu {{ tm.name }}" style="background:none;border:none;color:#52525b;cursor:pointer;font-size:11px">✕</button>
                           </div>
                         </sc-for>
                       </div>
@@ -521,7 +521,7 @@
                           <div style="border:1px solid rgba(255,255,255,.08);border-radius:4px;padding:8px 10px;font-size:12px">
                             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
                               <span style="font-family:'JetBrains Mono',monospace;color:#71717a">Týden od {{ wu.week_start }}</span>
-                              <button onClick="{{ wu.onDelete }}" style="background:none;border:none;color:#52525b;cursor:pointer;font-size:11px">✕</button>
+                              <button onClick="{{ wu.onDelete }}" aria-label="Smazat týdenní update ze dne {{ wu.week_start }}" style="background:none;border:none;color:#52525b;cursor:pointer;font-size:11px">✕</button>
                             </div>
                             <div style="color:#d4d4d8">{{ wu.summary }}</div>
                             <div style="color:#a1a1aa;margin-top:4px"><strong>Na klientovi:</strong> {{ wu.client_todo }}</div>
@@ -548,7 +548,7 @@
                         <sc-for list="{{ project.reports }}" as="rep" hint-placeholder-count="1">
                           <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px">
                             <a href="{{ rep.google_doc_url }}" target="_blank" rel="noopener" style="color:#34d399;text-decoration:underline">{{ rep.title }} →</a>
-                            <button onClick="{{ rep.onDelete }}" style="background:none;border:none;color:#52525b;cursor:pointer;font-size:11px;font-family:'JetBrains Mono',monospace">✕</button>
+                            <button onClick="{{ rep.onDelete }}" aria-label="Smazat report {{ rep.title }}" style="background:none;border:none;color:#52525b;cursor:pointer;font-size:11px;font-family:'JetBrains Mono',monospace">✕</button>
                           </div>
                         </sc-for>
                       </div>
@@ -578,7 +578,7 @@
                       <sc-for list="{{ project.milestones }}" as="m" hint-placeholder-count="2">
                         <div style="display:flex;justify-content:space-between;padding:6px 0;font-size:13px;color:#a1a1aa">
                           <span>{{ m.title }} — {{ m.due_date }}</span>
-                          <button onClick="{{ m.onDelete }}" style="background:none;border:none;color:#52525b;cursor:pointer;font-size:11px;font-family:'JetBrains Mono',monospace">✕</button>
+                          <button onClick="{{ m.onDelete }}" aria-label="Smazat milník {{ m.title }}" style="background:none;border:none;color:#52525b;cursor:pointer;font-size:11px;font-family:'JetBrains Mono',monospace">✕</button>
                         </div>
                       </sc-for>
                       <div style="display:flex;gap:8px;margin-top:8px">
@@ -595,7 +595,7 @@
                           <span>{{ inv.amount }} {{ inv.currency }} — <span style="{{ inv.statusStyle }}">{{ inv.statusLabel }}</span> (splatnost {{ inv.due_date }})</span>
                           <span style="display:flex;gap:10px;align-items:center">
                             <button onClick="{{ inv.onTogglePaid }}" style="background:none;border:1px solid rgba(255,255,255,.12);border-radius:4px;color:#a1a1aa;cursor:pointer;font-size:10px;font-family:'JetBrains Mono',monospace;padding:2px 8px">{{ inv.toggleLabel }}</button>
-                            <button onClick="{{ inv.onDelete }}" style="background:none;border:none;color:#52525b;cursor:pointer;font-size:11px;font-family:'JetBrains Mono',monospace">✕</button>
+                            <button onClick="{{ inv.onDelete }}" aria-label="Smazat fakturu" style="background:none;border:none;color:#52525b;cursor:pointer;font-size:11px;font-family:'JetBrains Mono',monospace">✕</button>
                           </span>
                         </div>
                       </sc-for>
@@ -1007,7 +1007,7 @@
 
           <sc-if value="{{ isMfaEnrolling }}" hint-placeholder-val="{{ false }}">
             <p style="color:#a1a1aa;font-size:12px;margin:0 0 10px">Naskenujte QR kód v aplikaci (Google Authenticator, Authy...), nebo zadejte kód ručně:</p>
-            <img class="readonly-exempt" src="{{ mfaQrDataUri }}" style="width:160px;height:160px;background:#fff;padding:8px;border-radius:6px;margin-bottom:10px" />
+            <img class="readonly-exempt" src="{{ mfaQrDataUri }}" alt="QR kód pro nastavení dvoufázového ověření v autentizační aplikaci" style="width:160px;height:160px;background:#fff;padding:8px;border-radius:6px;margin-bottom:10px" />
             <div style="color:#71717a;font-size:11px;font-family:'JetBrains Mono',monospace;margin-bottom:14px;word-break:break-all">{{ mfaSecret }}</div>
             <input class="readonly-exempt" placeholder="6místný kód z aplikace" value="{{ mfaCodeDraft }}" onChange="{{ onMfaCodeChange }}" style="{{ inputStyle }};margin-bottom:10px" />
             <div style="display:flex;gap:8px">

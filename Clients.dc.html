@@ -85,7 +85,7 @@
       <span style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:16px;letter-spacing:-.02em">Aeris<span style="color:var(--brand-accent,#34d399)">Q</span> <span style="color:#71717a;font-weight:500">/ portal</span></span>
       <sc-if value="{{ hasClientLogo }}" hint-placeholder-val="{{ false }}">
         <span style="color:#3f3f46;font-size:14px">×</span>
-        <img src="{{ clientLogoUrl }}" style="height:20px;max-width:120px;object-fit:contain" />
+        <img src="{{ clientLogoUrl }}" alt="Logo klienta" style="height:20px;max-width:120px;object-fit:contain" />
       </sc-if>
     </div>
     <div style="display:flex;align-items:center;gap:16px">
@@ -132,7 +132,7 @@
           <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:16px;margin-bottom:28px">
             <sc-for list="{{ welcomeTeam }}" as="tm" hint-placeholder-count="2">
               <div style="text-align:center">
-                <img src="{{ tm.photoUrl }}" style="width:56px;height:56px;border-radius:50%;object-fit:cover;background:#222;margin-bottom:6px" />
+                <img src="{{ tm.photoUrl }}" alt="{{ tm.name }}" style="width:56px;height:56px;border-radius:50%;object-fit:cover;background:#222;margin-bottom:6px" />
                 <div style="font-size:13px;color:#fafafa">{{ tm.name }}</div>
                 <div style="font-size:11px;color:#71717a;font-family:'JetBrains Mono',monospace">{{ tm.role_label }}</div>
               </div>
@@ -282,7 +282,7 @@
           <div style="display:flex;flex-wrap:wrap;gap:16px">
             <sc-for list="{{ activeProject.teamMembers }}" as="tm" hint-placeholder-count="2">
               <div style="text-align:center;width:72px">
-                <img src="{{ tm.photoUrl }}" style="width:48px;height:48px;border-radius:50%;object-fit:cover;background:#222;margin-bottom:6px" />
+                <img src="{{ tm.photoUrl }}" alt="{{ tm.name }}" style="width:48px;height:48px;border-radius:50%;object-fit:cover;background:#222;margin-bottom:6px" />
                 <div style="font-size:12px;color:#fafafa">{{ tm.name }}</div>
                 <div style="font-size:10px;color:#71717a;font-family:'JetBrains Mono',monospace">{{ tm.role_label }}</div>
               </div>
