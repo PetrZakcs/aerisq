@@ -225,7 +225,7 @@ async function handleSetDocumentStatus(req, res) {
 // Whitelisted so admin.html can't be tricked (or a bug can't accidentally) log an arbitrary
 // free-text action against an arbitrary table — this endpoint only ever logs, it never itself
 // performs the mutation, so keeping the vocabulary closed is cheap insurance.
-const AUDIT_ACTIONS = new Set(['delete_lead', 'delete_application', 'delete_client', 'delete_project', 'add_invoice', 'delete_invoice', 'delete_milestone', 'delete_document', 'add_team_member', 'delete_team_member', 'add_weekly_update', 'delete_weekly_update']);
+const AUDIT_ACTIONS = new Set(['delete_lead', 'delete_application', 'delete_client', 'delete_project', 'add_invoice', 'delete_invoice', 'set_invoice_status', 'delete_milestone', 'delete_document', 'add_team_member', 'delete_team_member', 'add_weekly_update', 'delete_weekly_update']);
 
 async function handleAuditLog(req, res) {
   const staffUser = await requireStaff(req);

@@ -22,8 +22,7 @@ window.AERISQ_LABELS = {
     general: 'Obecný dokument'
   },
   invoiceStatus: {
-    draft: 'Koncept',
-    sent: 'Odesláno',
+    unpaid: 'Nezaplaceno',
     paid: 'Zaplaceno'
   }
 };

@@ -591,17 +591,19 @@
                     <div style="border:1px solid rgba(52,211,153,.3);border-radius:6px;padding:14px;margin-top:14px;background:rgba(52,211,153,.03)">
                       <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399;letter-spacing:.04em;margin-bottom:8px">💸 FAKTURY (záznam částky/splatnosti — pro soubor PDF použijte záložku Documents)</div>
                       <sc-for list="{{ project.invoices }}" as="inv" hint-placeholder-count="2">
-                        <div style="display:flex;justify-content:space-between;padding:6px 0;font-size:13px;color:#a1a1aa">
-                          <span>{{ inv.amount }} {{ inv.currency }} — {{ inv.status }} (due {{ inv.due_date }})</span>
-                          <button onClick="{{ inv.onDelete }}" style="background:none;border:none;color:#52525b;cursor:pointer;font-size:11px;font-family:'JetBrains Mono',monospace">✕</button>
+                        <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:13px;color:#a1a1aa">
+                          <span>{{ inv.amount }} {{ inv.currency }} — <span style="{{ inv.statusStyle }}">{{ inv.statusLabel }}</span> (splatnost {{ inv.due_date }})</span>
+                          <span style="display:flex;gap:10px;align-items:center">
+                            <button onClick="{{ inv.onTogglePaid }}" style="background:none;border:1px solid rgba(255,255,255,.12);border-radius:4px;color:#a1a1aa;cursor:pointer;font-size:10px;font-family:'JetBrains Mono',monospace;padding:2px 8px">{{ inv.toggleLabel }}</button>
+                            <button onClick="{{ inv.onDelete }}" style="background:none;border:none;color:#52525b;cursor:pointer;font-size:11px;font-family:'JetBrains Mono',monospace">✕</button>
+                          </span>
                         </div>
                       </sc-for>
                       <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
                         <input placeholder="Amount" value="{{ project.newInvoiceAmount }}" onChange="{{ project.onInvoiceAmountChange }}" style="{{ inputStyle }};width:100px" />
                         <select value="{{ project.newInvoiceStatus }}" onChange="{{ project.onInvoiceStatusChange }}" style="{{ inputStyle }}">
-                          <option value="draft">Draft</option>
-                          <option value="sent">Sent</option>
-                          <option value="paid">Paid</option>
+                          <option value="unpaid">Nezaplaceno</option>
+                          <option value="paid">Zaplaceno</option>
                         </select>
                         <input type="date" value="{{ project.newInvoiceDueDate }}" onChange="{{ project.onInvoiceDueDateChange }}" style="{{ inputStyle }}" />
                         <button onClick="{{ project.onAddInvoice }}" style="background:#34d399;color:#000;border:none;border-radius:4px;padding:0 16px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;font-weight:700">+ Přidat fakturu</button>
@@ -2238,7 +2240,7 @@ class Component extends DCLogic {
   };
 
   getDraft(projectId) {
-    return this.state.projectDrafts[projectId] || { milestoneTitle: '', milestoneDate: '', invoiceAmount: '', invoiceStatus: 'draft', invoiceDueDate: '', messageText: '', teamMemberName: '', teamMemberRole: '', teamMemberFile: null, weekStart: '', weekSummary: '', weekClientTodo: '', weekInternalTodo: '', weekLoomUrl: '', reportTitle: '' };
+    return this.state.projectDrafts[projectId] || { milestoneTitle: '', milestoneDate: '', invoiceAmount: '', invoiceStatus: 'unpaid', invoiceDueDate: '', messageText: '', teamMemberName: '', teamMemberRole: '', teamMemberFile: null, weekStart: '', weekSummary: '', weekClientTodo: '', weekInternalTodo: '', weekLoomUrl: '', reportTitle: '' };
   }
   setDraft(projectId, patch) {
     this.setState(s => ({ projectDrafts: { ...s.projectDrafts, [projectId]: { ...this.getDraft(projectId), ...patch } } }));
@@ -2261,13 +2263,22 @@ class Component extends DCLogic {
     const draft = this.getDraft(projectId);
     if (!draft.invoiceAmount) return;
     const ok = await this.mutate('POST', '/rest/v1/invoices', { project_id: projectId, amount: Number(draft.invoiceAmount), currency: 'EUR', status: draft.invoiceStatus, due_date: draft.invoiceDueDate || null });
-    if (ok) { this.setDraft(projectId, { invoiceAmount: '', invoiceStatus: 'draft', invoiceDueDate: '' }); this.notifyClient(projectId, 'invoice'); this.logAudit('add_invoice', 'invoices', null, { projectId, amount: draft.invoiceAmount }); }
+    if (ok) { this.setDraft(projectId, { invoiceAmount: '', invoiceStatus: 'unpaid', invoiceDueDate: '' }); this.notifyClient(projectId, 'invoice'); this.logAudit('add_invoice', 'invoices', null, { projectId, amount: draft.invoiceAmount }); }
     this.loadAll(this.state.session);
   };
 
   deleteInvoice = async (id) => {
     const ok = await this.mutate('DELETE', `/rest/v1/invoices?id=eq.${id}`);
     if (ok) this.logAudit('delete_invoice', 'invoices', id);
+    this.loadAll(this.state.session);
+  };
+
+  // Invoice status is intentionally just paid/unpaid (approval-style statuses like "schváleno"
+  // belong to Documents, not invoices) — this flips the one bit instead of requiring delete+re-add.
+  toggleInvoicePaid = async (id, currentStatus) => {
+    const nextStatus = currentStatus === 'paid' ? 'unpaid' : 'paid';
+    const ok = await this.mutate('PATCH', `/rest/v1/invoices?id=eq.${id}`, { status: nextStatus });
+    if (ok) this.logAudit('set_invoice_status', 'invoices', id, { status: nextStatus });
     this.loadAll(this.state.session);
   };
 
@@ -2654,7 +2665,14 @@ class Component extends DCLogic {
         onAddWeeklyUpdate: () => this.createWeeklyUpdate(p.id),
         addWeeklyUpdateCannotSubmit: !draft.weekStart || !draft.weekSummary.trim(),
         milestones: (s.milestonesByProject[p.id] || []).map(m => ({ ...m, onDelete: () => this.deleteMilestone(m.id) })),
-        invoices: (s.invoicesByProject[p.id] || []).map(i => ({ ...i, onDelete: () => this.deleteInvoice(i.id) })),
+        invoices: (s.invoicesByProject[p.id] || []).map(i => ({
+          ...i,
+          statusLabel: window.AERISQ_LABELS.invoiceStatus[i.status] || i.status,
+          statusStyle: `font-family:'JetBrains Mono',monospace;color:${i.status === 'paid' ? '#34d399' : '#a1a1aa'}`,
+          toggleLabel: i.status === 'paid' ? 'Označit jako nezaplacené' : 'Označit jako zaplacené',
+          onTogglePaid: () => this.toggleInvoicePaid(i.id, i.status),
+          onDelete: () => this.deleteInvoice(i.id)
+        })),
         onPhaseChange: (e) => this.updateProjectPhase(p.id, e.target.value),
         onDelete: () => this.deleteProject(p.id),
         offerVisible: !!p.phase_0_visible,
@@ -2823,8 +2841,7 @@ class Component extends DCLogic {
     const allInvoices = Object.values(s.invoicesByProject).flat();
     const sumInvoicesByStatus = (status) => allInvoices.filter(i => i.status === status).reduce((sum, i) => sum + Number(i.amount || 0), 0);
     const invoiceBreakdown = [
-      { label: 'Koncept', total: `${sumInvoicesByStatus('draft')} EUR` },
-      { label: 'Odesláno', total: `${sumInvoicesByStatus('sent')} EUR` },
+      { label: 'Nezaplaceno', total: `${sumInvoicesByStatus('unpaid')} EUR` },
       { label: 'Zaplaceno', total: `${sumInvoicesByStatus('paid')} EUR` }
     ];
 

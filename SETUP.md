@@ -1,5 +1,72 @@
 # Setup checklist — po dnešních změnách
 
+## 🆕 12. 9. 2026 (11) — stav faktury zjednodušen na zaplaceno/nezaplaceno
+
+Faktura teď má jen dva stavy: **Nezaplaceno** / **Zaplaceno** (dřív Koncept/Odesláno/Zaplaceno).
+Schvalovací stavy ("Ke schválení", "Schváleno", "Potřebuje úpravy") zůstávají tam, kam patří — u
+Dokumentů, ne u faktur; ty dva systémy byly už předtím oddělené (`docStatus` vs. `invoiceStatus` v
+`shared-constants.js`), jen `invoiceStatus` měl navíc zbytečný "Koncept/Odesláno" rozdíl, co se v
+praxi nepoužíval. U existující faktury teď jde přepnout stav tlačítkem přímo v adminu (dřív jedině
+smazat a založit znovu).
+
+### Supabase SQL Editor — spustit jednorázově (existující faktury)
+
+update invoices set status = 'unpaid' where status in ('draft', 'sent');
+
+alter table invoices alter column status set default 'unpaid';
+
+## 🆕 12. 9. 2026 (10) — chybějící storage buckety `documents` a `cvs`
+
+**Nález:** nahrání faktury v adminu selhávalo s `Bucket not found` — bucket `documents` v Supabase
+Storage nikdy fakticky nevznikl (SETUP.md ho popisoval, ale SQL/dashboard krok se nikdy nespustil).
+Při té příležitosti jsem si sám ověřil i bucket `cvs` (životopisy z formuláře Kariéra) a zjistil, že
+chybí úplně stejně — nahrávání CV bylo od začátku rozbité, jen si toho zatím nikdo nevšiml.
+
+**Oprava:** oba buckety vytvořeny (`documents` privátní, staff-only upload/delete; `cvs` veřejný,
+insert-only pro kohokoliv — uchazeč o práci nemá účet). SQL viz níže.
+
+**Bezpečnostní dovětek:** první verze `documents` policy (`with check (bucket_id = 'documents')`)
+kontrolovala jen bucket, ne roli volajícího — anon klíč (veřejný, je v index.html) mohl nahrávat do
+privátního bucketu. Odhaleno až přímým otestováním anon klíčem přes curl, ne čtením SQL. Opraveno
+na `bucket_id = 'documents' and exists (select 1 from team_members where id = auth.uid() and role
+in ('admin','editor'))`. Ověřeno curlem: anon upload teď vrací 403 RLS chybu, `cvs` upload dál
+funguje veřejně jak má.
+
+### Supabase SQL Editor — spustit jednorázově
+
+insert into storage.buckets (id, name, public) values ('documents', 'documents', false) on conflict (id) do nothing;
+
+update storage.buckets set file_size_limit = 20971520 where id = 'documents';
+
+drop policy if exists staff_upload_documents on storage.objects;
+create policy staff_upload_documents on storage.objects for insert
+  with check (
+    bucket_id = 'documents'
+    and exists (select 1 from team_members where id = auth.uid() and role in ('admin','editor'))
+  );
+
+drop policy if exists staff_delete_documents on storage.objects;
+create policy staff_delete_documents on storage.objects for delete
+  using (
+    bucket_id = 'documents'
+    and exists (select 1 from team_members where id = auth.uid() and role in ('admin','editor'))
+  );
+
+insert into storage.buckets (id, name, public) values ('cvs', 'cvs', true) on conflict (id) do nothing;
+
+update storage.buckets set file_size_limit = 8388608, allowed_mime_types = array['application/pdf']
+  where id = 'cvs';
+
+drop policy if exists public_upload_cvs on storage.objects;
+create policy public_upload_cvs on storage.objects for insert
+  with check (bucket_id = 'cvs');
+
+### Poznámka k procesu
+
+Přímé `delete from storage.objects` v SQL editoru je teď v Supabase zablokované
+(`storage.protect_delete()` trigger, "Use the Storage API instead") — smazání jednotlivého souboru
+(např. testovacího) se dělá přes Dashboard → Storage → daný bucket → smazat, ne přes SQL.
+
 ## 🆕 12. 9. 2026 (9) — archivace fakt odřízne přístup, onboarding checklist, error log, GDPR text
 
 **Nález a oprava:** archivace klienta dřív jen skryla řádek z vašeho seznamu — samotné přihlášení
