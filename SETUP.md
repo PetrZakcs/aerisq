@@ -1,5 +1,22 @@
 # Setup checklist — po dnešních změnách
 
+## 🆕 12. 9. 2026 (7) — sjednocená kontrola oprávnění + dva ověřovací skripty (bez SQL)
+
+Reakce na externí code review: nejakčnější dva body byly duplicitní bezpečnostní kontrola napříč
+soubory a nulová automatizovaná kontrola. Oboje vyřešeno beze změny architektury:
+
+- `getCallerStaff()` (v `api/_lib/portalAuth.js`) je teď jediné místo, které rozhoduje "je volající
+  skutečně náš zaměstnanec s danou rolí" — `portal-document-url.js`, `admin-create-user.js` i
+  `invite-client.js` používají tuhle jednu implementaci místo tří samostatných.
+- `scripts/smoke-test.js` — spustit po každém nasazení: `node scripts/smoke-test.js`. Ověří, že
+  klíčové stránky odpovídají a že žádný staff-only endpoint nejde zavolat bez přihlášení.
+- `scripts/verify-templates.py` — spustit před každým commitem, co se týká `admin.html`/
+  `clients.html`/`portal.html`: `python3 scripts/verify-templates.py`. Ověří balanc
+  `<sc-if>`/`<sc-for>` a že jsou soubory-dvojčata pořád bajtově identická.
+
+Žádný build ani testovací framework — obě jsou obyčejný Node/Python skript, ať to sedí k
+"no-build" povaze projektu.
+
 ## 🆕 12. 9. 2026 (6) — Trello místo monday.com (zdarma), reporty přes Google Docs, viditelnější faktury
 
 Tři věci:
