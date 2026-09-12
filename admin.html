@@ -112,6 +112,31 @@
     <sc-if value="{{ isLeadsTab }}" hint-placeholder-val="{{ true }}">
       <div style="display:flex;flex-direction:column;gap:32px">
         <div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;letter-spacing:.04em;margin-bottom:12px">PŘEHLED PODLE STAVU</div>
+          <div style="display:grid;grid-template-columns:repeat(5,minmax(150px,1fr));gap:10px;overflow-x:auto;padding-bottom:4px">
+            <sc-for list="{{ leadKanbanColumns }}" as="col" hint-placeholder-count="5">
+              <div style="background:#050505;border:1px solid rgba(255,255,255,.08);border-radius:6px;padding:10px;min-width:150px">
+                <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#71717a;margin-bottom:8px;white-space:nowrap">{{ col.label }} ({{ col.cards.length }})</div>
+                <div style="display:flex;flex-direction:column;gap:6px">
+                  <sc-for list="{{ col.cards }}" as="card" hint-placeholder-count="2">
+                    <div style="background:#0a0a0a;border:1px solid rgba(255,255,255,.08);border-radius:4px;padding:8px">
+                      <div style="font-size:12px;color:#fafafa;margin-bottom:2px">{{ card.name }}</div>
+                      <div style="font-size:10px;color:#71717a;font-family:'JetBrains Mono',monospace;margin-bottom:6px">{{ card.company }}</div>
+                      <select value="{{ card.status }}" onChange="{{ card.onStatusChange }}" style="width:100%;padding:4px;background:#000;border:1px solid rgba(255,255,255,.14);border-radius:3px;color:#a1a1aa;font-size:10px;font-family:'JetBrains Mono',monospace">
+                        <option value="new">🆕 Nová</option>
+                        <option value="contacted">📞 Kontaktováno</option>
+                        <option value="qualified">✅ Kvalifikováno</option>
+                        <option value="resolved">🏁 Vyřešeno</option>
+                        <option value="not_interested">❌ Nezájem</option>
+                      </select>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+        <div>
           <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;letter-spacing:.04em;margin-bottom:12px">AUDIT REQUESTS ({{ auditRequests.length }})</div>
           <div style="display:flex;flex-direction:column;gap:12px">
             <sc-for list="{{ auditRequests }}" as="lead" hint-placeholder-count="3">
@@ -345,6 +370,12 @@
                 <span style="{{ client.statusBadgeStyle }}">{{ client.statusBadgeLabel }}</span>
                 <sc-if value="{{ client.hasNeedsReply }}" hint-placeholder-val="{{ false }}">
                   <span style="background:rgba(251,191,36,.12);color:#fbbf24;border:1px solid rgba(251,191,36,.3);border-radius:20px;padding:2px 8px;font-family:'JetBrains Mono',monospace;font-size:10px;margin-left:6px">💬 čeká na odpověď ({{ client.needsReplyCount }})</span>
+                </sc-if>
+                <sc-if value="{{ client.hasOverdueInvoice }}" hint-placeholder-val="{{ false }}">
+                  <span style="background:rgba(248,113,113,.12);color:#f87171;border:1px solid rgba(248,113,113,.3);border-radius:20px;padding:2px 8px;font-family:'JetBrains Mono',monospace;font-size:10px;margin-left:6px">💸 faktura po splatnosti</span>
+                </sc-if>
+                <sc-if value="{{ client.isStaleContact }}" hint-placeholder-val="{{ false }}">
+                  <span style="background:rgba(255,255,255,.06);color:#a1a1aa;border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:2px 8px;font-family:'JetBrains Mono',monospace;font-size:10px;margin-left:6px">🕸 bez kontaktu 30+ dní</span>
                 </sc-if>
                 <div style="color:#71717a;font-size:12px;font-family:'JetBrains Mono',monospace">{{ client.company }} · {{ client.email }}</div>
               </div>
@@ -1168,6 +1199,13 @@ const LEAD_STATUS_META = {
   resolved: { label: '🏁 Vyřešeno', bg: 'rgba(255,255,255,.06)', fg: '#71717a' },
   not_interested: { label: '❌ Nezájem', bg: 'rgba(248,113,113,.12)', fg: '#f87171' }
 };
+const LEAD_KANBAN_STATUSES = [
+  { key: 'new', label: '🆕 Nová' },
+  { key: 'contacted', label: '📞 Kontaktováno' },
+  { key: 'qualified', label: '✅ Kvalifikováno' },
+  { key: 'resolved', label: '🏁 Vyřešeno' },
+  { key: 'not_interested', label: '❌ Nezájem' }
+];
 const BOOKING_SERVICE_LABELS = {
   hospitality: 'Hotelnictví a gastro', realestate: 'Developeři & Reality',
   offering_ai: 'AI integrace', offering_mvp: 'MVP engineering',
@@ -2395,6 +2433,7 @@ class Component extends DCLogic {
       };
     });
     const clientNameById = Object.fromEntries(s.clients.map(c => [c.id, c.name]));
+    const todayIso = new Date().toISOString().slice(0, 10);
 
     const projects = s.projects.map(p => {
       const draft = this.getDraft(p.id);
@@ -2449,6 +2488,11 @@ class Component extends DCLogic {
         // a badge on the client card and a total count on the tab, since there's no separate
         // "unread" tracking (no per-viewer read receipts table) and this is a good enough proxy.
         needsReply: messages.length > 0 && messages[messages.length - 1].sender === 'client',
+        // Client health signals — reused for the badge on the client card below. "Stale" uses the
+        // last message if there's ever been one, otherwise the project's own created_at (a project
+        // with zero messages and a recent start isn't stale, just new).
+        hasOverdueInvoice: (s.invoicesByProject[p.id] || []).some(i => i.status !== 'paid' && i.due_date && i.due_date < todayIso),
+        lastActivityAt: messages.length > 0 ? messages[messages.length - 1].created_at : p.created_at,
         messages,
         newMessageText: draft.messageText,
         onMessageTextChange: (e) => this.setDraft(p.id, { messageText: e.target.value }),
@@ -2486,6 +2530,10 @@ class Component extends DCLogic {
         projects: clientProjects,
         needsReplyCount: clientProjects.filter(p => p.needsReply).length,
         hasNeedsReply: clientProjects.some(p => p.needsReply),
+        hasOverdueInvoice: clientProjects.some(p => p.hasOverdueInvoice),
+        // "No contact 30+ days" only makes sense for an active engagement — an archived client
+        // going quiet isn't a health problem, it's just archived.
+        isStaleContact: c.status !== 'archived' && clientProjects.length > 0 && clientProjects.every(p => !p.lastActivityAt || (Date.now() - new Date(p.lastActivityAt).getTime()) > 30 * 86400000),
         newProjectNameDraft: newProjectDraft.name,
         newProjectPhaseDraft: newProjectDraft.phase,
         newProjectTargetDateDraft: newProjectDraft.targetDate,
@@ -2644,6 +2692,20 @@ class Component extends DCLogic {
     const mfaVerifiedFactor = s.mfaFactors.find(f => f.factor_type === 'totp' && f.status === 'verified');
     const mfaEnabled = !!mfaVerifiedFactor;
 
+    // Kanban-style overview of leads, grouped by status — condensed cards (not the full detail
+    // the list below has) so triage is "glance at 5 columns", not "open every accordion". Reuses
+    // updateLeadStatus for the same select-based move-between-columns action the detail list has;
+    // no drag-and-drop (the DC runtime here has no proven support for HTML5 drag events, and a
+    // <select> is just as fast to use and far less risky to get wrong).
+    const leadKanbanCards = s.auditRequests.map(a => ({
+      id: a.id, name: a.name, company: a.company, status: a.status || 'new',
+      onStatusChange: (e) => this.updateLeadStatus(a.id, e.target.value)
+    }));
+    const leadKanbanColumns = LEAD_KANBAN_STATUSES.map(st => ({
+      key: st.key, label: st.label,
+      cards: leadKanbanCards.filter(c => c.status === st.key)
+    }));
+
     return {
       isLoggedOut: !s.session,
       isLoggedIn: !!s.session,
@@ -2743,6 +2805,7 @@ class Component extends DCLogic {
       createUserAccount: this.createUserAccount, newUserCannotSubmit: s.newUserBusy || !(s.newUserFullName.trim() && s.newUserEmail.trim() && s.newUserPassword.length >= 8),
       newUserMissingFieldsHint,
       newUserError: s.newUserError, newUserBtnLabel: s.newUserBusy ? 'Vytvářím…' : 'Vytvořit účet uživatele',
+      leadKanbanColumns,
       auditRequests: s.auditRequests.map(a => {
         const notesValue = (s.leadNotesDrafts[a.id] !== undefined) ? s.leadNotesDrafts[a.id] : (a.notes || '');
         const statusMeta = LEAD_STATUS_META[a.status] || LEAD_STATUS_META.new;

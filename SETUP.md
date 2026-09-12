@@ -1,5 +1,17 @@
 # Setup checklist — po dnešních změnách
 
+## 🆕 12. 9. 2026 (4) — viewer read-only UI, volitelné 2FA, client health odznaky, leady jako přehled podle stavu
+
+Žádné nové SQL — vše čistě v kódu, nasazeno rovnou.
+
+- **Viewer** teď v UI nevidí aktivní tlačítka/pole mimo "Můj účet" (dřív fungovala jen RLS, tlačítka
+  ale vypadala klikatelně a při kliknutí jen tiše selhala).
+- **2FA (TOTP)** — dobrovolné zapnutí v "Můj účet" (QR kód, Google Authenticator/Authy). Nikde nic
+  2FA nevyžaduje ani nevynucuje — vědomě, viz Fáze 1 plánu z 11. 9.
+- **Client health odznaky** na kartě klienta: 💸 faktura po splatnosti, 🕸 bez kontaktu 30+ dní.
+- **Leady**: nad detailním seznamem přibyl přehled podle stavu (5 sloupců) s zjednodušenými
+  kartičkami — přesun mezi sloupci přes stejný `<select>`, co je i v detailu.
+
 ## 🆕 12. 9. 2026 (3) — trvalé přihlášení klienta, "Můj účet" pro všechny role, bohatší e-maily
 
 **Klient se už nemusí pokaždé přihlašovat přes nový odkaz z mailu.** Portál dřív ukládal jen
