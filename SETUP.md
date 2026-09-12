@@ -1,5 +1,35 @@
 # Setup checklist — po dnešních změnách
 
+## 🆕 12. 9. 2026 (12) — rate limiting na veřejných formulářích, bezpečnostní hlavičky, accessibility
+
+Nález z revize "ve standardech STRV": veřejné, nepřihlášené formuláře (žádost o audit, přihláška
+na pozici, žádost o přihlašovací odkaz do portálu) neměly žádnou ochranu proti zahlcení kromě
+honeypot pole. Přidán sdílený `api/_lib/rateLimit.js` (max 5 pokusů / 10 minut na IP, u portálového
+odkazu navíc zvlášť max 3 / 15 minut na konkrétní e-mail — ochrana proti "e-mail bombing" jedné
+oběti z více IP). Nad limit endpoint vrátí 429 (u portálového odkazu podle e-mailu tiše `ok:true`
+beze skutečného odeslání, aby endpoint dál nikdy neprozrazoval, jestli daný e-mail je klient).
+IP se vždy ukládá jen jako hash (sha256), nikdy natvrdo.
+
+Staré záznamy si čistí sám už existující denní cron (denní přehled) — žádná nová Vercel funkce
+navíc.
+
+Zároveň doplněny bezpečnostní HTTP hlavičky (`vercel.json`) a základní accessibility (alt texty,
+aria-label na tlačítkách jen s ikonou) — viz commit zprávy pro detaily.
+
+### Supabase SQL Editor — spustit jednorázově
+
+create table if not exists rate_limit_hits (
+  id uuid primary key default gen_random_uuid(),
+  key_hash text not null,
+  action text not null,
+  created_at timestamptz not null default now()
+);
+create index if not exists rate_limit_hits_lookup on rate_limit_hits (key_hash, action, created_at);
+alter table rate_limit_hits enable row level security;
+-- Deliberately no policies -- only ever written/read by server code using the service_role key
+-- (which bypasses RLS entirely), never by the anon key directly. RLS is still enabled so a future
+-- accidental anon-key query against this table returns nothing instead of leaking hashes.
+
 ## 🆕 12. 9. 2026 (11) — stav faktury zjednodušen na zaplaceno/nezaplaceno
 
 Faktura teď má jen dva stavy: **Nezaplaceno** / **Zaplaceno** (dřív Koncept/Odesláno/Zaplaceno).

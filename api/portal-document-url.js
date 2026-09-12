@@ -47,7 +47,7 @@
 // Same dual-auth pattern throughout the GET handlers: an explicit id param (documentId's owning
 // project, or clientId/projectId directly) is checked against staff (any authenticated team
 // member) OR the calling client's own ownership via getCallerClient/assertOwnsProject.
-const { selectRows, insertRow, updateRow, signStorageUrl, getUserFromToken, getStaffRole, adminCreateUser, getUserByEmail, adminSetUserPassword } = require('./_lib/supabaseAdmin');
+const { selectRows, insertRow, updateRow, deleteRows, signStorageUrl, getUserFromToken, getStaffRole, adminCreateUser, getUserByEmail, adminSetUserPassword } = require('./_lib/supabaseAdmin');
 const { createReport } = require('./_lib/googleDocs');
 const { getCallerClient, assertOwnsProject, getCallerStaff } = require('./_lib/portalAuth');
 const { listInvoicesForSubject } = require('./_lib/fakturoid');
@@ -500,6 +500,16 @@ async function handleDailyDigest(req, res) {
   if (!cronSecret || authHeader !== `Bearer ${cronSecret}`) {
     res.status(401).json({ error: 'not_authenticated' });
     return;
+  }
+
+  // Piggyback the rate-limit table's cleanup onto this existing daily cron rather than adding a
+  // dedicated one (Vercel Hobby's 12-function cap already leaves no room to spare). Best-effort --
+  // a failed cleanup should never block the actual digest below.
+  try {
+    const cutoff = new Date(Date.now() - 24 * 3600000).toISOString();
+    await deleteRows('rate_limit_hits', `created_at=lt.${encodeURIComponent(cutoff)}`);
+  } catch (e) {
+    console.error('[daily-digest] rate_limit_hits cleanup failed', e);
   }
 
   const [projects, clients, messages, invoices, leads, adminRows, weeklyUpdates] = await Promise.all([

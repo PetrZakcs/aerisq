@@ -46,6 +46,21 @@ async function updateRow(table, query, payload) {
   }
 }
 
+// DELETEs rows matching a PostgREST filter query string. Used sparingly (e.g. the daily-digest
+// cron sweeping out expired rate_limit_hits rows) -- most tables in this app are never hard-deleted
+// from server code, only via admin.html's own direct-to-Supabase calls with the caller's own token.
+async function deleteRows(table, query) {
+  const key = requireServiceKey();
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/${table}?${query}`, {
+    method: 'DELETE',
+    headers: { apikey: key, Authorization: `Bearer ${key}`, Prefer: 'return=minimal' }
+  });
+  if (!res.ok) {
+    const text = await res.text().catch(() => '');
+    throw new Error(`Supabase delete from ${table} failed: ${res.status} ${text}`);
+  }
+}
+
 // Read-only select, used for things like reading back a public counter. Returns [] on any error
 // (e.g. table doesn't exist yet) instead of throwing — callers treat a missing value as "0".
 async function selectRows(table, query) {
@@ -190,4 +205,4 @@ async function adminSetUserPassword(userId, password) {
   return true;
 }
 
-module.exports = { SUPABASE_URL, insertRow, updateRow, selectRows, rpc, signStorageUrl, sendMagicLink, getUserFromToken, getStaffRole, adminCreateUser, getUserByEmail, adminSetUserPassword };
+module.exports = { SUPABASE_URL, insertRow, updateRow, deleteRows, selectRows, rpc, signStorageUrl, sendMagicLink, getUserFromToken, getStaffRole, adminCreateUser, getUserByEmail, adminSetUserPassword };
