@@ -1,5 +1,87 @@
 # Setup checklist — po dnešních změnách
 
+## 🆕 12. 9. 2026 (9) — archivace fakt odřízne přístup, onboarding checklist, error log, GDPR text
+
+**Nález a oprava:** archivace klienta dřív jen skryla řádek z vašeho seznamu — samotné přihlášení
+do portálu (magic link i heslo) fungovalo dál, protože RLS politiky pro čtení kontrolovaly jen
+"je to jeho účet", ne "je pořád aktivní". Teď archivace přístup do portálu skutečně zavře (čtení i
+psaní — psaní už dřív hlídal `getCallerClient()` v kódu, chybělo to jen u čtení). Je to kdykoliv
+vratné — stačí klienta znovu aktivovat. Portál navíc rozlišuje "žádný projekt zatím" (normální stav
+u nového klienta) od "přístup pozastaven" (jasnější zpráva pro archivovaného klienta, co se i tak
+přihlásí).
+
+**Onboarding checklist** — na "mozkové" stránce klienta v adminu teď vidíte na první pohled, co je
+u něj hotové (projekt, tým, branding, Fakturoid, pozvánka, první týdenní update) a co ne. Nic
+nového v databázi, jen pohled na data, co už máte.
+
+**Error log** — nová tabulka `server_errors`, do které se zapisují pády API endpointů (dřív jen ve
+Vercel logách, kam se nikdo nedívá). Vidíte v adminu na záložce Audit log, druhá sekce dole.
+
+**Privacy Policy** — doplnil jsem sekci 4 (kde se data ukládají) o skutečný seznam dnešních
+subdodavatelů (Supabase, Resend, Fakturoid, Trello, Google) místo placeholderů. Pořád je tam
+upozornění "review with legal counsel before publishing" — nechte to zkontrolovat, než to berete
+jako finální.
+
+### Supabase SQL Editor — spustit jednorázově
+
+drop policy if exists client_read_own_self on clients;
+create policy client_read_own_self on clients for select
+  using (auth_user_id = auth.uid() and status = 'active');
+
+drop policy if exists client_read_own_projects on projects;
+create policy client_read_own_projects on projects for select
+  using (client_id in (select id from clients where auth_user_id = auth.uid() and status = 'active'));
+
+drop policy if exists client_read_own_milestones on milestones;
+create policy client_read_own_milestones on milestones for select
+  using (project_id in (select p.id from projects p join clients c on c.id = p.client_id where c.auth_user_id = auth.uid() and c.status = 'active'));
+
+drop policy if exists client_read_own_invoices on invoices;
+create policy client_read_own_invoices on invoices for select
+  using (project_id in (select p.id from projects p join clients c on c.id = p.client_id where c.auth_user_id = auth.uid() and c.status = 'active'));
+
+drop policy if exists client_read_own_documents on documents;
+create policy client_read_own_documents on documents for select
+  using (project_id in (select p.id from projects p join clients c on c.id = p.client_id where c.auth_user_id = auth.uid() and c.status = 'active'));
+
+drop policy if exists client_read_own_messages on messages;
+create policy client_read_own_messages on messages for select
+  using (project_id in (select p.id from projects p join clients c on c.id = p.client_id where c.auth_user_id = auth.uid() and c.status = 'active'));
+
+drop policy if exists client_read_own_project_team on project_team;
+create policy client_read_own_project_team on project_team for select
+  using (project_id in (select p.id from projects p join clients c on c.id = p.client_id where c.auth_user_id = auth.uid() and c.status = 'active'));
+
+drop policy if exists client_read_own_project_reports on project_reports;
+create policy client_read_own_project_reports on project_reports for select
+  using (project_id in (select p.id from projects p join clients c on c.id = p.client_id where c.auth_user_id = auth.uid() and c.status = 'active'));
+
+create table if not exists server_errors (
+  id uuid primary key default gen_random_uuid(),
+  created_at timestamptz not null default now(),
+  source text not null,
+  message text,
+  detail jsonb
+);
+alter table server_errors enable row level security;
+
+drop policy if exists staff_full_access_server_errors on server_errors;
+create policy staff_full_access_server_errors on server_errors for select
+  using (exists (select 1 from team_members where id = auth.uid() and role in ('admin','editor')));
+
+drop policy if exists staff_read_only_server_errors on server_errors;
+create policy staff_read_only_server_errors on server_errors for select
+  using (exists (select 1 from team_members where id = auth.uid() and role = 'viewer'));
+
+Žádná `insert`/`update`/`delete` politika pro `authenticated` u `server_errors` záměrně neexistuje
+— zápisy jdou vždy přes service_role klíč ze serveru, stejně jako u `audit_log`.
+
+### Ověření
+
+`scripts/verify-rls.sql` by mělo ukázat, že `client_read_own_*` politiky teď obsahují `status =
+'active'` (zkontrolujte sloupec `qual`, ne jen že politika existuje), a přibude
+`staff_full_access_server_errors` + `staff_read_only_server_errors`.
+
 ## 🆕 12. 9. 2026 (8) — White-label portál, Loom video v týdenním update, Live Project Pulse
 
 - **White-label** — v adminu u vybraného klienta ("Mozek" sekce) jde nastavit barvu a URL loga.

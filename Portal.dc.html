@@ -143,6 +143,16 @@
       </div>
     </sc-if>
 
+    <!-- An archived client can still complete login (Supabase Auth itself doesn't know about our
+         status column) but RLS then hides every row, including their own clients row -- so
+         session exists but client comes back null. Distinct from "real client, zero projects yet"
+         (hasNoProjects below), which needs a different, non-alarming message. -->
+    <sc-if value="{{ isSuspendedClient }}" hint-placeholder-val="{{ false }}">
+      <div style="border:1px solid rgba(255,255,255,.1);border-radius:8px;background:#0a0a0a;padding:40px;text-align:center;color:#71717a;font-size:14px">
+        Váš přístup do portálu je momentálně pozastavený. Ozvěte se prosím svému kontaktu v AerisQ.
+      </div>
+    </sc-if>
+
     <sc-if value="{{ hasNoProjects }}" hint-placeholder-val="{{ false }}">
       <div style="border:1px solid rgba(255,255,255,.1);border-radius:8px;background:#0a0a0a;padding:40px;text-align:center;color:#71717a;font-size:14px">
         Zatím k vám není přiřazený žádný projekt. Ozvěte se svému kontaktu v AerisQ.
@@ -934,7 +944,8 @@ class Component extends DCLogic {
       hasWelcomeTeam: !!(activeProject?.teamMembers?.length),
       onDismissWelcome: this.dismissWelcome,
 
-      hasNoProjects: s.projects.length === 0 && !showWelcome,
+      isSuspendedClient: !!s.session && !s.client,
+      hasNoProjects: s.projects.length === 0 && !showWelcome && !!s.client,
       hasMultipleProjects: s.projects.length > 1 && !showWelcome,
       projectTabs,
       hasActiveProject: !!activeProject && !showWelcome,

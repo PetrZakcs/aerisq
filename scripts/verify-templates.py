@@ -17,9 +17,10 @@ import sys
 
 ROOT = subprocess.run(['git', 'rev-parse', '--show-toplevel'], capture_output=True, text=True, check=True).stdout.strip()
 
-TEMPLATE_FILES = ['admin.html', 'clients.html', 'portal.html']
+TEMPLATE_FILES = ['admin.html', 'clients.html', 'portal.html', 'index.html']
 # (path, path) pairs that must be byte-identical.
 SYNCED_PAIRS = [
+    ('index.html', 'AerisQ.dc.html'),
     ('admin.html', 'Admin.dc.html'),
     ('clients.html', 'Clients.dc.html'),
     ('portal.html', 'Portal.dc.html'),

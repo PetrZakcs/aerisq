@@ -1,5 +1,6 @@
 const { adminCreateUser, insertRow } = require('./_lib/supabaseAdmin');
 const { getCallerStaff } = require('./_lib/portalAuth');
+const { logServerError } = require('./_lib/errorLog');
 
 // Creates a real Supabase Auth user (so the new team member can actually log in) and mirrors
 // them into team_members. This creates staff accounts (including other admins), so it is
@@ -42,6 +43,7 @@ module.exports = async (req, res) => {
     res.status(200).json({ ok: true, id: created.id });
   } catch (e) {
     console.error('[admin-create-user] failed', e);
+    logServerError('admin-create-user', e);
     res.status(500).json({ error: 'server_error', message: String(e.message || e) });
   }
 };

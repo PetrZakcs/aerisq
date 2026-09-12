@@ -6,6 +6,7 @@
 // behalf, so "any authenticated user" (the old check here) is not a strict enough gate.
 const { adminCreateUser, getUserByEmail, updateRow, selectRows, sendMagicLink } = require('./_lib/supabaseAdmin');
 const { getCallerStaff } = require('./_lib/portalAuth');
+const { logServerError } = require('./_lib/errorLog');
 
 const PORTAL_URL = process.env.PORTAL_URL || 'https://aerisq.tech/clients';
 
@@ -65,6 +66,7 @@ module.exports = async (req, res) => {
     res.status(200).json({ ok: true });
   } catch (e) {
     console.error('[invite-client] failed', e);
+    logServerError('invite-client', e);
     res.status(500).json({ error: 'server_error', message: String(e.message || e) });
   }
 };

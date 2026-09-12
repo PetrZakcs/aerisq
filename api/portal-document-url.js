@@ -55,6 +55,7 @@ const { getBoardItems } = require('./_lib/trello');
 const { writeAuditLog } = require('./_lib/auditLog');
 const { sendEmail } = require('./_lib/resend');
 const { escapeHtml } = require('./_lib/text');
+const { logServerError } = require('./_lib/errorLog');
 
 const PORTAL_URL = process.env.PORTAL_URL || 'https://aerisq.tech/clients';
 
@@ -585,6 +586,7 @@ module.exports = async (req, res) => {
       return;
     } catch (e) {
       console.error('[portal-document-url]', kind, 'failed', e);
+      logServerError(`portal-document-url:${kind}`, e);
       res.status(200).json({ ok: false });
       return;
     }
@@ -602,6 +604,7 @@ module.exports = async (req, res) => {
     return await handleDocumentUrl(req, res);
   } catch (e) {
     console.error('[portal-document-url]', kind || 'document', 'failed', e);
+    logServerError(`portal-document-url:${kind || 'document'}`, e);
     if (kind === 'invoices') { res.status(200).json({ invoices: [] }); return; }
     if (kind === 'progress') { res.status(200).json({ items: [] }); return; }
     if (kind === 'weekly-update') { res.status(200).json({ update: null }); return; }
