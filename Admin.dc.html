@@ -26,6 +26,18 @@
   [style*="display:flex"] { flex-wrap: wrap !important; }
   button, input, select, textarea { min-height: 40px; }
   input[type="checkbox"] { min-height: 0; }
+}
+/* Viewer role: RLS already blocks every write (see SETUP.md's staff_read_only_* policies), this
+   just stops the UI from inviting a click that will visibly fail. Scoped to #staff-content so the
+   tab bar (outside this div) and the always-writable "Můj účet" tab stay usable — a viewer can
+   still edit their own name/phone/password, that was never an RLS-restricted action. */
+#staff-content.readonly-mode button:not(.readonly-exempt),
+#staff-content.readonly-mode input:not(.readonly-exempt),
+#staff-content.readonly-mode select:not(.readonly-exempt),
+#staff-content.readonly-mode textarea:not(.readonly-exempt) {
+  pointer-events: none !important;
+  opacity: .45 !important;
+  cursor: default !important;
 }</style>
 </helmet>
 
@@ -95,7 +107,7 @@
     </sc-for>
   </div>
 
-  <div style="max-width:1200px;margin:0 auto;padding:32px clamp(20px,4vw,40px) 80px">
+  <div id="staff-content" class="{{ viewerReadonlyClass }}" style="max-width:1200px;margin:0 auto;padding:32px clamp(20px,4vw,40px) 80px">
 
     <sc-if value="{{ isLeadsTab }}" hint-placeholder-val="{{ true }}">
       <div style="display:flex;flex-direction:column;gap:32px">
@@ -876,16 +888,46 @@
           <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399;letter-spacing:.04em;margin-bottom:14px">// KONTAKT</div>
           <div style="color:#71717a;font-size:12px;font-family:'JetBrains Mono',monospace;margin-bottom:14px">{{ myEmail }}</div>
           <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:14px">
-            <input placeholder="Jméno a příjmení" value="{{ accountNameValue }}" onChange="{{ onAccountNameChange }}" style="{{ inputStyle }}" />
-            <input placeholder="Telefon (nepovinné)" value="{{ accountPhoneValue }}" onChange="{{ onAccountPhoneChange }}" style="{{ inputStyle }}" />
+            <input class="readonly-exempt" placeholder="Jméno a příjmení" value="{{ accountNameValue }}" onChange="{{ onAccountNameChange }}" style="{{ inputStyle }}" />
+            <input class="readonly-exempt" placeholder="Telefon (nepovinné)" value="{{ accountPhoneValue }}" onChange="{{ onAccountPhoneChange }}" style="{{ inputStyle }}" />
           </div>
-          <button onClick="{{ onSaveMyProfile }}" disabled="{{ accountSaveBusy }}" style="{{ primaryBtnStyle }}">Uložit</button>
+          <button class="readonly-exempt" onClick="{{ onSaveMyProfile }}" disabled="{{ accountSaveBusy }}" style="{{ primaryBtnStyle }}">Uložit</button>
         </div>
         <div style="border:1px solid rgba(255,255,255,.1);border-radius:6px;background:#0a0a0a;padding:24px">
           <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399;letter-spacing:.04em;margin-bottom:14px">// ZMĚNA HESLA</div>
-          <input type="password" placeholder="Nové heslo (min. 8 znaků)" value="{{ newPasswordDraft }}" onChange="{{ onNewPasswordChange }}" style="{{ inputStyle }};width:100%;box-sizing:border-box;margin-bottom:14px" />
-          <button onClick="{{ onChangeMyPassword }}" disabled="{{ accountSaveBusy }}" style="{{ primaryBtnStyle }}">Změnit heslo</button>
+          <input class="readonly-exempt" type="password" placeholder="Nové heslo (min. 8 znaků)" value="{{ newPasswordDraft }}" onChange="{{ onNewPasswordChange }}" style="{{ inputStyle }};width:100%;box-sizing:border-box;margin-bottom:14px" />
+          <button class="readonly-exempt" onClick="{{ onChangeMyPassword }}" disabled="{{ accountSaveBusy }}" style="{{ primaryBtnStyle }}">Změnit heslo</button>
         </div>
+
+        <div style="border:1px solid rgba(255,255,255,.1);border-radius:6px;background:#0a0a0a;padding:24px">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399;letter-spacing:.04em;margin-bottom:14px">// DVOUFAKTOROVÉ OVĚŘENÍ (2FA)</div>
+          <p style="color:#71717a;font-size:12px;line-height:1.5;margin:0 0 14px">Volitelné — nic v systému ho zatím nevyžaduje, jen zvyšuje ochranu vašeho vlastního účtu.</p>
+
+          <sc-if value="{{ mfaEnabled }}" hint-placeholder-val="{{ false }}">
+            <p style="color:#34d399;font-size:13px;margin:0 0 14px">✓ Zapnuto</p>
+            <button class="readonly-exempt" onClick="{{ onDisableMfa }}" disabled="{{ mfaBusy }}" style="background:transparent;border:1px solid rgba(248,113,113,.3);color:#f87171;border-radius:4px;padding:10px 16px;font-family:'JetBrains Mono',monospace;font-size:12px;cursor:pointer">Vypnout 2FA</button>
+          </sc-if>
+
+          <sc-if value="{{ isMfaEnrolling }}" hint-placeholder-val="{{ false }}">
+            <p style="color:#a1a1aa;font-size:12px;margin:0 0 10px">Naskenujte QR kód v aplikaci (Google Authenticator, Authy...), nebo zadejte kód ručně:</p>
+            <img class="readonly-exempt" src="{{ mfaQrDataUri }}" style="width:160px;height:160px;background:#fff;padding:8px;border-radius:6px;margin-bottom:10px" />
+            <div style="color:#71717a;font-size:11px;font-family:'JetBrains Mono',monospace;margin-bottom:14px;word-break:break-all">{{ mfaSecret }}</div>
+            <input class="readonly-exempt" placeholder="6místný kód z aplikace" value="{{ mfaCodeDraft }}" onChange="{{ onMfaCodeChange }}" style="{{ inputStyle }};margin-bottom:10px" />
+            <div style="display:flex;gap:8px">
+              <button class="readonly-exempt" onClick="{{ onConfirmMfaEnroll }}" disabled="{{ mfaBusy }}" style="{{ primaryBtnStyle }}">Potvrdit</button>
+              <button class="readonly-exempt" onClick="{{ onCancelMfaEnroll }}" style="background:transparent;border:1px solid rgba(255,255,255,.14);color:#a1a1aa;border-radius:4px;padding:0 16px;font-family:'JetBrains Mono',monospace;font-size:12px;cursor:pointer">Zrušit</button>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ showMfaEnrollButton }}" hint-placeholder-val="{{ true }}">
+            <button class="readonly-exempt" onClick="{{ onStartMfaEnroll }}" disabled="{{ mfaBusy }}" style="{{ primaryBtnStyle }}">Nastavit 2FA</button>
+          </sc-if>
+
+          <sc-if value="{{ mfaError }}" hint-placeholder-val="{{ false }}">
+            <p style="color:#f87171;font-size:12px;font-family:'JetBrains Mono',monospace;margin:10px 0 0">{{ mfaError }}</p>
+          </sc-if>
+        </div>
+
         <sc-if value="{{ accountSaved }}" hint-placeholder-val="{{ false }}">
           <p style="color:#34d399;font-size:13px;font-family:'JetBrains Mono',monospace;margin:0">✓ Uloženo.</p>
         </sc-if>
@@ -1200,6 +1242,8 @@ class Component extends DCLogic {
     auditLog: [],
     accountNameDraft: undefined, accountPhoneDraft: undefined, newPasswordDraft: '',
     accountSaveBusy: false, accountError: '', accountSaved: false,
+    mfaFactors: [], mfaEnrollStep: 'idle', mfaFactorId: '', mfaChallengeId: '',
+    mfaQrDataUri: '', mfaSecret: '', mfaCodeDraft: '', mfaBusy: false, mfaError: '',
     newSalesLeadName: '', newSalesLeadEmail: '', newSalesLeadCompany: '',
     newSalesClientName: '', newSalesClientCompany: '', newSalesClientEmail: '',
     newRewardDraftsByRep: {},
@@ -1390,6 +1434,105 @@ class Component extends DCLogic {
       this.setState({ accountError: 'Chyba připojení.' });
     }
     this.setState({ accountSaveBusy: false });
+  };
+
+  // 2FA (TOTP) — deliberately ENROLLMENT ONLY, nothing here ever requires it (no RLS/aal2
+  // enforcement anywhere). Rushing straight to "required" risks locking the only admin out of
+  // their own panel if enrollment goes wrong; this is opt-in, and stays opt-in until a separate,
+  // deliberate follow-up turns enforcement on once it's been used successfully for a while.
+  // Raw GoTrue REST endpoints (no JS SDK loaded here): POST /factors (enroll), POST
+  // /factors/{id}/challenge, POST /factors/{id}/verify, DELETE /factors/{id}.
+  loadMfaStatus = async () => {
+    try {
+      const session = await this.ensureFreshSession();
+      const res = await fetch(`${SUPABASE_URL}/auth/v1/user`, {
+        headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${session?.access_token || ''}` }
+      });
+      const data = await res.json().catch(() => ({}));
+      this.setState({ mfaFactors: Array.isArray(data.factors) ? data.factors : [] });
+    } catch (e) {
+      console.error('[admin] loadMfaStatus failed', e);
+    }
+  };
+
+  startMfaEnroll = async () => {
+    this.setState({ mfaBusy: true, mfaError: '' });
+    try {
+      const session = await this.ensureFreshSession();
+      const headers = { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${session?.access_token || ''}`, 'Content-Type': 'application/json' };
+      const enrollRes = await fetch(`${SUPABASE_URL}/auth/v1/factors`, {
+        method: 'POST', headers, body: JSON.stringify({ factor_type: 'totp', friendly_name: 'AerisQ admin' })
+      });
+      const enroll = await enrollRes.json().catch(() => ({}));
+      if (!enrollRes.ok || !enroll.id) {
+        this.setState({ mfaError: enroll.msg || enroll.message || 'Založení 2FA se nezdařilo.', mfaBusy: false });
+        return;
+      }
+      const challengeRes = await fetch(`${SUPABASE_URL}/auth/v1/factors/${enroll.id}/challenge`, { method: 'POST', headers });
+      const challenge = await challengeRes.json().catch(() => ({}));
+      if (!challengeRes.ok || !challenge.id) {
+        this.setState({ mfaError: challenge.msg || challenge.message || 'Ověření se nezdařilo.', mfaBusy: false });
+        return;
+      }
+      // UTF-8-safe base64 so the SVG QR code (Unicode-safe encode trick) can go straight into an
+      // <img src="data:..."> — same binding mechanism as team photo URLs elsewhere, just a data:
+      // URI instead of a Supabase Storage URL.
+      const qrDataUri = enroll.totp?.qr_code ? `data:image/svg+xml;base64,${btoa(unescape(encodeURIComponent(enroll.totp.qr_code)))}` : '';
+      this.setState({
+        mfaFactorId: enroll.id, mfaChallengeId: challenge.id,
+        mfaQrDataUri: qrDataUri, mfaSecret: enroll.totp?.secret || '',
+        mfaEnrollStep: 'verifying', mfaBusy: false
+      });
+    } catch (e) {
+      this.setState({ mfaError: 'Chyba připojení.', mfaBusy: false });
+    }
+  };
+
+  setMfaCodeDraft = (e) => this.setState({ mfaCodeDraft: e.target.value, mfaError: '' });
+
+  confirmMfaEnroll = async () => {
+    const s = this.state;
+    if (!s.mfaCodeDraft.trim()) return;
+    this.setState({ mfaBusy: true, mfaError: '' });
+    try {
+      const session = await this.ensureFreshSession();
+      const res = await fetch(`${SUPABASE_URL}/auth/v1/factors/${s.mfaFactorId}/verify`, {
+        method: 'POST',
+        headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${session?.access_token || ''}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ challenge_id: s.mfaChallengeId, code: s.mfaCodeDraft.trim() })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.access_token) {
+        this.setState({ mfaError: data.msg || data.message || 'Kód nesouhlasí, zkuste to znovu.', mfaBusy: false });
+        return;
+      }
+      // Verifying elevates the session to aal2 — the response carries a fresh token pair, so store
+      // it the same way _doRefreshSession does instead of leaving the old aal1 session in place.
+      const refreshed = { access_token: data.access_token, refresh_token: data.refresh_token, expires_at: Date.now() + (data.expires_in || 3600) * 1000, email: session.email };
+      localStorage.setItem('aerisq_admin_session', JSON.stringify(refreshed));
+      this.setState({ session: refreshed, mfaEnrollStep: 'idle', mfaCodeDraft: '', mfaFactorId: '', mfaChallengeId: '', mfaQrDataUri: '', mfaSecret: '', mfaBusy: false });
+      this.loadMfaStatus();
+    } catch (e) {
+      this.setState({ mfaError: 'Chyba připojení.', mfaBusy: false });
+    }
+  };
+
+  cancelMfaEnroll = () => this.setState({ mfaEnrollStep: 'idle', mfaCodeDraft: '', mfaError: '', mfaFactorId: '', mfaChallengeId: '', mfaQrDataUri: '', mfaSecret: '' });
+
+  disableMfaFactor = async (factorId) => {
+    if (!window.confirm('Opravdu vypnout dvoufaktorové ověření?')) return;
+    this.setState({ mfaBusy: true });
+    try {
+      const session = await this.ensureFreshSession();
+      await fetch(`${SUPABASE_URL}/auth/v1/factors/${factorId}`, {
+        method: 'DELETE',
+        headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${session?.access_token || ''}` }
+      });
+      this.loadMfaStatus();
+    } catch (e) {
+      console.error('[admin] disableMfaFactor failed', e);
+    }
+    this.setState({ mfaBusy: false });
   };
 
   // Shared by mutate() and every other place that calls an authenticated endpoint directly
@@ -1704,6 +1847,7 @@ class Component extends DCLogic {
     // Fire-and-forget, same as portal.html's own loadLiveProgress — only for projects that
     // actually have a monday.com board configured, so we're not spamming their API for nothing.
     projects.forEach(p => { if (p.monday_board_id) this.loadAdminLiveProgress(p.id); });
+    this.loadMfaStatus();
   };
 
   setNewUserFullName = (e) => this.setState({ newUserFullName: e.target.value });
@@ -2497,6 +2641,8 @@ class Component extends DCLogic {
     const me = s.teamMembers.find(t => t.id === s.myTeamMemberId);
     const accountNameValue = s.accountNameDraft !== undefined ? s.accountNameDraft : (me?.full_name || '');
     const accountPhoneValue = s.accountPhoneDraft !== undefined ? s.accountPhoneDraft : (me?.phone || '');
+    const mfaVerifiedFactor = s.mfaFactors.find(f => f.factor_type === 'totp' && f.status === 'verified');
+    const mfaEnabled = !!mfaVerifiedFactor;
 
     return {
       isLoggedOut: !s.session,
@@ -2512,6 +2658,7 @@ class Component extends DCLogic {
       mutationError: s.mutationError, dismissMutationError: this.dismissMutationError,
       isSalesRole: s.myRole === 'sales', isStaffRole: !!s.session && !!s.myRole && s.myRole !== 'sales',
       isViewerRole: s.myRole === 'viewer',
+      viewerReadonlyClass: s.myRole === 'viewer' ? 'readonly-mode' : '',
       tabs,
       isLeadsTab: s.activeTab === 'leads', isClientsTab: s.activeTab === 'clients',
       isDocumentsTab: s.activeTab === 'documents',
@@ -2528,6 +2675,13 @@ class Component extends DCLogic {
       newPasswordDraft: s.newPasswordDraft, onNewPasswordChange: this.setNewPasswordDraft,
       onChangeMyPassword: this.changeMyPassword,
       accountSaveBusy: s.accountSaveBusy, accountError: s.accountError, accountSaved: s.accountSaved,
+      mfaEnabled, isMfaEnrolling: s.mfaEnrollStep === 'verifying',
+      showMfaEnrollButton: !mfaEnabled && s.mfaEnrollStep !== 'verifying',
+      mfaQrDataUri: s.mfaQrDataUri, mfaSecret: s.mfaSecret,
+      mfaCodeDraft: s.mfaCodeDraft, onMfaCodeChange: this.setMfaCodeDraft,
+      onStartMfaEnroll: this.startMfaEnroll, onConfirmMfaEnroll: this.confirmMfaEnroll, onCancelMfaEnroll: this.cancelMfaEnroll,
+      onDisableMfa: mfaVerifiedFactor ? () => this.disableMfaFactor(mfaVerifiedFactor.id) : null,
+      mfaBusy: s.mfaBusy, mfaError: s.mfaError,
       statTiles, phaseBreakdown, invoiceBreakdown,
       heroTitleEn: s.heroTitleEn, setHeroTitleEn: this.setHeroTitleEn,
       heroSubEn: s.heroSubEn, setHeroSubEn: this.setHeroSubEn,
