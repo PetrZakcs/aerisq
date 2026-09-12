@@ -53,6 +53,7 @@ const { listInvoicesForSubject } = require('./_lib/fakturoid');
 const { getBoardItems } = require('./_lib/trello');
 const { writeAuditLog } = require('./_lib/auditLog');
 const { sendEmail } = require('./_lib/resend');
+const { escapeHtml } = require('./_lib/text');
 
 const PORTAL_URL = process.env.PORTAL_URL || 'https://aerisq.tech/clients';
 
@@ -75,15 +76,16 @@ const EVENT_COPY = {
 };
 
 function notifyEmailHtml(lead, projectName, detailText) {
+  const safeProjectName = escapeHtml(projectName);
   const detailBlock = detailText
-    ? `<tr><td style="color:#d4d4d8;font-size:14px;line-height:1.6;background:rgba(255,255,255,.03);border-radius:6px;padding:14px 16px;margin-bottom:24px;white-space:pre-wrap">${detailText}</td></tr><tr><td style="padding-bottom:24px"></td></tr>`
+    ? `<tr><td style="color:#d4d4d8;font-size:14px;line-height:1.6;background:rgba(255,255,255,.03);border-radius:6px;padding:14px 16px;margin-bottom:24px;white-space:pre-wrap">${escapeHtml(detailText)}</td></tr><tr><td style="padding-bottom:24px"></td></tr>`
     : '';
   return `<body style="margin:0;background:#0a0a0b;font-family:-apple-system,Helvetica,Arial,sans-serif;">
 <table width="100%" style="background:#0a0a0b;padding:40px 0;"><tr><td align="center">
 <table width="480" style="background:#111113;border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:40px;">
 <tr><td style="color:#fafafa;font-size:20px;font-weight:600;padding-bottom:24px;">AerisQ</td></tr>
 <tr><td style="color:#fafafa;font-size:16px;padding-bottom:12px;">${lead}</td></tr>
-<tr><td style="color:#a1a1aa;font-size:14px;line-height:1.6;padding-bottom:${detailText ? '16' : '24'}px;">Projekt: ${projectName}</td></tr>
+<tr><td style="color:#a1a1aa;font-size:14px;line-height:1.6;padding-bottom:${detailText ? '16' : '24'}px;">Projekt: ${safeProjectName}</td></tr>
 ${detailBlock}
 <tr><td style="padding-bottom:24px;"><a href="${PORTAL_URL}" style="background:#34d399;color:#0a0a0b;text-decoration:none;padding:12px 24px;border-radius:6px;font-size:14px;font-weight:600;display:inline-block;">Otevřít portál</a></td></tr>
 </table>
@@ -205,7 +207,9 @@ async function handleSetDocumentStatus(req, res) {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          text: `:page_facing_up: *${client.name}* nastavil dokument "${doc.title}" na *${status}*${note ? `:\n>${note}` : ''}`
+          // Slack mrkdwn only needs &/</> escaped (its own docs) -- reusing escapeHtml is a superset
+          // (it also escapes quotes, harmless here) rather than writing a second near-identical helper.
+          text: `:page_facing_up: *${escapeHtml(client.name)}* nastavil dokument "${escapeHtml(doc.title)}" na *${status}*${note ? `:\n>${escapeHtml(note)}` : ''}`
         })
       });
     } catch (e) {
@@ -542,7 +546,11 @@ async function handleDailyDigest(req, res) {
     return;
   }
 
-  const section = (title, rows) => rows.length === 0 ? '' : `<tr><td style="color:#a1a1aa;font-size:13px;padding:16px 0 6px;font-weight:600">${title}</td></tr>` + rows.map(r => `<tr><td style="color:#d4d4d8;font-size:13px;padding:2px 0">${r}</td></tr>`).join('');
+  // Rows include lead name/company straight from the public, unauthenticated submit-audit.js form
+  // -- escape every row as a whole (they're always plain "label — label" text we composed below,
+  // never markup we want to keep) rather than trying to escape each source field individually and
+  // risk missing one.
+  const section = (title, rows) => rows.length === 0 ? '' : `<tr><td style="color:#a1a1aa;font-size:13px;padding:16px 0 6px;font-weight:600">${title}</td></tr>` + rows.map(r => `<tr><td style="color:#d4d4d8;font-size:13px;padding:2px 0">${escapeHtml(r)}</td></tr>`).join('');
   const html = `<body style="margin:0;background:#0a0a0b;font-family:-apple-system,Helvetica,Arial,sans-serif;">
 <table width="100%" style="background:#0a0a0b;padding:40px 0;"><tr><td align="center">
 <table width="480" style="background:#111113;border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:40px;">

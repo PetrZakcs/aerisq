@@ -3,6 +3,7 @@
 // back in the portal (admin.html "Messages" section), never from Slack — see SETUP.md.
 const { insertRow } = require('./_lib/supabaseAdmin');
 const { getCallerClient, assertOwnsProject } = require('./_lib/portalAuth');
+const { escapeHtml } = require('./_lib/text');
 
 module.exports = async (req, res) => {
   if (req.method !== 'POST') {
@@ -41,7 +42,9 @@ module.exports = async (req, res) => {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            text: `:speech_balloon: *${client.name}* (${project.name}) v portálu:\n>${text}`
+            // escapeHtml is a safe superset of what Slack mrkdwn actually needs (&/</>) -- client.name,
+            // project.name and text are all client-supplied, no reason to trust them in a Slack message.
+            text: `:speech_balloon: *${escapeHtml(client.name)}* (${escapeHtml(project.name)}) v portálu:\n>${escapeHtml(text)}`
           })
         });
       } catch (e) {
