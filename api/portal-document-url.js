@@ -28,6 +28,10 @@
 //                                                          caller's own row (staff or client,
 //                                                          whichever they are) -- never any other
 //                                                          column, see the handler's comment
+// POST ?kind=set-client-password        -> { ok }        staff sets/resets a password for a
+//                                                          client's portal login (fallback when
+//                                                          magic-link email delivery is broken) --
+//                                                          admin/editor only
 // GET  ?kind=daily-digest               -> { ok }        Vercel Cron only (CRON_SECRET bearer
 //                                                          token, see vercel.json's `crons`) --
 //                                                          emails the admin a summary of what
@@ -37,7 +41,7 @@
 // Same dual-auth pattern throughout the GET handlers: an explicit id param (documentId's owning
 // project, or clientId/projectId directly) is checked against staff (any authenticated team
 // member) OR the calling client's own ownership via getCallerClient/assertOwnsProject.
-const { selectRows, updateRow, signStorageUrl, getUserFromToken, getStaffRole } = require('./_lib/supabaseAdmin');
+const { selectRows, updateRow, signStorageUrl, getUserFromToken, getStaffRole, adminCreateUser, getUserByEmail, adminSetUserPassword } = require('./_lib/supabaseAdmin');
 const { getCallerClient, assertOwnsProject } = require('./_lib/portalAuth');
 const { listInvoicesForSubject } = require('./_lib/fakturoid');
 const { getBoardItems } = require('./_lib/monday');
@@ -375,6 +379,59 @@ async function handleUpdateMyProfile(req, res) {
   res.status(200).json({ ok: true });
 }
 
+// Fallback for when magic-link email delivery is broken (SMTP outage, rate limit, whatever) --
+// gives a client a password they can use on clients.html's password-login form instead of waiting
+// on an email that isn't arriving. Same account-creation-or-recovery logic as invite-client.js
+// when the client has no auth_user_id yet (duplicate-email recovery included).
+async function handleSetClientPassword(req, res) {
+  const staffUser = await requireStaff(req);
+  if (!staffUser) {
+    res.status(401).json({ error: 'not_authenticated' });
+    return;
+  }
+
+  const body = req.body || {};
+  const clientId = String(body.clientId || '');
+  const password = String(body.password || '');
+  if (!clientId || password.length < 8) {
+    res.status(400).json({ error: 'invalid_input' });
+    return;
+  }
+
+  const rows = await selectRows('clients', `id=eq.${encodeURIComponent(clientId)}&select=id,email,auth_user_id`);
+  const client = rows[0];
+  if (!client) {
+    res.status(404).json({ error: 'not_found' });
+    return;
+  }
+
+  try {
+    if (!client.auth_user_id) {
+      let authUserId;
+      try {
+        const created = await adminCreateUser({ email: client.email, password, emailConfirm: true });
+        authUserId = created.id;
+      } catch (e) {
+        if (!e.isDuplicateEmail) throw e;
+        const existing = await getUserByEmail(client.email);
+        if (!existing) throw e;
+        await adminSetUserPassword(existing.id, password);
+        authUserId = existing.id;
+      }
+      await updateRow('clients', `id=eq.${encodeURIComponent(clientId)}`, { auth_user_id: authUserId });
+    } else {
+      await adminSetUserPassword(client.auth_user_id, password);
+    }
+  } catch (e) {
+    console.error('[portal-document-url] set-client-password failed', e);
+    res.status(500).json({ error: 'server_error', message: String(e.message || e) });
+    return;
+  }
+
+  await writeAuditLog({ actorId: staffUser.id, actorType: 'staff', action: 'set_client_password', tableName: 'clients', recordId: clientId });
+  res.status(200).json({ ok: true });
+}
+
 // Client-only (staff reads weekly_updates directly via Supabase REST -- their RLS policy already
 // grants full access, see SETUP.md). This is deliberately the ONLY path a client ever sees this
 // table through: there is no client_read_own_weekly_updates RLS policy at all, so a client's own
@@ -481,6 +538,7 @@ module.exports = async (req, res) => {
       if (kind === 'set-document-status') return await handleSetDocumentStatus(req, res);
       if (kind === 'audit-log') return await handleAuditLog(req, res);
       if (kind === 'update-my-profile') return await handleUpdateMyProfile(req, res);
+      if (kind === 'set-client-password') return await handleSetClientPassword(req, res);
       res.status(405).json({ error: 'method_not_allowed' });
       return;
     } catch (e) {

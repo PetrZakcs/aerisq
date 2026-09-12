@@ -1,5 +1,22 @@
 # Setup checklist — po dnešních změnách
 
+## 🆕 12. 9. 2026 (5) — heslo jako záložní přihlášení pro klienty (bez SQL)
+
+Když magic-link e-mail nedorazí (SMTP problém, rate limit...), klient dřív neměl žádnou jinou
+cestu dovnitř. Teď:
+
+- **V adminu** u karty klienta je odkaz "Nastavit heslo (když nejde e-mail)" — rozbalí pole na
+  heslo, po uložení může klient rovnou použít přihlášení heslem. Funguje i pro klienta, co ještě
+  nemá vůbec založený portálový účet (založí ho zároveň).
+- **V portálu** na přihlašovací obrazovce je odkaz "Mám heslo — přihlásit se jím", přepne na
+  klasický formulář e-mail + heslo.
+- **V "Můj účet"** si klient může heslo sám nastavit/změnit (jakmile se jednou dostane dovnitř,
+  ať už odkazem nebo heslem od vás).
+
+Magic-link zůstává výchozí a doporučenou cestou — heslo je jen záložní plán, ne náhrada. Žádná SQL
+migrace není potřeba — jde čistě o Supabase Auth (klient může mít heslo i OTP schopnost současně,
+nejsou vzájemně vylučující).
+
 ## 🆕 12. 9. 2026 (4) — viewer read-only UI, volitelné 2FA, client health odznaky, leady jako přehled podle stavu
 
 Žádné nové SQL — vše čistě v kódu, nasazeno rovnou.

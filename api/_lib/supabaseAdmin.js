@@ -171,4 +171,23 @@ async function getUserByEmail(email) {
   return users.find(u => (u.email || '').toLowerCase() === email.toLowerCase()) || null;
 }
 
-module.exports = { SUPABASE_URL, insertRow, updateRow, selectRows, rpc, signStorageUrl, sendMagicLink, getUserFromToken, getStaffRole, adminCreateUser, getUserByEmail };
+// Forcibly (re)sets an existing Supabase Auth user's password via the admin API — used to unblock
+// a client whose magic-link email keeps failing (SMTP/rate-limit issues) by giving them a
+// password-login fallback instead. Different from a user changing their own password (that goes
+// straight to /auth/v1/user with the user's own token, no service role needed, see admin.html's
+// changeMyPassword) -- this is staff acting *on behalf of* someone else's account.
+async function adminSetUserPassword(userId, password) {
+  const key = requireServiceKey();
+  const res = await fetch(`${SUPABASE_URL}/auth/v1/admin/users/${encodeURIComponent(userId)}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json', apikey: key, Authorization: `Bearer ${key}` },
+    body: JSON.stringify({ password })
+  });
+  if (!res.ok) {
+    const data = await res.json().catch(() => ({}));
+    throw new Error(data?.msg || data?.message || `Supabase admin setPassword failed: ${res.status}`);
+  }
+  return true;
+}
+
+module.exports = { SUPABASE_URL, insertRow, updateRow, selectRows, rpc, signStorageUrl, sendMagicLink, getUserFromToken, getStaffRole, adminCreateUser, getUserByEmail, adminSetUserPassword };

@@ -389,6 +389,19 @@
               <sc-if value="{{ client.hasInviteError }}" hint-placeholder-val="{{ false }}">
                 <div style="width:100%;font-family:'JetBrains Mono',monospace;font-size:11px;color:#f87171">{{ client.inviteError }}</div>
               </sc-if>
+              <div style="width:100%;display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px">
+                <button onClick="{{ client.onToggleSetPassword }}" style="background:transparent;border:none;color:#71717a;font-family:'JetBrains Mono',monospace;font-size:10px;cursor:pointer;text-decoration:underline">{{ client.setPasswordToggleLabel }}</button>
+                <sc-if value="{{ client.showSetPassword }}" hint-placeholder-val="{{ false }}">
+                  <input type="password" placeholder="Nové heslo (min. 8 znaků) — pro přihlášení heslem, kdyby e-mail nešel doručit" value="{{ client.newPasswordDraft }}" onChange="{{ client.onNewPasswordChange }}" style="{{ inputStyle }};flex:1;min-width:200px" />
+                  <button onClick="{{ client.onSetPassword }}" disabled="{{ client.setPasswordCannotSubmit }}" style="{{ primaryBtnStyle }}">Nastavit</button>
+                  <sc-if value="{{ client.setPasswordDone }}" hint-placeholder-val="{{ false }}">
+                    <span style="color:#34d399;font-size:11px;font-family:'JetBrains Mono',monospace">✓ Heslo nastaveno</span>
+                  </sc-if>
+                  <sc-if value="{{ client.setPasswordError }}" hint-placeholder-val="{{ false }}">
+                    <span style="color:#f87171;font-size:11px;font-family:'JetBrains Mono',monospace">{{ client.setPasswordError }}</span>
+                  </sc-if>
+                </sc-if>
+              </div>
               <div style="width:100%;display:flex;align-items:center;gap:8px;margin-top:4px">
                 <label style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#52525b;white-space:nowrap">Fakturoid subject ID</label>
                 <input placeholder="např. 16" value="{{ client.fakturoidSubjectIdDraft }}" onChange="{{ client.onFakturoidIdChange }}" style="{{ smallSelectStyle }};width:90px" />
@@ -1225,6 +1238,7 @@ class Component extends DCLogic {
     clients: [], projects: [], milestonesByProject: {}, invoicesByProject: {}, documents: [], messagesByProject: {}, projectTeamByProject: {}, weeklyUpdatesByProject: {},
     newClientName: '', newClientCompany: '', newClientEmail: '',
     clientFilter: 'active', inviteBusyByClient: {}, inviteErrorByClient: {},
+    setPasswordVisibleFor: {}, newClientPasswordDrafts: {}, setPasswordBusyByClient: {}, setPasswordDoneByClient: {}, setPasswordErrorByClient: {},
     selectedClientId: null,
     newProjectDraftsByClient: {},
     newDocProjectId: '', newDocTitle: '', newDocCategory: 'general', newDocFile: null,
@@ -2069,6 +2083,41 @@ class Component extends DCLogic {
     this.loadAll(this.state.session);
   };
 
+  // Fallback for when magic-link email delivery is broken — sets a password directly so the
+  // client can use clients.html's password-login form instead of waiting on an email. Same
+  // account-creation-or-recovery logic as inviteClient above, done server-side (see
+  // handleSetClientPassword) since it needs the service role.
+  toggleSetPassword = (clientId) => this.setState(s => ({ setPasswordVisibleFor: { ...s.setPasswordVisibleFor, [clientId]: !s.setPasswordVisibleFor[clientId] } }));
+  setNewClientPasswordDraft = (clientId, e) => this.setState(s => ({ newClientPasswordDrafts: { ...s.newClientPasswordDrafts, [clientId]: e.target.value } }));
+
+  setClientPassword = async (clientId) => {
+    const password = this.state.newClientPasswordDrafts[clientId] || '';
+    if (password.length < 8) {
+      this.setState(s => ({ setPasswordErrorByClient: { ...s.setPasswordErrorByClient, [clientId]: 'Heslo musí mít alespoň 8 znaků.' } }));
+      return;
+    }
+    this.setState(s => ({ setPasswordBusyByClient: { ...s.setPasswordBusyByClient, [clientId]: true }, setPasswordErrorByClient: { ...s.setPasswordErrorByClient, [clientId]: '' }, setPasswordDoneByClient: { ...s.setPasswordDoneByClient, [clientId]: false } }));
+    try {
+      const session = await this.ensureFreshSession();
+      const res = await fetch('/api/portal-document-url?kind=set-client-password', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session?.access_token || ''}` },
+        body: JSON.stringify({ clientId, password })
+      });
+      if (res.status === 401 && this.handleAuthFailure(401)) return;
+      const data = await res.json().catch(() => ({}));
+      if (res.ok) {
+        this.setState(s => ({ setPasswordDoneByClient: { ...s.setPasswordDoneByClient, [clientId]: true }, newClientPasswordDrafts: { ...s.newClientPasswordDrafts, [clientId]: '' } }));
+        this.loadAll(this.state.session);
+      } else {
+        this.setState(s => ({ setPasswordErrorByClient: { ...s.setPasswordErrorByClient, [clientId]: data.message || data.error || 'Nepodařilo se.' } }));
+      }
+    } catch (e) {
+      this.setState(s => ({ setPasswordErrorByClient: { ...s.setPasswordErrorByClient, [clientId]: 'Chyba připojení.' } }));
+    }
+    this.setState(s => ({ setPasswordBusyByClient: { ...s.setPasswordBusyByClient, [clientId]: false } }));
+  };
+
   // "New project" is now a per-client inline form (Clients & Projects tab is unified — see
   // renderVals) rather than one shared form with a client picker, so its draft is keyed by client
   // id the same way milestone/invoice/message drafts are keyed by project id (getDraft/setDraft).
@@ -2413,6 +2462,15 @@ class Component extends DCLogic {
         inviteError: s.inviteErrorByClient[c.id] || '',
         hasInviteError: !!s.inviteErrorByClient[c.id],
         onInvite: () => this.inviteClient(c.id),
+        showSetPassword: !!s.setPasswordVisibleFor[c.id],
+        setPasswordToggleLabel: s.setPasswordVisibleFor[c.id] ? 'Skrýt nastavení hesla' : 'Nastavit heslo (když nejde e-mail)',
+        onToggleSetPassword: () => this.toggleSetPassword(c.id),
+        newPasswordDraft: s.newClientPasswordDrafts[c.id] || '',
+        onNewPasswordChange: (e) => this.setNewClientPasswordDraft(c.id, e),
+        onSetPassword: () => this.setClientPassword(c.id),
+        setPasswordCannotSubmit: !!s.setPasswordBusyByClient[c.id] || (s.newClientPasswordDrafts[c.id] || '').length < 8,
+        setPasswordDone: !!s.setPasswordDoneByClient[c.id],
+        setPasswordError: s.setPasswordErrorByClient[c.id] || '',
         archiveBtnLabel: status === 'archived' ? 'Obnovit' : 'Archivovat',
         onToggleArchive: () => this.toggleClientArchive(c.id, status),
         onDelete: () => this.deleteClient(c.id),
@@ -2581,7 +2639,8 @@ class Component extends DCLogic {
       delete_project: 'Smazal projekt', add_invoice: 'Přidal fakturu', delete_invoice: 'Smazal fakturu',
       delete_milestone: 'Smazal milník', delete_document: 'Smazal dokument', set_document_status: 'Nastavil stav dokumentu',
       add_team_member: 'Přidal člena týmu', delete_team_member: 'Odebral člena týmu',
-      add_weekly_update: 'Přidal týdenní update', delete_weekly_update: 'Smazal týdenní update'
+      add_weekly_update: 'Přidal týdenní update', delete_weekly_update: 'Smazal týdenní update',
+      set_client_password: 'Nastavil heslo klientovi'
     };
     const auditLogRows = s.auditLog.map(entry => ({
       ...entry,

@@ -36,13 +36,26 @@
       </div>
 
       <sc-if value="{{ isRequestStage }}" hint-placeholder-val="{{ true }}">
-        <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#71717a;letter-spacing:.04em;margin-bottom:16px">// PŘIHLÁŠENÍ KLIENTA</div>
-        <p style="color:#a1a1aa;font-size:13px;line-height:1.6;margin:0 0 18px">Zadejte e-mail, na který jste dostali pozvánku do portálu — pošleme vám přihlašovací odkaz, žádné heslo není potřeba.</p>
-        <input type="email" placeholder="vas@email.cz" value="{{ requestEmail }}" onChange="{{ setRequestEmail }}" style="width:100%;padding:13px 14px;background:#000;border:1px solid rgba(255,255,255,.14);border-radius:4px;color:#fafafa;font-size:14px;font-family:'Manrope',sans-serif;margin-bottom:14px;box-sizing:border-box" style-focus="border-color:#34d399;outline:none" />
-        <input type="text" tabindex="-1" autocomplete="off" value="{{ hpValue }}" onChange="{{ setHp }}" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" />
-        <button onClick="{{ requestMagicLink }}" disabled="{{ requestCannotSubmit }}" style="{{ requestBtnStyle }}">Poslat přihlašovací odkaz</button>
-        <sc-if value="{{ requestError }}" hint-placeholder-val="{{ false }}">
-          <p style="color:#f87171;font-size:12px;font-family:'JetBrains Mono',monospace;margin:12px 0 0">{{ requestError }}</p>
+        <sc-if value="{{ isLinkMode }}" hint-placeholder-val="{{ true }}">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#71717a;letter-spacing:.04em;margin-bottom:16px">// PŘIHLÁŠENÍ KLIENTA</div>
+          <p style="color:#a1a1aa;font-size:13px;line-height:1.6;margin:0 0 18px">Zadejte e-mail, na který jste dostali pozvánku do portálu — pošleme vám přihlašovací odkaz, žádné heslo není potřeba.</p>
+          <input type="email" placeholder="vas@email.cz" value="{{ requestEmail }}" onChange="{{ setRequestEmail }}" style="width:100%;padding:13px 14px;background:#000;border:1px solid rgba(255,255,255,.14);border-radius:4px;color:#fafafa;font-size:14px;font-family:'Manrope',sans-serif;margin-bottom:14px;box-sizing:border-box" style-focus="border-color:#34d399;outline:none" />
+          <input type="text" tabindex="-1" autocomplete="off" value="{{ hpValue }}" onChange="{{ setHp }}" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" />
+          <button onClick="{{ requestMagicLink }}" disabled="{{ requestCannotSubmit }}" style="{{ requestBtnStyle }}">Poslat přihlašovací odkaz</button>
+          <sc-if value="{{ requestError }}" hint-placeholder-val="{{ false }}">
+            <p style="color:#f87171;font-size:12px;font-family:'JetBrains Mono',monospace;margin:12px 0 0">{{ requestError }}</p>
+          </sc-if>
+          <p style="margin:16px 0 0;text-align:center"><a href="#" onClick="{{ onSwitchToPassword }}" style="color:#71717a;font-size:12px;font-family:'JetBrains Mono',monospace">Mám heslo — přihlásit se jím</a></p>
+        </sc-if>
+        <sc-if value="{{ isPasswordMode }}" hint-placeholder-val="{{ false }}">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#71717a;letter-spacing:.04em;margin-bottom:16px">// PŘIHLÁŠENÍ HESLEM</div>
+          <input type="email" placeholder="vas@email.cz" value="{{ loginEmail }}" onChange="{{ onLoginEmailChange }}" style="width:100%;padding:13px 14px;background:#000;border:1px solid rgba(255,255,255,.14);border-radius:4px;color:#fafafa;font-size:14px;font-family:'Manrope',sans-serif;margin-bottom:10px;box-sizing:border-box" />
+          <input type="password" placeholder="Heslo" value="{{ loginPassword }}" onChange="{{ onLoginPasswordChange }}" style="width:100%;padding:13px 14px;background:#000;border:1px solid rgba(255,255,255,.14);border-radius:4px;color:#fafafa;font-size:14px;font-family:'Manrope',sans-serif;margin-bottom:14px;box-sizing:border-box" />
+          <button onClick="{{ loginWithPassword }}" disabled="{{ loginCannotSubmit }}" style="width:100%;padding:13px;background:#34d399;color:#000;border:none;border-radius:4px;font-weight:700;font-size:14px;cursor:pointer">Přihlásit se</button>
+          <sc-if value="{{ loginError }}" hint-placeholder-val="{{ false }}">
+            <p style="color:#f87171;font-size:12px;font-family:'JetBrains Mono',monospace;margin:12px 0 0">{{ loginError }}</p>
+          </sc-if>
+          <p style="margin:16px 0 0;text-align:center"><a href="#" onClick="{{ onSwitchToLink }}" style="color:#71717a;font-size:12px;font-family:'JetBrains Mono',monospace">Nemám heslo — poslat odkaz mailem</a></p>
         </sc-if>
       </sc-if>
 
@@ -93,7 +106,12 @@
         <sc-if value="{{ accountError }}" hint-placeholder-val="{{ false }}">
           <p style="color:#f87171;font-size:12px;font-family:'JetBrains Mono',monospace;margin:10px 0 0">{{ accountError }}</p>
         </sc-if>
-        <p style="color:#52525b;font-size:11px;margin:12px 0 0">Přihlášení do portálu funguje jen přes odkaz e-mailem — heslo tu nemáte.</p>
+      </div>
+      <div style="border:1px solid rgba(255,255,255,.1);border-radius:8px;background:#0a0a0a;padding:20px;margin-top:16px">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399;letter-spacing:.04em;margin-bottom:14px">// HESLO</div>
+        <p style="color:#52525b;font-size:11px;margin:0 0 12px">Nastavte si heslo, ať se příště nemusíte spoléhat na odkaz e-mailem — pak se dá přihlásit i přes "Mám heslo" na přihlašovací obrazovce.</p>
+        <input type="password" placeholder="Nové heslo (min. 8 znaků)" value="{{ newPasswordDraft }}" onChange="{{ onNewPasswordChange }}" style="width:100%;box-sizing:border-box;padding:11px 12px;background:#000;border:1px solid rgba(255,255,255,.14);border-radius:4px;color:#fafafa;font-size:13px;font-family:'Manrope',sans-serif;margin-bottom:12px" />
+        <button onClick="{{ onChangeMyPassword }}" disabled="{{ accountSaveBusy }}" style="padding:10px 20px;background:#34d399;color:#000;border:none;border-radius:4px;font-weight:700;font-size:13px;cursor:pointer">Nastavit heslo</button>
       </div>
     </div>
   </sc-if>
@@ -328,12 +346,17 @@ class Component extends DCLogic {
     session: null,
     authPhase: 'request', // 'request' | 'sent' | 'exchanging'
     requestEmail: '', requestError: '', portalHp: '',
+    // Password login is a fallback for when magic-link email delivery is broken (SMTP outage,
+    // rate limit, ...) — an admin can set a password for a client (see admin.html's "Nastavit
+    // heslo" action) as a way in that doesn't depend on email arriving at all.
+    authMode: 'link', loginEmail: '', loginPassword: '', loginError: '',
     client: null,
     projects: [], milestonesByProject: {}, invoicesByProject: {}, documentsByProject: {}, messagesByProject: {}, teamByProject: {},
     activeProjectId: '',
     messageDrafts: {}, messageBusy: {},
     docNoteDrafts: {}, docStatusBusy: {},
     accountNameDraft: undefined, accountPhoneDraft: undefined, accountSaveBusy: false, accountSaved: false, accountError: '',
+    newPasswordDraft: '',
     showAccountPanel: false,
     // Live data pulled from external tools (see the ?kind=invoices/progress handlers in
     // api/portal-document-url.js) — not the manually entered Supabase invoices/milestones above.
@@ -470,6 +493,42 @@ class Component extends DCLogic {
     // Always move to the "sent" state, whether or not this email is actually a client — the
     // endpoint never reveals that distinction (see portal-request-link.js).
     this.setState({ authPhase: 'sent' });
+  };
+
+  setAuthMode = (mode) => this.setState({ authMode: mode, loginError: '', requestError: '' });
+  setLoginEmail = (e) => this.setState({ loginEmail: e.target.value, loginError: '' });
+  setLoginPassword = (e) => this.setState({ loginPassword: e.target.value, loginError: '' });
+
+  // Same /auth/v1/token?grant_type=password call as admin.html's loginWithPassword — a client can
+  // have a password on their Supabase Auth account (set by staff via "Nastavit heslo") alongside
+  // the usual magic-link/OTP capability; Supabase treats these as independent, not exclusive.
+  loginWithPassword = async () => {
+    const email = this.state.loginEmail.trim();
+    const password = this.state.loginPassword;
+    if (!email || !password) return;
+    try {
+      const res = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`, {
+        method: 'POST',
+        headers: { apikey: SUPABASE_ANON_KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.access_token) {
+        const session = {
+          access_token: data.access_token,
+          refresh_token: data.refresh_token,
+          expires_at: Date.now() + (data.expires_in || 3600) * 1000,
+          email: data.user?.email || email
+        };
+        localStorage.setItem('aerisq_portal_session', JSON.stringify(session));
+        this.setState({ session, loginError: '' });
+        this.loadAll(session);
+      } else {
+        this.setState({ loginError: data.error_description || data.msg || 'Nesprávný e-mail nebo heslo.' });
+      }
+    } catch (e) {
+      this.setState({ loginError: 'Chyba připojení. Zkuste to prosím znovu.' });
+    }
   };
 
   logout = () => {
@@ -644,6 +703,33 @@ class Component extends DCLogic {
     this.setState({ accountSaveBusy: false });
   };
 
+  // Lets a client set/change their own password once logged in (by either method) — same
+  // self-service Supabase Auth call as admin.html's changeMyPassword. Once set, they can use
+  // "Přihlásit heslem" on the login screen instead of waiting on a magic-link email every time.
+  setNewPasswordDraft = (e) => this.setState({ newPasswordDraft: e.target.value, accountSaved: false, accountError: '' });
+
+  changeMyPassword = async () => {
+    if ((this.state.newPasswordDraft || '').length < 8) {
+      this.setState({ accountError: 'Nové heslo musí mít alespoň 8 znaků.' });
+      return;
+    }
+    this.setState({ accountSaveBusy: true, accountError: '' });
+    try {
+      const session = await this.ensureFreshSession();
+      const res = await fetch(`${SUPABASE_URL}/auth/v1/user`, {
+        method: 'PUT',
+        headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${session?.access_token || ''}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password: this.state.newPasswordDraft })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok) this.setState({ newPasswordDraft: '', accountSaved: true });
+      else this.setState({ accountError: data.msg || data.message || 'Změna hesla se nezdařila.' });
+    } catch (e) {
+      this.setState({ accountError: 'Chyba připojení.' });
+    }
+    this.setState({ accountSaveBusy: false });
+  };
+
   openDocument = async (doc) => {
     try {
       const session = await this.ensureFreshSession();
@@ -776,6 +862,13 @@ class Component extends DCLogic {
       hpValue: s.portalHp, setHp: this.setPortalHp,
       backToRequest: this.backToRequest,
 
+      isLinkMode: s.authMode === 'link', isPasswordMode: s.authMode === 'password',
+      onSwitchToPassword: () => this.setAuthMode('password'), onSwitchToLink: () => this.setAuthMode('link'),
+      loginEmail: s.loginEmail, onLoginEmailChange: this.setLoginEmail,
+      loginPassword: s.loginPassword, onLoginPasswordChange: this.setLoginPassword,
+      loginError: s.loginError, loginWithPassword: this.loginWithPassword,
+      loginCannotSubmit: !s.loginEmail.trim() || !s.loginPassword,
+
       clientName: s.client?.name || s.session?.email || '',
       logout: this.logout,
 
@@ -800,7 +893,9 @@ class Component extends DCLogic {
       accountPhoneValue: s.accountPhoneDraft !== undefined ? s.accountPhoneDraft : (s.client?.phone || ''),
       onAccountNameChange: this.setAccountName, onAccountPhoneChange: this.setAccountPhone,
       onSaveMyProfile: this.saveMyProfile, accountSaveBusy: s.accountSaveBusy,
-      accountSaved: s.accountSaved, accountError: s.accountError
+      accountSaved: s.accountSaved, accountError: s.accountError,
+      newPasswordDraft: s.newPasswordDraft, onNewPasswordChange: this.setNewPasswordDraft,
+      onChangeMyPassword: this.changeMyPassword
     };
   }
 }
