@@ -1,4 +1,5 @@
 const { insertRow } = require('./_lib/supabaseAdmin');
+const { checkRateLimit } = require('./_lib/rateLimit');
 
 const EMAIL_RE = /^\S+@\S+\.\S+$/;
 // The CV file itself is uploaded directly from the browser to Supabase Storage (see uploadCvFile
@@ -9,6 +10,10 @@ const EMAIL_RE = /^\S+@\S+\.\S+$/;
 module.exports = async (req, res) => {
   if (req.method !== 'POST') {
     res.status(405).json({ error: 'method_not_allowed' });
+    return;
+  }
+  if (!(await checkRateLimit(req, 'submit-application'))) {
+    res.status(429).json({ error: 'rate_limited' });
     return;
   }
   try {

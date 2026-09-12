@@ -3,26 +3,36 @@
   "proxy": {
     "entrypoint": "proxy.js"
   },
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" },
+        { "key": "Strict-Transport-Security", "value": "max-age=63072000; includeSubDomains" }
+      ]
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/portal-document-url?kind=daily-digest",
+      "schedule": "0 7 * * *"
+    }
+  ],
   "rewrites": [
     {
       "source": "/admin",
       "destination": "/admin.html"
     },
     {
-      "source": "/clients",
+      "source": "/portal/(.*)",
       "destination": "/portal.html"
     },
     {
       "source": "/clients/(.*)",
-      "destination": "/portal.html"
-    },
-    {
-      "source": "/portal",
-      "destination": "/portal.html"
-    },
-    {
-      "source": "/portal/(.*)",
-      "destination": "/portal.html"
+      "destination": "/clients.html"
     },
     {
       "source": "/(.*)",

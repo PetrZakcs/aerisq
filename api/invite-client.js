@@ -1,10 +1,12 @@
 // Turns a CRM-only `clients` row into a client who can actually log into the portal: creates a
 // real Supabase Auth account for their email (no password — portal login is magic-link only),
 // links it back onto the clients row via auth_user_id, then sends the first magic link so they
-// don't have to separately request one. Callable by any authenticated caller, same trust model
-// admin-create-user.js already uses (see SETUP.md for the RLS follow-up that tightens this to
-// role='admin' specifically).
-const { getUserFromToken, adminCreateUser, updateRow, selectRows, sendMagicLink } = require('./_lib/supabaseAdmin');
+// don't have to separately request one. Staff-only (admin/editor, same as staff_full_access_clients'
+// RLS scope) -- this creates real login accounts and emails arbitrary addresses on the caller's
+// behalf, so "any authenticated user" (the old check here) is not a strict enough gate.
+const { adminCreateUser, getUserByEmail, updateRow, selectRows, sendMagicLink } = require('./_lib/supabaseAdmin');
+const { getCallerStaff } = require('./_lib/portalAuth');
+const { logServerError } = require('./_lib/errorLog');
 
 const PORTAL_URL = process.env.PORTAL_URL || 'https://aerisq.tech/clients';
 
@@ -14,10 +16,8 @@ module.exports = async (req, res) => {
     return;
   }
   try {
-    const authHeader = req.headers.authorization || '';
-    const callerToken = authHeader.startsWith('Bearer ') ? authHeader.slice(7) : '';
-    const caller = await getUserFromToken(callerToken);
-    if (!caller || !caller.id) {
+    const caller = await getCallerStaff(req);
+    if (!caller) {
       res.status(401).json({ error: 'not_authenticated' });
       return;
     }
@@ -38,8 +38,21 @@ module.exports = async (req, res) => {
     // Already invited: just resend the magic link instead of trying (and failing) to create a
     // second auth account for the same email.
     if (!client.auth_user_id) {
-      const created = await adminCreateUser({ email: client.email, emailConfirm: true });
-      await updateRow('clients', `id=eq.${encodeURIComponent(clientId)}`, { auth_user_id: created.id });
+      let authUserId;
+      try {
+        const created = await adminCreateUser({ email: client.email, emailConfirm: true });
+        authUserId = created.id;
+      } catch (e) {
+        // The email already has a Supabase Auth account — most commonly a staff member's own
+        // address being (re)used as a test client, or a client invited once before whose
+        // auth_user_id link got lost. Recover by linking to that existing account instead of
+        // failing the whole invite.
+        if (!e.isDuplicateEmail) throw e;
+        const existing = await getUserByEmail(client.email);
+        if (!existing) throw e;
+        authUserId = existing.id;
+      }
+      await updateRow('clients', `id=eq.${encodeURIComponent(clientId)}`, { auth_user_id: authUserId });
     }
 
     const emailSent = await sendMagicLink(client.email, PORTAL_URL);
@@ -53,6 +66,7 @@ module.exports = async (req, res) => {
     res.status(200).json({ ok: true });
   } catch (e) {
     console.error('[invite-client] failed', e);
+    logServerError('invite-client', e);
     res.status(500).json({ error: 'server_error', message: String(e.message || e) });
   }
 };

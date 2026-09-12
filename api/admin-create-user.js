@@ -1,23 +1,22 @@
-const { getUserFromToken, adminCreateUser, insertRow } = require('./_lib/supabaseAdmin');
+const { adminCreateUser, insertRow } = require('./_lib/supabaseAdmin');
+const { getCallerStaff } = require('./_lib/portalAuth');
+const { logServerError } = require('./_lib/errorLog');
 
 // Creates a real Supabase Auth user (so the new team member can actually log in) and mirrors
-// them into team_members. Only callable by a caller who already holds a valid Supabase session —
-// pass the admin's own access_token in the Authorization header (the client already keeps this in
-// state.session.access_token after loginWithPassword()).
-//
-// NOTE: this checks the caller is a *known, authenticated Supabase user*, but does not yet check a
-// `role` column against Supabase itself (team_members isn't gated by real auth today — see SETUP.md
-// for the Supabase RLS policies you should add so only rows where role='admin' can call this).
+// them into team_members. This creates staff accounts (including other admins), so it is
+// admin-only — checked here against team_members.role via getCallerStaff(), not just "is this any
+// valid Supabase session" (which used to be the entire check: ANY authenticated user, including a
+// logged-in *client*, could previously call this directly and grant themselves role:'admin'). This
+// is the same shared check portal-document-url.js and invite-client.js use — one implementation,
+// not three that can quietly drift out of sync with each other.
 module.exports = async (req, res) => {
   if (req.method !== 'POST') {
     res.status(405).json({ error: 'method_not_allowed' });
     return;
   }
   try {
-    const authHeader = req.headers.authorization || '';
-    const callerToken = authHeader.startsWith('Bearer ') ? authHeader.slice(7) : '';
-    const caller = await getUserFromToken(callerToken);
-    if (!caller || !caller.id) {
+    const caller = await getCallerStaff(req, ['admin']);
+    if (!caller) {
       res.status(401).json({ error: 'not_authenticated' });
       return;
     }
@@ -26,7 +25,7 @@ module.exports = async (req, res) => {
     const fullName = String(body.fullName || '').trim();
     const email = String(body.email || '').trim();
     const password = String(body.password || '');
-    const role = ['admin', 'editor', 'viewer'].includes(body.role) ? body.role : 'admin';
+    const role = ['admin', 'editor', 'viewer', 'sales'].includes(body.role) ? body.role : 'admin';
 
     if (!fullName || !/^\S+@\S+\.\S+$/.test(email) || password.length < 8) {
       res.status(400).json({ error: 'invalid_input', message: 'Full name, valid email, and a password of at least 8 characters are required.' });
@@ -44,6 +43,7 @@ module.exports = async (req, res) => {
     res.status(200).json({ ok: true, id: created.id });
   } catch (e) {
     console.error('[admin-create-user] failed', e);
+    logServerError('admin-create-user', e);
     res.status(500).json({ error: 'server_error', message: String(e.message || e) });
   }
 };
