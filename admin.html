@@ -421,6 +421,12 @@
                     <label style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#52525b;white-space:nowrap">Spolupráce od</label>
                     <input type="date" value="{{ client.startDateDraft }}" onChange="{{ client.onStartDateChange }}" style="{{ smallSelectStyle }}" />
                   </div>
+                  <label style="display:block;font-family:'JetBrains Mono',monospace;font-size:10px;color:#52525b;letter-spacing:.04em;margin-bottom:8px">WHITE-LABEL PORTÁL (co uvidí klient místo/vedle AerisQ zeleně)</label>
+                  <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px;flex-wrap:wrap">
+                    <input type="color" value="{{ client.brandColorDraft }}" onChange="{{ client.onBrandColorChange }}" style="width:44px;height:38px;padding:2px;background:#000;border:1px solid rgba(255,255,255,.14);border-radius:4px;cursor:pointer" />
+                    <input placeholder="Logo URL (https://…)" value="{{ client.logoUrlDraft }}" onChange="{{ client.onLogoUrlChange }}" style="{{ inputStyle }};flex:1;min-width:200px" />
+                    <button onClick="{{ client.onSaveBranding }}" style="background:transparent;border:1px solid rgba(255,255,255,.14);color:#71717a;border-radius:4px;padding:8px 14px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer">Uložit</button>
+                  </div>
                   <label style="display:block;font-family:'JetBrains Mono',monospace;font-size:10px;color:#52525b;letter-spacing:.04em;margin-bottom:8px">HISTORIE A POZNÁMKY</label>
                   <div style="display:flex;gap:8px">
                     <textarea value="{{ client.notesDraft }}" onChange="{{ client.onNotesChange }}" placeholder="Co se s klientem dělo, dohody, kontext pro kolegy…" rows="4" style="{{ inputStyle }};width:100%;resize:vertical"></textarea>
@@ -523,6 +529,7 @@
                       <textarea placeholder="Shrnutí týdne (uvidí klient)…" value="{{ project.newWeekSummary }}" onChange="{{ project.onWeekSummaryChange }}" rows="2" style="{{ inputStyle }};width:100%;box-sizing:border-box;resize:vertical;margin-bottom:8px"></textarea>
                       <textarea placeholder="Co je na klientovi tento týden (uvidí klient)…" value="{{ project.newWeekClientTodo }}" onChange="{{ project.onWeekClientTodoChange }}" rows="2" style="{{ inputStyle }};width:100%;box-sizing:border-box;resize:vertical;margin-bottom:8px"></textarea>
                       <textarea placeholder="Co je na nás tento týden (jen interní, klient neuvidí)…" value="{{ project.newWeekInternalTodo }}" onChange="{{ project.onWeekInternalTodoChange }}" rows="2" style="{{ inputStyle }};width:100%;box-sizing:border-box;resize:vertical;margin-bottom:8px"></textarea>
+                      <input placeholder="Loom video odkaz (nepovinné, uvidí klient)…" value="{{ project.newWeekLoomUrl }}" onChange="{{ project.onWeekLoomUrlChange }}" style="{{ inputStyle }};width:100%;box-sizing:border-box;margin-bottom:8px" />
                       <button onClick="{{ project.onAddWeeklyUpdate }}" disabled="{{ project.addWeeklyUpdateCannotSubmit }}" style="{{ primaryBtnStyle }}">+ Přidat týdenní update</button>
                     </div>
 
@@ -2080,6 +2087,22 @@ class Component extends DCLogic {
     await this.mutate('PATCH', `/rest/v1/clients?id=eq.${clientId}`, { fakturoid_subject_id: raw ? Number(raw) : null });
   };
 
+  // White-label: only non-semantic "brand accent" spots in the portal (buttons, active tab, the
+  // wordmark's own dot) read brand_color — status colors (approve/pending/error) stay AerisQ's own
+  // palette on purpose, see the comment in clients.html's loadAll. Same optimistic-then-save
+  // pattern as the Fakturoid ID above.
+  setClientBrandColor = (clientId, value) => {
+    this.setState(s => ({ clients: s.clients.map(c => c.id === clientId ? { ...c, brand_color: value } : c) }));
+  };
+  setClientLogoUrl = (clientId, value) => {
+    this.setState(s => ({ clients: s.clients.map(c => c.id === clientId ? { ...c, logo_url: value } : c) }));
+  };
+  saveClientBranding = async (clientId) => {
+    const c = this.state.clients.find(x => x.id === clientId);
+    if (!c) return;
+    await this.mutate('PATCH', `/rest/v1/clients?id=eq.${clientId}`, { brand_color: c.brand_color || null, logo_url: (c.logo_url || '').trim() || null });
+  };
+
   // Creates (or, if already invited, just resends a link for) the client's portal login via
   // /api/invite-client — see that file for why this can't be a direct Supabase call (needs the
   // service_role key to create an Auth user).
@@ -2194,7 +2217,7 @@ class Component extends DCLogic {
   };
 
   getDraft(projectId) {
-    return this.state.projectDrafts[projectId] || { milestoneTitle: '', milestoneDate: '', invoiceAmount: '', invoiceStatus: 'draft', invoiceDueDate: '', messageText: '', teamMemberName: '', teamMemberRole: '', teamMemberFile: null, weekStart: '', weekSummary: '', weekClientTodo: '', weekInternalTodo: '', reportTitle: '' };
+    return this.state.projectDrafts[projectId] || { milestoneTitle: '', milestoneDate: '', invoiceAmount: '', invoiceStatus: 'draft', invoiceDueDate: '', messageText: '', teamMemberName: '', teamMemberRole: '', teamMemberFile: null, weekStart: '', weekSummary: '', weekClientTodo: '', weekInternalTodo: '', weekLoomUrl: '', reportTitle: '' };
   }
   setDraft(projectId, patch) {
     this.setState(s => ({ projectDrafts: { ...s.projectDrafts, [projectId]: { ...this.getDraft(projectId), ...patch } } }));
@@ -2336,12 +2359,15 @@ class Component extends DCLogic {
   createWeeklyUpdate = async (projectId) => {
     const draft = this.getDraft(projectId);
     if (!draft.weekStart || !draft.weekSummary.trim()) return;
+    // Normalized once here (not in clients.html) so the client side just points an <iframe> at
+    // whatever's stored, no matter which of the two URL shapes was pasted.
+    const loomUrl = draft.weekLoomUrl.trim().replace('loom.com/share/', 'loom.com/embed/') || null;
     const ok = await this.mutate('POST', '/rest/v1/weekly_updates', {
       project_id: projectId, week_start: draft.weekStart, summary: draft.weekSummary.trim(),
       client_todo: draft.weekClientTodo.trim() || null, internal_todo: draft.weekInternalTodo.trim() || null,
-      created_by: this.state.myTeamMemberId
+      loom_video_url: loomUrl, created_by: this.state.myTeamMemberId
     });
-    if (ok) { this.setDraft(projectId, { weekStart: '', weekSummary: '', weekClientTodo: '', weekInternalTodo: '' }); this.notifyClient(projectId, 'weekly_update'); this.logAudit('add_weekly_update', 'weekly_updates', null, { projectId, weekStart: draft.weekStart }); }
+    if (ok) { this.setDraft(projectId, { weekStart: '', weekSummary: '', weekClientTodo: '', weekInternalTodo: '', weekLoomUrl: '' }); this.notifyClient(projectId, 'weekly_update'); this.logAudit('add_weekly_update', 'weekly_updates', null, { projectId, weekStart: draft.weekStart }); }
     this.loadAll(this.state.session);
   };
 
@@ -2541,6 +2567,11 @@ class Component extends DCLogic {
         fakturoidSubjectIdDraft: c.fakturoid_subject_id ?? '',
         onFakturoidIdChange: (e) => this.setClientFakturoidId(c.id, e.target.value),
         onSaveFakturoidId: () => this.saveClientFakturoidId(c.id),
+        brandColorDraft: c.brand_color || '#34d399',
+        onBrandColorChange: (e) => this.setClientBrandColor(c.id, e.target.value),
+        logoUrlDraft: c.logo_url || '',
+        onLogoUrlChange: (e) => this.setClientLogoUrl(c.id, e.target.value),
+        onSaveBranding: () => this.saveClientBranding(c.id),
         assignedToDraft: c.assigned_to || '',
         onAssignedToChange: (e) => this.updateClientAssignment(c.id, e.target.value),
         salesRepOptions: salesRepSelectOptions,
@@ -2593,10 +2624,12 @@ class Component extends DCLogic {
         reportError: s.reportErrorByProject[p.id] || '',
         newWeekStart: draft.weekStart, newWeekSummary: draft.weekSummary,
         newWeekClientTodo: draft.weekClientTodo, newWeekInternalTodo: draft.weekInternalTodo,
+        newWeekLoomUrl: draft.weekLoomUrl,
         onWeekStartChange: (e) => this.setDraft(p.id, { weekStart: e.target.value }),
         onWeekSummaryChange: (e) => this.setDraft(p.id, { weekSummary: e.target.value }),
         onWeekClientTodoChange: (e) => this.setDraft(p.id, { weekClientTodo: e.target.value }),
         onWeekInternalTodoChange: (e) => this.setDraft(p.id, { weekInternalTodo: e.target.value }),
+        onWeekLoomUrlChange: (e) => this.setDraft(p.id, { weekLoomUrl: e.target.value }),
         onAddWeeklyUpdate: () => this.createWeeklyUpdate(p.id),
         addWeeklyUpdateCannotSubmit: !draft.weekStart || !draft.weekSummary.trim(),
         milestones: (s.milestonesByProject[p.id] || []).map(m => ({ ...m, onDelete: () => this.deleteMilestone(m.id) })),

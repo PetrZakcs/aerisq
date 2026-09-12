@@ -7,8 +7,9 @@
 // GET  ?kind=invoices [&clientId=<id>]  -> { invoices }  live Fakturoid data
 // GET  ?kind=progress&projectId=<id>    -> { items }     live Trello data (see api/_lib/trello.js)
 // GET  ?kind=weekly-update&projectId=<id> -> { update }   latest weekly update, client-only, and
-//                                                          deliberately only 3 columns (week_start/
-//                                                          summary/client_todo) -- internal_todo is
+//                                                          deliberately only the client-visible
+//                                                          columns (week_start/summary/client_todo/
+//                                                          loom_video_url) -- internal_todo is
 //                                                          staff-only and never leaves this
 //                                                          handler, since Postgres RLS can't hide
 //                                                          individual columns the way it hides rows
@@ -471,7 +472,7 @@ async function handleCreateReport(req, res) {
 // Client-only (staff reads weekly_updates directly via Supabase REST -- their RLS policy already
 // grants full access, see SETUP.md). This is deliberately the ONLY path a client ever sees this
 // table through: there is no client_read_own_weekly_updates RLS policy at all, so a client's own
-// token can never pull internal_todo out via a raw REST call, only the 3 columns selected below.
+// token can never pull internal_todo out via a raw REST call, only the columns selected below.
 async function handleWeeklyUpdate(req, res) {
   const projectId = String((req.query || {}).projectId || '');
   if (!projectId) {
@@ -484,7 +485,7 @@ async function handleWeeklyUpdate(req, res) {
     res.status(200).json({ update: null });
     return;
   }
-  const rows = await selectRows('weekly_updates', `project_id=eq.${encodeURIComponent(projectId)}&select=week_start,summary,client_todo&order=week_start.desc&limit=1`);
+  const rows = await selectRows('weekly_updates', `project_id=eq.${encodeURIComponent(projectId)}&select=week_start,summary,client_todo,loom_video_url&order=week_start.desc&limit=1`);
   res.status(200).json({ update: rows[0] || null });
 }
 

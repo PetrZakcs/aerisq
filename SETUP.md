@@ -1,5 +1,27 @@
 # Setup checklist — po dnešních změnách
 
+## 🆕 12. 9. 2026 (8) — White-label portál, Loom video v týdenním update, Live Project Pulse
+
+- **White-label** — v adminu u vybraného klienta ("Mozek" sekce) jde nastavit barvu a URL loga.
+  Klient pak v portálu vidí svoje barvy na tlačítkách/aktivní záložce a logo vedle "AerisQ" v
+  hlavičce. Záměrně **ne** na stavových barvách (schváleno/čeká/faktura po splatnosti, tečky
+  časové osy) — ty zůstávají AerisQ zelená/žlutá/červená, ať nesou svůj význam bez ohledu na barvu
+  klienta.
+- **Loom video** — nepovinné pole u týdenního update, klient ho uvidí jako vložené video přímo v
+  kartě "Tento týden".
+- **Live Project Pulse** — malý pulzující widget vpravo nahoře u projektu, ukazuje další
+  nadcházející milník. Záměrně nepíšu vymyšlené "vše běží podle plánu" — jen reálná data, co už
+  sledujeme.
+
+### Supabase SQL Editor — spustit jednorázově
+
+alter table clients add column if not exists brand_color text;
+alter table clients add column if not exists logo_url text;
+alter table weekly_updates add column if not exists loom_video_url text;
+
+Žádné nové RLS politiky nejsou potřeba — všechny tři sloupce spadají pod existující `select *`
+politiky (klient i staff je uvidí tam, kde už dnes vidí zbytek řádku).
+
 ## 🆕 12. 9. 2026 (7) — sjednocená kontrola oprávnění + dva ověřovací skripty (bez SQL)
 
 Reakce na externí code review: nejakčnější dva body byly duplicitní bezpečnostní kontrola napříč

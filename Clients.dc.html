@@ -28,7 +28,7 @@
         <span style="display:flex;align-items:center;gap:4px">
           <span style="width:6px;height:6px;border-radius:50%;background:#52525b"></span>
           <span style="width:14px;height:1px;background:#52525b"></span>
-          <span style="width:9px;height:9px;border-radius:50%;background:#34d399"></span>
+          <span style="width:9px;height:9px;border-radius:50%;background:var(--brand-accent,#34d399)"></span>
           <span style="width:14px;height:1px;background:#52525b"></span>
           <span style="width:6px;height:6px;border-radius:50%;background:#52525b"></span>
         </span>
@@ -51,7 +51,7 @@
           <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#71717a;letter-spacing:.04em;margin-bottom:16px">// PŘIHLÁŠENÍ HESLEM</div>
           <input type="email" placeholder="vas@email.cz" value="{{ loginEmail }}" onChange="{{ onLoginEmailChange }}" style="width:100%;padding:13px 14px;background:#000;border:1px solid rgba(255,255,255,.14);border-radius:4px;color:#fafafa;font-size:14px;font-family:'Manrope',sans-serif;margin-bottom:10px;box-sizing:border-box" />
           <input type="password" placeholder="Heslo" value="{{ loginPassword }}" onChange="{{ onLoginPasswordChange }}" style="width:100%;padding:13px 14px;background:#000;border:1px solid rgba(255,255,255,.14);border-radius:4px;color:#fafafa;font-size:14px;font-family:'Manrope',sans-serif;margin-bottom:14px;box-sizing:border-box" />
-          <button onClick="{{ loginWithPassword }}" disabled="{{ loginCannotSubmit }}" style="width:100%;padding:13px;background:#34d399;color:#000;border:none;border-radius:4px;font-weight:700;font-size:14px;cursor:pointer">Přihlásit se</button>
+          <button onClick="{{ loginWithPassword }}" disabled="{{ loginCannotSubmit }}" style="width:100%;padding:13px;background:var(--brand-accent,#34d399);color:#000;border:none;border-radius:4px;font-weight:700;font-size:14px;cursor:pointer">Přihlásit se</button>
           <sc-if value="{{ loginError }}" hint-placeholder-val="{{ false }}">
             <p style="color:#f87171;font-size:12px;font-family:'JetBrains Mono',monospace;margin:12px 0 0">{{ loginError }}</p>
           </sc-if>
@@ -78,11 +78,15 @@
       <span style="display:flex;align-items:center;gap:4px">
         <span style="width:6px;height:6px;border-radius:50%;background:#52525b"></span>
         <span style="width:14px;height:1px;background:#52525b"></span>
-        <span style="width:9px;height:9px;border-radius:50%;background:#34d399"></span>
+        <span style="width:9px;height:9px;border-radius:50%;background:var(--brand-accent,#34d399)"></span>
         <span style="width:14px;height:1px;background:#52525b"></span>
         <span style="width:6px;height:6px;border-radius:50%;background:#52525b"></span>
       </span>
-      <span style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:16px;letter-spacing:-.02em">Aeris<span style="color:#34d399">Q</span> <span style="color:#71717a;font-weight:500">/ portal</span></span>
+      <span style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:16px;letter-spacing:-.02em">Aeris<span style="color:var(--brand-accent,#34d399)">Q</span> <span style="color:#71717a;font-weight:500">/ portal</span></span>
+      <sc-if value="{{ hasClientLogo }}" hint-placeholder-val="{{ false }}">
+        <span style="color:#3f3f46;font-size:14px">×</span>
+        <img src="{{ clientLogoUrl }}" style="height:20px;max-width:120px;object-fit:contain" />
+      </sc-if>
     </div>
     <div style="display:flex;align-items:center;gap:16px">
       <span style="color:#71717a;font-size:12px;font-family:'JetBrains Mono',monospace">{{ clientName }}</span>
@@ -99,7 +103,7 @@
           <input placeholder="Jméno" value="{{ accountNameValue }}" onChange="{{ onAccountNameChange }}" style="padding:11px 12px;background:#000;border:1px solid rgba(255,255,255,.14);border-radius:4px;color:#fafafa;font-size:13px;font-family:'Manrope',sans-serif" />
           <input placeholder="Telefon (nepovinné)" value="{{ accountPhoneValue }}" onChange="{{ onAccountPhoneChange }}" style="padding:11px 12px;background:#000;border:1px solid rgba(255,255,255,.14);border-radius:4px;color:#fafafa;font-size:13px;font-family:'Manrope',sans-serif" />
         </div>
-        <button onClick="{{ onSaveMyProfile }}" disabled="{{ accountSaveBusy }}" style="padding:10px 20px;background:#34d399;color:#000;border:none;border-radius:4px;font-weight:700;font-size:13px;cursor:pointer">Uložit</button>
+        <button onClick="{{ onSaveMyProfile }}" disabled="{{ accountSaveBusy }}" style="padding:10px 20px;background:var(--brand-accent,#34d399);color:#000;border:none;border-radius:4px;font-weight:700;font-size:13px;cursor:pointer">Uložit</button>
         <sc-if value="{{ accountSaved }}" hint-placeholder-val="{{ false }}">
           <p style="color:#34d399;font-size:12px;font-family:'JetBrains Mono',monospace;margin:10px 0 0">✓ Uloženo.</p>
         </sc-if>
@@ -111,7 +115,7 @@
         <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399;letter-spacing:.04em;margin-bottom:14px">// HESLO</div>
         <p style="color:#52525b;font-size:11px;margin:0 0 12px">Nastavte si heslo, ať se příště nemusíte spoléhat na odkaz e-mailem — pak se dá přihlásit i přes "Mám heslo" na přihlašovací obrazovce.</p>
         <input type="password" placeholder="Nové heslo (min. 8 znaků)" value="{{ newPasswordDraft }}" onChange="{{ onNewPasswordChange }}" style="width:100%;box-sizing:border-box;padding:11px 12px;background:#000;border:1px solid rgba(255,255,255,.14);border-radius:4px;color:#fafafa;font-size:13px;font-family:'Manrope',sans-serif;margin-bottom:12px" />
-        <button onClick="{{ onChangeMyPassword }}" disabled="{{ accountSaveBusy }}" style="padding:10px 20px;background:#34d399;color:#000;border:none;border-radius:4px;font-weight:700;font-size:13px;cursor:pointer">Nastavit heslo</button>
+        <button onClick="{{ onChangeMyPassword }}" disabled="{{ accountSaveBusy }}" style="padding:10px 20px;background:var(--brand-accent,#34d399);color:#000;border:none;border-radius:4px;font-weight:700;font-size:13px;cursor:pointer">Nastavit heslo</button>
       </div>
     </div>
   </sc-if>
@@ -135,7 +139,7 @@
             </sc-for>
           </div>
         </sc-if>
-        <button onClick="{{ onDismissWelcome }}" style="padding:12px 28px;background:#34d399;color:#000;border:none;border-radius:4px;font-weight:700;font-size:14px;cursor:pointer">Pokračovat do projektu</button>
+        <button onClick="{{ onDismissWelcome }}" style="padding:12px 28px;background:var(--brand-accent,#34d399);color:#000;border:none;border-radius:4px;font-weight:700;font-size:14px;cursor:pointer">Pokračovat do projektu</button>
       </div>
     </sc-if>
 
@@ -155,9 +159,19 @@
 
     <sc-if value="{{ hasActiveProject }}" hint-placeholder-val="{{ false }}">
       <div style="margin-bottom:28px">
-        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px">
-          <h1 style="font-size:22px;margin:0">{{ activeProject.name }}</h1>
-          <span style="{{ activeProject.phaseBadgeStyle }}">{{ activeProject.phaseLabel }}</span>
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:6px">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+            <h1 style="font-size:22px;margin:0">{{ activeProject.name }}</h1>
+            <span style="{{ activeProject.phaseBadgeStyle }}">{{ activeProject.phaseLabel }}</span>
+          </div>
+          <!-- "Live Project Pulse" — a small always-on widget so a client can glance at the top of
+               their project instead of pinging the team with "how's it going?" every few days.
+               Honest, not marketing fluff: it surfaces the real next milestone we already track,
+               not a fabricated "everything's fine" status we can't actually back with data. -->
+          <div style="display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:6px 14px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#a1a1aa;white-space:nowrap">
+            <span style="width:7px;height:7px;border-radius:50%;background:var(--brand-accent,#34d399);animation:pulseDot 1.6s ease-in-out infinite;flex-shrink:0"></span>
+            {{ activeProject.pulseText }}
+          </div>
         </div>
         <sc-if value="{{ activeProject.hasTargetDate }}" hint-placeholder-val="{{ false }}">
           <div style="color:#71717a;font-size:12px;font-family:'JetBrains Mono',monospace">Cílový termín: {{ activeProject.target_date }}</div>
@@ -169,7 +183,7 @@
           <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399;letter-spacing:.04em;margin-bottom:10px">NABÍDKA</div>
           <p style="color:#d4d4d8;font-size:14px;line-height:1.7;margin:0 0 14px;white-space:pre-wrap">{{ activeProject.offer_summary }}</p>
           <sc-if value="{{ activeProject.hasOfferDoc }}" hint-placeholder-val="{{ false }}">
-            <button onClick="{{ activeProject.onOpenOfferDoc }}" style="background:#34d399;color:#000;border:none;border-radius:4px;padding:10px 18px;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;cursor:pointer">Otevřít nabídku →</button>
+            <button onClick="{{ activeProject.onOpenOfferDoc }}" style="background:var(--brand-accent,#34d399);color:#000;border:none;border-radius:4px;padding:10px 18px;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;cursor:pointer">Otevřít nabídku →</button>
           </sc-if>
         </div>
       </sc-if>
@@ -211,7 +225,12 @@
           <sc-if value="{{ activeProject.weeklyUpdate.client_todo }}" hint-placeholder-val="{{ false }}">
             <p style="color:#a1a1aa;font-size:13px;line-height:1.6;margin:0 0 16px"><strong style="color:#fafafa">Na vás:</strong> {{ activeProject.weeklyUpdate.client_todo }}</p>
           </sc-if>
-          <a href="{{ activeProject.calendlyUrl }}" target="_blank" rel="noopener" style="display:inline-block;padding:10px 20px;background:#34d399;color:#000;border-radius:4px;font-weight:700;font-size:13px;text-decoration:none">Domluvit call</a>
+          <sc-if value="{{ activeProject.weeklyUpdate.loom_video_url }}" hint-placeholder-val="{{ false }}">
+            <div style="position:relative;padding-bottom:56.25%;height:0;margin:0 0 16px;border-radius:6px;overflow:hidden;background:#000">
+              <iframe src="{{ activeProject.weeklyUpdate.loom_video_url }}" style="position:absolute;top:0;left:0;width:100%;height:100%;border:none" allowfullscreen></iframe>
+            </div>
+          </sc-if>
+          <a href="{{ activeProject.calendlyUrl }}" target="_blank" rel="noopener" style="display:inline-block;padding:10px 20px;background:var(--brand-accent,#34d399);color:#000;border-radius:4px;font-weight:700;font-size:13px;text-decoration:none">Domluvit call</a>
         </div>
       </sc-if>
 
@@ -585,8 +604,18 @@ class Component extends DCLogic {
     const reportsByProject = {};
     projectReports.forEach(r => { (reportsByProject[r.project_id] = reportsByProject[r.project_id] || []).push(r); });
 
+    const client = clients[0] || null;
+    // White-label touch: only the handful of non-semantic "brand accent" spots (buttons, active
+    // tab, the wordmark's own dot) read this CSS variable — status colors (document review,
+    // invoice paid/unpaid, milestone timeline) stay AerisQ's own palette on purpose, since those
+    // convey state (done/pending/error) and repainting them to an arbitrary client color would
+    // make them harder to read, not more "branded".
+    try {
+      document.documentElement.style.setProperty('--brand-accent', client?.brand_color || '#34d399');
+    } catch (e) {}
+
     this.setState(s => ({
-      client: clients[0] || null,
+      client,
       projects, milestonesByProject, invoicesByProject, documentsByProject, messagesByProject, teamByProject, reportsByProject,
       activeProjectId: projects.find(p => p.id === s.activeProjectId) ? s.activeProjectId : (projects[0]?.id || '')
     }));
@@ -761,7 +790,7 @@ class Component extends DCLogic {
   renderVals() {
     const s = this.state;
 
-    const projectTabStyle = (active) => `padding:9px 16px;white-space:nowrap;background:${active ? 'rgba(52,211,153,.1)' : 'transparent'};border:1px solid ${active ? 'rgba(52,211,153,.35)' : 'rgba(255,255,255,.1)'};color:${active ? '#34d399' : '#a1a1aa'};border-radius:20px;font-family:'JetBrains Mono',monospace;font-size:12px;cursor:pointer`;
+    const projectTabStyle = (active) => `padding:9px 16px;white-space:nowrap;background:${active ? 'rgba(52,211,153,.1)' : 'transparent'};border:1px solid ${active ? 'rgba(52,211,153,.35)' : 'rgba(255,255,255,.1)'};color:${active ? 'var(--brand-accent,#34d399)' : '#a1a1aa'};border-radius:20px;font-family:'JetBrains Mono',monospace;font-size:12px;cursor:pointer`;
     const projectTabs = s.projects.map(p => ({
       label: p.name,
       style: projectTabStyle(p.id === s.activeProjectId),
@@ -790,6 +819,12 @@ class Component extends DCLogic {
           isLast: idx === arr.length - 1
         };
       });
+      // milestones is already sorted due_date ascending (see fetchTable's &order= above), so the
+      // first non-done one is the next thing coming up.
+      const nextMilestone = milestones.find(m => m.status !== 'done');
+      const pulseText = nextMilestone
+        ? `Další milník: ${nextMilestone.title}${nextMilestone.due_date ? ' · ' + nextMilestone.due_date : ''}`
+        : (milestones.length > 0 ? 'Všechny milníky splněny' : 'Zatím žádné milníky');
       const weeklyUpdate = s.weeklyUpdateByProject[active.id] || null;
       const invoices = (s.invoicesByProject[active.id] || []).map(inv => ({
         ...inv,
@@ -849,7 +884,7 @@ class Component extends DCLogic {
         liveInvoices, hasLiveInvoices: liveInvoices.length > 0,
         liveProgress, hasLiveProgress: liveProgress.length > 0,
         milestones, hasNoMilestones: milestones.length === 0,
-        weeklyUpdate, hasWeeklyUpdate: !!weeklyUpdate, calendlyUrl: CALENDLY_URL,
+        weeklyUpdate, hasWeeklyUpdate: !!weeklyUpdate, calendlyUrl: CALENDLY_URL, pulseText,
         invoices, hasNoInvoices: invoices.length === 0,
         documents, hasNoDocuments: documents.length === 0,
         messages, hasNoMessages: messages.length === 0,
@@ -857,7 +892,7 @@ class Component extends DCLogic {
         onDraftChange: (e) => this.setMessageDraft(active.id, e.target.value),
         onSend: () => this.sendMessage(active.id),
         sendCannotSubmit: !draftMessage.trim() || busy,
-        sendBtnStyle: `padding:0 20px;background:#34d399;color:#000;border:none;border-radius:4px;font-weight:700;font-size:13px;cursor:pointer;opacity:${draftMessage.trim() && !busy ? 1 : .4}`
+        sendBtnStyle: `padding:0 20px;background:var(--brand-accent,#34d399);color:#000;border:none;border-radius:4px;font-weight:700;font-size:13px;cursor:pointer;opacity:${draftMessage.trim() && !busy ? 1 : .4}`
       };
     }
 
@@ -875,7 +910,7 @@ class Component extends DCLogic {
       requestEmail: s.requestEmail, setRequestEmail: this.setRequestEmail,
       requestError: s.requestError,
       requestCannotSubmit: !s.requestEmail.trim(),
-      requestBtnStyle: `width:100%;padding:13px;background:#34d399;color:#000;border:none;border-radius:4px;font-weight:700;font-size:14px;cursor:pointer;opacity:${s.requestEmail.trim() ? 1 : .4}`,
+      requestBtnStyle: `width:100%;padding:13px;background:var(--brand-accent,#34d399);color:#000;border:none;border-radius:4px;font-weight:700;font-size:14px;cursor:pointer;opacity:${s.requestEmail.trim() ? 1 : .4}`,
       hpValue: s.portalHp, setHp: this.setPortalHp,
       backToRequest: this.backToRequest,
 
@@ -887,6 +922,7 @@ class Component extends DCLogic {
       loginCannotSubmit: !s.loginEmail.trim() || !s.loginPassword,
 
       clientName: s.client?.name || s.session?.email || '',
+      hasClientLogo: !!s.client?.logo_url, clientLogoUrl: s.client?.logo_url || '',
       logout: this.logout,
 
       // First-run welcome screen — shown once (per browser) right after login, before the project
