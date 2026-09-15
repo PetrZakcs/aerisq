@@ -2369,6 +2369,7 @@ body{animation:pageFadeIn .35s ease both}
 <footer style="max-width:1280px;margin:0 auto;padding:32px clamp(20px,4vw,48px);border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;text-align:center">
   <div style="display:flex;flex-direction:column;gap:2px">
     <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#71717a">AerisQ © 2026</span>
+    <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#52525b">{{ t.footerEuBadge }}</span>
     <a href="mailto:petr@aerisq.tech" style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#52525b;text-decoration:none" style-hover="color:#fafafa">petr@aerisq.tech</a>
   </div>
   <div style="display:flex;align-items:center;gap:22px;flex-wrap:wrap">
@@ -2507,7 +2508,7 @@ const DICT = {
   en: {
     navSectors: 'Sectors', navSectorsAll: 'All sectors', navOffering: 'Offering', navOfferingAll: 'Full offering', navCaseStudies: 'Case Studies', navBlog: 'Blog', navCareers: 'Careers', navAudit: 'Initiate Audit →',
     bookCallBtn: 'Book a call →',
-    footerHome: 'Home', footerTagline: "We don't abandon what we deploy.",
+    footerHome: 'Home', footerTagline: "We don't abandon what we deploy.", footerEuBadge: 'Engineered in Prague, European Union 🇪🇺',
     heroTitle: 'Cut 40+ hours of manual overhead per person. Scale operations with zero headcount bloat.',
     heroSub: "No generic chatbot templates. We eliminate repetitive copy-paste workflows and replace them with enterprise-grade autonomous AI agents. Zero data entry errors in CRM & ERP, 10x faster turnaround, and guaranteed ROI.",
     heroSub2: "Or: we engineer your startup's MVP on the same high-scale Silicon Valley tech stack.",
@@ -2560,12 +2561,10 @@ const DICT = {
     ],
     slaEyebrow: '// TECHNICAL GUARANTEES', slaTitle: 'SLA & security checklist.',
     gdprTitle: 'GDPR & DATA PRIVACY', gdprDesc: 'None of your company data is ever used to train public models. Everything runs in an isolated environment or on-premise.',
-    hallucTitle: 'ZERO HALLUCINATIONS', hallucDesc: 'Our RAG architecture strictly grounds AI responses in verified data from your internal documents.',
+    hallucTitle: 'GROUNDED AI RESPONSES', hallucDesc: 'Our RAG architecture strictly grounds AI responses in verified data from your internal documents.',
     speedTitle: 'DELIVERY SPEED', speedDesc: 'We deliver the first working prototype (PoC) within 14 days of kickoff.',
     commitTitle: 'SLA AFTER LAUNCH', commitDesc: "Once deployed, the system runs under continuous automated monitoring and an agreed SLA — not unsupervised until you happen to report a problem.",
     processClosing: "The engagement doesn't end on a date — it ends when your team can actually run it. Even then we stay available for changes and consultations, as the team that built the system, not a ticket queue.",
-    testimonialQuote: "AerisQ refined the AI-agent pipeline at the core of our product — the one that helps our clients find and get in front of their ideal customers. More reliable, production-grade, and a lot less babysitting.",
-    testimonialCaseIn: 'CASE STUDY IN',
     auditEyebrow: '// SYSTEM AUDIT', auditTitle: 'Initiate your infrastructure audit', auditScarcity: '◆ Only 3 audit slots open this quarter',
     stepLabel: 'STEP', step1Title: 'Select Infrastructure Focus', step2Title: 'Target Budget / Scope',
     qualifyStepTitle: "A Few Quick Questions", qualifyStepSub: 'Pick whatever fits best — this is what actually shapes the audit.',
@@ -2674,7 +2673,7 @@ const DICT = {
   cs: {
     navSectors: 'Odvětví', navSectorsAll: 'Všechny obory', navOffering: 'Nabídka', navOfferingAll: 'Celá nabídka', navCaseStudies: 'Případové studie', navBlog: 'Blog', navCareers: 'Kariéra', navAudit: 'Zahájit audit →',
     bookCallBtn: 'Rezervovat hovor →',
-    footerHome: 'Domů', footerTagline: 'Neopouštíme, co nasadíme.',
+    footerHome: 'Domů', footerTagline: 'Neopouštíme, co nasadíme.', footerEuBadge: 'Vyvíjeno v Praze, Evropská unie 🇪🇺',
     clientPortal: 'Klientský portál',
     clientPortalAlert: 'Klientský portál pro sledování projektů a milníků připravujeme.',
     sectorLockedBadge: 'PŘIPRAVUJEME', sectorLockedBrowse: 'Co už máme hotové →',
@@ -2779,12 +2778,10 @@ const DICT = {
     ],
     slaEyebrow: '// TECHNICKÉ ZÁRUKY', slaTitle: 'SLA a bezpečnostní checklist.',
     gdprTitle: 'GDPR A OCHRANA DAT', gdprDesc: 'Žádná vaše firemní data nejsou nikdy použita k trénování veřejných modelů. Vše běží v izolovaném prostředí nebo on-premise.',
-    hallucTitle: 'NULOVÉ HALUCINACE', hallucDesc: 'Naše RAG architektura striktně omezuje odpovědi AI na ověřená data z vašich interních dokumentů.',
+    hallucTitle: 'ODPOVĚDI VÁZANÉ NA DATA', hallucDesc: 'Naše RAG architektura striktně omezuje odpovědi AI na ověřená data z vašich interních dokumentů.',
     speedTitle: 'RYCHLOST DODÁNÍ', speedDesc: 'První funkční prototyp (PoC) dodáváme do 14 dnů od zahájení.',
     commitTitle: 'SLA PO SPUŠTĚNÍ', commitDesc: 'Nasazený systém běží pod nepřetržitým automatizovaným monitoringem a dohodnutým SLA — ne bez dohledu, dokud sami nenahlásíte problém.',
     processClosing: 'Konec spolupráce neurčuje kalendář, ale to, jestli to váš tým reálně provozuje sám. I pak zůstáváme dostupní pro úpravy a konzultace — jako tým, který systém postavil, ne jako podpora do e-mailu.',
-    testimonialQuote: 'AerisQ vylepšili pipeline AI agentů, na kterých stojí jádro našeho produktu — ten, co pomáhá našim klientům najít a oslovit jejich ideální zákazníky. Spolehlivější, produkčně zralé a mnohem méně hlídání.',
-    testimonialCaseIn: 'PŘÍPADOVÁ STUDIE V',
     stepLabel: 'KROK', step1Title: 'Vyberte oblast zaměření', step2Title: 'Cílový rozpočet / rozsah',
     qualifyStepTitle: 'Pár rychlých otázek', qualifyStepSub: 'Vyberte, co nejlíp sedí — tohle nám ve skutečnosti audit nasměruje.',
     step4Title: 'Kontaktní údaje',
@@ -4138,7 +4135,11 @@ class Component extends DCLogic {
     // jsonb) instead of a free-text note buried in `problem` — mirrors the ROI section's own
     // calculation (see renderVals) so the lead carries the visitor's own numbers, but sortable
     // and filterable in admin instead of a paragraph to parse by hand.
-    const HOURLY_RATE_CZK = 280, HOURLY_RATE_EUR = 11, AUTOMATION_SHARE = 0.35;
+    // HOURLY_RATE_EUR: blended EU/UK back-office labor cost including employer overhead (NI/
+    // pension/benefits, not just take-home pay) -- was previously 11, which undersold the ROI
+    // calculator's own output for anyone outside Czechia (a UK visitor in particular would see an
+    // implausibly small "money saved" figure and discount the tool, not just the number).
+    const HOURLY_RATE_CZK = 280, HOURLY_RATE_EUR = 25, AUTOMATION_SHARE = 0.35;
     const savedHoursMonthly = Math.round(s.employees * s.hoursPerDay * AUTOMATION_SHARE * 4.33);
     const hourlyRate = s.lang === 'cs' ? HOURLY_RATE_CZK : HOURLY_RATE_EUR;
     const savedYearly = Math.round(savedHoursMonthly * 12 * hourlyRate);
@@ -5012,7 +5013,11 @@ class Component extends DCLogic {
       enterprise: t.caseFilterEnterprise
     };
 
-    const HOURLY_RATE_CZK = 280, HOURLY_RATE_EUR = 11, AUTOMATION_SHARE = 0.35;
+    // HOURLY_RATE_EUR: blended EU/UK back-office labor cost including employer overhead (NI/
+    // pension/benefits, not just take-home pay) -- was previously 11, which undersold the ROI
+    // calculator's own output for anyone outside Czechia (a UK visitor in particular would see an
+    // implausibly small "money saved" figure and discount the tool, not just the number).
+    const HOURLY_RATE_CZK = 280, HOURLY_RATE_EUR = 25, AUTOMATION_SHARE = 0.35;
     const savedHoursMonthly = Math.round(s.employees * s.hoursPerDay * AUTOMATION_SHARE * 4.33);
     const hourlyRate = s.lang === 'cs' ? HOURLY_RATE_CZK : HOURLY_RATE_EUR;
     const savedMonthly = Math.round(savedHoursMonthly * hourlyRate);
@@ -5263,7 +5268,7 @@ class Component extends DCLogic {
         HOSP_DEMO[s.lang][s.demoScenario].impactHours,
         s.lang === 'cs'
           ? `${Math.round(HOSP_DEMO[s.lang][s.demoScenario].impactHours * 280).toLocaleString('cs-CZ')} Kč`
-          : `€${Math.round(HOSP_DEMO[s.lang][s.demoScenario].impactHours * 11).toLocaleString('en-US')}`
+          : `€${Math.round(HOSP_DEMO[s.lang][s.demoScenario].impactHours * 25).toLocaleString('en-US')}`
       ) : '',
       resetDemo: this.resetDemo,
       demoCounterVisible: s.demoStatsCount !== null,
@@ -5304,7 +5309,7 @@ class Component extends DCLogic {
         REAL_DEMO[s.lang][s.reDemoScenario].impactHours,
         s.lang === 'cs'
           ? `${Math.round(REAL_DEMO[s.lang][s.reDemoScenario].impactHours * 280).toLocaleString('cs-CZ')} Kč`
-          : `€${Math.round(REAL_DEMO[s.lang][s.reDemoScenario].impactHours * 11).toLocaleString('en-US')}`
+          : `€${Math.round(REAL_DEMO[s.lang][s.reDemoScenario].impactHours * 25).toLocaleString('en-US')}`
       ) : '',
       resetReDemo: this.resetReDemo,
       reDemoCounterVisible: s.reDemoStatsCount !== null,
@@ -5344,7 +5349,7 @@ class Component extends DCLogic {
         MFG_DEMO[s.lang][s.mfgDemoScenario].impactHours,
         s.lang === 'cs'
           ? `${Math.round(MFG_DEMO[s.lang][s.mfgDemoScenario].impactHours * 280).toLocaleString('cs-CZ')} Kč`
-          : `€${Math.round(MFG_DEMO[s.lang][s.mfgDemoScenario].impactHours * 11).toLocaleString('en-US')}`
+          : `€${Math.round(MFG_DEMO[s.lang][s.mfgDemoScenario].impactHours * 25).toLocaleString('en-US')}`
       ) : '',
       mfgDemoShowKeycard: s.mfgDemoRevealStage >= 4,
       mfgDemoBizNameForCard: s.mfgDemoBizName.trim() || (s.lang === 'cs' ? 'Váš podnik' : 'Your Business'),
