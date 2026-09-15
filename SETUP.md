@@ -1,5 +1,18 @@
 # Setup checklist — po dnešních změnách
 
+## 🆕 15. 9. 2026 — GBP v ROI kalkulačce + oprava měny u leadů v adminu
+
+Vedlejší nález při přidávání GBP: admin panel zobrazoval `roi_saved_yearly` u leadů VŽDY jako
+"Kč/rok", i když číslo bylo ve skutečnosti v EUR (u anglicky mluvících návštěvníků) — oprava přidává
+sloupec `roi_currency`, co si formulář sám pošle, a admin ho teď zobrazuje se správným symbolem
+(Kč/€/£). ROI kalkulačka na webu má nově u anglické verze přepínač EUR/GBP (libra použita
+konzervativní odhad £22/h back-office nákladů vč. odvodů, stejná logika jako u dříve opravené EUR
+sazby).
+
+### Supabase SQL Editor — spustit jednorázově
+
+alter table audit_requests add column if not exists roi_currency text default 'CZK';
+
 ## 🆕 12. 9. 2026 (12) — rate limiting na veřejných formulářích, bezpečnostní hlavičky, accessibility
 
 Nález z revize "ve standardech STRV": veřejné, nepřihlášené formuláře (žádost o audit, přihláška

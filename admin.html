@@ -1278,6 +1278,14 @@ const BOOKING_SERVICE_LABELS = {
   offering_enterprise: 'Enterprise škálovatelnost', offering_training: 'Trénink týmu',
   audit_wizard: 'Audit (hlavní formulář)'
 };
+// Formats a lead's ROI figure with the right currency symbol/suffix -- see the "audit request
+// leads" section (roiSummary) for why this exists (roi_saved_yearly used to always render as
+// "Kč" in admin regardless of what currency the visitor's browser actually calculated in).
+const ROI_CURRENCY_FORMAT = {
+  CZK: (n) => `${n} Kč`,
+  EUR: (n) => `€${n}`,
+  GBP: (n) => `£${n}`
+};
 const SUPABASE_URL = 'https://kwgpwbpgpxztcndhvixe.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt3Z3B3YnBncHh6dGNuZGh2aXhlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzA1Mzg3MjksImV4cCI6MjA4NjExNDcyOX0.9zYItaDCfpeKKDFaAZ_VAL4useWNWrsez2EKMwrEm9c';
 
@@ -3046,7 +3054,9 @@ class Component extends DCLogic {
           hasPhone: !!a.phone, hasWebsite: !!a.website, hasProblem: !!a.problem,
           qualificationList, hasQualification: qualificationList.length > 0,
           hasRoi,
-          roiSummary: hasRoi ? `${a.roi_employees} lidí × ${a.roi_hours_per_week} h/týden rutiny → odhad ${a.roi_saved_hours_monthly} h/měsíc, ${(a.roi_saved_yearly || 0).toLocaleString('cs-CZ')} Kč/rok` : '',
+          // roi_currency is a newer column -- older leads predate it and default to CZK, which
+          // matches how they were actually always displayed before this fix existed.
+          roiSummary: hasRoi ? `${a.roi_employees} lidí × ${a.roi_hours_per_week} h/týden rutiny → odhad ${a.roi_saved_hours_monthly} h/měsíc, ${ROI_CURRENCY_FORMAT[a.roi_currency || 'CZK']((a.roi_saved_yearly || 0).toLocaleString(a.roi_currency === 'CZK' || !a.roi_currency ? 'cs-CZ' : 'en-US'))}/rok` : '',
           notes: notesValue,
           onStatusChange: (e) => this.updateLeadStatus(a.id, e.target.value),
           onNotesChange: (e) => {

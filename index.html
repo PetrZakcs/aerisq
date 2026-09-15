@@ -610,7 +610,15 @@ body{animation:pageFadeIn .35s ease both}
       </div>
     </div>
     <div style="border:1px solid rgba(255,255,255,.08);border-radius:6px;padding:28px;display:flex;flex-direction:column;justify-content:center;background:#000">
-      <div style="font-family:'Geist Mono',monospace;font-size:11px;color:{{ accentColor }};letter-spacing:.06em;margin-bottom:8px;text-transform:uppercase">{{ t.roiResultLabel }}</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <div style="font-family:'Geist Mono',monospace;font-size:11px;color:{{ accentColor }};letter-spacing:.06em;text-transform:uppercase">{{ t.roiResultLabel }}</div>
+        <sc-if value="{{ showRoiCurrencyToggle }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex">
+            <button onClick="{{ onSetRoiCurrencyEur }}" style="{{ roiCurrencyEurBtnStyle }}">EUR</button>
+            <button onClick="{{ onSetRoiCurrencyGbp }}" style="{{ roiCurrencyGbpBtnStyle }}">GBP</button>
+          </div>
+        </sc-if>
+      </div>
       <div style="font-family:'Unbounded',sans-serif;font-size:clamp(26px,3.4vw,36px);font-weight:800;letter-spacing:-.02em;color:#fff;margin-bottom:14px;line-height:1.15">{{ roiYearlyDisplay }}</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:6px;padding:12px 14px">
         <div>
@@ -3453,6 +3461,10 @@ class Component extends DCLogic {
     submitted: false, submitting: false, submitError: false, auditHp: '', qualAnswers: {},
     accentColor: '#34d399', animatePipeline: true, compact: false,
     employees: 15, hoursPerDay: 10,
+    // Only meaningful for non-Czech visitors (Czech visitors always see CZK, tied to lang) -- lets
+    // an international visitor switch the ROI estimate's currency instead of being stuck on EUR
+    // regardless of where they actually are.
+    roiCurrency: 'EUR',
     mouseX: 50, mouseY: 50,
     codeTab: 'rag',
     newsletterEmail: '', newsletterSubmitted: false, newsletterHp: '',
@@ -4075,6 +4087,7 @@ class Component extends DCLogic {
   setAnimatePipeline = (v) => this.setState({ animatePipeline: v });
   setCompact = (v) => this.setState({ compact: v });
   setEmployees = (e) => this.setState({ employees: Number(e.target.value) });
+  setRoiCurrency = (currency) => this.setState({ roiCurrency: currency });
   setHoursPerDay = (e) => this.setState({ hoursPerDay: Number(e.target.value) });
   // budget: null on a language switch — its value is one of the currency-specific labels from
   // getBudgetMeta() (e.g. "150 000 – 350 000 Kč" vs "$7,000 – $15,000"), so switching language
@@ -4131,9 +4144,9 @@ class Component extends DCLogic {
     // pension/benefits, not just take-home pay) -- was previously 11, which undersold the ROI
     // calculator's own output for anyone outside Czechia (a UK visitor in particular would see an
     // implausibly small "money saved" figure and discount the tool, not just the number).
-    const HOURLY_RATE_CZK = 280, HOURLY_RATE_EUR = 25, AUTOMATION_SHARE = 0.35;
+    const HOURLY_RATE_CZK = 280, HOURLY_RATE_EUR = 25, HOURLY_RATE_GBP = 22, AUTOMATION_SHARE = 0.35;
     const savedHoursMonthly = Math.round(s.employees * s.hoursPerDay * AUTOMATION_SHARE * 4.33);
-    const hourlyRate = s.lang === 'cs' ? HOURLY_RATE_CZK : HOURLY_RATE_EUR;
+    const hourlyRate = s.lang === 'cs' ? HOURLY_RATE_CZK : (s.roiCurrency === 'GBP' ? HOURLY_RATE_GBP : HOURLY_RATE_EUR);
     const savedYearly = Math.round(savedHoursMonthly * 12 * hourlyRate);
 
     const utm = captureUtm();
@@ -4149,6 +4162,7 @@ class Component extends DCLogic {
       qualification: s.qualAnswers,
       roiEmployees: s.employees, roiHoursPerWeek: s.hoursPerDay,
       roiSavedHoursMonthly: savedHoursMonthly, roiSavedYearly: savedYearly,
+      roiCurrency: s.lang === 'cs' ? 'CZK' : s.roiCurrency,
       website_hp: s.auditHp
     });
 
@@ -5009,14 +5023,15 @@ class Component extends DCLogic {
     // pension/benefits, not just take-home pay) -- was previously 11, which undersold the ROI
     // calculator's own output for anyone outside Czechia (a UK visitor in particular would see an
     // implausibly small "money saved" figure and discount the tool, not just the number).
-    const HOURLY_RATE_CZK = 280, HOURLY_RATE_EUR = 25, AUTOMATION_SHARE = 0.35;
+    const HOURLY_RATE_CZK = 280, HOURLY_RATE_EUR = 25, HOURLY_RATE_GBP = 22, AUTOMATION_SHARE = 0.35;
     const savedHoursMonthly = Math.round(s.employees * s.hoursPerDay * AUTOMATION_SHARE * 4.33);
-    const hourlyRate = s.lang === 'cs' ? HOURLY_RATE_CZK : HOURLY_RATE_EUR;
+    const hourlyRate = s.lang === 'cs' ? HOURLY_RATE_CZK : (s.roiCurrency === 'GBP' ? HOURLY_RATE_GBP : HOURLY_RATE_EUR);
     const savedMonthly = Math.round(savedHoursMonthly * hourlyRate);
     const savedYearly = Math.round(savedHoursMonthly * 12 * hourlyRate);
     const savedCzkYearlyFormatted = savedYearly.toLocaleString(s.lang === 'cs' ? 'cs-CZ' : 'en-US');
     const savedMonthlyFormatted = savedMonthly.toLocaleString(s.lang === 'cs' ? 'cs-CZ' : 'en-US');
     const fteSaved = (savedHoursMonthly / 160).toFixed(1);
+    const currencySymbol = s.roiCurrency === 'GBP' ? '£' : '€';
 
     const codeTabStyle = (key) => `padding:12px 18px;background:${s.codeTab===key?'#111':'transparent'};color:${s.codeTab===key?'#fafafa':'#71717a'};border:none;border-right:1px solid rgba(255,255,255,.08);font-family:'JetBrains Mono',monospace;font-size:12px;cursor:pointer`;
     const langBtnStyle = (active) => `padding:6px 10px;background:${active?accent:'transparent'};color:${active?'#000':'#a1a1aa'};border:none;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;cursor:pointer`;
@@ -5199,8 +5214,14 @@ class Component extends DCLogic {
       langCsPressed: s.lang === 'cs' ? 'true' : 'false', langEnPressed: s.lang === 'en' ? 'true' : 'false',
       setLangCs: this.setLangCs, setLangEn: this.setLangEn,
       roiAssumption: t.roiAssumption(s.employees, s.hoursPerDay, fteSaved, savedHoursMonthly),
-      roiMonthlyDisplay: s.lang === 'cs' ? `${savedMonthlyFormatted} Kč ${t.roiPerMonth}` : `€${savedMonthlyFormatted} ${t.roiPerMonth}`,
-      roiYearlyDisplay: s.lang === 'cs' ? `${savedCzkYearlyFormatted} Kč ${t.roiPerYear}` : `€${savedCzkYearlyFormatted} ${t.roiPerYear}`,
+      roiMonthlyDisplay: s.lang === 'cs' ? `${savedMonthlyFormatted} Kč ${t.roiPerMonth}` : `${currencySymbol}${savedMonthlyFormatted} ${t.roiPerMonth}`,
+      roiYearlyDisplay: s.lang === 'cs' ? `${savedCzkYearlyFormatted} Kč ${t.roiPerYear}` : `${currencySymbol}${savedCzkYearlyFormatted} ${t.roiPerYear}`,
+      showRoiCurrencyToggle: s.lang !== 'cs',
+      roiCurrency: s.roiCurrency,
+      onSetRoiCurrencyEur: () => this.setRoiCurrency('EUR'),
+      onSetRoiCurrencyGbp: () => this.setRoiCurrency('GBP'),
+      roiCurrencyEurBtnStyle: `padding:4px 10px;background:${s.roiCurrency === 'EUR' ? accent : 'transparent'};color:${s.roiCurrency === 'EUR' ? '#000' : '#a1a1aa'};border:1px solid rgba(255,255,255,.14);border-radius:4px 0 0 4px;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;cursor:pointer`,
+      roiCurrencyGbpBtnStyle: `padding:4px 10px;background:${s.roiCurrency === 'GBP' ? accent : 'transparent'};color:${s.roiCurrency === 'GBP' ? '#000' : '#a1a1aa'};border:1px solid rgba(255,255,255,.14);border-left:none;border-radius:0 4px 4px 0;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;cursor:pointer`,
       fteSaved,
       newsletterEmail: s.newsletterEmail, setNewsletterEmail: this.setNewsletterEmail, subscribeNewsletter: this.subscribeNewsletter,
       newsletterHp: s.newsletterHp, setNewsletterHp: this.setNewsletterHp,
