@@ -1081,6 +1081,7 @@ body{animation:pageFadeIn .35s ease both}
 </sc-if>
 
 <sc-if value="{{ isBlog }}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{ isBlogList }}" hint-placeholder-val="{{ true }}">
 <section style="max-width:1280px;margin:0 auto;padding:clamp(56px,8vw,96px) clamp(20px,4vw,48px) clamp(32px,5vw,56px)">
   <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:{{ accentColor }};letter-spacing:.06em;margin-bottom:16px">{{ t.blogEyebrow }}</div>
   <h1 style="font-size:clamp(32px,4.4vw,52px);font-weight:800;line-height:1.08;letter-spacing:-.02em;margin:0 0 20px;max-width:800px">{{ t.blogTitle }}</h1>
@@ -1091,9 +1092,17 @@ body{animation:pageFadeIn .35s ease both}
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:24px">
       <sc-for list="{{ liveBlogPosts }}" as="post" hint-placeholder-count="2">
         <div style="border:1px solid rgba(255,255,255,.1);border-radius:6px;background:#0a0a0a;padding:32px">
-          <h2 style="font-size:20px;font-weight:700;margin:0 0 10px">{{ post.title }}</h2>
+          <h2 style="font-size:20px;font-weight:700;margin:0 0 6px">{{ post.title }}</h2>
+          <sc-if value="{{ post.dateLabel }}" hint-placeholder-val="{{ true }}">
+            <div style="color:#52525b;font-size:12px;font-family:'JetBrains Mono',monospace;margin-bottom:14px">{{ post.dateLabel }}</div>
+          </sc-if>
           <p style="color:#a1a1aa;font-size:14px;line-height:1.6;margin:0 0 16px">{{ post.excerpt }}</p>
-          <div style="font-size:13px;color:#d4d4d8;line-height:1.6">{{ post.content }}</div>
+          <sc-if value="{{ post.hasSlug }}" hint-placeholder-val="{{ true }}">
+            <a onClick="{{ post.onOpen }}" style="color:{{ accentColor }};font-family:'Geist Mono',monospace;font-size:13px;font-weight:700;text-decoration:none;cursor:pointer">{{ t.blogReadMore }} →</a>
+          </sc-if>
+          <sc-if value="{{ post.noSlug }}" hint-placeholder-val="{{ false }}">
+            <div style="font-size:13px;color:#d4d4d8;line-height:1.6">{{ post.content }}</div>
+          </sc-if>
         </div>
       </sc-for>
     </div>
@@ -1104,6 +1113,74 @@ body{animation:pageFadeIn .35s ease both}
     </div>
   </sc-if>
 </section>
+</sc-if>
+
+<sc-if value="{{ isBlogPost }}" hint-placeholder-val="{{ false }}">
+<section style="max-width:760px;margin:0 auto;padding:clamp(48px,7vw,80px) clamp(20px,4vw,48px) clamp(64px,8vw,96px)">
+  <sc-if value="{{ activeBlogPost }}" hint-placeholder-val="{{ true }}">
+    <a onClick="{{ goBlog }}" style="display:inline-block;color:#71717a;font-family:'Geist Mono',monospace;font-size:12px;text-decoration:none;cursor:pointer;margin-bottom:24px">← {{ t.blogTitle }}</a>
+    <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:{{ accentColor }};letter-spacing:.06em;margin-bottom:14px">{{ t.blogEyebrow }}</div>
+    <h1 style="font-size:clamp(28px,3.8vw,42px);font-weight:800;line-height:1.15;letter-spacing:-.02em;margin:0 0 12px">{{ activeBlogPost.title }}</h1>
+    <sc-if value="{{ activeBlogPost.dateLabel }}" hint-placeholder-val="{{ true }}">
+      <div style="color:#71717a;font-size:13px;font-family:'JetBrains Mono',monospace;margin-bottom:40px">{{ activeBlogPost.dateLabel }}</div>
+    </sc-if>
+    <div style="color:#d4d4d8;font-size:16px;line-height:1.8">
+      <sc-for list="{{ activeBlogPost.blocks }}" as="block" hint-placeholder-count="3">
+        <sc-if value="{{ block.isH2 }}" hint-placeholder-val="{{ false }}">
+          <h2 style="color:#fafafa;font-size:24px;font-weight:700;margin:32px 0 14px;letter-spacing:-.01em">
+            <sc-for list="{{ block.runs }}" as="run" hint-placeholder-count="2">
+              <sc-if value="{{ run.isPlain }}" hint-placeholder-val="{{ true }}">{{ run.text }}</sc-if>
+              <sc-if value="{{ run.bold }}" hint-placeholder-val="{{ false }}"><strong>{{ run.text }}</strong></sc-if>
+              <sc-if value="{{ run.italic }}" hint-placeholder-val="{{ false }}"><em>{{ run.text }}</em></sc-if>
+              <sc-if value="{{ run.href }}" hint-placeholder-val="{{ false }}"><a href="{{ run.href }}" target="_blank" rel="noopener" style="color:{{ accentColor }}">{{ run.text }}</a></sc-if>
+            </sc-for>
+          </h2>
+        </sc-if>
+        <sc-if value="{{ block.isH3 }}" hint-placeholder-val="{{ false }}">
+          <h3 style="color:#fafafa;font-size:19px;font-weight:700;margin:28px 0 12px;letter-spacing:-.01em">
+            <sc-for list="{{ block.runs }}" as="run" hint-placeholder-count="2">
+              <sc-if value="{{ run.isPlain }}" hint-placeholder-val="{{ true }}">{{ run.text }}</sc-if>
+              <sc-if value="{{ run.bold }}" hint-placeholder-val="{{ false }}"><strong>{{ run.text }}</strong></sc-if>
+              <sc-if value="{{ run.italic }}" hint-placeholder-val="{{ false }}"><em>{{ run.text }}</em></sc-if>
+              <sc-if value="{{ run.href }}" hint-placeholder-val="{{ false }}"><a href="{{ run.href }}" target="_blank" rel="noopener" style="color:{{ accentColor }}">{{ run.text }}</a></sc-if>
+            </sc-for>
+          </h3>
+        </sc-if>
+        <sc-if value="{{ block.isP }}" hint-placeholder-val="{{ true }}">
+          <p style="margin:0 0 20px">
+            <sc-for list="{{ block.runs }}" as="run" hint-placeholder-count="2">
+              <sc-if value="{{ run.isPlain }}" hint-placeholder-val="{{ true }}">{{ run.text }}</sc-if>
+              <sc-if value="{{ run.bold }}" hint-placeholder-val="{{ false }}"><strong>{{ run.text }}</strong></sc-if>
+              <sc-if value="{{ run.italic }}" hint-placeholder-val="{{ false }}"><em>{{ run.text }}</em></sc-if>
+              <sc-if value="{{ run.href }}" hint-placeholder-val="{{ false }}"><a href="{{ run.href }}" target="_blank" rel="noopener" style="color:{{ accentColor }}">{{ run.text }}</a></sc-if>
+            </sc-for>
+          </p>
+        </sc-if>
+        <sc-if value="{{ block.isUl }}" hint-placeholder-val="{{ false }}">
+          <ul style="margin:0 0 20px;padding-left:22px">
+            <sc-for list="{{ block.items }}" as="item" hint-placeholder-count="2">
+              <li style="margin-bottom:8px">
+                <sc-for list="{{ item.runs }}" as="run" hint-placeholder-count="2">
+                  <sc-if value="{{ run.isPlain }}" hint-placeholder-val="{{ true }}">{{ run.text }}</sc-if>
+                  <sc-if value="{{ run.bold }}" hint-placeholder-val="{{ false }}"><strong>{{ run.text }}</strong></sc-if>
+                  <sc-if value="{{ run.italic }}" hint-placeholder-val="{{ false }}"><em>{{ run.text }}</em></sc-if>
+                  <sc-if value="{{ run.href }}" hint-placeholder-val="{{ false }}"><a href="{{ run.href }}" target="_blank" rel="noopener" style="color:{{ accentColor }}">{{ run.text }}</a></sc-if>
+                </sc-for>
+              </li>
+            </sc-for>
+          </ul>
+        </sc-if>
+      </sc-for>
+    </div>
+  </sc-if>
+  <sc-if value="{{ blogPostNotFound }}" hint-placeholder-val="{{ false }}">
+    <div style="border:1px solid rgba(255,255,255,.1);border-radius:6px;background:#0a0a0a;padding:60px 32px;text-align:center">
+      <p style="color:#71717a;font-size:14px;margin:0 0 16px">{{ t.blogPostNotFound }}</p>
+      <a onClick="{{ goBlog }}" style="color:{{ accentColor }};font-family:'Geist Mono',monospace;font-size:13px;font-weight:700;text-decoration:none;cursor:pointer">← {{ t.blogTitle }}</a>
+    </div>
+  </sc-if>
+</section>
+</sc-if>
 </sc-if>
 
 <sc-if value="{{ isCaseStudies }}" hint-placeholder-val="{{ false }}">
@@ -2465,6 +2542,75 @@ function pathToPage(pathname) {
   return parts[0];
 }
 
+// The blog is the one page with a second, dynamic path segment (/blog/<slug>) instead of a fixed
+// slug map like SECTOR_SLUGS/OFFERING_SLUGS above -- posts are authored in admin.html, not known
+// at build time, so there's nothing to map ahead of time. pathToPage() still returns 'blog' for
+// both /blog and /blog/<slug>; this extracts just the second segment, or null for the list page.
+function pathToBlogSlug(pathname) {
+  const parts = pathname.split('/').filter(Boolean);
+  return (parts[0] === 'blog' && parts.length > 1) ? decodeURIComponent(parts[1]) : null;
+}
+
+// A constrained Markdown subset for blog post bodies (## / ### headings, blank-line-separated
+// paragraphs, "- " bullet lists, and inline **bold** / *italic* / [text](url)). This does NOT
+// produce an HTML string -- the DC template runtime always text-escapes {{ }} bindings by design
+// (see walkText in support.js, which renders every interpolated value through React as a plain
+// string, with no raw-HTML/dangerouslySetInnerHTML escape hatch). So "rendering Markdown" here
+// means turning it into a tree of small, typed objects (blocks, each with "runs") that the
+// template's own sc-for/sc-if directives can walk natively and render as real DOM elements -- the
+// same supported, escaped-by-default path every other binding in this app already uses. Intentionally not
+// CommonMark-complete (no images, code blocks, tables, blockquotes, nesting) -- covers what a blog
+// post actually needs; extend here if that changes.
+function parseInlineRuns(text) {
+  const runs = [];
+  const re = /\*\*(.+?)\*\*|\*(.+?)\*|_(.+?)_|\[(.+?)\]\((.+?)\)/g;
+  let last = 0, m;
+  while ((m = re.exec(text))) {
+    if (m.index > last) runs.push({ text: text.slice(last, m.index) });
+    if (m[1] !== undefined) runs.push({ text: m[1], bold: true });
+    else if (m[2] !== undefined) runs.push({ text: m[2], italic: true });
+    else if (m[3] !== undefined) runs.push({ text: m[3], italic: true });
+    else if (m[4] !== undefined) runs.push({ text: m[4], href: m[5] });
+    last = re.lastIndex;
+  }
+  if (last < text.length) runs.push({ text: text.slice(last) });
+  if (runs.length === 0) runs.push({ text: '' });
+  return runs.map((r, i) => ({ bold: false, italic: false, href: '', ...r, isPlain: !r.bold && !r.italic && !r.href, key: i }));
+}
+
+function parseMarkdownBlocks(md) {
+  const lines = String(md || '').replace(/\r\n/g, '\n').split('\n');
+  const blocks = [];
+  let para = [];
+  let list = null;
+  const flushPara = () => { if (para.length) { blocks.push({ type: 'p', runs: parseInlineRuns(para.join(' ')) }); para = []; } };
+  const flushList = () => { if (list) { blocks.push(list); list = null; } };
+  for (const raw of lines) {
+    const line = raw.trim();
+    if (!line) { flushPara(); flushList(); continue; }
+    const heading = line.match(/^(#{2,3})\s+(.*)$/);
+    if (heading) {
+      flushPara(); flushList();
+      blocks.push({ type: heading[1].length === 2 ? 'h2' : 'h3', runs: parseInlineRuns(heading[2]) });
+      continue;
+    }
+    const item = line.match(/^[-*]\s+(.*)$/);
+    if (item) {
+      flushPara();
+      if (!list) list = { type: 'ul', items: [] };
+      list.items.push({ runs: parseInlineRuns(item[1]) });
+      continue;
+    }
+    flushList();
+    para.push(line);
+  }
+  flushPara(); flushList();
+  return blocks.map((b, i) => ({
+    ...b, key: i, isH2: b.type === 'h2', isH3: b.type === 'h3', isP: b.type === 'p', isUl: b.type === 'ul',
+    items: b.items ? b.items.map((it, j) => ({ ...it, key: j })) : undefined
+  }));
+}
+
 
 async function postToApi(path, payload) {
   try {
@@ -2599,7 +2745,7 @@ const DICT = {
 
     blogEyebrow: '// BLOG', blogTitle: 'Notes from the build.',
     blogSub: 'Engineering opinions from the studio floor. No thought-leadership filler.',
-    blogEmpty: 'Posts coming soon.',
+    blogEmpty: 'Posts coming soon.', blogReadMore: 'Read more', blogPostNotFound: "This post doesn't exist or was moved.",
 
     caseEyebrow: '// CASE STUDIES', caseTitle: 'Systems we shipped into production.',
     caseSub1: 'No mockups. No "coming soon." Every project below runs in a real business today.',
@@ -2813,7 +2959,7 @@ const DICT = {
 
     blogEyebrow: '// BLOG', blogTitle: 'Poznámky ze stavby.',
     blogSub: 'Inženýrské názory přímo z dílny studia. Žádné plkání pro plkání.',
-    blogEmpty: 'Příspěvky již brzy.',
+    blogEmpty: 'Příspěvky již brzy.', blogReadMore: 'Číst dál', blogPostNotFound: 'Tento článek neexistuje nebo byl přesunut.',
 
     caseEyebrow: '// PŘÍPADOVÉ STUDIE', caseTitle: 'Systémy, které jsme dodali do produkce.',
     caseSub1: 'Žádné mockupy. Žádné "brzy přijde." Každý projekt níže reálně běží v provozu.',
@@ -3444,6 +3590,7 @@ class Component extends DCLogic {
 
   state = {
     page: pathToPage(window.location.pathname),
+    blogSlug: pathToBlogSlug(window.location.pathname),
     lang: (new URLSearchParams(window.location.search).get('lang') === 'en') ? 'en' : 'cs',
     step: 1, focus: null, budget: null,
     name: '', email: '', company: '', phone: '', website: '', problem: '',
@@ -3911,9 +4058,10 @@ class Component extends DCLogic {
 
   onPopState = () => {
     const page = pathToPage(window.location.pathname);
+    const blogSlug = pathToBlogSlug(window.location.pathname);
     const params = new URLSearchParams(window.location.search);
     const anchor = params.get('anchor');
-    this.setState({ page, lang: params.get('lang') === 'en' ? 'en' : 'cs' });
+    this.setState({ page, blogSlug, lang: params.get('lang') === 'en' ? 'en' : 'cs' });
     if (anchor) this.scrollToId(anchor);
   };
 
@@ -3952,13 +4100,27 @@ class Component extends DCLogic {
     const newUrl = qsString ? `${path}?${qsString}` : path;
     
     window.history.pushState({ page }, '', newUrl);
-    this.setState({ page });
+    this.setState({ page, blogSlug: null });
     this.scrollToId(anchor);
     // pushState navigation never re-fires componentDidMount, so the hospitality demo's live
     // counter needs its own fetch trigger here for visitors who arrive at it via internal nav
     // rather than a direct page load.
     if (page === 'hospitality' && this.state.demoStatsCount === null) this.fetchDemoStat();
     if (page === 'realestate' && this.state.reDemoStatsCount === null) this.fetchReDemoStat();
+  };
+  // Individual blog posts get a real URL (/blog/<slug>) instead of living only inside the flat
+  // /blog list -- lets each post be shared/indexed/bookmarked on its own, and gives it its own
+  // title/description meta tags (see the pageMetaCopy block in renderVals). Separate from goTo()
+  // since blog posts aren't in SECTOR_SLUGS/OFFERING_SLUGS-style static maps -- the slug comes from
+  // whatever's actually in the database.
+  goBlogPost = (slug) => {
+    const qs = new URLSearchParams();
+    if (this.state.lang === 'en') qs.set('lang', 'en');
+    const qsString = qs.toString();
+    const path = `/blog/${encodeURIComponent(slug)}`;
+    window.history.pushState({ page: 'blog', blogSlug: slug }, '', qsString ? `${path}?${qsString}` : path);
+    this.setState({ page: 'blog', blogSlug: slug });
+    window.scrollTo({ top: 0, behavior: 'instant' });
   };
   goHome = () => this.goTo('home');
   goServices = () => this.goTo('home', 'services');
@@ -5030,9 +5192,29 @@ class Component extends DCLogic {
       style: `padding:99px 16px;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:12px;cursor:pointer;border:1px solid ${s.csActive === key ? accent : 'rgba(255,255,255,.12)'};background:${s.csActive === key ? accent + '1a' : 'transparent'};color:${s.csActive === key ? '#fafafa' : '#a1a1aa'}`
     }));
 
-    const liveBlogPosts = s.liveBlogPosts || [];
+    const dateLocale = s.lang === 'cs' ? 'cs-CZ' : 'en-GB';
+    const formatPostDate = (iso) => iso ? new Date(iso).toLocaleDateString(dateLocale, { year: 'numeric', month: 'long', day: 'numeric' }) : '';
+
+    const rawBlogPosts = s.liveBlogPosts || [];
+    // Posts without a slug predate the slug column and have no working detail page yet -- shown
+    // in the list with their full content inline (the old behavior) instead of a broken "Read
+    // more" link, until Petr edits them in admin to add one.
+    const liveBlogPosts = rawBlogPosts.map((p) => ({ ...p, hasSlug: !!p.slug, noSlug: !p.slug, dateLabel: formatPostDate(p.created_at), onOpen: p.slug ? () => this.goBlogPost(p.slug) : null }));
     const hasBlogPosts = liveBlogPosts.length > 0;
     const noBlogPosts = !hasBlogPosts;
+
+    const isBlogList = s.page === 'blog' && !s.blogSlug;
+    const isBlogPost = s.page === 'blog' && !!s.blogSlug;
+    const rawActiveBlogPost = isBlogPost ? rawBlogPosts.find((p) => p.slug === s.blogSlug) : null;
+    // Only declare "not found" once posts have actually loaded (liveBlogPosts starts empty before
+    // the fetch in componentDidMount resolves) -- otherwise a direct link to a real post would
+    // flash a false "not found" for a moment on first paint.
+    const blogPostNotFound = isBlogPost && hasBlogPosts && !rawActiveBlogPost;
+    const activeBlogPost = rawActiveBlogPost ? {
+      ...rawActiveBlogPost,
+      dateLabel: formatPostDate(rawActiveBlogPost.created_at),
+      blocks: parseMarkdownBlocks(rawActiveBlogPost.content)
+    } : null;
 
     const liveCaseStudies = s.liveCaseStudies || [];
     const hasCaseStudies = liveCaseStudies.length > 0;
@@ -5066,7 +5248,11 @@ class Component extends DCLogic {
 
     const isCs = s.lang === 'cs';
     const siteBase = 'https://aerisq.tech';
-    const pagePath = pageToPath(s.page);
+    // An individual blog post's canonical path needs its slug appended -- pageToPath('blog') alone
+    // only ever returns '/blog', same as every other post, which would make every post's canonical
+    // URL identical (exactly the "one URL for the whole blog" SEO problem this feature exists to
+    // fix, just moved into the meta tags instead of the visible routing).
+    const pagePath = isBlogPost && s.blogSlug ? `/blog/${encodeURIComponent(s.blogSlug)}` : pageToPath(s.page);
     const metaCanonical = `${siteBase}${pagePath}${isCs ? '?lang=cs' : ''}`;
     const metaAltEn = `${siteBase}${pagePath}`;
     const metaAltCs = `${siteBase}${pagePath}?lang=cs`;
@@ -5113,7 +5299,12 @@ class Component extends DCLogic {
       enterprise: { title: `${offeringEnterpriseTitle} — AerisQ`, description: offeringEnterpriseText },
       training: { title: `${offeringTrainingTitle} — AerisQ`, description: offeringTrainingText }
     };
-    const activeMeta = pageMetaCopy[s.page] || pageMetaCopy.home;
+    // A blog post gets its own title/description instead of the generic blog-listing copy --
+    // the whole point of giving it a real URL (see goBlogPost/pagePath above) is so it can be
+    // shared, indexed, and read as its own page, not as "Blog — AerisQ" no matter which post.
+    const activeMeta = (isBlogPost && activeBlogPost)
+      ? { title: `${activeBlogPost.title} — AerisQ Blog`, description: activeBlogPost.excerpt || pageMetaCopy.blog.description }
+      : (pageMetaCopy[s.page] || pageMetaCopy.home);
     const metaTitle = activeMeta.title;
     const metaDescription = activeMeta.description;
     const htmlLangValue = isCs ? 'cs' : 'en';
@@ -5151,6 +5342,7 @@ class Component extends DCLogic {
       isHiringActive,
       homeCaseStudies,
       isHome: s.page === 'home', isCareers: s.page === 'careers', isBlog: s.page === 'blog',
+      isBlogList, isBlogPost, blogPostNotFound, activeBlogPost, goBlogPost: this.goBlogPost,
       isCaseStudies: s.page === 'case-studies', isPrivacy: s.page === 'privacy', isTerms: s.page === 'terms',
       isHospitality: s.page === 'hospitality', isConstruction: s.page === 'construction',
       isRealestate: s.page === 'realestate', isManufacturing: s.page === 'manufacturing',

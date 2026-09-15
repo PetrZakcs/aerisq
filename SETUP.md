@@ -1,5 +1,28 @@
 # Setup checklist — po dnešních změnách
 
+## 🆕 15. 9. 2026 (2) — blog: vlastní URL pro každý článek, Markdown, SEO tagy per článek
+
+Oprava strukturální díry v blogu (viz dnešní "co bys dovedl k dokonalosti" nález):
+
+1. **Každý článek má teď vlastní URL** — `aerisq.tech/blog/<slug>` místo toho, aby všechny články
+   žily na jedné `/blog` stránce. Slug se v adminu vyplní automaticky z názvu (jde přepsat ručně).
+   Starší články bez slugu se v seznamu dál zobrazují s plným obsahem (ať nic nezmizí), jen nemají
+   tlačítko "Číst dál" — přidej jim slug v adminu, jakmile budeš chtít, ať mají taky vlastní stránku.
+2. **Markdown se teď skutečně vykresluje** — `## nadpis`, `### podnadpis`, `**tučně**`, `*kurzíva*`,
+   `[odkaz](url)` a odrážky přes `- `. Dřív se to zobrazovalo doslova i s hvězdičkami/mřížkami.
+3. **Každý článek má vlastní meta title/description** pro sdílení a Google — ne generické "Blog —
+   AerisQ" pro všechny.
+
+**Neřešeno teď** (menší, oddělený úkol): `sitemap.xml` je statický soubor, nepřidává nové články
+automaticky — jednotlivé články se stejně dají indexovat přes odkaz z `/blog`, ale pro rychlejší
+indexaci by šlo přidat řádek do sitemap.xml ručně po publikaci, nebo to časem předělat na dynamicky
+generovaný sitemap (Vercel funkce).
+
+### Supabase SQL Editor — spustit jednorázově
+
+alter table blog_posts add column if not exists slug text;
+create unique index if not exists blog_posts_slug_key on blog_posts (slug) where slug is not null;
+
 ## 🆕 15. 9. 2026 — GBP v ROI kalkulačce + oprava měny u leadů v adminu
 
 Vedlejší nález při přidávání GBP: admin panel zobrazoval `roi_saved_yearly` u leadů VŽDY jako
