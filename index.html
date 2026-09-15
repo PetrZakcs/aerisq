@@ -746,7 +746,7 @@ body{animation:pageFadeIn .35s ease both}
     <sc-for list="{{ homeCaseStudies }}" as="cs" hint-placeholder-count="2">
       <div class="interactive-card" style="flex:0 0 min(540px,85vw);scroll-snap-align:start;border:1px solid rgba(255,255,255,.08);border-radius:6px;background:#0a0a0b;padding:32px;display:flex;flex-direction:column;justify-content:space-between">
         <div>
-          <div style="font-family:'Geist Mono',monospace;font-size:11px;color:#71717a;letter-spacing:.04em;margin-bottom:16px">CASE #0{{ cs.idx }} — {{ cs.tag }}</div>
+          <div style="font-family:'Geist Mono',monospace;font-size:11px;color:#71717a;letter-spacing:.04em;margin-bottom:16px">{{ cs.kicker }} — {{ cs.tag }}</div>
           <h3 style="font-family:'Unbounded',sans-serif;font-size:18px;font-weight:700;margin:0 0 4px;letter-spacing:-.01em">{{ cs.title }}</h3>
           <div style="font-size:13px;color:{{ accentColor }};font-family:'Geist Mono',monospace;margin-bottom:18px">{{ cs.subhead }}</div>
           <div style="display:flex;flex-direction:column;gap:14px">
@@ -2533,7 +2533,7 @@ const DICT = {
     archEyebrow: '// ARCHITECTURE PREVIEW', archTitle: 'This is the actual shape of what we ship.',
     stackEyebrow: '// TECH STACK PROOF', stackTitle: 'Strict technical dominance.',
     stackSub: "We don't build on legacy platforms or fragile tools. We engineer with the exact toolchain that powers modern high-scale Silicon Valley tech.",
-    thinkEyebrow: '// HOW WE THINK', thinkTitle: 'Real business results. Zero buzzwords.',
+    thinkEyebrow: '// HOW WE THINK', thinkTitle: 'What working with us looks like. Zero buzzwords.', illustrativeExampleLabel: 'ILLUSTRATIVE EXAMPLE',
     case01Tag: 'CASE #01 — SECURE RAG', case01Headline: 'Contract search: 45 minutes down to 0.4 seconds', case01Subhead: '€4,800/mo saved in senior research time with 100% private data',
     case01Problem: 'Senior staff spent 12+ hours weekly manually searching thousands of PDFs and contracts. Data could never leave to public cloud AI.',
     case01Solution: 'A local LLM (Llama 3) on private infrastructure with a vector database. Search resolves in 0.4s with zero data leak risk.',
@@ -2618,7 +2618,6 @@ const DICT = {
     offeringTrainingLabel: 'Team Training', offeringTrainingTitle: 'Team Training & Handover',
     offeringTrainingText: 'We deploy AI agents and tools directly into your operations — but without a trained team, they sit unused within a month. We teach the people who will actually use them daily: how to prompt effectively, when not to trust an AI output, and how to extend the tool on their own. After handover we stay available for consultations and changes, just at a smaller scale. No generic "future of AI" workshops — just hands-on work on your own data and your own processes.',
     clientPortal: 'Client Portal',
-    clientPortalAlert: 'We are preparing the Client Portal to track projects and milestones.',
     sectorLockedBadge: 'IN PROGRESS', sectorLockedBrowse: 'See what is live →',
     sectorLockedText: "We're still building this page for your specific industry — no generic filler. Reach out directly and we'll walk through your operation, or see what's already live.",
     pgApproachEyebrow: '// APPROACH', pgApproachTitle: 'Three things we actually deploy — not three slides in a strategy deck',
@@ -2675,7 +2674,6 @@ const DICT = {
     bookCallBtn: 'Rezervovat hovor →',
     footerHome: 'Domů', footerTagline: 'Neopouštíme, co nasadíme.', footerEuBadge: 'Vyvíjeno v Praze, Evropská unie 🇪🇺',
     clientPortal: 'Klientský portál',
-    clientPortalAlert: 'Klientský portál pro sledování projektů a milníků připravujeme.',
     sectorLockedBadge: 'PŘIPRAVUJEME', sectorLockedBrowse: 'Co už máme hotové →',
     sectorLockedText: 'Tuhle podstránku teprve stavíme na míru vašemu oboru — ať tu nemáte jen obecnou omáčku. Napište nám rovnou, probereme váš provoz osobně, nebo se mrkněte, co už máme hotové.',
     pgApproachEyebrow: '// PŘÍSTUP', pgApproachTitle: 'Tři věci, které skutečně nasadíme — ne tři slidy ve strategii',
@@ -2750,7 +2748,7 @@ const DICT = {
     archEyebrow: '// UKÁZKA ARCHITEKTURY', archTitle: 'Takhle skutečně vypadá to, co dodáváme.',
     stackEyebrow: '// DŮKAZ TECHNOLOGIÍ', stackTitle: 'Přísně moderní technologický stack.',
     stackSub: 'Nestavíme na zastaralých platformách ani křehkých řešeních. Vyvíjíme s přesně tím stackem, který spolehlivě škáluje špičkové technologické firmy.',
-    thinkEyebrow: '// JAK PŘEMÝŠLÍME', thinkTitle: 'Reálné byznysové výsledky. Žádné buzzwordy.',
+    thinkEyebrow: '// JAK PŘEMÝŠLÍME', thinkTitle: 'Jak vypadá spolupráce s námi. Žádné buzzwordy.', illustrativeExampleLabel: 'ILUSTRAČNÍ PŘÍKLAD',
     case01Tag: 'CASE #01 — SECURE RAG', case01Headline: 'Dohledávání ve smlouvách: ze 45 minut na 0,4 sekundy', case01Subhead: 'Úspora 120 000 Kč měsíčně na rešerších a 100% privátní data',
     case01Problem: 'Konzultanti trávili 12+ hodin týdně manuálním procházením archivů a smluv. Citlivá data nesměla nikdy uniknout do veřejných cloudů.',
     case01Solution: 'Lokální LLM (Llama 3) na privátní infrastruktuře s vektorovou databází. Okamžitá rešerše za 0,4 s s nulovým rizikem úniku.',
@@ -3942,12 +3940,6 @@ class Component extends DCLogic {
     this._pendingBookingService = null;
   };
 
-  alertClientPortalComingSoon = (e) => {
-    e.preventDefault();
-    const lang = this.state.lang === 'cs' ? 'cs' : 'en';
-    alert(DICT[lang].clientPortalAlert);
-  };
-
   scrollToId(id) {
     setTimeout(() => {
       if (!id) { window.scrollTo({ top: 0, behavior: 'instant' }); return; }
@@ -5058,14 +5050,20 @@ class Component extends DCLogic {
     const hasCaseStudies = liveCaseStudies.length > 0;
     const noCaseStudies = !hasCaseStudies;
 
+    // These two are illustrative example scenarios, not real client work (the real Case Studies
+    // page stays unindexed/hidden until we have confidential-cleared, publishable ones -- see
+    // isCaseStudies below). Labeled "ILLUSTRATIVE EXAMPLE" rather than "CASE #0N" so they can never
+    // read as a real result -- a real, specific number ($4,800/mo, 0.4s) next to a claim of realness
+    // is exactly the kind of thing that erodes trust with a technical reader who checks.
     const defaultHomeCases = [
-      { idx: 1, tag: 'SECURE RAG', title: t.case01Headline, subhead: t.case01Subhead, problem: t.case01Problem, solution: t.case01Solution, tagList: ['Llama 3', 'Vector DB', 'On-premise'], hasTags: true },
-      { idx: 2, tag: 'AUTONOMOUS AGENT', title: t.case02Headline, subhead: t.case02Subhead, problem: t.case02Problem, solution: t.case02Solution, tagList: ['Python', 'ERP API', 'LLM Extractor'], hasTags: true }
+      { idx: 1, kicker: t.illustrativeExampleLabel, tag: 'SECURE RAG', title: t.case01Headline, subhead: t.case01Subhead, problem: t.case01Problem, solution: t.case01Solution, tagList: ['Llama 3', 'Vector DB', 'On-premise'], hasTags: true },
+      { idx: 2, kicker: t.illustrativeExampleLabel, tag: 'AUTONOMOUS AGENT', title: t.case02Headline, subhead: t.case02Subhead, problem: t.case02Problem, solution: t.case02Solution, tagList: ['Python', 'ERP API', 'LLM Extractor'], hasTags: true }
     ];
     const customHomeCases = liveCaseStudies
       .filter(cs => cs.show_on_home)
       .map((cs, i) => ({
         idx: defaultHomeCases.length + i + 1,
+        kicker: `CASE #0${i + 1}`,
         tag: cs.title ? cs.title.toUpperCase() : 'CASE STUDY',
         title: cs.title,
         subhead: cs.subhead,
@@ -5394,7 +5392,7 @@ class Component extends DCLogic {
       appSubmitBtnLabel: s.appSubmitting ? t.carSubmitBtnLoading : t.carAppSubmitBtn,
       submitApplication: this.submitApplication,
 
-      caseFilters, alertClientPortalComingSoon: this.alertClientPortalComingSoon,
+      caseFilters,
       liveBlogPosts, hasBlogPosts, noBlogPosts,
       liveCaseStudies, hasCaseStudies, noCaseStudies
     };
