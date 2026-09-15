@@ -73,7 +73,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&amp;family=Geist+Mono:wght@400;500;600;700&amp;family=Unbounded:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-<script type="text/babel" src="/tweaks-panel.jsx"></script>
 <script type="module">
   import * as pdfjsLib from '/vendor/pdfjs/pdf.min.mjs';
   pdfjsLib.GlobalWorkerOptions.workerSrc = '/vendor/pdfjs/pdf.worker.min.mjs';
@@ -440,14 +439,6 @@ body{animation:pageFadeIn .35s ease both}
 @media (prefers-reduced-motion: reduce) { .tw-win,.tw-podium,.tw-entrance-glass,.tw-face,.stage,.rail-fill,.tw-ai-dot,.htl-ai-dot,.htl-win,.htl-sky,.htl-sun,.htl-moon,.htl-stars,.htl-lobby,.htl-bldg-sign { transition: none !important; } }
 </style>
 </helmet>
-
-<x-import component-from-global-scope="TweaksPanel" from="/tweaks-panel.jsx" hint-size="0,0" style="position:fixed;z-index:9999">
-  <x-import component-from-global-scope="TweakSection" from="/tweaks-panel.jsx" label="Theme" hint-size="0,0"></x-import>
-  <x-import component-from-global-scope="TweakColor" from="/tweaks-panel.jsx" label="Accent" value="{{ accentColor }}" options="{{ accentOptions }}" onChange="{{ setAccent }}" hint-size="0,0"></x-import>
-  <x-import component-from-global-scope="TweakToggle" from="/tweaks-panel.jsx" label="Pipeline animation" value="{{ animatePipeline }}" onChange="{{ setAnimatePipeline }}" hint-size="0,0"></x-import>
-  <x-import component-from-global-scope="TweakSection" from="/tweaks-panel.jsx" label="Layout" hint-size="0,0"></x-import>
-  <x-import component-from-global-scope="TweakToggle" from="/tweaks-panel.jsx" label="Compact density" value="{{ compact }}" onChange="{{ setCompact }}" hint-size="0,0"></x-import>
-</x-import>
 
 <div id="aerisq-cursor-glow" style="position:fixed;top:0;left:0;width:550px;height:550px;margin-left:-275px;margin-top:-275px;border-radius:50%;background:radial-gradient(circle, rgba(52,211,153,0.18) 0%, rgba(52,211,153,0.06) 45%, transparent 70%);pointer-events:none;z-index:9998;transition:transform 0.06s cubic-bezier(0.215, 0.61, 0.355, 1);will-change:transform"></div>
 
@@ -4075,9 +4066,6 @@ class Component extends DCLogic {
   setPhone = (e) => this.setState({ phone: e.target.value });
   setWebsite = (e) => this.setState({ website: e.target.value });
   setProblem = (e) => this.setState({ problem: e.target.value });
-  setAccent = (v) => this.setState({ accentColor: v });
-  setAnimatePipeline = (v) => this.setState({ animatePipeline: v });
-  setCompact = (v) => this.setState({ compact: v });
   setEmployees = (e) => this.setState({ employees: Number(e.target.value) });
   setRoiCurrency = (currency) => this.setState({ roiCurrency: currency });
   setHoursPerDay = (e) => this.setState({ hoursPerDay: Number(e.target.value) });
@@ -5237,9 +5225,7 @@ class Component extends DCLogic {
       showRagTab: this.showRagTab, showEdgeTab: this.showEdgeTab,
       employees: s.employees, hoursPerDay: s.hoursPerDay, setEmployees: this.setEmployees, setHoursPerDay: this.setHoursPerDay,
       savedHoursMonthly, savedCzkYearlyFormatted,
-      accentColor: accent, accentOptions: ['#34d399', '#a78bfa', '#22d3ee', '#f472b6'], setAccent: this.setAccent,
-      animatePipeline: s.animatePipeline, setAnimatePipeline: this.setAnimatePipeline,
-      compact: s.compact, setCompact: this.setCompact,
+      accentColor: accent,
       cardGap: s.compact ? '16px' : '24px', cardPad: s.compact ? '22px' : '32px',
       pipelineAnim: s.animatePipeline ? 'flowDot 2.2s linear infinite' : 'none',
       pipelineAnim2: s.animatePipeline ? 'flowDot 2.2s linear infinite .7s' : 'none',
