@@ -804,8 +804,14 @@
           <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399;letter-spacing:.04em;margin-bottom:14px">// SPRÁVA BLOGU (ČLÁNKY)</div>
           <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:20px;max-width:760px">
             <input placeholder="Název článku" value="{{ newBlogTitle }}" onChange="{{ setNewBlogTitle }}" style="{{ inputStyle }}" />
+            <div>
+              <input placeholder="URL adresa (slug) — vyplní se sama z názvu, klidně uprav" value="{{ newBlogSlug }}" onChange="{{ setNewBlogSlug }}" style="{{ inputStyle }};width:100%;box-sizing:border-box" />
+              <sc-if value="{{ newBlogSlug }}" hint-placeholder-val="{{ false }}">
+                <div style="color:#52525b;font-size:11px;font-family:'JetBrains Mono',monospace;margin-top:4px">aerisq.tech/blog/{{ newBlogSlug }}</div>
+              </sc-if>
+            </div>
             <textarea placeholder="Perex / Krátký popis článku" value="{{ newBlogExcerpt }}" onChange="{{ setNewBlogExcerpt }}" rows="2" style="{{ inputStyle }};resize:vertical"></textarea>
-            <textarea placeholder="Obsah článku (Markdown / Text)" value="{{ newBlogContent }}" onChange="{{ setNewBlogContent }}" rows="5" style="{{ inputStyle }};resize:vertical"></textarea>
+            <textarea placeholder="Obsah článku — podporuje ## nadpis, ### podnadpis, **tučně**, *kurzíva*, [odkaz](url) a odrážky přes -" value="{{ newBlogContent }}" onChange="{{ setNewBlogContent }}" rows="5" style="{{ inputStyle }};resize:vertical"></textarea>
             <button onClick="{{ createBlogPost }}" disabled="{{ newBlogCannotSubmit }}" style="{{ primaryBtnStyle }}">Publikovat nový článek</button>
           </div>
           <div style="border:1px solid rgba(255,255,255,.08);border-radius:6px;overflow:hidden">
@@ -814,6 +820,12 @@
                 <div>
                   <strong style="color:#fafafa;font-size:14px">{{ post.title }}</strong>
                   <div style="color:#71717a;font-size:12px">{{ post.excerpt }}</div>
+                  <sc-if value="{{ post.hasSlug }}" hint-placeholder-val="{{ true }}">
+                    <div style="color:#52525b;font-size:11px;font-family:'JetBrains Mono',monospace;margin-top:2px">aerisq.tech/blog/{{ post.slug }}</div>
+                  </sc-if>
+                  <sc-if value="{{ post.noSlug }}" hint-placeholder-val="{{ false }}">
+                    <div style="color:#fbbf24;font-size:11px;font-family:'JetBrains Mono',monospace;margin-top:2px">⚠ bez URL adresy — na webu zatím nejde otevřít samostatně</div>
+                  </sc-if>
                 </div>
                 <button onClick="{{ post.onDelete }}" style="background:transparent;border:1px solid rgba(255,255,255,.14);color:#71717a;border-radius:4px;padding:6px 12px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer">Smazat</button>
               </div>
@@ -1286,6 +1298,18 @@ const ROI_CURRENCY_FORMAT = {
   EUR: (n) => `€${n}`,
   GBP: (n) => `£${n}`
 };
+// Turns a blog post title into a URL-safe slug (aerisq.tech/blog/<slug>) -- strips Czech
+// diacritics rather than leaving them in the URL (browsers handle unicode URLs fine, but plain
+// ascii is the safer default for links shared outside a browser, e.g. in Slack/email).
+const CZECH_DIACRITICS = { á: 'a', č: 'c', ď: 'd', é: 'e', ě: 'e', í: 'i', ň: 'n', ó: 'o', ř: 'r', š: 's', ť: 't', ú: 'u', ů: 'u', ý: 'y', ž: 'z' };
+function slugify(text) {
+  return String(text || '')
+    .toLowerCase()
+    .split('').map((ch) => CZECH_DIACRITICS[ch] || ch).join('')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 100);
+}
 const SUPABASE_URL = 'https://kwgpwbpgpxztcndhvixe.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt3Z3B3YnBncHh6dGNuZGh2aXhlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzA1Mzg3MjksImV4cCI6MjA4NjExNDcyOX0.9zYItaDCfpeKKDFaAZ_VAL4useWNWrsez2EKMwrEm9c';
 
@@ -1335,7 +1359,7 @@ class Component extends DCLogic {
     ecomTextEn: 'This is the description page for E-commerce & Logistics.',
     cmsSaved: false,
 
-    blogPosts: [], newBlogTitle: '', newBlogExcerpt: '', newBlogContent: '',
+    blogPosts: [], newBlogTitle: '', newBlogSlug: '', newBlogSlugTouched: false, newBlogExcerpt: '', newBlogContent: '',
     caseStudiesList: [], newCaseTitle: '', newCaseSubhead: '', newCaseProblem: '', newCaseSolution: '', newCaseTags: '',
     jobRoles: [
       { id: 'default-1', title: 'AI / ML Engineer', stack: 'Python · LangChain · RAG', description: 'Autonomous agent pipelines & vector search' },
@@ -2010,15 +2034,22 @@ class Component extends DCLogic {
     this.loadAll(this.state.session);
   };
 
-  setNewBlogTitle = (e) => this.setState({ newBlogTitle: e.target.value });
+  // Slug auto-fills from the title as you type, same UX as most CMSes -- but once you've touched
+  // the slug field yourself, further title edits stop overwriting your manual choice.
+  setNewBlogTitle = (e) => {
+    const title = e.target.value;
+    this.setState((s) => ({ newBlogTitle: title, newBlogSlug: s.newBlogSlugTouched ? s.newBlogSlug : slugify(title) }));
+  };
+  setNewBlogSlug = (e) => this.setState({ newBlogSlug: slugify(e.target.value), newBlogSlugTouched: true });
   setNewBlogExcerpt = (e) => this.setState({ newBlogExcerpt: e.target.value });
   setNewBlogContent = (e) => this.setState({ newBlogContent: e.target.value });
 
   createBlogPost = async () => {
     const s = this.state;
     if (!s.newBlogTitle.trim()) return;
-    const ok = await this.mutate('POST', '/rest/v1/blog_posts', { title: s.newBlogTitle, excerpt: s.newBlogExcerpt, content: s.newBlogContent });
-    if (ok) this.setState({ newBlogTitle: '', newBlogExcerpt: '', newBlogContent: '' });
+    const slug = s.newBlogSlug.trim() || slugify(s.newBlogTitle);
+    const ok = await this.mutate('POST', '/rest/v1/blog_posts', { title: s.newBlogTitle, slug, excerpt: s.newBlogExcerpt, content: s.newBlogContent });
+    if (ok) this.setState({ newBlogTitle: '', newBlogSlug: '', newBlogSlugTouched: false, newBlogExcerpt: '', newBlogContent: '' });
     this.loadAll(s.session);
   };
 
@@ -3006,9 +3037,9 @@ class Component extends DCLogic {
       ecomTextEn: s.ecomTextEn, setEcomTextEn: this.setEcomTextEn,
       saveCmsChanges: this.saveCmsChanges, cmsSaved: s.cmsSaved,
 
-      blogPosts: s.blogPosts.map(p => ({ ...p, onDelete: () => this.deleteBlogPost(p.id) })),
-      newBlogTitle: s.newBlogTitle, newBlogExcerpt: s.newBlogExcerpt, newBlogContent: s.newBlogContent,
-      setNewBlogTitle: this.setNewBlogTitle, setNewBlogExcerpt: this.setNewBlogExcerpt, setNewBlogContent: this.setNewBlogContent,
+      blogPosts: s.blogPosts.map(p => ({ ...p, hasSlug: !!p.slug, noSlug: !p.slug, onDelete: () => this.deleteBlogPost(p.id) })),
+      newBlogTitle: s.newBlogTitle, newBlogSlug: s.newBlogSlug, newBlogExcerpt: s.newBlogExcerpt, newBlogContent: s.newBlogContent,
+      setNewBlogTitle: this.setNewBlogTitle, setNewBlogSlug: this.setNewBlogSlug, setNewBlogExcerpt: this.setNewBlogExcerpt, setNewBlogContent: this.setNewBlogContent,
       createBlogPost: this.createBlogPost, newBlogCannotSubmit: !s.newBlogTitle.trim(),
 
       caseStudiesList: s.caseStudiesList.map(c => ({ ...c, onDelete: () => this.deleteCaseStudy(c.id) })),
