@@ -12,6 +12,14 @@ function safeInt(value, max) {
   return Math.min(n, max);
 }
 
+// roi_saved_yearly's currency was previously implicit (admin.html always displayed it as "Kč",
+// which was already wrong for the EN-language ROI numbers it's actually in EUR) -- pin it down
+// explicitly instead of trusting a free-text client value.
+const ROI_CURRENCIES = new Set(['CZK', 'EUR', 'GBP']);
+function safeRoiCurrency(value) {
+  return ROI_CURRENCIES.has(value) ? value : 'CZK';
+}
+
 // The step-3 qualifying answers arrive as a plain { questionKey: 'chosen option label' } object —
 // keep only string keys/values, cap the count and each string's length, so a malformed or
 // malicious payload can't smuggle nested objects or huge strings into the jsonb column.
@@ -65,7 +73,8 @@ module.exports = async (req, res) => {
       roi_employees: safeInt(body.roiEmployees, 100000),
       roi_hours_per_week: safeInt(body.roiHoursPerWeek, 168),
       roi_saved_hours_monthly: safeInt(body.roiSavedHoursMonthly, 1000000),
-      roi_saved_yearly: safeInt(body.roiSavedYearly, 1000000000)
+      roi_saved_yearly: safeInt(body.roiSavedYearly, 1000000000),
+      roi_currency: safeRoiCurrency(body.roiCurrency)
     });
 
     res.status(200).json({ ok: true });
