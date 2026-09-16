@@ -1897,6 +1897,7 @@
 
 </x-dc>
 <script type="text/x-dc" data-dc-script>
+const PHASE_LABELS = window.AERISQ_LABELS?.phase || { 1: 'Discovery', 2: 'Engineering', 3: 'Deployment' };
 // Matches the service tags index.html attaches to a booking — either via utm_campaign on the
 // direct per-service Calendly links (see goToServiceCalendly), or 'audit_wizard' for the main
 // multi-step form's own embedded Calendly step. api/calendly-webhook.js stores that raw value
@@ -3774,6 +3775,7 @@ class Component extends DCLogic {
     // endpoint/query needed.
     const now = new Date();
     const activeClientCount = s.clients.filter(c => (c.status || 'active') === 'active').length;
+    const activeClientsCount = activeClientCount;
     const archivedClientCount = s.clients.filter(c => c.status === 'archived').length;
     const newClientsThisMonth = s.clients.filter(c => {
       if (!c.created_at) return false;

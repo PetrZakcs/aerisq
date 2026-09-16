@@ -24,5 +24,10 @@ window.AERISQ_LABELS = {
   invoiceStatus: {
     unpaid: 'Nezaplaceno',
     paid: 'Zaplaceno'
+  },
+  phase: {
+    1: 'Discovery',
+    2: 'Engineering',
+    3: 'Deployment'
   }
 };
