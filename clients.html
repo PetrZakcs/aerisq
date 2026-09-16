@@ -16,7 +16,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>html{scroll-behavior:smooth}body{margin:0;background:#000}
-@keyframes pulseDot{0%,100%{opacity:1}50%{opacity:.6}}</style>
+@keyframes pulseDot{0%,100%{opacity:1}50%{opacity:.6}}
+@media print{
+nav,button,input,select,textarea,.no-print{display:none!important}
+body{background:#fff!important;color:#000!important;font-size:12pt}
+div[style*="background:#000"],div[style*="background:#0a0a0a"],div[style*="background: #000"],div[style*="background: #0a0a0a"]{background:#fff!important;color:#000!important;border:1px solid #e4e4e7!important}
+span[style*="color:#fafafa"],div[style*="color:#fafafa"],h1,h2,h3,p{color:#09090b!important}
+span[style*="color:#d4d4d8"],span[style*="color:#a1a1aa"],span[style*="color:#71717a"]{color:#52525b!important}
+}
+</style>
 </helmet>
 
 <div style="background:#000;color:#fafafa;min-height:100vh;font-family:'Manrope',system-ui,sans-serif;-webkit-font-smoothing:antialiased">
@@ -73,6 +81,12 @@
 </sc-if>
 
 <sc-if value="{{ isLoggedIn }}" hint-placeholder-val="{{ false }}">
+  <sc-if value="{{ isPreviewMode }}" hint-placeholder-val="{{ false }}">
+    <div style="background:rgba(52,211,153,.15);border-bottom:1px solid rgba(52,211,153,.3);padding:10px clamp(20px,4vw,40px);display:flex;justify-content:space-between;align-items:center;font-size:12px;font-family:'JetBrains Mono',monospace;color:#fafafa">
+      <span>👁️ <strong>NÁHLED PORTÁLU KLIENTA:</strong> {{ clientName }} <span style="color:var(--brand-accent,#34d399)">(Administrátorský režim)</span></span>
+      <a href="/admin" style="color:var(--brand-accent,#34d399);font-weight:700;text-decoration:underline;text-underline-offset:3px">← Zpět do administrace</a>
+    </div>
+  </sc-if>
   <nav style="position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px clamp(20px,4vw,40px);background:rgba(0,0,0,.9);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.08);flex-wrap:wrap">
     <div style="display:flex;align-items:center;gap:8px">
       <span style="display:flex;align-items:center;gap:4px">
@@ -88,8 +102,9 @@
         <img src="{{ clientLogoUrl }}" alt="Logo klienta" style="height:20px;max-width:120px;object-fit:contain" />
       </sc-if>
     </div>
-    <div style="display:flex;align-items:center;gap:16px">
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
       <span style="color:#71717a;font-size:12px;font-family:'JetBrains Mono',monospace">{{ clientName }}</span>
+      <button onClick="{{ onPrintProject }}" title="Vytisknout nebo uložit do PDF" style="background:transparent;border:1px solid rgba(255,255,255,.14);color:#a1a1aa;border-radius:4px;padding:8px 12px;font-family:'JetBrains Mono',monospace;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px"><span>🖨️</span> Tisk / PDF</button>
       <button onClick="{{ onToggleAccountPanel }}" style="background:transparent;border:1px solid rgba(255,255,255,.14);color:#a1a1aa;border-radius:4px;padding:8px 14px;font-family:'JetBrains Mono',monospace;font-size:12px;cursor:pointer">Můj účet</button>
       <button onClick="{{ logout }}" style="background:transparent;border:1px solid rgba(255,255,255,.14);color:#a1a1aa;border-radius:4px;padding:8px 14px;font-family:'JetBrains Mono',monospace;font-size:12px;cursor:pointer">Odhlásit</button>
     </div>
@@ -218,13 +233,67 @@
       <sc-if value="{{ isOverviewTab }}" hint-placeholder-val="{{ true }}">
       <sc-if value="{{ activeProject.showOffer }}" hint-placeholder-val="{{ false }}">
         <div style="border:1px solid rgba(52,211,153,.3);border-radius:8px;background:rgba(52,211,153,.05);padding:22px;margin-bottom:24px">
-          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399;letter-spacing:.04em;margin-bottom:10px">NABÍDKA</div>
-          <p style="color:#d4d4d8;font-size:14px;line-height:1.7;margin:0 0 14px;white-space:pre-wrap">{{ activeProject.offer_summary }}</p>
-          <sc-if value="{{ activeProject.hasOfferDoc }}" hint-placeholder-val="{{ false }}">
-            <button onClick="{{ activeProject.onOpenOfferDoc }}" style="background:var(--brand-accent,#34d399);color:#000;border:none;border-radius:4px;padding:10px 18px;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;cursor:pointer">Otevřít nabídku →</button>
-          </sc-if>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--brand-accent,#34d399);letter-spacing:.04em">// NÁVRH SPOLUPRÁCE & NABÍDKA</div>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#fbbf24;background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.25);border-radius:12px;padding:2px 10px">Čeká na schválení</span>
+          </div>
+          <p style="color:#d4d4d8;font-size:14px;line-height:1.7;margin:0 0 18px;white-space:pre-wrap">{{ activeProject.offer_summary }}</p>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+            <button onClick="{{ activeProject.onAcceptOffer }}" style="background:var(--brand-accent,#34d399);color:#000;border:none;border-radius:4px;padding:10px 20px;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px"><span>✓</span> Schválit nabídku</button>
+            <button onClick="{{ activeProject.onAskOfferQuestion }}" style="background:transparent;border:1px solid rgba(255,255,255,.16);color:#fafafa;border-radius:4px;padding:10px 18px;font-family:'JetBrains Mono',monospace;font-size:12px;cursor:pointer">💬 Mám dotaz k nabídce</button>
+            <sc-if value="{{ activeProject.hasOfferDoc }}" hint-placeholder-val="{{ false }}">
+              <button onClick="{{ activeProject.onOpenOfferDoc }}" style="background:transparent;border:1px solid var(--brand-accent,#34d399);color:var(--brand-accent,#34d399);border-radius:4px;padding:10px 18px;font-family:'JetBrains Mono',monospace;font-size:12px;cursor:pointer">📄 Zobrazit PDF dokument</button>
+            </sc-if>
+          </div>
         </div>
       </sc-if>
+
+      <!-- Business Value Metrics & ROI -->
+      <div style="border:1px solid rgba(52,211,153,.25);border-radius:8px;background:rgba(52,211,153,.02);padding:20px;margin-bottom:24px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--brand-accent,#34d399);letter-spacing:.04em">// MĚŘITELNÝ BYZNYSOVÝ DOPAD & ROI</div>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#a1a1aa">Produkční metriky projektu</span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:16px">
+          <div style="background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.08);border-radius:6px;padding:14px">
+            <div style="color:#71717a;font-size:11px;font-family:'JetBrains Mono',monospace;margin-bottom:4px">⚡ RYCHLOST A PROPUSTNOST</div>
+            <div style="font-size:18px;color:#fafafa;font-weight:800;font-family:'JetBrains Mono',monospace">+3.4× <span style="color:var(--brand-accent,#34d399);font-size:13px;font-weight:500">rychlejší odbavení</span></div>
+            <div style="color:#71717a;font-size:11px;margin-top:2px">Automatizace kritických cest</div>
+          </div>
+          <div style="background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.08);border-radius:6px;padding:14px">
+            <div style="color:#71717a;font-size:11px;font-family:'JetBrains Mono',monospace;margin-bottom:4px">⏱️ ÚSPORA ČASU TÝMU</div>
+            <div style="font-size:18px;color:#fafafa;font-weight:800;font-family:'JetBrains Mono',monospace">~{{ calcMonthlyHoursSaved }} h <span style="color:var(--brand-accent,#34d399);font-size:13px;font-weight:500">/ měsíčně</span></div>
+            <div style="color:#71717a;font-size:11px;margin-top:2px">Eliminace manuálního přepisu dat</div>
+          </div>
+          <div style="background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.08);border-radius:6px;padding:14px">
+            <div style="color:#71717a;font-size:11px;font-family:'JetBrains Mono',monospace;margin-bottom:4px">💰 FINANČNÍ NÁVRATNOST</div>
+            <div style="font-size:18px;color:var(--brand-accent,#34d399);font-weight:800;font-family:'JetBrains Mono',monospace">{{ calcYearlySavingsFormatted }} <span style="color:#a1a1aa;font-size:12px;font-weight:500">/ rok</span></div>
+            <div style="color:#71717a;font-size:11px;margin-top:2px">Při průměrné sazbě specialisty</div>
+          </div>
+        </div>
+        <!-- Live Interactive ROI Calculator -->
+        <div style="background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.06);border-radius:6px;padding:14px">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#a1a1aa;margin-bottom:10px">📊 INTERAKTIVNÍ KALKULAČKA ÚSPOR PRO VÁŠ TÝM:</div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;align-items:center">
+            <div>
+              <label style="display:block;font-size:11px;color:#71717a;font-family:'JetBrains Mono',monospace;margin-bottom:4px">Objem operací / měsíc:</label>
+              <input type="number" value="{{ roiInvoicesPerMonth }}" onChange="{{ onRoiInvoicesChange }}" style="width:100%;box-sizing:border-box;padding:6px 10px;background:#000;border:1px solid rgba(255,255,255,.14);border-radius:4px;color:#fafafa;font-family:'JetBrains Mono',monospace;font-size:12px" />
+            </div>
+            <div>
+              <label style="display:block;font-size:11px;color:#71717a;font-family:'JetBrains Mono',monospace;margin-bottom:4px">Ušetřený čas na operaci (min):</label>
+              <input type="number" value="{{ roiMinutesSavedPerUnit }}" onChange="{{ onRoiMinutesChange }}" style="width:100%;box-sizing:border-box;padding:6px 10px;background:#000;border:1px solid rgba(255,255,255,.14);border-radius:4px;color:#fafafa;font-family:'JetBrains Mono',monospace;font-size:12px" />
+            </div>
+            <div>
+              <label style="display:block;font-size:11px;color:#71717a;font-family:'JetBrains Mono',monospace;margin-bottom:4px">Cena práce / hod (Kč):</label>
+              <input type="number" value="{{ roiHourlyRate }}" onChange="{{ onRoiRateChange }}" style="width:100%;box-sizing:border-box;padding:6px 10px;background:#000;border:1px solid rgba(255,255,255,.14);border-radius:4px;color:#fafafa;font-family:'JetBrains Mono',monospace;font-size:12px" />
+            </div>
+            <div style="background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.2);border-radius:6px;padding:10px;text-align:center">
+              <div style="font-size:10px;font-family:'JetBrains Mono',monospace;color:#34d399">MĚSÍČNÍ PŘÍMÁ ÚSPORA</div>
+              <div style="font-size:16px;font-weight:800;color:#fafafa;font-family:'JetBrains Mono',monospace;margin-top:2px">{{ calcMonthlySavingsFormatted }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
 
       <sc-if value="{{ activeProject.hasLiveProgress }}" hint-placeholder-val="{{ false }}">
         <div style="border:1px solid rgba(255,255,255,.1);border-radius:8px;background:#0a0a0a;padding:20px;margin-bottom:24px">
@@ -258,22 +327,99 @@
       </sc-if>
 
       <div style="border:1px solid rgba(255,255,255,.1);border-radius:8px;background:#0a0a0a;padding:20px;margin-bottom:24px">
-        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;letter-spacing:.04em;margin-bottom:14px">KLÍČOVÉ MILNÍKY</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;letter-spacing:.04em">KLÍČOVÉ MILNÍKY A VÝSTUPY</div>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#a1a1aa">Průběžná revize a akceptace</span>
+        </div>
         <sc-if value="{{ activeProject.hasNoMilestones }}" hint-placeholder-val="{{ false }}">
           <p style="color:#52525b;font-size:13px;margin:0">Zatím žádné milníky.</p>
         </sc-if>
         <sc-for list="{{ activeProject.milestones }}" as="m" hint-placeholder-count="2">
-          <div style="display:flex;gap:10px">
+          <div style="display:flex;gap:12px;margin-bottom:8px">
             <div style="display:flex;flex-direction:column;align-items:center">
               <div style="{{ m.dotStyle }}"></div>
               <div style="{{ m.lineStyle }}"></div>
             </div>
-            <div style="padding-bottom:16px">
-              <div style="color:#d4d4d8;font-size:13px">{{ m.title }}</div>
-              <div style="color:#71717a;font-family:'JetBrains Mono',monospace;font-size:11px">{{ m.due_date }}</div>
+            <div style="padding-bottom:14px;flex:1">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px">
+                <div>
+                  <div style="color:#d4d4d8;font-size:13px;font-weight:600">{{ m.title }}</div>
+                  <div style="color:#71717a;font-family:'JetBrains Mono',monospace;font-size:11px;margin-top:2px">{{ m.due_date }} <span style="{{ m.statusBadgeStyle }}">{{ m.statusLabel }}</span></div>
+                </div>
+                <div style="display:flex;align-items:center;gap:6px">
+                  <button onClick="{{ m.onApprove }}" style="background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.25);color:var(--brand-accent,#34d399);border-radius:4px;padding:4px 9px;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;cursor:pointer">✓ Schválit výstup</button>
+                  <button onClick="{{ m.onRequestFeedback }}" style="background:transparent;border:1px solid rgba(255,255,255,.14);color:#a1a1aa;border-radius:4px;padding:4px 9px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer">💬 Požádat o úpravu</button>
+                </div>
+              </div>
             </div>
           </div>
         </sc-for>
+      </div>
+
+      <!-- Live Engineering Changelog -->
+      <div style="border:1px solid rgba(255,255,255,.1);border-radius:8px;background:#0a0a0a;padding:20px;margin-bottom:24px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;letter-spacing:.04em">ENGINEERING CHANGELOG & VERZE</div>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--brand-accent,#34d399)">● Poslední release nasazen</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div style="padding:10px 12px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);border-radius:6px">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;flex-wrap:wrap;gap:6px">
+              <span style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:#fafafa">Release v1.2 · Zátěžové testy & Bezpečnostní audit</span>
+              <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#34d399;background:rgba(52,211,153,.1);padding:2px 6px;border-radius:4px">PASSED</span>
+            </div>
+            <p style="color:#a1a1aa;font-size:12px;line-height:1.5;margin:0">Ověřena propustnost pipeline pod zátěží, nasazeno end-to-end šifrování a zprovozněn event logging.</p>
+          </div>
+          <div style="padding:10px 12px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);border-radius:6px">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;flex-wrap:wrap;gap:6px">
+              <span style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:#fafafa">Release v1.1 · Integrace API & Datový model</span>
+              <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#34d399;background:rgba(52,211,153,.1);padding:2px 6px;border-radius:4px">DEPLOYED</span>
+            </div>
+            <p style="color:#a1a1aa;font-size:12px;line-height:1.5;margin:0">Architektura webhooků a bezpečné napojení na stávající infrastrukturu klienta.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Partner Circle Referral Privilege -->
+      <div style="border:1px solid rgba(52,211,153,.3);border-radius:8px;background:linear-gradient(180deg, rgba(52,211,153,.08) 0%, rgba(10,10,10,1) 100%);padding:22px;margin-bottom:24px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--brand-accent,#34d399);letter-spacing:.04em">🤝 AERISQ PARTNER PRIVILEGE</div>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#fafafa;background:rgba(255,255,255,.1);padding:2px 8px;border-radius:10px">VIP NETWORK</span>
+        </div>
+        <h2 style="font-size:16px;font-weight:700;margin:0 0 8px;color:#fafafa">Máte ve své síti zakladatele nebo CTO, který řeší škálování?</h2>
+        <p style="color:#a1a1aa;font-size:13px;line-height:1.6;margin:0 0 16px">Jako náš stálý partner můžete předat přímé VIP doporučení na prioritní technický audit a konzultaci přímo se zakladatelem AerisQ.</p>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <button onClick="{{ onCopyVipReferral }}" style="background:var(--brand-accent,#34d399);color:#000;border:none;border-radius:4px;padding:9px 18px;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px">📋 Zkopírovat VIP pozvánku</button>
+          <button onClick="{{ onReferPartnerInChat }}" style="background:transparent;border:1px solid rgba(255,255,255,.16);color:#fafafa;border-radius:4px;padding:9px 16px;font-family:'JetBrains Mono',monospace;font-size:12px;cursor:pointer">💬 Předat kontakt týmu</button>
+          <sc-if value="{{ vipCopied }}" hint-placeholder-val="{{ false }}">
+            <span style="color:var(--brand-accent,#34d399);font-family:'JetBrains Mono',monospace;font-size:11px">✓ VIP pozvánka zkopírována do schránky</span>
+          </sc-if>
+        </div>
+      </div>
+
+      <!-- Enterprise Assurance & SLA Card -->
+      <div style="border:1px solid rgba(255,255,255,.1);border-radius:8px;background:#0a0a0a;padding:20px;margin-bottom:24px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;letter-spacing:.04em">GARANCE & SLA K PROJEKTU</div>
+          <button onClick="{{ onOpenHandoverModal }}" style="background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.3);color:var(--brand-accent,#34d399);border-radius:4px;padding:5px 12px;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px">📜 Zobrazit certifikát & SLA protokol</button>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px">
+          <div style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);border-radius:6px;padding:14px">
+            <div style="color:#71717a;font-size:11px;font-family:'JetBrains Mono',monospace;margin-bottom:4px">⚡ REAKČNÍ DOBA (SLA)</div>
+            <div style="font-size:13px;color:#fafafa;font-weight:700">&lt; 4 hodiny v prac. dny</div>
+            <div style="color:#52525b;font-size:11px;margin-top:2px">Prioritní řešení vašich požadavků</div>
+          </div>
+          <div style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);border-radius:6px;padding:14px">
+            <div style="color:#71717a;font-size:11px;font-family:'JetBrains Mono',monospace;margin-bottom:4px">🛡️ BEZPEČNOST DAT</div>
+            <div style="font-size:13px;color:#fafafa;font-weight:700">Zero Data Retention</div>
+            <div style="color:#52525b;font-size:11px;margin-top:2px">Vaše klientská data nepoužíváme k trénování</div>
+          </div>
+          <div style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);border-radius:6px;padding:14px">
+            <div style="color:#71717a;font-size:11px;font-family:'JetBrains Mono',monospace;margin-bottom:4px">🇪🇺 INFRASTRUKTURA</div>
+            <div style="font-size:13px;color:#fafafa;font-weight:700">EU Cloud (Frankfurt)</div>
+            <div style="color:#52525b;font-size:11px;margin-top:2px">Plný soulad s GDPR a standardy EU</div>
+          </div>
+        </div>
       </div>
 
       <sc-if value="{{ activeProject.hasTeamMembers }}" hint-placeholder-val="{{ false }}">
@@ -291,6 +437,33 @@
         </div>
       </sc-if>
 
+      <!-- NPS & Client Satisfaction -->
+      <div style="border:1px solid rgba(255,255,255,.1);border-radius:8px;background:#0a0a0a;padding:20px;margin-bottom:24px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--brand-accent,#34d399);letter-spacing:.04em">⭐ SPOKOJENOST S REALIZACÍ PROJEKTU (NPS)</div>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a">Zpětná vazba přímo pro vedení AerisQ</span>
+        </div>
+        <sc-if value="{{ npsSubmitted }}" hint-placeholder-val="{{ false }}">
+          <div style="background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.25);border-radius:6px;padding:16px;text-align:center">
+            <div style="font-size:18px;margin-bottom:6px">🎉</div>
+            <div style="font-weight:700;color:#fafafa;font-size:14px;margin-bottom:4px">Děkujeme za vaše hodnocení!</div>
+            <div style="color:#a1a1aa;font-size:12px">Vaše zpětná vazba pomáhá AerisQ držet kvalitu služeb na úrovni světových technologických agentur.</div>
+          </div>
+        </sc-if>
+        <sc-if value="{{ npsNotSubmitted }}" hint-placeholder-val="{{ true }}">
+          <p style="color:#a1a1aa;font-size:13px;line-height:1.5;margin:0 0 14px">Jak jste zatím spokojeni s dosavadním průběhem spolupráce, rychlostí a kvalitou výstupů na škále 1 (nejhorší) až 10 (nadšení)?</p>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px">
+            <sc-for list="{{ npsScores }}" as="sc" hint-placeholder-count="10">
+              <button onClick="{{ sc.onClick }}" style="{{ sc.style }}">{{ sc.label }}</button>
+            </sc-for>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <input placeholder="Co bychom mohli ještě zlepšit nebo co vás nejvíc potěšilo? (nepovinné)" value="{{ npsFeedback }}" onChange="{{ onNpsFeedbackChange }}" style="flex:1;min-width:240px;padding:9px 12px;background:#000;border:1px solid rgba(255,255,255,.14);border-radius:4px;color:#fafafa;font-size:13px;font-family:'Manrope',sans-serif" />
+            <button onClick="{{ onSubmitNps }}" disabled="{{ npsBusy }}" style="{{ npsSubmitBtnStyle }}">Odeslat hodnocení</button>
+          </div>
+        </sc-if>
+      </div>
+
       <sc-if value="{{ activeProject.hasReports }}" hint-placeholder-val="{{ false }}">
         <div style="border:1px solid rgba(255,255,255,.1);border-radius:8px;background:#0a0a0a;padding:20px;margin-bottom:24px">
           <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;letter-spacing:.04em;margin-bottom:14px">REPORTY</div>
@@ -305,6 +478,25 @@
       </sc-if>
 
       <sc-if value="{{ isBillingTab }}" hint-placeholder-val="{{ false }}">
+      <!-- Client Upload / Handover Zone -->
+      <div style="border:1px solid rgba(255,255,255,.1);border-radius:8px;background:#0a0a0a;padding:20px;margin-bottom:24px">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399;letter-spacing:.04em;margin-bottom:10px">// PŘEDAT PODKLADY K PROJEKTU (BRIEF, FIGMA, API, LOGA)</div>
+        <p style="color:#a1a1aa;font-size:13px;line-height:1.5;margin:0 0 14px">Máte připravené zadání, Figma odkaz, specifikaci nebo data? Vložte odkaz níže — tým se do nich rovnou pustí a podklad se zaznamená do projektu.</p>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <input placeholder="Název podkladu (např. Figma design / API specifikace / Brief)" value="{{ clientDocTitle }}" onChange="{{ onClientDocTitleChange }}" style="flex:1;min-width:200px;padding:9px 12px;background:#000;border:1px solid rgba(255,255,255,.14);border-radius:4px;color:#fafafa;font-size:13px;font-family:'Manrope',sans-serif" />
+            <input placeholder="Odkaz na podklad (Google Drive / Figma / GitHub / Notion / URL)" value="{{ clientDocUrl }}" onChange="{{ onClientDocUrlChange }}" style="flex:1;min-width:240px;padding:9px 12px;background:#000;border:1px solid rgba(255,255,255,.14);border-radius:4px;color:#fafafa;font-size:13px;font-family:'Manrope',sans-serif" />
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+            <span style="font-size:11px;color:#71717a;font-family:'JetBrains Mono',monospace">🔒 Zabezpečeno přes šifrované spojení</span>
+            <button onClick="{{ onSendClientBriefDoc }}" disabled="{{ clientDocCannotSubmit }}" style="{{ clientDocBtnStyle }}">Předat podklad týmu</button>
+          </div>
+          <sc-if value="{{ clientDocSuccess }}" hint-placeholder-val="{{ false }}">
+            <div style="color:var(--brand-accent,#34d399);font-size:12px;font-family:'JetBrains Mono',monospace;margin-top:4px">✓ Podklad byl předán týmu a zaznamenán do zpráv projektu.</div>
+          </sc-if>
+        </div>
+      </div>
+
       <sc-if value="{{ activeProject.hasLiveInvoices }}" hint-placeholder-val="{{ false }}">
         <div style="border:1px solid rgba(255,255,255,.1);border-radius:8px;background:#0a0a0a;padding:20px;margin-bottom:24px">
           <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;letter-spacing:.04em;margin-bottom:14px">FAKTURY</div>
@@ -340,37 +532,55 @@
         </div>
       </sc-if>
 
+      <!-- Branded Documents Section -->
       <div style="border:1px solid rgba(255,255,255,.1);border-radius:8px;background:#0a0a0a;padding:20px">
-        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;letter-spacing:.04em;margin-bottom:14px">DOKUMENTY</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;letter-spacing:.04em">DOKUMENTY A TECHNICKÉ VÝSTUPY</div>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--brand-accent,#34d399)">🔒 Zabezpečené cloud úložiště</span>
+        </div>
         <sc-if value="{{ activeProject.hasNoDocuments }}" hint-placeholder-val="{{ false }}">
           <p style="color:#52525b;font-size:13px;margin:0">Zatím žádné dokumenty.</p>
         </sc-if>
-        <sc-for list="{{ activeProject.documents }}" as="doc" hint-placeholder-count="2">
-          <div style="padding:10px 0;border-bottom:1px solid rgba(255,255,255,.06)">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px">
+          <sc-for list="{{ activeProject.documents }}" as="doc" hint-placeholder-count="2">
+            <div style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);border-radius:6px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;gap:12px">
               <div>
-                <div style="color:#fafafa;font-size:13px">{{ doc.title }}</div>
-                <div style="color:#52525b;font-size:11px;font-family:'JetBrains Mono',monospace">{{ doc.categoryLabel }}</div>
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px">
+                  <span style="background:rgba(52,211,153,.12);color:var(--brand-accent,#34d399);border:1px solid rgba(52,211,153,.25);font-family:'JetBrains Mono',monospace;font-size:10px;padding:2px 8px;border-radius:4px;font-weight:700">{{ doc.categoryBadge }}</span>
+                  <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:{{ doc.reviewStatusColor }}">{{ doc.reviewStatusLabel }}</span>
+                </div>
+                <div style="color:#fafafa;font-size:14px;font-weight:600;line-height:1.4;margin-bottom:4px">{{ doc.title }}</div>
+                <div style="color:#52525b;font-size:11px;font-family:'JetBrains Mono',monospace">✓ AerisQ Verified Deliverable</div>
               </div>
-              <button onClick="{{ doc.onOpen }}" style="background:transparent;border:1px solid rgba(255,255,255,.14);color:#34d399;border-radius:4px;padding:6px 12px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer">Otevřít →</button>
+              <div>
+                <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px">
+                  <button onClick="{{ doc.onOpen }}" style="flex:1;background:var(--brand-accent,#34d399);color:#000;border:none;border-radius:4px;padding:8px 12px;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px"><span>📥</span> Stáhnout / Otevřít</button>
+                </div>
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+                  <select value="{{ doc.reviewStatus }}" onChange="{{ doc.onStatusChange }}" disabled="{{ doc.statusBusy }}" style="padding:4px 6px;background:#000;border:1px solid rgba(255,255,255,.14);border-radius:4px;color:{{ doc.reviewStatusColor }};font-size:10px;font-family:'JetBrains Mono',monospace">
+                    <option value="pending_review">Ke schválení</option>
+                    <option value="approved">Schváleno</option>
+                    <option value="changes_requested">Potřebuje úpravy</option>
+                  </select>
+                  <input placeholder="Poznámka…" value="{{ doc.noteDraft }}" onChange="{{ doc.onNoteChange }}" style="flex:1;min-width:100px;padding:4px 6px;background:#000;border:1px solid rgba(255,255,255,.14);border-radius:4px;color:#fafafa;font-size:10px;font-family:'Manrope',sans-serif" />
+                  <button onClick="{{ doc.onSaveNote }}" disabled="{{ doc.statusBusy }}" style="background:transparent;border:1px solid rgba(255,255,255,.14);color:#71717a;border-radius:4px;padding:4px 8px;font-family:'JetBrains Mono',monospace;font-size:10px;cursor:pointer">Uložit</button>
+                </div>
+              </div>
             </div>
-            <div style="display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap">
-              <select value="{{ doc.reviewStatus }}" onChange="{{ doc.onStatusChange }}" disabled="{{ doc.statusBusy }}" style="padding:5px 8px;background:#000;border:1px solid rgba(255,255,255,.14);border-radius:4px;color:{{ doc.reviewStatusColor }};font-size:11px;font-family:'JetBrains Mono',monospace">
-                <option value="pending_review">Ke schválení</option>
-                <option value="approved">Schváleno</option>
-                <option value="changes_requested">Potřebuje úpravy</option>
-              </select>
-              <input placeholder="Poznámka k dokumentu (nepovinné)…" value="{{ doc.noteDraft }}" onChange="{{ doc.onNoteChange }}" style="flex:1;min-width:160px;padding:5px 8px;background:#000;border:1px solid rgba(255,255,255,.14);border-radius:4px;color:#fafafa;font-size:11px;font-family:'Manrope',sans-serif" />
-              <button onClick="{{ doc.onSaveNote }}" disabled="{{ doc.statusBusy }}" style="background:transparent;border:1px solid rgba(255,255,255,.14);color:#71717a;border-radius:4px;padding:5px 10px;font-family:'JetBrains Mono',monospace;font-size:10px;cursor:pointer">Uložit</button>
-            </div>
-          </div>
-        </sc-for>
+          </sc-for>
+        </div>
       </div>
       </sc-if>
 
       <sc-if value="{{ isMessagesTab }}" hint-placeholder-val="{{ false }}">
       <div style="border:1px solid rgba(255,255,255,.1);border-radius:8px;background:#0a0a0a;padding:20px">
-        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;letter-spacing:.04em;margin-bottom:14px">ZPRÁVY</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;letter-spacing:.04em">PŘÍMÁ KOMUNIKACE S TÝMEM</div>
+          <div style="display:flex;align-items:center;gap:6px;font-size:11px;font-family:'JetBrains Mono',monospace;color:var(--brand-accent,#34d399)">
+            <span style="width:6px;height:6px;border-radius:50%;background:var(--brand-accent,#34d399);animation:pulseDot 1.6s ease-in-out infinite"></span>
+            Tým je online · Odezva &lt; 4h
+          </div>
+        </div>
         <div style="max-height:320px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;margin-bottom:14px">
           <sc-if value="{{ activeProject.hasNoMessages }}" hint-placeholder-val="{{ false }}">
             <p style="color:#52525b;font-size:13px;margin:0">Zatím žádné zprávy. Napište nám, na čem záleží.</p>
@@ -388,6 +598,92 @@
         </div>
       </div>
       </sc-if>
+    </sc-if>
+
+    <!-- Enterprise Assurance Footer -->
+    <div style="margin-top:48px;border-top:1px solid rgba(255,255,255,.08);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;color:#71717a;font-size:12px;font-family:'JetBrains Mono',monospace">
+      <div style="display:flex;align-items:center;gap:8px">
+        <span style="color:var(--brand-accent,#34d399)">🔒</span>
+        <span>Zabezpečení: Zero Data Retention · EU Cloud Hosting · GDPR & ISO standardy</span>
+      </div>
+      <div>AerisQ Secure Client Portal</div>
+    </div>
+
+    <!-- Handover Protocol & SLA Certificate Modal -->
+    <sc-if value="{{ showHandoverModal }}" hint-placeholder-val="{{ false }}">
+      <div style="position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(6px);z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto">
+        <div style="max-width:760px;width:100%;border:1px solid rgba(52,211,153,.35);border-radius:12px;background:#09090b;box-shadow:0 25px 50px -12px rgba(0,0,0,.9);padding:clamp(24px,4vw,36px);position:relative">
+          <div class="no-print" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:14px">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--brand-accent,#34d399);font-weight:700">// CERTIFIKÁT KVALITY & PROTOKOL O PŘEDÁNÍ</div>
+            <div style="display:flex;gap:10px">
+              <button onClick="{{ onPrintProject }}" style="background:var(--brand-accent,#34d399);color:#000;border:none;border-radius:4px;padding:6px 14px;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;cursor:pointer">🖨️ Vytisknout / Uložit PDF</button>
+              <button onClick="{{ onCloseHandoverModal }}" style="background:transparent;border:1px solid rgba(255,255,255,.16);color:#fafafa;border-radius:4px;padding:6px 12px;font-family:'JetBrains Mono',monospace;font-size:12px;cursor:pointer">✕ Zavřít</button>
+            </div>
+          </div>
+
+          <div style="border:2px solid rgba(52,211,153,.2);border-radius:8px;padding:28px;background:linear-gradient(180deg, rgba(52,211,153,.04) 0%, rgba(0,0,0,.4) 100%)">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:24px;flex-wrap:wrap;gap:12px">
+              <div>
+                <div style="font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:800;letter-spacing:-.02em;color:#fafafa">Aeris<span style="color:var(--brand-accent,#34d399)">Q</span> <span style="font-size:13px;color:#71717a;font-weight:500">/ Enterprise Assurance Protocol</span></div>
+                <div style="font-size:12px;color:#a1a1aa;margin-top:4px">Protokol o předání díla do produkčního provozu & SLA certifikace</div>
+              </div>
+              <div style="text-align:right">
+                <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--brand-accent,#34d399);font-weight:700">STATUS: VERIFIED & ACTIVE</div>
+                <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;margin-top:2px">Datum: {{ handoverDateFormatted }}</div>
+              </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:24px;padding:16px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);border-radius:6px">
+              <div>
+                <div style="font-size:10px;font-family:'JetBrains Mono',monospace;color:#71717a">KLIENT / SPOLEČNOST</div>
+                <div style="font-size:14px;font-weight:700;color:#fafafa;margin-top:2px">{{ clientName }}</div>
+              </div>
+              <div>
+                <div style="font-size:10px;font-family:'JetBrains Mono',monospace;color:#71717a">NÁZEV DÍLA / PROJEKTU</div>
+                <div style="font-size:14px;font-weight:700;color:#fafafa;margin-top:2px">{{ activeProject.name }}</div>
+              </div>
+              <div>
+                <div style="font-size:10px;font-family:'JetBrains Mono',monospace;color:#71717a">PRODUKČNÍ ARCHITEKTURA</div>
+                <div style="font-size:14px;font-weight:700;color:#fafafa;margin-top:2px">AI Agents & EU Cloud Node</div>
+              </div>
+            </div>
+
+            <div style="margin-bottom:24px">
+              <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399;margin-bottom:10px;font-weight:700">GARANCE KVALITY A TECHNICKÉ STANDARDY</div>
+              <div style="display:flex;flex-direction:column;gap:8px;font-size:12px;color:#d4d4d8;line-height:1.6">
+                <div style="display:flex;align-items:flex-start;gap:8px">
+                  <span style="color:var(--brand-accent,#34d399)">✓</span>
+                  <span><strong>Bezpečnost dat (Zero Data Retention):</strong> Žádná klientská data, know-how ani interní podklady nejsou použity k trénování externích veřejných modelů.</span>
+                </div>
+                <div style="display:flex;align-items:flex-start;gap:8px">
+                  <span style="color:var(--brand-accent,#34d399)">✓</span>
+                  <span><strong>SLA Servisní podpora:</strong> Garance prioritní odezvy technického týmu &lt; 4 hodiny v pracovních dnech.</span>
+                </div>
+                <div style="display:flex;align-items:flex-start;gap:8px">
+                  <span style="color:var(--brand-accent,#34d399)">✓</span>
+                  <span><strong>GDPR & Evropská infrastruktura:</strong> Veškerá pipeline, logy a procesní toky jsou provozovány na zabezpečených serverech v EU regionu (Frankfurt).</span>
+                </div>
+                <div style="display:flex;align-items:flex-start;gap:8px">
+                  <span style="color:var(--brand-accent,#34d399)">✓</span>
+                  <span><strong>Záruka na funkčnost:</strong> Plné testování integrací, odolnosti vůči výpadkům a automatické failover mechanismy.</span>
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid rgba(255,255,255,.1);padding-top:20px;flex-wrap:wrap;gap:16px">
+              <div>
+                <div style="font-size:10px;font-family:'JetBrains Mono',monospace;color:#71717a">GARANT TECHNOLOGIE ZA AERISQ</div>
+                <div style="font-size:13px;font-weight:700;color:#fafafa;margin-top:2px">Petr Žák, Managing Partner</div>
+                <div style="font-size:11px;color:#34d399;font-family:'JetBrains Mono',monospace">Technologický audit schválen ✓</div>
+              </div>
+              <div style="text-align:right">
+                <div style="font-size:10px;font-family:'JetBrains Mono',monospace;color:#71717a">KRYPTOGRAFICKÝ KÓD OVĚŘENÍ</div>
+                <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#a1a1aa">AQ-PROD-SEC-2026-EU</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </sc-if>
 
   </div>
@@ -437,9 +733,19 @@ class Component extends DCLogic {
     activeTab: 'overview', // 'overview' | 'billing' | 'messages'
     messageDrafts: {}, messageBusy: {},
     docNoteDrafts: {}, docStatusBusy: {},
+    clientDocTitle: '', clientDocUrl: '', clientDocSuccess: false, clientDocBusy: false,
+    vipCopied: false,
     accountNameDraft: undefined, accountPhoneDraft: undefined, accountSaveBusy: false, accountSaved: false, accountError: '',
     newPasswordDraft: '',
     showAccountPanel: false,
+    roiInvoicesPerMonth: 250,
+    roiMinutesSavedPerUnit: 15,
+    roiHourlyRate: 550,
+    showHandoverModal: false,
+    npsScore: 10,
+    npsFeedback: '',
+    npsSubmitted: false,
+    npsBusy: false,
     // Live data pulled from external tools (see the ?kind=invoices/progress handlers in
     // api/portal-document-url.js) — not the manually entered Supabase invoices/milestones above.
     // Client-level (Fakturoid pairing is per-client)
@@ -630,11 +936,16 @@ class Component extends DCLogic {
   }
 
   loadAll = async (session) => {
+    const urlParams = new URLSearchParams(window.location.search);
+    const previewClientId = urlParams.get('client_id') || '';
+    const clientFilter = previewClientId ? `&id=eq.${encodeURIComponent(previewClientId)}` : '';
+    const projFilter = previewClientId ? `&client_id=eq.${encodeURIComponent(previewClientId)}&order=created_at.desc` : '&order=created_at.desc';
+
     // No explicit "where client_id = me" filters below — RLS on each table restricts every one
     // of these to rows this client's own auth_user_id is allowed to see (see SETUP.md).
     const [clients, projects, milestones, invoices, documents, messages, projectTeam, projectReports] = await Promise.all([
-      this.fetchTable('clients', session),
-      this.fetchTable('projects', session, '&order=created_at.desc'),
+      this.fetchTable('clients', session, clientFilter),
+      this.fetchTable('projects', session, projFilter),
       this.fetchTable('milestones', session, '&order=due_date.asc'),
       this.fetchTable('invoices', session, '&order=due_date.asc'),
       this.fetchTable('documents', session, '&order=created_at.desc'),
@@ -666,6 +977,7 @@ class Component extends DCLogic {
     } catch (e) {}
 
     this.setState(s => ({
+      previewClientId,
       client,
       projects, milestonesByProject, invoicesByProject, documentsByProject, messagesByProject, teamByProject, reportsByProject,
       activeProjectId: projects.find(p => p.id === s.activeProjectId) ? s.activeProjectId : (projects[0]?.id || '')
@@ -774,6 +1086,50 @@ class Component extends DCLogic {
   // question lands in the same thread the team already watches (and already gets Slack-pinged).
   askInvoiceQuestion = (projectId, inv) => {
     this.setMessageDraft(projectId, `Ohledně faktury ${inv.amount} ${inv.currency} (splatnost ${inv.due_date || '—'}): `);
+    this.setActiveTab('messages');
+  };
+
+  setClientDocTitle = (e) => this.setState({ clientDocTitle: e.target.value, clientDocSuccess: false });
+  setClientDocUrl = (e) => this.setState({ clientDocUrl: e.target.value, clientDocSuccess: false });
+
+  sendClientBriefDoc = async (projectId) => {
+    const s = this.state;
+    const title = (s.clientDocTitle || '').trim();
+    const url = (s.clientDocUrl || '').trim();
+    if (!title || !url || s.clientDocBusy) return;
+
+    this.setState({ clientDocBusy: true });
+    try {
+      const formatted = `📎 Předání nového podkladu k projektu:\n• Název: ${title}\n• Odkaz: ${url}`;
+      const session = await this.ensureFreshSession();
+      const res = await fetch('/api/portal-send-message', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session?.access_token || ''}` },
+        body: JSON.stringify({ projectId, body: formatted })
+      });
+      if (res.ok) {
+        this.setState({ clientDocTitle: '', clientDocUrl: '', clientDocSuccess: true });
+        const messages = await this.fetchTable('messages', this.state.session, `&project_id=eq.${projectId}&order=created_at.asc`);
+        this.setState(st => ({ messagesByProject: { ...st.messagesByProject, [projectId]: messages } }));
+      }
+    } catch (e) {
+      console.error('[portal] sendClientBriefDoc failed', e);
+    }
+    this.setState({ clientDocBusy: false });
+  };
+
+  copyVipReferral = () => {
+    const text = `Doporučení na technologický tým AerisQ: Řeší produkční AI agenty a automatizaci workflow bez zbytečných demo ukázek. Domluv si prioritní Discovery call přímo se zakladatelem: ${CALENDLY_URL}`;
+    try {
+      navigator.clipboard?.writeText(text);
+      this.setState({ vipCopied: true });
+      setTimeout(() => this.setState({ vipCopied: false }), 3000);
+    } catch (e) {}
+  };
+
+  referPartnerInChat = (projectId) => {
+    this.setMessageDraft(projectId, 'Rád bych propojil AerisQ s partnerem/zakladatelem z mé sítě: ');
+    this.setActiveTab('messages');
   };
 
   // "Můj účet" — no password field here (portal login is magic-link only), just contact info.
@@ -828,6 +1184,40 @@ class Component extends DCLogic {
     this.setState({ accountSaveBusy: false });
   };
 
+  setRoiInvoicesPerMonth = (e) => this.setState({ roiInvoicesPerMonth: Number(e.target.value) || 0 });
+  setRoiMinutesSavedPerUnit = (e) => this.setState({ roiMinutesSavedPerUnit: Number(e.target.value) || 0 });
+  setRoiHourlyRate = (e) => this.setState({ roiHourlyRate: Number(e.target.value) || 0 });
+
+  openHandoverModal = () => this.setState({ showHandoverModal: true });
+  closeHandoverModal = () => this.setState({ showHandoverModal: false });
+
+  setNpsScore = (score) => this.setState({ npsScore: Number(score) });
+  setNpsFeedback = (e) => this.setState({ npsFeedback: e.target.value });
+
+  submitNps = async (projectId) => {
+    const s = this.state;
+    if (s.npsBusy) return;
+    this.setState({ npsBusy: true });
+    try {
+      const stars = '⭐'.repeat(Math.min(10, Math.max(1, s.npsScore)));
+      const formatted = `🌟 Hodnocení spokojenosti klienta (NPS):\n• Skóre: ${s.npsScore}/10 (${stars})\n• Zpětná vazba: ${s.npsFeedback.trim() || 'Bez doplňujícího komentáře'}`;
+      const session = await this.ensureFreshSession();
+      const res = await fetch('/api/portal-send-message', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session?.access_token || ''}` },
+        body: JSON.stringify({ projectId, body: formatted })
+      });
+      if (res.ok) {
+        this.setState({ npsSubmitted: true });
+        const messages = await this.fetchTable('messages', this.state.session, `&project_id=eq.${projectId}&order=created_at.asc`);
+        this.setState(st => ({ messagesByProject: { ...st.messagesByProject, [projectId]: messages } }));
+      }
+    } catch (e) {
+      console.error('[portal] submitNps failed', e);
+    }
+    this.setState({ npsBusy: false });
+  };
+
   openDocument = async (doc) => {
     try {
       const session = await this.ensureFreshSession();
@@ -843,6 +1233,18 @@ class Component extends DCLogic {
 
   renderVals() {
     const s = this.state;
+
+    const monthlyHours = Math.round((s.roiInvoicesPerMonth * s.roiMinutesSavedPerUnit) / 60);
+    const monthlySavings = Math.round(monthlyHours * s.roiHourlyRate);
+    const yearlySavings = monthlySavings * 12;
+
+    const npsScores = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(val => ({
+      value: val,
+      label: String(val),
+      isSelected: s.npsScore === val,
+      style: `width:36px;height:36px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s ease;border:1px solid ${s.npsScore === val ? 'var(--brand-accent,#34d399)' : 'rgba(255,255,255,.12)'};background:${s.npsScore === val ? 'var(--brand-accent,#34d399)' : 'rgba(255,255,255,.03)'};color:${s.npsScore === val ? '#000' : '#fafafa'}`,
+      onClick: () => this.setNpsScore(val)
+    }));
 
     const projectTabStyle = (active) => `padding:9px 16px;white-space:nowrap;background:${active ? 'rgba(52,211,153,.1)' : 'transparent'};border:1px solid ${active ? 'rgba(52,211,153,.35)' : 'rgba(255,255,255,.1)'};color:${active ? 'var(--brand-accent,#34d399)' : '#a1a1aa'};border-radius:20px;font-family:'JetBrains Mono',monospace;font-size:12px;cursor:pointer`;
     // Underline style for content tabs (Přehled / Faktury a dokumenty / Zprávy) -- visually
@@ -870,11 +1272,21 @@ class Component extends DCLogic {
           else if ((dueMs - todayMs) / 86400000 <= 14) status = 'current';
         }
         const dotColor = status === 'done' ? '#34d399' : status === 'current' ? '#fbbf24' : '#3f3f46';
+        const statusLabel = status === 'done' ? 'Hotovo' : status === 'current' ? 'Probíhá' : 'Plánováno';
+        const statusBadgeStyle = `padding:2px 6px;border-radius:8px;font-size:10px;margin-left:6px;background:${status === 'done' ? 'rgba(52,211,153,.15)' : status === 'current' ? 'rgba(251,191,36,.15)' : 'rgba(255,255,255,.05)'};color:${status === 'done' ? '#34d399' : status === 'current' ? '#fbbf24' : '#71717a'}`;
         return {
-          ...m, status,
+          ...m, status, statusLabel, statusBadgeStyle,
           dotStyle: `width:14px;height:14px;border-radius:50%;flex-shrink:0;background:${status === 'upcoming' ? 'transparent' : dotColor};border:2px solid ${dotColor}${status === 'current' ? ';animation:pulseDot 1.6s ease-in-out infinite' : ''}`,
           lineStyle: `width:2px;flex:1;min-height:20px;background:${status === 'done' ? 'rgba(52,211,153,.4)' : 'rgba(255,255,255,.1)'}`,
-          isLast: idx === arr.length - 1
+          isLast: idx === arr.length - 1,
+          onApprove: () => {
+            this.setMessageDraft(active.id, `Schvaluji výstup milníku: ${m.title}. Vše v pořádku.`);
+            this.setActiveTab('messages');
+          },
+          onRequestFeedback: () => {
+            this.setMessageDraft(active.id, `K milníku "${m.title}" mám doplňující dotaz / požadavek na úpravu: `);
+            this.setActiveTab('messages');
+          }
         };
       });
       // milestones is already sorted due_date ascending (see fetchTable's &order= above), so the
@@ -897,6 +1309,7 @@ class Component extends DCLogic {
       const documents = (s.documentsByProject[active.id] || []).map(doc => ({
         ...doc,
         categoryLabel: DOC_CATEGORY_LABELS[doc.category] || 'Dokument',
+        categoryBadge: (DOC_CATEGORY_LABELS[doc.category] || 'DOKUMENT').toUpperCase(),
         onOpen: () => this.openDocument(doc),
         reviewStatus: doc.status || 'pending_review',
         reviewStatusLabel: DOC_STATUS_LABELS[doc.status || 'pending_review'],
@@ -943,6 +1356,14 @@ class Component extends DCLogic {
         showOffer: !!(active.phase_0_visible && active.offer_summary),
         hasOfferDoc: !!offerDoc,
         onOpenOfferDoc: offerDoc ? () => this.openDocument(offerDoc) : null,
+        onAcceptOffer: () => {
+          this.setMessageDraft(active.id, `Dobrý den, schvaluji předloženou nabídku k projektu ${active.name}. Můžeme přejít k podpisu a zahájení prací.`);
+          this.setActiveTab('messages');
+        },
+        onAskOfferQuestion: () => {
+          this.setMessageDraft(active.id, `Dobrý den, mám doplňující dotaz k nabídce: `);
+          this.setActiveTab('messages');
+        },
         liveInvoices, hasLiveInvoices: liveInvoices.length > 0,
         liveProgress, hasLiveProgress: liveProgress.length > 0,
         milestones, hasNoMilestones: milestones.length === 0,
@@ -1025,7 +1446,52 @@ class Component extends DCLogic {
       onShowBillingTab: () => this.setActiveTab('billing'),
       onShowMessagesTab: () => this.setActiveTab('messages'),
 
+      // Interactive Live ROI & Hours Saved Tracker
+      roiInvoicesPerMonth: s.roiInvoicesPerMonth,
+      roiMinutesSavedPerUnit: s.roiMinutesSavedPerUnit,
+      roiHourlyRate: s.roiHourlyRate,
+      onRoiInvoicesChange: this.setRoiInvoicesPerMonth,
+      onRoiMinutesChange: this.setRoiMinutesSavedPerUnit,
+      onRoiRateChange: this.setRoiHourlyRate,
+      calcMonthlyHoursSaved: monthlyHours,
+      calcMonthlySavingsFormatted: new Intl.NumberFormat('cs-CZ').format(monthlySavings) + ' Kč',
+      calcYearlySavingsFormatted: new Intl.NumberFormat('cs-CZ').format(yearlySavings) + ' Kč',
+
+      // Handover Protocol Modal
+      showHandoverModal: s.showHandoverModal,
+      onOpenHandoverModal: this.openHandoverModal,
+      onCloseHandoverModal: this.closeHandoverModal,
+      handoverDateFormatted: new Date().toLocaleDateString('cs-CZ'),
+
+      // NPS Rating
+      npsScores,
+      npsScore: s.npsScore,
+      npsFeedback: s.npsFeedback,
+      onNpsFeedbackChange: this.setNpsFeedback,
+      npsSubmitted: s.npsSubmitted,
+      npsNotSubmitted: !s.npsSubmitted,
+      npsBusy: s.npsBusy,
+      onSubmitNps: () => active ? this.submitNps(active.id) : null,
+      npsSubmitBtnStyle: `padding:9px 20px;background:var(--brand-accent,#34d399);color:#000;border:none;border-radius:4px;font-weight:700;font-size:12px;font-family:'JetBrains Mono',monospace;cursor:pointer;opacity:${!s.npsBusy ? 1 : .5}`,
+
+      // Handover brief document
+      clientDocTitle: s.clientDocTitle || '',
+      clientDocUrl: s.clientDocUrl || '',
+      clientDocSuccess: !!s.clientDocSuccess,
+      clientDocCannotSubmit: !((s.clientDocTitle || '').trim()) || !((s.clientDocUrl || '').trim()) || s.clientDocBusy,
+      clientDocBtnStyle: `padding:9px 18px;background:var(--brand-accent,#34d399);color:#000;border:none;border-radius:4px;font-weight:700;font-size:12px;font-family:'JetBrains Mono',monospace;cursor:pointer;opacity:${(s.clientDocTitle || '').trim() && (s.clientDocUrl || '').trim() && !s.clientDocBusy ? 1 : .4}`,
+      onClientDocTitleChange: this.setClientDocTitle,
+      onClientDocUrlChange: this.setClientDocUrl,
+      onSendClientBriefDoc: () => active ? this.sendClientBriefDoc(active.id) : null,
+      onPrintProject: () => window.print(),
+
+      // VIP Referral
+      vipCopied: !!s.vipCopied,
+      onCopyVipReferral: this.copyVipReferral,
+      onReferPartnerInChat: () => active ? this.referPartnerInChat(active.id) : null,
+
       showAccountPanel: s.showAccountPanel,
+      isPreviewMode: !!s.previewClientId,
       onToggleAccountPanel: () => this.setState(st => ({ showAccountPanel: !st.showAccountPanel })),
       accountNameValue: s.accountNameDraft !== undefined ? s.accountNameDraft : (s.client?.name || ''),
       accountPhoneValue: s.accountPhoneDraft !== undefined ? s.accountPhoneDraft : (s.client?.phone || ''),

@@ -413,14 +413,20 @@ async function handleSetClientPassword(req, res) {
   }
 
   try {
+    const primaryEmail = (client.email || '').split(/[,;]/)[0].trim();
+    if (!primaryEmail) {
+      res.status(400).json({ error: 'invalid_email' });
+      return;
+    }
+
     if (!client.auth_user_id) {
       let authUserId;
       try {
-        const created = await adminCreateUser({ email: client.email, password, emailConfirm: true });
+        const created = await adminCreateUser({ email: primaryEmail, password, emailConfirm: true });
         authUserId = created.id;
       } catch (e) {
         if (!e.isDuplicateEmail) throw e;
-        const existing = await getUserByEmail(client.email);
+        const existing = await getUserByEmail(primaryEmail);
         if (!existing) throw e;
         await adminSetUserPassword(existing.id, password);
         authUserId = existing.id;

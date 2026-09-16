@@ -69,6 +69,75 @@
 </sc-if>
 
 <sc-if value="{{ isLoggedIn }}" hint-placeholder-val="{{ false }}">
+  <!-- Toast Notification Popup -->
+  <sc-if value="{{ hasToastMessage }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;bottom:24px;right:24px;z-index:9999;background:#34d399;color:#000;font-weight:700;font-family:'JetBrains Mono',monospace;font-size:12px;padding:12px 20px;border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.8);display:flex;align-items:center;gap:8px">
+      {{ toastMessage }}
+    </div>
+  </sc-if>
+
+  <!-- Cmd+K Command Bar Overlay Modal -->
+  <sc-if value="{{ isCommandBarOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.75);backdrop-filter:blur(8px);z-index:999;display:flex;align-items:flex-start;justify-content:center;padding:10vh 20px 20px">
+      <div style="background:#0c0c0c;border:1px solid rgba(52,211,153,.4);border-radius:10px;width:100%;max-width:620px;box-shadow:0 25px 60px -15px rgba(0,0,0,.9);overflow:hidden;display:flex;flex-direction:column">
+        <div style="display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid rgba(255,255,255,.1);background:#050505">
+          <span style="color:#34d399;font-size:16px">⚡</span>
+          <input placeholder="Napište příkaz, jméno klienta, projekt nebo lead..." value="{{ commandBarQuery }}" onChange="{{ setCommandBarQuery }}" autoFocus style="flex:1;background:transparent;border:none;outline:none;color:#fafafa;font-size:14px;font-family:inherit" />
+          <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#71717a;background:rgba(255,255,255,.06);padding:3px 6px;border-radius:4px">ESC</span>
+        </div>
+        <div style="max-height:360px;overflow-y:auto;padding:8px">
+          <sc-if value="{{ hasCommandBarActions }}" hint-placeholder-val="{{ true }}">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#71717a;padding:6px 10px;letter-spacing:.04em">RYCHLÉ AKCE</div>
+            <sc-for list="{{ commandBarActions }}" as="act" hint-placeholder-count="4">
+              <button onClick="{{ act.onRun }}" style="width:100%;display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:transparent;border:none;border-radius:6px;color:#fafafa;font-size:13px;cursor:pointer;text-align:left">
+                <span>{{ act.label }}</span>
+                <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#71717a">{{ act.badge }}</span>
+              </button>
+            </sc-for>
+          </sc-if>
+          <sc-if value="{{ hasCommandBarResults }}" hint-placeholder-val="{{ true }}">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#71717a;padding:8px 10px 4px;letter-spacing:.04em">NALEZENÉ POLOŽKY</div>
+            <sc-for list="{{ commandBarResults }}" as="res" hint-placeholder-count="3">
+              <button onClick="{{ res.onSelect }}" style="width:100%;display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:transparent;border:none;border-radius:6px;color:#fafafa;font-size:13px;cursor:pointer;text-align:left">
+                <div>
+                  <div style="font-weight:600">{{ res.title }}</div>
+                  <div style="font-size:11px;color:#71717a;font-family:'JetBrains Mono',monospace">{{ res.subtitle }}</div>
+                </div>
+                <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#34d399;background:rgba(52,211,153,.1);padding:2px 6px;border-radius:4px">{{ res.category }}</span>
+              </button>
+            </sc-for>
+          </sc-if>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 18px;border-top:1px solid rgba(255,255,255,.08);background:#050505;font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a">
+          <span>Stiskněte <strong style="color:#d4d4d8">Cmd + K</strong> odkudkoliv</span>
+          <button onClick="{{ closeCommandBar }}" style="background:none;border:none;color:#71717a;cursor:pointer;font-family:inherit">Zavřít</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- Morning Briefing Modal Overlay -->
+  <sc-if value="{{ isDigestModalOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.8);backdrop-filter:blur(8px);z-index:999;display:flex;align-items:center;justify-content:center;padding:20px">
+      <div style="background:#0c0c0c;border:1px solid rgba(52,211,153,.4);border-radius:10px;width:100%;max-width:580px;box-shadow:0 25px 60px -15px rgba(0,0,0,.9);overflow:hidden;display:flex;flex-direction:column">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid rgba(255,255,255,.1);background:#050505">
+          <div style="display:flex;align-items:center;gap:8px">
+            <span style="color:#34d399;font-size:16px">📱</span>
+            <strong style="font-size:15px;color:#fafafa">AERISQ RANNÍ BRIEFING (CEO DIGEST)</strong>
+          </div>
+          <button onClick="{{ closeDigestModal }}" style="background:none;border:none;color:#71717a;font-size:16px;cursor:pointer">✕</button>
+        </div>
+        <div style="padding:20px;background:#050505">
+          <pre style="margin:0;padding:16px;background:#000;border:1px solid rgba(255,255,255,.1);border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:12px;color:#34d399;line-height:1.6;white-space:pre-wrap">{{ morningBriefingText }}</pre>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-top:1px solid rgba(255,255,255,.1);background:#0a0a0a">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a">Připraveno pro Telegram / WhatsApp / Slack</span>
+          <button onClick="{{ onCopyMorningBriefing }}" style="background:#34d399;color:#000;border:none;border-radius:4px;padding:8px 16px;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px">📋 Zkopírovat do schránky</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
   <nav style="position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px clamp(20px,4vw,40px);background:rgba(0,0,0,.9);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.08);flex-wrap:wrap">
     <div style="display:flex;align-items:center;gap:8px">
       <span style="display:flex;align-items:center;gap:4px">
@@ -80,7 +149,11 @@
       </span>
       <span style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:17px;letter-spacing:-.02em">Aeris<span style="color:#34d399">Q</span> <span style="color:#71717a;font-weight:500">/ admin</span></span>
     </div>
-    <div style="display:flex;align-items:center;gap:16px">
+    <div style="display:flex;align-items:center;gap:12px">
+      <button onClick="{{ toggleCommandBar }}" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#d4d4d8;border-radius:4px;padding:6px 12px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;display:inline-flex;align-items:center;gap:8px">
+        <span>🔍 Hledat</span>
+        <span style="background:rgba(255,255,255,.1);padding:1px 5px;border-radius:3px;color:#a1a1aa;font-size:10px">⌘K</span>
+      </button>
       <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a">{{ sessionEmail }}</span>
       <button onClick="{{ logout }}" style="background:transparent;border:1px solid rgba(255,255,255,.14);color:#a1a1aa;border-radius:4px;padding:7px 14px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer">Sign out</button>
     </div>
@@ -108,6 +181,423 @@
   </div>
 
   <div id="staff-content" class="{{ viewerReadonlyClass }}" style="max-width:1200px;margin:0 auto;padding:32px clamp(20px,4vw,40px) 80px">
+
+    <sc-if value="{{ isDashboardTab }}" hint-placeholder-val="{{ true }}">
+      <div style="display:flex;flex-direction:column;gap:28px">
+
+        <!-- Executive Header & Quick Actions -->
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:18px 22px">
+          <div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399;letter-spacing:.04em;margin-bottom:4px">// AERISQ ENTERPRISE OPERATING SYSTEM · CEO HQ</div>
+            <h1 style="font-size:20px;font-weight:800;margin:0;color:#fafafa">Firemní mozek & Exekutivní výsledovka</h1>
+            <div style="font-size:12px;color:#71717a;margin-top:2px">Finanční výsledky, unit economics, marže, pipeline a zdraví firmy na 1 kliknutí.</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+            <button onClick="{{ onOpenMorningBriefing }}" style="background:#34d399;color:#000;border:none;border-radius:4px;padding:9px 15px;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px">📱 Ranní briefing</button>
+            <button onClick="{{ onQuickNewClient }}" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#fafafa;border-radius:4px;padding:9px 14px;font-family:'JetBrains Mono',monospace;font-size:12px;cursor:pointer;font-weight:600">+ Nový klient</button>
+            <button onClick="{{ onQuickAddReward }}" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#fafafa;border-radius:4px;padding:9px 14px;font-family:'JetBrains Mono',monospace;font-size:12px;cursor:pointer">💰 Odměny obchodníků</button>
+            <button onClick="{{ exportLeadsToCsv }}" style="background:transparent;border:1px solid rgba(255,255,255,.14);color:#a1a1aa;border-radius:4px;padding:9px 14px;font-family:'JetBrains Mono',monospace;font-size:12px;cursor:pointer">📥 Export leadů (CSV)</button>
+            <button onClick="{{ onPrintExecutiveReport }}" style="background:transparent;border:1px solid rgba(255,255,255,.14);color:#a1a1aa;border-radius:4px;padding:9px 12px;font-family:'JetBrains Mono',monospace;font-size:12px;cursor:pointer" title="Vytisknout souhrn">🖨️ Tisk</button>
+          </div>
+        </div>
+
+        <!-- Target vs. Actual Teploměr (Měsíční cíl obratu) -->
+        <div style="background:#0a0a0a;border:1px solid rgba(52,211,153,.3);border-radius:8px;padding:20px;display:flex;flex-direction:column;gap:14px">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+            <div>
+              <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399;letter-spacing:.04em">// TARGET VS. ACTUAL · MĚSÍČNÍ TEPLOMĚR</div>
+              <h3 style="font-size:16px;font-weight:800;margin:2px 0 0;color:#fafafa">Cíl tržeb: <span style="color:#34d399">{{ targetFormatted }}</span></h3>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="font-family:'JetBrains Mono',monospace;font-size:11px;background:rgba(52,211,153,.15);color:#34d399;padding:4px 10px;border-radius:20px;font-weight:700">{{ paceStatusLabel }}</span>
+              <button onClick="{{ onToggleEditTarget }}" style="background:transparent;border:1px solid rgba(255,255,255,.14);color:#a1a1aa;border-radius:4px;padding:5px 10px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer">⚙️ Změnit cíl</button>
+            </div>
+          </div>
+
+          <div>
+            <div style="display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:12px;margin-bottom:6px">
+              <span style="color:#fafafa;font-weight:700">{{ monthPaidRevenueFormatted }} <span style="color:#71717a;font-weight:400">uhrazeno</span></span>
+              <span style="color:#34d399;font-weight:800">{{ targetProgressPct }}% dosaženo</span>
+            </div>
+            <div style="width:100%;height:10px;background:rgba(255,255,255,.08);border-radius:5px;overflow:hidden">
+              <div style="width:{{ targetProgressWidth }};height:100%;background:linear-gradient(90deg, #10b981, #34d399);border-radius:5px"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;margin-top:6px;flex-wrap:wrap;gap:6px">
+              <span>Den {{ currentDayOfMonth }}/{{ daysInMonth }} v měsíci</span>
+              <span>Zbývá vybrat: <strong style="color:#fbbf24">{{ targetRemainingFormatted }}</strong> (do konce měsíce {{ daysRemainingInMonth }} dní)</span>
+            </div>
+          </div>
+
+          <sc-if value="{{ isEditingTarget }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;align-items:center;gap:8px;padding-top:10px;border-top:1px solid rgba(255,255,255,.08);flex-wrap:wrap">
+              <label style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a">Měsíční cíl (CZK):</label>
+              <input type="number" value="{{ monthlyTargetDraft }}" onChange="{{ setMonthlyTargetDraft }}" style="{{ inputStyle }};width:160px;padding:6px 10px" />
+              <button onClick="{{ onSaveMonthlyTarget }}" style="{{ primaryBtnStyle }};padding:6px 14px;font-size:11px">Uložit cíl</button>
+              <button onClick="{{ onCloseEditTarget }}" style="background:transparent;border:1px solid rgba(255,255,255,.14);color:#a1a1aa;border-radius:4px;padding:6px 10px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer">Zrušit</button>
+            </div>
+          </sc-if>
+        </div>
+
+        <!-- Deal Velocity & Detektor stagnujících zakázek -->
+        <sc-if value="{{ hasStalledDeals }}" hint-placeholder-val="{{ true }}">
+          <div style="background:rgba(251,191,36,.04);border:1px solid rgba(251,191,36,.25);border-radius:8px;padding:18px">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px">
+              <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#fbbf24;letter-spacing:.04em;font-weight:700">⏳ DEAL VELOCITY · DETEKTOR STAGNUJÍCÍCH ZAKÁZEK ({{ stalledDealsCount }})</div>
+              <span style="font-size:11px;color:#71717a;font-family:'JetBrains Mono',monospace">Zkrácení prodejního cyklu</span>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px">
+              <sc-for list="{{ stalledDealsList }}" as="sd" hint-placeholder-count="3">
+                <div style="background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.08);border-radius:6px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px">
+                  <div>
+                    <div style="display:flex;align-items:center;gap:6px">
+                      <span style="font-size:10px;font-family:'JetBrains Mono',monospace;background:rgba(251,191,36,.15);color:#fbbf24;padding:2px 6px;border-radius:4px;font-weight:700">{{ sd.durationBadge }}</span>
+                      <span style="font-size:12px;font-weight:700;color:#fafafa">{{ sd.title }}</span>
+                    </div>
+                    <div style="font-size:11px;color:#a1a1aa;margin-top:2px">{{ sd.subtitle }}</div>
+                  </div>
+                  <button onClick="{{ sd.onAction }}" style="background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.3);color:#fbbf24;border-radius:4px;padding:5px 10px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;white-space:nowrap">{{ sd.actionLabel }} →</button>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- Finanční výsledovka & Period Switcher (Týdenní / Měsíční / Kvartální / Roční) -->
+        <div style="background:#0a0a0a;border:1px solid rgba(52,211,153,.3);border-radius:8px;padding:22px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;flex-wrap:wrap;gap:12px">
+            <div>
+              <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399;letter-spacing:.04em;margin-bottom:2px">// FINANČNÍ VÝSLEDOVKA & UNIT ECONOMICS</div>
+              <h2 style="font-size:17px;font-weight:800;margin:0;color:#fafafa">Výsledky za období: <span style="color:#34d399">{{ activePeriodLabel }}</span></h2>
+            </div>
+            <!-- Period Selector Tabs -->
+            <div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:2px">
+              <sc-for list="{{ dashboardPeriodTabs }}" as="pt" hint-placeholder-count="5">
+                <button onClick="{{ pt.onClick }}" style="{{ pt.style }}">{{ pt.label }}</button>
+              </sc-for>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+            <!-- 1. Uhrazeno v období -->
+            <div style="background:rgba(255,255,255,.02);border:1px solid rgba(52,211,153,.2);border-radius:6px;padding:16px">
+              <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#71717a;margin-bottom:4px">💳 UHRAZENO (CASH-IN)</div>
+              <div style="font-size:22px;font-weight:800;font-family:'JetBrains Mono',monospace;color:#34d399">{{ periodPaidRevenueFormatted }}</div>
+              <div style="font-size:11px;color:#71717a;margin-top:4px">{{ periodPaidInvoicesCount }} uhrazených faktur</div>
+            </div>
+
+            <!-- 2. Fakturováno celkem v období -->
+            <div style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);border-radius:6px;padding:16px">
+              <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#71717a;margin-bottom:4px">🧾 FAKTUROVÁNO V OBDOBÍ</div>
+              <div style="font-size:22px;font-weight:800;font-family:'JetBrains Mono',monospace;color:#fafafa">{{ periodTotalInvoicedFormatted }}</div>
+              <div style="font-size:11px;color:#fbbf24;margin-top:4px">K proplacení: {{ periodUnpaidRevenueFormatted }}</div>
+            </div>
+
+            <!-- 3. Náklady na provize / delivery -->
+            <div style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);border-radius:6px;padding:16px">
+              <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#71717a;margin-bottom:4px">👥 NÁKLADY & PROVIZE TÝMU</div>
+              <div style="font-size:22px;font-weight:800;font-family:'JetBrains Mono',monospace;color:#fafafa">{{ periodCostFormatted }}</div>
+              <div style="font-size:11px;color:#71717a;margin-top:4px">Odměny obchodníků v období</div>
+            </div>
+
+            <!-- 4. Hrubý zisk & Marže -->
+            <div style="background:rgba(52,211,153,.04);border:1px solid rgba(52,211,153,.3);border-radius:6px;padding:16px">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+                <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#34d399">💎 HRUBÝ ZISK (PROFIT)</span>
+                <span style="font-family:'JetBrains Mono',monospace;font-size:10px;background:rgba(52,211,153,.15);color:#34d399;padding:1px 6px;border-radius:4px;font-weight:700">{{ periodGrossMarginPct }}% MARŽE</span>
+              </div>
+              <div style="font-size:22px;font-weight:800;font-family:'JetBrains Mono',monospace;color:#fafafa">{{ periodGrossProfitFormatted }}</div>
+              <div style="font-size:11px;color:#34d399;margin-top:4px">Přírůstek: +{{ periodClientsCount }} klientů, +{{ periodLeadsCount }} leadů</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2 Enterprise Pilíře: ARR Retainer Machine & Lead Intelligence -->
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px">
+          <!-- ARR Retainer Machine -->
+          <div style="background:#0a0a0a;border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:20px;display:flex;flex-direction:column;justify-content:space-between">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+                <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399">🔁 AI RETAINER & ARR ENGINE</span>
+                <span style="font-family:'JetBrains Mono',monospace;font-size:10px;background:rgba(52,211,153,.12);color:#34d399;padding:2px 6px;border-radius:4px">NRR TARGET > 120%</span>
+              </div>
+              <div style="font-size:20px;font-weight:800;font-family:'JetBrains Mono',monospace;color:#fafafa;margin-bottom:2px">MRR: {{ retainerMRRFormatted }} <span style="font-size:12px;color:#71717a;font-weight:500">/ měsíc</span></div>
+              <div style="font-size:14px;color:#a1a1aa;font-family:'JetBrains Mono',monospace">ARR Run-rate: <strong style="color:#fafafa">{{ retainerARRFormatted }}</strong></div>
+            </div>
+            <div style="margin-top:14px;padding-top:10px;border-top:1px solid rgba(255,255,255,.08);font-size:12px;color:#71717a">
+              {{ deployedProjectsCount }} nasazených projektů v Fázi 3 připravených na měsíční SLA & maintenance retainery.
+            </div>
+          </div>
+
+          <!-- Enterprise Lead Intelligence -->
+          <div style="background:#0a0a0a;border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:20px;display:flex;flex-direction:column;justify-content:space-between">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+                <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a">🎯 ENTERPRISE VALUE SCORING</span>
+                <span style="font-family:'JetBrains Mono',monospace;font-size:10px;background:rgba(251,191,36,.12);color:#fbbf24;padding:2px 6px;border-radius:4px">HIGH VALUE PIPELINE</span>
+              </div>
+              <div style="font-size:20px;font-weight:800;font-family:'JetBrains Mono',monospace;color:#fafafa;margin-bottom:2px">{{ enterpriseLeadsCount }} <span style="font-size:13px;color:#71717a;font-weight:500">Tier 1 Enterprise leadů</span></div>
+              <div style="font-size:12px;color:#a1a1aa">Celkový pipeline pool: {{ totalLeadsCount }} poptávek</div>
+            </div>
+            <div style="margin-top:14px;padding-top:10px;border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;font-size:12px;color:#71717a">
+              <span>Time-to-Production: <strong>&lt; 14 dní</strong></span>
+              <button onClick="{{ onGoToLeadsTab }}" style="background:none;border:none;color:#34d399;font-size:11px;font-family:'JetBrains Mono',monospace;cursor:pointer;text-decoration:underline">Zobrazit leady →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2 Strategické Pilíře: Client Health & Team Capacity -->
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px">
+          <!-- Client Health Score & Churn Risk Radar -->
+          <div style="background:#0a0a0a;border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:20px;display:flex;flex-direction:column;justify-content:space-between">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+                <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399">🛡️ CLIENT HEALTH & RETENTION</span>
+                <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#71717a">OCHRANA MRR / RETENCE</span>
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin-bottom:12px">
+                <div style="background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.2);padding:10px 6px;border-radius:6px">
+                  <div style="font-size:18px;font-weight:800;font-family:'JetBrains Mono',monospace;color:#34d399">{{ healthyClientsCount }}</div>
+                  <div style="font-size:10px;font-family:'JetBrains Mono',monospace;color:#71717a;margin-top:2px">🟢 Zdraví</div>
+                </div>
+                <div style="background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.2);padding:10px 6px;border-radius:6px">
+                  <div style="font-size:18px;font-weight:800;font-family:'JetBrains Mono',monospace;color:#fbbf24">{{ warningClientsCount }}</div>
+                  <div style="font-size:10px;font-family:'JetBrains Mono',monospace;color:#71717a;margin-top:2px">🟡 Pozor</div>
+                </div>
+                <div style="background:rgba(248,113,113,.08);border:1px solid rgba(248,113,113,.2);padding:10px 6px;border-radius:6px">
+                  <div style="font-size:18px;font-weight:800;font-family:'JetBrains Mono',monospace;color:#f87171">{{ criticalClientsCount }}</div>
+                  <div style="font-size:10px;font-family:'JetBrains Mono',monospace;color:#71717a;margin-top:2px">🔴 Riziko</div>
+                </div>
+              </div>
+              <div style="font-size:12px;color:#a1a1aa">
+                Průměrný Health Score klientské báze: <strong style="color:#fafafa">{{ overallHealthScorePct }}%</strong>
+              </div>
+            </div>
+            <div style="margin-top:14px;padding-top:10px;border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;font-size:11px;font-family:'JetBrains Mono',monospace">
+              <span style="color:#71717a">Nulový churn cíl</span>
+              <button onClick="{{ onGoToClientsTab }}" style="background:none;border:none;color:#34d399;font-size:11px;font-family:'JetBrains Mono',monospace;cursor:pointer;text-decoration:underline">Zobrazit klienty →</button>
+            </div>
+          </div>
+
+          <!-- Team Capacity & Resource Allocation -->
+          <div style="background:#0a0a0a;border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:20px;display:flex;flex-direction:column;justify-content:space-between">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+                <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#60a5fa">👥 KAPACITA TÝMU & VYTÍŽENÍ</span>
+                <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#71717a">RESOURCE ALLOCATION</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <sc-for list="{{ teamCapacityList }}" as="tc" hint-placeholder-count="3">
+                  <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;padding:6px 8px;background:rgba(255,255,255,.02);border-radius:4px">
+                    <div>
+                      <span style="font-weight:600;color:#fafafa">{{ tc.name }}</span>
+                      <span style="font-size:10px;color:#71717a;font-family:'JetBrains Mono',monospace;margin-left:6px">({{ tc.roleLabel }})</span>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:8px">
+                      <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#a1a1aa">{{ tc.projectsCount }} projektů</span>
+                      <span style="{{ tc.badgeStyle }}">{{ tc.statusLabel }}</span>
+                    </div>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+            <div style="margin-top:14px;padding-top:10px;border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;font-size:11px;font-family:'JetBrains Mono',monospace">
+              <span style="color:#71717a">Dostupná kapacita: <strong style="color:#34d399">{{ availableCapacitySlots }} slotů</strong></span>
+              <button onClick="{{ onGoToTeamTab }}" style="background:none;border:none;color:#34d399;font-size:11px;font-family:'JetBrains Mono',monospace;cursor:pointer;text-decoration:underline">Správa týmu →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Topline KPI Cards -->
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px">
+          <!-- 1. Obrat & Finance celkově -->
+          <div style="background:#0a0a0a;border:1px solid rgba(52,211,153,.3);border-radius:8px;padding:18px;display:flex;flex-direction:column;justify-content:space-between">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+                <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399">💰 FINANCE (ALL-TIME)</span>
+                <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#a1a1aa">{{ paidInvoicesCount }}/{{ totalInvoicesCount }} faktur</span>
+              </div>
+              <div style="font-size:24px;font-weight:800;font-family:'JetBrains Mono',monospace;color:#fafafa;margin-bottom:4px">{{ paidRevenueFormatted }}</div>
+              <div style="color:#71717a;font-size:12px">Uhrazený obrat od vzniku</div>
+            </div>
+            <div style="margin-top:14px;padding-top:10px;border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;font-size:11px;font-family:'JetBrains Mono',monospace">
+              <span style="color:#fbbf24">K proplacení: {{ unpaidRevenueFormatted }}</span>
+              <button onClick="{{ onGoToInvoicesTab }}" style="background:none;border:none;color:#34d399;font-size:11px;font-family:'JetBrains Mono',monospace;cursor:pointer;text-decoration:underline">Faktury →</button>
+            </div>
+          </div>
+
+          <!-- 2. Projekty & Fáze -->
+          <div style="background:#0a0a0a;border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:18px;display:flex;flex-direction:column;justify-content:space-between">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+                <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a">🚀 PROJEKTY V BĚHU</span>
+                <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#34d399">{{ activeProjectsCount }} aktivních</span>
+              </div>
+              <div style="font-size:24px;font-weight:800;font-family:'JetBrains Mono',monospace;color:#fafafa;margin-bottom:4px">{{ totalProjectsCount }} <span style="font-size:13px;color:#71717a;font-weight:500">projektů</span></div>
+              <div style="color:#71717a;font-size:12px">Rozděleno do produkčních fází</div>
+            </div>
+            <div style="margin-top:14px;padding-top:10px;border-top:1px solid rgba(255,255,255,.08);display:flex;gap:6px;flex-wrap:wrap">
+              <span style="font-family:'JetBrains Mono',monospace;font-size:10px;background:rgba(251,191,36,.12);color:#fbbf24;padding:2px 6px;border-radius:4px">0: Nabídka ({{ phase0Count }})</span>
+              <span style="font-family:'JetBrains Mono',monospace;font-size:10px;background:rgba(52,211,153,.12);color:#34d399;padding:2px 6px;border-radius:4px">1: Discovery ({{ phase1Count }})</span>
+              <span style="font-family:'JetBrains Mono',monospace;font-size:10px;background:rgba(96,165,250,.12);color:#60a5fa;padding:2px 6px;border-radius:4px">2: Engineering ({{ phase2Count }})</span>
+              <span style="font-family:'JetBrains Mono',monospace;font-size:10px;background:rgba(168,85,247,.12);color:#a855f7;padding:2px 6px;border-radius:4px">3: Deploy ({{ phase3Count }})</span>
+            </div>
+          </div>
+
+          <!-- 3. Klienti & Konverze -->
+          <div style="background:#0a0a0a;border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:18px;display:flex;flex-direction:column;justify-content:space-between">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+                <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a">👥 KLIENTI & PIPELINE</span>
+                <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#34d399">+{{ newClientsThisMonth }} tento měsíc</span>
+              </div>
+              <div style="font-size:24px;font-weight:800;font-family:'JetBrains Mono',monospace;color:#fafafa;margin-bottom:4px">{{ activeClientsCount }} <span style="font-size:13px;color:#71717a;font-weight:500">aktivních</span></div>
+              <div style="color:#71717a;font-size:12px">Celkem {{ totalClientsCount }} zavedených klientů</div>
+            </div>
+            <div style="margin-top:14px;padding-top:10px;border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;font-size:11px;font-family:'JetBrains Mono',monospace">
+              <span style="color:#a1a1aa">Leady: {{ totalLeadsCount }}</span>
+              <span style="color:#34d399">Konverze: {{ leadConversionRate }}%</span>
+            </div>
+          </div>
+
+          <!-- 4. Zdraví & Blocker Radar -->
+          <div style="background:#0a0a0a;border:1px solid {{ blockerRadarBorderColor }};border-radius:8px;padding:18px;display:flex;flex-direction:column;justify-content:space-between">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+                <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:{{ blockerRadarColor }}">⚡ RADAR & ALERTŮ</span>
+                <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:{{ blockerRadarColor }}">{{ totalBlockersCount }} k řešení</span>
+              </div>
+              <div style="font-size:24px;font-weight:800;font-family:'JetBrains Mono',monospace;color:#fafafa;margin-bottom:4px">{{ urgentRepliesCount }} <span style="font-size:13px;color:#71717a;font-weight:500">zpráv k odpovědi</span></div>
+              <div style="color:#71717a;font-size:12px">Klienti čekající na reakci týmu</div>
+            </div>
+            <div style="margin-top:14px;padding-top:10px;border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;font-size:11px;font-family:'JetBrains Mono',monospace">
+              <span style="color:#fbbf24">Nabídky ke schválení: {{ pendingOffersCount }}</span>
+              <span style="color:#a1a1aa">Nepřiřazené leady: {{ unassignedLeadsCount }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Akutní alerty a Blocker radar detail -->
+        <sc-if value="{{ hasUrgentMatters }}" hint-placeholder-val="{{ true }}">
+          <div style="background:rgba(248,113,113,.04);border:1px solid rgba(248,113,113,.2);border-radius:8px;padding:18px">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px">
+              <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#f87171;letter-spacing:.04em;font-weight:700">🚨 VYŽADUJE POZORNOST VEDENÍ / TÝMU</div>
+              <span style="font-size:11px;color:#71717a;font-family:'JetBrains Mono',monospace">Okamžitá akce</span>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px">
+              <sc-for list="{{ urgentMatterItems }}" as="item" hint-placeholder-count="3">
+                <div style="background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.08);border-radius:6px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px">
+                  <div>
+                    <div style="font-size:12px;font-weight:700;color:#fafafa">{{ item.title }}</div>
+                    <div style="font-size:11px;color:#a1a1aa;margin-top:2px">{{ item.subtitle }}</div>
+                  </div>
+                  <button onClick="{{ item.onAction }}" style="background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.3);color:#34d399;border-radius:4px;padding:5px 10px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;white-space:nowrap">{{ item.actionLabel }} →</button>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- Obchodní tým & Výkonnost obchodníků (Sales Leaderboard) -->
+        <div style="background:#0a0a0a;border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:22px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px">
+            <div>
+              <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399;letter-spacing:.04em">// VÝKON OBCHODNÍKŮ & PROVIZE</div>
+              <h2 style="font-size:16px;font-weight:700;margin:2px 0 0;color:#fafafa">Sales Leaderboard</h2>
+            </div>
+            <button onClick="{{ onQuickAddReward }}" style="background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.3);color:#34d399;border-radius:4px;padding:6px 12px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;font-weight:600">+ Přidat odměnu</button>
+          </div>
+          <div style="overflow-x:auto">
+            <table style="width:100%;border-collapse:collapse;font-size:13px;text-align:left">
+              <thead>
+                <tr style="border-bottom:1px solid rgba(255,255,255,.08);color:#71717a;font-family:'JetBrains Mono',monospace;font-size:11px">
+                  <th style="padding:8px 10px">OBCHODNÍK</th>
+                  <th style="padding:8px 10px">LEADY</th>
+                  <th style="padding:8px 10px">KLIENTI</th>
+                  <th style="padding:8px 10px">OBJEM PROJEKTŮ</th>
+                  <th style="padding:8px 10px">VYPLACENÉ ODMĚNY</th>
+                  <th style="padding:8px 10px;text-align:right">AKCE</th>
+                </tr>
+              </thead>
+              <tbody>
+                <sc-for list="{{ dashboardSalesReps }}" as="rep" hint-placeholder-count="3">
+                  <tr style="border-bottom:1px solid rgba(255,255,255,.04)">
+                    <td style="padding:10px">
+                      <div style="font-weight:600;color:#fafafa">{{ rep.name }}</div>
+                      <div style="font-size:11px;color:#71717a;font-family:'JetBrains Mono',monospace">{{ rep.email }}</div>
+                    </td>
+                    <td style="padding:10px;font-family:'JetBrains Mono',monospace;color:#a1a1aa">{{ rep.leadsCount }} leadů</td>
+                    <td style="padding:10px;font-family:'JetBrains Mono',monospace;color:#34d399;font-weight:600">{{ rep.clientsCount }} klientů</td>
+                    <td style="padding:10px;font-family:'JetBrains Mono',monospace;color:#fafafa;font-weight:700">{{ rep.dealsVolumeFormatted }}</td>
+                    <td style="padding:10px;font-family:'JetBrains Mono',monospace;color:#fbbf24">{{ rep.rewardsTotalFormatted }}</td>
+                    <td style="padding:10px;text-align:right">
+                      <button onClick="{{ rep.onFilterClientView }}" style="background:transparent;border:1px solid rgba(255,255,255,.14);color:#a1a1aa;border-radius:4px;padding:4px 8px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer">Zobrazit klienty →</button>
+                    </td>
+                  </tr>
+                </sc-for>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Živá matice projektů (Executive Project Pulse) -->
+        <div style="background:#0a0a0a;border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:22px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px">
+            <div>
+              <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;letter-spacing:.04em">ŽIVÁ MATICE PROJEKTŮ & FÁZE</div>
+              <h2 style="font-size:16px;font-weight:700;margin:2px 0 0;color:#fafafa">Stav všech realizací ({{ dashboardProjects.length }})</h2>
+            </div>
+            <!-- Filter pills -->
+            <div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:2px">
+              <sc-for list="{{ dashboardProjectFilterTabs }}" as="pf" hint-placeholder-count="5">
+                <button onClick="{{ pf.onClick }}" style="{{ pf.style }}">{{ pf.label }}</button>
+              </sc-for>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px">
+            <sc-for list="{{ dashboardProjects }}" as="dp" hint-placeholder-count="4">
+              <div style="background:#050505;border:1px solid rgba(255,255,255,.08);border-radius:6px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:12px">
+                <div>
+                  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px">
+                    <span style="{{ dp.phaseBadgeStyle }}">{{ dp.phaseLabel }}</span>
+                    <sc-if value="{{ dp.needsReply }}" hint-placeholder-val="{{ false }}">
+                      <span style="background:rgba(248,113,113,.15);border:1px solid rgba(248,113,113,.3);color:#f87171;font-family:'JetBrains Mono',monospace;font-size:10px;padding:2px 6px;border-radius:4px;font-weight:700">● Čeká na odpověď</span>
+                    </sc-if>
+                  </div>
+                  <div style="font-size:15px;font-weight:700;color:#fafafa;margin-bottom:2px">{{ dp.name }}</div>
+                  <div style="font-size:12px;color:#a1a1aa">{{ dp.clientName }} <span style="color:#52525b">({{ dp.clientCompany }})</span></div>
+                </div>
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;background:rgba(255,255,255,.02);padding:8px 10px;border-radius:4px;font-size:11px;font-family:'JetBrains Mono',monospace">
+                  <div>
+                    <span style="color:#71717a">Obchodník:</span>
+                    <div style="color:#d4d4d8;margin-top:1px">{{ dp.assignedRepName }}</div>
+                  </div>
+                  <div>
+                    <span style="color:#71717a">Cílový termín:</span>
+                    <div style="color:#d4d4d8;margin-top:1px">{{ dp.targetDate }}</div>
+                  </div>
+                  <div>
+                    <span style="color:#71717a">Milníky:</span>
+                    <div style="color:#34d399;margin-top:1px">{{ dp.milestonesProgress }}</div>
+                  </div>
+                  <div>
+                    <span style="color:#71717a">Fakturováno:</span>
+                    <div style="color:#fafafa;margin-top:1px;font-weight:700">{{ dp.invoicedTotal }}</div>
+                  </div>
+                </div>
+
+                <div style="display:flex;align-items:center;gap:8px;padding-top:4px;border-top:1px solid rgba(255,255,255,.06)">
+                  <button onClick="{{ dp.onOpenPortal }}" style="flex:1;background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.25);color:#34d399;border-radius:4px;padding:6px 10px;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;cursor:pointer">👁️ Otevřít portál</button>
+                  <button onClick="{{ dp.onGoToProject }}" style="background:transparent;border:1px solid rgba(255,255,255,.14);color:#a1a1aa;border-radius:4px;padding:6px 10px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer">Správa →</button>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+
+      </div>
+    </sc-if>
 
     <sc-if value="{{ isLeadsTab }}" hint-placeholder-val="{{ true }}">
       <div style="display:flex;flex-direction:column;gap:32px">
@@ -137,7 +627,13 @@
           </div>
         </div>
         <div>
-          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;letter-spacing:.04em;margin-bottom:12px">AUDIT REQUESTS ({{ auditRequests.length }})</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;letter-spacing:.04em">AUDIT REQUESTS ({{ auditRequests.length }})</div>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;flex:1;justify-content:flex-end">
+              <input placeholder="🔍 Hledat v leadech (jméno, firma, e-mail, tel, web)..." value="{{ leadSearchQuery }}" onChange="{{ setLeadSearchQuery }}" style="{{ inputStyle }};min-width:240px;max-width:380px;flex:1;padding:8px 12px;font-size:12px" />
+              <button onClick="{{ exportLeadsToCsv }}" style="background:transparent;border:1px solid rgba(255,255,255,.14);color:#a1a1aa;border-radius:4px;padding:8px 14px;font-family:'JetBrains Mono',monospace;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px">📥 Export CSV</button>
+            </div>
+          </div>
           <div style="display:flex;flex-direction:column;gap:12px">
             <sc-for list="{{ auditRequests }}" as="lead" hint-placeholder-count="3">
               <details style="border:1px solid rgba(255,255,255,.1);border-radius:6px;background:#0a0a0a;overflow:hidden">
@@ -189,7 +685,7 @@
                     </div>
                   </sc-if>
 
-                  <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+                  <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap">
                     <label style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399">STAV:</label>
                     <select value="{{ lead.status }}" onChange="{{ lead.onStatusChange }}" style="{{ smallSelectStyle }}">
                       <option value="new">🆕 Nová</option>
@@ -198,12 +694,13 @@
                       <option value="resolved">🏁 Vyřešeno</option>
                       <option value="not_interested">❌ Nezájem</option>
                     </select>
-                    <label style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399;margin-left:12px">OBCHODNÍK:</label>
+                    <label style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399;margin-left:8px">OBCHODNÍK:</label>
                     <select value="{{ lead.assignedToDraft }}" onChange="{{ lead.onAssignedToChange }}" style="{{ smallSelectStyle }}">
                       <sc-for list="{{ lead.salesRepOptions }}" as="rep" hint-placeholder-count="2">
                         <option value="{{ rep.id }}">{{ rep.name }}</option>
                       </sc-for>
                     </select>
+                    <button onClick="{{ lead.onConvertToClient }}" style="background:#34d399;color:#000;border:none;border-radius:4px;padding:6px 14px;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px"><span>🔄</span> Převést na klienta</button>
                     <button onClick="{{ lead.onDelete }}" style="margin-left:auto;background:transparent;border:1px solid rgba(248,113,113,.3);color:#f87171;border-radius:4px;padding:6px 12px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer">Smazat poptávku</button>
                   </div>
 
@@ -344,15 +841,21 @@
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:14px">
             <input placeholder="Name" value="{{ newClientName }}" onChange="{{ setNewClientName }}" style="{{ inputStyle }}" />
             <input placeholder="Company" value="{{ newClientCompany }}" onChange="{{ setNewClientCompany }}" style="{{ inputStyle }}" />
-            <input placeholder="Email" value="{{ newClientEmail }}" onChange="{{ setNewClientEmail }}" style="{{ inputStyle }}" />
+            <input placeholder="E-mail(y) — např. ceo@firma.cz, cto@firma.cz" value="{{ newClientEmail }}" onChange="{{ setNewClientEmail }}" style="{{ inputStyle }}" />
           </div>
           <button onClick="{{ createClient }}" disabled="{{ newClientCannotSubmit }}" style="{{ primaryBtnStyle }}">Add Client</button>
         </div>
 
-        <div style="display:flex;gap:8px;margin-bottom:14px">
-          <sc-for list="{{ clientFilterTabs }}" as="cf" hint-placeholder-count="2">
-            <button onClick="{{ cf.onClick }}" style="{{ cf.style }}">{{ cf.label }}</button>
-          </sc-for>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px">
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <sc-for list="{{ clientFilterTabs }}" as="cf" hint-placeholder-count="2">
+              <button onClick="{{ cf.onClick }}" style="{{ cf.style }}">{{ cf.label }}</button>
+            </sc-for>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;flex:1;justify-content:flex-end">
+            <input placeholder="🔍 Hledat v klientech (jméno, firma, e-mail, web)..." value="{{ clientSearchQuery }}" onChange="{{ setClientSearchQuery }}" style="{{ inputStyle }};min-width:240px;max-width:360px;flex:1;padding:8px 12px;font-size:12px" />
+            <button onClick="{{ exportClientsToCsv }}" style="background:transparent;border:1px solid rgba(255,255,255,.14);color:#a1a1aa;border-radius:4px;padding:8px 14px;font-family:'JetBrains Mono',monospace;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px">📥 Export CSV</button>
+          </div>
         </div>
       </sc-if>
 
@@ -368,6 +871,7 @@
                   <strong style="color:#fafafa;font-size:14px">{{ client.name }}</strong>
                 </sc-if>
                 <span style="{{ client.statusBadgeStyle }}">{{ client.statusBadgeLabel }}</span>
+                <span style="{{ client.healthBadgeStyle }}">{{ client.healthBadgeLabel }}</span>
                 <sc-if value="{{ client.hasNeedsReply }}" hint-placeholder-val="{{ false }}">
                   <span style="background:rgba(251,191,36,.12);color:#fbbf24;border:1px solid rgba(251,191,36,.3);border-radius:20px;padding:2px 8px;font-family:'JetBrains Mono',monospace;font-size:10px;margin-left:6px">💬 čeká na odpověď ({{ client.needsReplyCount }})</span>
                 </sc-if>
@@ -380,6 +884,7 @@
                 <div style="color:#71717a;font-size:12px;font-family:'JetBrains Mono',monospace">{{ client.company }} · {{ client.email }}</div>
               </div>
               <div style="display:flex;align-items:center;gap:8px">
+                <button onClick="{{ client.onOpenPortalPreview }}" style="background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.3);color:#34d399;border-radius:4px;padding:6px 12px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;font-weight:700">👁️ Portál</button>
                 <sc-if value="{{ client.canInvite }}" hint-placeholder-val="{{ false }}">
                   <button onClick="{{ client.onInvite }}" disabled="{{ client.inviteBusy }}" style="{{ client.inviteBtnStyle }}">{{ client.inviteBtnLabel }}</button>
                 </sc-if>
@@ -422,6 +927,11 @@
                     <sc-for list="{{ client.onboardingChecklist }}" as="step" hint-placeholder-count="6">
                       <span style="{{ step.badgeStyle }}">{{ step.icon }} {{ step.label }}</span>
                     </sc-for>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px;flex-wrap:wrap">
+                    <label style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#52525b;white-space:nowrap">E-maily klienta</label>
+                    <input placeholder="např. cto@firma.cz, ceo@firma.cz, finance@firma.cz" value="{{ client.emailDraft }}" onChange="{{ client.onEmailChange }}" style="{{ inputStyle }};flex:1;min-width:240px" />
+                    <button onClick="{{ client.onSaveEmail }}" style="{{ primaryBtnStyle }}">Uložit e-maily</button>
                   </div>
                   <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px">
                     <label style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#52525b;white-space:nowrap">Spolupráce od</label>
@@ -1095,6 +1605,45 @@
           </sc-for>
         </div>
       </div>
+
+      <!-- LTV & Kohortová analýza (Customer Lifetime Value) -->
+      <div style="margin-top:20px;border:1px solid rgba(52,211,153,.3);border-radius:8px;background:#0a0a0a;padding:22px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px">
+          <div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399;letter-spacing:.04em">// LTV & COHORT RETENTION ENGINE</div>
+            <h2 style="font-size:16px;font-weight:700;margin:2px 0 0;color:#fafafa">Kohortová analýza & Hodnota klienta (LTV)</h2>
+          </div>
+          <div style="background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.3);border-radius:4px;padding:6px 12px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399">
+            Průměrné LTV: <strong style="color:#fafafa">{{ averageLtvFormatted }}</strong>
+          </div>
+        </div>
+        <div style="overflow-x:auto">
+          <table style="width:100%;border-collapse:collapse;font-size:13px;text-align:left">
+            <thead>
+              <tr style="border-bottom:1px solid rgba(255,255,255,.08);color:#71717a;font-family:'JetBrains Mono',monospace;font-size:11px">
+                <th style="padding:8px 10px">KOHORTA (KVARTÁL)</th>
+                <th style="padding:8px 10px">KLIENTI</th>
+                <th style="padding:8px 10px">CELKOVÝ OBRAT</th>
+                <th style="padding:8px 10px">PRŮMĚRNÉ LTV / KLIENT</th>
+                <th style="padding:8px 10px">RETENCE</th>
+              </tr>
+            </thead>
+            <tbody>
+              <sc-for list="{{ cohortRows }}" as="ch" hint-placeholder-count="3">
+                <tr style="border-bottom:1px solid rgba(255,255,255,.04)">
+                  <td style="padding:10px;font-family:'JetBrains Mono',monospace;font-weight:700;color:#fafafa">{{ ch.cohortLabel }}</td>
+                  <td style="padding:10px;font-family:'JetBrains Mono',monospace;color:#34d399">{{ ch.clientCount }} klientů</td>
+                  <td style="padding:10px;font-family:'JetBrains Mono',monospace;color:#fafafa;font-weight:700">{{ ch.totalRevenueFormatted }}</td>
+                  <td style="padding:10px;font-family:'JetBrains Mono',monospace;color:#fbbf24">{{ ch.avgLtvFormatted }}</td>
+                  <td style="padding:10px;font-family:'JetBrains Mono',monospace">
+                    <span style="background:rgba(52,211,153,.15);color:#34d399;padding:2px 8px;border-radius:10px;font-size:10px">{{ ch.retentionPct }}% aktivních</span>
+                  </td>
+                </tr>
+              </sc-for>
+            </tbody>
+          </table>
+        </div>
+      </div>
     </sc-if>
 
     <sc-if value="{{ isSalesTeamTab }}" hint-placeholder-val="{{ false }}">
@@ -1227,7 +1776,7 @@
                   </div>
                   <span style="{{ lead.statusBadgeStyle }}">{{ lead.statusBadgeLabel }}</span>
                 </div>
-                <div style="display:flex;align-items:center;gap:10px">
+                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
                   <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a">Změnit stav:</span>
                   <select value="{{ lead.status }}" onChange="{{ lead.onStatusChange }}" style="{{ smallSelectStyle }}">
                     <option value="new">🆕 Nová</option>
@@ -1236,6 +1785,7 @@
                     <option value="resolved">🏁 Vyřešeno</option>
                     <option value="not_interested">❌ Nezájem</option>
                   </select>
+                  <button onClick="{{ lead.onConvertToClient }}" style="background:#34d399;color:#000;border:none;border-radius:4px;padding:6px 12px;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:4px"><span>🔄</span> Převést na klienta</button>
                   <button onClick="{{ lead.onDelete }}" style="margin-left:auto;background:transparent;border:1px solid rgba(248,113,113,.3);color:#f87171;border-radius:4px;padding:6px 12px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer">Smazat</button>
                 </div>
               </div>
@@ -1268,10 +1818,19 @@
               <div style="padding:16px 18px;border-bottom:1px solid rgba(255,255,255,.06);background:#0a0a0a;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
                 <div>
                   <strong style="color:#fafafa;font-size:14px">{{ mc.name }}</strong>
-                  <div style="color:#71717a;font-size:12px;font-family:'JetBrains Mono',monospace">{{ mc.company }} · {{ mc.email }}</div>
+                  <div style="color:#71717a;font-size:12px;font-family:'JetBrains Mono',monospace;margin-top:2px">{{ mc.company }} · {{ mc.email }}</div>
+                  <sc-if value="{{ mc.hasPhone }}" hint-placeholder-val="{{ false }}">
+                    <div style="color:#a1a1aa;font-size:11px;font-family:'JetBrains Mono',monospace;margin-top:2px">Tel: {{ mc.phone }}</div>
+                  </sc-if>
+                  <sc-if value="{{ mc.hasWebsite }}" hint-placeholder-val="{{ false }}">
+                    <div style="color:#34d399;font-size:11px;font-family:'JetBrains Mono',monospace;margin-top:2px">Web: {{ mc.website }}</div>
+                  </sc-if>
                 </div>
-                <div style="display:flex;align-items:center;gap:12px">
+                <div style="display:flex;align-items:center;gap:8px">
                   <span style="{{ mc.statusBadgeStyle }}">{{ mc.statusBadgeLabel }}</span>
+                  <button onClick="{{ mc.onOpenPortalPreview }}" style="background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.3);color:#34d399;border-radius:4px;padding:5px 10px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;font-weight:700">👁️ Portál</button>
+                  <button onClick="{{ mc.onToggleArchive }}" style="background:transparent;border:1px solid rgba(255,255,255,.14);color:#71717a;border-radius:4px;padding:5px 10px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer">{{ mc.archiveBtnLabel }}</button>
+                  <button onClick="{{ mc.onDelete }}" style="background:transparent;border:1px solid rgba(248,113,113,.3);color:#f87171;border-radius:4px;padding:5px 10px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer">Smazat</button>
                 </div>
               </div>
             </sc-for>
@@ -1399,12 +1958,15 @@ class Component extends DCLogic {
   state = {
     session: null,
     loginEmail: '', loginPassword: '', loginError: '',
-    activeTab: 'leads',
+    activeTab: 'dashboard',
+    dashboardProjectFilter: 'all',
+    dashboardPeriod: 'month',
     auditRequests: [], leadNotesDrafts: {}, newsletterSubs: [], applications: [], appNotesDrafts: {},
     bookings: [], bookingNotesDrafts: {},
     clients: [], projects: [], milestonesByProject: {}, invoicesByProject: {}, documents: [], messagesByProject: {}, projectTeamByProject: {}, weeklyUpdatesByProject: {}, projectReportsByProject: {},
+    leadSearchQuery: '', clientSearchQuery: '',
     newClientName: '', newClientCompany: '', newClientEmail: '',
-    clientFilter: 'active', inviteBusyByClient: {}, inviteErrorByClient: {},
+    clientFilter: 'active', inviteBusyByClient: {}, inviteErrorByClient: {}, clientEmailDrafts: {},
     setPasswordVisibleFor: {}, newClientPasswordDrafts: {}, setPasswordBusyByClient: {}, setPasswordDoneByClient: {}, setPasswordErrorByClient: {},
     reportBusyByProject: {}, reportErrorByProject: {},
     selectedClientId: null,
@@ -1471,6 +2033,13 @@ class Component extends DCLogic {
     repNotesDrafts: {},
     clientNotesDrafts: {},
     adminLiveProgressByProject: {},
+    isCommandBarOpen: false,
+    commandBarQuery: '',
+    isDigestModalOpen: false,
+    monthlyRevenueTarget: Number(localStorage.getItem('aerisq_monthly_target') || 1000000),
+    isEditingTarget: false,
+    monthlyTargetDraft: '',
+    toastMessage: '',
 
     // Every direct-to-Supabase write in this file used to ignore fetch failures completely —
     // network errors AND HTTP-level ones (a blocked RLS write resolves fine, res.ok is just
@@ -1480,6 +2049,7 @@ class Component extends DCLogic {
   };
 
   componentDidMount() {
+    window.addEventListener('keydown', this.handleGlobalKeyDown);
     const stored = localStorage.getItem('aerisq_admin_session');
     if (stored) {
       try {
@@ -1489,6 +2059,44 @@ class Component extends DCLogic {
       } catch (e) {}
     }
   }
+
+  componentWillUnmount() {
+    window.removeEventListener('keydown', this.handleGlobalKeyDown);
+  }
+
+  handleGlobalKeyDown = (e) => {
+    if ((e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'K')) {
+      e.preventDefault();
+      this.setState(st => ({ isCommandBarOpen: !st.isCommandBarOpen, commandBarQuery: '' }));
+    } else if (e.key === 'Escape') {
+      this.setState({ isCommandBarOpen: false, isDigestModalOpen: false, isEditingTarget: false });
+    }
+  };
+
+  toggleCommandBar = () => this.setState(st => ({ isCommandBarOpen: !st.isCommandBarOpen, commandBarQuery: '' }));
+  closeCommandBar = () => this.setState({ isCommandBarOpen: false, commandBarQuery: '' });
+  setCommandBarQuery = (e) => this.setState({ commandBarQuery: e.target.value });
+  openDigestModal = () => this.setState({ isDigestModalOpen: true });
+  closeDigestModal = () => this.setState({ isDigestModalOpen: false });
+  copyDigestToClipboard = (text) => {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text);
+    }
+    this.showToast('📋 Ranní briefing byl zkopírován do schránky!');
+  };
+  showToast = (msg) => {
+    this.setState({ toastMessage: msg });
+    setTimeout(() => this.setState({ toastMessage: '' }), 3500);
+  };
+  openEditTarget = () => this.setState(st => ({ isEditingTarget: true, monthlyTargetDraft: String(st.monthlyRevenueTarget) }));
+  closeEditTarget = () => this.setState({ isEditingTarget: false });
+  setMonthlyTargetDraft = (e) => this.setState({ monthlyTargetDraft: e.target.value });
+  saveMonthlyTarget = () => {
+    const val = Number(this.state.monthlyTargetDraft.replace(/\s/g, '')) || 1000000;
+    localStorage.setItem('aerisq_monthly_target', String(val));
+    this.setState({ monthlyRevenueTarget: val, isEditingTarget: false });
+    this.showToast('✓ Měsíční cíl byl úspěšně nastaven na ' + val.toLocaleString('cs-CZ') + ' CZK');
+  };
 
   authHeaders(session) {
     const token = (session || this.state.session)?.access_token || SUPABASE_ANON_KEY;
@@ -1886,6 +2494,83 @@ class Component extends DCLogic {
     this.loadAll(this.state.session);
   };
 
+  convertLeadToClient = async (leadId) => {
+    const s = this.state;
+    const lead = s.auditRequests.find(a => a.id === leadId);
+    if (!lead) return;
+
+    const isSales = s.myRole === 'sales';
+    const assignedRepId = lead.assigned_to || (isSales ? s.myTeamMemberId : null);
+
+    let websiteUrl = lead.website ? lead.website.trim() : '';
+    let logoUrl = null;
+    if (websiteUrl) {
+      if (!/^https?:\/\//i.test(websiteUrl)) {
+        websiteUrl = 'https://' + websiteUrl;
+      }
+      try {
+        const domain = new URL(websiteUrl).hostname.replace(/^www\./, '');
+        logoUrl = `https://www.google.com/s2/favicons?domain=${domain}&sz=128`;
+      } catch (e) {}
+    }
+
+    const notesParts = [
+      lead.problem ? `Poptávka / Zadání: ${lead.problem}` : '',
+      lead.focus ? `Zaměření: ${lead.focus}` : '',
+      lead.budget ? `Rozpočet: ${lead.budget}` : '',
+      lead.notes ? `Poznámky z leadu: ${lead.notes}` : ''
+    ].filter(Boolean);
+
+    const clientPayload = {
+      name: lead.company ? `${lead.company} (${lead.name})` : lead.name,
+      company: lead.company || lead.name,
+      email: lead.email,
+      phone: lead.phone || null,
+      website: websiteUrl || null,
+      logo_url: logoUrl || null,
+      assigned_to: assignedRepId,
+      status: 'active',
+      notes: notesParts.join('\n\n') || null
+    };
+
+    const session = await this.ensureFreshSession();
+    try {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/clients`, {
+        method: 'POST',
+        headers: { ...this.authHeaders(session), 'Prefer': 'return=representation' },
+        body: JSON.stringify(clientPayload)
+      });
+      if (!res.ok) {
+        const text = await res.text().catch(() => '');
+        console.error('[admin] convert lead failed', res.status, text);
+        this.setState({ mutationError: `Převod leadu na klienta selhal (${res.status}): ${text.slice(0, 300)}` });
+        return;
+      }
+      const data = await res.json().catch(() => []);
+      const createdClient = Array.isArray(data) && data.length > 0 ? data[0] : null;
+
+      // Mark lead status as resolved/converted
+      await this.mutate('PATCH', `/rest/v1/audit_requests?id=eq.${leadId}`, { status: 'resolved' });
+
+      if (createdClient?.id) {
+        this.logAudit('convert_lead_to_client', 'clients', createdClient.id);
+      }
+
+      await this.loadAll(session);
+
+      if (isSales) {
+        this.setState({ salesActiveTab: 'clients' });
+      } else if (createdClient?.id) {
+        this.setState({ activeTab: 'clients', selectedClientId: createdClient.id });
+      } else {
+        this.setState({ activeTab: 'clients' });
+      }
+    } catch (e) {
+      console.error('[admin] convert lead error', e);
+      this.setState({ mutationError: 'Chyba při převodu leadu na klienta.' });
+    }
+  };
+
   // A rep logging their own self-sourced lead/client — assigned_to is set to their own id up
   // front, not left for an admin to pick up later (see plan: "ruční přiřazení, ale rep si může
   // přidat vlastní"). sales_own_leads/sales_own_clients RLS policies require assigned_to =
@@ -2217,7 +2902,12 @@ class Component extends DCLogic {
   deleteClient = async (id) => {
     if (!window.confirm('Opravdu trvale smazat tohoto klienta? Smažou se i všechny jeho projekty, faktury, dokumenty a zprávy. Tuto akci nelze vrátit — pro dočasné ukončení spolupráce použijte raději Archivovat.')) return;
     const ok = await this.mutate('DELETE', `/rest/v1/clients?id=eq.${id}`);
-    if (ok) this.logAudit('delete_client', 'clients', id);
+    if (ok) {
+      this.logAudit('delete_client', 'clients', id);
+      if (this.state.selectedClientId === id) {
+        this.setState({ selectedClientId: null });
+      }
+    }
     this.loadAll(this.state.session);
   };
 
@@ -2267,6 +2957,95 @@ class Component extends DCLogic {
       logo_url: (c.logo_url || '').trim() || null,
       website: (c.website || '').trim() || null
     });
+  };
+
+  setClientEmailDraft = (clientId, value) => {
+    this.setState(s => ({ clientEmailDrafts: { ...s.clientEmailDrafts, [clientId]: value } }));
+  };
+
+  saveClientEmail = async (clientId) => {
+    const s = this.state;
+    const email = s.clientEmailDrafts[clientId] !== undefined ? s.clientEmailDrafts[clientId].trim() : '';
+    if (!email) return;
+    const ok = await this.mutate('PATCH', `/rest/v1/clients?id=eq.${clientId}`, { email });
+    if (ok) {
+      this.logAudit('edit_client_emails', 'clients', clientId);
+      this.loadAll(s.session);
+    }
+  };
+
+  setLeadSearchQuery = (e) => this.setState({ leadSearchQuery: e.target.value });
+  clearLeadSearchQuery = () => this.setState({ leadSearchQuery: '' });
+  setClientSearchQuery = (e) => this.setState({ clientSearchQuery: e.target.value });
+  clearClientSearchQuery = () => this.setState({ clientSearchQuery: '' });
+
+  setDashboardProjectFilter = (filter) => this.setState({ dashboardProjectFilter: filter });
+  setDashboardPeriod = (period) => this.setState({ dashboardPeriod: period });
+  quickNewClient = () => this.setState({ activeTab: 'clients', selectedClientId: null });
+  quickAddReward = () => this.setState({ activeTab: 'sales_team' });
+  goToInvoicesTab = () => this.setState({ activeTab: 'clients' });
+  printExecutiveReport = () => window.print();
+
+  openClientPortalPreview = (clientId) => {
+    window.open('/portal?client_id=' + encodeURIComponent(clientId), '_blank');
+  };
+
+  exportLeadsToCsv = () => {
+    const leads = this.state.auditRequests;
+    if (!leads.length) return;
+    const repMap = Object.fromEntries(this.state.teamMembers.map(t => [t.id, t.full_name]));
+    const headers = ['ID', 'Jméno', 'Firma', 'E-mail', 'Telefon', 'Web', 'Stav', 'Přiřazený obchodník', 'Rozpočet', 'Zadání', 'Poznámky', 'Vytvořeno'];
+    const rows = leads.map(l => [
+      l.id,
+      l.name || '',
+      l.company || '',
+      l.email || '',
+      l.phone || '',
+      l.website || '',
+      l.status || 'new',
+      repMap[l.assigned_to] || 'Nepřiřazeno',
+      l.budget || '',
+      (l.problem || '').replace(/[\r\n]+/g, ' '),
+      (l.notes || '').replace(/[\r\n]+/g, ' '),
+      l.created_at || ''
+    ]);
+    const csvContent = '\uFEFF' + [headers, ...rows].map(e => e.map(val => `"${String(val).replace(/"/g, '""')}"`).join(';')).join('\r\n');
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `aerisq_leady_${new Date().toISOString().slice(0, 10)}.csv`;
+    link.click();
+    URL.revokeObjectURL(url);
+  };
+
+  exportClientsToCsv = () => {
+    const clients = this.state.clients;
+    if (!clients.length) return;
+    const repMap = Object.fromEntries(this.state.teamMembers.map(t => [t.id, t.full_name]));
+    const headers = ['ID', 'Název', 'Firma', 'E-mail', 'Telefon', 'Web', 'Stav', 'Přiřazený obchodník', 'Zahájení', 'Fakturoid ID', 'Poznámky', 'Vytvořeno'];
+    const rows = clients.map(c => [
+      c.id,
+      c.name || '',
+      c.company || '',
+      c.email || '',
+      c.phone || '',
+      c.website || '',
+      c.status || 'active',
+      repMap[c.assigned_to] || 'Nepřiřazeno',
+      c.collaboration_start_date || '',
+      c.fakturoid_subject_id || '',
+      (c.notes || '').replace(/[\r\n]+/g, ' '),
+      c.created_at || ''
+    ]);
+    const csvContent = '\uFEFF' + [headers, ...rows].map(e => e.map(val => `"${String(val).replace(/"/g, '""')}"`).join(';')).join('\r\n');
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `aerisq_klienti_${new Date().toISOString().slice(0, 10)}.csv`;
+    link.click();
+    URL.revokeObjectURL(url);
   };
 
   // Creates (or, if already invited, just resends a link for) the client's portal login via
@@ -2405,7 +3184,7 @@ class Component extends DCLogic {
   addInvoice = async (projectId) => {
     const draft = this.getDraft(projectId);
     if (!draft.invoiceAmount) return;
-    const ok = await this.mutate('POST', '/rest/v1/invoices', { project_id: projectId, amount: Number(draft.invoiceAmount), currency: 'EUR', status: draft.invoiceStatus, due_date: draft.invoiceDueDate || null });
+    const ok = await this.mutate('POST', '/rest/v1/invoices', { project_id: projectId, amount: Number(draft.invoiceAmount), currency: 'CZK', status: draft.invoiceStatus, due_date: draft.invoiceDueDate || null });
     if (ok) { this.setDraft(projectId, { invoiceAmount: '', invoiceStatus: 'unpaid', invoiceDueDate: '' }); this.notifyClient(projectId, 'invoice'); this.logAudit('add_invoice', 'invoices', null, { projectId, amount: draft.invoiceAmount }); }
     this.loadAll(this.state.session);
   };
@@ -2680,11 +3459,12 @@ class Component extends DCLogic {
     // badge the tab; needsReply on each project itself is computed again down there.
     const needsReplyTotal = Object.values(s.messagesByProject || {}).filter(msgs => msgs.length > 0 && msgs[msgs.length - 1].sender === 'client').length;
     const tabDefs = [
+      { key: 'dashboard', label: '🧠 Mozek firmy' },
       { key: 'leads', label: 'Leads' },
       { key: 'clients', label: needsReplyTotal > 0 ? `Clients & Projects (${needsReplyTotal})` : 'Clients & Projects' },
       { key: 'documents', label: 'Documents' },
-      { key: 'stats', label: 'Stats' },
       { key: 'sales_team', label: 'Obchodníci' },
+      { key: 'stats', label: 'Statistiky' },
       { key: 'site_content', label: 'Website CMS' },
       { key: 'users', label: 'Team & Permissions' },
       { key: 'audit_log', label: 'Audit log' },
@@ -2711,7 +3491,18 @@ class Component extends DCLogic {
       style: `padding:7px 14px;background:${s.clientFilter===cf.key?'rgba(52,211,153,.1)':'transparent'};border:1px solid ${s.clientFilter===cf.key?'rgba(52,211,153,.35)':'rgba(255,255,255,.14)'};color:${s.clientFilter===cf.key?'#34d399':'#a1a1aa'};border-radius:20px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer`
     }));
 
-    const visibleClients = s.clients.filter(c => s.clientFilter === 'all' || (c.status || 'active') === s.clientFilter);
+    const clientQuery = (s.clientSearchQuery || '').toLowerCase().trim();
+    const visibleClients = s.clients.filter(c => {
+      const matchFilter = s.clientFilter === 'all' || (c.status || 'active') === s.clientFilter;
+      if (!matchFilter) return false;
+      if (!clientQuery) return true;
+      return (c.name || '').toLowerCase().includes(clientQuery) ||
+             (c.company || '').toLowerCase().includes(clientQuery) ||
+             (c.email || '').toLowerCase().includes(clientQuery) ||
+             (c.phone || '').toLowerCase().includes(clientQuery) ||
+             (c.website || '').toLowerCase().includes(clientQuery) ||
+             (c.notes || '').toLowerCase().includes(clientQuery);
+    });
     const clientsWithActions = visibleClients.map(c => {
       const status = c.status || 'active';
       const invited = !!c.auth_user_id;
@@ -2727,6 +3518,7 @@ class Component extends DCLogic {
         inviteError: s.inviteErrorByClient[c.id] || '',
         hasInviteError: !!s.inviteErrorByClient[c.id],
         onInvite: () => this.inviteClient(c.id),
+        onOpenPortalPreview: () => this.openClientPortalPreview(c.id),
         showSetPassword: !!s.setPasswordVisibleFor[c.id],
         setPasswordToggleLabel: s.setPasswordVisibleFor[c.id] ? 'Skrýt nastavení hesla' : 'Nastavit heslo (když nejde e-mail)',
         onToggleSetPassword: () => this.toggleSetPassword(c.id),
@@ -2756,6 +3548,9 @@ class Component extends DCLogic {
         salesRepOptions: salesRepSelectOptions,
         startDateDraft: c.collaboration_start_date || '',
         onStartDateChange: (e) => this.updateClientStartDate(c.id, e.target.value),
+        emailDraft: (s.clientEmailDrafts[c.id] !== undefined) ? s.clientEmailDrafts[c.id] : (c.email || ''),
+        onEmailChange: (e) => this.setClientEmailDraft(c.id, e.target.value),
+        onSaveEmail: () => this.saveClientEmail(c.id),
         notesDraft: (s.clientNotesDrafts[c.id] !== undefined) ? s.clientNotesDrafts[c.id] : (c.notes || ''),
         onNotesChange: (e) => {
           const val = e.target.value;
@@ -2873,15 +3668,29 @@ class Component extends DCLogic {
     const clientsWithProjects = clientsWithActions.map(c => {
       const newProjectDraft = this.getNewProjectDraft(c.id);
       const clientProjects = projects.filter(p => p.client_id === c.id);
+      const hasNeedsReply = clientProjects.some(p => p.needsReply);
+      const hasOverdueInvoice = clientProjects.some(p => p.hasOverdueInvoice);
+      const isStaleContact = c.status !== 'archived' && clientProjects.length > 0 && clientProjects.every(p => !p.lastActivityAt || (Date.now() - new Date(p.lastActivityAt).getTime()) > 30 * 86400000);
+      let healthScore = 100;
+      if (hasOverdueInvoice) healthScore -= 40;
+      if (hasNeedsReply) healthScore -= 30;
+      if (isStaleContact) healthScore -= 25;
+      healthScore = Math.max(0, healthScore);
+      const isHealthy = healthScore >= 80;
+      const isWarning = healthScore >= 50 && healthScore < 80;
+      const healthBadgeLabel = isHealthy ? '🟢 Zdravý' : isWarning ? '🟡 Vyžaduje péči' : '🔴 Riziko churnu';
+      const healthBadgeStyle = `font-family:'JetBrains Mono',monospace;font-size:10px;padding:2px 8px;border-radius:20px;background:${isHealthy ? 'rgba(52,211,153,.12)' : isWarning ? 'rgba(251,191,36,.12)' : 'rgba(248,113,113,.12)'};color:${isHealthy ? '#34d399' : isWarning ? '#fbbf24' : '#f87171'};border:1px solid ${isHealthy ? 'rgba(52,211,153,.3)' : isWarning ? 'rgba(251,191,36,.3)' : 'rgba(248,113,113,.3)'};margin-left:6px`;
+
       return {
         ...c,
         projects: clientProjects,
         needsReplyCount: clientProjects.filter(p => p.needsReply).length,
-        hasNeedsReply: clientProjects.some(p => p.needsReply),
-        hasOverdueInvoice: clientProjects.some(p => p.hasOverdueInvoice),
-        // "No contact 30+ days" only makes sense for an active engagement — an archived client
-        // going quiet isn't a health problem, it's just archived.
-        isStaleContact: c.status !== 'archived' && clientProjects.length > 0 && clientProjects.every(p => !p.lastActivityAt || (Date.now() - new Date(p.lastActivityAt).getTime()) > 30 * 86400000),
+        hasNeedsReply,
+        hasOverdueInvoice,
+        isStaleContact,
+        healthScore,
+        healthBadgeLabel,
+        healthBadgeStyle,
         // Onboarding checklist — direct answer to today's "empty profile" confusion: a client can
         // reach the portal in a half-set-up state and it's not obvious from the client list alone
         // which piece is missing. Computed, not stored — nothing here is a real column, just a
@@ -2988,16 +3797,434 @@ class Component extends DCLogic {
     const allInvoices = Object.values(s.invoicesByProject).flat();
     const sumInvoicesByStatus = (status) => allInvoices.filter(i => i.status === status).reduce((sum, i) => sum + Number(i.amount || 0), 0);
     const invoiceBreakdown = [
-      { label: 'Nezaplaceno', total: `${sumInvoicesByStatus('unpaid')} EUR` },
-      { label: 'Zaplaceno', total: `${sumInvoicesByStatus('paid')} EUR` }
+      { label: 'Nezaplaceno', total: `${sumInvoicesByStatus('unpaid').toLocaleString('cs-CZ')} CZK` },
+      { label: 'Zaplaceno', total: `${sumInvoicesByStatus('paid').toLocaleString('cs-CZ')} CZK` }
     ];
+
+    // LTV & Cohort Calculations
+    const totalInvoicedAllClients = allInvoices.reduce((sum, i) => sum + Number(i.amount || 0), 0);
+    const averageLtvVal = s.clients.length > 0 ? Math.round(totalInvoicedAllClients / s.clients.length) : 0;
+    const averageLtvFormatted = `${averageLtvVal.toLocaleString('cs-CZ')} CZK`;
+
+    const cohortGroups = {};
+    s.clients.forEach(c => {
+      const d = c.created_at ? new Date(c.created_at) : now;
+      const q = Math.floor(d.getMonth() / 3) + 1;
+      const key = `Q${q} ${d.getFullYear()}`;
+      if (!cohortGroups[key]) {
+        cohortGroups[key] = { key, clients: [], revenue: 0, activeCount: 0 };
+      }
+      cohortGroups[key].clients.push(c);
+      if (c.status === 'active' || !c.status) cohortGroups[key].activeCount++;
+      const clientProjectIds = new Set(s.projects.filter(p => p.client_id === c.id).map(p => p.id));
+      const clientRevenue = allInvoices.filter(i => clientProjectIds.has(i.project_id)).reduce((sum, i) => sum + Number(i.amount || 0), 0);
+      cohortGroups[key].revenue += clientRevenue;
+    });
+
+    const cohortRows = Object.values(cohortGroups).map(grp => {
+      const cCount = grp.clients.length;
+      const avgLtv = cCount > 0 ? Math.round(grp.revenue / cCount) : 0;
+      const retPct = cCount > 0 ? Math.round((grp.activeCount / cCount) * 100) : 100;
+      return {
+        cohortLabel: grp.key,
+        clientCount: cCount,
+        totalRevenueFormatted: `${grp.revenue.toLocaleString('cs-CZ')} CZK`,
+        avgLtvFormatted: `${avgLtv.toLocaleString('cs-CZ')} CZK`,
+        retentionPct: retPct
+      };
+    });
+
+    // Executive Dashboard & Financial Results (Týdenní / Měsíční / Kvartální / Roční / Celkově)
+    const activeDashboardPeriod = s.dashboardPeriod || 'month';
+    const periodTabDefs = [
+      { key: 'week', label: '⚡ Tento týden' },
+      { key: 'month', label: '📅 Tento měsíc' },
+      { key: 'quarter', label: '📊 Tento kvartál' },
+      { key: 'year', label: '🏛️ Tento rok' },
+      { key: 'all', label: '🌐 Celkově' }
+    ];
+    const activePeriodDef = periodTabDefs.find(p => p.key === activeDashboardPeriod) || periodTabDefs[1];
+    const activePeriodLabel = activePeriodDef.label;
+
+    const dashboardPeriodTabs = periodTabDefs.map(pt => ({
+      label: pt.label,
+      onClick: () => this.setDashboardPeriod(pt.key),
+      style: `padding:6px 12px;background:${activeDashboardPeriod === pt.key ? 'rgba(52,211,153,.15)' : 'transparent'};border:1px solid ${activeDashboardPeriod === pt.key ? 'rgba(52,211,153,.4)' : 'rgba(255,255,255,.1)'};color:${activeDashboardPeriod === pt.key ? '#34d399' : '#a1a1aa'};border-radius:20px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;white-space:nowrap;font-weight:${activeDashboardPeriod === pt.key ? '700' : '400'}`
+    }));
+
+    // Period boundary helper
+    const isDateInPeriod = (dateStr) => {
+      if (activeDashboardPeriod === 'all') return true;
+      if (!dateStr) return false;
+      const d = new Date(dateStr);
+      if (isNaN(d.getTime())) return false;
+      if (activeDashboardPeriod === 'week') {
+        const startOfWeek = new Date(now);
+        const day = (startOfWeek.getDay() + 6) % 7;
+        startOfWeek.setDate(startOfWeek.getDate() - day);
+        startOfWeek.setHours(0, 0, 0, 0);
+        return d >= startOfWeek;
+      }
+      if (activeDashboardPeriod === 'month') {
+        return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();
+      }
+      if (activeDashboardPeriod === 'quarter') {
+        const currentQ = Math.floor(now.getMonth() / 3);
+        const itemQ = Math.floor(d.getMonth() / 3);
+        return itemQ === currentQ && d.getFullYear() === now.getFullYear();
+      }
+      if (activeDashboardPeriod === 'year') {
+        return d.getFullYear() === now.getFullYear();
+      }
+      return true;
+    };
+
+    // Period Financial Results & P&L Calculation
+    const periodInvoices = allInvoices.filter(i => isDateInPeriod(i.created_at || i.due_date));
+    const periodPaidInvoices = periodInvoices.filter(i => i.status === 'paid');
+    const periodPaidRevenue = periodPaidInvoices.reduce((sum, i) => sum + Number(i.amount || 0), 0);
+    const periodTotalInvoiced = periodInvoices.reduce((sum, i) => sum + Number(i.amount || 0), 0);
+    const periodUnpaidRevenue = periodTotalInvoiced - periodPaidRevenue;
+
+    const periodRewards = (s.repRewards || []).filter(r => isDateInPeriod(r.created_at));
+    const periodCostVal = periodRewards.reduce((sum, r) => sum + Number(r.amount || 0), 0);
+    const periodGrossProfitVal = Math.max(0, periodPaidRevenue - periodCostVal);
+    const periodGrossMarginPct = periodPaidRevenue > 0 ? Math.round(((periodPaidRevenue - periodCostVal) / periodPaidRevenue) * 100) : 100;
+
+    const periodPaidRevenueFormatted = `${periodPaidRevenue.toLocaleString('cs-CZ')} CZK`;
+    const periodTotalInvoicedFormatted = `${periodTotalInvoiced.toLocaleString('cs-CZ')} CZK`;
+    const periodUnpaidRevenueFormatted = `${periodUnpaidRevenue.toLocaleString('cs-CZ')} CZK`;
+    const periodCostFormatted = `${periodCostVal.toLocaleString('cs-CZ')} CZK`;
+    const periodGrossProfitFormatted = `${periodGrossProfitVal.toLocaleString('cs-CZ')} CZK`;
+    const periodPaidInvoicesCount = periodPaidInvoices.length;
+
+    const periodClientsCount = s.clients.filter(c => isDateInPeriod(c.created_at)).length;
+    const periodLeadsCount = s.auditRequests.filter(a => isDateInPeriod(a.created_at)).length;
+
+    // Retainer ARR / MRR engine metrics (Phase 3 deployed projects)
+    const deployedProjectsCount = s.projects.filter(p => !p.phase_0_visible && Number(p.phase) === 3).length;
+    const retainerMRRVal = deployedProjectsCount * 35000;
+    const retainerARRVal = retainerMRRVal * 12;
+    const retainerMRRFormatted = `${retainerMRRVal.toLocaleString('cs-CZ')} CZK`;
+    const retainerARRFormatted = `${retainerARRVal.toLocaleString('cs-CZ')} CZK`;
+
+    // Enterprise high-value pipeline
+    const enterpriseLeadsCount = s.auditRequests.filter(a => {
+      const budget = (a.budget || '').toLowerCase();
+      return budget.includes('500') || budget.includes('100') || budget.includes('enterprise') || (a.roi_saved_yearly && a.roi_saved_yearly > 200000);
+    }).length;
+
+    // Target vs. Actual (Měsíční cíl obratu)
+    const monthlyRevenueTarget = s.monthlyRevenueTarget || 1000000;
+    const targetFormatted = `${monthlyRevenueTarget.toLocaleString('cs-CZ')} CZK`;
+    const currentMonthInvoices = allInvoices.filter(i => {
+      if (!i.created_at && !i.due_date) return false;
+      const d = new Date(i.created_at || i.due_date);
+      return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();
+    });
+    const monthPaidRevenue = currentMonthInvoices.filter(i => i.status === 'paid').reduce((sum, i) => sum + Number(i.amount || 0), 0);
+    const monthPaidRevenueFormatted = `${monthPaidRevenue.toLocaleString('cs-CZ')} CZK`;
+    const targetProgressPct = monthlyRevenueTarget > 0 ? Math.round((monthPaidRevenue / monthlyRevenueTarget) * 100) : 0;
+    const targetProgressWidth = `${Math.min(100, targetProgressPct)}%`;
+    const daysInMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+    const currentDayOfMonth = now.getDate();
+    const daysRemainingInMonth = Math.max(0, daysInMonth - currentDayOfMonth);
+    const targetRemainingVal = Math.max(0, monthlyRevenueTarget - monthPaidRevenue);
+    const targetRemainingFormatted = `${targetRemainingVal.toLocaleString('cs-CZ')} CZK`;
+    const expectedPctByToday = Math.round((currentDayOfMonth / daysInMonth) * 100);
+    const paceStatusLabel = targetProgressPct >= expectedPctByToday ? `🚀 V předstihu (+${targetProgressPct - expectedPctByToday} %)` : `⚡ On Track (${targetProgressPct}% z cíle)`;
+
+    // Deal Velocity & Stalled Deals Detector
+    const stalledDealsList = [];
+    s.auditRequests.filter(a => (a.status === 'new' || a.status === 'contacted') && a.created_at && (now.getTime() - new Date(a.created_at).getTime()) > 2 * 86400000).forEach(a => {
+      const days = Math.floor((now.getTime() - new Date(a.created_at).getTime()) / 86400000);
+      stalledDealsList.push({
+        title: `Lead: ${a.name} (${a.company || '—'})`,
+        subtitle: `Vytvořen: ${new Date(a.created_at).toLocaleDateString('cs-CZ')} · Zájem: ${a.focus || '—'} · ${a.budget || '—'}`,
+        durationBadge: `⏳ ${days} dní bez posunu`,
+        actionLabel: 'Přiřadit / Kontaktovat',
+        onAction: () => this.setState({ activeTab: 'leads' })
+      });
+    });
+    s.projects.filter(p => p.phase_0_visible && p.created_at && (now.getTime() - new Date(p.created_at).getTime()) > 5 * 86400000).forEach(p => {
+      const days = Math.floor((now.getTime() - new Date(p.created_at).getTime()) / 86400000);
+      const c = s.clients.find(cl => cl.id === p.client_id);
+      stalledDealsList.push({
+        title: `Nabídka: ${p.name}`,
+        subtitle: `Klient: ${c?.name || 'Klient'} (${c?.company || '—'}) · Čeká na schválení`,
+        durationBadge: `⏳ ${days} dní ve Fázi 0`,
+        actionLabel: 'Otevřít nabídku',
+        onAction: () => this.setState({ activeTab: 'clients', selectedClientId: p.client_id })
+      });
+    });
+    allInvoices.filter(i => i.status !== 'paid' && i.due_date && new Date(i.due_date).getTime() < now.getTime()).forEach(i => {
+      stalledDealsList.push({
+        title: `Faktura po splatnosti: ${Number(i.amount || 0).toLocaleString('cs-CZ')} CZK`,
+        subtitle: `Splatnost byla: ${new Date(i.due_date).toLocaleDateString('cs-CZ')} · Čeká na uhrazení`,
+        durationBadge: `💸 Po splatnosti`,
+        actionLabel: 'Faktury',
+        onAction: () => this.goToInvoicesTab()
+      });
+    });
+    const hasStalledDeals = stalledDealsList.length > 0;
+    const stalledDealsCount = stalledDealsList.length;
+
+    // Client Health Score & Retention Radar
+    const clientHealthMap = {};
+    clientsWithProjects.forEach(c => {
+      let score = 100;
+      if (c.hasOverdueInvoice) score -= 40;
+      if (c.hasNeedsReply) score -= 30;
+      if (c.isStaleContact) score -= 25;
+      clientHealthMap[c.id] = Math.max(0, score);
+    });
+    const healthyClientsCount = clientsWithProjects.filter(c => (clientHealthMap[c.id] || 100) >= 80).length;
+    const warningClientsCount = clientsWithProjects.filter(c => (clientHealthMap[c.id] || 100) >= 50 && (clientHealthMap[c.id] || 100) < 80).length;
+    const criticalClientsCount = clientsWithProjects.filter(c => (clientHealthMap[c.id] || 100) < 50).length;
+    const overallHealthScorePct = clientsWithProjects.length > 0 ? Math.round(Object.values(clientHealthMap).reduce((sum, v) => sum + v, 0) / clientsWithProjects.length) : 100;
+
+    // Team Capacity & Resource Allocation
+    const teamCapacityList = (s.teamMembers || []).map(tm => {
+      const assignedProjects = s.projects.filter(p => !p.phase_0_visible && (s.projectTeamByProject[p.id] || []).some(t => t.id === tm.id));
+      const count = assignedProjects.length;
+      const maxCap = 4;
+      const isFull = count >= maxCap;
+      const isHigh = count === 3;
+      return {
+        id: tm.id,
+        name: tm.full_name,
+        roleLabel: tm.role === 'sales' ? 'Obchod' : tm.role === 'admin' || tm.role === 'super_admin' ? 'Engineering / Lead' : 'Specialist',
+        projectsCount: count,
+        statusLabel: isFull ? '🔴 Plná kapacita' : isHigh ? '🟡 Vysoké vytížení' : '🟢 Volná kapacita',
+        badgeStyle: `font-family:'JetBrains Mono',monospace;font-size:10px;padding:2px 7px;border-radius:10px;background:${isFull ? 'rgba(248,113,113,.15)' : isHigh ? 'rgba(251,191,36,.15)' : 'rgba(52,211,153,.15)'};color:${isFull ? '#f87171' : isHigh ? '#fbbf24' : '#34d399'}`
+      };
+    });
+    const availableCapacitySlots = Math.max(0, (s.teamMembers || []).length * 4 - s.projects.filter(p => !p.phase_0_visible).length);
+
+    // Command Bar Quick Actions & Search Results
+    const cmdQuery = (s.commandBarQuery || '').toLowerCase().trim();
+    const commandBarActions = [
+      { label: '📱 Otevřít Ranní briefing (CEO Digest)', badge: 'PŘEHLED', onRun: () => { this.setState({ isCommandBarOpen: false }); this.openDigestModal(); } },
+      { label: '➕ Založit nového klienta', badge: 'KLIENT', onRun: () => { this.setState({ isCommandBarOpen: false }); this.quickNewClient(); } },
+      { label: '💰 Zadat odměnu obchodníkovi', badge: 'ODMĚNY', onRun: () => { this.setState({ isCommandBarOpen: false }); this.quickAddReward(); } },
+      { label: '📥 Exportovat leady do CSV', badge: 'EXPORT', onRun: () => { this.setState({ isCommandBarOpen: false }); this.exportLeadsToCsv(); } },
+      { label: '🖨️ Vytisknout exekutivní report', badge: 'TISK', onRun: () => { this.setState({ isCommandBarOpen: false }); this.printExecutiveReport(); } },
+      { label: '🎯 Přejít na Leady / CRM', badge: 'ZÁLOŽKA', onRun: () => { this.setState({ activeTab: 'leads', isCommandBarOpen: false }); } },
+      { label: '📁 Přejít na Klienty & Projekty', badge: 'ZÁLOŽKA', onRun: () => { this.setState({ activeTab: 'clients', isCommandBarOpen: false }); } },
+      { label: '👥 Přejít na Tým & Obchodníky', badge: 'ZÁLOŽKA', onRun: () => { this.setState({ activeTab: 'sales_team', isCommandBarOpen: false }); } },
+      { label: '📊 Přejít na Statistiky', badge: 'ZÁLOŽKA', onRun: () => { this.setState({ activeTab: 'stats', isCommandBarOpen: false }); } },
+      { label: '⚙️ Přejít do Můj účet & Bezpečnost', badge: 'ZÁLOŽKA', onRun: () => { this.setState({ activeTab: 'my_account', isCommandBarOpen: false }); } }
+    ].filter(a => !cmdQuery || a.label.toLowerCase().includes(cmdQuery) || a.badge.toLowerCase().includes(cmdQuery));
+
+    const commandBarResults = [];
+    if (cmdQuery) {
+      s.clients.filter(c => (c.name || '').toLowerCase().includes(cmdQuery) || (c.company || '').toLowerCase().includes(cmdQuery) || (c.email || '').toLowerCase().includes(cmdQuery)).slice(0, 5).forEach(c => {
+        commandBarResults.push({
+          title: c.name,
+          subtitle: `${c.company || '—'} · ${c.email || ''}`,
+          category: 'Klient',
+          onSelect: () => { this.setState({ activeTab: 'clients', selectedClientId: c.id, isCommandBarOpen: false }); }
+        });
+      });
+      s.projects.filter(p => (p.name || '').toLowerCase().includes(cmdQuery)).slice(0, 5).forEach(p => {
+        const c = s.clients.find(cl => cl.id === p.client_id);
+        commandBarResults.push({
+          title: p.name,
+          subtitle: `Klient: ${c?.name || 'Klient'} · ${p.phase_0_visible ? 'Nabídka' : 'Fáze ' + p.phase}`,
+          category: 'Projekt',
+          onSelect: () => { this.setState({ activeTab: 'clients', selectedClientId: p.client_id, isCommandBarOpen: false }); }
+        });
+      });
+      s.auditRequests.filter(a => (a.name || '').toLowerCase().includes(cmdQuery) || (a.company || '').toLowerCase().includes(cmdQuery)).slice(0, 5).forEach(a => {
+        commandBarResults.push({
+          title: `Lead: ${a.name}`,
+          subtitle: `${a.company || '—'} · ${a.budget || '—'}`,
+          category: 'Lead',
+          onSelect: () => { this.setState({ activeTab: 'leads', isCommandBarOpen: false }); }
+        });
+      });
+    }
+
+    const hasCommandBarActions = commandBarActions.length > 0;
+    const hasCommandBarResults = commandBarResults.length > 0;
+
+    // Morning Briefing Generator Text
+    const todayFormattedDate = now.toLocaleDateString('cs-CZ', { day: 'numeric', month: 'numeric', year: 'numeric' });
+
+    // Executive Dashboard (Firemní mozek) Metrics
+    const paidInvoicesList = allInvoices.filter(i => i.status === 'paid');
+    const unpaidInvoicesList = allInvoices.filter(i => i.status !== 'paid');
+    const paidRevenueVal = sumInvoicesByStatus('paid');
+    const unpaidRevenueVal = sumInvoicesByStatus('unpaid');
+    const paidRevenueFormatted = `${paidRevenueVal.toLocaleString('cs-CZ')} CZK`;
+    const unpaidRevenueFormatted = `${unpaidRevenueVal.toLocaleString('cs-CZ')} CZK`;
+    const paidInvoicesCount = paidInvoicesList.length;
+    const totalInvoicesCount = allInvoices.length;
+    const activeProjectsCount = s.projects.filter(p => !p.phase_0_visible).length;
+    const totalProjectsCount = s.projects.length;
+    const phase0Count = phaseCounts[0] || 0;
+    const phase1Count = phaseCounts[1] || 0;
+    const phase2Count = phaseCounts[2] || 0;
+    const phase3Count = phaseCounts[3] || 0;
+    const totalClientsCount = s.clients.length;
+    const totalLeadsCount = s.auditRequests.length;
+    const leadConversionRate = totalLeadsCount > 0 ? Math.round((activeClientCount / totalLeadsCount) * 100) : 0;
+
+    // Urgent matter items for Blocker radar
+    const urgentRepliesProjects = s.projects.filter(p => {
+      const msgs = s.messagesByProject[p.id] || [];
+      return msgs.length > 0 && msgs[msgs.length - 1].sender === 'client';
+    });
+    const urgentRepliesCount = urgentRepliesProjects.length;
+    const pendingOffersProjects = s.projects.filter(p => p.phase_0_visible);
+    const pendingOffersCount = pendingOffersProjects.length;
+    const unassignedLeadsList = s.auditRequests.filter(a => !a.assigned_to);
+    const unassignedLeadsCount = unassignedLeadsList.length;
+    const totalBlockersCount = urgentRepliesCount + pendingOffersCount + unassignedLeadsCount;
+    const hasUrgentMatters = totalBlockersCount > 0;
+    const blockerRadarColor = totalBlockersCount > 0 ? '#f87171' : '#34d399';
+    const blockerRadarBorderColor = totalBlockersCount > 0 ? 'rgba(248,113,113,.3)' : 'rgba(52,211,153,.3)';
+
+    const morningBriefingText = `🚀 AERISQ CEO DAILY BRIEFING — ${todayFormattedDate}
+==================================================
+💰 Měsíční obrat (Cash-in): ${monthPaidRevenueFormatted} (${targetProgressPct}% z cíle ${targetFormatted})
+💸 K proplacení: ${unpaidRevenueFormatted} (${unpaidInvoicesList.length} neuhrazených faktur)
+🚀 Aktivní projekty: ${activeProjectsCount} realizací (${phase3Count} v Fázi 3 - Deploy)
+🚨 Akutní záležitosti: ${totalBlockersCount} k řešení (${urgentRepliesCount} zpráv čeká na odpověď)
+⏳ Stagnující deály: ${stalledDealsCount} k popohnání
+🎯 Celkový lead pool: ${totalLeadsCount} poptávek (${enterpriseLeadsCount} Tier 1 Enterprise)
+🛡️ Zdraví klientů: ${healthyClientsCount} 🟢 v pořádku, ${warningClientsCount} 🟡 vyžaduje péči, ${criticalClientsCount} 🔴 v riziku
+==================================================
+Vygenerováno z AerisQ Enterprise OS · https://www.aerisq.tech/admin`;
+
+    const urgentMatterItems = [
+      ...urgentRepliesProjects.map(p => {
+        const c = s.clients.find(cl => cl.id === p.client_id);
+        return {
+          title: `💬 Zpráva od klienta: ${c?.name || 'Klient'}`,
+          subtitle: `Projekt: ${p.name} — klient čeká na odpověď`,
+          actionLabel: 'Otevřít zprávy',
+          onAction: () => this.setState({ activeTab: 'clients', selectedClientId: p.client_id })
+        };
+      }),
+      ...pendingOffersProjects.map(p => {
+        const c = s.clients.find(cl => cl.id === p.client_id);
+        return {
+          title: `📄 Nabídka ke schválení: ${p.name}`,
+          subtitle: `Klient: ${c?.name || 'Klient'} (${c?.company || '—'})`,
+          actionLabel: 'Přejít na nabídku',
+          onAction: () => this.setState({ activeTab: 'clients', selectedClientId: p.client_id })
+        };
+      }),
+      ...unassignedLeadsList.slice(0, 3).map(l => ({
+        title: `⚠️ Nepřiřazený lead: ${l.name} (${l.company || '—'})`,
+        subtitle: `Rozpočet: ${l.budget || '—'} · Zájem: ${l.focus || '—'}`,
+        actionLabel: 'Přiřadit lead',
+        onAction: () => this.setState({ activeTab: 'leads' })
+      }))
+    ];
+
+    // Dashboard Sales Reps Leaderboard
+    const dashboardSalesReps = (s.teamMembers || []).filter(t => t.role === 'sales' || t.role === 'super_admin' || t.role === 'admin').map(rep => {
+      const repLeads = s.auditRequests.filter(a => a.assigned_to === rep.id);
+      const repClients = s.clients.filter(c => c.assigned_to === rep.id);
+      const repClientIds = new Set(repClients.map(c => c.id));
+      const repProjectIds = s.projects.filter(p => repClientIds.has(p.client_id)).map(p => p.id);
+      const repDealsVal = repProjectIds.reduce((sum, pid) => sum + (s.invoicesByProject[pid] || []).reduce((s2, inv) => s2 + Number(inv.amount || 0), 0), 0);
+      const repRewards = s.repRewards.filter(r => r.team_member_id === rep.id);
+      const repRewardsVal = repRewards.reduce((sum, r) => sum + Number(r.amount || 0), 0);
+      return {
+        id: rep.id,
+        name: rep.full_name,
+        email: rep.email || '—',
+        leadsCount: repLeads.length,
+        clientsCount: repClients.length,
+        dealsVolumeFormatted: `${repDealsVal.toLocaleString('cs-CZ')} CZK`,
+        rewardsTotalFormatted: `${repRewardsVal.toLocaleString('cs-CZ')} CZK`,
+        onFilterClientView: () => {
+          this.setState({ activeTab: 'clients', clientSearchQuery: rep.full_name });
+        }
+      };
+    });
+
+    // Dashboard Project Matrix & Filters
+    const dashboardProjectFilter = s.dashboardProjectFilter || 'all';
+    const projectFilterDefs = [
+      { key: 'all', label: `Všechny (${s.projects.length})` },
+      { key: 'phase_0', label: `0: Nabídka (${phase0Count})` },
+      { key: 'phase_1', label: `1: Discovery (${phase1Count})` },
+      { key: 'phase_2', label: `2: Engineering (${phase2Count})` },
+      { key: 'phase_3', label: `3: Deployment (${phase3Count})` }
+    ];
+    const dashboardProjectFilterTabs = projectFilterDefs.map(pf => ({
+      label: pf.label,
+      onClick: () => this.setDashboardProjectFilter(pf.key),
+      style: `padding:6px 12px;background:${dashboardProjectFilter === pf.key ? 'rgba(52,211,153,.15)' : 'transparent'};border:1px solid ${dashboardProjectFilter === pf.key ? 'rgba(52,211,153,.4)' : 'rgba(255,255,255,.1)'};color:${dashboardProjectFilter === pf.key ? '#34d399' : '#a1a1aa'};border-radius:20px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;white-space:nowrap`
+    }));
+
+    const repMap = Object.fromEntries((s.teamMembers || []).map(t => [t.id, t.full_name]));
+    const dashboardProjects = s.projects.filter(p => {
+      if (dashboardProjectFilter === 'phase_0') return p.phase_0_visible;
+      if (dashboardProjectFilter === 'phase_1') return !p.phase_0_visible && Number(p.phase) === 1;
+      if (dashboardProjectFilter === 'phase_2') return !p.phase_0_visible && Number(p.phase) === 2;
+      if (dashboardProjectFilter === 'phase_3') return !p.phase_0_visible && Number(p.phase) === 3;
+      return true;
+    }).map(p => {
+      const client = s.clients.find(c => c.id === p.client_id);
+      const msgs = s.messagesByProject[p.id] || [];
+      const needsReply = msgs.length > 0 && msgs[msgs.length - 1].sender === 'client';
+      const mList = s.milestonesByProject[p.id] || [];
+      const invList = s.invoicesByProject[p.id] || [];
+      const invoicedVal = invList.reduce((sum, i) => sum + Number(i.amount || 0), 0);
+      const phaseNum = Number(p.phase) || 1;
+      const phaseLabel = p.phase_0_visible ? '0 · Nabídka' : `${phaseNum} · ${PHASE_LABELS[phaseNum] || 'Fáze ' + phaseNum}`;
+      const phaseBadgeBg = p.phase_0_visible ? 'rgba(251,191,36,.12)' : phaseNum === 1 ? 'rgba(52,211,153,.12)' : phaseNum === 2 ? 'rgba(96,165,250,.12)' : 'rgba(168,85,247,.12)';
+      const phaseBadgeFg = p.phase_0_visible ? '#fbbf24' : phaseNum === 1 ? '#34d399' : phaseNum === 2 ? '#60a5fa' : '#a855f7';
+      return {
+        id: p.id,
+        name: p.name,
+        clientName: client?.name || 'Klient',
+        clientCompany: client?.company || '—',
+        phaseLabel,
+        phaseBadgeStyle: `font-family:'JetBrains Mono',monospace;font-size:10px;padding:3px 8px;border-radius:10px;background:${phaseBadgeBg};color:${phaseBadgeFg};font-weight:700`,
+        targetDate: p.target_date || '—',
+        milestonesProgress: `${mList.length} milníků`,
+        assignedRepName: client?.assigned_to ? (repMap[client.assigned_to] || '—') : '—',
+        needsReply,
+        invoicedTotal: `${invoicedVal.toLocaleString('cs-CZ')} CZK`,
+        onOpenPortal: () => this.openClientPortalPreview(p.client_id),
+        onGoToProject: () => this.setState({ activeTab: 'clients', selectedClientId: p.client_id })
+      };
+    });
 
     const loginCanSubmit = s.loginEmail.trim().length > 0 && s.loginPassword.length > 0;
 
     // Sales rep's own reduced view — defense-in-depth filtering by assigned_to
     const isSales = s.myRole === 'sales';
-    const salesLeadsRaw = s.auditRequests.filter(a => !isSales || a.assigned_to === s.myTeamMemberId);
-    const myClientsRaw = s.clients.filter(c => !isSales || c.assigned_to === s.myTeamMemberId);
+    const leadQuery = (s.leadSearchQuery || '').toLowerCase().trim();
+    const salesLeadsRaw = s.auditRequests.filter(a => {
+      const matchRep = !isSales || a.assigned_to === s.myTeamMemberId;
+      if (!matchRep) return false;
+      if (!leadQuery) return true;
+      return (a.name || '').toLowerCase().includes(leadQuery) ||
+             (a.company || '').toLowerCase().includes(leadQuery) ||
+             (a.email || '').toLowerCase().includes(leadQuery) ||
+             (a.phone || '').toLowerCase().includes(leadQuery) ||
+             (a.website || '').toLowerCase().includes(leadQuery) ||
+             (a.notes || '').toLowerCase().includes(leadQuery) ||
+             (a.problem || '').toLowerCase().includes(leadQuery);
+    });
+    const myClientsRaw = s.clients.filter(c => {
+      const matchRep = !isSales || c.assigned_to === s.myTeamMemberId;
+      if (!matchRep) return false;
+      if (!clientQuery) return true;
+      return (c.name || '').toLowerCase().includes(clientQuery) ||
+             (c.company || '').toLowerCase().includes(clientQuery) ||
+             (c.email || '').toLowerCase().includes(clientQuery) ||
+             (c.phone || '').toLowerCase().includes(clientQuery) ||
+             (c.website || '').toLowerCase().includes(clientQuery) ||
+             (c.notes || '').toLowerCase().includes(clientQuery);
+    });
 
     const mySalesLeads = salesLeadsRaw.map(lead => {
       const statusMeta = LEAD_STATUS_META[lead.status] || LEAD_STATUS_META.new;
@@ -3007,12 +4234,20 @@ class Component extends DCLogic {
         statusBadgeLabel: statusMeta.label,
         statusBadgeStyle: `font-family:'JetBrains Mono',monospace;font-size:10px;padding:2px 8px;border-radius:10px;background:${statusMeta.bg};color:${statusMeta.fg}`,
         onStatusChange: (e) => this.updateLeadStatus(lead.id, e.target.value),
+        onConvertToClient: () => this.convertLeadToClient(lead.id),
         onDelete: () => this.deleteLead(lead.id)
       };
     });
 
     const myClients = myClientsRaw.map(c => ({
       ...c,
+      hasPhone: !!c.phone,
+      hasWebsite: !!c.website,
+      hasNotes: !!c.notes,
+      archiveBtnLabel: c.status === 'archived' ? 'Aktivovat' : 'Archivovat',
+      onToggleArchive: () => this.toggleClientArchive(c.id, c.status),
+      onDelete: () => this.deleteClient(c.id),
+      onOpenPortalPreview: () => this.openClientPortalPreview(c.id),
       statusBadgeLabel: c.status === 'archived' ? 'Archivováno' : 'Aktivní',
       statusBadgeStyle: `font-family:'JetBrains Mono',monospace;font-size:10px;padding:2px 8px;border-radius:10px;background:${c.status === 'archived' ? 'rgba(255,255,255,.06)' : 'rgba(52,211,153,.12)'};color:${c.status === 'archived' ? '#71717a' : '#34d399'}`
     }));
@@ -3027,7 +4262,7 @@ class Component extends DCLogic {
     const myClientIds = new Set(myClientsRaw.map(c => c.id));
     const myProjectIds = s.projects.filter(p => myClientIds.has(p.client_id)).map(p => p.id);
     const myDealsValue = myProjectIds.reduce((sum, pid) => sum + (s.invoicesByProject[pid] || []).reduce((s2, inv) => s2 + Number(inv.amount || 0), 0), 0);
-    const myDealsTotalLabel = `${myDealsValue.toLocaleString('cs-CZ')} EUR`;
+    const myDealsTotalLabel = `${myDealsValue.toLocaleString('cs-CZ')} CZK`;
 
     const salesActiveTab = s.salesActiveTab || 'leads';
     const salesTabs = [
@@ -3110,6 +4345,17 @@ class Component extends DCLogic {
       cards: leadKanbanCards.filter(c => c.status === st.key)
     }));
 
+    const filteredAuditRequests = s.auditRequests.filter(a => {
+      if (!leadQuery) return true;
+      return (a.name || '').toLowerCase().includes(leadQuery) ||
+             (a.company || '').toLowerCase().includes(leadQuery) ||
+             (a.email || '').toLowerCase().includes(leadQuery) ||
+             (a.phone || '').toLowerCase().includes(leadQuery) ||
+             (a.website || '').toLowerCase().includes(leadQuery) ||
+             (a.notes || '').toLowerCase().includes(leadQuery) ||
+             (a.problem || '').toLowerCase().includes(leadQuery);
+    });
+
     return {
       isLoggedOut: !s.session,
       isLoggedIn: !!s.session,
@@ -3126,6 +4372,41 @@ class Component extends DCLogic {
       isViewerRole: s.myRole === 'viewer',
       viewerReadonlyClass: s.myRole === 'viewer' ? 'readonly-mode' : '',
       tabs,
+      isDashboardTab: s.activeTab === 'dashboard',
+      hasToastMessage: !!s.toastMessage, toastMessage: s.toastMessage,
+      isCommandBarOpen: s.isCommandBarOpen, commandBarQuery: s.commandBarQuery,
+      setCommandBarQuery: this.setCommandBarQuery, toggleCommandBar: this.toggleCommandBar, closeCommandBar: this.closeCommandBar,
+      hasCommandBarActions, commandBarActions, hasCommandBarResults, commandBarResults,
+      isDigestModalOpen: s.isDigestModalOpen, openDigestModal: this.openDigestModal, closeDigestModal: this.closeDigestModal,
+      onOpenMorningBriefing: this.openDigestModal, morningBriefingText,
+      onCopyMorningBriefing: () => this.copyDigestToClipboard(morningBriefingText),
+      targetFormatted, paceStatusLabel, targetProgressPct, targetProgressWidth,
+      monthPaidRevenueFormatted, currentDayOfMonth, daysInMonth, daysRemainingInMonth, targetRemainingFormatted,
+      isEditingTarget: s.isEditingTarget, monthlyTargetDraft: s.monthlyTargetDraft,
+      onToggleEditTarget: this.openEditTarget, onCloseEditTarget: this.closeEditTarget,
+      setMonthlyTargetDraft: this.setMonthlyTargetDraft, onSaveMonthlyTarget: this.saveMonthlyTarget,
+      hasStalledDeals, stalledDealsCount, stalledDealsList,
+      healthyClientsCount, warningClientsCount, criticalClientsCount, overallHealthScorePct,
+      onGoToClientsTab: () => this.setState({ activeTab: 'clients' }),
+      teamCapacityList, availableCapacitySlots,
+      onGoToTeamTab: () => this.setState({ activeTab: 'sales_team' }),
+      activePeriodLabel, dashboardPeriodTabs,
+      periodPaidRevenueFormatted, periodPaidInvoicesCount,
+      periodTotalInvoicedFormatted, periodUnpaidRevenueFormatted,
+      periodCostFormatted, periodGrossMarginPct, periodGrossProfitFormatted,
+      periodClientsCount, periodLeadsCount,
+      retainerMRRFormatted, retainerARRFormatted, deployedProjectsCount,
+      enterpriseLeadsCount, onGoToLeadsTab: () => this.setState({ activeTab: 'leads' }),
+      onQuickNewClient: this.quickNewClient,
+      onQuickAddReward: this.quickAddReward,
+      onGoToInvoicesTab: this.goToInvoicesTab,
+      onPrintExecutiveReport: this.printExecutiveReport,
+      paidRevenueFormatted, unpaidRevenueFormatted, paidInvoicesCount, totalInvoicesCount,
+      activeProjectsCount, totalProjectsCount, phase0Count, phase1Count, phase2Count, phase3Count,
+      newClientsThisMonth, activeClientsCount, totalClientsCount, totalLeadsCount, leadConversionRate,
+      blockerRadarColor, blockerRadarBorderColor, totalBlockersCount, urgentRepliesCount, pendingOffersCount, unassignedLeadsCount,
+      hasUrgentMatters, urgentMatterItems,
+      dashboardSalesReps, dashboardProjectFilterTabs, dashboardProjects,
       isLeadsTab: s.activeTab === 'leads', isClientsTab: s.activeTab === 'clients',
       isDocumentsTab: s.activeTab === 'documents',
       isStatsTab: s.activeTab === 'stats',
@@ -3149,7 +4430,10 @@ class Component extends DCLogic {
       onStartMfaEnroll: this.startMfaEnroll, onConfirmMfaEnroll: this.confirmMfaEnroll, onCancelMfaEnroll: this.cancelMfaEnroll,
       onDisableMfa: mfaVerifiedFactor ? () => this.disableMfaFactor(mfaVerifiedFactor.id) : null,
       mfaBusy: s.mfaBusy, mfaError: s.mfaError,
-      statTiles, phaseBreakdown, invoiceBreakdown,
+      statTiles, phaseBreakdown, invoiceBreakdown, cohortRows, averageLtvFormatted,
+      leadSearchQuery: s.leadSearchQuery, setLeadSearchQuery: this.setLeadSearchQuery, clearLeadSearchQuery: this.clearLeadSearchQuery,
+      clientSearchQuery: s.clientSearchQuery, setClientSearchQuery: this.setClientSearchQuery, clearClientSearchQuery: this.clearClientSearchQuery,
+      exportLeadsToCsv: this.exportLeadsToCsv, exportClientsToCsv: this.exportClientsToCsv,
       heroTitleEn: s.heroTitleEn, setHeroTitleEn: this.setHeroTitleEn,
       heroSubEn: s.heroSubEn, setHeroSubEn: this.setHeroSubEn,
       heroTitleCs: s.heroTitleCs, setHeroTitleCs: this.setHeroTitleCs,
@@ -3223,7 +4507,7 @@ class Component extends DCLogic {
       newUserMissingFieldsHint,
       newUserError: s.newUserError, newUserBtnLabel: s.newUserBusy ? 'Vytvářím…' : 'Vytvořit účet uživatele',
       leadKanbanColumns,
-      auditRequests: s.auditRequests.map(a => {
+      auditRequests: filteredAuditRequests.map(a => {
         const notesValue = (s.leadNotesDrafts[a.id] !== undefined) ? s.leadNotesDrafts[a.id] : (a.notes || '');
         const statusMeta = LEAD_STATUS_META[a.status] || LEAD_STATUS_META.new;
         const qualification = (a.qualification && typeof a.qualification === 'object') ? a.qualification : {};
@@ -3250,6 +4534,7 @@ class Component extends DCLogic {
             this.setState(st => ({ leadNotesDrafts: { ...st.leadNotesDrafts, [a.id]: val } }));
           },
           onSaveNotes: () => this.updateLeadNotes(a.id, notesValue),
+          onConvertToClient: () => this.convertLeadToClient(a.id),
           onDelete: () => this.deleteLead(a.id),
           assignedToDraft: a.assigned_to || '',
           onAssignedToChange: (e) => this.updateLeadAssignment(a.id, e.target.value),
