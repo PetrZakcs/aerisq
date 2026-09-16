@@ -1901,16 +1901,78 @@ body{animation:pageFadeIn .35s ease both}
 </sc-if>
 
 <sc-if value="{{ isEcommerce }}" hint-placeholder-val="{{ false }}">
-<section style="max-width:640px;margin:0 auto;padding:clamp(72px,10vw,120px) clamp(20px,4vw,48px) clamp(88px,10vw,120px)">
-  <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:{{ accentColor }};letter-spacing:.06em;margin-bottom:16px">// ODVĚTVÍ</div>
-  <div style="display:inline-flex;align-items:center;padding:4px 10px;background:{{ accentColor }};color:#000;border-radius:3px;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:800;letter-spacing:.05em;margin-bottom:20px">{{ t.sectorLockedBadge }}</div>
-  <h1 style="font-family:'Unbounded',sans-serif;font-size:clamp(26px,3.6vw,42px);font-weight:800;letter-spacing:-.02em;margin:0 0 20px;line-height:1.15">{{ ecomTitle }}</h1>
-  <p style="color:#a1a1aa;font-size:15.5px;line-height:1.75;font-family:'Geist',sans-serif;margin:0 0 36px;max-width:520px">{{ t.sectorLockedText }}</p>
-  <div style="display:flex;gap:14px;flex-wrap:wrap">
-    <a onClick="{{ goAudit }}" class="cta-lift" style="display:inline-flex;align-items:center;gap:6px;padding:12px 24px;border:1px solid {{ accentColor }};color:#000;background:{{ accentColor }};border-radius:4px;text-decoration:none;font-size:13.5px;font-weight:700;font-family:'Geist',sans-serif;transition:transform .2s;cursor:pointer">{{ t.navAudit }}</a>
-    <a onClick="{{ goObory }}" style="display:inline-flex;align-items:center;gap:6px;padding:12px 24px;border:1px solid rgba(255,255,255,.16);color:#fafafa;border-radius:4px;text-decoration:none;font-size:13.5px;font-weight:700;font-family:'Geist',sans-serif;cursor:pointer">{{ t.sectorLockedBrowse }}</a>
+
+<section style="position:relative;overflow:hidden;border-bottom:1px solid rgba(255,255,255,.08)">
+  <div style="position:absolute;inset:0;background:radial-gradient(600px circle at 80% 20%,{{ accentColor }}15,transparent 65%)"></div>
+  <div style="position:relative;max-width:860px;margin:0 auto;padding:clamp(56px,8vw,84px) clamp(20px,4vw,48px) clamp(48px,6vw,64px)">
+    <div style="display:inline-flex;align-items:center;gap:7px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.05em;text-transform:uppercase;border:1px solid {{ accentColor }}55;color:{{ accentColor }};border-radius:20px;padding:6px 12px 6px 8px;margin-bottom:22px">
+      <span style="width:6px;height:6px;border-radius:50%;background:{{ accentColor }};display:inline-block"></span>
+      Odvětví · E-commerce & Logistika
+    </div>
+    <h1 style="font-family:'Unbounded',sans-serif;font-size:clamp(30px,4.4vw,46px);font-weight:800;letter-spacing:-.025em;line-height:1.08;margin:0 0 22px">{{ ecomPage.heroLine1 }}<br>{{ ecomPage.heroLine2 }}</h1>
+    <p style="font-size:16px;line-height:1.7;color:#a1a1aa;max-width:620px;margin:0 0 34px">{{ ecomPage.heroSub }}</p>
+    <div style="display:flex;gap:14px;flex-wrap:wrap">
+      <a onClick="{{ goAudit }}" class="cta-lift" style="display:inline-flex;align-items:center;gap:8px;padding:15px 26px;background:{{ accentColor }};color:#04140d;border-radius:6px;font-weight:700;font-size:14px;text-decoration:none;cursor:pointer;transition:transform .2s">
+        {{ t.bookCallBtn }}
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+      </a>
+      <a href="#ecom-pilire" style="display:inline-flex;align-items:center;padding:15px 26px;border:1px solid rgba(255,255,255,.16);border-radius:6px;font-weight:700;font-size:14px;color:#fafafa;text-decoration:none">Architektury a řešení</a>
+    </div>
   </div>
 </section>
+
+<section id="ecom-pilire" style="padding:clamp(60px,8vw,96px) clamp(20px,4vw,48px);border-bottom:1px solid rgba(255,255,255,.08)">
+  <div style="max-width:1100px;margin:0 auto">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:{{ accentColor }};letter-spacing:.05em;margin-bottom:14px">// ARCHITEKTURY V PRAXI</div>
+    <h2 style="font-family:'Unbounded',sans-serif;font-size:clamp(22px,3vw,32px);font-weight:800;letter-spacing:-.02em;margin:0 0 40px;line-height:1.2">Kde AI agenti v e-commerce reálně šetří stovky hodin</h2>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:24px;margin-bottom:60px">
+      <sc-for list="{{ ecomPage.pillars }}" as="pillar" hint-placeholder-count="3">
+        <div style="background:#050505;border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:28px;display:flex;flex-direction:column">
+          <div style="display:inline-block;font-family:'JetBrains Mono',monospace;font-size:10px;color:{{ accentColor }};background:{{ accentColor }}18;border:1px solid {{ accentColor }}33;padding:3px 8px;border-radius:4px;width:fit-content;margin-bottom:14px">{{ pillar.tag }}</div>
+          <h3 style="font-family:'Unbounded',sans-serif;font-size:17px;font-weight:700;color:#fafafa;margin:0 0 12px;line-height:1.3">{{ pillar.title }}</h3>
+          <p style="color:#a1a1aa;font-size:14px;line-height:1.6;margin:0 0 20px;flex:1">{{ pillar.desc }}</p>
+          <div style="border-top:1px solid rgba(255,255,255,.06);padding-top:14px;display:flex;flex-direction:column;gap:6px">
+            <sc-for list="{{ pillar.items }}" as="it" hint-placeholder-count="3">
+              <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#d4d4d8;display:flex;align-items:center;gap:6px">
+                <span style="color:{{ accentColor }}">▸</span>{{ it }}
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+
+    <!-- Co dodáváme -->
+    <div style="background:#08080a;border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:clamp(24px,4vw,36px);margin-bottom:60px">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:{{ accentColor }};margin-bottom:12px">// CO OD NÁS DOSTANETE</div>
+      <h3 style="font-family:'Unbounded',sans-serif;font-size:20px;font-weight:700;color:#fafafa;margin:0 0 24px">Výstupy každé integrace</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px">
+        <sc-for list="{{ ecomPage.deliverables }}" as="d" hint-placeholder-count="4">
+          <div style="border-left:2px solid {{ accentColor }};padding-left:14px">
+            <div style="font-size:14px;font-weight:600;color:#fafafa;margin-bottom:4px">{{ d.title }}</div>
+            <div style="font-size:13px;color:#71717a;line-height:1.5">{{ d.desc }}</div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <!-- FAQ -->
+    <div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:{{ accentColor }};margin-bottom:12px">// ČASTO KLADENÉ OTÁZKY</div>
+      <h3 style="font-family:'Unbounded',sans-serif;font-size:20px;font-weight:700;color:#fafafa;margin:0 0 24px">Co vás nejčastěji zajímá před startem</h3>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <sc-for list="{{ ecomPage.faq }}" as="item" hint-placeholder-count="3">
+          <div style="border:1px solid rgba(255,255,255,.08);border-radius:6px;background:#050505;padding:18px 20px">
+            <div style="font-weight:700;font-size:15px;color:#fafafa;margin-bottom:8px">{{ item.q }}</div>
+            <div style="color:#a1a1aa;font-size:14px;line-height:1.6">{{ item.a }}</div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+</section>
+
 </sc-if>
 
 <sc-if value="{{ isObory }}" hint-placeholder-val="{{ false }}">
@@ -2488,7 +2550,7 @@ const OFFERING_SLUGS = { ai: 'ai-integrace', mvp: 'mvp-engineering', enterprise:
 // for anyone who already has the URL) but render a short "coming soon" state instead of thin
 // placeholder copy, and are marked noindex + dropped from sitemap.xml so Google doesn't index
 // unfinished pages. Move a key here to the "unlocked" side once its full page content is built.
-const LOCKED_SECTORS = ['manufacturing', 'construction', 'ecommerce'];
+const LOCKED_SECTORS = ['manufacturing', 'construction'];
 
 // All primary CTAs ("Zahájit audit", "Chci audit zdarma", hero/ROI buttons) route into the internal
 // multi-step audit form (isHome + 'audit' anchor) instead of opening Calendly directly. Calendly is
@@ -4891,6 +4953,79 @@ class Component extends DCLogic {
         { q: 'Does this replace our quoting engineer?', a: 'No. It simply removes 30 minutes of tedious manual copy-pasting of dimensions and quantities, freeing your engineer to focus on machining strategy and accurate pricing.' }
       ]
     };
+    const ecomPage = s.lang === 'cs' ? {
+      heroLine1: 'AI agenti a automatizace pro',
+      heroLine2: 'E-commerce & Logistiku',
+      heroSub: 'Stavíme autonomní RAG agenty pro zákaznickou podporu s lidskou eskalací, automatické obohacování katalogů a OCR pipeline pro dodavatelské doklady napojené na vaše ERP.',
+      pillars: [
+        {
+          tag: 'Zákaznická podpora & RAG',
+          title: 'Autonomní AI agent s napojením na objednávky',
+          desc: 'AI agent zodpovídá 60–80 % rutinních dotazů (stav zásilky, vrácení zboží, parametry produktů) v reálném čase. Při nejistotě plynule předává konverzaci operátorovi s kompletním kontextem.',
+          items: ['Napojení na Shoptet, Shopify, WooCommerce i vlastní API', 'Striktní RAG nad produktovou bází a obchodními podmínkami', 'Automatický handoff na lidskou podporu při nízké jistotě']
+        },
+        {
+          tag: 'Katalog & Vizuální AI',
+          title: 'Automatická kategorizace a generování parametrů',
+          desc: 'Vision LLM modely analyzují produktové fotografie a popisy od dodavatelů, extrahují parametry, doplňují chybějící štítky a sjednocují strukturu katalogu bez stovek hodin ruční práce.',
+          items: ['Extrakce parametrů z dodavatelských PDF a CSV feedů', 'Doplnění technických specifikací a SEO meta dat', 'Sjednocení kategorií a variant napříč trhy']
+        },
+        {
+          tag: 'Logistika & ERP',
+          title: 'Vytěžování dodacích listů, faktur a celních dokladů',
+          desc: 'Automatizovaný OCR a LLM parser čte nestrukturované doklady od desítek dopravců a dodavatelů, páruje položky s nákupními objednávkami v ERP a upozorňuje na cenové či množstevní nesrovnalosti.',
+          items: ['Párování příjemek a faktur s objednávkami v ERP', 'Validace cen, DPH a dodaných kusů', 'Okamžitá detekce logistických neshod']
+        }
+      ],
+      deliverables: [
+        { title: 'Funkční AI agent integrovaný do vašeho helpdesku', desc: 'Napojení na Zendesk, Daktela, Gorgias nebo vlastní chat s bezpečným přístupem k objednávkám.' },
+        { title: 'Automatizovaný katalogový parser a obohacovač dat', desc: 'Rychlé zpracování nových kolekcí od dodavatelů bez manuálního přepisování.' },
+        { title: 'Robustní OCR pipeline pro sklad a účtárnu', desc: 'Konec ručního zadávání příjemek a faktur s přímým zápisem do ERP.' },
+        { title: '100% vlastnictví kódu a auditovatelné logování', desc: 'Každé rozhodnutí a odpověď modelu je plně trasovatelná v logovacím systému.' }
+      ],
+      faq: [
+        { q: 'Co se stane, když AI agent nezná odpověď nebo si není jistý?', a: 'Systém je navržen s bezpečnostním prahem spolehlivosti (confidence score). Pokud dotaz vyžaduje výjimku nebo model nemá dostatek informací, okamžitě přepojí zákazníka na živého operátora a předá shrnutí konverzace.' },
+        { q: 'Jak probíhá integrace s naším e-shopovým systémem?', a: 'Propojujeme se přes REST/GraphQL API vašeho e-shopu (Shoptet, Shopify, Magento, custom backend) a skladového systému (Helios, Abra, SAP, Pohoda).' },
+        { q: 'Používají se data našich zákazníků k trénování AI?', a: 'Nikdy. Využíváme enterprise API rozhraní s garancí zero data retention nebo privátně hostované open-source modely v EU cloudu v souladu s GDPR.' },
+        { q: 'Jak rychle dokážeme nasadit první pilotní verzi?', a: 'První funkční prototyp na reálných datech z vašeho helpdesku nebo katalogu dodáváme standardně do 2 až 3 týdnů od auditu a předání API klíčů.' }
+      ]
+    } : {
+      heroLine1: 'AI Agents & Automation for',
+      heroLine2: 'E-commerce & Logistics',
+      heroSub: 'We build autonomous RAG customer support agents with seamless human escalation, automated product catalog enrichment, and supplier document OCR pipelines connected to your ERP.',
+      pillars: [
+        {
+          tag: 'Customer Support & RAG',
+          title: 'Autonomous E-commerce Agent with Live Order Lookup',
+          desc: 'Resolves 60–80% of repetitive inquiries (order tracking, returns, product specs) in real time. Seamlessly escalates to human agents with full context when confidence is low.',
+          items: ['Integrations with Shopify, Magento, WooCommerce & custom APIs', 'Strict RAG grounding on product specs & return policies', 'Deterministic handoff to human support on edge cases']
+        },
+        {
+          tag: 'Catalog & Vision AI',
+          title: 'Automated Product Categorization & Attribute Enrichment',
+          desc: 'Vision LLMs parse supplier feeds and product photos, extract technical attributes, generate multilingual descriptions, and normalize catalog structures without manual copywriting overhead.',
+          items: ['Attribute extraction from supplier PDF & CSV feeds', 'Automated SEO metadata & technical spec tagging', 'Cross-market category harmonization']
+        },
+        {
+          tag: 'Logistics & ERP',
+          title: 'Automated Extraction of Invoices, Packing Slips & Waybills',
+          desc: 'OCR and LLM parsers process unstructured documents from multiple carriers and suppliers, match line items against purchase orders in your ERP, and flag quantity/pricing discrepancies.',
+          items: ['Automated 3-way matching in your ERP', 'Validation of unit costs, tax rates, and quantities', 'Instant notification on shipping discrepancies']
+        }
+      ],
+      deliverables: [
+        { title: 'Working AI agent integrated into your helpdesk', desc: 'Connected to Zendesk, Gorgias, Intercom, or custom chat with read-only order access.' },
+        { title: 'Automated catalog ingestion pipeline', desc: 'Fast turnaround for new supplier inventory with automated attribute enrichment.' },
+        { title: 'Robust OCR pipeline for warehouse & finance', desc: 'Eliminates manual document entry directly into your inventory ERP.' },
+        { title: '100% code ownership & structured audit logs', desc: 'Every model inference and action is logged and fully traceable in your own stack.' }
+      ],
+      faq: [
+        { q: 'What happens when the AI is uncertain about an answer?', a: 'The system uses strict confidence thresholds and guardrails. If an inquiry is ambiguous or out of policy, it routes the conversation to a human agent with a structured summary.' },
+        { q: 'How does it connect to our e-commerce platform and ERP?', a: 'We connect via standard REST or GraphQL APIs into platforms like Shopify, Magento, or custom microservices, and sync inventory with your ERP.' },
+        { q: 'Are our customer details used to train public models?', a: 'Never. We use enterprise API agreements with zero-data-retention guarantees or private open-source models hosted in EU data centers under full GDPR compliance.' },
+        { q: 'How quickly can we launch a production pilot?', a: 'We deliver a working Proof of Concept on your historical tickets or catalog data within 2–3 weeks from kickoff and API access.' }
+      ]
+    };
     const ecommerceTitle = s.lang === 'cs' ? (cms.ecomTitleCs || 'E-commerce & Logistika') : (cms.ecomTitleEn || 'E-commerce & Logistics');
     const ecommerceText = s.lang === 'cs' ? (cms.ecomTextCs || 'Zde se nachází popis řešení pro e-commerce a logistiku.') : (cms.ecomTextEn || 'This is the description page for E-commerce & Logistics.');
 
@@ -5370,7 +5505,7 @@ class Component extends DCLogic {
       isOfferingTraining: s.page === 'training',
       offeringAiTitle, offeringAiText, offeringMvpTitle, offeringMvpText, offeringEnterpriseTitle, offeringEnterpriseText,
       offeringTrainingTitle, offeringTrainingText,
-      mfgPage, realPage, hospPage, offAiPage, offMvpPage, offEnterprisePage, offTrainingPage,
+      mfgPage, ecomPage, realPage, hospPage, offAiPage, offMvpPage, offEnterprisePage, offTrainingPage,
       relatedSectorLinks: this.sectorMenuItems.filter(i => i.key !== s.page),
       relatedOfferingLinks: this.offeringMenuItems.filter(i => i.key !== s.page),
       oboryCards: [

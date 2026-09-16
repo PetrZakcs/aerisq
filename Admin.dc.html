@@ -427,11 +427,29 @@
                     <label style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#52525b;white-space:nowrap">Spolupráce od</label>
                     <input type="date" value="{{ client.startDateDraft }}" onChange="{{ client.onStartDateChange }}" style="{{ smallSelectStyle }}" />
                   </div>
-                  <label style="display:block;font-family:'JetBrains Mono',monospace;font-size:10px;color:#52525b;letter-spacing:.04em;margin-bottom:8px">WHITE-LABEL PORTÁL (co uvidí klient místo/vedle AerisQ zeleně)</label>
-                  <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px;flex-wrap:wrap">
-                    <input type="color" value="{{ client.brandColorDraft }}" onChange="{{ client.onBrandColorChange }}" style="width:44px;height:38px;padding:2px;background:#000;border:1px solid rgba(255,255,255,.14);border-radius:4px;cursor:pointer" />
-                    <input placeholder="Logo URL (https://…)" value="{{ client.logoUrlDraft }}" onChange="{{ client.onLogoUrlChange }}" style="{{ inputStyle }};flex:1;min-width:200px" />
-                    <button onClick="{{ client.onSaveBranding }}" style="background:transparent;border:1px solid rgba(255,255,255,.14);color:#71717a;border-radius:4px;padding:8px 14px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer">Uložit</button>
+                  <label style="display:block;font-family:'JetBrains Mono',monospace;font-size:10px;color:#52525b;letter-spacing:.04em;margin-bottom:8px">WHITE-LABEL BRANDING PORTÁLU (vybarvení podle webu klienta)</label>
+                  <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px;background:#050505;border:1px solid rgba(255,255,255,.08);border-radius:6px;padding:14px">
+                    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                      <input placeholder="Web klienta (např. gymbeam.com nebo rohlik.cz)" value="{{ client.websiteDraft }}" onChange="{{ client.onWebsiteChange }}" style="{{ inputStyle }};flex:1;min-width:220px" />
+                      <button onClick="{{ client.onAutoFetchBranding }}" style="background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.3);color:#34d399;border-radius:4px;padding:8px 14px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;font-weight:600">⚡ Načíst logo z webu</button>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+                      <div style="display:flex;align-items:center;gap:6px">
+                        <label style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a">Barva:</label>
+                        <input type="color" value="{{ client.brandColorDraft }}" onChange="{{ client.onBrandColorChange }}" style="width:40px;height:34px;padding:2px;background:#000;border:1px solid rgba(255,255,255,.14);border-radius:4px;cursor:pointer" />
+                      </div>
+                      <input placeholder="Logo URL (https://…)" value="{{ client.logoUrlDraft }}" onChange="{{ client.onLogoUrlChange }}" style="{{ inputStyle }};flex:1;min-width:180px" />
+                      <button onClick="{{ client.onSaveBranding }}" style="{{ primaryBtnStyle }}">Uložit branding</button>
+                    </div>
+                    <sc-if value="{{ client.hasBrandingPreview }}" hint-placeholder-val="{{ false }}">
+                      <div style="display:flex;align-items:center;gap:8px;padding:8px 12px;background:#000;border:1px solid rgba(255,255,255,.06);border-radius:4px;font-size:11px;font-family:'JetBrains Mono',monospace">
+                        <span style="color:#71717a">Náhled v portálu:</span>
+                        <span style="color:#fafafa;font-weight:700">Aeris<span style="color:{{ client.brandColorDraft }}">Q</span></span>
+                        <span style="color:#52525b">×</span>
+                        <img src="{{ client.logoUrlDraft }}" alt="Logo" style="height:16px;max-width:80px;object-fit:contain;vertical-align:middle" />
+                        <span style="color:{{ client.brandColorDraft }};font-weight:600">{{ client.company }}</span>
+                      </div>
+                    </sc-if>
                   </div>
                   <label style="display:block;font-family:'JetBrains Mono',monospace;font-size:10px;color:#52525b;letter-spacing:.04em;margin-bottom:8px">HISTORIE A POZNÁMKY</label>
                   <div style="display:flex;gap:8px">
@@ -2220,16 +2238,35 @@ class Component extends DCLogic {
   // wordmark's own dot) read brand_color — status colors (approve/pending/error) stay AerisQ's own
   // palette on purpose, see the comment in clients.html's loadAll. Same optimistic-then-save
   // pattern as the Fakturoid ID above.
+  setClientWebsite = (clientId, value) => {
+    this.setState(s => ({ clients: s.clients.map(c => c.id === clientId ? { ...c, website: value } : c) }));
+  };
   setClientBrandColor = (clientId, value) => {
     this.setState(s => ({ clients: s.clients.map(c => c.id === clientId ? { ...c, brand_color: value } : c) }));
   };
   setClientLogoUrl = (clientId, value) => {
     this.setState(s => ({ clients: s.clients.map(c => c.id === clientId ? { ...c, logo_url: value } : c) }));
   };
+  autoFetchClientBranding = (clientId) => {
+    const c = this.state.clients.find(x => x.id === clientId);
+    if (!c) return;
+    let url = (c.website || c.company || '').trim();
+    if (!url) return;
+    url = url.replace(/^https?:\/\//i, '').split('/')[0].replace(/^www\./i, '');
+    if (!url.includes('.')) url = `${url.toLowerCase().replace(/[^a-z0-9]/g, '')}.com`;
+    const logoUrl = `https://www.google.com/s2/favicons?domain=${encodeURIComponent(url)}&sz=128`;
+    this.setState(s => ({
+      clients: s.clients.map(cl => cl.id === clientId ? { ...cl, website: url, logo_url: logoUrl } : cl)
+    }));
+  };
   saveClientBranding = async (clientId) => {
     const c = this.state.clients.find(x => x.id === clientId);
     if (!c) return;
-    await this.mutate('PATCH', `/rest/v1/clients?id=eq.${clientId}`, { brand_color: c.brand_color || null, logo_url: (c.logo_url || '').trim() || null });
+    await this.mutate('PATCH', `/rest/v1/clients?id=eq.${clientId}`, {
+      brand_color: c.brand_color || null,
+      logo_url: (c.logo_url || '').trim() || null,
+      website: (c.website || '').trim() || null
+    });
   };
 
   // Creates (or, if already invited, just resends a link for) the client's portal login via
@@ -2709,6 +2746,10 @@ class Component extends DCLogic {
         onBrandColorChange: (e) => this.setClientBrandColor(c.id, e.target.value),
         logoUrlDraft: c.logo_url || '',
         onLogoUrlChange: (e) => this.setClientLogoUrl(c.id, e.target.value),
+        websiteDraft: c.website || '',
+        onWebsiteChange: (e) => this.setClientWebsite(c.id, e.target.value),
+        onAutoFetchBranding: () => this.autoFetchClientBranding(c.id),
+        hasBrandingPreview: !!(c.logo_url || c.brand_color),
         onSaveBranding: () => this.saveClientBranding(c.id),
         assignedToDraft: c.assigned_to || '',
         onAssignedToChange: (e) => this.updateClientAssignment(c.id, e.target.value),
