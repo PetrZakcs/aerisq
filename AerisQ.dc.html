@@ -79,6 +79,23 @@
   window.pdfjsLib = pdfjsLib;
 </script>
 <style>
+/* Design tokens, restyled after studying strv.com's actual shipped CSS (fonts/index.css +
+   compiled bundles: neutral hsl(0,0%,N%) text scale, --animation-speed-fast:160ms/normal:200ms,
+   --max-content-width:110rem, --border-radius-circle:9999px). AerisQ's own accent (green, not
+   STRV's red) and existing Geist/Unbounded/JetBrains Mono type choices are kept -- this is their
+   spacing/contrast/pacing discipline applied to our own palette and voice, not a copy of their
+   brand. --hero-max is deliberately wider than the site's existing 1280px section containers
+   (matches STRV's much more generous max-content-width) without touching every section's own
+   max-width today -- see hero section below for where it's used. */
+:root{
+  --aq-title:#fafafa;
+  --aq-text:hsl(0,0%,65%);
+  --aq-label:hsl(0,0%,45%);
+  --aq-bg:#0a0a0b;
+  --aq-speed-fast:160ms;
+  --aq-speed-normal:200ms;
+  --hero-max:1440px;
+}
 html{scroll-behavior:smooth}
 body{margin:0;background:#0a0a0b}
 @media (prefers-reduced-motion: reduce) {
@@ -531,15 +548,15 @@ body{animation:pageFadeIn .35s ease both}
   </div>
 </div>
 
-<section style="max-width:1280px;margin:0 auto;padding:clamp(20px,3.5vw,40px) clamp(20px,4vw,48px) clamp(32px,4vw,56px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:40px;align-items:center">
+<section style="max-width:var(--hero-max);margin:0 auto;padding:clamp(32px,6vw,72px) clamp(20px,4vw,48px) clamp(40px,5vw,64px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:56px;align-items:center">
   <div style="animation:fadeUp .5s ease both">
-    <h1 style="font-family:'Unbounded',sans-serif;font-size:clamp(28px,4vw,52px);font-weight:800;line-height:1.1;letter-spacing:-.03em;margin:0 0 20px">{{ t.heroTitle }}</h1>
-    <p style="font-family:'Geist',sans-serif;font-size:clamp(14px,1vw,16px);line-height:1.65;color:#a1a1aa;max-width:560px;margin:0 0 16px">{{ t.heroSub }}</p>
-    <div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:20px">
-      <button onClick="{{ heroDeployAI }}" style="padding:14px 26px;background:{{ accentColor }};color:#000;border:none;border-radius:4px;font-weight:700;font-size:14px;cursor:pointer;transition:transform .15s,box-shadow .15s;font-family:'Geist',sans-serif" style-hover="transform:translateY(-2px);box-shadow:0 8px 24px rgba(52,211,153,.25)">{{ t.ctaDeployAI }}</button>
-      <button onClick="{{ heroBuildMVP }}" style="padding:14px 26px;background:transparent;color:#fafafa;border:1px solid rgba(255,255,255,.18);border-radius:4px;font-weight:700;font-size:14px;cursor:pointer;transition:all .15s;font-family:'Geist',sans-serif" style-hover="border-color:#fafafa;background:rgba(255,255,255,.04)">{{ t.ctaBuildMVP }}</button>
+    <h1 style="font-family:'Unbounded',sans-serif;font-size:clamp(36px,6vw,80px);font-weight:800;line-height:.98;letter-spacing:-.04em;margin:0 0 26px">{{ t.heroTitle }}</h1>
+    <p style="font-family:'Geist',sans-serif;font-size:clamp(15px,1.1vw,17px);line-height:1.65;color:var(--aq-text);max-width:560px;margin:0 0 28px">{{ t.heroSub }}</p>
+    <div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:24px">
+      <button onClick="{{ heroDeployAI }}" style="padding:15px 28px;background:{{ accentColor }};color:#000;border:none;border-radius:4px;font-weight:700;font-size:14px;cursor:pointer;transition:transform var(--aq-speed-normal),box-shadow var(--aq-speed-normal);font-family:'Geist',sans-serif" style-hover="transform:translateY(-2px);box-shadow:0 8px 24px rgba(52,211,153,.25)">{{ t.ctaDeployAI }}</button>
+      <button onClick="{{ heroBuildMVP }}" style="padding:15px 28px;background:transparent;color:#fafafa;border:1px solid rgba(255,255,255,.18);border-radius:9999px;font-weight:700;font-size:14px;cursor:pointer;transition:all var(--aq-speed-normal);font-family:'Geist',sans-serif" style-hover="border-color:#fafafa;background:rgba(255,255,255,.04)">{{ t.ctaBuildMVP }}</button>
     </div>
-    <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-family:'Geist Mono',monospace;font-size:11.5px;color:#71717a">
+    <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;font-family:'Geist Mono',monospace;font-size:11.5px;color:var(--aq-label)">
       <span style="display:flex;align-items:center;gap:5px"><span style="color:{{ accentColor }}">✓</span> {{ t.heroTrust1 }}</span>
       <span style="display:flex;align-items:center;gap:5px"><span style="color:{{ accentColor }}">✓</span> {{ t.heroTrust2 }}</span>
       <span style="display:flex;align-items:center;gap:5px"><span style="color:{{ accentColor }}">✓</span> {{ t.heroTrust3 }}</span>
@@ -582,7 +599,7 @@ body{animation:pageFadeIn .35s ease both}
   </div>
 </section>
 
-<section id="roi" style="max-width:1280px;margin:0 auto;padding:clamp(40px,6vw,72px) clamp(20px,4vw,48px) clamp(48px,7vw,80px)" class="reveal-on-scroll">
+<section id="roi" style="max-width:var(--hero-max);margin:0 auto;padding:clamp(40px,6vw,72px) clamp(20px,4vw,48px) clamp(48px,7vw,80px)" class="reveal-on-scroll">
   <div style="border:1px solid rgba(255,255,255,.08);border-radius:8px;background:#0a0a0b;padding:clamp(20px,4vw,48px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:clamp(24px,4vw,40px)">
     <div>
       <div style="font-family:'Geist Mono',monospace;font-size:12px;color:{{ accentColor }};letter-spacing:.08em;margin-bottom:14px;text-transform:uppercase">{{ t.roiEyebrow }}</div>
@@ -627,7 +644,7 @@ body{animation:pageFadeIn .35s ease both}
   </div>
 </section>
 
-<section id="services" style="max-width:1280px;margin:0 auto;padding:clamp(40px,6vw,72px) clamp(20px,4vw,48px)" class="tf-grid-line tf-grid-line-x reveal-on-scroll">
+<section id="services" style="max-width:var(--hero-max);margin:0 auto;padding:clamp(40px,6vw,72px) clamp(20px,4vw,48px)" class="tf-grid-line tf-grid-line-x reveal-on-scroll">
   <div style="font-family:'Geist Mono',monospace;font-size:12px;color:{{ accentColor }};letter-spacing:.08em;margin-bottom:14px;text-transform:uppercase">{{ t.servicesEyebrow }}</div>
   <h2 style="font-family:'Unbounded',sans-serif;font-size:clamp(24px,3vw,34px);font-weight:800;letter-spacing:-.02em;margin:0 0 16px;max-width:700px;line-height:1.25">{{ t.servicesTitle }}</h2>
   <p style="font-family:'Geist',sans-serif;color:#71717a;font-size:14px;margin:0 0 48px;max-width:640px">{{ t.servicesSub }}</p>
@@ -688,7 +705,7 @@ body{animation:pageFadeIn .35s ease both}
   </div>
 </section>
 
-<section style="max-width:1280px;margin:0 auto;padding:clamp(40px,6vw,72px) clamp(20px,4vw,48px);border-top:1px solid rgba(255,255,255,.08)" class="tf-grid-line tf-grid-line-x">
+<section style="max-width:var(--hero-max);margin:0 auto;padding:clamp(40px,6vw,72px) clamp(20px,4vw,48px);border-top:1px solid rgba(255,255,255,.08)" class="tf-grid-line tf-grid-line-x">
   <div style="font-family:'Geist Mono',monospace;font-size:12px;color:{{ accentColor }};letter-spacing:.08em;margin-bottom:14px;text-transform:uppercase">{{ t.archEyebrow }}</div>
   <h2 style="font-family:'Unbounded',sans-serif;font-size:clamp(24px,3vw,34px);font-weight:800;letter-spacing:-.02em;margin:0 0 32px;max-width:700px;line-height:1.25">{{ t.archTitle }}</h2>
   <div style="border:1px solid rgba(255,255,255,.08);border-radius:8px;background:#0a0a0b;overflow:hidden;max-width:760px">
@@ -715,7 +732,7 @@ body{animation:pageFadeIn .35s ease both}
   </div>
 </section>
 
-<section id="stack" style="max-width:1280px;margin:0 auto;padding:clamp(40px,6vw,72px) clamp(20px,4vw,48px);border-top:1px solid rgba(255,255,255,.08)" class="tf-grid-line tf-grid-line-x reveal-on-scroll">
+<section id="stack" style="max-width:var(--hero-max);margin:0 auto;padding:clamp(40px,6vw,72px) clamp(20px,4vw,48px);border-top:1px solid rgba(255,255,255,.08)" class="tf-grid-line tf-grid-line-x reveal-on-scroll">
   <div style="font-family:'Geist Mono',monospace;font-size:12px;color:{{ accentColor }};letter-spacing:.08em;margin-bottom:14px;text-transform:uppercase">{{ t.stackEyebrow }}</div>
   <h2 style="font-family:'Unbounded',sans-serif;font-size:clamp(24px,3vw,34px);font-weight:800;letter-spacing:-.02em;margin:0 0 12px;line-height:1.25">{{ t.stackTitle }}</h2>
   <p style="color:#71717a;font-family:'Geist Mono',monospace;font-size:13px;margin:0 0 40px">{{ t.stackSub }}</p>
@@ -729,7 +746,7 @@ body{animation:pageFadeIn .35s ease both}
   </div>
 </section>
 
-<section style="max-width:1280px;margin:0 auto;padding:clamp(40px,6vw,72px) clamp(20px,4vw,48px);border-top:1px solid rgba(255,255,255,.08)" class="tf-grid-line tf-grid-line-x reveal-on-scroll">
+<section style="max-width:var(--hero-max);margin:0 auto;padding:clamp(40px,6vw,72px) clamp(20px,4vw,48px);border-top:1px solid rgba(255,255,255,.08)" class="tf-grid-line tf-grid-line-x reveal-on-scroll">
   <div style="font-family:'Geist Mono',monospace;font-size:12px;color:{{ accentColor }};letter-spacing:.08em;margin-bottom:14px;text-transform:uppercase">{{ t.thinkEyebrow }}</div>
   <h2 style="font-family:'Unbounded',sans-serif;font-size:clamp(24px,3vw,34px);font-weight:800;letter-spacing:-.02em;margin:0 0 40px;max-width:700px;line-height:1.25">{{ t.thinkTitle }}</h2>
   
@@ -763,7 +780,7 @@ body{animation:pageFadeIn .35s ease both}
   </div>
 </section>
 
-<section style="max-width:1280px;margin:0 auto;padding:clamp(40px,6vw,72px) clamp(20px,4vw,48px);border-top:1px solid rgba(255,255,255,.08)" class="tf-grid-line tf-grid-line-x reveal-on-scroll">
+<section style="max-width:var(--hero-max);margin:0 auto;padding:clamp(40px,6vw,72px) clamp(20px,4vw,48px);border-top:1px solid rgba(255,255,255,.08)" class="tf-grid-line tf-grid-line-x reveal-on-scroll">
   <div style="font-family:'Geist Mono',monospace;font-size:12px;color:{{ accentColor }};letter-spacing:.08em;margin-bottom:14px;text-transform:uppercase">{{ t.roadmapEyebrow }}</div>
   <h2 style="font-family:'Unbounded',sans-serif;font-size:clamp(24px,3vw,34px);font-weight:800;letter-spacing:-.02em;margin:0 0 40px;max-width:700px;line-height:1.25">{{ t.roadmapTitle }}</h2>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:0;border:1px solid rgba(255,255,255,.08);border-radius:6px;overflow:hidden">
@@ -796,7 +813,7 @@ body{animation:pageFadeIn .35s ease both}
   <p style="font-family:'Unbounded',sans-serif;font-size:clamp(15px,1.8vw,18px);font-weight:600;letter-spacing:-.01em;line-height:1.5;max-width:680px;margin:28px 0 0;color:#fafafa">{{ t.processClosing }}</p>
 </section>
 
-<section style="max-width:1280px;margin:0 auto;padding:clamp(40px,6vw,72px) clamp(20px,4vw,48px);border-top:1px solid rgba(255,255,255,.08)" class="reveal-on-scroll">
+<section style="max-width:var(--hero-max);margin:0 auto;padding:clamp(40px,6vw,72px) clamp(20px,4vw,48px);border-top:1px solid rgba(255,255,255,.08)" class="reveal-on-scroll">
   <div style="font-family:'Geist Mono',monospace;font-size:12px;color:{{ accentColor }};letter-spacing:.08em;margin-bottom:14px;text-transform:uppercase">{{ t.compareEyebrow }}</div>
   <h2 style="font-family:'Unbounded',sans-serif;font-size:clamp(24px,3vw,34px);font-weight:800;letter-spacing:-.02em;margin:0 0 40px;max-width:700px;line-height:1.25">{{ t.compareTitle }}</h2>
   <div class="compare-grid">
@@ -815,7 +832,7 @@ body{animation:pageFadeIn .35s ease both}
   </div>
 </section>
 
-<section style="max-width:1280px;margin:0 auto;padding:clamp(40px,6vw,72px) clamp(20px,4vw,48px);border-top:1px solid rgba(255,255,255,.08)" class="tf-grid-line tf-grid-line-x reveal-on-scroll">
+<section style="max-width:var(--hero-max);margin:0 auto;padding:clamp(40px,6vw,72px) clamp(20px,4vw,48px);border-top:1px solid rgba(255,255,255,.08)" class="tf-grid-line tf-grid-line-x reveal-on-scroll">
   <div style="font-family:'Geist Mono',monospace;font-size:12px;color:{{ accentColor }};letter-spacing:.08em;margin-bottom:14px;text-transform:uppercase">{{ t.slaEyebrow }}</div>
   <h2 style="font-family:'Unbounded',sans-serif;font-size:clamp(24px,3vw,34px);font-weight:800;letter-spacing:-.02em;margin:0 0 40px;max-width:700px;line-height:1.25">{{ t.slaTitle }}</h2>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:24px">
@@ -838,7 +855,7 @@ body{animation:pageFadeIn .35s ease both}
   </div>
 </section>
 
-<section id="audit" style="max-width:1280px;margin:0 auto;padding:clamp(48px,7vw,96px) clamp(20px,4vw,48px);border-top:1px solid rgba(255,255,255,.08)" class="reveal-on-scroll">
+<section id="audit" style="max-width:var(--hero-max);margin:0 auto;padding:clamp(48px,7vw,96px) clamp(20px,4vw,48px);border-top:1px solid rgba(255,255,255,.08)" class="reveal-on-scroll">
   <div style="max-width:620px;margin:0 auto 40px;text-align:center">
     <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:{{ accentColor }};letter-spacing:.06em;margin-bottom:14px">{{ t.auditEyebrow }}</div>
     <h2 style="font-size:clamp(26px,3vw,34px);font-weight:800;letter-spacing:-.01em;margin:0 0 12px">{{ t.auditTitle }}</h2>
@@ -973,7 +990,7 @@ body{animation:pageFadeIn .35s ease both}
   </div>
 </section>
 
-<section style="max-width:1280px;margin:0 auto;padding:clamp(40px,6vw,64px) clamp(20px,4vw,48px);border-top:1px solid rgba(255,255,255,.08)">
+<section style="max-width:var(--hero-max);margin:0 auto;padding:clamp(40px,6vw,64px) clamp(20px,4vw,48px);border-top:1px solid rgba(255,255,255,.08)">
   <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:{{ accentColor }};letter-spacing:.06em;margin-bottom:20px">{{ t.mapEyebrow }}</div>
   <div style="position:relative;width:100%;max-width:1100px;margin:0 auto;border:1px solid rgba(255,255,255,.08);border-radius:6px;overflow:hidden">
     <img src="/world-map.png" alt="Map of AerisQ's engineering hub: Prague" style="width:100%;height:auto;display:block">

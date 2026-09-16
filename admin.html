@@ -1148,105 +1148,169 @@
        template; a sales session's auditRequests/clients arrays already only ever contain their
        own rows (see loadAll + SETUP.md's sales_own_leads/sales_own_clients policies). -->
   <sc-if value="{{ isSalesRole }}" hint-placeholder-val="{{ false }}">
-    <div style="max-width:900px;margin:0 auto;padding:32px clamp(20px,4vw,40px) 80px;display:flex;flex-direction:column;gap:32px">
+    <div style="max-width:1100px;margin:0 auto;padding:24px clamp(20px,4vw,40px) 80px;display:flex;flex-direction:column;gap:24px">
 
-      <div>
-        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;letter-spacing:.04em;margin-bottom:12px">MOJE LEADY ({{ auditRequests.length }})</div>
-        <div style="border:1px solid rgba(255,255,255,.1);border-radius:6px;background:#0a0a0a;padding:18px;margin-bottom:14px">
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:12px">
-            <input placeholder="Jméno" value="{{ newSalesLeadName }}" onChange="{{ setNewSalesLeadName }}" style="{{ inputStyle }}" />
-            <input placeholder="E-mail" value="{{ newSalesLeadEmail }}" onChange="{{ setNewSalesLeadEmail }}" style="{{ inputStyle }}" />
-            <input placeholder="Firma" value="{{ newSalesLeadCompany }}" onChange="{{ setNewSalesLeadCompany }}" style="{{ inputStyle }}" />
+      <!-- Executive KPI Cards -->
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+        <div style="border:1px solid rgba(255,255,255,.1);border-radius:6px;background:#0a0a0a;padding:18px">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#71717a;letter-spacing:.04em;margin-bottom:6px">MOJE LEADY</div>
+          <div style="display:flex;align-items:baseline;gap:8px">
+            <span style="font-size:24px;font-weight:800;color:#fafafa">{{ salesLeadsCount }}</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399">({{ salesNewLeadsCount }} nových)</span>
           </div>
-          <button onClick="{{ createSalesLead }}" disabled="{{ newSalesLeadCannotSubmit }}" style="{{ primaryBtnStyle }}">+ Přidat lead</button>
         </div>
-        <div style="display:flex;flex-direction:column;gap:10px">
-          <sc-for list="{{ auditRequests }}" as="lead" hint-placeholder-count="2">
-            <div style="border:1px solid rgba(255,255,255,.1);border-radius:6px;background:#0a0a0a;padding:16px 18px">
-              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px">
-                <div>
-                  <strong style="color:#fafafa;font-size:14px">{{ lead.name }}</strong>
-                  <div style="color:#71717a;font-size:12px;font-family:'JetBrains Mono',monospace">{{ lead.email }} · {{ lead.company }}</div>
-                </div>
-                <span style="{{ lead.statusBadgeStyle }}">{{ lead.statusBadgeLabel }}</span>
-              </div>
-              <div style="display:flex;align-items:center;gap:10px">
-                <select value="{{ lead.status }}" onChange="{{ lead.onStatusChange }}" style="{{ smallSelectStyle }}">
-                  <option value="new">🆕 Nová</option>
-                  <option value="contacted">📞 Kontaktováno</option>
-                  <option value="qualified">✅ Kvalifikováno</option>
-                  <option value="resolved">🏁 Vyřešeno</option>
-                  <option value="not_interested">❌ Nezájem</option>
-                </select>
-                <button onClick="{{ lead.onDelete }}" style="margin-left:auto;background:transparent;border:1px solid rgba(248,113,113,.3);color:#f87171;border-radius:4px;padding:6px 12px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer">Smazat</button>
-              </div>
-            </div>
-          </sc-for>
+        <div style="border:1px solid rgba(255,255,255,.1);border-radius:6px;background:#0a0a0a;padding:18px">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#71717a;letter-spacing:.04em;margin-bottom:6px">MOJI KLIENTI</div>
+          <div style="font-size:24px;font-weight:800;color:#fafafa">{{ myClientsCount }}</div>
+        </div>
+        <div style="border:1px solid rgba(255,255,255,.1);border-radius:6px;background:#0a0a0a;padding:18px">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#71717a;letter-spacing:.04em;margin-bottom:6px">MOJE ODMĚNY CELKEM</div>
+          <div style="font-size:24px;font-weight:800;color:#34d399">{{ myRewardsTotal }}</div>
+        </div>
+        <div style="border:1px solid rgba(255,255,255,.1);border-radius:6px;background:#0a0a0a;padding:18px">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#71717a;letter-spacing:.04em;margin-bottom:6px">HODNOTA ZAKÁZEK</div>
+          <div style="font-size:24px;font-weight:800;color:#a1a1aa">{{ myDealsTotalLabel }}</div>
         </div>
       </div>
 
-      <div>
-        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;letter-spacing:.04em;margin-bottom:12px">MOJI KLIENTI ({{ myClients.length }})</div>
-        <div style="border:1px solid rgba(255,255,255,.1);border-radius:6px;background:#0a0a0a;padding:18px;margin-bottom:14px">
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:12px">
-            <input placeholder="Jméno" value="{{ newSalesClientName }}" onChange="{{ setNewSalesClientName }}" style="{{ inputStyle }}" />
-            <input placeholder="Firma" value="{{ newSalesClientCompany }}" onChange="{{ setNewSalesClientCompany }}" style="{{ inputStyle }}" />
-            <input placeholder="E-mail" value="{{ newSalesClientEmail }}" onChange="{{ setNewSalesClientEmail }}" style="{{ inputStyle }}" />
-          </div>
-          <button onClick="{{ createSalesClient }}" disabled="{{ newSalesClientCannotSubmit }}" style="{{ primaryBtnStyle }}">+ Přidat klienta</button>
-        </div>
-        <div style="border:1px solid rgba(255,255,255,.1);border-radius:6px;overflow:hidden">
-          <sc-for list="{{ myClients }}" as="mc" hint-placeholder-count="2">
-            <div style="padding:14px 18px;border-bottom:1px solid rgba(255,255,255,.06);background:#0a0a0a;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
-              <div>
-                <strong style="color:#fafafa;font-size:14px">{{ mc.name }}</strong>
-                <div style="color:#71717a;font-size:12px;font-family:'JetBrains Mono',monospace">{{ mc.company }} · {{ mc.email }}</div>
-              </div>
-              <span style="{{ mc.statusBadgeStyle }}">{{ mc.statusBadgeLabel }}</span>
-            </div>
-          </sc-for>
-        </div>
+      <!-- Sales Sub-tabs -->
+      <div style="display:flex;border-bottom:1px solid rgba(255,255,255,.08);overflow-x:auto">
+        <sc-for list="{{ salesTabs }}" as="tab" hint-placeholder-count="4">
+          <button onClick="{{ tab.onClick }}" style="{{ tab.style }}">{{ tab.label }}</button>
+        </sc-for>
       </div>
 
-      <div>
-        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;letter-spacing:.04em;margin-bottom:12px">MOJE ODMĚNY</div>
-        <div style="border:1px solid rgba(255,255,255,.1);border-radius:6px;background:#0a0a0a;padding:20px">
-          <div style="font-size:26px;font-weight:800;color:#34d399;margin-bottom:14px">{{ myRewardsTotal }}</div>
-          <sc-if value="{{ hasNoMyRewards }}" hint-placeholder-val="{{ false }}">
-            <p style="color:#52525b;font-size:13px;margin:0">Zatím žádné odměny.</p>
+      <!-- Tab 1: Leady & Pipeline -->
+      <sc-if value="{{ isSalesLeadsTab }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;flex-direction:column;gap:20px">
+          <div style="border:1px solid rgba(255,255,255,.1);border-radius:6px;background:#0a0a0a;padding:18px">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399;letter-spacing:.04em;margin-bottom:12px">// PŘIDAT VLASTNÍ LEAD DO PIPELINE</div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:12px">
+              <input placeholder="Jméno kontaktu *" value="{{ newSalesLeadName }}" onChange="{{ setNewSalesLeadName }}" style="{{ inputStyle }}" />
+              <input placeholder="E-mail" value="{{ newSalesLeadEmail }}" onChange="{{ setNewSalesLeadEmail }}" style="{{ inputStyle }}" />
+              <input placeholder="Firma / Projekt" value="{{ newSalesLeadCompany }}" onChange="{{ setNewSalesLeadCompany }}" style="{{ inputStyle }}" />
+            </div>
+            <button onClick="{{ createSalesLead }}" disabled="{{ newSalesLeadCannotSubmit }}" style="{{ primaryBtnStyle }}">+ Založit lead</button>
+          </div>
+
+          <sc-if value="{{ hasNoSalesLeads }}" hint-placeholder-val="{{ false }}">
+            <div style="border:1px solid rgba(255,255,255,.08);border-radius:6px;background:#0a0a0a;padding:36px;text-align:center;color:#71717a;font-family:'JetBrains Mono',monospace;font-size:12px">
+              Zatím nemáte přiřazené žádné leady. Založte si nový pomocí formuláře výše.
+            </div>
           </sc-if>
-          <sc-for list="{{ myRewards }}" as="rw" hint-placeholder-count="2">
-            <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:13px">
-              <span style="color:#d4d4d8">{{ rw.note }}</span>
-              <span style="color:#71717a;font-family:'JetBrains Mono',monospace">{{ rw.amount }} {{ rw.currency }} · {{ rw.created_at }}</span>
-            </div>
-          </sc-for>
-        </div>
-      </div>
 
-      <div>
-        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;letter-spacing:.04em;margin-bottom:12px">MŮJ ÚČET</div>
-        <div style="display:flex;flex-direction:column;gap:16px;max-width:420px">
-          <div style="border:1px solid rgba(255,255,255,.1);border-radius:6px;background:#0a0a0a;padding:18px">
-            <div style="color:#71717a;font-size:12px;font-family:'JetBrains Mono',monospace;margin-bottom:12px">{{ myEmail }}</div>
-            <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px">
-              <input placeholder="Jméno a příjmení" value="{{ accountNameValue }}" onChange="{{ onAccountNameChange }}" style="{{ inputStyle }}" />
-              <input placeholder="Telefon (nepovinné)" value="{{ accountPhoneValue }}" onChange="{{ onAccountPhoneChange }}" style="{{ inputStyle }}" />
-            </div>
-            <button onClick="{{ onSaveMyProfile }}" disabled="{{ accountSaveBusy }}" style="{{ primaryBtnStyle }}">Uložit</button>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <sc-for list="{{ mySalesLeads }}" as="lead" hint-placeholder-count="2">
+              <div style="border:1px solid rgba(255,255,255,.1);border-radius:6px;background:#0a0a0a;padding:16px 18px">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px">
+                  <div>
+                    <strong style="color:#fafafa;font-size:14px">{{ lead.name }}</strong>
+                    <div style="color:#71717a;font-size:12px;font-family:'JetBrains Mono',monospace">{{ lead.email }} · {{ lead.company }} · Vytvořeno: {{ lead.created_at_fmt }}</div>
+                  </div>
+                  <span style="{{ lead.statusBadgeStyle }}">{{ lead.statusBadgeLabel }}</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px">
+                  <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a">Změnit stav:</span>
+                  <select value="{{ lead.status }}" onChange="{{ lead.onStatusChange }}" style="{{ smallSelectStyle }}">
+                    <option value="new">🆕 Nová</option>
+                    <option value="contacted">📞 Kontaktováno</option>
+                    <option value="qualified">✅ Kvalifikováno</option>
+                    <option value="resolved">🏁 Vyřešeno</option>
+                    <option value="not_interested">❌ Nezájem</option>
+                  </select>
+                  <button onClick="{{ lead.onDelete }}" style="margin-left:auto;background:transparent;border:1px solid rgba(248,113,113,.3);color:#f87171;border-radius:4px;padding:6px 12px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer">Smazat</button>
+                </div>
+              </div>
+            </sc-for>
           </div>
+        </div>
+      </sc-if>
+
+      <!-- Tab 2: Moji Klienti -->
+      <sc-if value="{{ isSalesClientsTab }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:20px">
           <div style="border:1px solid rgba(255,255,255,.1);border-radius:6px;background:#0a0a0a;padding:18px">
-            <input type="password" placeholder="Nové heslo (min. 8 znaků)" value="{{ newPasswordDraft }}" onChange="{{ onNewPasswordChange }}" style="{{ inputStyle }};width:100%;box-sizing:border-box;margin-bottom:12px" />
+            <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399;letter-spacing:.04em;margin-bottom:12px">// PŘIDAT NOVÉHO KLIENTA</div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:12px">
+              <input placeholder="Jméno a příjmení *" value="{{ newSalesClientName }}" onChange="{{ setNewSalesClientName }}" style="{{ inputStyle }}" />
+              <input placeholder="Název firmy *" value="{{ newSalesClientCompany }}" onChange="{{ setNewSalesClientCompany }}" style="{{ inputStyle }}" />
+              <input placeholder="E-mail klienta" value="{{ newSalesClientEmail }}" onChange="{{ setNewSalesClientEmail }}" style="{{ inputStyle }}" />
+            </div>
+            <button onClick="{{ createSalesClient }}" disabled="{{ newSalesClientCannotSubmit }}" style="{{ primaryBtnStyle }}">+ Vytvořit klienta</button>
+          </div>
+
+          <sc-if value="{{ hasNoMyClients }}" hint-placeholder-val="{{ false }}">
+            <div style="border:1px solid rgba(255,255,255,.08);border-radius:6px;background:#0a0a0a;padding:36px;text-align:center;color:#71717a;font-family:'JetBrains Mono',monospace;font-size:12px">
+              Zatím nemáte přiřazené žádné klienty.
+            </div>
+          </sc-if>
+
+          <div style="border:1px solid rgba(255,255,255,.1);border-radius:6px;overflow:hidden">
+            <sc-for list="{{ myClients }}" as="mc" hint-placeholder-count="2">
+              <div style="padding:16px 18px;border-bottom:1px solid rgba(255,255,255,.06);background:#0a0a0a;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+                <div>
+                  <strong style="color:#fafafa;font-size:14px">{{ mc.name }}</strong>
+                  <div style="color:#71717a;font-size:12px;font-family:'JetBrains Mono',monospace">{{ mc.company }} · {{ mc.email }}</div>
+                </div>
+                <div style="display:flex;align-items:center;gap:12px">
+                  <span style="{{ mc.statusBadgeStyle }}">{{ mc.statusBadgeLabel }}</span>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- Tab 3: Moje Odměny -->
+      <sc-if value="{{ isSalesRewardsTab }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:20px">
+          <div style="border:1px solid rgba(255,255,255,.1);border-radius:6px;background:#0a0a0a;padding:24px">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;letter-spacing:.04em;margin-bottom:8px">CELKOVÁ VÝŠE SCHVÁLENÝCH ODMĚN</div>
+            <div style="font-size:32px;font-weight:800;color:#34d399;margin-bottom:20px">{{ myRewardsTotal }}</div>
+
+            <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;letter-spacing:.04em;margin-bottom:12px">HISTORIE VYPLACENÝCH ODMĚN OD VEDENÍ</div>
+            <sc-if value="{{ hasNoMyRewards }}" hint-placeholder-val="{{ false }}">
+              <div style="padding:20px 0;color:#52525b;font-size:13px;font-family:'JetBrains Mono',monospace">Zatím vám nebyly připsány žádné odměny.</div>
+            </sc-if>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <sc-for list="{{ myRewards }}" as="rw" hint-placeholder-count="2">
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:#050505;border:1px solid rgba(255,255,255,.06);border-radius:4px;font-size:13px">
+                  <span style="color:#d4d4d8">{{ rw.note }}</span>
+                  <span style="color:#34d399;font-family:'JetBrains Mono',monospace;font-weight:600">{{ rw.amount }} {{ rw.currency }} <span style="color:#52525b;font-weight:400;font-size:11px">· {{ rw.created_at }}</span></span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- Tab 4: Můj Účet -->
+      <sc-if value="{{ isSalesAccountTab }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:20px;max-width:480px">
+          <div style="border:1px solid rgba(255,255,255,.1);border-radius:6px;background:#0a0a0a;padding:20px">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;letter-spacing:.04em;margin-bottom:12px">PROFIL OBCHODNÍKA</div>
+            <div style="color:#a1a1aa;font-size:12px;font-family:'JetBrains Mono',monospace;margin-bottom:14px">{{ myEmail }}</div>
+            <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:14px">
+              <input placeholder="Jméno a příjmení" value="{{ accountNameValue }}" onChange="{{ onAccountNameChange }}" style="{{ inputStyle }}" />
+              <input placeholder="Telefon" value="{{ accountPhoneValue }}" onChange="{{ onAccountPhoneChange }}" style="{{ inputStyle }}" />
+            </div>
+            <button onClick="{{ onSaveMyProfile }}" disabled="{{ accountSaveBusy }}" style="{{ primaryBtnStyle }}">Uložit změny profilu</button>
+          </div>
+
+          <div style="border:1px solid rgba(255,255,255,.1);border-radius:6px;background:#0a0a0a;padding:20px">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;letter-spacing:.04em;margin-bottom:12px">ZMĚNA PŘIHLAŠOVACÍHO HESLA</div>
+            <input type="password" placeholder="Nové heslo (min. 8 znaků)" value="{{ newPasswordDraft }}" onChange="{{ onNewPasswordChange }}" style="{{ inputStyle }};width:100%;box-sizing:border-box;margin-bottom:14px" />
             <button onClick="{{ onChangeMyPassword }}" disabled="{{ accountSaveBusy }}" style="{{ primaryBtnStyle }}">Změnit heslo</button>
           </div>
+
           <sc-if value="{{ accountSaved }}" hint-placeholder-val="{{ false }}">
-            <p style="color:#34d399;font-size:13px;font-family:'JetBrains Mono',monospace;margin:0">✓ Uloženo.</p>
+            <p style="color:#34d399;font-size:13px;font-family:'JetBrains Mono',monospace;margin:0">✓ Úspěšně uloženo.</p>
           </sc-if>
           <sc-if value="{{ accountError }}" hint-placeholder-val="{{ false }}">
             <p style="color:#f87171;font-size:13px;font-family:'JetBrains Mono',monospace;margin:0">{{ accountError }}</p>
           </sc-if>
         </div>
-      </div>
+      </sc-if>
 
     </div>
   </sc-if>
@@ -1382,6 +1446,7 @@ class Component extends DCLogic {
     accountSaveBusy: false, accountError: '', accountSaved: false,
     mfaFactors: [], mfaEnrollStep: 'idle', mfaFactorId: '', mfaChallengeId: '',
     mfaQrDataUri: '', mfaSecret: '', mfaCodeDraft: '', mfaBusy: false, mfaError: '',
+    salesActiveTab: 'leads',
     newSalesLeadName: '', newSalesLeadEmail: '', newSalesLeadCompany: '',
     newSalesClientName: '', newSalesClientCompany: '', newSalesClientEmail: '',
     newRewardDraftsByRep: {},
@@ -1807,6 +1872,8 @@ class Component extends DCLogic {
   // front, not left for an admin to pick up later (see plan: "ruční přiřazení, ale rep si může
   // přidat vlastní"). sales_own_leads/sales_own_clients RLS policies require assigned_to =
   // auth.uid() on insert anyway, so this couldn't be pointed at anyone else even if it tried.
+  setSalesActiveTab = (tab) => this.setState({ salesActiveTab: tab });
+
   setNewSalesLeadName = (e) => this.setState({ newSalesLeadName: e.target.value });
   setNewSalesLeadEmail = (e) => this.setState({ newSalesLeadEmail: e.target.value });
   setNewSalesLeadCompany = (e) => this.setState({ newSalesLeadCompany: e.target.value });
@@ -2886,10 +2953,24 @@ class Component extends DCLogic {
 
     const loginCanSubmit = s.loginEmail.trim().length > 0 && s.loginPassword.length > 0;
 
-    // Sales rep's own reduced view (s.clients/s.auditRequests already RLS-scoped to their own rows
-    // when myRole === 'sales' — see loadAll). Kept minimal on purpose (no invite/archive/delete,
-    // no Fakturoid pairing) per the plan: reps get leads/clients/rewards, nothing else.
-    const myClients = s.clients.map(c => ({
+    // Sales rep's own reduced view — defense-in-depth filtering by assigned_to
+    const isSales = s.myRole === 'sales';
+    const salesLeadsRaw = s.auditRequests.filter(a => !isSales || a.assigned_to === s.myTeamMemberId);
+    const myClientsRaw = s.clients.filter(c => !isSales || c.assigned_to === s.myTeamMemberId);
+
+    const mySalesLeads = salesLeadsRaw.map(lead => {
+      const statusMeta = LEAD_STATUS_META[lead.status] || LEAD_STATUS_META.new;
+      return {
+        ...lead,
+        created_at_fmt: lead.created_at ? lead.created_at.slice(0, 10) : '—',
+        statusBadgeLabel: statusMeta.label,
+        statusBadgeStyle: `font-family:'JetBrains Mono',monospace;font-size:10px;padding:2px 8px;border-radius:10px;background:${statusMeta.bg};color:${statusMeta.fg}`,
+        onStatusChange: (e) => this.updateLeadStatus(lead.id, e.target.value),
+        onDelete: () => this.deleteLead(lead.id)
+      };
+    });
+
+    const myClients = myClientsRaw.map(c => ({
       ...c,
       statusBadgeLabel: c.status === 'archived' ? 'Archivováno' : 'Aktivní',
       statusBadgeStyle: `font-family:'JetBrains Mono',monospace;font-size:10px;padding:2px 8px;border-radius:10px;background:${c.status === 'archived' ? 'rgba(255,255,255,.06)' : 'rgba(52,211,153,.12)'};color:${c.status === 'archived' ? '#71717a' : '#34d399'}`
@@ -2897,6 +2978,27 @@ class Component extends DCLogic {
     const formatMoney = (amount, currency) => `${Number(amount).toLocaleString('cs-CZ')} ${currency}`;
     const myRewards = s.repRewards.filter(r => r.team_member_id === s.myTeamMemberId).map(r => ({ ...r, note: r.note || '—' }));
     const myRewardsTotal = formatMoney(myRewards.reduce((sum, r) => sum + Number(r.amount || 0), 0), 'CZK');
+
+    // Sales metrics & sub-tabs
+    const salesLeadsCount = salesLeadsRaw.length;
+    const salesNewLeadsCount = salesLeadsRaw.filter(a => (a.status || 'new') === 'new').length;
+    const myClientsCount = myClientsRaw.length;
+    const myClientIds = new Set(myClientsRaw.map(c => c.id));
+    const myProjectIds = s.projects.filter(p => myClientIds.has(p.client_id)).map(p => p.id);
+    const myDealsValue = myProjectIds.reduce((sum, pid) => sum + (s.invoicesByProject[pid] || []).reduce((s2, inv) => s2 + Number(inv.amount || 0), 0), 0);
+    const myDealsTotalLabel = `${myDealsValue.toLocaleString('cs-CZ')} EUR`;
+
+    const salesActiveTab = s.salesActiveTab || 'leads';
+    const salesTabs = [
+      { key: 'leads', label: `🎯 Moje leady (${salesLeadsCount})` },
+      { key: 'clients', label: `👥 Moji klienti (${myClientsCount})` },
+      { key: 'rewards', label: `💰 Moje odměny (${myRewards.length})` },
+      { key: 'account', label: '⚙️ Můj účet' }
+    ].map(t => ({
+      ...t,
+      onClick: () => this.setSalesActiveTab(t.key),
+      style: `padding:12px 18px;background:transparent;border:none;border-bottom:2px solid ${salesActiveTab === t.key ? '#34d399' : 'transparent'};color:${salesActiveTab === t.key ? '#fafafa' : '#71717a'};font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:${salesActiveTab === t.key ? '700' : '500'};cursor:pointer;white-space:nowrap;transition:color .15s`
+    }));
 
     // Admin-only "Obchodníci" tab — same underlying s.clients/s.auditRequests/s.repRewards arrays,
     // but here (staff role) they hold everyone's rows, so counting/filtering by rep works directly.
@@ -3053,6 +3155,18 @@ class Component extends DCLogic {
       createJobRole: this.createJobRole, newRoleCannotSubmit: !s.newRoleTitle.trim(),
 
       teamMembers: s.teamMembers.map(m => ({ ...m, onDelete: () => this.deleteTeamMember(m.id), onRoleChange: (e) => this.updateUserRole(m.id, e.target.value) })),
+      salesTabs,
+      isSalesLeadsTab: salesActiveTab === 'leads',
+      isSalesClientsTab: salesActiveTab === 'clients',
+      isSalesRewardsTab: salesActiveTab === 'rewards',
+      isSalesAccountTab: salesActiveTab === 'account',
+      mySalesLeads,
+      hasNoSalesLeads: mySalesLeads.length === 0,
+      hasNoMyClients: myClients.length === 0,
+      salesLeadsCount,
+      salesNewLeadsCount,
+      myClientsCount,
+      myDealsTotalLabel,
       myClients,
       newSalesLeadName: s.newSalesLeadName, newSalesLeadEmail: s.newSalesLeadEmail, newSalesLeadCompany: s.newSalesLeadCompany,
       setNewSalesLeadName: this.setNewSalesLeadName, setNewSalesLeadEmail: this.setNewSalesLeadEmail, setNewSalesLeadCompany: this.setNewSalesLeadCompany,
