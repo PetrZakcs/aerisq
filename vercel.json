@@ -27,16 +27,24 @@
       "destination": "/admin.html"
     },
     {
-      "source": "/portal/(.*)",
+      "source": "/portal",
       "destination": "/portal.html"
     },
     {
-      "source": "/clients/(.*)",
+      "source": "/portal/:path*",
+      "destination": "/portal.html"
+    },
+    {
+      "source": "/clients",
       "destination": "/clients.html"
     },
     {
-      "source": "/(.*)",
-      "destination": "/index.html"
+      "source": "/clients/:path*",
+      "destination": "/clients.html"
+    },
+    {
+      "source": "/((?!api/|admin|portal|clients).*)",
+      "destination": "/"
     }
   ]
 }

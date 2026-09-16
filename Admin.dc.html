@@ -3903,9 +3903,15 @@ class Component extends DCLogic {
     const periodClientsCount = s.clients.filter(c => isDateInPeriod(c.created_at)).length;
     const periodLeadsCount = s.auditRequests.filter(a => isDateInPeriod(a.created_at)).length;
 
-    // Retainer ARR / MRR engine metrics (Phase 3 deployed projects)
-    const deployedProjectsCount = s.projects.filter(p => !p.phase_0_visible && Number(p.phase) === 3).length;
-    const retainerMRRVal = deployedProjectsCount * 35000;
+    // Retainer ARR / MRR engine metrics (Phase 3 deployed projects with real invoice data)
+    const phase3Projects = s.projects.filter(p => !p.phase_0_visible && Number(p.phase) === 3);
+    const deployedProjectsCount = phase3Projects.length;
+    const retainerMRRVal = phase3Projects.reduce((sum, p) => {
+      const invs = (s.invoicesByProject[p.id] || []).filter(i => i.status === 'paid');
+      if (invs.length === 0) return sum;
+      const totalPaid = invs.reduce((s2, i) => s2 + Number(i.amount || 0), 0);
+      return sum + Math.round(totalPaid / Math.max(1, invs.length));
+    }, 0);
     const retainerARRVal = retainerMRRVal * 12;
     const retainerMRRFormatted = `${retainerMRRVal.toLocaleString('cs-CZ')} CZK`;
     const retainerARRFormatted = `${retainerARRVal.toLocaleString('cs-CZ')} CZK`;
