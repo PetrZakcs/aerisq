@@ -1,5 +1,5 @@
 const crypto = require('crypto');
-const { insertRow } = require('./_lib/supabaseAdmin');
+const { insertRow, updateRow } = require('./_lib/supabaseAdmin');
 
 // Handles two different callers that both end up recording a row in `bookings` — kept in one
 // function (rather than a separate api/log-booking.js) to stay under Vercel Hobby's serverless
@@ -15,8 +15,8 @@ const { insertRow } = require('./_lib/supabaseAdmin');
 module.exports.config = { api: { bodyParser: false } };
 
 const ALLOWED_SERVICES = new Set([
-  'hospitality', 'realestate', 'offering_ai', 'offering_mvp', 'offering_enterprise',
-  'offering_training', 'audit_wizard', 'unknown'
+  'hospitality', 'realestate', 'construction', 'manufacturing', 'offering_ai', 'offering_mvp', 'offering_enterprise',
+  'offering_training', 'audit_wizard', 'ecommerce', 'unknown'
 ]);
 
 async function readRawBody(req) {
@@ -68,13 +68,24 @@ module.exports = async (req, res) => {
       }
       const payload = body.payload || {};
       const tracking = payload.tracking || {};
+      const email = String(payload.email || '').trim().toLowerCase();
       await insertRow('bookings', {
         invitee_name: String(payload.name || '').slice(0, 300),
-        invitee_email: String(payload.email || '').slice(0, 300),
+        invitee_email: email.slice(0, 300),
         service: String(tracking.utm_campaign || '').slice(0, 100),
         calendly_event_uri: String(payload.event || '').slice(0, 500),
         calendly_invitee_uri: String(payload.uri || '').slice(0, 500)
       });
+      if (email) {
+        try {
+          await updateRow('demo_leads', `email=eq.${encodeURIComponent(email)}`, {
+            calendly_booked: true,
+            calendly_booked_at: new Date().toISOString()
+          });
+        } catch (err) {
+          console.warn('[calendly-webhook] updating demo_leads flag failed (non-critical):', err.message);
+        }
+      }
       res.status(200).json({ ok: true });
       return;
     }
@@ -83,7 +94,22 @@ module.exports = async (req, res) => {
     // check, just an allow-listed service tag.
     const body = JSON.parse(rawBody || '{}');
     const service = ALLOWED_SERVICES.has(body.service) ? body.service : 'unknown';
-    await insertRow('bookings', { service, invitee_name: null, invitee_email: null });
+    const email = body.email ? String(body.email).trim().toLowerCase() : null;
+    await insertRow('bookings', {
+      service,
+      invitee_name: body.name ? String(body.name).slice(0, 300) : null,
+      invitee_email: email ? email.slice(0, 300) : null
+    });
+    if (email) {
+      try {
+        await updateRow('demo_leads', `email=eq.${encodeURIComponent(email)}`, {
+          calendly_booked: true,
+          calendly_booked_at: new Date().toISOString()
+        });
+      } catch (err) {
+        console.warn('[calendly-webhook] updating demo_leads flag failed (non-critical):', err.message);
+      }
+    }
     res.status(200).json({ ok: true });
   } catch (e) {
     console.error('[calendly-webhook] failed', e);
