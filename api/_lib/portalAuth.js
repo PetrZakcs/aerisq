@@ -31,18 +31,20 @@ async function assertOwnsProject(client, projectId) {
 }
 
 // Returns the caller's auth user (with .id) if they're an authenticated Supabase user AND their
-// team_members.role is one of `allowedRoles` — null otherwise (not authenticated, or authenticated
-// but not staff, or staff but the wrong role, e.g. a client or a 'sales'/'viewer' account calling
-// an admin/editor-only action). Default allowedRoles matches every staff_full_access_* RLS policy
-// in this project (admin/editor) -- pass a narrower list (e.g. ['admin']) for admin-only actions
-// like creating a new staff account.
-async function getCallerStaff(req, allowedRoles = ['admin', 'editor']) {
+// team_members.role is one of `allowedRoles` — null otherwise.
+// Supports single roles, multi-role comma-separated strings (e.g. 'super_admin,product_manager'),
+// and defaults to all privileged staff roles.
+async function getCallerStaff(req, allowedRoles = ['super_admin', 'admin', 'editor', 'product_manager', 'sales', 'viewer']) {
   const authHeader = req.headers.authorization || '';
   const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7) : '';
   const user = await getUserFromToken(token);
   if (!user || !user.id) return null;
   const role = await getStaffRole(user.id);
-  return allowedRoles.includes(role) ? user : null;
+  if (!role) return null;
+  const callerRoles = String(role).split(',').map(r => r.trim().toLowerCase());
+  const allowed = allowedRoles.map(r => r.toLowerCase());
+  const hasAccess = callerRoles.some(r => allowed.includes(r));
+  return hasAccess ? user : null;
 }
 
 module.exports = { getCallerClient, assertOwnsProject, getCallerStaff };

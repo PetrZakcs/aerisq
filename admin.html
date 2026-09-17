@@ -660,6 +660,7 @@
               <h1 style="font-size:22px;font-weight:800;margin:0;color:#fafafa">Exekutivní nástroje & Řízení financí</h1>
               <div style="font-size:12px;color:#71717a;margin-top:2px">Cashflow tracker, predikce runway, unit economics, scoring náboru, kalkulace projektů a týdenní reporting.</div>
             </div>
+            <button onClick="{{ saveCeoToolsSettings }}" disabled="{{ ceoSaveBusy }}" style="background:#34d399;color:#000;border:none;border-radius:4px;padding:10px 18px;font-weight:700;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace">💾 Uložit parametry do databáze</button>
           </div>
           
           <!-- Sub-Tab Navigation -->
@@ -3304,6 +3305,37 @@ Tým AerisQ`;
     this.setState({ cashflowCustomExpenses: updated });
   };
 
+  saveCeoToolsSettings = async () => {
+    const s = this.state;
+    this.setState({ ceoSaveBusy: true });
+    const ceoData = {
+      runwayCashBalance: s.runwayCashBalance,
+      runwaySimHires: s.runwaySimHires,
+      runwaySimRetainerDeltaPct: s.runwaySimRetainerDeltaPct,
+      runwaySimNewClientsKczk: s.runwaySimNewClientsKczk,
+      runwaySimMarketingKczk: s.runwaySimMarketingKczk,
+      cashflowCustomIncomes: s.cashflowCustomIncomes,
+      cashflowCustomExpenses: s.cashflowCustomExpenses
+    };
+    try {
+      localStorage.setItem('aerisq_runway_cash', String(s.runwayCashBalance));
+      localStorage.setItem('aerisq_cf_incomes', JSON.stringify(s.cashflowCustomIncomes));
+      localStorage.setItem('aerisq_cf_expenses', JSON.stringify(s.cashflowCustomExpenses));
+    } catch (e) {}
+
+    const currentSettings = s.cmsSettingsRaw || {};
+    const updatedSettings = { ...currentSettings, ceo_tools: ceoData };
+    const ok = await this.mutate('POST', '/rest/v1/site_settings', { id: 'main', settings: updatedSettings }, 'resolution=merge-duplicates');
+    if (ok) {
+      await this.logAudit('save_ceo_tools_settings', 'site_settings', 'main', { cashBalance: s.runwayCashBalance });
+      this.setState({ toastMessage: 'Parametry CEO nástrojů a finanční simulace byly trvale uloženy do databáze.', ceoSaveBusy: false, cmsSettingsRaw: updatedSettings });
+      setTimeout(() => this.setState({ toastMessage: '' }), 4000);
+      this.loadAll(this.state.session);
+    } else {
+      this.setState({ ceoSaveBusy: false });
+    }
+  };
+
   setNewCandName = (e) => this.setState({ newCandName: e.target.value });
   setNewCandRole = (e) => this.setState({ newCandRole: e.target.value });
   setNewCandStage = (e) => this.setState({ newCandStage: e.target.value });
@@ -3973,6 +4005,7 @@ Tým AerisQ`;
     if (settingsRows && settingsRows.length > 0 && settingsRows[0].settings) {
       cmsData = settingsRows[0].settings;
     }
+    const ceo = cmsData.ceo_tools || {};
 
     this.setState({
       auditRequests: audit, newsletterSubs: newsletter, applications: apps, bookings, demoLeads: demoLeadsRows || [],
@@ -3980,6 +4013,14 @@ Tým AerisQ`;
       blogPosts: blog, caseStudiesList: cases, jobRoles: roles.length > 0 ? roles : this.state.jobRoles, teamMembers: team,
       repRewards: rewards, myRole: me?.role || null, myTeamMemberId: me?.id || null,
       auditLog: auditLogRows, serverErrors,
+      runwayCashBalance: (ceo.runwayCashBalance !== undefined && ceo.runwayCashBalance !== null && ceo.runwayCashBalance !== '') ? Number(ceo.runwayCashBalance) : (localStorage.getItem('aerisq_runway_cash') !== null ? Number(localStorage.getItem('aerisq_runway_cash')) : 2450000),
+      runwaySimHires: (ceo.runwaySimHires !== undefined && ceo.runwaySimHires !== null) ? Number(ceo.runwaySimHires) : 0,
+      runwaySimRetainerDeltaPct: (ceo.runwaySimRetainerDeltaPct !== undefined && ceo.runwaySimRetainerDeltaPct !== null) ? Number(ceo.runwaySimRetainerDeltaPct) : 0,
+      runwaySimNewClientsKczk: (ceo.runwaySimNewClientsKczk !== undefined && ceo.runwaySimNewClientsKczk !== null) ? Number(ceo.runwaySimNewClientsKczk) : 0,
+      runwaySimMarketingKczk: (ceo.runwaySimMarketingKczk !== undefined && ceo.runwaySimMarketingKczk !== null) ? Number(ceo.runwaySimMarketingKczk) : 0,
+      cashflowCustomIncomes: Array.isArray(ceo.cashflowCustomIncomes) && ceo.cashflowCustomIncomes.length > 0 ? ceo.cashflowCustomIncomes : (JSON.parse(localStorage.getItem('aerisq_cf_incomes') || '[]')),
+      cashflowCustomExpenses: Array.isArray(ceo.cashflowCustomExpenses) && ceo.cashflowCustomExpenses.length > 0 ? ceo.cashflowCustomExpenses : (JSON.parse(localStorage.getItem('aerisq_cf_expenses') || '[]')),
+      cmsSettingsRaw: cmsData,
       heroTitleEn: cmsData.heroTitleEn || this.state.heroTitleEn,
       heroSubEn: cmsData.heroSubEn || this.state.heroSubEn,
       heroTitleCs: cmsData.heroTitleCs || this.state.heroTitleCs,
@@ -4055,12 +4096,14 @@ Tým AerisQ`;
       this.showToast('⚠️ Pouze Super Admin může povýšit uživatele na roli Super Admin.');
       return;
     }
-    await this.mutate('PATCH', `/rest/v1/team_members?id=eq.${id}`, { role });
+    const ok = await this.mutate('PATCH', `/rest/v1/team_members?id=eq.${id}`, { role });
+    if (ok) this.logAudit('edit_team_member_role', 'team_members', id, { role });
     this.loadAll(this.state.session);
   };
 
   deleteTeamMember = async (id) => {
-    await this.mutate('DELETE', `/rest/v1/team_members?id=eq.${id}`);
+    const ok = await this.mutate('DELETE', `/rest/v1/team_members?id=eq.${id}`);
+    if (ok) this.logAudit('delete_team_member', 'team_members', id);
     this.loadAll(this.state.session);
   };
 
@@ -4135,7 +4178,10 @@ Tým AerisQ`;
   createClient = async () => {
     const s = this.state;
     const ok = await this.mutate('POST', '/rest/v1/clients', { name: s.newClientName, company: s.newClientCompany, email: s.newClientEmail });
-    if (ok) this.setState({ newClientName: '', newClientCompany: '', newClientEmail: '' });
+    if (ok) {
+      this.logAudit('create_client', 'clients', null, { name: s.newClientName, company: s.newClientCompany, email: s.newClientEmail });
+      this.setState({ newClientName: '', newClientCompany: '', newClientEmail: '' });
+    }
     this.loadAll(s.session);
   };
 
@@ -4155,7 +4201,8 @@ Tým AerisQ`;
   // at the database level (on delete cascade), which is exactly why it asks for confirmation.
   toggleClientArchive = async (id, currentStatus) => {
     const nextStatus = currentStatus === 'archived' ? 'active' : 'archived';
-    await this.mutate('PATCH', `/rest/v1/clients?id=eq.${id}`, { status: nextStatus });
+    const ok = await this.mutate('PATCH', `/rest/v1/clients?id=eq.${id}`, { status: nextStatus });
+    if (ok) this.logAudit('edit_client', 'clients', id, { status: nextStatus });
     this.loadAll(this.state.session);
   };
 
@@ -4388,7 +4435,10 @@ Tým AerisQ`;
     const draft = this.getNewProjectDraft(clientId);
     if (!draft.name.trim()) return;
     const ok = await this.mutate('POST', '/rest/v1/projects', { name: draft.name, client_id: clientId, phase: Number(draft.phase), target_date: draft.targetDate || null });
-    if (ok) this.setNewProjectDraft(clientId, { name: '', phase: '1', targetDate: '' });
+    if (ok) {
+      this.logAudit('create_project', 'projects', null, { name: draft.name, client_id: clientId });
+      this.setNewProjectDraft(clientId, { name: '', phase: '1', targetDate: '' });
+    }
     this.loadAll(this.state.session);
   };
 
@@ -4399,7 +4449,8 @@ Tým AerisQ`;
   };
 
   updateProjectPhase = async (id, phase) => {
-    await this.mutate('PATCH', `/rest/v1/projects?id=eq.${id}`, { phase: Number(phase) });
+    const ok = await this.mutate('PATCH', `/rest/v1/projects?id=eq.${id}`, { phase: Number(phase) });
+    if (ok) this.logAudit('edit_project', 'projects', id, { phase: Number(phase) });
     this.loadAll(this.state.session);
   };
 
@@ -4432,12 +4483,17 @@ Tým AerisQ`;
     const draft = this.getDraft(projectId);
     if (!draft.milestoneTitle.trim()) return;
     const ok = await this.mutate('POST', '/rest/v1/milestones', { project_id: projectId, title: draft.milestoneTitle, due_date: draft.milestoneDate || null });
-    if (ok) { this.setDraft(projectId, { milestoneTitle: '', milestoneDate: '' }); this.notifyClient(projectId, 'milestone'); }
+    if (ok) {
+      this.setDraft(projectId, { milestoneTitle: '', milestoneDate: '' });
+      this.notifyClient(projectId, 'milestone');
+      this.logAudit('add_milestone', 'milestones', null, { projectId, title: draft.milestoneTitle });
+    }
     this.loadAll(this.state.session);
   };
 
   deleteMilestone = async (id) => {
-    await this.mutate('DELETE', `/rest/v1/milestones?id=eq.${id}`);
+    const ok = await this.mutate('DELETE', `/rest/v1/milestones?id=eq.${id}`);
+    if (ok) this.logAudit('delete_milestone', 'milestones', id);
     this.loadAll(this.state.session);
   };
 
@@ -4500,7 +4556,11 @@ Tým AerisQ`;
     // `documents` is a private bucket — storage_path is what portal-document-url.js signs on
     // request; no public URL is stored anymore (see SETUP.md).
     const ok = await this.mutate('POST', '/rest/v1/documents', { project_id: s.newDocProjectId, title: s.newDocTitle, category: s.newDocCategory, storage_path: path });
-    if (ok) { this.notifyClient(s.newDocProjectId, 'document'); this.setState({ newDocTitle: '', newDocFile: null, newDocProjectId: '', newDocCategory: 'general' }); }
+    if (ok) {
+      this.notifyClient(s.newDocProjectId, 'document');
+      this.logAudit('upload_document', 'documents', null, { projectId: s.newDocProjectId, title: s.newDocTitle, category: s.newDocCategory });
+      this.setState({ newDocTitle: '', newDocFile: null, newDocProjectId: '', newDocCategory: 'general' });
+    }
     this.loadAll(s.session);
   };
 
@@ -4706,6 +4766,7 @@ Tým AerisQ`;
     // This used to be a bare try/catch{} that unconditionally set cmsSaved:true regardless of
     // whether the write actually succeeded — an RLS-blocked save looked identical to a real one.
     const ok = await this.mutate('POST', '/rest/v1/site_settings', { id: 'main', settings: payload }, 'resolution=merge-duplicates');
+    if (ok) this.logAudit('save_site_settings', 'site_settings', 'main');
     this.setState({ cmsSaved: ok });
   };
 
@@ -5025,12 +5086,17 @@ Tým AerisQ`;
     // Audit log tab — read-only trail written by api/_lib/auditLog.js (see SETUP.md).
     const teamMemberNameById = Object.fromEntries(s.teamMembers.map(t => [t.id, t.full_name]));
     const AUDIT_ACTION_LABELS = {
-      delete_lead: 'Smazal poptávku', delete_application: 'Smazal přihlášku', delete_client: 'Smazal klienta',
-      delete_project: 'Smazal projekt', add_invoice: 'Přidal fakturu', delete_invoice: 'Smazal fakturu',
-      delete_milestone: 'Smazal milník', delete_document: 'Smazal dokument', set_document_status: 'Nastavil stav dokumentu',
-      add_team_member: 'Přidal člena týmu', delete_team_member: 'Odebral člena týmu',
+      create_client: 'Vytvořil klienta', edit_client: 'Upravil klienta', delete_client: 'Smazal klienta',
+      edit_client_emails: 'Upravil e-maily klienta', convert_lead_to_client: 'Převedl lead na klienta',
+      create_project: 'Vytvořil projekt', edit_project: 'Upravil projekt', delete_project: 'Smazal projekt',
+      add_milestone: 'Přidal milník', set_milestone_status: 'Změnil stav milníku', delete_milestone: 'Smazal milník',
+      add_invoice: 'Vystavil fakturu', set_invoice_status: 'Změnil stav faktury', delete_invoice: 'Smazal fakturu',
+      upload_document: 'Nahrál dokument', delete_document: 'Smazal dokument', set_document_status: 'Nastavil stav dokumentu',
+      add_team_member: 'Přidal člena týmu', delete_team_member: 'Odebral člena týmu', edit_team_member_role: 'Změnil roli člena týmu',
       add_weekly_update: 'Přidal týdenní update', delete_weekly_update: 'Smazal týdenní update',
-      set_client_password: 'Nastavil heslo klientovi', create_report: 'Vytvořil report'
+      set_client_password: 'Nastavil heslo klientovi', create_report: 'Vytvořil report',
+      delete_lead: 'Smazal poptávku', delete_application: 'Smazal přihlášku', delete_demo_lead: 'Smazal demo lead',
+      save_ceo_tools_settings: 'Uložil nastavení CEO nástrojů', save_site_settings: 'Uložil nastavení webu'
     };
     const auditLogRows = s.auditLog.map(entry => ({
       ...entry,
@@ -6060,6 +6126,8 @@ Vygenerováno z AerisQ Enterprise OS · https://www.aerisq.tech/admin`;
       cashflowExpensesList,
       addCashflowIncome: this.addCashflowIncome,
       addCashflowExpense: this.addCashflowExpense,
+      saveCeoToolsSettings: this.saveCeoToolsSettings,
+      ceoSaveBusy: !!s.ceoSaveBusy,
 
       // Runway exports
       runwayCashBalance,

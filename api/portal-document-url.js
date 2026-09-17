@@ -222,10 +222,19 @@ async function handleSetDocumentStatus(req, res) {
   res.status(200).json({ ok: true });
 }
 
-// Whitelisted so admin.html can't be tricked (or a bug can't accidentally) log an arbitrary
-// free-text action against an arbitrary table — this endpoint only ever logs, it never itself
-// performs the mutation, so keeping the vocabulary closed is cheap insurance.
-const AUDIT_ACTIONS = new Set(['delete_lead', 'delete_application', 'delete_client', 'delete_project', 'add_invoice', 'delete_invoice', 'set_invoice_status', 'delete_milestone', 'delete_document', 'add_team_member', 'delete_team_member', 'add_weekly_update', 'delete_weekly_update']);
+// Whitelisted so admin.html can't be tricked into logging arbitrary unwanted payloads.
+const AUDIT_ACTIONS = new Set([
+  'create_client', 'edit_client', 'delete_client', 'edit_client_emails', 'convert_lead_to_client',
+  'create_project', 'edit_project', 'delete_project',
+  'add_milestone', 'set_milestone_status', 'delete_milestone',
+  'add_invoice', 'set_invoice_status', 'delete_invoice',
+  'upload_document', 'delete_document', 'set_document_status',
+  'add_team_member', 'delete_team_member', 'edit_team_member_role',
+  'add_weekly_update', 'delete_weekly_update',
+  'set_client_password', 'create_report',
+  'delete_lead', 'delete_application', 'delete_demo_lead',
+  'save_ceo_tools_settings', 'save_site_settings', 'update_project_visibility'
+]);
 
 async function handleAuditLog(req, res) {
   const staffUser = await requireStaff(req);
