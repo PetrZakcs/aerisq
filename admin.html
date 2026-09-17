@@ -683,9 +683,9 @@
               </div>
 
               <div style="background:#0a0a0a;border:1px solid rgba(239,68,68,.3);border-radius:8px;padding:16px">
-                <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#ef4444">// MĚSÍČNÍ OUTFLOW (VÝDAJE)</div>
+                <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#ef4444">// MĚSÍČNÍ OUTFLOW (FIXNÍ VÝDAJE)</div>
                 <div style="font-size:22px;font-weight:800;color:#fafafa;margin-top:6px">{{ totalCashOutflowMonthlyFormatted }}</div>
-                <div style="font-size:11px;color:#71717a;margin-top:4px">Z toho odměny & platy týmu: {{ teamSalariesMonthlyFormatted }}</div>
+                <div style="font-size:11px;color:#71717a;margin-top:4px">Fixní paušály: {{ teamSalariesMonthlyFormatted }} · <span style="color:#a1a1aa">Vývojáři jsou odměňováni projektově ze zakázek (variabilní náklad)</span></div>
               </div>
 
               <div style="background:#0a0a0a;border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:16px">
@@ -798,7 +798,7 @@
                 </div>
 
                 <div>
-                  <label style="font-size:11px;color:#a1a1aa;font-family:'JetBrains Mono',monospace;display:block;margin-bottom:6px">Noví Full-time lidé (+85k/měs)</label>
+                  <label style="font-size:11px;color:#a1a1aa;font-family:'JetBrains Mono',monospace;display:block;margin-bottom:6px">Noví lidé na fixní paušál (+85k/měs)</label>
                   <input type="number" min="0" max="20" value="{{ runwaySimHires }}" onChange="{{ setRunwaySimHires }}" onInput="{{ setRunwaySimHires }}" style="{{ inputStyle }};width:100%">
                 </div>
 
@@ -958,9 +958,9 @@
               <!-- Services Chips -->
               <div style="display:flex;gap:8px;flex-wrap:wrap">
                 <sc-for list="{{ pricingServicesList }}" as="srv" hint-placeholder-count="6">
-                  <div style="display:inline-flex;align-items:center;background:{{ srv.isSelected ? 'rgba(52,211,153,.15)' : 'rgba(255,255,255,.03)' }};border:1px solid {{ srv.isSelected ? '#34d399' : 'rgba(255,255,255,.1)' }};border-radius:6px;padding:4px 10px;gap:8px">
-                    <button onClick="{{ srv.onSelect }}" style="background:transparent;border:none;color:{{ srv.isSelected ? '#34d399' : '#fafafa' }};font-size:12px;font-weight:{{ srv.isSelected ? '700' : '400' }};cursor:pointer;font-family:'JetBrains Mono',monospace">{{ srv.name }}</button>
-                    <button onClick="{{ srv.onDelete }}" style="background:transparent;border:none;color:#ef4444;cursor:pointer;font-size:12px;padding:0" title="Smazat službu">✕</button>
+                  <div style="{{ srv.chipStyle }}">
+                    <button onClick="{{ srv.onSelect }}" style="{{ srv.btnStyle }}">{{ srv.name }}</button>
+                    <button onClick="{{ srv.onDelete }}" style="background:transparent;border:none;color:#ef4444;cursor:pointer;font-size:12px;padding:0;line-height:1" title="Smazat službu">✕</button>
                   </div>
                 </sc-for>
               </div>
@@ -2912,12 +2912,12 @@ class Component extends DCLogic {
     newCandTechScore: 4, newCandCultureScore: 4, newCandCommsScore: 4, newCandValueScore: 4,
 
     pricingServices: JSON.parse(localStorage.getItem('aerisq_pricing_services') || JSON.stringify([
-      { id: 'srv-web', name: '🌐 Web & Webová aplikace na míru', category: 'Web & Frontend', includeDiscovery: true, discoveryDays: 2, discoveryRate: 1800, devDays: 8, devsCount: 1, devRateCost: 950, devRateSell: 1900, includeUiUx: true, uiUxDays: 4, uiUxRate: 1200, includeAiSpecialist: false, aiDays: 0, aiRate: 1600, includePmQa: true, pmDays: 2, pmRate: 1100, aiComputeOneOff: 1000, aiComputeMonthly: 2500, retainerDevHours: 6, retainerDevRate: 1600, hasSupport: true },
-      { id: 'srv-admin', name: '🖥️ Klientský & Interní Admin Portál', category: 'Enterprise Portály', includeDiscovery: true, discoveryDays: 3, discoveryRate: 1800, devDays: 12, devsCount: 1, devRateCost: 950, devRateSell: 1900, includeUiUx: true, uiUxDays: 4, uiUxRate: 1200, includeAiSpecialist: true, aiDays: 2, aiRate: 1600, includePmQa: true, pmDays: 3, pmRate: 1100, aiComputeOneOff: 3000, aiComputeMonthly: 4500, retainerDevHours: 10, retainerDevRate: 1600, hasSupport: true },
-      { id: 'srv-surface-ai', name: '🔬 AI Analýza povrchu & Computer Vision', category: 'AI & Computer Vision', includeDiscovery: true, discoveryDays: 4, discoveryRate: 2000, devDays: 14, devsCount: 2, devRateCost: 1100, devRateSell: 2200, includeUiUx: true, uiUxDays: 4, uiUxRate: 1300, includeAiSpecialist: true, aiDays: 6, aiRate: 1800, includePmQa: true, pmDays: 3, pmRate: 1200, aiComputeOneOff: 12000, aiComputeMonthly: 16000, retainerDevHours: 15, retainerDevRate: 1800, hasSupport: true },
-      { id: 'srv-agent', name: '🤖 Autonomní AI Agent & Workflow automatizace', category: 'AI Automatizace', includeDiscovery: true, discoveryDays: 2, discoveryRate: 1800, devDays: 8, devsCount: 1, devRateCost: 950, devRateSell: 1900, includeUiUx: true, uiUxDays: 2, uiUxRate: 1200, includeAiSpecialist: true, aiDays: 4, aiRate: 1600, includePmQa: true, pmDays: 2, pmRate: 1100, aiComputeOneOff: 4000, aiComputeMonthly: 5500, retainerDevHours: 10, retainerDevRate: 1600, hasSupport: true },
-      { id: 'srv-rag', name: '📚 Firemní RAG & AI Knowledge Base', category: 'Enterprise AI', includeDiscovery: true, discoveryDays: 2, discoveryRate: 1800, devDays: 6, devsCount: 1, devRateCost: 950, devRateSell: 1900, includeUiUx: true, uiUxDays: 2, uiUxRate: 1200, includeAiSpecialist: true, aiDays: 4, aiRate: 1600, includePmQa: true, pmDays: 2, pmRate: 1100, aiComputeOneOff: 5000, aiComputeMonthly: 6500, retainerDevHours: 8, retainerDevRate: 1600, hasSupport: true },
-      { id: 'srv-audit', name: '🎯 AI Audit, Architektura & Strategie (Discovery Only)', category: 'Konzultace', includeDiscovery: true, discoveryDays: 4, discoveryRate: 2200, devDays: 0, devsCount: 1, devRateCost: 950, devRateSell: 1900, includeUiUx: false, uiUxDays: 0, uiUxRate: 1200, includeAiSpecialist: true, aiDays: 2, aiRate: 1800, includePmQa: false, pmDays: 0, pmRate: 1100, aiComputeOneOff: 1000, aiComputeMonthly: 0, retainerDevHours: 0, retainerDevRate: 1600, hasSupport: false }
+      { id: 'srv-web', name: 'Web & Webová aplikace na míru', category: 'Web & Frontend', includeDiscovery: true, discoveryDays: 2, discoveryRate: 1800, devDays: 8, devsCount: 1, devRateCost: 950, devRateSell: 1900, includeUiUx: true, uiUxDays: 4, uiUxRate: 1200, includeAiSpecialist: false, aiDays: 0, aiRate: 1600, includePmQa: true, pmDays: 2, pmRate: 1100, aiComputeOneOff: 1000, aiComputeMonthly: 2500, retainerDevHours: 6, retainerDevRate: 1600, hasSupport: true },
+      { id: 'srv-admin', name: 'Klientský & Interní Admin Portál', category: 'Enterprise Portály', includeDiscovery: true, discoveryDays: 3, discoveryRate: 1800, devDays: 12, devsCount: 1, devRateCost: 950, devRateSell: 1900, includeUiUx: true, uiUxDays: 4, uiUxRate: 1200, includeAiSpecialist: true, aiDays: 2, aiRate: 1600, includePmQa: true, pmDays: 3, pmRate: 1100, aiComputeOneOff: 3000, aiComputeMonthly: 4500, retainerDevHours: 10, retainerDevRate: 1600, hasSupport: true },
+      { id: 'srv-surface-ai', name: 'AI Analýza povrchu & Computer Vision', category: 'AI & Computer Vision', includeDiscovery: true, discoveryDays: 4, discoveryRate: 2000, devDays: 14, devsCount: 2, devRateCost: 1100, devRateSell: 2200, includeUiUx: true, uiUxDays: 4, uiUxRate: 1300, includeAiSpecialist: true, aiDays: 6, aiRate: 1800, includePmQa: true, pmDays: 3, pmRate: 1200, aiComputeOneOff: 12000, aiComputeMonthly: 16000, retainerDevHours: 15, retainerDevRate: 1800, hasSupport: true },
+      { id: 'srv-agent', name: 'Autonomní AI Agent & Workflow automatizace', category: 'AI Automatizace', includeDiscovery: true, discoveryDays: 2, discoveryRate: 1800, devDays: 8, devsCount: 1, devRateCost: 950, devRateSell: 1900, includeUiUx: true, uiUxDays: 2, uiUxRate: 1200, includeAiSpecialist: true, aiDays: 4, aiRate: 1600, includePmQa: true, pmDays: 2, pmRate: 1100, aiComputeOneOff: 4000, aiComputeMonthly: 5500, retainerDevHours: 10, retainerDevRate: 1600, hasSupport: true },
+      { id: 'srv-rag', name: 'Firemní RAG & AI Knowledge Base', category: 'Enterprise AI', includeDiscovery: true, discoveryDays: 2, discoveryRate: 1800, devDays: 6, devsCount: 1, devRateCost: 950, devRateSell: 1900, includeUiUx: true, uiUxDays: 2, uiUxRate: 1200, includeAiSpecialist: true, aiDays: 4, aiRate: 1600, includePmQa: true, pmDays: 2, pmRate: 1100, aiComputeOneOff: 5000, aiComputeMonthly: 6500, retainerDevHours: 8, retainerDevRate: 1600, hasSupport: true },
+      { id: 'srv-audit', name: 'AI Audit, Architektura & Strategie (Discovery Only)', category: 'Konzultace', includeDiscovery: true, discoveryDays: 4, discoveryRate: 2200, devDays: 0, devsCount: 1, devRateCost: 950, devRateSell: 1900, includeUiUx: false, uiUxDays: 0, uiUxRate: 1200, includeAiSpecialist: true, aiDays: 2, aiRate: 1800, includePmQa: false, pmDays: 0, pmRate: 1100, aiComputeOneOff: 1000, aiComputeMonthly: 0, retainerDevHours: 0, retainerDevRate: 1600, hasSupport: false }
     ])),
     pricingSelectedServiceId: 'srv-surface-ai',
     pricingIncludeDiscovery: true,
@@ -5854,12 +5854,12 @@ Vygenerováno z AerisQ Enterprise OS · https://www.aerisq.tech/admin`;
     // CEO Tools Sub-Navigation & Calculations
     const activeCeoTool = s.activeCeoTool || 'cashflow';
     const ceoToolTabsDef = [
-      { key: 'cashflow', label: '💰 Cashflow Tracker' },
-      { key: 'runway', label: '⏱️ Runway & Burn' },
-      { key: 'kpi', label: '📊 KPI Dashboard' },
-      { key: 'hiring', label: '🎯 Hiring Scorecard' },
-      { key: 'pricing', label: '🏷️ Pricing kalkulačka' },
-      { key: 'weekly', label: '📋 Weekly CEO Desk' }
+      { key: 'cashflow', label: 'Cashflow Tracker' },
+      { key: 'runway', label: 'Runway & Burn' },
+      { key: 'kpi', label: 'KPI Dashboard' },
+      { key: 'hiring', label: 'Hiring Scorecard' },
+      { key: 'pricing', label: 'Pricing kalkulačka' },
+      { key: 'weekly', label: 'Weekly CEO Desk' }
     ];
     const ceoToolTabs = ceoToolTabsDef.map(t => ({
       key: t.key,
@@ -5913,7 +5913,7 @@ Vygenerováno z AerisQ Enterprise OS · https://www.aerisq.tech/admin`;
     if (simNetBurn <= 0) {
       runwayMonthsText = '∞ (Profitabilní)';
       runwayStatusColor = '#34d399';
-      runwayStatusLabel = '🟢 Cashflow pozitivní / Nekonečná runway';
+      runwayStatusLabel = 'Cashflow pozitivní / Nekonečná runway';
       runwayZeroDate = 'Nikdy (při stávajícím zisku)';
       runwaySafetyBadge = 'SAFE';
     } else {
@@ -5921,7 +5921,7 @@ Vygenerováno z AerisQ Enterprise OS · https://www.aerisq.tech/admin`;
         runwayMonthsText = '0.0 měsíců';
         runwayZeroDate = 'Ihned (0 Kč)';
         runwayStatusColor = '#ef4444';
-        runwayStatusLabel = '🚨 Vyčerpáno / Okamžitá insolvence (0 Kč)';
+        runwayStatusLabel = 'Vyčerpáno / Okamžitá insolvence (0 Kč)';
         runwaySafetyBadge = 'ZERO CASH';
       } else {
         const monthsNum = (runwayCashBalance / simNetBurn);
@@ -5931,15 +5931,15 @@ Vygenerováno z AerisQ Enterprise OS · https://www.aerisq.tech/admin`;
         runwayZeroDate = zeroDateObj.toLocaleDateString('cs-CZ', { month: 'long', year: 'numeric' });
         if (monthsNum < 3) {
           runwayStatusColor = '#ef4444';
-          runwayStatusLabel = '🚨 Kritická runway (< 3 měsíce)';
+          runwayStatusLabel = 'Kritická runway (< 3 měsíce)';
           runwaySafetyBadge = 'CRITICAL';
         } else if (monthsNum < 6) {
           runwayStatusColor = '#f59e0b';
-          runwayStatusLabel = '⚠️ Výstraha runway (< 6 měsíců)';
+          runwayStatusLabel = 'Výstraha runway (< 6 měsíců)';
           runwaySafetyBadge = 'WARNING';
         } else {
           runwayStatusColor = '#34d399';
-          runwayStatusLabel = '✅ Stabilní a bezpečná runway (> 6 měsíců)';
+          runwayStatusLabel = 'Stabilní a bezpečná runway (> 6 měsíců)';
           runwaySafetyBadge = 'HEALTHY';
         }
       }
@@ -5959,16 +5959,16 @@ Vygenerováno z AerisQ Enterprise OS · https://www.aerisq.tech/admin`;
       const price = Number(c.priceScore) || 3;
       const totalScore = ((tech * 0.35) + (cult * 0.25) + (comm * 0.20) + (price * 0.20)).toFixed(1);
       let verdictColor = '#fbbf24';
-      let verdictLabel = '⚖️ HOLD / PROVĚŘIT';
+      let verdictLabel = 'HOLD / PROVĚŘIT';
       if (Number(totalScore) >= 4.2) {
         verdictColor = '#34d399';
-        verdictLabel = '🚀 STRONG HIRE';
+        verdictLabel = 'STRONG HIRE';
       } else if (Number(totalScore) >= 3.5) {
         verdictColor = '#10b981';
-        verdictLabel = '👍 HIRE';
+        verdictLabel = 'HIRE';
       } else if (Number(totalScore) < 2.8) {
         verdictColor = '#ef4444';
-        verdictLabel = '❌ NO HIRE';
+        verdictLabel = 'NO HIRE';
       }
       return {
         ...c,
@@ -5985,12 +5985,19 @@ Vygenerováno z AerisQ Enterprise OS · https://www.aerisq.tech/admin`;
     });
 
     // 5. 3-Phase Pricing & Rule of Thirds Computations
-    const pricingServicesList = (s.pricingServices || []).map(srv => ({
-      ...srv,
-      isSelected: srv.id === (s.pricingSelectedServiceId || 'srv-surface-ai'),
-      onSelect: () => this.selectPricingService(srv.id),
-      onDelete: () => this.deletePricingService(srv.id)
-    }));
+    const pricingServicesList = (s.pricingServices || []).map(srv => {
+      const isSelected = srv.id === (s.pricingSelectedServiceId || 'srv-surface-ai');
+      const cleanName = (srv.name || '').replace(/^[\u{1F300}-\u{1F9FF}\u{2600}-\u{27BF}\u{1F1E6}-\u{1F1FF}\u{1F600}-\u{1F64F}\u{1F680}-\u{1F6FF}\u{FE0F}]\s*/u, '').trim();
+      return {
+        ...srv,
+        name: cleanName,
+        isSelected,
+        chipStyle: `display:inline-flex;align-items:center;background:${isSelected ? 'rgba(52,211,153,.18)' : 'rgba(255,255,255,.06)'};border:1px solid ${isSelected ? '#34d399' : 'rgba(255,255,255,.2)'};border-radius:6px;padding:6px 12px;gap:8px;cursor:pointer`,
+        btnStyle: `background:transparent;border:none;color:${isSelected ? '#34d399' : '#fafafa'};font-size:12px;font-weight:${isSelected ? '700' : '500'};cursor:pointer;font-family:'JetBrains Mono',monospace`,
+        onSelect: () => this.selectPricingService(srv.id),
+        onDelete: () => this.deletePricingService(srv.id)
+      };
+    });
     const selectedService = (s.pricingServices || []).find(srv => srv.id === (s.pricingSelectedServiceId || 'srv-surface-ai')) || s.pricingServices?.[0] || { name: 'Vlastní zakázka', category: 'Custom' };
 
     // PHASE 0: DISCOVERY & ARCHITECTURE
