@@ -696,6 +696,29 @@ span[style*="color:#d4d4d8"],span[style*="color:#a1a1aa"],span[style*="color:#71
         </sc-if>
 
         <sc-if value="{{ activeProject.hasInvoicesAll }}" hint-placeholder-val="{{ true }}">
+          <!-- Financial KPI Summary for Client -->
+          <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(160px, 1fr));gap:10px;margin-bottom:16px">
+            <div style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);border-radius:6px;padding:12px 14px">
+              <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#71717a">CELKEM VYSTAVENO</div>
+              <div style="font-size:15px;font-weight:800;color:#fafafa;font-family:'JetBrains Mono',monospace;margin-top:2px">{{ activeProject.financialTotalFormatted }}</div>
+            </div>
+            <div style="background:rgba(52,211,153,.04);border:1px solid rgba(52,211,153,.2);border-radius:6px;padding:12px 14px">
+              <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#34d399;display:flex;justify-content:space-between">
+                <span>UHRAZENO</span>
+                <span>{{ activeProject.financialPaidPct }}%</span>
+              </div>
+              <div style="font-size:15px;font-weight:800;color:#34d399;font-family:'JetBrains Mono',monospace;margin-top:2px">{{ activeProject.financialPaidFormatted }}</div>
+            </div>
+            <div style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);border-radius:6px;padding:12px 14px">
+              <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#71717a">ZBÝVÁ K ÚHRADĚ</div>
+              <div style="font-size:15px;font-weight:800;color:#fafafa;font-family:'JetBrains Mono',monospace;margin-top:2px">{{ activeProject.financialRemainingFormatted }}</div>
+            </div>
+            <div style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);border-radius:6px;padding:12px 14px">
+              <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#fbbf24">NEJBLIŽŠÍ PLATBA</div>
+              <div style="font-size:11px;font-weight:700;color:#fafafa;font-family:'JetBrains Mono',monospace;margin-top:4px">{{ activeProject.financialNextDueText }}</div>
+            </div>
+          </div>
+
           <div style="display:flex;flex-direction:column;gap:10px">
             <sc-for list="{{ activeProject.allInvoicesList }}" as="inv" hint-placeholder-count="2">
               <div style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);border-radius:6px;padding:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
@@ -1868,6 +1891,17 @@ class Component extends DCLogic {
       }));
       const reports = s.reportsByProject[active.id] || [];
 
+      const totalInvoicedVal = allInvoicesList.reduce((sum, inv) => sum + (Number(inv.total || inv.amount || 0)), 0);
+      const paidInvoicesList = allInvoicesList.filter(inv => inv.status === 'paid');
+      const paidVal = paidInvoicesList.reduce((sum, inv) => sum + (Number(inv.total || inv.amount || 0)), 0);
+      const remainingVal = Math.max(0, totalInvoicedVal - paidVal);
+      const paidPct = totalInvoicedVal > 0 ? Math.round((paidVal / totalInvoicedVal) * 100) : 0;
+      const unpaidInvoices = allInvoicesList.filter(inv => inv.status !== 'paid');
+      const nextDueInvoice = unpaidInvoices[0] || null;
+      const financialNextDueText = nextDueInvoice
+        ? `${Number(nextDueInvoice.total || nextDueInvoice.amount || 0).toLocaleString('cs-CZ')} CZK (splatnost ${nextDueInvoice.dueDateFormatted})`
+        : (totalInvoicedVal > 0 ? 'Všechny vystavené faktury jsou uhrazeny' : 'Zatím nebyly vystaveny platby');
+
       activeProject = {
         ...active,
         teamMembers, hasTeamMembers: teamMembers.length > 0,
@@ -1888,6 +1922,12 @@ class Component extends DCLogic {
         },
         liveInvoices, hasLiveInvoices: liveInvoices.length > 0,
         allInvoicesList, hasInvoicesAll, hasNoInvoicesAll,
+        financialTotalFormatted: `${totalInvoicedVal.toLocaleString('cs-CZ')} CZK`,
+        financialPaidFormatted: `${paidVal.toLocaleString('cs-CZ')} CZK`,
+        financialRemainingFormatted: `${remainingVal.toLocaleString('cs-CZ')} CZK`,
+        financialPaidPct: paidPct,
+        financialPaidBarStyle: `height:100%;border-radius:3px;background:var(--brand-accent,#34d399);width:${paidPct}%;transition:width .3s ease`,
+        financialNextDueText,
         liveProgress, hasLiveProgress: liveProgress.length > 0,
         milestones, hasNoMilestones: milestones.length === 0,
         hasMilestoneProgress: milestones.length > 0,
