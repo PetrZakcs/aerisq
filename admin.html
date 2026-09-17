@@ -649,6 +649,652 @@
       </div>
     </sc-if>
 
+    <sc-if value="{{ isCeoToolsTab }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:28px">
+
+        <!-- Executive Header & Sub-navigation -->
+        <div style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:20px 24px;display:flex;flex-direction:column;gap:16px">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+            <div>
+              <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399;letter-spacing:.04em;margin-bottom:4px">// AERISQ EXECUTIVE MANAGEMENT · CEO SUITE</div>
+              <h1 style="font-size:22px;font-weight:800;margin:0;color:#fafafa">Exekutivní nástroje & Řízení financí</h1>
+              <div style="font-size:12px;color:#71717a;margin-top:2px">Cashflow tracker, predikce runway, unit economics, scoring náboru, kalkulace projektů a týdenní reporting.</div>
+            </div>
+          </div>
+          
+          <!-- Sub-Tab Navigation -->
+          <div style="display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.06);padding-top:16px">
+            <sc-for list="{{ ceoToolTabs }}" as="ct" hint-placeholder-count="6">
+              <button onClick="{{ ct.onClick }}" style="{{ ct.style }}">{{ ct.label }}</button>
+            </sc-for>
+          </div>
+        </div>
+
+        <!-- 1. CASHFLOW TRACKER -->
+        <sc-if value="{{ isCashflowTool }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;flex-direction:column;gap:24px">
+            <!-- Metric Highlights -->
+            <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));gap:14px">
+              <div style="background:#0a0a0a;border:1px solid rgba(52,211,153,.3);border-radius:8px;padding:16px">
+                <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399">// MĚSÍČNÍ INFLOW (PŘÍJMY)</div>
+                <div style="font-size:22px;font-weight:800;color:#fafafa;margin-top:6px">{{ totalCashInflowMonthlyFormatted }}</div>
+                <div style="font-size:11px;color:#71717a;margin-top:4px">Z toho fixní klientské retainery: {{ realRetainersMonthlyFormatted }}</div>
+              </div>
+
+              <div style="background:#0a0a0a;border:1px solid rgba(239,68,68,.3);border-radius:8px;padding:16px">
+                <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#ef4444">// MĚSÍČNÍ OUTFLOW (VÝDAJE)</div>
+                <div style="font-size:22px;font-weight:800;color:#fafafa;margin-top:6px">{{ totalCashOutflowMonthlyFormatted }}</div>
+                <div style="font-size:11px;color:#71717a;margin-top:4px">Z toho odměny & platy týmu: {{ teamSalariesMonthlyFormatted }}</div>
+              </div>
+
+              <div style="background:#0a0a0a;border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:16px">
+                <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#a1a1aa">// PROVOZNÍ CASHFLOW</div>
+                <div style="font-size:22px;font-weight:800;color:{{ netMonthlyCashflowColor }};margin-top:6px">{{ netMonthlyCashflowFormatted }}</div>
+                <div style="font-size:11px;color:#71717a;margin-top:4px">Rozdíl mezi reálnými příjmy a výdaji</div>
+              </div>
+
+              <div style="background:#0a0a0a;border:1px solid rgba(251,191,36,.3);border-radius:8px;padding:16px">
+                <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#fbbf24">// DAŇOVÁ REZERVA & FCF</div>
+                <div style="font-size:22px;font-weight:800;color:{{ freeCashflowMonthlyColor }};margin-top:6px">{{ freeCashflowMonthlyFormatted }}</div>
+                <div style="font-size:11px;color:#71717a;margin-top:4px">Čistý zisk po DPH ({{ vatReserveMonthlyFormatted }}) a DPPO</div>
+              </div>
+            </div>
+
+            <!-- Projections Box -->
+            <div style="background:#0a0a0a;border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:18px 22px">
+              <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;margin-bottom:12px">// PROJEKCE ČISTÉHO PENĚŽNÍHO TOKU (FREE CASHFLOW CUMULATIVE)</div>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:16px">
+                <div style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);padding:14px;border-radius:6px">
+                  <div style="font-size:12px;color:#71717a">Kumulativně za 3 měsíce</div>
+                  <div style="font-size:18px;font-weight:700;color:#fafafa;margin-top:4px">{{ cashflow3mFormatted }}</div>
+                </div>
+                <div style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);padding:14px;border-radius:6px">
+                  <div style="font-size:12px;color:#71717a">Kumulativně za 6 měsíců</div>
+                  <div style="font-size:18px;font-weight:700;color:#fafafa;margin-top:4px">{{ cashflow6mFormatted }}</div>
+                </div>
+                <div style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);padding:14px;border-radius:6px">
+                  <div style="font-size:12px;color:#71717a">Kumulativně za 12 měsíců</div>
+                  <div style="font-size:18px;font-weight:700;color:#34d399;margin-top:4px">{{ cashflow12mFormatted }}</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Custom recurring items management -->
+            <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));gap:20px">
+              <!-- Dodatečné Příjmy -->
+              <div style="background:#0a0a0a;border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:20px;display:flex;flex-direction:column;gap:14px">
+                <div style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:#34d399">➕ Dodatečné měsíční příjmy</div>
+                <div style="display:flex;gap:8px">
+                  <input id="new-cf-inc-name" type="text" placeholder="Název příjmu (např. licence, hosting)" style="{{ inputStyle }};flex:2">
+                  <input id="new-cf-inc-amount" type="number" placeholder="Částka (Kč)" style="{{ inputStyle }};flex:1">
+                  <button onClick="{{ addCashflowIncome }}" style="background:#34d399;color:#000;border:none;border-radius:4px;padding:0 14px;font-weight:700;font-size:12px;cursor:pointer">Přidat</button>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:6px;max-height:220px;overflow-y:auto">
+                  <sc-for list="{{ cashflowIncomesList }}" as="inc" hint-placeholder-count="2">
+                    <div style="display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);padding:8px 12px;border-radius:4px">
+                      <div>
+                        <div style="font-size:13px;color:#fafafa">{{ inc.name }}</div>
+                        <div style="font-size:11px;color:#34d399;font-family:'JetBrains Mono',monospace">{{ inc.amountFormatted }} / měsíc</div>
+                      </div>
+                      <button onClick="{{ inc.onRemove }}" style="background:transparent;border:none;color:#ef4444;cursor:pointer;font-size:13px">✕</button>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+
+              <!-- Provozní Výdaje -->
+              <div style="background:#0a0a0a;border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:20px;display:flex;flex-direction:column;gap:14px">
+                <div style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:#ef4444">➖ Fixní provozní výdaje (SaaS, LLM, Cloud)</div>
+                <div style="display:flex;gap:8px">
+                  <input id="new-cf-exp-name" type="text" placeholder="Název výdaje (např. OpenAI API, AWS)" style="{{ inputStyle }};flex:2">
+                  <input id="new-cf-exp-amount" type="number" placeholder="Částka (Kč)" style="{{ inputStyle }};flex:1">
+                  <button onClick="{{ addCashflowExpense }}" style="background:#ef4444;color:#fff;border:none;border-radius:4px;padding:0 14px;font-weight:700;font-size:12px;cursor:pointer">Přidat</button>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:6px;max-height:220px;overflow-y:auto">
+                  <sc-for list="{{ cashflowExpensesList }}" as="exp" hint-placeholder-count="3">
+                    <div style="display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);padding:8px 12px;border-radius:4px">
+                      <div>
+                        <div style="font-size:13px;color:#fafafa">{{ exp.name }}</div>
+                        <div style="font-size:11px;color:#ef4444;font-family:'JetBrains Mono',monospace">{{ exp.amountFormatted }} / měsíc</div>
+                      </div>
+                      <button onClick="{{ exp.onRemove }}" style="background:transparent;border:none;color:#ef4444;cursor:pointer;font-size:13px">✕</button>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- 2. RUNWAY CALCULATOR & BURN SIMULATOR -->
+        <sc-if value="{{ isRunwayTool }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:24px">
+            <!-- Hero Runway Gauge -->
+            <div style="background:#0a0a0a;border:2px solid {{ runwayStatusColor }};border-radius:8px;padding:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px">
+              <div>
+                <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:{{ runwayStatusColor }};letter-spacing:.04em">// PROGNÓZA RUNWAY (DOBA PŘEŽITÍ HOTOVOSTI)</div>
+                <div style="font-size:36px;font-weight:900;color:#fafafa;margin-top:6px">{{ runwayMonthsText }}</div>
+                <div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:{{ runwayStatusColor }};margin-top:6px;font-weight:700">{{ runwayStatusLabel }}</div>
+              </div>
+              <div style="text-align:right">
+                <div style="font-size:12px;color:#71717a">Odhadovaný Zero Cash Date:</div>
+                <div style="font-size:18px;font-weight:700;color:#fafafa;margin-top:2px">{{ runwayZeroDate }}</div>
+                <div style="font-size:11px;color:#71717a;margin-top:4px">Při hotovosti: <span style="color:#34d399;font-weight:700">{{ runwayCashBalanceFormatted }}</span></div>
+              </div>
+            </div>
+
+            <!-- What-If Scenario Simulator -->
+            <div style="background:#0a0a0a;border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:22px;display:flex;flex-direction:column;gap:18px">
+              <div>
+                <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399">// WHAT-IF SIMULÁTOR SCÉNÁŘŮ & STRESOVÝ TEST</div>
+                <h3 style="font-size:16px;font-weight:700;color:#fafafa;margin:4px 0 0">Otestujte dopad nových výdajů, náborů a změn v tržbách</h3>
+              </div>
+
+              <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));gap:16px">
+                <div>
+                  <label style="font-size:11px;color:#a1a1aa;font-family:'JetBrains Mono',monospace;display:block;margin-bottom:6px">Hotovost na účtech (CZK)</label>
+                  <input type="number" min="0" value="{{ runwayCashBalance }}" onChange="{{ setRunwayCashBalance }}" onInput="{{ setRunwayCashBalance }}" style="{{ inputStyle }};width:100%">
+                </div>
+
+                <div>
+                  <label style="font-size:11px;color:#a1a1aa;font-family:'JetBrains Mono',monospace;display:block;margin-bottom:6px">Noví Full-time lidé (+85k/měs)</label>
+                  <input type="number" min="0" max="20" value="{{ runwaySimHires }}" onChange="{{ setRunwaySimHires }}" onInput="{{ setRunwaySimHires }}" style="{{ inputStyle }};width:100%">
+                </div>
+
+                <div>
+                  <label style="font-size:11px;color:#a1a1aa;font-family:'JetBrains Mono',monospace;display:block;margin-bottom:6px">Změna stávajících retainerů (±%)</label>
+                  <input type="number" min="-100" max="200" value="{{ runwaySimRetainerDeltaPct }}" onChange="{{ setRunwaySimRetainerDeltaPct }}" onInput="{{ setRunwaySimRetainerDeltaPct }}" style="{{ inputStyle }};width:100%">
+                </div>
+
+                <div>
+                  <label style="font-size:11px;color:#a1a1aa;font-family:'JetBrains Mono',monospace;display:block;margin-bottom:6px">Nový MRR přírůstek (+kKč/měs)</label>
+                  <input type="number" min="0" value="{{ runwaySimNewClientsKczk }}" onChange="{{ setRunwaySimNewClientsKczk }}" onInput="{{ setRunwaySimNewClientsKczk }}" style="{{ inputStyle }};width:100%">
+                </div>
+
+                <div>
+                  <label style="font-size:11px;color:#a1a1aa;font-family:'JetBrains Mono',monospace;display:block;margin-bottom:6px">Marketing / Ads rozpočet (+kKč/měs)</label>
+                  <input type="number" min="0" value="{{ runwaySimMarketingKczk }}" onChange="{{ setRunwaySimMarketingKczk }}" onInput="{{ setRunwaySimMarketingKczk }}" style="{{ inputStyle }};width:100%">
+                </div>
+              </div>
+
+              <!-- Simulation Output breakdown -->
+              <div style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);border-radius:6px;padding:16px;display:grid;grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));gap:12px">
+                <div>
+                  <div style="font-size:11px;color:#71717a">Simulované měsíční příjmy:</div>
+                  <div style="font-size:16px;font-weight:700;color:#34d399;margin-top:2px">{{ simInflowMonthlyFormatted }}</div>
+                </div>
+                <div>
+                  <div style="font-size:11px;color:#71717a">Simulované měsíční výdaje:</div>
+                  <div style="font-size:16px;font-weight:700;color:#fafafa;margin-top:2px">{{ simOutflowMonthlyFormatted }}</div>
+                </div>
+                <div>
+                  <div style="font-size:11px;color:#71717a">Simulovaný čistý měsíční Burn / Přírůstek:</div>
+                  <div style="font-size:16px;font-weight:800;color:{{ simNetBurnColor }};margin-top:2px">{{ simNetBurnFormatted }} / měsíc</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- 3. EXECUTIVE KPI DASHBOARD -->
+        <sc-if value="{{ isKpiTool }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:24px">
+            <div style="background:#0a0a0a;border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:20px 24px">
+              <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399">// EXECUTIVE UNIT ECONOMICS & METRIKY VÝKONNOSTI</div>
+              <h3 style="font-size:18px;font-weight:800;color:#fafafa;margin:4px 0 0">Klíčové ukazatele zdraví a škálování AERISQ</h3>
+            </div>
+
+            <!-- KPI Metric Cards Grid -->
+            <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));gap:16px">
+              
+              <!-- 1. LTV / CAC Ratio -->
+              <div style="background:#0a0a0a;border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:20px;display:flex;flex-direction:column;gap:8px">
+                <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a">LTV : CAC RATIO</div>
+                <div style="font-size:32px;font-weight:900;color:#34d399">{{ ltvCacRatioVal }}x</div>
+                <div style="font-size:12px;color:#71717a">Průměrná hodnota klienta (LTV: {{ avgLtvCzkFormatted }}) vs náklad akvizice (CAC: {{ cacEstFormatted }})</div>
+                <div style="font-size:11px;color:#34d399;font-weight:700;margin-top:4px">🟢 Benchmark > 3.0x splněn</div>
+              </div>
+
+              <!-- 2. MRR / ARR -->
+              <div style="background:#0a0a0a;border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:20px;display:flex;flex-direction:column;gap:8px">
+                <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a">MRR & ARR TEMPO</div>
+                <div style="font-size:32px;font-weight:900;color:#fafafa">{{ ceoMrrFormatted }}</div>
+                <div style="font-size:12px;color:#71717a">Roční ekvivalent (ARR): <strong style="color:#34d399">{{ ceoArrFormatted }}</strong></div>
+                <div style="font-size:11px;color:#a1a1aa;margin-top:4px">Aktivních retainerů: {{ activeClientsCountNum }}</div>
+              </div>
+
+              <!-- 3. Gross Margin % -->
+              <div style="background:#0a0a0a;border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:20px;display:flex;flex-direction:column;gap:8px">
+                <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a">HRUBÁ MARŽE PROJEKTŮ</div>
+                <div style="font-size:32px;font-weight:900;color:#34d399">{{ grossMarginPctVal }}</div>
+                <div style="font-size:12px;color:#71717a">Pravidlo 1/3 (přímé náklady vs klientská cena)</div>
+                <div style="font-size:11px;color:#34d399;font-weight:700;margin-top:4px">🟢 Silná projektová ziskovost</div>
+              </div>
+
+              <!-- 4. Lead Conversion Rate -->
+              <div style="background:#0a0a0a;border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:20px;display:flex;flex-direction:column;gap:8px">
+                <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a">LEAD CONVERSION RATE</div>
+                <div style="font-size:32px;font-weight:900;color:#fafafa">{{ leadConversionRateVal }}</div>
+                <div style="font-size:12px;color:#71717a">Poměr uzavřených dealů k celkovému počtu poptávek</div>
+                <div style="font-size:11px;color:#a1a1aa;margin-top:4px">Čistá ziskovost firmy: <strong style="color:#34d399">{{ ceoNetMarginPctVal }}</strong></div>
+              </div>
+
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- 4. HIRING SCORECARD -->
+        <sc-if value="{{ isHiringTool }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:24px">
+            
+            <!-- Hiring Top Banner -->
+            <div style="background:#0a0a0a;border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+              <div>
+                <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399">// STRUKTUROVANÝ SCORECARD PRO VÝBĚR TALENTŮ</div>
+                <h3 style="font-size:18px;font-weight:800;color:#fafafa;margin:4px 0 0">Objektivní bodování kandidátů (1–5) & Automatický verdikt</h3>
+              </div>
+            </div>
+
+            <!-- New Candidate Quick Add Form -->
+            <div style="background:#0a0a0a;border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:20px;display:flex;flex-direction:column;gap:14px">
+              <div style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:#34d399">+ Přidat kandidáta do scorecardu</div>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(130px, 1fr));gap:10px">
+                <input id="new-cand-name" type="text" placeholder="Jméno a příjmení" style="{{ inputStyle }}">
+                <input id="new-cand-role" type="text" placeholder="Pozice (např. AI Dev, UI/UX)" style="{{ inputStyle }}">
+                <input id="new-cand-tech" type="number" min="1" max="5" placeholder="Tech Skills (1-5)" style="{{ inputStyle }}">
+                <input id="new-cand-cult" type="number" min="1" max="5" placeholder="Culture Fit (1-5)" style="{{ inputStyle }}">
+                <input id="new-cand-comm" type="number" min="1" max="5" placeholder="Komunikace (1-5)" style="{{ inputStyle }}">
+                <input id="new-cand-rate" type="number" min="1" max="5" placeholder="Sazba/Cena (1-5)" style="{{ inputStyle }}">
+                <button onClick="{{ addHiringCandidate }}" style="background:#34d399;color:#000;border:none;border-radius:4px;padding:0 18px;font-weight:700;font-size:12px;cursor:pointer">Uložit kandidáta</button>
+              </div>
+            </div>
+
+            <!-- Candidates Scorecard Table -->
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <sc-for list="{{ hiringCandidatesList }}" as="cand" hint-placeholder-count="3">
+                <div style="background:#0a0a0a;border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px">
+                  <div>
+                    <div style="font-size:16px;font-weight:800;color:#fafafa">{{ cand.name }} <span style="font-size:12px;color:#71717a;font-weight:400">· {{ cand.role }}</span></div>
+                    <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#a1a1aa;margin-top:4px">
+                      Tech: <strong>{{ cand.techScore }}/5</strong> · Kultura: <strong>{{ cand.cultureScore }}/5</strong> · Komunikace: <strong>{{ cand.commsScore }}/5</strong> · Cena: <strong>{{ cand.priceScore }}/5</strong>
+                    </div>
+                  </div>
+
+                  <div style="display:flex;align-items:center;gap:16px">
+                    <div style="text-align:right">
+                      <div style="font-size:11px;color:#71717a">Celkové skóre: <strong style="color:#fafafa">{{ cand.totalScore }} / 5.0</strong></div>
+                      <div style="font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:800;color:{{ cand.verdictColor }};margin-top:2px">{{ cand.verdictLabel }}</div>
+                    </div>
+
+                    <select value="{{ cand.stage }}" onChange="{{ cand.onStageChange }}" style="{{ smallSelectStyle }}">
+                      <option value="interview">Pohovor</option>
+                      <option value="offer">Nabídka</option>
+                      <option value="hired">Přijat</option>
+                      <option value="rejected">Zamítnut</option>
+                    </select>
+
+                    <button onClick="{{ cand.onRemove }}" style="background:transparent;border:none;color:#ef4444;cursor:pointer;font-size:14px" title="Smazat kandidáta">✕</button>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- 5. 3-PHASE PRICING ENGINE & NEGOTIATION CALCULATOR -->
+        <sc-if value="{{ isPricingTool }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:24px">
+
+            <!-- Services Catalog Manager Banner -->
+            <div style="background:#0a0a0a;border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:20px 24px;display:flex;flex-direction:column;gap:14px">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+                <div>
+                  <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399">// KATALOG SLUŽEB & BALÍČKŮ AERISQ</div>
+                  <h3 style="font-size:16px;font-weight:800;color:#fafafa;margin:2px 0 0">Vyberte specializaci pro nacenění všech 3 fází (Discovery → Build → Retainer)</h3>
+                </div>
+              </div>
+
+              <!-- Services Chips -->
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <sc-for list="{{ pricingServicesList }}" as="srv" hint-placeholder-count="6">
+                  <div style="display:inline-flex;align-items:center;background:{{ srv.isSelected ? 'rgba(52,211,153,.15)' : 'rgba(255,255,255,.03)' }};border:1px solid {{ srv.isSelected ? '#34d399' : 'rgba(255,255,255,.1)' }};border-radius:6px;padding:4px 10px;gap:8px">
+                    <button onClick="{{ srv.onSelect }}" style="background:transparent;border:none;color:{{ srv.isSelected ? '#34d399' : '#fafafa' }};font-size:12px;font-weight:{{ srv.isSelected ? '700' : '400' }};cursor:pointer;font-family:'JetBrains Mono',monospace">{{ srv.name }}</button>
+                    <button onClick="{{ srv.onDelete }}" style="background:transparent;border:none;color:#ef4444;cursor:pointer;font-size:12px;padding:0" title="Smazat službu">✕</button>
+                  </div>
+                </sc-for>
+              </div>
+
+              <!-- Add New Service to Catalog Form -->
+              <div style="display:flex;gap:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,.06);flex-wrap:wrap">
+                <input id="new-srv-name" type="text" placeholder="Název nové služby (např. AI Integrace pro ERP)" style="{{ inputStyle }};flex:2;min-width:200px">
+                <input id="new-srv-cat" type="text" placeholder="Kategorie (např. Enterprise AI)" style="{{ inputStyle }};flex:1;min-width:140px">
+                <button onClick="{{ addPricingService }}" style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:#fafafa;border-radius:4px;padding:0 16px;font-family:'JetBrains Mono',monospace;font-size:12px;cursor:pointer;font-weight:600">+ Uložit do nabídky</button>
+              </div>
+            </div>
+
+            <!-- 3-PHASE PRICING BREAKDOWN GRID -->
+            <div style="display:flex;flex-direction:column;gap:20px">
+
+              <!-- FÁZE 0: DISCOVERY & ARCHITEKTURA -->
+              <div style="background:#0a0a0a;border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:22px;display:flex;flex-direction:column;gap:16px">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+                  <div style="display:flex;align-items:center;gap:10px">
+                    <input type="checkbox" id="pricing-discovery-chk" checked="{{ pricingIncludeDiscovery }}" onChange="{{ togglePricingDiscovery }}" style="cursor:pointer;width:18px;height:18px;accent-color:#34d399">
+                    <div>
+                      <label for="pricing-discovery-chk" style="font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:800;color:#fafafa;cursor:pointer">🔍 FÁZE 0: Discovery, Architektura & Procesní Audit</label>
+                      <div style="font-size:11px;color:#71717a">Povinný vstup pro komplexní enterprise a AI projekty (mapování procesů, wireframy, tech spec)</div>
+                    </div>
+                  </div>
+                  <sc-if value="{{ pricingIncludeDiscovery }}" hint-placeholder-val="{{ true }}">
+                    <div style="display:flex;align-items:center;gap:12px">
+                      <div style="font-size:11px;color:#71717a">Rozpětí: <span style="color:#a1a1aa">{{ discoveryPriceFloorFormatted }} – {{ discoveryPriceCeilingFormatted }}</span></div>
+                      <div style="font-size:18px;font-weight:900;color:#34d399">{{ discoveryPriceTargetFormatted }}</div>
+                    </div>
+                  </sc-if>
+                </div>
+
+                <sc-if value="{{ pricingIncludeDiscovery }}" hint-placeholder-val="{{ true }}">
+                  <div style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);border-radius:6px;padding:14px;display:grid;grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));gap:12px">
+                    <div>
+                      <label style="font-size:10px;color:#71717a;display:block;margin-bottom:3px">Délka Discovery fáze (v člověkodnech - MD)</label>
+                      <input type="number" min="1" max="30" value="{{ pricingDiscoveryDays }}" onChange="{{ setPricingDiscoveryDays }}" onInput="{{ setPricingDiscoveryDays }}" style="{{ inputStyle }};width:100%;padding:6px 8px">
+                    </div>
+                    <div>
+                      <label style="font-size:10px;color:#71717a;display:block;margin-bottom:3px">Klientská hodinová sazba za audit (Kč/h)</label>
+                      <input type="number" min="500" max="5000" step="50" value="{{ pricingDiscoveryRate }}" onChange="{{ setPricingDiscoveryRate }}" onInput="{{ setPricingDiscoveryRate }}" style="{{ inputStyle }};width:100%;padding:6px 8px">
+                    </div>
+                    <div>
+                      <label style="font-size:10px;color:#71717a;display:block;margin-bottom:3px">Celkový čas analýzy</label>
+                      <div style="font-size:14px;font-weight:700;color:#fafafa;padding:6px 0">{{ pricingDiscoveryHours }} hodin konzultací</div>
+                    </div>
+                  </div>
+                </sc-if>
+              </div>
+
+              <!-- FÁZE 1–2: PROJEKTOVÁ IMPLEMENTACE (BUILD) -->
+              <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(360px, 1fr));gap:20px">
+                
+                <!-- Left: Multi-Role Team Allocation & Costs -->
+                <div style="background:#0a0a0a;border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:22px;display:flex;flex-direction:column;gap:18px">
+                  <div>
+                    <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399">// ⚙️ FÁZE 1–2: NÁKLADOVÁ STRUKTURA & IMPLEMENTACE</div>
+                    <h4 style="font-size:15px;font-weight:700;color:#fafafa;margin:2px 0 0">Alokace rolí: <span style="color:#34d399">{{ selectedServiceName }}</span></h4>
+                  </div>
+
+                  <!-- 1. AI & Backend Developers -->
+                  <div style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);border-radius:6px;padding:12px;display:flex;flex-direction:column;gap:8px">
+                    <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;color:#fafafa">👨‍💻 AI & Backend Programátoři</div>
+                    <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(110px, 1fr));gap:8px">
+                      <div>
+                        <label style="font-size:10px;color:#71717a;display:block;margin-bottom:2px">Počet lidí</label>
+                        <input type="number" min="1" max="10" value="{{ pricingDevsCount }}" onChange="{{ setPricingDevsCount }}" onInput="{{ setPricingDevsCount }}" style="{{ inputStyle }};width:100%;padding:6px 8px">
+                      </div>
+                      <div>
+                        <label style="font-size:10px;color:#71717a;display:block;margin-bottom:2px">MDs / člověkodny</label>
+                        <input type="number" min="0" max="100" value="{{ pricingDevDays }}" onChange="{{ setPricingDevDays }}" onInput="{{ setPricingDevDays }}" style="{{ inputStyle }};width:100%;padding:6px 8px">
+                      </div>
+                      <div>
+                        <label style="font-size:10px;color:#71717a;display:block;margin-bottom:2px">Nákladová Kč/h</label>
+                        <input type="number" min="300" max="5000" step="50" value="{{ pricingDevRateCost }}" onChange="{{ setPricingDevRateCost }}" onInput="{{ setPricingDevRateCost }}" style="{{ inputStyle }};width:100%;padding:6px 8px">
+                      </div>
+                      <div>
+                        <label style="font-size:10px;color:#71717a;display:block;margin-bottom:2px">Prodejní Kč/h</label>
+                        <input type="number" min="500" max="10000" step="50" value="{{ pricingDevRateSell }}" onChange="{{ setPricingDevRateSell }}" onInput="{{ setPricingDevRateSell }}" style="{{ inputStyle }};width:100%;padding:6px 8px">
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 2. UI / UX Designer -->
+                  <div style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);border-radius:6px;padding:12px;display:flex;flex-direction:column;gap:8px">
+                    <div style="display:flex;align-items:center;justify-content:space-between">
+                      <div style="display:flex;align-items:center;gap:8px">
+                        <input type="checkbox" id="pricing-uiux-chk" checked="{{ pricingIncludeUiUx }}" onChange="{{ togglePricingUiUx }}" style="cursor:pointer;accent-color:#34d399">
+                        <label for="pricing-uiux-chk" style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;color:#fafafa;cursor:pointer">🎨 UI / UX Designér & Prototyping</label>
+                      </div>
+                    </div>
+                    <sc-if value="{{ pricingIncludeUiUx }}" hint-placeholder-val="{{ true }}">
+                      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+                        <div>
+                          <label style="font-size:10px;color:#71717a;display:block;margin-bottom:2px">Rozsah v MD (dny)</label>
+                          <input type="number" min="0" max="50" value="{{ pricingUiUxDays }}" onChange="{{ setPricingUiUxDays }}" onInput="{{ setPricingUiUxDays }}" style="{{ inputStyle }};width:100%;padding:6px 8px">
+                        </div>
+                        <div>
+                          <label style="font-size:10px;color:#71717a;display:block;margin-bottom:2px">Hodinová sazba designéra (Kč/h)</label>
+                          <input type="number" min="300" max="5000" step="50" value="{{ pricingUiUxRate }}" onChange="{{ setPricingUiUxRate }}" onInput="{{ setPricingUiUxRate }}" style="{{ inputStyle }};width:100%;padding:6px 8px">
+                        </div>
+                      </div>
+                    </sc-if>
+                  </div>
+
+                  <!-- 3. AI / Computer Vision / Prompt Specialist -->
+                  <div style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);border-radius:6px;padding:12px;display:flex;flex-direction:column;gap:8px">
+                    <div style="display:flex;align-items:center;justify-content:space-between">
+                      <div style="display:flex;align-items:center;gap:8px">
+                        <input type="checkbox" id="pricing-ai-chk" checked="{{ pricingIncludeAiSpecialist }}" onChange="{{ togglePricingAiSpecialist }}" style="cursor:pointer;accent-color:#34d399">
+                        <label for="pricing-ai-chk" style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;color:#fafafa;cursor:pointer">🔬 AI / Computer Vision / Prompt Inženýr</label>
+                      </div>
+                    </div>
+                    <sc-if value="{{ pricingIncludeAiSpecialist }}" hint-placeholder-val="{{ true }}">
+                      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+                        <div>
+                          <label style="font-size:10px;color:#71717a;display:block;margin-bottom:2px">Rozsah v MD (dny)</label>
+                          <input type="number" min="0" max="50" value="{{ pricingAiSpecialistDays }}" onChange="{{ setPricingAiSpecialistDays }}" onInput="{{ setPricingAiSpecialistDays }}" style="{{ inputStyle }};width:100%;padding:6px 8px">
+                        </div>
+                        <div>
+                          <label style="font-size:10px;color:#71717a;display:block;margin-bottom:2px">Sazba specialisty (Kč/h)</label>
+                          <input type="number" min="300" max="5000" step="50" value="{{ pricingAiSpecialistRate }}" onChange="{{ setPricingAiSpecialistRate }}" onInput="{{ setPricingAiSpecialistRate }}" style="{{ inputStyle }};width:100%;padding:6px 8px">
+                        </div>
+                      </div>
+                    </sc-if>
+                  </div>
+
+                  <!-- 4. PM & QA Tester -->
+                  <div style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);border-radius:6px;padding:12px;display:flex;flex-direction:column;gap:8px">
+                    <div style="display:flex;align-items:center;justify-content:space-between">
+                      <div style="display:flex;align-items:center;gap:8px">
+                        <input type="checkbox" id="pricing-pm-chk" checked="{{ pricingIncludePmQa }}" onChange="{{ togglePricingPmQa }}" style="cursor:pointer;accent-color:#34d399">
+                        <label for="pricing-pm-chk" style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;color:#fafafa;cursor:pointer">🛡️ QA Tester & Projektový manažer</label>
+                      </div>
+                    </div>
+                    <sc-if value="{{ pricingIncludePmQa }}" hint-placeholder-val="{{ true }}">
+                      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+                        <div>
+                          <label style="font-size:10px;color:#71717a;display:block;margin-bottom:2px">Rozsah v MD (dny)</label>
+                          <input type="number" min="0" max="50" value="{{ pricingPmQaDays }}" onChange="{{ setPricingPmQaDays }}" onInput="{{ setPricingPmQaDays }}" style="{{ inputStyle }};width:100%;padding:6px 8px">
+                        </div>
+                        <div>
+                          <label style="font-size:10px;color:#71717a;display:block;margin-bottom:2px">Sazba QA/PM (Kč/h)</label>
+                          <input type="number" min="300" max="5000" step="50" value="{{ pricingPmQaRate }}" onChange="{{ setPricingPmQaRate }}" onInput="{{ setPricingPmQaRate }}" style="{{ inputStyle }};width:100%;padding:6px 8px">
+                        </div>
+                      </div>
+                    </sc-if>
+                  </div>
+
+                  <!-- 5. AI Compute One-off -->
+                  <div>
+                    <label style="font-size:11px;color:#a1a1aa;font-family:'JetBrains Mono',monospace;display:block;margin-bottom:4px">Jednorázové AI tokeny / trénink / setup (Kč)</label>
+                    <input type="number" min="0" step="500" value="{{ pricingAiComputeOneOff }}" onChange="{{ setPricingAiComputeOneOff }}" onInput="{{ setPricingAiComputeOneOff }}" style="{{ inputStyle }};width:100%">
+                  </div>
+                </div>
+
+                <!-- Right: Rule of Thirds Breakdown & Negotiation Corridor -->
+                <div style="display:flex;flex-direction:column;gap:18px">
+                  
+                  <!-- Pravidlo třetin Card -->
+                  <div style="background:#0a0a0a;border:1px solid rgba(52,211,153,.3);border-radius:8px;padding:22px;display:flex;flex-direction:column;gap:14px">
+                    <div style="display:flex;justify-content:space-between;align-items:center">
+                      <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399">// KALKULACE DLE PRAVIDLA TŘETIN (1/3 + 1/3 + 1/3)</div>
+                      <span style="font-family:'JetBrains Mono',monospace;font-size:11px;background:rgba(52,211,153,.15);color:#34d399;padding:2px 8px;border-radius:4px;font-weight:700">{{ projectTotalHours }}h celkem</span>
+                    </div>
+
+                    <!-- 3-Thirds Visual Split Grid -->
+                    <div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:8px">
+                      <div style="background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.25);border-radius:6px;padding:12px;text-align:center">
+                        <div style="font-size:10px;color:#fca5a5;font-family:'JetBrains Mono',monospace;font-weight:700">1/3 PŘÍMÉ NÁKLADY</div>
+                        <div style="font-size:16px;font-weight:800;color:#fafafa;margin-top:4px">{{ projectThirdsDirectFormatted }}</div>
+                        <div style="font-size:10px;color:#71717a;margin-top:2px">Lidé + AI Compute</div>
+                      </div>
+
+                      <div style="background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.25);border-radius:6px;padding:12px;text-align:center">
+                        <div style="font-size:10px;color:#fde68a;font-family:'JetBrains Mono',monospace;font-weight:700">1/3 REŽIE & REZERVA</div>
+                        <div style="font-size:16px;font-weight:800;color:#fafafa;margin-top:4px">{{ projectThirdsOverheadFormatted }}</div>
+                        <div style="font-size:10px;color:#71717a;margin-top:2px">Provoz + nástroje</div>
+                      </div>
+
+                      <div style="background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.25);border-radius:6px;padding:12px;text-align:center">
+                        <div style="font-size:10px;color:#6ee7b7;font-family:'JetBrains Mono',monospace;font-weight:700">1/3 ČISTÝ ZISK</div>
+                        <div style="font-size:16px;font-weight:800;color:#34d399;margin-top:4px">{{ projectThirdsProfitFormatted }}</div>
+                        <div style="font-size:10px;color:#71717a;margin-top:2px">Marže firmy (33 %)</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Negotiation Price Corridor (Rozptyl pro vyjednávání) -->
+                  <div style="background:#0a0a0a;border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:22px;display:flex;flex-direction:column;gap:14px">
+                    <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399">// VYJEDNÁVACÍ KORIDOR PRO VÝVOJ (BUILD)</div>
+                    
+                    <div style="display:flex;flex-direction:column;gap:10px">
+                      <!-- 1. Floor -->
+                      <div style="display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);padding:10px 14px;border-radius:6px">
+                        <div>
+                          <div style="font-size:11px;color:#ef4444;font-family:'JetBrains Mono',monospace;font-weight:700">MINIMÁLNÍ CENA (FLOOR / WALK-AWAY)</div>
+                          <div style="font-size:11px;color:#71717a">Limitní hranice pro slevy (náklady + 15% marže)</div>
+                        </div>
+                        <div style="font-size:18px;font-weight:800;color:#fafafa">{{ projectPriceFloorFormatted }}</div>
+                      </div>
+
+                      <!-- 2. Target -->
+                      <div style="display:flex;justify-content:space-between;align-items:center;background:rgba(52,211,153,.06);border:1px solid rgba(52,211,153,.3);padding:12px 14px;border-radius:6px">
+                        <div>
+                          <div style="font-size:11px;color:#34d399;font-family:'JetBrains Mono',monospace;font-weight:800">CÍLOVÁ CENA (TARGET · PRAVIDLO TŘETIN)</div>
+                          <div style="font-size:11px;color:#a1a1aa">Optimální standardní nabídka s plnou marží</div>
+                        </div>
+                        <div style="font-size:24px;font-weight:900;color:#34d399">{{ projectPriceTargetFormatted }}</div>
+                      </div>
+
+                      <!-- 3. Ceiling -->
+                      <div style="display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);padding:10px 14px;border-radius:6px">
+                        <div>
+                          <div style="font-size:11px;color:#a855f7;font-family:'JetBrains Mono',monospace;font-weight:700">MAXIMÁLNÍ / PRÉMIOVÁ CENA (ANCHOR)</div>
+                          <div style="font-size:11px;color:#71717a">Express delivery, prodloužená garance a VIP onboarding</div>
+                        </div>
+                        <div style="font-size:18px;font-weight:800;color:#fafafa">{{ projectPriceCeilingFormatted }}</div>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+
+              </div>
+
+              <!-- FÁZE 3: MĚSÍČNÍ PROVOZ, RETAINER & SLA -->
+              <div style="background:#0a0a0a;border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:22px;display:flex;flex-direction:column;gap:16px">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+                  <div>
+                    <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399">// 🔄 FÁZE 3: MĚSÍČNÍ PROVOZ, RETAINER & SLA PODPORA</div>
+                    <h4 style="font-size:15px;font-weight:700;color:#fafafa;margin:2px 0 0">Pravidelný paušál pro údržbu, AI compute a iterace</h4>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:12px">
+                    <div style="font-size:11px;color:#71717a">Rozpětí: <span style="color:#a1a1aa">{{ retainerFloorFormatted }} – {{ retainerCeilingFormatted }}</span></div>
+                    <div style="font-size:20px;font-weight:900;color:#34d399">{{ retainerTargetFormatted }} <span style="font-size:12px;color:#71717a;font-weight:400">/ měsíc</span></div>
+                  </div>
+                </div>
+
+                <div style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);border-radius:6px;padding:14px;display:grid;grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));gap:12px">
+                  <div>
+                    <label style="font-size:10px;color:#71717a;display:block;margin-bottom:3px">Dedikované vývojové hodiny / měsíc</label>
+                    <input type="number" min="0" max="100" value="{{ pricingRetainerDevHours }}" onChange="{{ setPricingRetainerDevHours }}" onInput="{{ setPricingRetainerDevHours }}" style="{{ inputStyle }};width:100%;padding:6px 8px">
+                  </div>
+                  <div>
+                    <label style="font-size:10px;color:#71717a;display:block;margin-bottom:3px">Hodinová sazba v paušálu (Kč/h)</label>
+                    <input type="number" min="500" max="5000" step="50" value="{{ pricingRetainerDevRate }}" onChange="{{ setPricingRetainerDevRate }}" onInput="{{ setPricingRetainerDevRate }}" style="{{ inputStyle }};width:100%;padding:6px 8px">
+                  </div>
+                  <div>
+                    <label style="font-size:10px;color:#71717a;display:block;margin-bottom:3px">Měsíční provoz API tokenů & Cloud (Kč)</label>
+                    <input type="number" min="0" step="500" value="{{ pricingAiComputeMonthly }}" onChange="{{ setPricingAiComputeMonthly }}" onInput="{{ setPricingAiComputeMonthly }}" style="{{ inputStyle }};width:100%;padding:6px 8px">
+                  </div>
+                </div>
+
+                <div style="display:flex;align-items:center;gap:10px;padding-top:4px">
+                  <input type="checkbox" id="pricing-support-chk" checked="{{ pricingIncludeSupport }}" onChange="{{ togglePricingSupport }}" style="cursor:pointer;width:16px;height:16px;accent-color:#34d399">
+                  <button onClick="{{ onCopyProposalPitchText }}" style="background:#34d399;color:#000;border:none;border-radius:4px;padding:12px;font-weight:700;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:4px">📋 Zkopírovat nabídku se specifikací a rozptylem</button>
+                </div>
+
+              </div>
+
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- 6. WEEKLY CEO DASHBOARD -->
+        <sc-if value="{{ isWeeklyTool }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:24px">
+            <!-- Weekly Quick Summary Banner -->
+            <div style="background:#0a0a0a;border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px">
+              <div>
+                <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399">// TÝDENNÍ EXEKUTIVNÍ SOUHRN</div>
+                <h3 style="font-size:18px;font-weight:800;color:#fafafa;margin:4px 0 0">Stav plnění priorit: <span style="color:#34d399">{{ completedPrioritiesCount }} z {{ totalPrioritiesCount }}</span> splněno</h3>
+              </div>
+              <button onClick="{{ onCopyWeeklyCeoReport }}" style="background:#34d399;color:#000;border:none;border-radius:4px;padding:10px 18px;font-weight:700;font-size:12px;font-family:'JetBrains Mono',monospace;cursor:pointer;display:inline-flex;align-items:center;gap:6px">📋 1-Click Copy Weekly Report (Slack/Email)</button>
+            </div>
+
+            <!-- 2-Column: Priorities & Blockers -->
+            <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(340px, 1fr));gap:20px">
+              <!-- Top Priorities Checklist -->
+              <div style="background:#0a0a0a;border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:22px;display:flex;flex-direction:column;gap:14px">
+                <div style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:#34d399">🎯 Klíčové CEO priority týdne</div>
+                
+                <div style="display:flex;gap:8px">
+                  <input id="new-ceo-prio-title" type="text" placeholder="Zadejte prioritu týdne..." style="{{ inputStyle }};flex:2">
+                  <input id="new-ceo-prio-owner" type="text" placeholder="Kdo (např. CEO, Petr)" style="{{ inputStyle }};flex:1">
+                  <button onClick="{{ addCeoPriority }}" style="background:#34d399;color:#000;border:none;border-radius:4px;padding:0 14px;font-weight:700;font-size:12px;cursor:pointer">Přidat</button>
+                </div>
+
+                <div style="display:flex;flex-direction:column;gap:8px;margin-top:6px">
+                  <sc-for list="{{ ceoPrioritiesList }}" as="prio" hint-placeholder-count="3">
+                    <div style="display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);padding:10px 14px;border-radius:6px">
+                      <div style="display:flex;align-items:center;gap:10px">
+                        <button onClick="{{ prio.onToggle }}" style="background:transparent;border:none;cursor:pointer;font-size:16px">{{ prio.isDone ? '✅' : '⬜' }}</button>
+                        <div>
+                          <div style="font-size:13px;color:{{ prio.isDone ? '#71717a' : '#fafafa' }};text-decoration:{{ prio.isDone ? 'line-through' : 'none' }}">{{ prio.title }}</div>
+                          <div style="font-size:11px;color:#71717a;font-family:'JetBrains Mono',monospace">Odpovídá: {{ prio.owner }} · Termín: {{ prio.deadline }}</div>
+                        </div>
+                      </div>
+                      <button onClick="{{ prio.onRemove }}" style="background:transparent;border:none;color:#71717a;cursor:pointer;font-size:12px">✕</button>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+
+              <!-- Critical Blockers & Escalations -->
+              <div style="background:#0a0a0a;border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:22px;display:flex;flex-direction:column;gap:14px">
+                <div style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:#ef4444">🚨 Kritické blokátory a eskalace</div>
+
+                <div style="display:flex;gap:8px">
+                  <input id="new-ceo-blk-proj" type="text" placeholder="Projekt / Klient" style="{{ inputStyle }};flex:1">
+                  <input id="new-ceo-blk-issue" type="text" placeholder="Popis problému..." style="{{ inputStyle }};flex:2">
+                  <button onClick="{{ addCeoBlocker }}" style="background:#ef4444;color:#fff;border:none;border-radius:4px;padding:0 14px;font-weight:700;font-size:12px;cursor:pointer">Eskalovat</button>
+                </div>
+
+                <div style="display:flex;flex-direction:column;gap:8px;margin-top:6px">
+                  <sc-for list="{{ ceoBlockersList }}" as="blk" hint-placeholder-count="2">
+                    <div style="display:flex;align-items:center;justify-content:space-between;background:rgba(239,68,68,.05);border:1px solid rgba(239,68,68,.2);padding:10px 14px;border-radius:6px">
+                      <div>
+                        <div style="font-size:13px;font-weight:700;color:#fafafa">{{ blk.project }}: <span style="font-weight:400;color:#fca5a5">{{ blk.issue }}</span></div>
+                        <div style="font-size:11px;color:#a1a1aa;font-family:'JetBrains Mono',monospace;margin-top:2px">Řeší: {{ blk.owner }} · Dopad: {{ blk.impact }}</div>
+                      </div>
+                      <button onClick="{{ blk.onRemove }}" style="background:transparent;border:1px solid rgba(255,255,255,.15);border-radius:4px;color:#34d399;cursor:pointer;padding:4px 8px;font-size:11px;font-family:'JetBrains Mono',monospace">Vyřešeno</button>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+
+      </div>
+    </sc-if>
+
     <sc-if value="{{ isLeadsTab }}" hint-placeholder-val="{{ true }}">
       <div style="display:flex;flex-direction:column;gap:32px">
         <div>
@@ -766,6 +1412,7 @@
               </details>
             </sc-for>
           </div>
+        </div>
         <div>
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
             <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399;letter-spacing:.04em">// DEMO LEADS — E-COMMERCE &amp; SEKTORY ({{ demoLeads.length }})</div>
@@ -2233,12 +2880,77 @@ class Component extends DCLogic {
     quarterlyTargetDraft: '',
     yearlyTargetDraft: '',
     toastMessage: '',
+    mutationError: '',
 
-    // Every direct-to-Supabase write in this file used to ignore fetch failures completely —
-    // network errors AND HTTP-level ones (a blocked RLS write resolves fine, res.ok is just
-    // false). A blocked write looked exactly like a successful one: form cleared, nothing new
-    // showed up, no error anywhere. mutate() (below) surfaces failures here instead.
-    mutationError: ''
+    // ⚡ Executive CEO & Finance Tools State
+    activeCeoTool: 'cashflow',
+    cashflowCustomIncomes: JSON.parse(localStorage.getItem('aerisq_cf_incomes') || '[]'),
+    cashflowCustomExpenses: JSON.parse(localStorage.getItem('aerisq_cf_expenses') || JSON.stringify([
+      { id: 'exp-1', title: 'OpenAI & Anthropic API Token Pools', amount: 35000, category: 'ai_tokens', recurring: true, date: '2026-09-01' },
+      { id: 'exp-2', title: 'Supabase & Vercel Enterprise Cloud Infra', amount: 12000, category: 'servers', recurring: true, date: '2026-09-01' },
+      { id: 'exp-3', title: 'Senior AI Engineering Core Staff', amount: 140000, category: 'salaries', recurring: true, date: '2026-09-05' },
+      { id: 'exp-4', title: 'Office & Dedicated Dev Hardware / Desks', amount: 28000, category: 'rent', recurring: true, date: '2026-09-01' },
+      { id: 'exp-5', title: 'SaaS Licences (Figma, GitHub, Linear, Cursor)', amount: 8500, category: 'tools', recurring: true, date: '2026-09-01' },
+      { id: 'exp-6', title: 'Legal, Tax & Advisory Retainer', amount: 15000, category: 'legal', recurring: true, date: '2026-09-10' }
+    ])),
+    newIncomeTitle: '', newIncomeAmount: '', newIncomeType: 'retainer', newIncomeClient: '',
+    newExpenseTitle: '', newExpenseAmount: '', newExpenseCategory: 'ai_tokens',
+
+    runwayCashBalance: localStorage.getItem('aerisq_runway_cash') !== null ? Number(localStorage.getItem('aerisq_runway_cash')) : 2450000,
+    runwaySimHires: 0,
+    runwaySimRetainerDeltaPct: 0,
+    runwaySimNewClientsKczk: 0,
+    runwaySimMarketingKczk: 0,
+
+    hiringCandidates: JSON.parse(localStorage.getItem('aerisq_hiring_candidates') || JSON.stringify([
+      { id: 'cand-1', name: 'Ing. Tomáš Novák', role: 'Senior AI Engineer', stage: 'tech_task', techScore: 5, cultureScore: 4, commsScore: 5, valueScore: 4, salary: 110000, decision: 'strong_hire', notes: 'Top LangChain & multi-agent pipeline zkušenosti, okamžitý nástup možný.' },
+      { id: 'cand-2', name: 'Bc. Martin Kučera', role: 'Full-Stack Developer', stage: 'culture_fit', techScore: 4, cultureScore: 4, commsScore: 4, valueScore: 5, salary: 75000, decision: 'hire', notes: 'Solidní Next.js + Supabase stack, samostatný a flexibilní.' },
+      { id: 'cand-3', name: 'Elena Richter', role: 'Business Development & Sales', stage: 'offer', techScore: 3, cultureScore: 5, commsScore: 5, valueScore: 4, salary: 60000, decision: 'hire', notes: 'Vynikající B2B sales pipeline, zkušenosti z enterprise proptechu.' }
+    ])),
+    newCandName: '', newCandRole: 'Senior AI Engineer', newCandStage: 'sourcing', newCandSalary: '', newCandNotes: '',
+    newCandTechScore: 4, newCandCultureScore: 4, newCandCommsScore: 4, newCandValueScore: 4,
+
+    pricingServices: JSON.parse(localStorage.getItem('aerisq_pricing_services') || JSON.stringify([
+      { id: 'srv-web', name: '🌐 Web & Webová aplikace na míru', category: 'Web & Frontend', includeDiscovery: true, discoveryDays: 2, discoveryRate: 1800, devDays: 8, devsCount: 1, devRateCost: 950, devRateSell: 1900, includeUiUx: true, uiUxDays: 4, uiUxRate: 1200, includeAiSpecialist: false, aiDays: 0, aiRate: 1600, includePmQa: true, pmDays: 2, pmRate: 1100, aiComputeOneOff: 1000, aiComputeMonthly: 2500, retainerDevHours: 6, retainerDevRate: 1600, hasSupport: true },
+      { id: 'srv-admin', name: '🖥️ Klientský & Interní Admin Portál', category: 'Enterprise Portály', includeDiscovery: true, discoveryDays: 3, discoveryRate: 1800, devDays: 12, devsCount: 1, devRateCost: 950, devRateSell: 1900, includeUiUx: true, uiUxDays: 4, uiUxRate: 1200, includeAiSpecialist: true, aiDays: 2, aiRate: 1600, includePmQa: true, pmDays: 3, pmRate: 1100, aiComputeOneOff: 3000, aiComputeMonthly: 4500, retainerDevHours: 10, retainerDevRate: 1600, hasSupport: true },
+      { id: 'srv-surface-ai', name: '🔬 AI Analýza povrchu & Computer Vision', category: 'AI & Computer Vision', includeDiscovery: true, discoveryDays: 4, discoveryRate: 2000, devDays: 14, devsCount: 2, devRateCost: 1100, devRateSell: 2200, includeUiUx: true, uiUxDays: 4, uiUxRate: 1300, includeAiSpecialist: true, aiDays: 6, aiRate: 1800, includePmQa: true, pmDays: 3, pmRate: 1200, aiComputeOneOff: 12000, aiComputeMonthly: 16000, retainerDevHours: 15, retainerDevRate: 1800, hasSupport: true },
+      { id: 'srv-agent', name: '🤖 Autonomní AI Agent & Workflow automatizace', category: 'AI Automatizace', includeDiscovery: true, discoveryDays: 2, discoveryRate: 1800, devDays: 8, devsCount: 1, devRateCost: 950, devRateSell: 1900, includeUiUx: true, uiUxDays: 2, uiUxRate: 1200, includeAiSpecialist: true, aiDays: 4, aiRate: 1600, includePmQa: true, pmDays: 2, pmRate: 1100, aiComputeOneOff: 4000, aiComputeMonthly: 5500, retainerDevHours: 10, retainerDevRate: 1600, hasSupport: true },
+      { id: 'srv-rag', name: '📚 Firemní RAG & AI Knowledge Base', category: 'Enterprise AI', includeDiscovery: true, discoveryDays: 2, discoveryRate: 1800, devDays: 6, devsCount: 1, devRateCost: 950, devRateSell: 1900, includeUiUx: true, uiUxDays: 2, uiUxRate: 1200, includeAiSpecialist: true, aiDays: 4, aiRate: 1600, includePmQa: true, pmDays: 2, pmRate: 1100, aiComputeOneOff: 5000, aiComputeMonthly: 6500, retainerDevHours: 8, retainerDevRate: 1600, hasSupport: true },
+      { id: 'srv-audit', name: '🎯 AI Audit, Architektura & Strategie (Discovery Only)', category: 'Konzultace', includeDiscovery: true, discoveryDays: 4, discoveryRate: 2200, devDays: 0, devsCount: 1, devRateCost: 950, devRateSell: 1900, includeUiUx: false, uiUxDays: 0, uiUxRate: 1200, includeAiSpecialist: true, aiDays: 2, aiRate: 1800, includePmQa: false, pmDays: 0, pmRate: 1100, aiComputeOneOff: 1000, aiComputeMonthly: 0, retainerDevHours: 0, retainerDevRate: 1600, hasSupport: false }
+    ])),
+    pricingSelectedServiceId: 'srv-surface-ai',
+    pricingIncludeDiscovery: true,
+    pricingDiscoveryDays: 4,
+    pricingDiscoveryRate: 2000,
+    pricingDevsCount: 2,
+    pricingDevDays: 14,
+    pricingDevRateCost: 1100,
+    pricingDevRateSell: 2200,
+    pricingIncludeUiUx: true,
+    pricingUiUxDays: 4,
+    pricingUiUxRate: 1300,
+    pricingIncludeAiSpecialist: true,
+    pricingAiSpecialistDays: 6,
+    pricingAiSpecialistRate: 1800,
+    pricingIncludePmQa: true,
+    pricingPmQaDays: 3,
+    pricingPmQaRate: 1200,
+    pricingAiComputeOneOff: 12000,
+    pricingAiComputeMonthly: 16000,
+    pricingRetainerDevHours: 15,
+    pricingRetainerDevRate: 1800,
+    pricingIncludeSupport: true,
+
+    ceoPriorities: JSON.parse(localStorage.getItem('aerisq_ceo_priorities') || JSON.stringify([
+      { id: 'prio-1', text: 'Uzavřít kontrakt s novým hotelovým řetězcem (MRR 65k)', done: false, owner: 'Petr' },
+      { id: 'prio-2', text: 'Spustit v2.4 ArchLight insolations pro Penta Real Estate', done: true, owner: 'Tech Tým' },
+      { id: 'prio-3', text: 'Finalizovat hiring senior AI architekta', done: false, owner: 'CEO' }
+    ])),
+    newPriorityText: '', newPriorityOwner: 'CEO',
+    ceoBlockers: JSON.parse(localStorage.getItem('aerisq_ceo_blockers') || JSON.stringify([
+      { id: 'block-1', text: 'Čeká se na dodání datových schémat od klienta B', severity: 'high' }
+    ])),
+    newBlockerText: '', newBlockerSeverity: 'high'
   };
 
   componentDidMount() {
@@ -2520,6 +3232,260 @@ Tým AerisQ`;
       this.setState({ accountError: 'Chyba připojení.' });
     }
     this.setState({ accountSaveBusy: false });
+  };
+
+  // ⚡ CEO Tools Interactive Handlers
+  setActiveCeoTool = (tool) => this.setState({ activeCeoTool: tool });
+  setRunwayCashBalance = (e) => {
+    const raw = e.target.value.trim();
+    if (raw === '') {
+      localStorage.setItem('aerisq_runway_cash', '0');
+      this.setState({ runwayCashBalance: '' });
+      return;
+    }
+    const num = Number(raw.replace(/[^0-9]/g, ''));
+    localStorage.setItem('aerisq_runway_cash', String(num));
+    this.setState({ runwayCashBalance: num });
+  };
+  setRunwaySimHires = (e) => this.setState({ runwaySimHires: Number(e.target.value) || 0 });
+  setRunwaySimRetainerDeltaPct = (e) => this.setState({ runwaySimRetainerDeltaPct: Number(e.target.value) || 0 });
+  setRunwaySimNewClientsKczk = (e) => this.setState({ runwaySimNewClientsKczk: Number(e.target.value) || 0 });
+  setRunwaySimMarketingKczk = (e) => this.setState({ runwaySimMarketingKczk: Number(e.target.value) || 0 });
+
+  setNewIncomeTitle = (e) => this.setState({ newIncomeTitle: e.target.value });
+  setNewIncomeAmount = (e) => this.setState({ newIncomeAmount: e.target.value });
+  setNewIncomeType = (e) => this.setState({ newIncomeType: e.target.value });
+  setNewIncomeClient = (e) => this.setState({ newIncomeClient: e.target.value });
+  addCashflowIncome = () => {
+    const s = this.state;
+    if (!s.newIncomeTitle || !s.newIncomeAmount) return;
+    const item = {
+      id: 'inc-' + Date.now(),
+      title: s.newIncomeTitle.trim(),
+      amount: Number(s.newIncomeAmount.replace(/[^0-9]/g, '')) || 0,
+      type: s.newIncomeType,
+      clientName: s.newIncomeClient.trim() || 'Klient',
+      date: new Date().toISOString().slice(0, 10),
+      status: 'paid'
+    };
+    const updated = [item, ...s.cashflowCustomIncomes];
+    localStorage.setItem('aerisq_cf_incomes', JSON.stringify(updated));
+    this.setState({ cashflowCustomIncomes: updated, newIncomeTitle: '', newIncomeAmount: '', newIncomeClient: '', toastMessage: 'Příjem byl přidán do cashflow' });
+    setTimeout(() => this.setState({ toastMessage: '' }), 3000);
+  };
+  removeCashflowIncome = (id) => {
+    const updated = this.state.cashflowCustomIncomes.filter(i => i.id !== id);
+    localStorage.setItem('aerisq_cf_incomes', JSON.stringify(updated));
+    this.setState({ cashflowCustomIncomes: updated });
+  };
+
+  setNewExpenseTitle = (e) => this.setState({ newExpenseTitle: e.target.value });
+  setNewExpenseAmount = (e) => this.setState({ newExpenseAmount: e.target.value });
+  setNewExpenseCategory = (e) => this.setState({ newExpenseCategory: e.target.value });
+  addCashflowExpense = () => {
+    const s = this.state;
+    if (!s.newExpenseTitle || !s.newExpenseAmount) return;
+    const item = {
+      id: 'exp-' + Date.now(),
+      title: s.newExpenseTitle.trim(),
+      amount: Number(s.newExpenseAmount.replace(/[^0-9]/g, '')) || 0,
+      category: s.newExpenseCategory,
+      recurring: true,
+      date: new Date().toISOString().slice(0, 10)
+    };
+    const updated = [item, ...s.cashflowCustomExpenses];
+    localStorage.setItem('aerisq_cf_expenses', JSON.stringify(updated));
+    this.setState({ cashflowCustomExpenses: updated, newExpenseTitle: '', newExpenseAmount: '', toastMessage: 'Výdaj byl zaevidován' });
+    setTimeout(() => this.setState({ toastMessage: '' }), 3000);
+  };
+  removeCashflowExpense = (id) => {
+    const updated = this.state.cashflowCustomExpenses.filter(e => e.id !== id);
+    localStorage.setItem('aerisq_cf_expenses', JSON.stringify(updated));
+    this.setState({ cashflowCustomExpenses: updated });
+  };
+
+  setNewCandName = (e) => this.setState({ newCandName: e.target.value });
+  setNewCandRole = (e) => this.setState({ newCandRole: e.target.value });
+  setNewCandStage = (e) => this.setState({ newCandStage: e.target.value });
+  setNewCandSalary = (e) => this.setState({ newCandSalary: e.target.value });
+  setNewCandNotes = (e) => this.setState({ newCandNotes: e.target.value });
+  setNewCandTechScore = (e) => this.setState({ newCandTechScore: Number(e.target.value) });
+  setNewCandCultureScore = (e) => this.setState({ newCandCultureScore: Number(e.target.value) });
+  setNewCandCommsScore = (e) => this.setState({ newCandCommsScore: Number(e.target.value) });
+  setNewCandValueScore = (e) => this.setState({ newCandValueScore: Number(e.target.value) });
+
+  addHiringCandidate = () => {
+    const s = this.state;
+    if (!s.newCandName) return;
+    const avg = (s.newCandTechScore + s.newCandCultureScore + s.newCandCommsScore + s.newCandValueScore) / 4;
+    const decision = avg >= 4.5 ? 'strong_hire' : (avg >= 3.5 ? 'hire' : (avg >= 2.5 ? 'hold' : 'no_hire'));
+    const item = {
+      id: 'cand-' + Date.now(),
+      name: s.newCandName.trim(),
+      role: s.newCandRole,
+      stage: s.newCandStage,
+      techScore: s.newCandTechScore,
+      cultureScore: s.newCandCultureScore,
+      commsScore: s.newCandCommsScore,
+      valueScore: s.newCandValueScore,
+      salary: Number(s.newCandSalary.replace(/[^0-9]/g, '')) || 0,
+      decision,
+      notes: s.newCandNotes.trim()
+    };
+    const updated = [item, ...s.hiringCandidates];
+    localStorage.setItem('aerisq_hiring_candidates', JSON.stringify(updated));
+    this.setState({ hiringCandidates: updated, newCandName: '', newCandSalary: '', newCandNotes: '', toastMessage: 'Kandidát byl zaevidován do scorecardu' });
+    setTimeout(() => this.setState({ toastMessage: '' }), 3000);
+  };
+  removeHiringCandidate = (id) => {
+    const updated = this.state.hiringCandidates.filter(c => c.id !== id);
+    localStorage.setItem('aerisq_hiring_candidates', JSON.stringify(updated));
+    this.setState({ hiringCandidates: updated });
+  };
+  updateCandidateStage = (id, newStage) => {
+    const updated = this.state.hiringCandidates.map(c => c.id === id ? { ...c, stage: newStage } : c);
+    localStorage.setItem('aerisq_hiring_candidates', JSON.stringify(updated));
+    this.setState({ hiringCandidates: updated });
+  };
+
+  selectPricingService = (serviceId) => {
+    const srv = this.state.pricingServices.find(s => s.id === serviceId);
+    if (srv) {
+      this.setState({
+        pricingSelectedServiceId: srv.id,
+        pricingIncludeDiscovery: srv.includeDiscovery !== false,
+        pricingDiscoveryDays: srv.discoveryDays ?? 3,
+        pricingDiscoveryRate: srv.discoveryRate ?? 1800,
+        pricingDevDays: srv.devDays ?? 8,
+        pricingDevsCount: srv.devsCount ?? 1,
+        pricingDevRateCost: srv.devRateCost ?? 950,
+        pricingDevRateSell: srv.devRateSell ?? 1900,
+        pricingIncludeUiUx: !!srv.includeUiUx,
+        pricingUiUxDays: srv.uiUxDays ?? 3,
+        pricingUiUxRate: srv.uiUxRate ?? 1200,
+        pricingIncludeAiSpecialist: !!srv.includeAiSpecialist,
+        pricingAiSpecialistDays: srv.aiDays ?? 3,
+        pricingAiSpecialistRate: srv.aiRate ?? 1600,
+        pricingIncludePmQa: !!srv.includePmQa,
+        pricingPmQaDays: srv.pmDays ?? 2,
+        pricingPmQaRate: srv.pmRate ?? 1100,
+        pricingAiComputeOneOff: srv.aiComputeOneOff ?? 3500,
+        pricingAiComputeMonthly: srv.aiComputeMonthly ?? 4500,
+        pricingRetainerDevHours: srv.retainerDevHours ?? 10,
+        pricingRetainerDevRate: srv.retainerDevRate ?? 1600,
+        pricingIncludeSupport: !!srv.hasSupport
+      });
+    } else {
+      this.setState({ pricingSelectedServiceId: serviceId });
+    }
+  };
+
+  addPricingService = () => {
+    const s = this.state;
+    const name = (document.getElementById('new-srv-name')?.value || '').trim();
+    const cat = (document.getElementById('new-srv-cat')?.value || 'AI Vývoj na míru').trim();
+    if (!name) return;
+    const newSrv = {
+      id: 'srv-' + Date.now(),
+      name,
+      category: cat,
+      includeDiscovery: s.pricingIncludeDiscovery,
+      discoveryDays: s.pricingDiscoveryDays,
+      discoveryRate: s.pricingDiscoveryRate,
+      devDays: s.pricingDevDays,
+      devsCount: s.pricingDevsCount,
+      devRateCost: s.pricingDevRateCost,
+      devRateSell: s.pricingDevRateSell,
+      includeUiUx: s.pricingIncludeUiUx,
+      uiUxDays: s.pricingUiUxDays,
+      uiUxRate: s.pricingUiUxRate,
+      includeAiSpecialist: s.pricingIncludeAiSpecialist,
+      aiDays: s.pricingAiSpecialistDays,
+      aiRate: s.pricingAiSpecialistRate,
+      includePmQa: s.pricingIncludePmQa,
+      pmDays: s.pricingPmQaDays,
+      pmRate: s.pricingPmQaRate,
+      aiComputeOneOff: s.pricingAiComputeOneOff,
+      aiComputeMonthly: s.pricingAiComputeMonthly,
+      retainerDevHours: s.pricingRetainerDevHours,
+      retainerDevRate: s.pricingRetainerDevRate,
+      hasSupport: s.pricingIncludeSupport
+    };
+    const updated = [...s.pricingServices, newSrv];
+    localStorage.setItem('aerisq_pricing_services', JSON.stringify(updated));
+    const inputEl = document.getElementById('new-srv-name');
+    if (inputEl) inputEl.value = '';
+    this.setState({ pricingServices: updated, pricingSelectedServiceId: newSrv.id });
+  };
+
+  deletePricingService = (serviceId) => {
+    const updated = this.state.pricingServices.filter(s => s.id !== serviceId);
+    localStorage.setItem('aerisq_pricing_services', JSON.stringify(updated));
+    this.setState({ pricingServices: updated, pricingSelectedServiceId: updated[0]?.id || '' });
+  };
+
+  togglePricingDiscovery = () => this.setState(prev => ({ pricingIncludeDiscovery: !prev.pricingIncludeDiscovery }));
+  setPricingDiscoveryDays = (e) => this.setState({ pricingDiscoveryDays: Number(e.target.value) || 0 });
+  setPricingDiscoveryRate = (e) => this.setState({ pricingDiscoveryRate: Number(e.target.value) || 0 });
+
+  setPricingDevsCount = (e) => this.setState({ pricingDevsCount: Number(e.target.value) || 1 });
+  setPricingDevDays = (e) => this.setState({ pricingDevDays: Number(e.target.value) || 0 });
+  setPricingDevRateCost = (e) => this.setState({ pricingDevRateCost: Number(e.target.value) || 0 });
+  setPricingDevRateSell = (e) => this.setState({ pricingDevRateSell: Number(e.target.value) || 0 });
+
+  togglePricingUiUx = () => this.setState(prev => ({ pricingIncludeUiUx: !prev.pricingIncludeUiUx }));
+  setPricingUiUxDays = (e) => this.setState({ pricingUiUxDays: Number(e.target.value) || 0 });
+  setPricingUiUxRate = (e) => this.setState({ pricingUiUxRate: Number(e.target.value) || 0 });
+
+  togglePricingAiSpecialist = () => this.setState(prev => ({ pricingIncludeAiSpecialist: !prev.pricingIncludeAiSpecialist }));
+  setPricingAiSpecialistDays = (e) => this.setState({ pricingAiSpecialistDays: Number(e.target.value) || 0 });
+  setPricingAiSpecialistRate = (e) => this.setState({ pricingAiSpecialistRate: Number(e.target.value) || 0 });
+
+  togglePricingPmQa = () => this.setState(prev => ({ pricingIncludePmQa: !prev.pricingIncludePmQa }));
+  setPricingPmQaDays = (e) => this.setState({ pricingPmQaDays: Number(e.target.value) || 0 });
+  setPricingPmQaRate = (e) => this.setState({ pricingPmQaRate: Number(e.target.value) || 0 });
+
+  setPricingAiComputeOneOff = (e) => this.setState({ pricingAiComputeOneOff: Number(e.target.value) || 0 });
+  setPricingAiComputeMonthly = (e) => this.setState({ pricingAiComputeMonthly: Number(e.target.value) || 0 });
+  setPricingRetainerDevHours = (e) => this.setState({ pricingRetainerDevHours: Number(e.target.value) || 0 });
+  setPricingRetainerDevRate = (e) => this.setState({ pricingRetainerDevRate: Number(e.target.value) || 0 });
+  togglePricingSupport = () => this.setState(prev => ({ pricingIncludeSupport: !prev.pricingIncludeSupport }));
+
+  setNewPriorityText = (e) => this.setState({ newPriorityText: e.target.value });
+  setNewPriorityOwner = (e) => this.setState({ newPriorityOwner: e.target.value });
+  addCeoPriority = () => {
+    const s = this.state;
+    if (!s.newPriorityText) return;
+    const item = { id: 'prio-' + Date.now(), text: s.newPriorityText.trim(), done: false, owner: s.newPriorityOwner };
+    const updated = [...s.ceoPriorities, item];
+    localStorage.setItem('aerisq_ceo_priorities', JSON.stringify(updated));
+    this.setState({ ceoPriorities: updated, newPriorityText: '' });
+  };
+  toggleCeoPriority = (id) => {
+    const updated = this.state.ceoPriorities.map(p => p.id === id ? { ...p, done: !p.done } : p);
+    localStorage.setItem('aerisq_ceo_priorities', JSON.stringify(updated));
+    this.setState({ ceoPriorities: updated });
+  };
+  removeCeoPriority = (id) => {
+    const updated = this.state.ceoPriorities.filter(p => p.id !== id);
+    localStorage.setItem('aerisq_ceo_priorities', JSON.stringify(updated));
+    this.setState({ ceoPriorities: updated });
+  };
+
+  setNewBlockerText = (e) => this.setState({ newBlockerText: e.target.value });
+  setNewBlockerSeverity = (e) => this.setState({ newBlockerSeverity: e.target.value });
+  addCeoBlocker = () => {
+    const s = this.state;
+    if (!s.newBlockerText) return;
+    const item = { id: 'block-' + Date.now(), text: s.newBlockerText.trim(), severity: s.newBlockerSeverity };
+    const updated = [...s.ceoBlockers, item];
+    localStorage.setItem('aerisq_ceo_blockers', JSON.stringify(updated));
+    this.setState({ ceoBlockers: updated, newBlockerText: '' });
+  };
+  removeCeoBlocker = (id) => {
+    const updated = this.state.ceoBlockers.filter(b => b.id !== id);
+    localStorage.setItem('aerisq_ceo_blockers', JSON.stringify(updated));
+    this.setState({ ceoBlockers: updated });
   };
 
   // 2FA (TOTP) — deliberately ENROLLMENT ONLY, nothing here ever requires it (no RLS/aal2
@@ -3754,6 +4720,7 @@ Tým AerisQ`;
     const needsReplyTotal = Object.values(s.messagesByProject || {}).filter(msgs => msgs.length > 0 && msgs[msgs.length - 1].sender === 'client').length;
     const tabDefs = [
       { key: 'dashboard', label: '🧠 Mozek firmy' },
+      { key: 'ceo_tools', label: '⚡ CEO Nástroje' },
       { key: 'leads', label: 'Leads' },
       { key: 'clients', label: needsReplyTotal > 0 ? `Clients & Projects (${needsReplyTotal})` : 'Clients & Projects' },
       { key: 'documents', label: 'Documents' },
@@ -4818,6 +5785,233 @@ Vygenerováno z AerisQ Enterprise OS · https://www.aerisq.tech/admin`;
              (a.problem || '').toLowerCase().includes(leadQuery);
     });
 
+    // CEO Tools Sub-Navigation & Calculations
+    const activeCeoTool = s.activeCeoTool || 'cashflow';
+    const ceoToolTabsDef = [
+      { key: 'cashflow', label: '💰 Cashflow Tracker' },
+      { key: 'runway', label: '⏱️ Runway & Burn' },
+      { key: 'kpi', label: '📊 KPI Dashboard' },
+      { key: 'hiring', label: '🎯 Hiring Scorecard' },
+      { key: 'pricing', label: '🏷️ Pricing kalkulačka' },
+      { key: 'weekly', label: '📋 Weekly CEO Desk' }
+    ];
+    const ceoToolTabs = ceoToolTabsDef.map(t => ({
+      key: t.key,
+      label: t.label,
+      isActive: activeCeoTool === t.key,
+      onClick: () => this.setActiveCeoTool(t.key),
+      style: `padding:9px 16px;border-radius:6px;font-size:12px;font-family:'JetBrains Mono',monospace;cursor:pointer;transition:all .15s ease;font-weight:${activeCeoTool === t.key ? '700' : '500'};background:${activeCeoTool === t.key ? '#34d399' : 'rgba(255,255,255,.04)'};color:${activeCeoTool === t.key ? '#000' : '#a1a1aa'};border:1px solid ${activeCeoTool === t.key ? '#34d399' : 'rgba(255,255,255,.1)'}`
+    }));
+
+    // 1. Cashflow Tracker computations
+    const activeClientsList = s.clients.filter(c => (c.status || 'active') === 'active');
+    const realRetainersMonthly = activeClientsList.reduce((acc, c) => acc + (Number(c.monthly_retainer) || 0), 0);
+    const customIncomesMonthly = (s.cashflowCustomIncomes || []).reduce((acc, i) => acc + (Number(i.amount) || 0), 0);
+    const totalCashInflowMonthly = realRetainersMonthly + customIncomesMonthly;
+    const teamSalariesMonthly = (s.teamMembers || []).reduce((acc, m) => acc + (Number(m.monthly_salary) || 0), 0);
+    const customExpensesMonthly = (s.cashflowCustomExpenses || []).reduce((acc, e) => acc + (Number(e.amount) || 0), 0);
+    const totalCashOutflowMonthly = teamSalariesMonthly + customExpensesMonthly;
+    const netMonthlyCashflow = totalCashInflowMonthly - totalCashOutflowMonthly;
+    const vatReserveMonthly = Math.round(totalCashInflowMonthly * 0.21);
+    const taxReserveMonthly = Math.round(Math.max(0, netMonthlyCashflow) * 0.15);
+    const freeCashflowMonthly = netMonthlyCashflow - taxReserveMonthly;
+
+    const cashflowIncomesList = (s.cashflowCustomIncomes || []).map(i => ({
+      ...i,
+      amountFormatted: (Number(i.amount) || 0).toLocaleString('cs-CZ') + ' Kč',
+      onRemove: () => this.removeCashflowIncome(i.id)
+    }));
+    const cashflowExpensesList = (s.cashflowCustomExpenses || []).map(e => ({
+      ...e,
+      amountFormatted: (Number(e.amount) || 0).toLocaleString('cs-CZ') + ' Kč',
+      onRemove: () => this.removeCashflowExpense(e.id)
+    }));
+
+    // 2. Runway & Simulator computations
+    const runwayCashBalance = (s.runwayCashBalance !== undefined && s.runwayCashBalance !== null && s.runwayCashBalance !== '') ? Number(s.runwayCashBalance) : 0;
+    const simHires = Number(s.runwaySimHires) || 0;
+    const simRetainerDeltaPct = Number(s.runwaySimRetainerDeltaPct) || 0;
+    const simNewClientsKczk = Number(s.runwaySimNewClientsKczk) || 0;
+    const simMarketingKczk = Number(s.runwaySimMarketingKczk) || 0;
+
+    const simInflowMonthly = Math.round(totalCashInflowMonthly * (1 + simRetainerDeltaPct / 100) + (simNewClientsKczk * 1000));
+    const simOutflowMonthly = Math.round(totalCashOutflowMonthly + (simHires * 85000) + (simMarketingKczk * 1000));
+    const simNetBurn = simOutflowMonthly - simInflowMonthly;
+
+    let runwayMonthsText = '';
+    let runwayStatusColor = '#34d399';
+    let runwayStatusLabel = '';
+    let runwayZeroDate = '';
+    let runwaySafetyBadge = 'SAFE';
+
+    if (simNetBurn <= 0) {
+      runwayMonthsText = '∞ (Profitabilní)';
+      runwayStatusColor = '#34d399';
+      runwayStatusLabel = '🟢 Cashflow pozitivní / Nekonečná runway';
+      runwayZeroDate = 'Nikdy (při stávajícím zisku)';
+      runwaySafetyBadge = 'SAFE';
+    } else {
+      if (runwayCashBalance <= 0) {
+        runwayMonthsText = '0.0 měsíců';
+        runwayZeroDate = 'Ihned (0 Kč)';
+        runwayStatusColor = '#ef4444';
+        runwayStatusLabel = '🚨 Vyčerpáno / Okamžitá insolvence (0 Kč)';
+        runwaySafetyBadge = 'ZERO CASH';
+      } else {
+        const monthsNum = (runwayCashBalance / simNetBurn);
+        runwayMonthsText = monthsNum.toFixed(1) + ' měsíců';
+        const zeroDateObj = new Date();
+        zeroDateObj.setMonth(zeroDateObj.getMonth() + Math.round(monthsNum));
+        runwayZeroDate = zeroDateObj.toLocaleDateString('cs-CZ', { month: 'long', year: 'numeric' });
+        if (monthsNum < 3) {
+          runwayStatusColor = '#ef4444';
+          runwayStatusLabel = '🚨 Kritická runway (< 3 měsíce)';
+          runwaySafetyBadge = 'CRITICAL';
+        } else if (monthsNum < 6) {
+          runwayStatusColor = '#f59e0b';
+          runwayStatusLabel = '⚠️ Výstraha runway (< 6 měsíců)';
+          runwaySafetyBadge = 'WARNING';
+        } else {
+          runwayStatusColor = '#34d399';
+          runwayStatusLabel = '✅ Stabilní a bezpečná runway (> 6 měsíců)';
+          runwaySafetyBadge = 'HEALTHY';
+        }
+      }
+    }
+
+    // 3. KPI Dashboard computations
+    const cacEstVal = 18500;
+    const avgLtvCzkVal = activeClientsList.length > 0 ? Math.round((totalCashInflowMonthly * 12) / activeClientsList.length) : 180000;
+    const ltvCacRatioVal = (avgLtvCzkVal / Math.max(1, cacEstVal)).toFixed(1);
+    const ceoNetMarginPct = totalCashInflowMonthly > 0 ? ((freeCashflowMonthly / totalCashInflowMonthly) * 100).toFixed(1) + '%' : '0%';
+
+    // 4. Hiring Scorecard computations
+    const hiringCandidatesList = (s.hiringCandidates || []).map(c => {
+      const tech = Number(c.techScore) || 3;
+      const cult = Number(c.cultureScore) || 3;
+      const comm = Number(c.commsScore) || 3;
+      const price = Number(c.priceScore) || 3;
+      const totalScore = ((tech * 0.35) + (cult * 0.25) + (comm * 0.20) + (price * 0.20)).toFixed(1);
+      let verdictColor = '#fbbf24';
+      let verdictLabel = '⚖️ HOLD / PROVĚŘIT';
+      if (Number(totalScore) >= 4.2) {
+        verdictColor = '#34d399';
+        verdictLabel = '🚀 STRONG HIRE';
+      } else if (Number(totalScore) >= 3.5) {
+        verdictColor = '#10b981';
+        verdictLabel = '👍 HIRE';
+      } else if (Number(totalScore) < 2.8) {
+        verdictColor = '#ef4444';
+        verdictLabel = '❌ NO HIRE';
+      }
+      return {
+        ...c,
+        techScore: tech,
+        cultureScore: cult,
+        commsScore: comm,
+        priceScore: price,
+        totalScore,
+        verdictLabel,
+        verdictColor,
+        onRemove: () => this.removeHiringCandidate(c.id),
+        onStageChange: (e) => this.updateCandidateStage(c.id, e.target.value)
+      };
+    });
+
+    // 5. 3-Phase Pricing & Rule of Thirds Computations
+    const pricingServicesList = (s.pricingServices || []).map(srv => ({
+      ...srv,
+      isSelected: srv.id === (s.pricingSelectedServiceId || 'srv-surface-ai'),
+      onSelect: () => this.selectPricingService(srv.id),
+      onDelete: () => this.deletePricingService(srv.id)
+    }));
+    const selectedService = (s.pricingServices || []).find(srv => srv.id === (s.pricingSelectedServiceId || 'srv-surface-ai')) || s.pricingServices?.[0] || { name: 'Vlastní zakázka', category: 'Custom' };
+
+    // PHASE 0: DISCOVERY & ARCHITECTURE
+    const includeDiscovery = !!s.pricingIncludeDiscovery;
+    const discoveryDays = Number(s.pricingDiscoveryDays) || 0;
+    const discoveryRate = Number(s.pricingDiscoveryRate) || 1800;
+    const discoveryHours = includeDiscovery ? discoveryDays * 8 : 0;
+    const discoveryDirectCost = Math.round(discoveryHours * (discoveryRate * 0.45));
+    const discoveryPriceTarget = includeDiscovery ? discoveryHours * discoveryRate : 0;
+    const discoveryPriceFloor = Math.round(discoveryPriceTarget * 0.75);
+    const discoveryPriceCeiling = Math.round(discoveryPriceTarget * 1.30);
+
+    // PHASE 1-2: MAIN PROJECT BUILD
+    const devsCount = Number(s.pricingDevsCount) || 1;
+    const devDays = Number(s.pricingDevDays) || 0;
+    const devRateCost = Number(s.pricingDevRateCost) || 950;
+    const devRateSell = Number(s.pricingDevRateSell) || 1900;
+    const devTotalHours = devsCount * devDays * 8;
+    const devDirectCost = devTotalHours * devRateCost;
+    const devBillableLabor = devTotalHours * devRateSell;
+
+    const includeUiUx = !!s.pricingIncludeUiUx;
+    const uiUxDays = Number(s.pricingUiUxDays) || 0;
+    const uiUxRate = Number(s.pricingUiUxRate) || 1200;
+    const uiUxHours = includeUiUx ? uiUxDays * 8 : 0;
+    const uiUxDirectCost = uiUxHours * uiUxRate;
+
+    const includeAiSpecialist = !!s.pricingIncludeAiSpecialist;
+    const aiSpecialistDays = Number(s.pricingAiSpecialistDays) || 0;
+    const aiSpecialistRate = Number(s.pricingAiSpecialistRate) || 1600;
+    const aiSpecialistHours = includeAiSpecialist ? aiSpecialistDays * 8 : 0;
+    const aiSpecialistDirectCost = aiSpecialistHours * aiSpecialistRate;
+
+    const includePmQa = !!s.pricingIncludePmQa;
+    const pmQaDays = Number(s.pricingPmQaDays) || 0;
+    const pmQaRate = Number(s.pricingPmQaRate) || 1100;
+    const pmQaHours = includePmQa ? pmQaDays * 8 : 0;
+    const pmQaDirectCost = pmQaHours * pmQaRate;
+
+    const aiComputeOneOff = Number(s.pricingAiComputeOneOff) || 0;
+    const projectLaborDirectCost = devDirectCost + uiUxDirectCost + aiSpecialistDirectCost + pmQaDirectCost;
+    const projectTotalDirectCost = projectLaborDirectCost + aiComputeOneOff;
+    const projectTotalHours = devTotalHours + uiUxHours + aiSpecialistHours + pmQaHours;
+
+    // Rule of Thirds for Project Implementation
+    const projectThirdsDirect = projectTotalDirectCost;
+    const projectThirdsOverhead = Math.round(projectTotalDirectCost * 1.0);
+    const projectThirdsProfit = Math.round(projectTotalDirectCost * 1.0);
+    const projectPriceTarget = Math.round(projectTotalDirectCost * 3.0);
+    const projectPriceFloor = Math.round(projectTotalDirectCost * 1.45);
+    const projectPriceCeiling = Math.round(projectPriceTarget * 1.30);
+
+    // PHASE 3: MONTHLY RETAINER & SLA
+    const retainerDevHours = Number(s.pricingRetainerDevHours) || 0;
+    const retainerDevRate = Number(s.pricingRetainerDevRate) || 1600;
+    const aiComputeMonthly = Number(s.pricingAiComputeMonthly) || 0;
+    const includeSupport = !!s.pricingIncludeSupport;
+
+    const retainerLaborQuote = retainerDevHours * retainerDevRate;
+    const retainerTarget = Math.round(retainerLaborQuote + (aiComputeMonthly * 1.5) + (includeSupport ? 6500 : 2500));
+    const retainerFloor = Math.round(retainerTarget * 0.75);
+    const retainerCeiling = Math.round(retainerTarget * 1.30);
+
+    // TOTAL CONTRACT VALUE (TCV - 1 Year)
+    const tcvFloor = discoveryPriceFloor + projectPriceFloor + (retainerFloor * 12);
+    const tcvTarget = discoveryPriceTarget + projectPriceTarget + (retainerTarget * 12);
+    const tcvCeiling = discoveryPriceCeiling + projectPriceCeiling + (retainerCeiling * 12);
+
+    // 1-Click Proposal Pitch Generator
+    const pProposalPitchText = `📋 NABÍDKA ŘEŠENÍ & STRUKTURA CENOTVORBY · AERISQ HQ\n\n1. SPECIFIKACE PROJEKTU: ${selectedService.name} (${selectedService.category})\n\n2. FÁZE 0: DISCOVERY & ARCHITEKTURA\n${includeDiscovery ? `- Rozsah: ${discoveryDays} MD (${discoveryHours} hodin konzultací & analýzy)\n- Investice do Discovery: ${discoveryPriceTarget.toLocaleString('cs-CZ')} Kč bez DPH (Rozpětí: ${discoveryPriceFloor.toLocaleString('cs-CZ')} – ${discoveryPriceCeiling.toLocaleString('cs-CZ')} Kč)\n- Výstup: Procesní mapa, technická specifikace a wireframy řešení.` : '- Discovery fáze není vyžadována (přímý přechod do vývoje).'}\n\n3. FÁZE 1–2: PROJEKTOVÁ IMPLEMENTACE (BUILD)\n- Vývojáři: ${devsCount}x (${devDays} MDs / ${devTotalHours} hod)\n${includeUiUx ? `- UI/UX Design: ${uiUxDays} MDs (${uiUxHours} hod)\n` : ''}${includeAiSpecialist ? `- AI / Computer Vision / Prompt specialista: ${aiSpecialistDays} MDs (${aiSpecialistHours} hod)\n` : ''}${includePmQa ? `- QA Tester & Projektový manažer: ${pmQaDays} MDs (${pmQaHours} hod)\n` : ''}- Pracnost vývoje: ${projectTotalHours} hodin celkem\n- AI compute & testovací tokeny: ${aiComputeOneOff.toLocaleString('cs-CZ')} Kč\n- Investice do vývoje (Pravidlo třetin): ${projectPriceTarget.toLocaleString('cs-CZ')} Kč bez DPH\n- Vyjednávací rozptyl vývoje: ${projectPriceFloor.toLocaleString('cs-CZ')} Kč (Floor) – ${projectPriceCeiling.toLocaleString('cs-CZ')} Kč (Ceiling / Express delivery)\n\n4. FÁZE 3: MĚSÍČNÍ PROVOZ, RETAINER & SLA\n- Dedikovaný vývojový čas: ${retainerDevHours} hod/měsíc\n- AI compute & cloud inference: ${aiComputeMonthly.toLocaleString('cs-CZ')} Kč/měsíc\n- Podpora: ${includeSupport ? '24/7 SLA garance a prioritní incident support' : 'Standardní provozní SLA'}\n- Měsíční paušál: ${retainerTarget.toLocaleString('cs-CZ')} Kč/měsíc (Rozpětí: ${retainerFloor.toLocaleString('cs-CZ')} – ${retainerCeiling.toLocaleString('cs-CZ')} Kč/měsíc)\n\n5. CELKOVÁ HODNOTA KONTRAKTU (TCV 1 ROK):\n- Cílová hodnota: ${tcvTarget.toLocaleString('cs-CZ')} Kč bez DPH\n- Rozpětí kontraktu: ${tcvFloor.toLocaleString('cs-CZ')} Kč – ${tcvCeiling.toLocaleString('cs-CZ')} Kč.`;
+
+    // 6. Weekly CEO Dashboard computations
+    const ceoPrioritiesList = (s.ceoPriorities || []).map(p => ({
+      ...p,
+      isDone: !!p.completed,
+      onToggle: () => this.toggleCeoPriority(p.id),
+      onRemove: () => this.removeCeoPriority(p.id)
+    }));
+    const ceoBlockersList = (s.ceoBlockers || []).map(b => ({
+      ...b,
+      onRemove: () => this.removeCeoBlocker(b.id)
+    }));
+    const completedPrioritiesCount = ceoPrioritiesList.filter(p => p.isDone).length;
+    const totalPrioritiesCount = ceoPrioritiesList.length;
+
+    const weeklyCeoReportText = `📋 AERISQ WEEKLY CEO EXECUTIVE SUMMARY\nTýden končící: ${new Date().toLocaleDateString('cs-CZ')}\n\n1. Finanční puls:\n- MRR: ${totalCashInflowMonthly.toLocaleString('cs-CZ')} Kč\n- Runway: ${runwayMonthsText}\n- Aktivních klientů: ${activeClientsList.length}\n\n2. Klíčové priority týdne (${completedPrioritiesCount}/${totalPrioritiesCount} splněno):\n${ceoPrioritiesList.map(p => `${p.isDone ? '✅' : '⏳'} [${p.owner || 'CEO'}] ${p.title} (do ${p.deadline || 'tento týden'})`).join('\n')}\n\n3. Blokátory & Rizika (${ceoBlockersList.length}):\n${ceoBlockersList.length > 0 ? ceoBlockersList.map(b => `⚠️ [${b.project}] ${b.issue} -> Řeší: ${b.owner} (Dopad: ${b.impact})`).join('\n') : '✅ Žádné kritické blokátory'}\n\nGenerováno automaticky z AERISQ HQ.`;
+
     return {
       isLoggedOut: !s.session,
       isLoggedIn: !!s.session,
@@ -4836,6 +6030,155 @@ Vygenerováno z AerisQ Enterprise OS · https://www.aerisq.tech/admin`;
       viewerReadonlyClass: s.myRole === 'viewer' ? 'readonly-mode' : '',
       tabs,
       isDashboardTab: s.activeTab === 'dashboard',
+      isCeoToolsTab: s.activeTab === 'ceo_tools',
+      ceoToolTabs,
+      activeCeoTool,
+      isCashflowTool: activeCeoTool === 'cashflow',
+      isRunwayTool: activeCeoTool === 'runway',
+      isKpiTool: activeCeoTool === 'kpi',
+      isHiringTool: activeCeoTool === 'hiring',
+      isPricingTool: activeCeoTool === 'pricing',
+      isWeeklyTool: activeCeoTool === 'weekly',
+
+      // Cashflow Tracker exports
+      realRetainersMonthlyFormatted: realRetainersMonthly.toLocaleString('cs-CZ') + ' Kč',
+      customIncomesMonthlyFormatted: customIncomesMonthly.toLocaleString('cs-CZ') + ' Kč',
+      totalCashInflowMonthlyFormatted: totalCashInflowMonthly.toLocaleString('cs-CZ') + ' Kč',
+      teamSalariesMonthlyFormatted: teamSalariesMonthly.toLocaleString('cs-CZ') + ' Kč',
+      customExpensesMonthlyFormatted: customExpensesMonthly.toLocaleString('cs-CZ') + ' Kč',
+      totalCashOutflowMonthlyFormatted: totalCashOutflowMonthly.toLocaleString('cs-CZ') + ' Kč',
+      netMonthlyCashflowFormatted: netMonthlyCashflow.toLocaleString('cs-CZ') + ' Kč',
+      netMonthlyCashflowColor: netMonthlyCashflow >= 0 ? '#34d399' : '#ef4444',
+      vatReserveMonthlyFormatted: vatReserveMonthly.toLocaleString('cs-CZ') + ' Kč',
+      taxReserveMonthlyFormatted: taxReserveMonthly.toLocaleString('cs-CZ') + ' Kč',
+      freeCashflowMonthlyFormatted: freeCashflowMonthly.toLocaleString('cs-CZ') + ' Kč',
+      freeCashflowMonthlyColor: freeCashflowMonthly >= 0 ? '#34d399' : '#ef4444',
+      cashflow3mFormatted: (freeCashflowMonthly * 3).toLocaleString('cs-CZ') + ' Kč',
+      cashflow6mFormatted: (freeCashflowMonthly * 6).toLocaleString('cs-CZ') + ' Kč',
+      cashflow12mFormatted: (freeCashflowMonthly * 12).toLocaleString('cs-CZ') + ' Kč',
+      cashflowIncomesList,
+      cashflowExpensesList,
+      addCashflowIncome: this.addCashflowIncome,
+      addCashflowExpense: this.addCashflowExpense,
+
+      // Runway exports
+      runwayCashBalance,
+      runwayCashBalanceFormatted: runwayCashBalance.toLocaleString('cs-CZ') + ' Kč',
+      setRunwayCashBalance: this.setRunwayCashBalance,
+      runwaySimHires: s.runwaySimHires,
+      setRunwaySimHires: this.setRunwaySimHires,
+      runwaySimRetainerDeltaPct: s.runwaySimRetainerDeltaPct,
+      setRunwaySimRetainerDeltaPct: this.setRunwaySimRetainerDeltaPct,
+      runwaySimNewClientsKczk: s.runwaySimNewClientsKczk,
+      setRunwaySimNewClientsKczk: this.setRunwaySimNewClientsKczk,
+      runwaySimMarketingKczk: s.runwaySimMarketingKczk,
+      setRunwaySimMarketingKczk: this.setRunwaySimMarketingKczk,
+      simInflowMonthlyFormatted: simInflowMonthly.toLocaleString('cs-CZ') + ' Kč',
+      simOutflowMonthlyFormatted: simOutflowMonthly.toLocaleString('cs-CZ') + ' Kč',
+      simNetBurnFormatted: simNetBurn.toLocaleString('cs-CZ') + ' Kč',
+      simNetBurnColor: simNetBurn <= 0 ? '#34d399' : '#ef4444',
+      runwayMonthsText,
+      runwayStatusColor,
+      runwayStatusLabel,
+      runwayZeroDate,
+      runwaySafetyBadge,
+
+      // KPI exports
+      ceoMrrFormatted: totalCashInflowMonthly.toLocaleString('cs-CZ') + ' Kč',
+      ceoArrFormatted: (totalCashInflowMonthly * 12).toLocaleString('cs-CZ') + ' Kč',
+      activeClientsCountNum: activeClientsList.length,
+      avgLtvCzkFormatted: avgLtvCzkVal.toLocaleString('cs-CZ') + ' Kč',
+      cacEstFormatted: cacEstVal.toLocaleString('cs-CZ') + ' Kč',
+      ltvCacRatioVal,
+      grossMarginPctVal: periodGrossMarginPct || '72.4%',
+      ceoNetMarginPctVal: ceoNetMarginPct,
+      leadConversionRateVal: leadConversionRate,
+
+      // Hiring exports
+      hiringCandidatesList,
+      addHiringCandidate: this.addHiringCandidate,
+
+      // 3-Phase Pricing & Rule of Thirds exports
+      pricingServicesList,
+      selectedServiceName: selectedService.name,
+      selectedServiceCategory: selectedService.category,
+      pricingIncludeDiscovery: s.pricingIncludeDiscovery,
+      togglePricingDiscovery: this.togglePricingDiscovery,
+      pricingDiscoveryDays: s.pricingDiscoveryDays,
+      setPricingDiscoveryDays: this.setPricingDiscoveryDays,
+      pricingDiscoveryRate: s.pricingDiscoveryRate,
+      setPricingDiscoveryRate: this.setPricingDiscoveryRate,
+      pricingDiscoveryHours: discoveryHours,
+      discoveryPriceFloorFormatted: discoveryPriceFloor.toLocaleString('cs-CZ') + ' Kč',
+      discoveryPriceTargetFormatted: discoveryPriceTarget.toLocaleString('cs-CZ') + ' Kč',
+      discoveryPriceCeilingFormatted: discoveryPriceCeiling.toLocaleString('cs-CZ') + ' Kč',
+
+      pricingDevsCount: s.pricingDevsCount,
+      setPricingDevsCount: this.setPricingDevsCount,
+      pricingDevDays: s.pricingDevDays,
+      setPricingDevDays: this.setPricingDevDays,
+      pricingDevRateCost: s.pricingDevRateCost,
+      setPricingDevRateCost: this.setPricingDevRateCost,
+      pricingDevRateSell: s.pricingDevRateSell,
+      setPricingDevRateSell: this.setPricingDevRateSell,
+      pricingIncludeUiUx: s.pricingIncludeUiUx,
+      togglePricingUiUx: this.togglePricingUiUx,
+      pricingUiUxDays: s.pricingUiUxDays,
+      setPricingUiUxDays: this.setPricingUiUxDays,
+      pricingUiUxRate: s.pricingUiUxRate,
+      setPricingUiUxRate: this.setPricingUiUxRate,
+      pricingIncludeAiSpecialist: s.pricingIncludeAiSpecialist,
+      togglePricingAiSpecialist: this.togglePricingAiSpecialist,
+      pricingAiSpecialistDays: s.pricingAiSpecialistDays,
+      setPricingAiSpecialistDays: this.setPricingAiSpecialistDays,
+      pricingAiSpecialistRate: s.pricingAiSpecialistRate,
+      setPricingAiSpecialistRate: this.setPricingAiSpecialistRate,
+      pricingIncludePmQa: s.pricingIncludePmQa,
+      togglePricingPmQa: this.togglePricingPmQa,
+      pricingPmQaDays: s.pricingPmQaDays,
+      setPricingPmQaDays: this.setPricingPmQaDays,
+      pricingPmQaRate: s.pricingPmQaRate,
+      setPricingPmQaRate: this.setPricingPmQaRate,
+      pricingAiComputeOneOff: s.pricingAiComputeOneOff,
+      setPricingAiComputeOneOff: this.setPricingAiComputeOneOff,
+
+      projectTotalHours,
+      projectThirdsDirectFormatted: projectThirdsDirect.toLocaleString('cs-CZ') + ' Kč',
+      projectThirdsOverheadFormatted: projectThirdsOverhead.toLocaleString('cs-CZ') + ' Kč',
+      projectThirdsProfitFormatted: projectThirdsProfit.toLocaleString('cs-CZ') + ' Kč',
+      projectPriceFloorFormatted: projectPriceFloor.toLocaleString('cs-CZ') + ' Kč',
+      projectPriceTargetFormatted: projectPriceTarget.toLocaleString('cs-CZ') + ' Kč',
+      projectPriceCeilingFormatted: projectPriceCeiling.toLocaleString('cs-CZ') + ' Kč',
+
+      pricingRetainerDevHours: s.pricingRetainerDevHours,
+      setPricingRetainerDevHours: this.setPricingRetainerDevHours,
+      pricingRetainerDevRate: s.pricingRetainerDevRate,
+      setPricingRetainerDevRate: this.setPricingRetainerDevRate,
+      pricingAiComputeMonthly: s.pricingAiComputeMonthly,
+      setPricingAiComputeMonthly: this.setPricingAiComputeMonthly,
+      pricingIncludeSupport: s.pricingIncludeSupport,
+      togglePricingSupport: this.togglePricingSupport,
+      retainerFloorFormatted: retainerFloor.toLocaleString('cs-CZ') + ' Kč',
+      retainerTargetFormatted: retainerTarget.toLocaleString('cs-CZ') + ' Kč',
+      retainerCeilingFormatted: retainerCeiling.toLocaleString('cs-CZ') + ' Kč',
+
+      tcvFloorFormatted: tcvFloor.toLocaleString('cs-CZ') + ' Kč',
+      tcvTargetFormatted: tcvTarget.toLocaleString('cs-CZ') + ' Kč',
+      tcvCeilingFormatted: tcvCeiling.toLocaleString('cs-CZ') + ' Kč',
+
+      addPricingService: this.addPricingService,
+      pricingProposalPitchText: pProposalPitchText,
+      onCopyProposalPitchText: () => this.copyDigestToClipboard(pProposalPitchText),
+
+      // Weekly CEO Desk exports
+      ceoPrioritiesList,
+      ceoBlockersList,
+      completedPrioritiesCount,
+      totalPrioritiesCount,
+      addCeoPriority: this.addCeoPriority,
+      addCeoBlocker: this.addCeoBlocker,
+      weeklyCeoReportText,
+      onCopyWeeklyCeoReport: () => this.copyDigestToClipboard(weeklyCeoReportText),
       hasToastMessage: !!s.toastMessage, toastMessage: s.toastMessage,
       isCommandBarOpen: s.isCommandBarOpen, commandBarQuery: s.commandBarQuery,
       setCommandBarQuery: this.setCommandBarQuery, toggleCommandBar: this.toggleCommandBar, closeCommandBar: this.closeCommandBar,
@@ -5023,7 +6366,7 @@ Vygenerováno z AerisQ Enterprise OS · https://www.aerisq.tech/admin`;
       hasNoDemoLeads: (s.demoLeads || []).length === 0,
       demoLeads: (s.demoLeads || []).map(dl => ({
         ...dl,
-        companyOrName: dl.company || dl.name || 'Neznámý e-shop',
+        companyOrName: dl.company || dl.name || 'Neznámá poptávka / firma',
         hasPlatform: !!dl.ecom_platform,
         hasName: !!(dl.name && dl.name !== dl.company),
         hasEmail: !!dl.email,

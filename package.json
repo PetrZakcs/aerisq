@@ -4,8 +4,8 @@
   "description": "AerisQ — AI Integration & Startup MVP Engineering Studio",
   "main": "index.html",
   "scripts": {
-    "dev": "npx -y serve . -p 3000",
-    "serve": "npx -y serve ."
+    "dev": "npx -y serve -s . -p 3000",
+    "serve": "npx -y serve -s ."
   },
   "keywords": [
     "aerisq",

@@ -1145,29 +1145,146 @@ body{animation:pageFadeIn .35s ease both}
 </sc-if>
 
 <sc-if value="{{ isBlog }}" hint-placeholder-val="{{ false }}">
-<section style="max-width:1280px;margin:0 auto;padding:clamp(56px,8vw,96px) clamp(20px,4vw,48px) clamp(32px,5vw,56px)">
-  <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:{{ accentColor }};letter-spacing:.06em;margin-bottom:16px">{{ t.blogEyebrow }}</div>
-  <h1 style="font-size:clamp(32px,4.4vw,52px);font-weight:800;line-height:1.08;letter-spacing:-.02em;margin:0 0 20px;max-width:800px">{{ t.blogTitle }}</h1>
-  <p style="color:#a1a1aa;font-size:16px;line-height:1.6;max-width:600px;margin:0">{{ t.blogSub }}</p>
-</section>
-<section style="max-width:1280px;margin:0 auto;padding:16px clamp(20px,4vw,48px) 80px">
-  <sc-if value="{{ hasBlogPosts }}" hint-placeholder-val="{{ false }}">
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:24px">
-      <sc-for list="{{ liveBlogPosts }}" as="post" hint-placeholder-count="2">
-        <div style="border:1px solid rgba(255,255,255,.1);border-radius:6px;background:#0a0a0a;padding:32px">
-          <h2 style="font-size:20px;font-weight:700;margin:0 0 10px">{{ post.title }}</h2>
-          <p style="color:#a1a1aa;font-size:14px;line-height:1.6;margin:0 0 16px">{{ post.excerpt }}</p>
-          <div style="font-size:13px;color:#d4d4d8;line-height:1.6">{{ post.content }}</div>
+
+  <!-- 1. DETAIL / READER VIEW -->
+  <sc-if value="{{ isBlogDetail }}" hint-placeholder-val="{{ false }}">
+    <article style="max-width:880px;margin:0 auto;padding:clamp(48px,7vw,80px) clamp(20px,4vw,48px) 80px">
+      <!-- Back nav & actions -->
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:32px;flex-wrap:wrap">
+        <a onClick="{{ closeBlogPost }}" style="display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:12px;color:#a1a1aa;cursor:pointer;text-decoration:none" style-hover="color:{{ accentColor }}">
+          {{ t.blogBackBtn }}
+        </a>
+        <div style="display:flex;align-items:center;gap:12px">
+          <button onClick="{{ copyArticleLink }}" style="display:inline-flex;align-items:center;gap:6px;background:#111;border:1px solid rgba(255,255,255,.14);color:#d4d4d8;border-radius:4px;padding:6px 12px;font-size:11.5px;font-family:'JetBrains Mono',monospace;cursor:pointer">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            <sc-if value="{{ blogCopied }}" hint-placeholder-val="{{ false }}"><span>{{ t.blogCopiedMsg }}</span></sc-if>
+            <sc-if value="{{ blogNotCopied }}" hint-placeholder-val="{{ true }}"><span>{{ t.blogShareBtn }}</span></sc-if>
+          </button>
         </div>
-      </sc-for>
-    </div>
+      </div>
+
+      <!-- Header -->
+      <div style="margin-bottom:36px;border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:32px">
+        <div style="display:inline-flex;align-items:center;gap:8px;padding:4px 10px;border-radius:4px;background:rgba(52,211,153,.08);border:1px solid {{ accentColor }}44;color:{{ accentColor }};font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:18px">
+          {{ activeBlogPost.categoryLabel }}
+        </div>
+        <h1 style="font-family:'Unbounded',sans-serif;font-size:clamp(26px,3.8vw,42px);font-weight:800;line-height:1.15;letter-spacing:-.02em;margin:0 0 20px;color:#fafafa">{{ activeBlogPost.title }}</h1>
+        
+        <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-family:'JetBrains Mono',monospace;font-size:12px;color:#71717a">
+          <span style="color:#e4e4e7;font-weight:600">{{ activeBlogPost.author }} · {{ t.blogAuthorRole }}</span>
+          <span>•</span>
+          <span>{{ activeBlogPost.date }}</span>
+          <span>•</span>
+          <span style="color:{{ accentColor }}">{{ activeBlogPost.readTime }} {{ t.blogReadTime }}</span>
+        </div>
+      </div>
+
+      <!-- Excerpt callout -->
+      <div style="background:#0c0d0e;border-left:3px solid {{ accentColor }};padding:18px 22px;border-radius:0 6px 6px 0;margin-bottom:36px;color:#d4d4d8;font-size:15.5px;line-height:1.7;font-style:italic">
+        {{ activeBlogPost.excerpt }}
+      </div>
+
+      <!-- Article content body -->
+      <div style="font-family:'Manrope',sans-serif;font-size:15px;line-height:1.8;color:#e4e4e7;display:flex;flex-direction:column;gap:24px">
+        <sc-for list="{{ activeBlogPost.sections }}" as="sec" hint-placeholder-count="4">
+          <div style="margin-top:12px">
+            <h2 style="font-family:'Unbounded',sans-serif;font-size:20px;font-weight:700;color:#fafafa;margin:0 0 12px;letter-spacing:-.01em;line-height:1.3">{{ sec.title }}</h2>
+            <p style="margin:0 0 14px;color:#d4d4d8">{{ sec.body }}</p>
+            <sc-if value="{{ sec.hasList }}" hint-placeholder-val="{{ false }}">
+              <ul style="margin:0 0 14px;padding-left:20px;display:flex;flex-direction:column;gap:8px;color:#a1a1aa">
+                <sc-for list="{{ sec.items }}" as="it" hint-placeholder-count="3">
+                  <li style="line-height:1.6"><b style="color:#fafafa">{{ it.title }}:</b> {{ it.desc }}</li>
+                </sc-for>
+              </ul>
+            </sc-if>
+            <sc-if value="{{ sec.hasCallout }}" hint-placeholder-val="{{ false }}">
+              <div style="border:1px solid rgba(255,255,255,.1);background:#09090b;padding:16px 20px;border-radius:6px;margin:16px 0;font-family:'JetBrains Mono',monospace;font-size:12.5px;color:{{ accentColor }};line-height:1.6">
+                {{ sec.callout }}
+              </div>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+
+      <!-- In-article High-Converting CTA Box -->
+      <div style="margin:48px 0;border:1px solid {{ accentColor }}55;border-radius:8px;background:linear-gradient(145deg,#0a1410,#050505);padding:32px;display:flex;flex-direction:column;gap:16px;position:relative;overflow:hidden">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.05em;color:{{ accentColor }};text-transform:uppercase">// PRAKTICKÁ IMPLEMENTACE V PROVOZU</div>
+        <h3 style="font-family:'Unbounded',sans-serif;font-size:clamp(18px,2.4vw,22px);font-weight:700;margin:0;color:#fafafa;line-height:1.25">{{ t.blogCtaBannerTitle }}</h3>
+        <p style="color:#a1a1aa;font-size:14px;line-height:1.6;margin:0;max-width:680px">{{ t.blogCtaBannerSub }}</p>
+        <div>
+          <button onClick="{{ goAuditFromBlog }}" style="display:inline-flex;align-items:center;gap:8px;padding:13px 24px;background:{{ accentColor }};color:#04140d;border:none;border-radius:4px;font-weight:700;font-size:13.5px;cursor:pointer;font-family:'Geist',sans-serif;transition:transform .2s">
+            {{ t.blogCtaBannerBtn }}
+          </button>
+        </div>
+      </div>
+
+      <!-- Related articles -->
+      <div style="border-top:1px solid rgba(255,255,255,.08);padding-top:36px;margin-top:40px">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:{{ accentColor }};letter-spacing:.05em;text-transform:uppercase;margin-bottom:20px">// {{ t.blogRelatedTitle }}</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:16px">
+          <sc-for list="{{ relatedBlogPosts }}" as="rel" hint-placeholder-count="3">
+            <div class="interactive-card" onClick="{{ rel.onClick }}" style="cursor:pointer;border:1px solid rgba(255,255,255,.08);border-radius:6px;background:#0a0a0b;padding:20px;display:flex;flex-direction:column;gap:10px">
+              <span style="font-family:'JetBrains Mono',monospace;font-size:10.5px;color:{{ accentColor }}">{{ rel.categoryLabel }}</span>
+              <h4 style="font-size:15px;font-weight:700;margin:0;color:#fafafa;line-height:1.3">{{ rel.title }}</h4>
+              <p style="font-size:12.5px;color:#71717a;margin:0;line-height:1.5;flex:1">{{ rel.excerptShort }}</p>
+              <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#a1a1aa">{{ rel.readTime }} {{ t.blogReadTime }} →</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </article>
   </sc-if>
-  <sc-if value="{{ noBlogPosts }}" hint-placeholder-val="{{ true }}">
-    <div style="border:1px solid rgba(255,255,255,.1);border-radius:6px;background:#0a0a0a;padding:60px 32px;text-align:center">
-      <span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#71717a">{{ t.blogEmpty }}</span>
-    </div>
+
+  <!-- 2. BLOG LIST / DIRECTORY VIEW -->
+  <sc-if value="{{ isBlogList }}" hint-placeholder-val="{{ true }}">
+    <section style="max-width:1200px;margin:0 auto;padding:clamp(56px,8vw,96px) clamp(20px,4vw,48px) clamp(28px,4vw,40px)">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:{{ accentColor }};letter-spacing:.06em;margin-bottom:16px">{{ t.blogEyebrow }}</div>
+      <h1 style="font-family:'Unbounded',sans-serif;font-size:clamp(30px,4.2vw,48px);font-weight:800;line-height:1.1;letter-spacing:-.025em;margin:0 0 20px;max-width:800px">{{ t.blogTitle }}</h1>
+      <p style="color:#a1a1aa;font-size:15.5px;line-height:1.7;max-width:680px;margin:0 0 32px">{{ t.blogSub }}</p>
+
+      <!-- Category Filter Tabs -->
+      <div style="display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:16px;margin-bottom:36px">
+        <sc-for list="{{ blogCategoryTabs }}" as="tab" hint-placeholder-count="5">
+          <button onClick="{{ tab.onClick }}" style="{{ tab.style }}">{{ tab.label }} <span style="opacity:.6;font-size:10px">({{ tab.count }})</span></button>
+        </sc-for>
+      </div>
+
+      <!-- Featured Story Card (if on all or top match) -->
+      <sc-if value="{{ hasFeaturedPost }}" hint-placeholder-val="{{ true }}">
+        <div class="interactive-card" onClick="{{ featuredPost.onClick }}" style="cursor:pointer;border:1px solid rgba(255,255,255,.12);border-radius:10px;background:linear-gradient(150deg,#121316,#08090a);padding:clamp(24px,4vw,40px);margin-bottom:36px;display:flex;flex-direction:column;gap:18px;position:relative;overflow:hidden">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+            <span style="font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:4px;background:rgba(52,211,153,.12);border:1px solid {{ accentColor }}55;color:{{ accentColor }}">{{ featuredPost.categoryLabel }}</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#71717a">{{ featuredPost.date }} · {{ featuredPost.readTime }} {{ t.blogReadTime }}</span>
+          </div>
+          <h2 style="font-family:'Unbounded',sans-serif;font-size:clamp(20px,2.8vw,30px);font-weight:700;line-height:1.2;letter-spacing:-.015em;margin:0;color:#fafafa">{{ featuredPost.title }}</h2>
+          <p style="color:#a1a1aa;font-size:14.5px;line-height:1.7;margin:0;max-width:760px">{{ featuredPost.excerpt }}</p>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:8px">
+            <span style="font-size:13px;color:#e4e4e7;font-weight:600">{{ featuredPost.author }} · {{ t.blogAuthorRole }}</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:{{ accentColor }};font-weight:700">Číst celý článek →</span>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- Standard Grid of Articles -->
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:24px">
+        <sc-for list="{{ gridBlogPosts }}" as="post" hint-placeholder-count="4">
+          <div class="interactive-card" onClick="{{ post.onClick }}" style="cursor:pointer;border:1px solid rgba(255,255,255,.08);border-radius:8px;background:#0a0a0b;padding:28px;display:flex;flex-direction:column;gap:14px">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+              <span style="font-family:'JetBrains Mono',monospace;font-size:10.5px;color:{{ accentColor }}">{{ post.categoryLabel }}</span>
+              <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a">{{ post.readTime }} {{ t.blogReadTime }}</span>
+            </div>
+            <h3 style="font-family:'Unbounded',sans-serif;font-size:18px;font-weight:700;line-height:1.3;margin:0;color:#fafafa">{{ post.title }}</h3>
+            <p style="color:#a1a1aa;font-size:13.5px;line-height:1.65;margin:0;flex:1">{{ post.excerpt }}</p>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding-top:12px;border-top:1px solid rgba(255,255,255,.06)">
+              <span style="font-size:12px;color:#71717a">{{ post.date }}</span>
+              <span style="font-family:'JetBrains Mono',monospace;font-size:11.5px;color:{{ accentColor }};font-weight:700">Číst →</span>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </section>
   </sc-if>
-</section>
+
 </sc-if>
 
 <sc-if value="{{ isCaseStudies }}" hint-placeholder-val="{{ false }}">
@@ -1206,42 +1323,16 @@ body{animation:pageFadeIn .35s ease both}
 
 <sc-if value="{{ isPrivacy }}" hint-placeholder-val="{{ false }}">
 <section style="max-width:760px;margin:0 auto;padding:clamp(48px,7vw,80px) clamp(20px,4vw,48px) clamp(64px,8vw,96px)">
-  <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:{{ accentColor }};letter-spacing:.06em;margin-bottom:16px">// LEGAL</div>
-  <h1 style="font-size:clamp(28px,3.6vw,40px);font-weight:800;letter-spacing:-.02em;margin:0 0 8px">Privacy Policy</h1>
-  <p style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#71717a;margin:0 0 40px">Last updated: 15 September 2026.</p>
+  <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:{{ accentColor }};letter-spacing:.06em;margin-bottom:16px">{{ privacyPage.eyebrow }}</div>
+  <h1 style="font-size:clamp(28px,3.6vw,40px);font-weight:800;letter-spacing:-.02em;margin:0 0 8px">{{ privacyPage.title }}</h1>
+  <p style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#71717a;margin:0 0 40px">{{ privacyPage.lastUpdated }}</p>
   <div style="display:flex;flex-direction:column;gap:32px;color:#a1a1aa;font-size:15px;line-height:1.7">
-    <div>
-      <h2 style="color:#fafafa;font-size:18px;margin:0 0 10px">1. Who we are</h2>
-      <p style="margin:0">AerisQ ("we", "us") is an engineering studio based in Prague, Czech Republic, building AI integrations and software for startups and enterprises across the EU and UK. This policy explains what personal data we collect through this site and how we use it, in line with the EU General Data Protection Regulation (GDPR).</p>
-    </div>
-    <div>
-      <h2 style="color:#fafafa;font-size:18px;margin:0 0 10px">2. What we collect</h2>
-      <p style="margin:0">Through the infrastructure audit form and newsletter signup, we collect: your name, business email address, self-reported infrastructure focus and budget range, and any message content you submit. We do not knowingly collect data from anyone under 16.</p>
-    </div>
-    <div>
-      <h2 style="color:#fafafa;font-size:18px;margin:0 0 10px">3. Why we collect it (legal basis)</h2>
-      <p style="margin:0">We process this data based on your consent (submitting the form) and our legitimate interest in responding to business inquiries. We use it to reply to your audit request, send the newsletter if you opted in, and improve our services.</p>
-    </div>
-    <div>
-      <h2 style="color:#fafafa;font-size:18px;margin:0 0 10px">4. Where it's stored</h2>
-      <p style="margin:0">Form submissions, newsletter emails, and client-portal data are stored in Supabase (database, authentication, file storage). Transactional emails (magic links, notifications) are sent via Resend. Clients working with us may also have data processed by Fakturoid (invoicing), Trello (project boards), and Google (project reports via Google Docs) where those integrations are used for their engagement. This list reflects our actual subprocessors as of the last update above — please review it against your current setup and consult counsel before publishing.</p>
-    </div>
-    <div>
-      <h2 style="color:#fafafa;font-size:18px;margin:0 0 10px">5. How long we keep it</h2>
-      <p style="margin:0">We retain audit and contact data for 24 months after your last contact with us, unless a longer period is required by law or you ask us to delete it sooner.</p>
-    </div>
-    <div>
-      <h2 style="color:#fafafa;font-size:18px;margin:0 0 10px">6. Cookies</h2>
-      <p style="margin:0">This site uses Vercel Web Analytics, a privacy-focused analytics service that does not use cookies or collect personal identifiers to track you across websites. Because no non-essential cookies are set, no cookie consent banner is required here. If that changes, we'll update this section and add a consent mechanism accordingly.</p>
-    </div>
-    <div>
-      <h2 style="color:#fafafa;font-size:18px;margin:0 0 10px">7. Your rights</h2>
-      <p style="margin:0">Under GDPR you have the right to access, correct, delete, or export your data, and to withdraw consent at any time. To exercise these rights, contact us at <a href="mailto:petr@aerisq.tech" style="color:{{ accentColor }}">petr@aerisq.tech</a>.</p>
-    </div>
-    <div>
-      <h2 style="color:#fafafa;font-size:18px;margin:0 0 10px">8. Contact</h2>
-      <p style="margin:0">Questions about this policy: <a href="mailto:petr@aerisq.tech" style="color:{{ accentColor }}">petr@aerisq.tech</a></p>
-    </div>
+    <sc-for list="{{ privacyPage.sections }}" as="sec" hint-placeholder-count="8">
+      <div>
+        <h2 style="color:#fafafa;font-size:18px;margin:0 0 10px">{{ sec.title }}</h2>
+        <p style="margin:0">{{ sec.body }}</p>
+      </div>
+    </sc-for>
   </div>
 </section>
 </sc-if>
@@ -2535,74 +2626,6 @@ body{animation:pageFadeIn .35s ease both}
   </div>
 </section>
 
-<!-- E-Commerce Quick Audit & Calendly Intake Modal -->
-<sc-if value="{{ ecomModalOpen }}" hint-placeholder-val="{{ false }}">
-  <div style="position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.85);backdrop-filter:blur(14px);padding:20px;box-sizing:border-box" onClick="{{ closeEcomAuditModal }}">
-    <div style="position:relative;width:100%;max-width:560px;background:#090d14;border:1px solid rgba(52,211,153,.35);border-radius:14px;padding:32px 36px;box-shadow:0 30px 80px rgba(0,0,0,.9), 0 0 50px rgba(52,211,153,.15);box-sizing:border-box" onClick="{{ ecomModalStopProp }}">
-      <button type="button" onClick="{{ closeEcomAuditModal }}" style="position:absolute;top:16px;right:18px;background:none;border:none;color:#71717a;font-size:20px;cursor:pointer;padding:4px;line-height:1">✕</button>
-
-      <sc-if value="{{ ecomSubmitted }}" hint-placeholder-val="{{ false }}">
-        <div style="text-align:center">
-          <div style="width:48px;height:48px;border-radius:50%;background:rgba(52,211,153,.15);border:1px solid #34d399;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;color:#34d399;font-size:22px">✓</div>
-          <h3 style="font-family:'Unbounded',sans-serif;font-size:20px;font-weight:800;color:#fff;margin:0 0 8px;letter-spacing:-.02em">{{ ecomModalSuccessTitle }}</h3>
-          <p style="font-size:13.5px;color:#a1a1aa;margin:0 0 20px;line-height:1.5">{{ ecomPage.modal.successSub }}</p>
-          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:{{ accentColor }};margin-bottom:12px;letter-spacing:.05em">{{ ecomPage.modal.successSlot }}</div>
-          <div class="calendly-inline-widget" data-url="{{ ecomCalendlyEmbedUrl }}" style="min-width:280px;height:540px;border-radius:8px;overflow:hidden"></div>
-        </div>
-      </sc-if>
-
-      <sc-if value="{{ ecomShowIntake }}" hint-placeholder-val="{{ true }}">
-        <div>
-          <div style="display:inline-flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;color:{{ accentColor }};background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.3);padding:3px 8px;border-radius:4px;margin-bottom:14px">
-            <span>●</span> {{ ecomPage.modal.badge }}
-          </div>
-          <h3 style="font-family:'Unbounded',sans-serif;font-size:clamp(18px,2.2vw,22px);font-weight:800;color:#fff;margin:0 0 8px;letter-spacing:-.02em">{{ ecomPage.modal.title }}</h3>
-          <p style="font-size:13.5px;color:#a1a1aa;margin:0 0 24px;line-height:1.5">{{ ecomPage.modal.desc }}</p>
-
-          <div style="display:flex;flex-direction:column;gap:16px;margin-bottom:24px">
-            <div>
-              <label style="display:block;font-family:'JetBrains Mono',monospace;font-size:11px;color:#d4d4d8;margin-bottom:6px">{{ ecomPage.modal.storeNameLabel }}</label>
-              <input type="text" placeholder="{{ ecomPage.modal.storeNamePlaceholder }}" value="{{ ecomStoreName }}" onChange="{{ setEcomStoreName }}" style="width:100%;box-sizing:border-box;padding:12px 14px;background:#03060a;border:1px solid rgba(255,255,255,.16);border-radius:6px;color:#fff;font-size:14px;font-family:'Geist',sans-serif;outline:none" />
-            </div>
-
-            <div>
-              <label style="display:block;font-family:'JetBrains Mono',monospace;font-size:11px;color:#d4d4d8;margin-bottom:8px">{{ ecomPage.modal.platformLabel }}</label>
-              <div style="display:flex;gap:8px;flex-wrap:wrap">
-                <sc-for list="{{ ecomPlatformChips }}" as="chip" hint-placeholder-count="4">
-                  <button type="button" onClick="{{ chip.onClick }}" style="{{ chip.style }}">
-                    {{ chip.label }}
-                  </button>
-                </sc-for>
-              </div>
-            </div>
-
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
-              <div>
-                <label style="display:block;font-family:'JetBrains Mono',monospace;font-size:11px;color:#d4d4d8;margin-bottom:6px">{{ ecomPage.modal.emailLabel }}</label>
-                <input type="email" placeholder="{{ ecomPage.modal.emailPlaceholder }}" value="{{ ecomEmail }}" onChange="{{ setEcomEmail }}" style="width:100%;box-sizing:border-box;padding:12px 14px;background:#03060a;border:1px solid rgba(255,255,255,.16);border-radius:6px;color:#fff;font-size:14px;font-family:'Geist',sans-serif;outline:none" />
-              </div>
-              <div>
-                <label style="display:block;font-family:'JetBrains Mono',monospace;font-size:11px;color:#d4d4d8;margin-bottom:6px">{{ ecomPage.modal.nameLabel }}</label>
-                <input type="text" placeholder="{{ ecomPage.modal.namePlaceholder }}" value="{{ ecomName }}" onChange="{{ setEcomName }}" style="width:100%;box-sizing:border-box;padding:12px 14px;background:#03060a;border:1px solid rgba(255,255,255,.16);border-radius:6px;color:#fff;font-size:14px;font-family:'Geist',sans-serif;outline:none" />
-              </div>
-            </div>
-            
-            <input type="text" tabindex="-1" autocomplete="off" aria-hidden="true" value="{{ ecomHp }}" onChange="{{ setEcomHp }}" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" />
-          </div>
-
-          <button type="button" onClick="{{ handleEcomAuditSubmit }}" disabled="{{ ecomSubmitDisabled }}" style="{{ ecomSubmitBtnStyle }}">
-            {{ ecomSubmitBtnText }}
-          </button>
-          
-          <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#71717a;text-align:center;margin-top:12px">
-            {{ ecomPage.modal.disclaimer }}
-          </div>
-        </div>
-      </sc-if>
-    </div>
-  </div>
-</sc-if>
-
 <div class="pg-wrap">
   <!-- E-com capabilities: flexible tailored section replacing fixed 3 pillars -->
   <section class="pg-section">
@@ -2711,15 +2734,23 @@ body{animation:pageFadeIn .35s ease both}
 </sc-if>
 
 <sc-if value="{{ isObory }}" hint-placeholder-val="{{ false }}">
-<section style="max-width:1100px;margin:0 auto;padding:clamp(56px,8vw,96px) clamp(20px,4vw,48px) clamp(64px,8vw,96px)">
+<section style="max-width:1160px;margin:0 auto;padding:clamp(56px,8vw,96px) clamp(20px,4vw,48px) clamp(64px,8vw,96px)">
   <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:{{ accentColor }};letter-spacing:.06em;margin-bottom:16px">// {{ t.navSectors }}</div>
-  <h1 style="font-family:'Unbounded',sans-serif;font-size:clamp(28px,4vw,44px);font-weight:800;letter-spacing:-.02em;margin:0 0 40px;line-height:1.1">{{ t.navSectors }}</h1>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:20px">
+  <h1 style="font-family:'Unbounded',sans-serif;font-size:clamp(28px,4vw,44px);font-weight:800;letter-spacing:-.02em;margin:0 0 16px;line-height:1.1">{{ t.navSectors }}</h1>
+  <p style="color:#a1a1aa;font-size:15px;line-height:1.7;max-width:640px;margin:0 0 40px">{{ t.oboryIntroSub }}</p>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:24px">
     <sc-for list="{{ oboryCards }}" as="card" hint-placeholder-count="5">
-      <div class="interactive-card" onClick="{{ card.onClick }}" style="cursor:pointer;padding:28px;border:1px solid rgba(255,255,255,.08);border-radius:8px;background:#0a0a0b;display:flex;flex-direction:column;gap:12px;min-height:160px">
-        <h2 style="font-family:'Unbounded',sans-serif;font-size:18px;font-weight:700;margin:0">{{ card.title }}</h2>
-        <p style="color:#a1a1aa;font-size:14px;line-height:1.6;margin:0;font-family:'Geist',sans-serif;flex:1">{{ card.text }}</p>
-        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:{{ accentColor }};font-weight:700">→</span>
+      <div class="interactive-card" onClick="{{ card.onClick }}" style="cursor:pointer;padding:32px;border:1px solid rgba(255,255,255,.08);border-radius:10px;background:#0a0a0b;display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.05em;color:{{ accentColor }};text-transform:uppercase;padding:3px 8px;border-radius:4px;background:rgba(52,211,153,.08);border:1px solid {{ accentColor }}33">{{ card.badge }}</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:{{ accentColor }};font-weight:700">→</span>
+        </div>
+        <h2 style="font-family:'Unbounded',sans-serif;font-size:20px;font-weight:700;margin:0;color:#fafafa">{{ card.title }}</h2>
+        <p style="color:#a1a1aa;font-size:14px;line-height:1.65;margin:0;font-family:'Geist',sans-serif;flex:1">{{ card.text }}</p>
+        <div style="padding-top:14px;border-top:1px solid rgba(255,255,255,.06);font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a">
+          {{ card.systems }}
+        </div>
       </div>
     </sc-for>
   </div>
@@ -2727,17 +2758,45 @@ body{animation:pageFadeIn .35s ease both}
 </sc-if>
 
 <sc-if value="{{ isNabidka }}" hint-placeholder-val="{{ false }}">
-<section style="max-width:1100px;margin:0 auto;padding:clamp(56px,8vw,96px) clamp(20px,4vw,48px) clamp(64px,8vw,96px)">
+<section style="max-width:1160px;margin:0 auto;padding:clamp(56px,8vw,96px) clamp(20px,4vw,48px) clamp(64px,8vw,96px)">
   <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:{{ accentColor }};letter-spacing:.06em;margin-bottom:16px">// {{ t.navOffering }}</div>
-  <h1 style="font-family:'Unbounded',sans-serif;font-size:clamp(28px,4vw,44px);font-weight:800;letter-spacing:-.02em;margin:0 0 40px;line-height:1.1">{{ t.navOffering }}</h1>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:20px">
-    <sc-for list="{{ nabidkaCards }}" as="card" hint-placeholder-count="3">
-      <div class="interactive-card" onClick="{{ card.onClick }}" style="cursor:pointer;padding:28px;border:1px solid rgba(255,255,255,.08);border-radius:8px;background:#0a0a0b;display:flex;flex-direction:column;gap:12px;min-height:200px">
-        <h2 style="font-family:'Unbounded',sans-serif;font-size:18px;font-weight:700;margin:0">{{ card.title }}</h2>
-        <p style="color:#a1a1aa;font-size:14px;line-height:1.6;margin:0;font-family:'Geist',sans-serif;flex:1">{{ card.text }}</p>
-        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:{{ accentColor }};font-weight:700">→</span>
+  <h1 style="font-family:'Unbounded',sans-serif;font-size:clamp(28px,4vw,44px);font-weight:800;letter-spacing:-.02em;margin:0 0 16px;line-height:1.1">{{ t.navOffering }}</h1>
+  <p style="color:#a1a1aa;font-size:15px;line-height:1.7;max-width:640px;margin:0 0 40px">{{ t.nabidkaIntroSub }}</p>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:24px;margin-bottom:56px">
+    <sc-for list="{{ nabidkaCards }}" as="card" hint-placeholder-count="4">
+      <div class="interactive-card" onClick="{{ card.onClick }}" style="cursor:pointer;padding:32px;border:1px solid rgba(255,255,255,.08);border-radius:10px;background:#0a0a0b;display:flex;flex-direction:column;gap:14px">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.05em;color:{{ accentColor }};text-transform:uppercase;padding:3px 8px;border-radius:4px;background:rgba(52,211,153,.08);border:1px solid {{ accentColor }}33">{{ card.badge }}</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:{{ accentColor }};font-weight:700">→</span>
+        </div>
+        <h2 style="font-family:'Unbounded',sans-serif;font-size:20px;font-weight:700;margin:0;color:#fafafa">{{ card.title }}</h2>
+        <p style="color:#a1a1aa;font-size:14px;line-height:1.65;margin:0;font-family:'Geist',sans-serif;flex:1">{{ card.text }}</p>
+        <div style="padding-top:14px;border-top:1px solid rgba(255,255,255,.06);font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a">
+          {{ card.deliverable }}
+        </div>
       </div>
     </sc-for>
+  </div>
+
+  <!-- 5-Fázový proces zavedení do provozu -->
+  <div style="border-top:1px solid rgba(255,255,255,.08);padding-top:48px">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:{{ accentColor }};letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px">// PROCES IMPLEMENTACE V ŽIVÉM PROVOZU</div>
+    <h2 style="font-family:'Unbounded',sans-serif;font-size:clamp(22px,3vw,32px);font-weight:800;margin:0 0 14px;color:#fafafa">{{ t.nabidkaProcessTitle }}</h2>
+    <p style="color:#a1a1aa;font-size:14.5px;line-height:1.7;max-width:680px;margin:0 0 36px">{{ t.nabidkaProcessSub }}</p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:16px">
+      <sc-for list="{{ nabidkaPhases }}" as="ph" hint-placeholder-count="5">
+        <div style="border:1px solid rgba(255,255,255,.08);border-radius:8px;background:#09090b;padding:22px;display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:{{ accentColor }};font-weight:700">{{ ph.num }}</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#71717a">{{ ph.time }}</span>
+          </div>
+          <h3 style="font-size:15px;font-weight:700;margin:0;color:#fafafa;line-height:1.3">{{ ph.title }}</h3>
+          <p style="font-size:12.5px;color:#a1a1aa;line-height:1.6;margin:0;flex:1">{{ ph.desc }}</p>
+        </div>
+      </sc-for>
+    </div>
   </div>
 </section>
 </sc-if>
@@ -3212,38 +3271,16 @@ body{animation:pageFadeIn .35s ease both}
 
 <sc-if value="{{ isTerms }}" hint-placeholder-val="{{ false }}">
 <section style="max-width:760px;margin:0 auto;padding:clamp(48px,7vw,80px) clamp(20px,4vw,48px) clamp(64px,8vw,96px)">
-  <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:{{ accentColor }};letter-spacing:.06em;margin-bottom:16px">// LEGAL</div>
-  <h1 style="font-size:clamp(28px,3.6vw,40px);font-weight:800;letter-spacing:-.02em;margin:0 0 8px">Terms of Service</h1>
-  <p style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#71717a;margin:0 0 40px">Last updated: 15 September 2026.</p>
+  <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:{{ accentColor }};letter-spacing:.06em;margin-bottom:16px">{{ termsPage.eyebrow }}</div>
+  <h1 style="font-size:clamp(28px,3.6vw,40px);font-weight:800;letter-spacing:-.02em;margin:0 0 8px">{{ termsPage.title }}</h1>
+  <p style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#71717a;margin:0 0 40px">{{ termsPage.lastUpdated }}</p>
   <div style="display:flex;flex-direction:column;gap:32px;color:#a1a1aa;font-size:15px;line-height:1.7">
-    <div>
-      <h2 style="color:#fafafa;font-size:18px;margin:0 0 10px">1. Acceptance of terms</h2>
-      <p style="margin:0">By using this site or engaging AerisQ for services, you agree to these terms. AerisQ is an engineering studio based in Prague, Czech Republic; full legal entity details (registration number, registered address) will be added here once incorporation completes. If you do not agree, please do not use the site or engage our services.</p>
-    </div>
-    <div>
-      <h2 style="color:#fafafa;font-size:18px;margin:0 0 10px">2. Services</h2>
-      <p style="margin:0">AerisQ provides software engineering, AI integration, and infrastructure consulting services. The scope, timeline, and price of any engagement are defined in a separate signed agreement or statement of work — this website does not itself constitute a service contract.</p>
-    </div>
-    <div>
-      <h2 style="color:#fafafa;font-size:18px;margin:0 0 10px">3. Discovery phase fee</h2>
-      <p style="margin:0">Where a paid discovery/audit phase is offered, its fee, scope, and refund/credit conditions are set out in the corresponding proposal. Any statement on this site (e.g. "fee credited back upon sign-off") is indicative and confirmed in writing per engagement.</p>
-    </div>
-    <div>
-      <h2 style="color:#fafafa;font-size:18px;margin:0 0 10px">4. Intellectual property</h2>
-      <p style="margin:0">Unless otherwise agreed in writing, deliverables built for a client become the client's property upon full payment. AerisQ retains the right to reuse general know-how, non-confidential methods, and internal tooling.</p>
-    </div>
-    <div>
-      <h2 style="color:#fafafa;font-size:18px;margin:0 0 10px">5. Limitation of liability</h2>
-      <p style="margin:0">To the maximum extent permitted by law, AerisQ's liability for any claim arising from services is limited to the fees paid for the specific engagement in question.</p>
-    </div>
-    <div>
-      <h2 style="color:#fafafa;font-size:18px;margin:0 0 10px">6. Governing law</h2>
-      <p style="margin:0">These terms are governed by the laws of the Czech Republic. Disputes are subject to the exclusive jurisdiction of the courts of Prague, Czech Republic.</p>
-    </div>
-    <div>
-      <h2 style="color:#fafafa;font-size:18px;margin:0 0 10px">7. Contact</h2>
-      <p style="margin:0">Questions about these terms: <a href="mailto:petr@aerisq.tech" style="color:{{ accentColor }}">petr@aerisq.tech</a></p>
-    </div>
+    <sc-for list="{{ termsPage.sections }}" as="sec" hint-placeholder-count="7">
+      <div>
+        <h2 style="color:#fafafa;font-size:18px;margin:0 0 10px">{{ sec.title }}</h2>
+        <p style="margin:0">{{ sec.body }}</p>
+      </div>
+    </sc-for>
   </div>
 </section>
 </sc-if>
@@ -3262,14 +3299,87 @@ body{animation:pageFadeIn .35s ease both}
     <a href="https://www.linkedin.com/company/aerisqtech/" target="_blank" rel="noopener" style="color:#71717a;text-decoration:none;display:flex" style-hover="color:{{ accentColor }}">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
     </a>
-    <a onClick="{{ goPrivacy }}" style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#71717a;text-decoration:none;cursor:pointer" style-hover="color:#fafafa">Privacy</a>
-    <a onClick="{{ goTerms }}" style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#71717a;text-decoration:none;cursor:pointer" style-hover="color:#fafafa">Terms</a>
+    <a onClick="{{ goPrivacy }}" style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#71717a;text-decoration:none;cursor:pointer" style-hover="color:#fafafa">{{ t.footerPrivacy }}</a>
+    <a onClick="{{ goTerms }}" style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#71717a;text-decoration:none;cursor:pointer" style-hover="color:#fafafa">{{ t.footerTerms }}</a>
     <a href="/clients" style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;text-decoration:none;border:1px solid rgba(255,255,255,.1);padding:4px 8px;border-radius:4px" style-hover="color:#34d399;border-color:#34d399">{{ t.clientPortal }}</a>
   </div>
   <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#52525b;letter-spacing:.03em">{{ t.footerTagline }}</span>
 </footer>
 
 </div>
+
+<!-- Universal Sector & Service Quick Audit & Calendly Intake Modal -->
+<sc-if value="{{ auditModalOpen }}" hint-placeholder-val="{{ false }}">
+  <div style="position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.85);backdrop-filter:blur(14px);padding:20px;box-sizing:border-box" onClick="{{ closeAuditModal }}">
+    <div style="position:relative;width:100%;max-width:560px;background:#090d14;border:1px solid rgba(52,211,153,.35);border-radius:14px;padding:32px 36px;box-shadow:0 30px 80px rgba(0,0,0,.9), 0 0 50px rgba(52,211,153,.15);box-sizing:border-box" onClick="{{ auditModalStopProp }}">
+      <button type="button" onClick="{{ closeAuditModal }}" style="position:absolute;top:16px;right:18px;background:none;border:none;color:#71717a;font-size:20px;cursor:pointer;padding:4px;line-height:1">✕</button>
+
+      <sc-if value="{{ auditSubmitted }}" hint-placeholder-val="{{ false }}">
+        <div style="text-align:center">
+          <div style="width:48px;height:48px;border-radius:50%;background:rgba(52,211,153,.15);border:1px solid #34d399;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;color:#34d399;font-size:22px">✓</div>
+          <h3 style="font-family:'Unbounded',sans-serif;font-size:20px;font-weight:800;color:#fff;margin:0 0 8px;letter-spacing:-.02em">{{ auditModalSuccessTitle }}</h3>
+          <p style="font-size:13.5px;color:#a1a1aa;margin:0 0 20px;line-height:1.5">{{ auditModalSuccessSub }}</p>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:{{ accentColor }};margin-bottom:12px;letter-spacing:.05em">// VÝBĚR TERMÍNU ONLINE</div>
+          <div class="calendly-inline-widget" data-url="{{ auditCalendlyEmbedUrl }}" style="min-width:280px;height:540px;border-radius:8px;overflow:hidden"></div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ auditShowIntake }}" hint-placeholder-val="{{ true }}">
+        <div>
+          <div style="display:inline-flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;color:{{ accentColor }};background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.3);padding:3px 8px;border-radius:4px;margin-bottom:14px">
+            <span>●</span> {{ auditModalBadge }}
+          </div>
+          <h3 style="font-family:'Unbounded',sans-serif;font-size:clamp(18px,2.2vw,22px);font-weight:800;color:#fff;margin:0 0 8px;letter-spacing:-.02em">{{ auditModalTitle }}</h3>
+          <p style="font-size:13.5px;color:#a1a1aa;margin:0 0 24px;line-height:1.5">{{ auditModalDesc }}</p>
+
+          <div style="display:flex;flex-direction:column;gap:16px;margin-bottom:24px">
+            <div>
+              <label style="display:block;font-family:'JetBrains Mono',monospace;font-size:11px;color:#d4d4d8;margin-bottom:6px">{{ auditEntityLabel }}</label>
+              <input type="text" placeholder="{{ auditEntityPlaceholder }}" value="{{ auditBizName }}" onChange="{{ setAuditBizName }}" style="width:100%;box-sizing:border-box;padding:12px 14px;background:#03060a;border:1px solid rgba(255,255,255,.16);border-radius:6px;color:#fff;font-size:14px;font-family:'Geist',sans-serif;outline:none" />
+            </div>
+
+            <div>
+              <label style="display:block;font-family:'JetBrains Mono',monospace;font-size:11px;color:#d4d4d8;margin-bottom:8px">{{ auditPlatformLabel }}</label>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <sc-for list="{{ auditPlatformChips }}" as="chip" hint-placeholder-count="4">
+                  <button type="button" onClick="{{ chip.onClick }}" style="{{ chip.style }}">
+                    {{ chip.label }}
+                  </button>
+                </sc-for>
+              </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+              <div>
+                <label style="display:block;font-family:'JetBrains Mono',monospace;font-size:11px;color:#d4d4d8;margin-bottom:6px">Váš e-mail (pro pozvánku)</label>
+                <input type="email" placeholder="jan@firma.cz" value="{{ auditEmail }}" onChange="{{ setAuditEmail }}" style="width:100%;box-sizing:border-box;padding:12px 14px;background:#03060a;border:1px solid rgba(255,255,255,.16);border-radius:6px;color:#fff;font-size:14px;font-family:'Geist',sans-serif;outline:none" />
+              </div>
+              <div>
+                <label style="display:block;font-family:'JetBrains Mono',monospace;font-size:11px;color:#d4d4d8;margin-bottom:6px">Vaše jméno</label>
+                <input type="text" placeholder="Jan Novák" value="{{ auditName }}" onChange="{{ setAuditName }}" style="width:100%;box-sizing:border-box;padding:12px 14px;background:#03060a;border:1px solid rgba(255,255,255,.16);border-radius:6px;color:#fff;font-size:14px;font-family:'Geist',sans-serif;outline:none" />
+              </div>
+            </div>
+
+            <div>
+              <label style="display:block;font-family:'JetBrains Mono',monospace;font-size:11px;color:#d4d4d8;margin-bottom:6px">Telefonní číslo (volitelné)</label>
+              <input type="tel" placeholder="+420 777 000 000" value="{{ auditPhone }}" onChange="{{ setAuditPhone }}" style="width:100%;box-sizing:border-box;padding:12px 14px;background:#03060a;border:1px solid rgba(255,255,255,.16);border-radius:6px;color:#fff;font-size:14px;font-family:'Geist',sans-serif;outline:none" />
+            </div>
+            
+            <input type="text" tabindex="-1" autocomplete="off" aria-hidden="true" value="{{ auditHp }}" onChange="{{ setAuditHp }}" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" />
+          </div>
+
+          <button type="button" onClick="{{ handleAuditSubmit }}" disabled="{{ auditSubmitDisabled }}" style="{{ auditSubmitBtnStyle }}">
+            {{ auditSubmitBtnText }}
+          </button>
+          
+          <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#71717a;text-align:center;margin-top:12px">
+            {{ auditDisclaimer }}
+          </div>
+        </div>
+      </sc-if>
+    </div>
+  </div>
+</sc-if>
 
 </x-dc>
 <script type="text/x-dc" data-dc-script>
@@ -3281,11 +3391,220 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 const SECTOR_SLUGS = { hospitality: 'hotelnictvi-gastro', construction: 'stavebnictvi', realestate: 'reality', manufacturing: 'vyroba', ecommerce: 'ecommerce-logistika' };
 const OFFERING_SLUGS = { ai: 'ai-integrace', mvp: 'mvp-engineering', enterprise: 'enterprise-software', training: 'trenink-tymu' };
 
-// Sector pages not yet content-complete. Locked pages stay reachable (no broken links / no 404
-// for anyone who already has the URL) but render a short "coming soon" state instead of thin
-// placeholder copy, and are marked noindex + dropped from sitemap.xml so Google doesn't index
-// unfinished pages. Move a key here to the "unlocked" side once its full page content is built.
 const LOCKED_SECTORS = ['manufacturing', 'construction'];
+
+const SECTOR_MODAL_CONFIGS = {
+  ecommerce: {
+    cs: {
+      badge: 'ANALÝZA E-SHOPU & LOGISTIKY',
+      title: 'Získejte analýzu procesů pro váš e-shop',
+      desc: 'Zadejte název vašeho e-shopu. Připravíme pro vás konkrétní model úspor a propojení systémů pro náš společný call.',
+      entityLabel: 'Název nebo web e-shopu *',
+      entityPlaceholder: 'např. mujeshop.cz nebo Alza',
+      platformLabel: 'Platforma e-shopu / ERP',
+      chips: [
+        { id: 'shoptet', label: 'Shoptet' },
+        { id: 'shopify', label: 'Shopify' },
+        { id: 'woocommerce', label: 'WooCommerce' },
+        { id: 'custom', label: 'Vlastní / ERP' }
+      ],
+      successTitle: 'Podklady pro {name} jsou připraveny',
+      successSub: 'Vyberte si termín krátkého 20min strategického callu. Projdeme konkrétní možnosti automatizace vašeho e-shopu.'
+    },
+    en: {
+      badge: 'E-COMMERCE & LOGISTICS AUDIT',
+      title: 'Get an automated process audit for your store',
+      desc: 'Enter your store name. We will prepare an ROI model and system integration blueprint for our call.',
+      entityLabel: 'Store name or website *',
+      entityPlaceholder: 'e.g. mystore.com',
+      platformLabel: 'E-commerce platform / ERP',
+      chips: [
+        { id: 'shopify', label: 'Shopify' },
+        { id: 'woocommerce', label: 'WooCommerce' },
+        { id: 'magento', label: 'Magento' },
+        { id: 'custom', label: 'Custom / ERP' }
+      ],
+      successTitle: 'Materials for {name} are ready',
+      successSub: 'Select a time for a 20-min strategy call. We will go through specific automation opportunities for your store.'
+    }
+  },
+  hospitality: {
+    cs: {
+      badge: 'ANALÝZA HOTELU & GASTRO PROVOZU',
+      title: 'Získejte analýzu automatizace pro hotel či gastro',
+      desc: 'Zadejte název vašeho hotelu, resortu nebo restaurace. Připravíme model úspory personálu a 24/7 AI recepce pro společný call.',
+      entityLabel: 'Název hotelu, resortu nebo bistra *',
+      entityPlaceholder: 'např. Grand Hotel Praha nebo Bistro Karlín',
+      platformLabel: 'Rezervační systém / PMS',
+      chips: [
+        { id: 'hoteltime', label: 'HotelTime' },
+        { id: 'mevis', label: 'Mevis / Hores' },
+        { id: 'dotykacka', label: 'Dotykačka' },
+        { id: 'storyous', label: 'Storyous' },
+        { id: 'custom_pms', label: 'Vlastní PMS' }
+      ],
+      successTitle: 'Podklady pro {name} jsou připraveny',
+      successSub: 'Vyberte si termín 20min strategického callu. Projdeme konkrétní nasazení 24/7 AI recepčního a úspory pro váš provoz.'
+    },
+    en: {
+      badge: 'HOSPITALITY & GASTRO AUDIT',
+      title: 'Get an AI automation audit for your hotel or restaurant',
+      desc: 'Enter your hotel or restaurant name. We will prepare an operations model and 24/7 AI reception blueprint for our call.',
+      entityLabel: 'Hotel, resort or bistro name *',
+      entityPlaceholder: 'e.g. Grand Hotel Prague',
+      platformLabel: 'PMS / Booking system',
+      chips: [
+        { id: 'hoteltime', label: 'HotelTime' },
+        { id: 'mews', label: 'Mews / Opera' },
+        { id: 'cloudbeds', label: 'Cloudbeds' },
+        { id: 'custom_pms', label: 'Custom PMS' }
+      ],
+      successTitle: 'Materials for {name} are ready',
+      successSub: 'Select a time for a 20-min strategy call. We will review 24/7 AI reception and staffing savings for your venue.'
+    }
+  },
+  construction: {
+    cs: {
+      badge: 'ANALÝZA STAVEBNÍCH PROCESŮ',
+      title: 'Získejte analýzu digitalizace pro stavební firmu',
+      desc: 'Zadejte název vaší stavební či developerské firmy. Připravíme procesní mapu automatizace rozpočtů, tendrů a stavby.',
+      entityLabel: 'Název stavební / developerské firmy *',
+      entityPlaceholder: 'např. Stavby Novák s.r.o.',
+      platformLabel: 'Stavební & Rozpočtový software / ERP',
+      chips: [
+        { id: 'kros', label: 'KROS' },
+        { id: 'eurocalc', label: 'Eurocalc / Aspe' },
+        { id: 'stavario', label: 'Stavario' },
+        { id: 'helios', label: 'Helios' },
+        { id: 'custom_erp', label: 'Vlastní ERP' }
+      ],
+      successTitle: 'Podklady pro {name} jsou připraveny',
+      successSub: 'Vyberte si termín 20min strategického callu. Projdeme automatizaci stavebních deníků, výkazů výměr a kalkulací.'
+    },
+    en: {
+      badge: 'CONSTRUCTION AUTOMATION AUDIT',
+      title: 'Get a digital workflow audit for your construction firm',
+      desc: 'Enter your construction or development firm name. We will prepare an automation map for bidding, budgets, and field ops.',
+      entityLabel: 'Company name *',
+      entityPlaceholder: 'e.g. Apex Construction Ltd.',
+      platformLabel: 'Estimation / Project ERP',
+      chips: [
+        { id: 'procore', label: 'Procore' },
+        { id: 'kros', label: 'KROS' },
+        { id: 'stavario', label: 'Stavario' },
+        { id: 'custom_erp', label: 'Custom ERP' }
+      ],
+      successTitle: 'Materials for {name} are ready',
+      successSub: 'Select a time for a 20-min strategy call. We will review automated takeoff parsing and daily log workflows.'
+    }
+  },
+  realestate: {
+    cs: {
+      badge: 'ANALÝZA REALITNÍCH PROCESŮ',
+      title: 'Získejte analýzu AI agentů pro realitní kancelář',
+      desc: 'Zadejte název vaší realitní kanceláře či developerského projektu. Připravíme model automatického párování poptávek a 24/7 AI makléře.',
+      entityLabel: 'Název realitní kanceláře nebo projektu *',
+      entityPlaceholder: 'např. Premium Reality nebo Rezidence Park',
+      platformLabel: 'Realitní software / CRM',
+      chips: [
+        { id: 'realman', label: 'Realman' },
+        { id: 'poskireal', label: 'Poski Real' },
+        { id: 'urbium', label: 'Urbium' },
+        { id: 'salesforce', label: 'Salesforce' },
+        { id: 'custom_crm', label: 'Vlastní CRM' }
+      ],
+      successTitle: 'Podklady pro {name} jsou připraveny',
+      successSub: 'Vyberte si termín 20min strategického callu. Projdeme nasazení AI kvalifikátora zájemců a automatizaci smluv.'
+    },
+    en: {
+      badge: 'REAL ESTATE AI AUDIT',
+      title: 'Get an AI workflow audit for your brokerage or development',
+      desc: 'Enter your agency or project name. We will prepare a 24/7 lead qualification and automated matching model for our call.',
+      entityLabel: 'Agency or project name *',
+      entityPlaceholder: 'e.g. Apex Real Estate',
+      platformLabel: 'Real Estate CRM / Platform',
+      chips: [
+        { id: 'realman', label: 'Realman' },
+        { id: 'salesforce', label: 'Salesforce' },
+        { id: 'hubspot', label: 'HubSpot' },
+        { id: 'custom_crm', label: 'Custom CRM' }
+      ],
+      successTitle: 'Materials for {name} are ready',
+      successSub: 'Select a time for a 20-min strategy call. We will review 24/7 buyer qualification and automated listing workflows.'
+    }
+  },
+  manufacturing: {
+    cs: {
+      badge: 'ANALÝZA VÝROBNÍCH PROCESŮ & AI',
+      title: 'Získejte analýzu automatizace pro výrobní podnik',
+      desc: 'Zadejte název vašeho výrobního podniku. Připravíme analýzu AI optické kontroly kvality a automatického plánování výroby.',
+      entityLabel: 'Název výrobního podniku / provozovny *',
+      entityPlaceholder: 'např. Strojírenství Morava a.s.',
+      platformLabel: 'Podnikové ERP / MES systém',
+      chips: [
+        { id: 'sap', label: 'SAP' },
+        { id: 'helios', label: 'Helios' },
+        { id: 'k2', label: 'K2' },
+        { id: 'abragen', label: 'ABRA Gen' },
+        { id: 'custom_mes', label: 'Vlastní MES/ERP' }
+      ],
+      successTitle: 'Podklady pro {name} jsou připraveny',
+      successSub: 'Vyberte si termín 20min strategického callu. Projdeme computer vision kontrolu defektů a optimalizaci výrobních dávek.'
+    },
+    en: {
+      badge: 'MANUFACTURING AI AUDIT',
+      title: 'Get an automation and vision AI audit for your plant',
+      desc: 'Enter your plant or manufacturing firm name. We will prepare an optical defect inspection and automated scheduling plan.',
+      entityLabel: 'Plant / Company name *',
+      entityPlaceholder: 'e.g. Precision Components Ltd.',
+      platformLabel: 'ERP / MES system',
+      chips: [
+        { id: 'sap', label: 'SAP' },
+        { id: 'infor', label: 'Infor / Helios' },
+        { id: 'k2', label: 'K2' },
+        { id: 'custom_mes', label: 'Custom MES' }
+      ],
+      successTitle: 'Materials for {name} are ready',
+      successSub: 'Select a time for a 20-min strategy call. We will review automated computer vision inspection and scrap reduction.'
+    }
+  },
+  general: {
+    cs: {
+      badge: 'STRATEGICKÝ AI AUDIT & KONZULTACE',
+      title: 'Domluvte si 20min strategický call s AERISQ',
+      desc: 'Zadejte název vaší firmy a oblast zájmu. Připravíme pro vás technickou architekturu a model návratnosti investice (ROI).',
+      entityLabel: 'Název vaší firmy nebo startupu *',
+      entityPlaceholder: 'např. Acme Corp s.r.o. nebo FinTech Startup',
+      platformLabel: 'Požadované řešení / Architektura',
+      chips: [
+        { id: 'ai_agents', label: 'AI Agenti & Automatizace' },
+        { id: 'web_admin', label: 'Web & Admin na míru' },
+        { id: 'surface_ai', label: 'AI Analýza & Vision' },
+        { id: 'rag_kb', label: 'Firemní RAG & Knowledge Base' },
+        { id: 'audit_strat', label: 'AI Audit & Strategie' }
+      ],
+      successTitle: 'Podklady pro {name} jsou připraveny',
+      successSub: 'Vyberte si termín 20min strategického callu. Projdeme konkrétní architekturu řešení a harmonogram realizace.'
+    },
+    en: {
+      badge: 'STRATEGIC AI AUDIT & CONSULTATION',
+      title: 'Book a 20-minute strategic architecture call',
+      desc: 'Enter your company or startup name. We will prepare an ROI model and technical architecture plan for our call.',
+      entityLabel: 'Company or startup name *',
+      entityPlaceholder: 'e.g. Acme Corp Ltd.',
+      platformLabel: 'Target solution / Architecture',
+      chips: [
+        { id: 'ai_agents', label: 'Autonomous AI Agents' },
+        { id: 'web_admin', label: 'Custom Web & Admin' },
+        { id: 'surface_ai', label: 'Computer Vision & AI' },
+        { id: 'rag_kb', label: 'Enterprise RAG & KB' },
+        { id: 'audit_strat', label: 'AI Audit & Strategy' }
+      ],
+      successTitle: 'Materials for {name} are ready',
+      successSub: 'Select a time for a 20-minute strategic call. We will go through the technical scope and delivery roadmap.'
+    }
+  }
+};
 
 // All primary CTAs ("Zahájit audit", "Chci audit zdarma", hero/ROI buttons) route into the internal
 // multi-step audit form (isHome + 'audit' anchor) instead of opening Calendly directly. Calendly is
@@ -3340,8 +3659,9 @@ function ensureCalendlyScript(onReady) {
 const SECTOR_SLUGS_REV = Object.fromEntries(Object.entries(SECTOR_SLUGS).map(([k, v]) => [v, k]));
 const OFFERING_SLUGS_REV = Object.fromEntries(Object.entries(OFFERING_SLUGS).map(([k, v]) => [v, k]));
 
-function pageToPath(page) {
+function pageToPath(page, blogSlug) {
   if (page === 'home') return '/';
+  if (page === 'blog' && blogSlug) return `/blog/${blogSlug}`;
   if (page === 'obory' || page === 'nabidka') return `/${page}`;
   if (SECTOR_SLUGS[page]) return `/obory/${SECTOR_SLUGS[page]}`;
   if (OFFERING_SLUGS[page]) return `/nabidka/${OFFERING_SLUGS[page]}`;
@@ -3355,6 +3675,297 @@ function pathToPage(pathname) {
   if (parts[0] === 'nabidka') return parts.length === 1 ? 'nabidka' : (OFFERING_SLUGS_REV[parts[1]] || 'nabidka');
   return parts[0];
 }
+
+function parseBlogSlug(pathname) {
+  const parts = pathname.split('/').filter(Boolean);
+  if (parts[0] === 'blog' && parts.length > 1) return parts[1];
+  return null;
+}
+
+const SEED_BLOG_POSTS = {
+  cs: [
+    {
+      slug: 'proc-selhavaji-firemni-chatboti-a-jak-stavit-agenty',
+      category: 'ai-agents',
+      categoryLabel: 'AI Agenti & Architektura',
+      title: 'Proč firemní AI chatboti v provozu selhávají a jak vypadá skutečný autonomní agent',
+      author: 'Petr Žák',
+      date: '14. září 2026',
+      readTime: '5',
+      excerpt: 'Většina firem zkusila napojit ChatGPT na svá data a zjistila, že chatbot halucinuje a neumí nic reálně vykonat. Zde je technický rozbor, proč jsou potřeba deterministické stavové automaty, function calling a lidský dohled.',
+      sections: [
+        {
+          title: 'Rozdíl mezi pasivním chatbotem a autonomním agentem',
+          body: 'Běžný chatbot funguje na principu prostého generování textu (zero-shot completion). Nemá ponětí o stavu systému, neumí ověřit pravdivost vlastních tvrzení a nemá přístup k výkonným nástrojům. Skutečný autonomní agent je naproti tomu stavový automat (State Machine), který má definovanou sadu striktních nástrojů (API endpointy, databázové dotazy, integrační webhooky) a schvalovací mantinely.',
+          hasCallout: true,
+          callout: 'Klíčové pravidlo: LLM v agentní architektuře nesmí přímo zapisovat do databáze. LLM pouze navrhuje strukturovaný payload, který následně validuje striktní schéma (např. Zod / JSON Schema) a deterministický kód.'
+        },
+        {
+          title: '4 stavební bloky produkčního AI agenta',
+          body: 'Aby mohl agent bezpečně operovat v živém firemním prostředí, musí jeho architektura obsahovat následující vrstvy:',
+          hasList: true,
+          items: [
+            { title: '1. Percepce a normalizace', desc: 'Převod nestrukturovaného vstupu (e-mail, PDF faktura, hlasová zpráva) na normalizovaný datový objekt.' },
+            { title: '2. Tool Selection & Schemas', desc: 'Výběr správné funkce s exaktně definovanými parametry a typovou kontrolou.' },
+            { title: '3. Human-in-the-Loop (HITL)', desc: 'Dvoufázové potvrzení pro transakce nad stanovený finanční či procesní limit (např. platby nad 10 000 Kč nebo storno objednávky).' },
+            { title: '4. Auditní stopa (Telemetry)', desc: 'Každý krok, prompt, tool call a návratový kód je zapsán do neměnného auditního logu.' }
+          ]
+        },
+        {
+          title: 'Kdy má agent smysl a kdy stačí běžný integrační skript',
+          body: 'Pokud je proces 100% předvídatelný a vstupní data mají vždy stejnou tabulkovou strukturu, stačí deterministický skript v TypeScriptu nebo n8n. AI agent dává smysl tam, kde vstup přichází v lidském jazyce nebo chaotickém formátu, ale výstup musí být exaktně zapsán do ERP.'
+        }
+      ]
+    },
+    {
+      slug: 'enterprise-rag-bez-halucinaci-bezpecna-firemni-data',
+      category: 'enterprise-rag',
+      categoryLabel: 'Enterprise RAG & Bezpečnost',
+      title: 'Enterprise RAG bez halucinací: Jak bezpečně napojit interní data a dokumenty na LLM',
+      author: 'Petr Žák',
+      date: '8. září 2026',
+      readTime: '6',
+      excerpt: 'Proč pouhé nahrání firemních PDF do vektorové databáze v produkci selže. Jak funguje hybridní vyhledávání (BM25 + Dense Embeddings), reranking model a striktní RLS oprávnění.',
+      sections: [
+        {
+          title: 'Past naivního RAGu v praxi',
+          body: 'Většina obecných návodů doporučuje rozdělit PDF na kusy po znacích a uložit je do vektorové databáze. V reálné firmě to okamžitě selže: rozbijí se tabulky, ztratí se kontext nadřazených kapitol a vyhledávání produktových kódů (např. SKU kódů) vrátí nepřesnosti, protože vektorová podobnost neumí přesnou shodu znaků.',
+          hasCallout: true,
+          callout: 'Řešení: Hybrid Search. Kombinace lexikálního full-textového vyhledávání (BM25 / PostgreSQL pg_trgm) pro přesné kódy a Dense Embeddings pro významový kontext.'
+        },
+        {
+          title: 'Architektura robustního RAG systému',
+          body: 'Produkční řešení, které nasazujeme, stojí na třech bezpečnostních a technických pilířích:',
+          hasList: true,
+          items: [
+            { title: 'Hierarchický chunking', desc: 'Zachování struktury dokumentů, oddělení tabulek do markdown formátu a vkládání metadat (autor, datum platnosti, verze).' },
+            { title: 'Cross-Encoder Reranking', desc: 'Druhý model, který z nalezených úryvků vybere ty skutečně relevantní před odesláním do LLM.' },
+            { title: 'Row-Level Security (RLS)', desc: 'Filtrování vyhledávání podle role přihlášeného uživatele. Řadový zaměstnanec nesmí mít přístup k embeddingům manažerských smluv.' }
+          ]
+        },
+        {
+          title: 'Citační integrita',
+          body: 'Model má v systémovém promptu striktně zakázáno odpovídat na dotazy, pro které nemá oporu v dodaných zdrojových pasážích. Každá odpověď obsahuje přesný odkaz na zdrojový dokument, číslo strany a odstavec.'
+        }
+      ]
+    },
+    {
+      slug: 'automatizace-ecommerce-provozu-expedice-a-support',
+      category: 'ecommerce-logistics',
+      categoryLabel: 'E-Commerce & Logistika',
+      title: 'Automatizace e-commerce provozu: Kde se láme efektivita expedice a zákaznické podpory',
+      author: 'Petr Žák',
+      date: '2. září 2026',
+      readTime: '5',
+      excerpt: 'Kde vznikají největší prostoje při správě Shoptet / Shopify obchodů a jak napojit skladové moduly, vratkové procesy a zákaznickou linku na autonomní agenty.',
+      sections: [
+        {
+          title: 'Úzká hrdla rostoucích e-shopů',
+          body: 'Při růstu objemu objednávek začíná většina provozních týmů narážet na kapacitní strop. Nejvíce času nebere samotné balení zboží, ale manuální komunikace: dohledávání stavu zásilek v systémech dopravců, párování vratek a ruční přepisování dodavatelských ceníků.'
+        },
+        {
+          title: '3 procesy s nejrychlejším přínosem',
+          body: 'Zde jsou tři oblasti, kde má automatizace okamžitý dopad na provozní plynulost:',
+          hasList: true,
+          items: [
+            { title: 'Automatizované vratky a reklamace', desc: 'Zákazník zadá číslo zásilky do samoobslužného widgetu. Systém ověří nákup, vygeneruje štítek Zásilkovny/DPD a po fyzickém naskenování ve skladu automaticky vystaví dobropis.' },
+            { title: 'Párování dodavatelských feedů', desc: 'Pravidelné porovnávání XML/CSV feedů od dodavatelů, přepočet doporučených cen a hlídání minimálních marží bez ruční tabulkové práce.' },
+            { title: 'Zákaznický status agent', desc: 'Okamžitá odpověď na e-mailové dotazy na stav balíčku s přímým dotazem do API dopravce v reálném čase.' }
+          ],
+          hasCallout: true,
+          callout: 'Cílem není nahradit lidský tým robotem, ale odbavit rutinní dotazy během sekund, aby se lidé mohli soustředit na klíčové zákazníky a řešení komplikovaných případů.'
+        }
+      ]
+    },
+    {
+      slug: 'make-zapier-vs-vlastni-agentni-architektura',
+      category: 'systems-engineering',
+      categoryLabel: 'Systémy & Kód',
+      title: 'Make & Zapier vs. Vlastní agentní architektura: Kdy no-code naráží na limity',
+      author: 'Petr Žák',
+      date: '26. srpna 2026',
+      readTime: '4',
+      excerpt: 'No-code nástroje jsou skvělé na rychlé prototypování. Jakmile ale zpracováváte vysoké objemy transakcí, narazíte na limity timeoutů, exponenciální náklady a bezpečnostní pravidla GDPR.',
+      sections: [
+        {
+          title: 'Kde no-code exceluje a kde selhává',
+          body: 'Zapier a Make jsou fantastické pro rychlé propojení formuláře s tabulkou nebo notifikaci do Slacku. Problém nastává ve chvíli, kdy se na ně napojí páteřní firemní proces s vysokou zátěží. Náklady na operace začnou skokově růst, chybí verzování kódu (Git), chybí testovací prostředí a při chybě jednoho nodu se celý scénář tiše zastaví.'
+        },
+        {
+          title: 'Srovnání přístupů',
+          body: 'Rozdíl mezi cloudovým no-code a vlastní produkční architekturou:',
+          hasList: true,
+          items: [
+            { title: 'Předvídatelné náklady', desc: 'No-code účtuje každou operaci. Vlastní n8n na dedikovaném serveru nebo TypeScript mikroslužba stojí fixní měsíční částku bez ohledu na objem dat.' },
+            { title: 'Bezpečnost dat a GDPR', desc: 'Vlastní infrastruktura v privátním cloudu v EU garantuje, že zákaznická data neopustí váš perimetr.' },
+            { title: 'Transakční integrita (ACID)', desc: 'Při výpadku sítě musí systém umět provést rollback a nezanechat databázi v nekonzistentním stavu.' }
+          ]
+        }
+      ]
+    },
+    {
+      slug: 'jak-pripravit-firmu-na-ai-procesni-audit',
+      category: 'strategy-audit',
+      categoryLabel: 'Strategie & Transformace',
+      title: 'Jak připravit firmu na nasazení AI: Průvodce procesním auditem krok za krokem',
+      author: 'Petr Žák',
+      date: '18. srpna 2026',
+      readTime: '4',
+      excerpt: 'Zavedení AI selhává, když se digitalizuje chaos. Proč každá úspěšná transformace začíná sledováním reálné práce a odstraněním zbytečných kroků dříve, než se napíše první řádek kódu.',
+      sections: [
+        {
+          title: 'Digitalizovat chaos znamená vytvořit dražší chaos',
+          body: 'Častou chybou vedení firem je snaha nakoupit generické AI licence a doufat, že zaměstnanci sami vymyslí, jak je využít. Výsledkem je minimální změna v provozu. Skutečné zavedení technologie vyžaduje nejprve přesné zmapování toho, jak práce ve firmě reálně proudí.'
+        },
+        {
+          title: 'Kroky úspěšného procesního auditu',
+          body: 'Postup, který uplatňujeme při vstupní diagnostice:',
+          hasList: true,
+          items: [
+            { title: '1. Sledování skutečné práce (Shadowing)', desc: 'Zmapování denní rutiny operátorů a identifikace míst, kde se data ručně kopírují mezi třemi různými okny.' },
+            { title: '2. Prioritizace podle přínosu', desc: 'Výběr 1 až 2 procesů s nejvyšším objemem opakování a jasně definovaným pravidlem úspěchu.' },
+            { title: '3. Měření výchozího stavu (Baseline)', desc: 'Zmapování reálného času odbavení a chybovosti před nasazením jakéhokoliv softwaru.' },
+            { title: '4. PoC v živém provozu', desc: 'Nasazení prototypu do 14 dnů pro ověření chování v reálném toku dat.' }
+          ]
+        }
+      ]
+    }
+  ],
+  en: [
+    {
+      slug: 'proc-selhavaji-firemni-chatboti-a-jak-stavit-agenty',
+      category: 'ai-agents',
+      categoryLabel: 'AI Agents & Architecture',
+      title: 'Why Corporate AI Chatbots Fail in Production and What Real Autonomous Agents Look Like',
+      author: 'Petr Žák',
+      date: 'September 14, 2026',
+      readTime: '5',
+      excerpt: 'Most companies connected ChatGPT to their documentation and discovered that chatbots hallucinate and cannot execute actions. Here is the technical breakdown of state machines, tool schemas, and human-in-the-loop workflows.',
+      sections: [
+        {
+          title: 'The Gap Between Text Chatbots and Production Agents',
+          body: 'Standard chatbots are passive next-token predictors with zero execution authority. An enterprise autonomous agent is a deterministic state machine equipped with strict tool execution privileges, validation schemas, and approval rails.',
+          hasCallout: true,
+          callout: 'Golden Rule: LLMs in production should never execute raw database mutations directly. They must output validated schemas verified by deterministic backend code.'
+        },
+        {
+          title: '4 Building Blocks of a Production AI Agent',
+          body: 'For an agent to operate safely in enterprise environments, it must implement:',
+          hasList: true,
+          items: [
+            { title: '1. Perception & Normalization', desc: 'Parsing messy incoming emails and PDFs into structured objects.' },
+            { title: '2. Tool Selection & Schemas', desc: 'Strict parameter validation via Zod / JSON schemas before execution.' },
+            { title: '3. Human-in-the-Loop', desc: 'Two-phase approval gates for transactions above defined thresholds.' },
+            { title: '4. Complete Audit Telemetry', desc: 'Logging every prompt, tool call, token cost, and return code to immutable storage.' }
+          ]
+        },
+        {
+          title: 'When to Build an Agent vs. a Deterministic Script',
+          body: 'If input data structure is always rigid and identical, a pure TypeScript integration script is sufficient. Agents shine where inputs are human language or variable files, but the output must be strictly committed to ERP databases.'
+        }
+      ]
+    },
+    {
+      slug: 'enterprise-rag-bez-halucinaci-bezpecna-firemni-data',
+      category: 'enterprise-rag',
+      categoryLabel: 'Enterprise RAG & Security',
+      title: 'Hallucination-Free Enterprise RAG: Connecting Internal Docs & ERP to LLMs Securely',
+      author: 'Petr Žák',
+      date: 'September 8, 2026',
+      readTime: '6',
+      excerpt: 'Why dumping raw PDFs into a vector database fails in production. How hybrid search (BM25 + Dense Embeddings), cross-encoder reranking, and row-level security deliver zero-leak RAG.',
+      sections: [
+        {
+          title: 'The Naive RAG Trap',
+          body: 'Splitting documents into arbitrary token chunks breaks table headers, nested hierarchies, and product code lookups. Vector distance cannot match exact SKUs.',
+          hasCallout: true,
+          callout: 'Production Solution: Hybrid Search combining BM25 full-text indexing for exact codes and dense embeddings for semantic context.'
+        },
+        {
+          title: 'Architecture of a Robust RAG Pipeline',
+          body: 'Key technical pillars for enterprise reliability:',
+          hasList: true,
+          items: [
+            { title: 'Hierarchical Document Chunking', desc: 'Preserving table formatting in markdown and injecting chapter metadata.' },
+            { title: 'Cross-Encoder Reranking', desc: 'Selecting top-k relevance from coarse initial vector retrievals.' },
+            { title: 'Row-Level Security (RLS)', desc: 'Enforcing permissions at database query level so employees only retrieve authorized knowledge.' }
+          ]
+        },
+        {
+          title: 'Citation Integrity',
+          body: 'The LLM prompt is strictly instructed not to extrapolate without explicit source passage matches. Every assertion returns verified source references.'
+        }
+      ]
+    },
+    {
+      slug: 'automatizace-ecommerce-provozu-expedice-a-support',
+      category: 'ecommerce-logistics',
+      categoryLabel: 'E-Commerce & Logistics',
+      title: 'E-Commerce Operations Automation: Where Fulfillment & Support Bottlenecks Break',
+      author: 'Petr Žák',
+      date: 'September 2, 2026',
+      readTime: '5',
+      excerpt: 'Where time leaks in Shoptet and Shopify operations, and how to automate returns, feed reconciliation, and customer inquiry triage.',
+      sections: [
+        {
+          title: 'Operational Bottlenecks in Scaling Stores',
+          body: 'As order volumes grow, manual overhead in carrier tracking, return processing, and supplier price synchronization consumes team capacity.',
+          hasList: true,
+          items: [
+            { title: 'Automated Returns & Exchanges', desc: 'Self-service customer portal paired with automated warehouse barcode scanning.' },
+            { title: 'Supplier Feed Synchronization', desc: 'Parsing multi-vendor XML/CSV feeds and recalculating price rules automatically.' },
+            { title: 'Carrier Status Resolution Agent', desc: 'Instant responses to shipment tracking emails via direct carrier API calls.' }
+          ]
+        }
+      ]
+    },
+    {
+      slug: 'make-zapier-vs-vlastni-agentni-architektura',
+      category: 'systems-engineering',
+      categoryLabel: 'Systems & Engineering',
+      title: 'Make & Zapier vs. Custom Agent Architecture: When No-Code Hits the Ceiling',
+      author: 'Petr Žák',
+      date: 'August 26, 2026',
+      readTime: '4',
+      excerpt: 'No-code tools are great for prototypes. But at volume, timeouts, exponential task pricing, and GDPR compliance risks demand custom backend architecture.',
+      sections: [
+        {
+          title: 'No-Code vs. Production Code',
+          body: 'Comparing third-party cloud no-code with self-hosted n8n and TypeScript services in private cloud infrastructure.',
+          hasList: true,
+          items: [
+            { title: 'Cost Predictability', desc: 'Fixed compute pricing rather than per-step micro-charges at scale.' },
+            { title: 'GDPR & Privacy', desc: 'Zero data transfer outside EU boundaries with full encryption at rest.' },
+            { title: 'ACID Transactions', desc: 'Atomic rollback capabilities during network dropouts.' }
+          ]
+        }
+      ]
+    },
+    {
+      slug: 'jak-pripravit-firmu-na-ai-procesni-audit',
+      category: 'strategy-audit',
+      categoryLabel: 'Strategy & Transformation',
+      title: 'Preparing Your Business for AI: A Step-by-Step Process Audit Guide',
+      author: 'Petr Žák',
+      date: 'August 18, 2026',
+      readTime: '4',
+      excerpt: 'Digitizing chaos only creates expensive chaos. Why every successful transformation starts with mapping real daily work before writing code.',
+      sections: [
+        {
+          title: 'Diagnostic Roadmap',
+          body: 'Our step-by-step diagnostic workflow:',
+          hasList: true,
+          items: [
+            { title: '1. Workflow Shadowing', desc: 'Observing where team members copy-paste data between tools.' },
+            { title: '2. High-Impact Prioritization', desc: 'Targeting high-frequency, rule-bounded processes first.' },
+            { title: '3. Baseline Metrics', desc: 'Measuring cycle time and error rate prior to software deployment.' },
+            { title: '4. Live 14-Day PoC', desc: 'Testing directly in production with human supervision.' }
+          ]
+        }
+      ]
+    }
+  ]
+};
 
 
 async function postToApi(path, payload) {
@@ -3391,7 +4002,7 @@ const DICT = {
     navSectors: 'Sectors', navSectorsAll: 'All sectors', navOffering: 'Offering', navOfferingAll: 'Full offering', navCaseStudies: 'Case Studies', navBlog: 'Blog', navCareers: 'Careers', navAudit: 'Initiate Audit →',
     navHowWeSolve: 'How we approach it',
     bookCallBtn: 'Book a call →',
-    footerHome: 'Home', footerTagline: "We don't abandon what we deploy.", footerEuBadge: 'Engineered in Prague, European Union 🇪🇺',
+    footerHome: 'Home', footerPrivacy: 'Privacy Policy', footerTerms: 'Terms of Service', footerTagline: "We don't abandon what we deploy.", footerEuBadge: 'Engineered in Prague, European Union 🇪🇺',
     heroTitle: 'Cut 40+ hours of manual overhead per person. Scale operations with zero headcount bloat.',
     heroSub: "No generic chatbot templates. We eliminate repetitive copy-paste workflows and replace them with enterprise-grade autonomous AI agents. Zero data entry errors in CRM & ERP, faster turnaround, and a measurable ROI case.",
     heroSub2: "Or: we engineer your startup's MVP on the same high-scale Silicon Valley tech stack.",
@@ -3489,9 +4100,20 @@ const DICT = {
     carSubmitBtnLoading: 'Sending…',
     appSubmitErrorMsg: "That didn't go through — sorry about that. Try again in a moment, or just email us your CV directly:",
 
-    blogEyebrow: '// BLOG', blogTitle: 'Notes from the build.',
-    blogSub: 'Engineering opinions from the studio floor. No thought-leadership filler.',
+    blogEyebrow: '// TECHNICAL BLOG & ARCHITECTURE', blogTitle: 'Engineering notes from production.',
+    blogSub: 'No marketing fluff or ungrounded claims. Strict architectural patterns, real-world ERP/API integration mechanics, and battle-tested best practices for deploying autonomous agents.',
     blogEmpty: 'Posts coming soon.',
+    blogCatAll: 'All Articles', blogCatAi: 'AI Agents', blogCatRag: 'Enterprise RAG', blogCatEcom: 'E-Commerce', blogCatSys: 'Systems & Code', blogCatStrat: 'Strategy & Audit',
+    blogReadTime: 'min read', blogAuthorRole: 'Head of AI & Engineering',
+    blogBackBtn: '← Back to all articles', blogShareBtn: 'Share link', blogCopiedMsg: 'Link copied to clipboard ✓',
+    blogCtaBannerTitle: 'Solving a similar architecture or workflow bottleneck?',
+    blogCtaBannerSub: "Let's inspect your current data flows and ERP systems. In a 20-minute technical session, we'll tell you straight what makes sense to automate and what doesn't.",
+    blogCtaBannerBtn: 'Book Technical Audit →',
+    blogRelatedTitle: 'RECOMMENDED TECHNICAL POSTS',
+    oboryIntroSub: 'Operational bottlenecks break differently in every industry. We design tailored autonomous workflows directly connected to your core software.',
+    nabidkaIntroSub: 'We don’t deliver slide decks. We engineer, integrate into your live databases, and train your team until the system runs autonomously.',
+    nabidkaProcessTitle: '5 Phases from Diagnostic Audit to Autonomous Operation',
+    nabidkaProcessSub: 'Every phase has a concrete deliverable, a go/no-go milestone, and zero disruption to daily revenue flows.',
 
     caseEyebrow: '// CASE STUDIES', caseTitle: 'Systems we shipped into production.',
     caseSub1: 'No mockups. No "coming soon." Every project below runs in a real business today.',
@@ -3556,7 +4178,7 @@ const DICT = {
     navSectors: 'Odvětví', navSectorsAll: 'Všechny obory', navOffering: 'Nabídka', navOfferingAll: 'Celá nabídka', navCaseStudies: 'Případové studie', navBlog: 'Blog', navCareers: 'Kariéra', navAudit: 'Zahájit audit →',
     navHowWeSolve: 'Jak to řešíme',
     bookCallBtn: 'Rezervovat hovor →',
-    footerHome: 'Domů', footerTagline: 'Neopouštíme, co nasadíme.', footerEuBadge: 'Vyvíjeno v Praze, Evropská unie 🇪🇺',
+    footerHome: 'Domů', footerPrivacy: 'Zásady soukromí', footerTerms: 'Obchodní podmínky', footerTagline: 'Neopouštíme, co nasadíme.', footerEuBadge: 'Vyvíjeno v Praze, Evropská unie 🇪🇺',
     clientPortal: 'Klientský portál',
     sectorLockedBadge: 'PŘIPRAVUJEME', sectorLockedBrowse: 'Co už máme hotové →',
     sectorLockedText: 'Tuhle podstránku teprve stavíme na míru vašemu oboru — ať tu nemáte jen obecnou omáčku. Napište nám rovnou, probereme váš provoz osobně, nebo se mrkněte, co už máme hotové.',
@@ -3704,9 +4326,20 @@ const DICT = {
     carSubmitBtnLoading: 'Odesílám…',
     appSubmitErrorMsg: 'Odeslání se nepovedlo — omlouváme se. Zkuste to prosím znovu za chvíli, nebo nám rovnou pošlete životopis na e-mail:',
 
-    blogEyebrow: '// BLOG', blogTitle: 'Poznámky ze stavby.',
-    blogSub: 'Inženýrské názory přímo z dílny studia. Žádné plkání pro plkání.',
+    blogEyebrow: '// TECHNICKÝ BLOG & ARCHITEKTURA', blogTitle: 'Inženýrské poznámky z reálného provozu.',
+    blogSub: 'Žádné marketingové floskule ani neověřené sliby. Pouze čisté architekturní vzory, reálná úskalí integrací s ERP/API a best practices pro nasazení autonomních agentů do firem.',
     blogEmpty: 'Příspěvky již brzy.',
+    blogCatAll: 'Všechny články', blogCatAi: 'AI Agenti', blogCatRag: 'Enterprise RAG', blogCatEcom: 'E-Commerce', blogCatSys: 'Systémy & Kód', blogCatStrat: 'Strategie & Audit',
+    blogReadTime: 'min čtení', blogAuthorRole: 'Head of AI & Engineering',
+    blogBackBtn: '← Zpět na všechny články', blogShareBtn: 'Sdílet odkaz', blogCopiedMsg: 'Odkaz zkopírován do schránky ✓',
+    blogCtaBannerTitle: 'Řešíte podobnou architekturu nebo proces ve vaší firmě?',
+    blogCtaBannerSub: 'Pojďme se podívat na vaši stávající infrastrukturu a toky dat. Během 20minutového technického hovoru vám na rovinu řekneme, co dává smysl automatizovat a co ne.',
+    blogCtaBannerBtn: 'Sjednat technický audit →',
+    blogRelatedTitle: 'DOPORUČENÉ TECHNICKÉ ČLÁNKY',
+    oboryIntroSub: 'V každém odvětví se úzká hrdla lámou na jiných systémech. Stavíme řešení přímo napojená na software, kterým se vaše firma živí.',
+    nabidkaIntroSub: 'Nekončíme doporučením na slidech. Stavíme přímo do vašich databází a zůstáváme, dokud systém neběží spolehlivě v provozu.',
+    nabidkaProcessTitle: '5 fází od vstupní diagnostiky po autonomní provoz',
+    nabidkaProcessSub: 'Každá fáze má jasný výstup, rozhodovací milník a nulové narušení vašeho stávajícího denního byznysu.',
 
     caseEyebrow: '// PŘÍPADOVÉ STUDIE', caseTitle: 'Systémy, které jsme dodali do produkce.',
     caseSub1: 'Žádné mockupy. Žádné "brzy přijde." Každý projekt níže reálně běží v provozu.',
@@ -4356,6 +4989,9 @@ class Component extends DCLogic {
     appCvFile: null, appCvFileName: '', cvParsing: false, cvParsed: false, appCvError: '', appSubmitted: false, appSubmitting: false, appSubmitError: false,
 
     csActive: 'all',
+    blogSlug: parseBlogSlug(window.location.pathname),
+    blogCategory: 'all',
+    blogCopied: false,
     liveBlogPosts: [],
     liveCaseStudies: [],
     cmsCustomSettings: null,
@@ -4379,7 +5015,9 @@ class Component extends DCLogic {
     mfgDemoRunning: false, mfgDemoRevealStage: 0, mfgDemoStatsCount: null,
     mfgDemoContactOpen: false, mfgDemoName: '', mfgDemoEmail: '', mfgDemoPhone: '', mfgDemoHp: '', mfgDemoSubmitted: false,
 
-    // E-commerce audit & Calendly lead modal state
+    // Universal Sector & Service Audit & Calendly lead modal state
+    auditModalOpen: false, auditSector: 'ecommerce', auditBizName: '', auditPlatform: '',
+    auditEmail: '', auditName: '', auditPhone: '', auditHp: '', auditSubmitted: false, auditSubmitting: false,
     ecomModalOpen: false, ecomStoreName: '', ecomPlatform: 'shoptet',
     ecomEmail: '', ecomName: '', ecomPhone: '', ecomHp: '', ecomSubmitted: false, ecomSubmitting: false
   };
@@ -4841,9 +5479,10 @@ class Component extends DCLogic {
 
   onPopState = () => {
     const page = pathToPage(window.location.pathname);
+    const blogSlug = parseBlogSlug(window.location.pathname);
     const params = new URLSearchParams(window.location.search);
     const anchor = params.get('anchor');
-    this.setState({ page, lang: params.get('lang') === 'en' ? 'en' : 'cs' });
+    this.setState({ page, blogSlug, lang: params.get('lang') === 'en' ? 'en' : 'cs' });
     if (anchor) this.scrollToId(anchor);
   };
 
@@ -4870,22 +5509,19 @@ class Component extends DCLogic {
     }, 60);
   }
 
-  goTo = (page, anchor) => {
+  goTo = (page, anchor, blogSlug) => {
     const qs = new URLSearchParams();
     if (this.state.lang === 'en') qs.set('lang', 'en');
     if (anchor) qs.set('anchor', anchor);
     
-    const path = pageToPath(page);
+    const path = pageToPath(page, blogSlug);
 
     const qsString = qs.toString();
     const newUrl = qsString ? `${path}?${qsString}` : path;
     
-    window.history.pushState({ page }, '', newUrl);
-    this.setState({ page });
+    window.history.pushState({ page, blogSlug }, '', newUrl);
+    this.setState({ page, blogSlug: blogSlug || null });
     this.scrollToId(anchor);
-    // pushState navigation never re-fires componentDidMount, so the hospitality demo's live
-    // counter needs its own fetch trigger here for visitors who arrive at it via internal nav
-    // rather than a direct page load.
     if (page === 'hospitality' && this.state.demoStatsCount === null) this.fetchDemoStat();
     if (page === 'realestate' && this.state.reDemoStatsCount === null) this.fetchReDemoStat();
   };
@@ -4893,6 +5529,21 @@ class Component extends DCLogic {
   goServices = () => this.goTo('home', 'services');
   goStack = () => this.goTo('home', 'stack');
   goAudit = () => { trackEvent('audit_cta_click', { source: 'nav_audit' }); this.goTo('home', 'audit'); };
+
+  // Blog interactions
+  openBlogPost = (slug) => this.goTo('blog', null, slug);
+  closeBlogPost = () => this.goTo('blog', null, null);
+  setBlogCategory = (cat) => this.setState({ blogCategory: cat });
+  copyArticleLink = () => {
+    try {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(window.location.href);
+        this.setState({ blogCopied: true });
+        setTimeout(() => this.setState({ blogCopied: false }), 2500);
+      }
+    } catch(e) {}
+  };
+  goAuditFromBlog = () => this.openAuditModal('general');
 
   // Per-service/sector CTAs skip the multi-step questionnaire entirely and open Calendly directly
   // in a new tab — no dependency on our own /api/submit-* pipeline at all, and utm_campaign tags
@@ -4909,7 +5560,7 @@ class Component extends DCLogic {
     window.open(url, '_blank');
   };
   goCareers = () => this.goTo('careers');
-  goBlog = () => this.goTo('blog');
+  goBlog = () => this.goTo('blog', null, null);
   goCaseStudies = () => this.goTo('case-studies');
   goPrivacy = () => this.goTo('privacy');
   goTerms = () => this.goTo('terms');
@@ -5289,53 +5940,72 @@ class Component extends DCLogic {
     });
   };
 
-  // --- E-commerce audit & Calendly lead modal handlers ---------------------------------------
-  openEcomAuditModal = (platform) => {
-    trackEvent('audit_cta_click', { source: 'ecommerce_modal' });
+  // --- Universal Sector & Service Audit & Calendly lead modal handlers ---------------------------------------
+  openAuditModal = (sectorKey = 'ecommerce', platform) => {
+    const sec = sectorKey || 'ecommerce';
+    const cfg = (SECTOR_MODAL_CONFIGS[sec] || SECTOR_MODAL_CONFIGS.general)[this.state.lang || 'cs'] || SECTOR_MODAL_CONFIGS.general.cs;
+    const defaultPlatform = platform || (cfg.chips && cfg.chips[0] ? cfg.chips[0].id : 'custom');
+    trackEvent('audit_cta_click', { source: sec });
     this.setState({
+      auditModalOpen: true,
+      auditSector: sec,
+      auditSubmitted: false,
+      auditPlatform: defaultPlatform,
+      auditBizName: this.state.auditBizName || this.state.ecomStoreName || '',
       ecomModalOpen: true,
-      ecomSubmitted: false,
-      ecomPlatform: platform || this.state.ecomPlatform || 'shoptet'
+      ecomSubmitted: false
     });
   };
 
-  closeEcomAuditModal = () => {
-    this.setState({ ecomModalOpen: false });
+  closeAuditModal = () => {
+    this.setState({ auditModalOpen: false, ecomModalOpen: false });
   };
 
-  setEcomStoreName = (e) => this.setState({ ecomStoreName: e.target.value });
-  setEcomPlatform = (p) => this.setState({ ecomPlatform: p });
-  setEcomEmail = (e) => this.setState({ ecomEmail: e.target.value });
-  setEcomName = (e) => this.setState({ ecomName: e.target.value });
-  setEcomPhone = (e) => this.setState({ ecomPhone: e.target.value });
-  setEcomHp = (e) => this.setState({ ecomHp: e.target.value });
+  setAuditBizName = (e) => this.setState({ auditBizName: e.target.value, ecomStoreName: e.target.value });
+  setAuditPlatform = (p) => this.setState({ auditPlatform: p, ecomPlatform: p });
+  setAuditEmail = (e) => this.setState({ auditEmail: e.target.value, ecomEmail: e.target.value });
+  setAuditName = (e) => this.setState({ auditName: e.target.value, ecomName: e.target.value });
+  setAuditPhone = (e) => this.setState({ auditPhone: e.target.value, ecomPhone: e.target.value });
+  setAuditHp = (e) => this.setState({ auditHp: e.target.value, ecomHp: e.target.value });
 
-  handleEcomAuditSubmit = async () => {
+  handleAuditSubmit = async () => {
     const s = this.state;
-    if (!s.ecomStoreName || s.ecomStoreName.trim().length === 0) return;
-    this.setState({ ecomSubmitting: true });
-    this._pendingBookingService = 'ecommerce';
-    trackEvent('demo_contact_submit', { sector: 'ecommerce', company: s.ecomStoreName, platform: s.ecomPlatform });
+    const bizName = (s.auditBizName || s.ecomStoreName || '').trim();
+    if (!bizName && !(s.auditName && /\S+@\S+\.\S+/.test(s.auditEmail))) return;
+    this.setState({ auditSubmitting: true, ecomSubmitting: true });
+    const sec = s.auditSector || 'general';
+    this._pendingBookingService = sec;
+    trackEvent('demo_contact_submit', { sector: sec, company: bizName, platform: s.auditPlatform });
     const utm = captureUtm();
     try {
       await postToApi('/api/submit-demo-lead', {
-        name: s.ecomName || s.ecomStoreName,
-        email: s.ecomEmail || 'lead@' + s.ecomStoreName.replace(/https?:\/\//, '').split('/')[0],
-        phone: s.ecomPhone,
-        company: s.ecomStoreName,
-        ecomPlatform: s.ecomPlatform,
-        sector: 'ecommerce',
-        scenario: 'ecommerce_pipeline_audit',
+        name: s.auditName || bizName,
+        email: s.auditEmail || (bizName ? 'lead@' + bizName.toLowerCase().replace(/[^a-z0-9]/g, '') + '.cz' : ''),
+        phone: s.auditPhone,
+        company: bizName,
+        platform: s.auditPlatform,
+        sector: sec,
+        scenario: `${sec}_audit_intake`,
         lang: s.lang,
         utmSource: utm.source,
         utmMedium: utm.medium,
-        utmCampaign: utm.campaign || 'ecommerce_audit',
-        demoHp: s.ecomHp
+        utmCampaign: utm.campaign || `${sec}_audit`,
+        demoHp: s.auditHp
       });
     } catch(e) {}
-    this.setState({ ecomSubmitted: true, ecomSubmitting: false });
+    this.setState({ auditSubmitted: true, auditSubmitting: false, ecomSubmitted: true, ecomSubmitting: false });
     ensureCalendlyScript();
   };
+
+  openEcomAuditModal = (platform) => this.openAuditModal('ecommerce', platform);
+  closeEcomAuditModal = () => this.closeAuditModal();
+  setEcomStoreName = (e) => this.setAuditBizName(e);
+  setEcomPlatform = (p) => this.setAuditPlatform(p);
+  setEcomEmail = (e) => this.setAuditEmail(e);
+  setEcomName = (e) => this.setAuditName(e);
+  setEcomPhone = (e) => this.setAuditPhone(e);
+  setEcomHp = (e) => this.setAuditHp(e);
+  handleEcomAuditSubmit = () => this.handleAuditSubmit();
 
   estimateFor(focus, budget, lang) {
     const cs = lang === 'cs';
@@ -5468,13 +6138,14 @@ class Component extends DCLogic {
 
   renderVals() {
     const s = this.state;
+    const isCs = s.lang === 'cs';
     const accent = s.accentColor;
     const baseT = DICT[s.lang];
     const cms = s.cmsCustomSettings || {};
     const t = {
       ...baseT,
-      heroTitle: s.lang === 'cs' ? (cms.heroTitleCs || baseT.heroTitle) : (cms.heroTitleEn || baseT.heroTitle),
-      heroSub: s.lang === 'cs' ? (cms.heroSubCs || baseT.heroSub) : (cms.heroSubEn || baseT.heroSub),
+      heroTitle: isCs ? (cms.heroTitleCs || baseT.heroTitle) : (cms.heroTitleEn || baseT.heroTitle),
+      heroSub: isCs ? (cms.heroSubCs || baseT.heroSub) : (cms.heroSubEn || baseT.heroSub),
       auditScarcity: cms.auditScarcity || baseT.auditScarcity,
       openWorkTitle: cms.openWorkTitle || baseT.openWorkTitle,
       openWorkEmpty: cms.openWorkDesc || baseT.openWorkEmpty,
@@ -6507,19 +7178,84 @@ class Component extends DCLogic {
       style: `padding:99px 16px;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:12px;cursor:pointer;border:1px solid ${s.csActive === key ? accent : 'rgba(255,255,255,.12)'};background:${s.csActive === key ? accent + '1a' : 'transparent'};color:${s.csActive === key ? '#fafafa' : '#a1a1aa'}`
     }));
 
-    const liveBlogPosts = s.liveBlogPosts || [];
-    const hasBlogPosts = liveBlogPosts.length > 0;
-    const noBlogPosts = !hasBlogPosts;
+    const liveBlogPostsRaw = s.liveBlogPosts || [];
+    const langSeedPosts = SEED_BLOG_POSTS[isCs ? 'cs' : 'en'] || SEED_BLOG_POSTS.cs;
+    const dbPosts = liveBlogPostsRaw.map(p => ({
+      slug: p.slug || slugify(p.title),
+      category: p.tags ? p.tags.split(',')[0].trim().toLowerCase() : 'ai-agents',
+      categoryLabel: p.tags || (isCs ? 'Článek' : 'Article'),
+      title: p.title,
+      author: 'Petr Žák',
+      date: p.created_at ? new Date(p.created_at).toLocaleDateString(isCs ? 'cs-CZ' : 'en-US', { day: 'numeric', month: 'long', year: 'numeric' }) : (isCs ? 'Nedávno' : 'Recent'),
+      readTime: '4',
+      excerpt: p.excerpt || (p.content ? p.content.slice(0, 160) + '…' : ''),
+      sections: [
+        {
+          title: isCs ? 'Přehled a souvislosti' : 'Overview',
+          body: p.content || p.excerpt || '',
+          hasList: false,
+          hasCallout: false
+        }
+      ]
+    }));
+
+    const dbSlugs = new Set(dbPosts.map(p => p.slug));
+    const allBlogPosts = [...dbPosts, ...langSeedPosts.filter(p => !dbSlugs.has(p.slug))];
+
+    const activeBlogSlug = s.blogSlug;
+    const activeBlogPost = activeBlogSlug ? (allBlogPosts.find(p => p.slug === activeBlogSlug) || allBlogPosts[0]) : allBlogPosts[0];
+    const isBlogDetail = s.page === 'blog' && !!activeBlogSlug;
+    const isBlogList = s.page === 'blog' && !activeBlogSlug;
+
+    const activeBlogCat = s.blogCategory || 'all';
+    const filteredBlogPosts = activeBlogCat === 'all' ? allBlogPosts : allBlogPosts.filter(p => p.category === activeBlogCat);
+
+    const hasFeaturedPost = filteredBlogPosts.length > 0;
+    const featuredPostRaw = filteredBlogPosts[0];
+    const featuredPost = featuredPostRaw ? {
+      ...featuredPostRaw,
+      onClick: () => this.openBlogPost(featuredPostRaw.slug)
+    } : null;
+
+    const gridBlogPosts = (hasFeaturedPost ? filteredBlogPosts.slice(1) : filteredBlogPosts).map(p => ({
+      ...p,
+      onClick: () => this.openBlogPost(p.slug)
+    }));
+
+    const relatedBlogPosts = allBlogPosts
+      .filter(p => p.slug !== (activeBlogPost ? activeBlogPost.slug : ''))
+      .slice(0, 3)
+      .map(p => ({
+        ...p,
+        excerptShort: p.excerpt.length > 90 ? p.excerpt.slice(0, 90) + '…' : p.excerpt,
+        onClick: () => this.openBlogPost(p.slug)
+      }));
+
+    const blogCategoryKeys = [
+      { key: 'all', label: t.blogCatAll },
+      { key: 'ai-agents', label: t.blogCatAi },
+      { key: 'enterprise-rag', label: t.blogCatRag },
+      { key: 'ecommerce-logistics', label: t.blogCatEcom },
+      { key: 'systems-engineering', label: t.blogCatSys },
+      { key: 'strategy-audit', label: t.blogCatStrat }
+    ];
+
+    const blogCategoryTabs = blogCategoryKeys.map(cat => {
+      const count = cat.key === 'all' ? allBlogPosts.length : allBlogPosts.filter(p => p.category === cat.key).length;
+      const active = activeBlogCat === cat.key;
+      return {
+        key: cat.key,
+        label: cat.label,
+        count,
+        onClick: () => this.setBlogCategory(cat.key),
+        style: `padding:7px 14px;border-radius:20px;font-size:12px;font-family:'JetBrains Mono',monospace;cursor:pointer;transition:all .15s;border:1px solid ${active ? accent : 'rgba(255,255,255,.12)'};background:${active ? accent + '1a' : 'transparent'};color:${active ? '#fafafa' : '#a1a1aa'}`
+      };
+    });
 
     const liveCaseStudies = s.liveCaseStudies || [];
     const hasCaseStudies = liveCaseStudies.length > 0;
     const noCaseStudies = !hasCaseStudies;
 
-    // These two are illustrative example scenarios, not real client work (the real Case Studies
-    // page stays unindexed/hidden until we have confidential-cleared, publishable ones -- see
-    // isCaseStudies below). Labeled "ILLUSTRATIVE EXAMPLE" rather than "CASE #0N" so they can never
-    // read as a real result -- a real, specific number ($4,800/mo, 0.4s) next to a claim of realness
-    // is exactly the kind of thing that erodes trust with a technical reader who checks.
     const defaultHomeCases = [
       { idx: 1, kicker: t.illustrativeExampleLabel, tag: 'SECURE RAG', title: t.case01Headline, subhead: t.case01Subhead, problem: t.case01Problem, solution: t.case01Solution, tagList: ['Llama 3', 'Vector DB', 'On-premise'], hasTags: true },
       { idx: 2, kicker: t.illustrativeExampleLabel, tag: 'AUTONOMOUS AGENT', title: t.case02Headline, subhead: t.case02Subhead, problem: t.case02Problem, solution: t.case02Solution, tagList: ['Python', 'ERP API', 'LLM Extractor'], hasTags: true }
@@ -6541,9 +7277,8 @@ class Component extends DCLogic {
 
     const isHiringActive = !!cms.openWorkHiring;
 
-    const isCs = s.lang === 'cs';
     const siteBase = 'https://aerisq.tech';
-    const pagePath = pageToPath(s.page);
+    const pagePath = pageToPath(s.page, s.blogSlug);
     const metaCanonical = `${siteBase}${pagePath}${isCs ? '?lang=cs' : ''}`;
     const metaAltEn = `${siteBase}${pagePath}`;
     const metaAltCs = `${siteBase}${pagePath}?lang=cs`;
@@ -6557,8 +7292,8 @@ class Component extends DCLogic {
         description: isCs ? 'Otevřené pozice v AerisQ: full-stack a AI inženýři pracující na produkčních RAG systémech a MVP pro startupy.' : 'Open roles at AerisQ: full-stack and AI engineers building production RAG systems and startup MVPs.'
       },
       blog: {
-        title: isCs ? 'Blog — AerisQ' : 'Blog — AerisQ',
-        description: isCs ? 'Poznatky o nasazování AI agentů, RAG systémů a inženýrství MVP z praxe AerisQ.' : 'Insights on deploying AI agents, RAG systems, and MVP engineering from the AerisQ team.'
+        title: isBlogDetail && activeBlogPost ? `${activeBlogPost.title} — AerisQ Blog` : (isCs ? 'Technický Blog & Architektura — AerisQ' : 'Technical Blog & Architecture — AerisQ'),
+        description: isBlogDetail && activeBlogPost ? activeBlogPost.excerpt : (isCs ? 'Inženýrské poznámky, architekturní vzory a best practices pro nasazování AI agentů a RAG systémů do firem.' : 'Engineering insights on deploying AI agents, RAG architectures, and custom workflows into production.')
       },
       'case-studies': {
         title: isCs ? 'Případové studie — AerisQ' : 'Case Studies — AerisQ',
@@ -6578,12 +7313,12 @@ class Component extends DCLogic {
       manufacturing: { title: `${manufacturingTitle} — AerisQ`, description: manufacturingText },
       ecommerce: { title: `${ecommerceTitle} — AerisQ`, description: ecommerceText },
       obory: {
-        title: isCs ? 'Odvětví — AerisQ' : 'Sectors — AerisQ',
-        description: isCs ? 'AI a softwarová řešení AerisQ podle odvětví: hotelnictví, stavebnictví, reality, výroba, e-commerce.' : 'AerisQ AI and software solutions by sector: hospitality, construction, real estate, manufacturing, e-commerce.'
+        title: isCs ? 'Odvětví & Řešení v provozu — AerisQ' : 'Sectors & Live Production — AerisQ',
+        description: isCs ? 'AI a softwarová řešení AerisQ podle odvětví: e-commerce, hotelnictví, strojírenství, reality a stavebnictví.' : 'AerisQ AI and operational systems by sector: e-commerce, hospitality, manufacturing, real estate, construction.'
       },
       nabidka: {
-        title: isCs ? 'Nabídka — AerisQ' : 'Offering — AerisQ',
-        description: isCs ? 'Co AerisQ staví: integrace AI, MVP pro startupy, enterprise škálovatelnost a trénink týmů.' : 'What AerisQ builds: AI integration, startup MVPs, enterprise scalability, and team training.'
+        title: isCs ? 'Kompletní nabídka služeb — AerisQ' : 'Full Service Offering — AerisQ',
+        description: isCs ? 'Co AerisQ staví: AI agenti, Enterprise RAG, zakázkový vývoj systémů & MVP a procesní AI diagnostika.' : 'What AerisQ builds: AI agents, Enterprise RAG, custom software & MVPs, and diagnostic AI audits.'
       },
       ai: { title: `${offeringAiTitle} — AerisQ`, description: offeringAiText },
       mvp: { title: `${offeringMvpTitle} — AerisQ`, description: offeringMvpText },
@@ -6595,14 +7330,8 @@ class Component extends DCLogic {
     const metaDescription = activeMeta.description;
     const htmlLangValue = isCs ? 'cs' : 'en';
     const ogImageUrl = `${siteBase}/favicon.png`;
-    // Locked sector pages ("coming soon") stay reachable but shouldn't be indexed as if they
-    // were finished content — see LOCKED_SECTORS above. Case Studies is hidden from nav (real
-    // client work is confidential right now) but kept reachable by direct link, same treatment.
     const robotsContent = LOCKED_SECTORS.includes(s.page) || s.page === 'case-studies' ? 'noindex, follow' : 'index, follow';
     if (typeof document !== 'undefined') {
-      // The <helmet> block only mounts its <title>/<meta>/<link> tags once from the static
-      // template — it does not re-evaluate {{ }} bindings — so per-page/per-language head tags
-      // are synced here imperatively instead, the same way htmlLangValue is applied below.
       document.documentElement.lang = htmlLangValue;
       if (document.title !== metaTitle) document.title = metaTitle;
       const setMeta = (id, attr, value) => {
@@ -6622,8 +7351,171 @@ class Component extends DCLogic {
       setMeta('dc-meta-robots', 'content', robotsContent);
     }
 
+    const activeAuditSector = s.auditSector || 'ecommerce';
+    const auditConfig = (SECTOR_MODAL_CONFIGS[activeAuditSector] || SECTOR_MODAL_CONFIGS.general)[isCs ? 'cs' : 'en'] || SECTOR_MODAL_CONFIGS.general.cs;
+    const currentBizName = s.auditBizName || s.ecomStoreName || '';
+    const currentPlatform = s.auditPlatform || s.ecomPlatform || (auditConfig.chips?.[0]?.id || 'custom');
+    const isAuditOpen = !!(s.auditModalOpen || s.ecomModalOpen);
+    const isAuditSub = !!(s.auditSubmitted || s.ecomSubmitted);
+    const isAuditSubmitting = !!(s.auditSubmitting || s.ecomSubmitting);
+
+    const auditPlatformChips = (auditConfig.chips || []).map(ch => ({
+      id: ch.id,
+      label: ch.label,
+      onClick: () => this.setAuditPlatform(ch.id),
+      style: `padding:7px 14px;border-radius:6px;font-size:12px;font-family:'JetBrains Mono',monospace;cursor:pointer;transition:all .15s;background:${currentPlatform === ch.id ? accent + '22' : 'rgba(255,255,255,.05)'};color:${currentPlatform === ch.id ? accent : '#a1a1aa'};border:1px solid ${currentPlatform === ch.id ? accent : 'rgba(255,255,255,.12)'}`
+    }));
+
+    const auditSubmitDisabled = !(currentBizName.trim().length > 0 || (s.auditName && /\S+@\S+\.\S+/.test(s.auditEmail))) || isAuditSubmitting;
+    const auditSubmitBtnStyle = `width:100%;padding:14px 24px;background:${accent};color:#000;border:none;border-radius:6px;font-weight:700;font-size:14px;cursor:pointer;opacity:${(!auditSubmitDisabled) ? 1 : 0.4};font-family:'Geist',sans-serif;transition:opacity .2s`;
+    const auditSubmitBtnText = isAuditSubmitting ? (isCs ? 'Odesílám…' : 'Submitting…') : (isCs ? 'Pokračovat k výběru termínu na Calendly ➔' : 'Proceed to Calendly booking ➔');
+    const auditModalSuccessTitle = (auditConfig.successTitle || 'Podklady pro {name} jsou připraveny').replace('{name}', currentBizName || (isCs ? 'vaši firmu' : 'your business'));
+    const auditCalendlyEmbedUrl = `${CALENDLY_URL}?name=${encodeURIComponent(s.auditName || currentBizName)}&email=${encodeURIComponent(s.auditEmail || '')}&a1=${encodeURIComponent(currentBizName + ' (' + currentPlatform + ' / ' + activeAuditSector + ')')}&utm_campaign=${activeAuditSector}_audit&hide_gdpr_banner=1`;
+
+    const oboryCards = [
+      {
+        badge: isCs ? 'E-Commerce & Logistika' : 'E-Commerce & Logistics',
+        title: ecommerceTitle,
+        text: isCs ? 'Automatizace expedice, vratek, párování plateb a dodavatelských ceníků.' : 'Automation of fulfillment, returns, payment reconciliation, and supplier feeds.',
+        systems: 'Shoptet · Shopify · WooCommerce · SAP · Vlastní ERP',
+        onClick: () => this.selectSector('ecommerce')
+      },
+      {
+        badge: isCs ? 'Hotelnictví & Gastro' : 'Hotels & Hospitality',
+        title: hospitalityTitle,
+        text: isCs ? 'Okamžité vícejazyčné odbavení rezervací, check-in komunikace a denní tržby.' : 'Instant multilingual guest reservations, pre-arrival messaging, and revenue summaries.',
+        systems: 'HotelTime · Mevis · Dotykačka · Storyous · Vlastní PMS',
+        onClick: () => this.selectSector('hospitality')
+      },
+      {
+        badge: isCs ? 'Strojírenství & Výroba' : 'Manufacturing & Industry',
+        title: manufacturingTitle,
+        text: isCs ? 'Poptávky z výkresů, normování materiálu, párování zakázek a plánování výroby.' : 'Drawing-to-quote parsing, BOM norm calculation, and shop floor work order sync.',
+        systems: 'SAP · Helios · K2 · ABRA Gen · Infor · Vlastní MES',
+        onClick: () => this.selectSector('manufacturing')
+      },
+      {
+        badge: isCs ? 'Developeři & Reality' : 'Real Estate & Land',
+        title: realestateTitle,
+        text: isCs ? 'Akvizice parcel z katastru, klientské CRM a centrální projektová dokumentace.' : 'Cadastre land acquisition scraping, client CRM pipelines, and project document sync.',
+        systems: 'Realman · Poski Real · Urbium · Salesforce · Katastr API',
+        onClick: () => this.selectSector('realestate')
+      },
+      {
+        badge: isCs ? 'Realizace & Stavby' : 'Construction & Delivery',
+        title: constructionTitle,
+        text: isCs ? 'Hlídání rozpočtů, harmonogramů subdodavatelů a automatický stavební deník.' : 'Budget item tracking, subcontractor schedule control, and automated site logs.',
+        systems: 'KROS · Eurocalc · Aspe · Stavario · Helios ERP',
+        onClick: () => this.selectSector('construction')
+      }
+    ];
+
+    const nabidkaCards = [
+      {
+        badge: isCs ? 'PILÍŘ 01 · AGENTI' : 'PILLAR 01 · AGENTS',
+        title: offeringAiTitle,
+        text: isCs ? 'Autonomní AI agenti s přístupem do vašich e-mailů, CRM a ERP. Validace schémat, lidský dohled u kritických kroků a neměnný auditní log.' : 'Autonomous AI agents connected to emails, CRM, and ERP. Strict schema validation, human approval gates, and immutable telemetry.',
+        deliverable: isCs ? 'Výstup: Nasazení do 14–21 dní · Přímé napojení na stávající API' : 'Deliverable: Shipped in 14–21 days · Direct live API integration',
+        onClick: () => this.selectOffering('ai')
+      },
+      {
+        badge: isCs ? 'PILÍŘ 02 · RAG & DATA' : 'PILLAR 02 · RAG & DATA',
+        title: offeringEnterpriseTitle,
+        text: isCs ? 'Bezpečné vyhledávání nad firemními smlouvami, směrnicemi a technickou dokumentací. Hybridní indexace, privátní cloud a nulové halucinace.' : 'Secure semantic search over company contracts, internal wikis, and technical drawings. Hybrid retrieval, private EU cloud, zero data leaks.',
+        deliverable: isCs ? 'Výstup: Row-Level Security · Přesná citace zdrojových stránek' : 'Deliverable: Row-Level Security · Exact source page citations',
+        onClick: () => this.selectOffering('enterprise')
+      },
+      {
+        badge: isCs ? 'PILÍŘ 03 · VÝVOJ & MVP' : 'PILLAR 03 · SYSTEMS & MVP',
+        title: offeringMvpTitle,
+        text: isCs ? 'Zakázkový vývoj klientských portálů, interních systémů a rychlých MVP. Postaveno na moderním stacku Next.js, Supabase, TypeScript a Python.' : 'Custom client portals, internal operational tools, and startup MVPs engineered on Next.js, Supabase, TypeScript, and Python.',
+        deliverable: isCs ? 'Výstup: Produkční kód ve vašem Git repozitáři · Škálovatelná architektura' : 'Deliverable: Production code in your Git repo · Scalable serverless infra',
+        onClick: () => this.selectOffering('mvp')
+      },
+      {
+        badge: isCs ? 'PILÍŘ 04 · DIAGNOSTIKA' : 'PILLAR 04 · AUDIT & TRAINING',
+        title: offeringTrainingTitle,
+        text: isCs ? 'Procesní diagnostika stávající práce, mapování úzkých hrdel a praktický trénink týmu. Odcházíme, až když systém firma spolehlivě vede sama.' : 'Operational workflow diagnostic, bottleneck mapping, and hands-on team training. We stay until your team operates the systems independently.',
+        deliverable: isCs ? 'Výstup: Technický blueprint · Kalkulace návratnosti (ROI)' : 'Deliverable: Technical Architecture Blueprint · Defensible ROI Model',
+        onClick: () => this.selectOffering('training')
+      }
+    ];
+
+    const nabidkaPhases = isCs ? [
+      { num: '01', time: '1–2 TÝDNY', title: 'Vstupní diagnostika & Audit', desc: 'Zmapujeme skutečnou práci, pravidla a data v provozu. Na konci přesně víte, co stavět, co nestavět a jaká je návratnost.' },
+      { num: '02', time: '14 DNÍ', title: 'Funkční PoC v provozu', desc: 'Malé a rychlé nasazení do jednoho reálného procesu. Žádná sandboxová dema, ale ověření na skutečných datech s lidským dohledem.' },
+      { num: '03', time: '3–4 TÝDNY', title: 'Systémová integrace & Backend', desc: 'Napojení na páteřní ERP, sklad, databáze a API. Ošetření chybových stavů, transakční bezpečnost a auditní logy.' },
+      { num: '04', time: 'PRŮBĚŽNĚ', title: 'Adopce v týmu & Doladění rolí', desc: 'Co funguje, rozšíříme napříč odděleními. Zaškolíme lidi a upravíme procesy tak, aby nový systém všichni reálně používali.' },
+      { num: '05', time: 'DLOUHODOBĚ', title: 'Předání & SLA Garance', desc: 'Předáme provoz vašemu týmu. Zůstáváme k dispozici pro monitoring, bezpečnostní aktualizace a další rozvoj.' }
+    ] : [
+      { num: '01', time: '1–2 WEEKS', title: 'Diagnostic Audit & Scoping', desc: 'We map daily operational data flows and bottlenecks. You get a concrete technical roadmap and a defensible ROI calculation.' },
+      { num: '02', time: '14 DAYS', title: 'Live Operational PoC', desc: 'Rapid deployment into one isolated live workflow under human supervision to validate technical assumptions.' },
+      { num: '03', time: '3–4 WEEKS', title: 'System Integration & Backend', desc: 'Direct bidirectional sync with ERP, CRM, databases, and APIs with strict error handling and audit telemetry.' },
+      { num: '04', time: 'ONGOING', title: 'Team Adoption & Role Tuning', desc: 'Hands-on training and workflow adjustments to ensure team adoption and zero process regression.' },
+      { num: '05', time: 'CONTINUOUS', title: 'Autonomous Run & SLA Support', desc: 'Full handover to your internal team backed by our monitoring, security patches, and ongoing support.' }
+    ];
+
+    const privacyPage = isCs ? {
+      eyebrow: '// PRÁVNÍ INFORMACE',
+      title: 'Zásady ochrany osobních údajů',
+      lastUpdated: 'Poslední aktualizace: 15. září 2026.',
+      sections: [
+        { title: '1. Kdo jsme', body: 'AerisQ („my“, „nás“) je technologické studio se sídlem v Praze, Česká republika, které navrhuje a vyvíjí AI integrace, RAG systémy a zakázkový software pro startupy a firmy v rámci EU a Velké Británie. Tyto zásady vysvětlují, jaké osobní údaje shromažďujeme prostřednictvím tohoto webu a jak s nimi nakládáme v plném souladu s obecným nařízením EU o ochraně osobních údajů (GDPR).' },
+        { title: '2. Jaké údaje sbíráme', body: 'Prostřednictvím formuláře procesního auditu a přihlášení k odběru sbíráme: vaše jméno, firemní e-mail, telefon, specifikaci procesních úzkých hrdel, preferovaný rozpočtový rámec a obsah zpráv, které nám zašlete. Vědomě neshromažďujeme údaje od osob mladších 16 let.' },
+        { title: '3. Proč údaje sbíráme (právní základ)', body: 'Údaje zpracováváme na základě vašeho souhlasu (odesláním formuláře) a našeho oprávněného zájmu na vyřízení vaší obchodní poptávky. Údaje využíváme výhradně k přípravě podkladů pro technický audit, komunikaci a poskytování našich inženýrských služeb.' },
+        { title: '4. Kde jsou data uložena a zabezpečení', body: 'Data z formulářů a klientského portálu jsou bezpečně uložena v databázi Supabase v privátním cloudu v rámci Evropské unie s šifrováním v klidu (encryption at rest). Transakční e-maily jsou odesílány přes zabezpečenou službu Resend. Fakturační údaje jsou zpracovávány v systému Fakturoid.' },
+        { title: '5. Jak dlouho data uchováváme', body: 'Kontaktní a poptávkové údaje uchováváme po dobu 24 měsíců od posledního kontaktu, pokud zákon nevyžaduje delší archivační dobu nebo pokud nepožádáte o jejich dřívější výmaz.' },
+        { title: '6. Cookies a analytika', body: 'Tento web využívá Vercel Web Analytics, analytický nástroj zaměřený na ochranu soukromí, který nepoužívá žádné sledovací cookies třetích stran ani nesbírá osobní identifikátory napříč weby. Web proto nevyžaduje cookie lištu.' },
+        { title: '7. Vaše práva podle GDPR', body: 'Podle GDPR máte právo na přístup ke svým údajům, jejich opravu, výmaz (právo být zapomenut), omezení zpracování a přenositelnost. Pro uplatnění těchto práv nás kontaktujte na petr@aerisq.tech.' },
+        { title: '8. Kontakt', body: 'Dotazy k ochraně osobních údajů směřujte na: petr@aerisq.tech.' }
+      ]
+    } : {
+      eyebrow: '// LEGAL',
+      title: 'Privacy Policy',
+      lastUpdated: 'Last updated: 15 September 2026.',
+      sections: [
+        { title: '1. Who we are', body: 'AerisQ ("we", "us") is an engineering studio based in Prague, Czech Republic, building AI integrations and software for startups and enterprises across the EU and UK. This policy explains what personal data we collect through this site and how we use it, in line with the EU General Data Protection Regulation (GDPR).' },
+        { title: '2. What we collect', body: 'Through the infrastructure audit form and newsletter signup, we collect: your name, business email address, self-reported infrastructure focus and budget range, and any message content you submit. We do not knowingly collect data from anyone under 16.' },
+        { title: '3. Why we collect it (legal basis)', body: 'We process this data based on your consent (submitting the form) and our legitimate interest in responding to business inquiries. We use it to reply to your audit request, send the newsletter if you opted in, and improve our services.' },
+        { title: '4. Where it\'s stored', body: 'Form submissions, newsletter emails, and client-portal data are stored in Supabase (database, authentication, file storage). Transactional emails (magic links, notifications) are sent via Resend. Clients working with us may also have data processed by Fakturoid (invoicing), Trello (project boards), and Google (project reports via Google Docs) where those integrations are used for their engagement.' },
+        { title: '5. How long we keep it', body: 'We retain audit and contact data for 24 months after your last contact with us, unless a longer period is required by law or you ask us to delete it sooner.' },
+        { title: '6. Cookies', body: 'This site uses Vercel Web Analytics, a privacy-focused analytics service that does not use cookies or collect personal identifiers to track you across websites. Because no non-essential cookies are set, no cookie consent banner is required here.' },
+        { title: '7. Your rights', body: 'Under GDPR you have the right to access, correct, delete, or export your data, and to withdraw consent at any time. To exercise these rights, contact us at petr@aerisq.tech.' },
+        { title: '8. Contact', body: 'Questions about this policy: petr@aerisq.tech' }
+      ]
+    };
+
+    const termsPage = isCs ? {
+      eyebrow: '// PRÁVNÍ INFORMACE',
+      title: 'Obchodní podmínky',
+      lastUpdated: 'Poslední aktualizace: 15. září 2026.',
+      sections: [
+        { title: '1. Přijetí podmínek', body: 'Používáním tohoto webu nebo objednáním služeb AerisQ vyjadřujete souhlas s těmito obchodními podmínkami. AerisQ působí jako inženýrské a technologické studio se sídlem v Praze, Česká republika.' },
+        { title: '2. Poskytované služby', body: 'AerisQ poskytuje vývoj softwaru, AI integrace, RAG architektury a konzultační inženýrské služby. Rozsah, harmonogram, etapy a cena konkrétní spolupráce jsou vždy definovány v samostatné písemné smlouvě o dílo nebo objednávce.' },
+        { title: '3. Diagnostická a auditní fáze', body: 'Podmínky, cena a rozsah vstupní procesní diagnostiky jsou stanoveny v individuální nabídce. Informace na tomto webu mají informativní charakter a jsou závazně potvrzeny v písemné dohodě.' },
+        { title: '4. Duševní vlastnictví', body: 'Pokud není písemně dohodnuto jinak, veškerá softwarová díla a výstupy vytvořené pro klienta se po úplném zaplacení stávají výhradním vlastnictvím klienta. AerisQ si vyhrazuje právo využívat své obecné inženýrské know-how, generické knihovny a interní nástroje.' },
+        { title: '5. Omezení odpovědnosti', body: 'V maximálním rozsahu povoleném zákonem je celková odpovědnost AerisQ za jakékoli nároky vyplývající z poskytování služeb omezena výší odměny uhrazené za konkrétní dotčené plnění.' },
+        { title: '6. Rozhodné právo', body: 'Tyto obchodní podmínky se řídí právním řádem České republiky. Případné spory spadají pod pravomoc soudů v Praze, Česká republika.' },
+        { title: '7. Kontaktní údaje', body: 'Dotazy k těmto podmínkám směřujte na: petr@aerisq.tech.' }
+      ]
+    } : {
+      eyebrow: '// LEGAL',
+      title: 'Terms of Service',
+      lastUpdated: 'Last updated: 15 September 2026.',
+      sections: [
+        { title: '1. Acceptance of terms', body: 'By using this site or engaging AerisQ for services, you agree to these terms. AerisQ is an engineering studio based in Prague, Czech Republic. If you do not agree, please do not use the site or engage our services.' },
+        { title: '2. Services', body: 'AerisQ provides software engineering, AI integration, and infrastructure consulting services. The scope, timeline, and price of any engagement are defined in a separate signed agreement or statement of work — this website does not itself constitute a service contract.' },
+        { title: '3. Discovery phase fee', body: 'Where a paid discovery/audit phase is offered, its fee, scope, and refund/credit conditions are set out in the corresponding proposal. Any statement on this site is indicative and confirmed in writing per engagement.' },
+        { title: '4. Intellectual property', body: 'Unless otherwise agreed in writing, deliverables built for a client become the client\'s property upon full payment. AerisQ retains the right to reuse general know-how, non-confidential methods, and internal tooling.' },
+        { title: '5. Limitation of liability', body: 'To the maximum extent permitted by law, AerisQ\'s liability for any claim arising from services is limited to the fees paid for the specific engagement in question.' },
+        { title: '6. Governing law', body: 'These terms are governed by the laws of the Czech Republic. Disputes are subject to the exclusive jurisdiction of the courts of Prague, Czech Republic.' },
+        { title: '7. Contact', body: 'Questions about these terms: petr@aerisq.tech' }
+      ]
+    };
+
     return {
       t,
+      privacyPage, termsPage,
       metaTitle, metaDescription, metaCanonical, metaAltEn, metaAltCs, ogImageUrl, htmlLangValue,
       isHiringActive,
       homeCaseStudies,
@@ -6641,19 +7533,9 @@ class Component extends DCLogic {
       constPage, ecomPage, mfgPage, realPage, hospPage, offAiPage, offMvpPage, offEnterprisePage, offTrainingPage,
       relatedSectorLinks: this.sectorMenuItems.filter(i => i.key !== s.page),
       relatedOfferingLinks: this.offeringMenuItems.filter(i => i.key !== s.page),
-      oboryCards: [
-        { title: hospitalityTitle, text: hospitalityText, onClick: () => this.selectSector('hospitality') },
-        { title: constructionTitle, text: constructionText, onClick: () => this.selectSector('construction') },
-        { title: realestateTitle, text: realestateText, onClick: () => this.selectSector('realestate') },
-        { title: manufacturingTitle, text: manufacturingText, onClick: () => this.selectSector('manufacturing') },
-        { title: ecommerceTitle, text: ecommerceText, onClick: () => this.selectSector('ecommerce') }
-      ],
-      nabidkaCards: [
-        { title: offeringAiTitle, text: offeringAiText, onClick: () => this.selectOffering('ai') },
-        { title: offeringMvpTitle, text: offeringMvpText, onClick: () => this.selectOffering('mvp') },
-        { title: offeringEnterpriseTitle, text: offeringEnterpriseText, onClick: () => this.selectOffering('enterprise') },
-        { title: offeringTrainingTitle, text: offeringTrainingText, onClick: () => this.selectOffering('training') }
-      ],
+      oboryCards,
+      nabidkaCards,
+      nabidkaPhases,
       hospTitle: hospitalityTitle,
       hospText: hospitalityText,
       constTitle: constructionTitle,
@@ -6665,51 +7547,85 @@ class Component extends DCLogic {
       ecomTitle: ecommerceTitle,
       ecomText: ecommerceText,
       goHome: this.goHome, goServices: this.goServices, goStack: this.goStack, goAudit: this.goAudit,
-      goAuditHosp: () => this.goToServiceCalendly('hospitality'), goAuditReal: () => this.goToServiceCalendly('realestate'),
-      goAuditConst: () => this.goToServiceCalendly('construction'), goAuditMfg: () => this.goToServiceCalendly('manufacturing'),
-      goAuditEcom: () => this.openEcomAuditModal(),
+      goAuditHosp: () => this.openAuditModal('hospitality'),
+      goAuditReal: () => this.openAuditModal('realestate'),
+      goAuditConst: () => this.openAuditModal('construction'),
+      goAuditMfg: () => this.openAuditModal('manufacturing'),
+      goAuditEcom: () => this.openAuditModal('ecommerce'),
+      goAuditOffAi: () => this.openAuditModal('offering_ai'),
+      goAuditOffMvp: () => this.openAuditModal('offering_mvp'),
+      goAuditOffEnterprise: () => this.openAuditModal('offering_enterprise'),
+      goAuditOffTraining: () => this.openAuditModal('offering_training'),
+
+      // Universal Sector & Service Audit Modal exports
+      openAuditModal: this.openAuditModal,
+      closeAuditModal: this.closeAuditModal,
+      auditModalOpen: isAuditOpen,
+      auditSubmitted: isAuditSub,
+      auditShowIntake: !isAuditSub,
+      auditModalBadge: auditConfig.badge,
+      auditModalTitle: auditConfig.title,
+      auditModalDesc: auditConfig.desc,
+      auditEntityLabel: auditConfig.entityLabel,
+      auditEntityPlaceholder: auditConfig.entityPlaceholder,
+      auditPlatformLabel: auditConfig.platformLabel,
+      auditPlatformChips,
+      auditBizName: currentBizName,
+      auditEmail: s.auditEmail || s.ecomEmail,
+      auditName: s.auditName || s.ecomName,
+      auditPhone: s.auditPhone || s.ecomPhone,
+      auditHp: s.auditHp || s.ecomHp,
+      setAuditBizName: this.setAuditBizName,
+      setAuditEmail: this.setAuditEmail,
+      setAuditName: this.setAuditName,
+      setAuditPhone: this.setAuditPhone,
+      setAuditHp: this.setAuditHp,
+      handleAuditSubmit: this.handleAuditSubmit,
+      auditSubmitDisabled,
+      auditSubmitBtnStyle,
+      auditSubmitBtnText,
+      auditModalSuccessTitle,
+      auditModalSuccessSub: auditConfig.successSub,
+      auditCalendlyEmbedUrl,
+      auditModalStopProp: (e) => e.stopPropagation(),
+      auditDisclaimer: isCs ? '● 100% diskrétní · Nezávazná 20min konzultace · Bez spamu' : '● 100% confidential · Non-binding 20-min consultation · Zero spam',
+
+      // Ecom backwards-compatibility aliases
       openEcomAuditModal: this.openEcomAuditModal,
       closeEcomAuditModal: this.closeEcomAuditModal,
-      ecomModalOpen: s.ecomModalOpen,
-      ecomStoreName: s.ecomStoreName,
-      ecomPlatform: s.ecomPlatform,
-      ecomEmail: s.ecomEmail,
-      ecomName: s.ecomName,
-      ecomPhone: s.ecomPhone,
-      ecomHp: s.ecomHp,
-      setEcomStoreName: this.setEcomStoreName,
-      setEcomPlatform: this.setEcomPlatform,
-      setEcomEmail: this.setEcomEmail,
-      setEcomName: this.setEcomName,
-      setEcomPhone: this.setEcomPhone,
-      setEcomHp: this.setEcomHp,
-      handleEcomAuditSubmit: this.handleEcomAuditSubmit,
-      ecomSubmitted: s.ecomSubmitted,
-      ecomShowIntake: !s.ecomSubmitted,
-      ecomSubmitDisabled: !(s.ecomStoreName && s.ecomStoreName.trim().length > 0) || s.ecomSubmitting,
-      ecomSubmitBtnStyle: `width:100%;padding:14px 24px;background:${accent};color:#000;border:none;border-radius:6px;font-weight:700;font-size:14px;cursor:pointer;opacity:${(s.ecomStoreName && s.ecomStoreName.trim().length > 0 && !s.ecomSubmitting) ? 1 : 0.4};font-family:'Geist',sans-serif;transition:opacity .2s`,
-      ecomSubmitBtnText: s.ecomSubmitting ? ecomPage.modal.submittingBtn : ecomPage.modal.submitBtn,
-      ecomModalSuccessTitle: ecomPage.modal.successTitle.replace('{name}', s.ecomStoreName || (s.lang === 'cs' ? 'váš e-shop' : 'your store')),
+      ecomModalOpen: isAuditOpen,
+      ecomStoreName: currentBizName,
+      ecomPlatform: currentPlatform,
+      ecomEmail: s.auditEmail || s.ecomEmail,
+      ecomName: s.auditName || s.ecomName,
+      ecomPhone: s.auditPhone || s.ecomPhone,
+      ecomHp: s.auditHp || s.ecomHp,
+      setEcomStoreName: this.setAuditBizName,
+      setEcomPlatform: this.setAuditPlatform,
+      setEcomEmail: this.setAuditEmail,
+      setEcomName: this.setAuditName,
+      setEcomPhone: this.setAuditPhone,
+      setEcomHp: this.setAuditHp,
+      handleEcomAuditSubmit: this.handleAuditSubmit,
+      ecomSubmitted: isAuditSub,
+      ecomShowIntake: !isAuditSub,
+      ecomSubmitDisabled: auditSubmitDisabled,
+      ecomSubmitBtnStyle: auditSubmitBtnStyle,
+      ecomSubmitBtnText: auditSubmitBtnText,
+      ecomModalSuccessTitle: auditModalSuccessTitle,
       ecomStep0Time: ecomPage.steps[0].time, ecomStep0Title: ecomPage.steps[0].title,
       ecomStep1Time: ecomPage.steps[1].time, ecomStep1Title: ecomPage.steps[1].title,
       ecomStep2Time: ecomPage.steps[2].time, ecomStep2Title: ecomPage.steps[2].title,
       ecomStep3Time: ecomPage.steps[3].time, ecomStep3Title: ecomPage.steps[3].title,
       ecomStep4Time: ecomPage.steps[4].time, ecomStep4Title: ecomPage.steps[4].title,
-      ecomCalendlyEmbedUrl: `${CALENDLY_URL}?name=${encodeURIComponent(s.ecomName || s.ecomStoreName)}&email=${encodeURIComponent(s.ecomEmail)}&a1=${encodeURIComponent((s.ecomStoreName || '') + ' (' + s.ecomPlatform + ')')}&utm_campaign=ecommerce_audit&hide_gdpr_banner=1`,
-      ecomPlatformChips: [
-        { id: 'shoptet', label: 'Shoptet', onClick: () => this.setEcomPlatform('shoptet'), style: `padding:7px 14px;border-radius:6px;font-size:12px;font-family:'JetBrains Mono',monospace;cursor:pointer;transition:all .15s;background:${s.ecomPlatform === 'shoptet' ? accent + '22' : 'rgba(255,255,255,.05)'};color:${s.ecomPlatform === 'shoptet' ? accent : '#a1a1aa'};border:1px solid ${s.ecomPlatform === 'shoptet' ? accent : 'rgba(255,255,255,.12)'}` },
-        { id: 'shopify', label: 'Shopify', onClick: () => this.setEcomPlatform('shopify'), style: `padding:7px 14px;border-radius:6px;font-size:12px;font-family:'JetBrains Mono',monospace;cursor:pointer;transition:all .15s;background:${s.ecomPlatform === 'shopify' ? accent + '22' : 'rgba(255,255,255,.05)'};color:${s.ecomPlatform === 'shopify' ? accent : '#a1a1aa'};border:1px solid ${s.ecomPlatform === 'shopify' ? accent : 'rgba(255,255,255,.12)'}` },
-        { id: 'woocommerce', label: 'WooCommerce', onClick: () => this.setEcomPlatform('woocommerce'), style: `padding:7px 14px;border-radius:6px;font-size:12px;font-family:'JetBrains Mono',monospace;cursor:pointer;transition:all .15s;background:${s.ecomPlatform === 'woocommerce' ? accent + '22' : 'rgba(255,255,255,.05)'};color:${s.ecomPlatform === 'woocommerce' ? accent : '#a1a1aa'};border:1px solid ${s.ecomPlatform === 'woocommerce' ? accent : 'rgba(255,255,255,.12)'}` },
-        { id: 'custom', label: s.lang === 'cs' ? 'Vlastní / ERP' : 'Custom / ERP', onClick: () => this.setEcomPlatform('custom'), style: `padding:7px 14px;border-radius:6px;font-size:12px;font-family:'JetBrains Mono',monospace;cursor:pointer;transition:all .15s;background:${s.ecomPlatform === 'custom' ? accent + '22' : 'rgba(255,255,255,.05)'};color:${s.ecomPlatform === 'custom' ? accent : '#a1a1aa'};border:1px solid ${s.ecomPlatform === 'custom' ? accent : 'rgba(255,255,255,.12)'}` }
-      ],
+      ecomCalendlyEmbedUrl: auditCalendlyEmbedUrl,
+      ecomPlatformChips: auditPlatformChips,
       ecomModalStopProp: (e) => e.stopPropagation(),
       ecStep0: () => window._setEcStep && window._setEcStep(0),
       ecStep1: () => window._setEcStep && window._setEcStep(1),
       ecStep2: () => window._setEcStep && window._setEcStep(2),
       ecStep3: () => window._setEcStep && window._setEcStep(3),
       ecStep4: () => window._setEcStep && window._setEcStep(4),
-      goAuditOffAi: () => this.goToServiceCalendly('offering_ai'), goAuditOffMvp: () => this.goToServiceCalendly('offering_mvp'),
-      goAuditOffEnterprise: () => this.goToServiceCalendly('offering_enterprise'), goAuditOffTraining: () => this.goToServiceCalendly('offering_training'),
       goCareers: this.goCareers, goBlog: this.goBlog, goCaseStudies: this.goCaseStudies, goPrivacy: this.goPrivacy, goTerms: this.goTerms,
       toggleSectorsMenu: this.toggleSectorsMenu, sectorsChevronTransform: this.sectorsChevronTransform,
       sectorMenuItems: this.sectorMenuItems, sectorsMenuOpenAria: this.sectorsMenuOpenAria, goObory: this.goObory,
@@ -6898,7 +7814,12 @@ class Component extends DCLogic {
       submitApplication: this.submitApplication,
 
       caseFilters,
-      liveBlogPosts, hasBlogPosts, noBlogPosts,
+      liveBlogPosts: allBlogPosts, hasBlogPosts: allBlogPosts.length > 0, noBlogPosts: allBlogPosts.length === 0,
+      isBlogDetail, isBlogList, activeBlogPost, relatedBlogPosts,
+      blogCategoryTabs, hasFeaturedPost, featuredPost, gridBlogPosts,
+      blogCopied: s.blogCopied, blogNotCopied: !s.blogCopied,
+      openBlogPost: this.openBlogPost, closeBlogPost: this.closeBlogPost,
+      copyArticleLink: this.copyArticleLink, goAuditFromBlog: this.goAuditFromBlog,
       liveCaseStudies, hasCaseStudies, noCaseStudies
     };
   }

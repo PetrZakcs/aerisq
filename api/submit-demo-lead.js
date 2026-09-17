@@ -24,40 +24,28 @@ module.exports = async (req, res) => {
     }
     const name = String(body.name || '').trim();
     const email = String(body.email || '').trim();
-    const sector = String(body.sector || '').slice(0, 60);
-
-    // For ecommerce leads, company (store name) is required; email is optional.
-    // For all other sectors, both name and email are required.
-    const isEcom = sector === 'ecommerce';
+    const sector = String(body.sector || 'general').slice(0, 60);
     const company = String(body.company || '').trim();
-    if (isEcom) {
-      if (!company) {
-        res.status(400).json({ error: 'invalid_input' });
-        return;
-      }
-    } else {
-      if (!name || !EMAIL_RE.test(email)) {
-        res.status(400).json({ error: 'invalid_input' });
-        return;
-      }
+    const platform = String(body.ecomPlatform || body.platform || '').slice(0, 60);
+
+    // Requires at least company name OR (name and valid email)
+    if (!company && !name && !EMAIL_RE.test(email)) {
+      res.status(400).json({ error: 'invalid_input' });
+      return;
     }
 
     await insertRow('demo_leads', {
       name: name || company,
       email: EMAIL_RE.test(email) ? email : null,
       phone: String(body.phone || '').slice(0, 100),
-      company: company.slice(0, 300),
+      company: (company || name).slice(0, 300),
       sector,
-      scenario: String(body.scenario || '').slice(0, 60),
+      scenario: String(body.scenario || 'sector_audit').slice(0, 60),
       lang: body.lang === 'en' ? 'en' : 'cs',
       utm_source: String(body.utmSource || '').slice(0, 200),
       utm_medium: String(body.utmMedium || '').slice(0, 200),
       utm_campaign: String(body.utmCampaign || '').slice(0, 200),
-      // Ecom-specific: platform stored separately for filtering in admin (e.g. sector=ecommerce
-      // AND ecom_platform=shoptet). Falls back gracefully to null for non-ecom sectors.
-      ecom_platform: body.ecomPlatform ? String(body.ecomPlatform).slice(0, 60) : null,
-      // calendly_booked is set to true by /api/calendly-webhook when Calendly fires
-      // booking.created for this lead's email — not set here on initial form submit.
+      ecom_platform: platform || null,
       calendly_booked: false
     });
 
