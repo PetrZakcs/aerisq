@@ -1768,6 +1768,7 @@
                       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px">
                         <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399">// PROJEKTOVÁ EKONOMIKA & UNIT P&L</div>
                         <div style="display:flex;gap:8px;align-items:center">
+                          <button onClick="{{ project.onCopyOfferLink }}" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);color:#fafafa;border-radius:4px;padding:4px 10px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer">🔗 Odkaz na nabídku</button>
                           <button onClick="{{ project.onOpenWeeklyDigestModal }}" style="background:rgba(52,211,153,.15);border:1px solid rgba(52,211,153,.35);color:#34d399;border-radius:4px;padding:4px 10px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;font-weight:700">📋 Generovat páteční digest</button>
                         </div>
                       </div>
@@ -5060,6 +5061,7 @@ Tým AerisQ`;
         projectProfitFormatted: `${pProfitVal.toLocaleString('cs-CZ')} CZK`,
         projectMarginPct: pMarginPct,
         onOpenWeeklyDigestModal: () => this.openProjectWeeklyDigest(p.id),
+        onCopyOfferLink: () => this.copyDigestToClipboard(`https://aerisq.tech/offer?id=${p.id}`),
         teamMembers, hasNoTeamMembers: teamMembers.length === 0,
         newTeamMemberName: draft.teamMemberName,
         newTeamMemberRole: draft.teamMemberRole,

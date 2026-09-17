@@ -39,11 +39,15 @@
       "destination": "/clients.html"
     },
     {
-      "source": "/clients/:path*",
-      "destination": "/clients.html"
+      "source": "/offer",
+      "destination": "/offer.html"
     },
     {
-      "source": "/((?!api/|admin|portal|clients).*)",
+      "source": "/offer/:path*",
+      "destination": "/offer.html"
+    },
+    {
+      "source": "/((?!api/|admin|portal|clients|offer).*)",
       "destination": "/"
     }
   ]
