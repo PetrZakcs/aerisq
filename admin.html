@@ -1223,6 +1223,45 @@
 
               </div>
 
+              <!-- 4. CONVERT OFFER TO CLIENT PROJECT ACTION -->
+              <div style="background:#0a0a0a;border:1px solid rgba(52,211,153,.35);border-radius:8px;padding:22px;display:flex;flex-direction:column;gap:14px">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+                  <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399;letter-spacing:.04em">// PŘEVÉST SCHVÁLENOU NABÍDKU NA PROJEKT KLIENTA</div>
+                  <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399;background:rgba(52,211,153,.1);padding:3px 8px;border-radius:4px;border:1px solid rgba(52,211,153,.25)">Cílový rozpočet: {{ projectPriceTargetFormatted }}</span>
+                </div>
+                <p style="color:#a1a1aa;font-size:12px;margin:0">Když si s klientem plácnete, založte projekt rovnou do systému. Projekt se vytvoří s celkovým schváleným rozpočtem, specifikací nabídky a výchozí strukturou plateb (záloha + doplatek), kterou můžete v administraci dále detailně rozsekat na milníky.</p>
+
+                <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));gap:12px">
+                  <div>
+                    <label style="font-size:11px;color:#71717a;display:block;margin-bottom:4px">Klient pro přiřazení zakázky</label>
+                    <select value="{{ pricingSelectedClientId }}" onChange="{{ setPricingSelectedClientId }}" style="{{ inputStyle }};width:100%">
+                      <sc-for list="{{ pricingClientOptions }}" as="clOpt" hint-placeholder-count="3">
+                        <option value="{{ clOpt.id }}">{{ clOpt.name }}</option>
+                      </sc-for>
+                    </select>
+                  </div>
+                  <div>
+                    <label style="font-size:11px;color:#71717a;display:block;margin-bottom:4px">Název nového projektu</label>
+                    <input type="text" value="{{ pricingProjectNameDraft }}" onChange="{{ setPricingProjectNameDraft }}" onInput="{{ setPricingProjectNameDraft }}" placeholder="Např. AI Analýza povrchu & CV" style="{{ inputStyle }};width:100%">
+                  </div>
+                  <div>
+                    <label style="font-size:11px;color:#71717a;display:block;margin-bottom:4px">Cílový termín dokončení (volitelné)</label>
+                    <input type="date" value="{{ pricingProjectTargetDateDraft }}" onChange="{{ setPricingProjectTargetDateDraft }}" style="{{ inputStyle }};width:100%">
+                  </div>
+                </div>
+
+                <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:6px;border-top:1px solid rgba(255,255,255,.06)">
+                  <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:#a1a1aa;cursor:pointer">
+                    <input type="checkbox" checked="{{ pricingPhase0Hidden }}" onChange="{{ togglePricingPhase0Hidden }}" style="cursor:pointer;accent-color:#34d399">
+                    <span>Zpočátku skrýt v klientském portálu (klient uvidí až po vašem rozsekání milníků)</span>
+                  </label>
+                  <div style="display:flex;gap:10px">
+                    <button onClick="{{ onCopyProposalPitchText }}" style="background:rgba(255,255,255,.08);color:#fafafa;border:1px solid rgba(255,255,255,.15);border-radius:4px;padding:10px 16px;font-weight:600;font-size:12px;font-family:'JetBrains Mono',monospace;cursor:pointer">📋 Zkopírovat nabídku</button>
+                    <button onClick="{{ convertPricingToProject }}" disabled="{{ isConvertingPricing }}" style="background:#34d399;color:#000;border:none;border-radius:4px;padding:10px 18px;font-weight:800;font-size:12px;font-family:'JetBrains Mono',monospace;cursor:pointer;display:inline-flex;align-items:center;gap:6px">🤝 Schválit &amp; Založit projekt klienta</button>
+                  </div>
+                </div>
+              </div>
+
             </div>
           </div>
         </sc-if>
@@ -2941,6 +2980,11 @@ class Component extends DCLogic {
     pricingRetainerDevHours: 15,
     pricingRetainerDevRate: 1800,
     pricingIncludeSupport: true,
+    pricingSelectedClientId: '',
+    pricingProjectNameDraft: '',
+    pricingProjectTargetDateDraft: '',
+    pricingPhase0Hidden: true,
+    isConvertingPricing: false,
 
     ceoPriorities: JSON.parse(localStorage.getItem('aerisq_ceo_priorities') || JSON.stringify([
       { id: 'prio-1', text: 'Uzavřít kontrakt s novým hotelovým řetězcem (MRR 65k)', done: false, owner: 'Petr' },
@@ -3482,6 +3526,106 @@ Tým AerisQ`;
   setPricingRetainerDevHours = (e) => this.setState({ pricingRetainerDevHours: Number(e.target.value) || 0 });
   setPricingRetainerDevRate = (e) => this.setState({ pricingRetainerDevRate: Number(e.target.value) || 0 });
   togglePricingSupport = () => this.setState(prev => ({ pricingIncludeSupport: !prev.pricingIncludeSupport }));
+
+  setPricingSelectedClientId = (e) => this.setState({ pricingSelectedClientId: e.target.value });
+  setPricingProjectNameDraft = (e) => this.setState({ pricingProjectNameDraft: e.target.value });
+  setPricingProjectTargetDateDraft = (e) => this.setState({ pricingProjectTargetDateDraft: e.target.value });
+  togglePricingPhase0Hidden = () => this.setState(prev => ({ pricingPhase0Hidden: !prev.pricingPhase0Hidden }));
+
+  convertPricingToProject = async () => {
+    const s = this.state;
+    const targetClientId = s.pricingSelectedClientId || s.clients[0]?.id;
+    if (!targetClientId) {
+      alert('Nejprve vyberte nebo vytvořte klienta v sekci Klienti.');
+      return;
+    }
+    const client = s.clients.find(c => c.id === targetClientId);
+    const selectedSrv = s.pricingServices.find(srv => srv.id === s.pricingSelectedServiceId) || { name: 'Zakázkový AI vývoj' };
+    const cleanServiceName = (selectedSrv.name || '').replace(/^[\u{1F300}-\u{1F9FF}\u{2600}-\u{27BF}\u{1F1E6}-\u{1F1FF}\u{1F600}-\u{1F64F}\u{1F680}-\u{1F6FF}\u{FE0F}]\s*/u, '').trim();
+    const projectName = (s.pricingProjectNameDraft || '').trim() || cleanServiceName || 'AI Projekt na míru';
+    const targetDate = s.pricingProjectTargetDateDraft || null;
+    const phase0Visible = !s.pricingPhase0Hidden;
+    const offerSummary = this._lastProposalPitchText || '';
+    const targetPrice = Number(this._lastProjectPriceTarget) || 200000;
+
+    this.setState({ isConvertingPricing: true });
+    try {
+      const freshSession = await this.ensureFreshSession();
+      const projRes = await fetch(`${SUPABASE_URL}/rest/v1/projects`, {
+        method: 'POST',
+        headers: {
+          apikey: SUPABASE_ANON_KEY,
+          Authorization: `Bearer ${freshSession?.access_token || ''}`,
+          'Content-Type': 'application/json',
+          Prefer: 'return=representation'
+        },
+        body: JSON.stringify({
+          name: projectName,
+          client_id: targetClientId,
+          phase: 1,
+          target_date: targetDate,
+          phase_0_visible: phase0Visible,
+          offer_summary: offerSummary
+        })
+      });
+      if (!projRes.ok) {
+        throw new Error('Nepodařilo se vytvořit projekt.');
+      }
+      const createdProjList = await projRes.json();
+      const newProj = Array.isArray(createdProjList) ? createdProjList[0] : createdProjList;
+      const newProjId = newProj?.id;
+
+      if (newProjId) {
+        const now = new Date();
+        const m1Date = new Date(now.getTime() + 7 * 86400000).toISOString().split('T')[0];
+        const m2Date = new Date(now.getTime() + 28 * 86400000).toISOString().split('T')[0];
+        const m3Date = new Date(now.getTime() + 45 * 86400000).toISOString().split('T')[0];
+
+        // Default milestone breakdown
+        const initialMilestones = [
+          { project_id: newProjId, title: 'Fáze 1: Discovery & Technická specifikace', due_date: m1Date },
+          { project_id: newProjId, title: 'Fáze 2: AI Core Vývoj & Implementace', due_date: m2Date },
+          { project_id: newProjId, title: 'Fáze 3: QA Testování, Akceptace & Nasazení', due_date: m3Date }
+        ];
+        for (const m of initialMilestones) {
+          await this.mutate('POST', '/rest/v1/milestones', m);
+        }
+
+        // Default payment split (Deposit 50% + Final 50%)
+        const depositAmount = Math.round(targetPrice * 0.5);
+        const balanceAmount = Math.max(0, targetPrice - depositAmount);
+
+        const initialInvoices = [
+          { project_id: newProjId, amount: depositAmount, currency: 'CZK', status: 'unpaid', due_date: m1Date },
+          { project_id: newProjId, amount: balanceAmount, currency: 'CZK', status: 'unpaid', due_date: m3Date }
+        ];
+        for (const inv of initialInvoices) {
+          await this.mutate('POST', '/rest/v1/invoices', inv);
+        }
+
+        this.logAudit('create_project_from_offer', 'projects', newProjId, {
+          projectName,
+          clientId: targetClientId,
+          targetPrice
+        });
+      }
+
+      await this.loadAll(this.state.session);
+      this.setState({
+        activeTab: 'clients',
+        selectedClientFilterTab: 'all',
+        pricingProjectNameDraft: '',
+        pricingProjectTargetDateDraft: '',
+        toastMessage: `✓ Projekt "${projectName}" byl úspěšně vytvořen u klienta ${client?.name || ''} se schváleným rozpočtem.`
+      });
+      setTimeout(() => this.setState({ toastMessage: '' }), 6000);
+    } catch (err) {
+      console.error('[admin] convertPricingToProject error', err);
+      alert('Chyba při zakládání projektu: ' + (err.message || err));
+    } finally {
+      this.setState({ isConvertingPricing: false });
+    }
+  };
 
   setNewPriorityText = (e) => this.setState({ newPriorityText: e.target.value });
   setNewPriorityOwner = (e) => this.setState({ newPriorityOwner: e.target.value });
@@ -6068,6 +6212,8 @@ Vygenerováno z AerisQ Enterprise OS · https://www.aerisq.tech/admin`;
 
     // 1-Click Proposal Pitch Generator
     const pProposalPitchText = `📋 NABÍDKA ŘEŠENÍ & STRUKTURA CENOTVORBY · AERISQ HQ\n\n1. SPECIFIKACE PROJEKTU: ${selectedService.name} (${selectedService.category})\n\n2. FÁZE 0: DISCOVERY & ARCHITEKTURA\n${includeDiscovery ? `- Rozsah: ${discoveryDays} MD (${discoveryHours} hodin konzultací & analýzy)\n- Investice do Discovery: ${discoveryPriceTarget.toLocaleString('cs-CZ')} Kč bez DPH (Rozpětí: ${discoveryPriceFloor.toLocaleString('cs-CZ')} – ${discoveryPriceCeiling.toLocaleString('cs-CZ')} Kč)\n- Výstup: Procesní mapa, technická specifikace a wireframy řešení.` : '- Discovery fáze není vyžadována (přímý přechod do vývoje).'}\n\n3. FÁZE 1–2: PROJEKTOVÁ IMPLEMENTACE (BUILD)\n- Vývojáři: ${devsCount}x (${devDays} MDs / ${devTotalHours} hod)\n${includeUiUx ? `- UI/UX Design: ${uiUxDays} MDs (${uiUxHours} hod)\n` : ''}${includeAiSpecialist ? `- AI / Computer Vision / Prompt specialista: ${aiSpecialistDays} MDs (${aiSpecialistHours} hod)\n` : ''}${includePmQa ? `- QA Tester & Projektový manažer: ${pmQaDays} MDs (${pmQaHours} hod)\n` : ''}- Pracnost vývoje: ${projectTotalHours} hodin celkem\n- AI compute & testovací tokeny: ${aiComputeOneOff.toLocaleString('cs-CZ')} Kč\n- Investice do vývoje (Pravidlo třetin): ${projectPriceTarget.toLocaleString('cs-CZ')} Kč bez DPH\n- Vyjednávací rozptyl vývoje: ${projectPriceFloor.toLocaleString('cs-CZ')} Kč (Floor) – ${projectPriceCeiling.toLocaleString('cs-CZ')} Kč (Ceiling / Express delivery)\n\n4. FÁZE 3: MĚSÍČNÍ PROVOZ, RETAINER & SLA\n- Dedikovaný vývojový čas: ${retainerDevHours} hod/měsíc\n- AI compute & cloud inference: ${aiComputeMonthly.toLocaleString('cs-CZ')} Kč/měsíc\n- Podpora: ${includeSupport ? '24/7 SLA garance a prioritní incident support' : 'Standardní provozní SLA'}\n- Měsíční paušál: ${retainerTarget.toLocaleString('cs-CZ')} Kč/měsíc (Rozpětí: ${retainerFloor.toLocaleString('cs-CZ')} – ${retainerCeiling.toLocaleString('cs-CZ')} Kč/měsíc)\n\n5. CELKOVÁ HODNOTA KONTRAKTU (TCV 1 ROK):\n- Cílová hodnota: ${tcvTarget.toLocaleString('cs-CZ')} Kč bez DPH\n- Rozpětí kontraktu: ${tcvFloor.toLocaleString('cs-CZ')} Kč – ${tcvCeiling.toLocaleString('cs-CZ')} Kč.`;
+    this._lastProposalPitchText = pProposalPitchText;
+    this._lastProjectPriceTarget = projectPriceTarget;
 
     // 6. Weekly CEO Dashboard computations
     const ceoPrioritiesList = (s.ceoPriorities || []).map(p => ({
@@ -6244,6 +6390,18 @@ Vygenerováno z AerisQ Enterprise OS · https://www.aerisq.tech/admin`;
       addPricingService: this.addPricingService,
       pricingProposalPitchText: pProposalPitchText,
       onCopyProposalPitchText: () => this.copyDigestToClipboard(pProposalPitchText),
+
+      pricingClientOptions: (s.clients || []).map(c => ({ id: c.id, name: `${c.name}${c.company ? ' (' + c.company + ')' : ''}` })),
+      pricingSelectedClientId: s.pricingSelectedClientId || (s.clients?.[0]?.id || ''),
+      pricingProjectNameDraft: s.pricingProjectNameDraft !== undefined ? s.pricingProjectNameDraft : (selectedService.name || ''),
+      pricingProjectTargetDateDraft: s.pricingProjectTargetDateDraft || '',
+      pricingPhase0Hidden: s.pricingPhase0Hidden !== false,
+      isConvertingPricing: !!s.isConvertingPricing,
+      setPricingSelectedClientId: this.setPricingSelectedClientId,
+      setPricingProjectNameDraft: this.setPricingProjectNameDraft,
+      setPricingProjectTargetDateDraft: this.setPricingProjectTargetDateDraft,
+      togglePricingPhase0Hidden: this.togglePricingPhase0Hidden,
+      convertPricingToProject: this.convertPricingToProject,
 
       // Weekly CEO Desk exports
       ceoPrioritiesList,
