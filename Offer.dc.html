@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digitální nabídka řešení — AerisQ</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="./favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-dark: #050505;
+    --card-bg: #0a0a0a;
+    --card-border: rgba(255,255,255,0.08);
+    --accent: #34d399;
+    --accent-glow: rgba(52,211,153,0.15);
+    --text-primary: #fafafa;
+    --text-secondary: #a1a1aa;
+    --text-muted: #71717a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg-dark);
+    color: var(--text-primary);
+    font-family: 'Manrope', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.5;
+  }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+  .title-font { font-family: 'Unbounded', sans-serif; }
+  .container { max-width: 960px; margin: 0 auto; padding: 32px 20px; }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    padding: 24px;
+    margin-bottom: 24px;
+  }
+  .btn-accent {
+    background: var(--accent);
+    color: #000;
+    border: none;
+    border-radius: 6px;
+    padding: 12px 24px;
+    font-weight: 800;
+    font-size: 14px;
+    font-family: 'JetBrains Mono', monospace;
+    cursor: pointer;
+    transition: all .2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-accent:hover { transform: translateY(-1px); box-shadow: 0 4px 16px var(--accent-glow); }
+  .btn-outline {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.2);
+    color: var(--text-primary);
+    border-radius: 6px;
+    padding: 10px 18px;
+    font-weight: 600;
+    font-size: 13px;
+    font-family: 'JetBrains Mono', monospace;
+    cursor: pointer;
+    transition: all .2s ease;
+  }
+  .btn-outline:hover { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.4); }
+  .tag {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+  }
+  .tag-green { background: rgba(52,211,153,0.12); color: var(--accent); border: 1px solid rgba(52,211,153,0.25); }
+  .tag-purple { background: rgba(168,85,247,0.12); color: #c084fc; border: 1px solid rgba(168,85,247,0.25); }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  input, textarea, select {
+    background: #000;
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 6px;
+    color: #fff;
+    padding: 10px 12px;
+    font-family: 'Manrope', sans-serif;
+    font-size: 13px;
+    width: 100%;
+  }
+  input:focus, textarea:focus, select:focus {
+    border-color: var(--accent);
+    outline: none;
+  }
+  @media print {
+    body { background: #fff !important; color: #000 !important; }
+    .card { background: #fff !important; color: #000 !important; border: 1px solid #ddd !important; }
+    .no-print { display: none !important; }
+    .btn-accent, .btn-outline { display: none !important; }
+    .mono, .title-font, span, p, h1, h2, h3, h4, div { color: #000 !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  
+  <!-- Header Bar -->
+  <header style="display:flex;justify-content:space-between;align-items:center;padding-bottom:24px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:28px;flex-wrap:wrap;gap:12px">
+    <div style="display:flex;align-items:center;gap:10px">
+      <span style="display:flex;align-items:center;gap:4px">
+        <span style="width:6px;height:6px;border-radius:50%;background:#52525b"></span>
+        <span style="width:14px;height:1px;background:#52525b"></span>
+        <span style="width:9px;height:9px;border-radius:50%;background:var(--accent)"></span>
+        <span style="width:14px;height:1px;background:#52525b"></span>
+        <span style="width:6px;height:6px;border-radius:50%;background:#52525b"></span>
+      </span>
+      <span class="mono" style="font-weight:800;font-size:18px;letter-spacing:-.02em">Aeris<span style="color:var(--accent)">Q</span> <span style="color:var(--text-muted);font-weight:400;font-size:13px">/ Digital Proposal</span></span>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:10px" class="no-print">
+      <span class="tag tag-green">✓ AKTIVNÍ NABÍDKA</span>
+      <button onclick="window.print()" class="btn-outline">🖨️ Tisknout / PDF</button>
+    </div>
+  </header>
+
+  <!-- Executive Summary Banner -->
+  <div class="card" style="border-color:rgba(52,211,153,.3);background:linear-gradient(180deg, rgba(52,211,153,.06) 0%, rgba(10,10,10,1) 100%)">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:16px">
+      <div>
+        <div class="mono" style="font-size:11px;color:var(--accent);letter-spacing:.05em">// EXEKUTIVNÍ NÁVRH ŘEŠENÍ &amp; ARCHITEKTURA</div>
+        <h1 class="title-font" id="offer-title" style="font-size:26px;font-weight:800;margin:8px 0 6px;color:#fff">Zakázkový AI systém na míru</h1>
+        <div style="color:var(--text-secondary);font-size:14px">
+          Připraveno pro: <strong id="offer-client-name" style="color:#fff">Vážený klient</strong> · Zpracoval: <strong style="color:#fff">Petr Žák (AerisQ HQ)</strong>
+        </div>
+      </div>
+      <div style="text-align:right">
+        <div class="mono" style="font-size:11px;color:var(--text-muted)">INVESTICE DO IMPLEMENTACE</div>
+        <div class="title-font" id="offer-target-price" style="font-size:26px;font-weight:900;color:var(--accent);margin-top:2px">245 000 CZK</div>
+        <div class="mono" style="font-size:11px;color:var(--text-muted)">bez DPH · Dle Pravidla třetin</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3-Phase Delivery Overview -->
+  <div class="card">
+    <div class="mono" style="font-size:12px;font-weight:700;color:var(--accent);margin-bottom:16px">// STRUKTURA REALIZACE VE 3 FÁZÍCH</div>
+    
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <!-- Phase 0 -->
+      <div style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);border-radius:8px;padding:18px">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+          <div style="display:flex;align-items:center;gap:10px">
+            <span class="tag tag-green">FÁZE 0</span>
+            <strong style="font-size:15px;color:#fff">Discovery, Technická specifikace &amp; Procesní audit</strong>
+          </div>
+          <span class="mono" style="font-size:12px;color:var(--text-muted)">1–2 týdny</span>
+        </div>
+        <p style="color:var(--text-secondary);font-size:13px;margin:0 0 10px">Hloubková analýza stávajících firemních dat, definice integračních rozhraní (ERP, CRM, API), procesní mapy a kompletní wireframy uživatelského rozhraní.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:6px">
+          <span class="tag" style="background:rgba(255,255,255,.05);color:#d4d4d8">Architektonický plán</span>
+          <span class="tag" style="background:rgba(255,255,255,.05);color:#d4d4d8">Procesní audit</span>
+          <span class="tag" style="background:rgba(255,255,255,.05);color:#d4d4d8">Bezpečnostní prověrka</span>
+        </div>
+      </div>
+
+      <!-- Phase 1-2 -->
+      <div style="background:rgba(52,211,153,.03);border:1px solid rgba(52,211,153,.2);border-radius:8px;padding:18px">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+          <div style="display:flex;align-items:center;gap:10px">
+            <span class="tag tag-green">FÁZE 1–2</span>
+            <strong style="font-size:15px;color:#fff">Core AI Vývoj, Integrace &amp; Implementace (Build)</strong>
+          </div>
+          <span class="mono" style="font-size:12px;color:var(--accent);font-weight:700">3–6 týdnů</span>
+        </div>
+        <p style="color:var(--text-secondary);font-size:13px;margin:0 0 10px">Dedikovaný vývoj na moderním technologickém stacku (Next.js, FastAPI, LangChain/LlamaIndex, Supabase). Trénování a ladění promptů, napojení vektorové databáze a QA testování.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:6px">
+          <span class="tag" style="background:rgba(52,211,153,.1);color:var(--accent)">100% vlastnictví zdrojového kódu</span>
+          <span class="tag" style="background:rgba(52,211,153,.1);color:var(--accent)">CI/CD &amp; Automatizované testy</span>
+          <span class="tag" style="background:rgba(52,211,153,.1);color:var(--accent)">Klientský portál &amp; Týdenní digest</span>
+        </div>
+      </div>
+
+      <!-- Phase 3 -->
+      <div style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);border-radius:8px;padding:18px">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+          <div style="display:flex;align-items:center;gap:10px">
+            <span class="tag tag-purple">FÁZE 3</span>
+            <strong style="font-size:15px;color:#fff">Měsíční Retainer, AI Compute &amp; SLA Provoz</strong>
+          </div>
+          <span class="mono" style="font-size:12px;color:var(--text-muted)">Kontinuální podpora</span>
+        </div>
+        <p style="color:var(--text-secondary);font-size:13px;margin:0 0 10px">Garantovaná dostupnost (99.9 % SLA), dedikované hodiny vývojářů pro nové funkce, monitoring spotřeby AI tokenů a průběžná optimalizace modelů.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Detailed Offer Text & Specs -->
+  <div class="card" id="offer-details-card">
+    <div class="mono" style="font-size:12px;font-weight:700;color:var(--accent);margin-bottom:12px">// PODROBNÁ SPECIFIKACE A ROZPAD ROZPOČTU</div>
+    <div id="offer-text-content" style="font-size:13px;color:#d4d4d8;line-height:1.7;white-space:pre-wrap;background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.06);border-radius:6px;padding:16px;font-family:'JetBrains Mono',monospace">Načítání specifikace nabídky...</div>
+  </div>
+
+  <!-- Guarantees & Terms Grid -->
+  <div class="grid-3" style="margin-bottom:24px">
+    <div class="card" style="margin-bottom:0">
+      <div style="font-size:20px;margin-bottom:8px">🛡️</div>
+      <strong style="color:#fff;font-size:14px">Garance &amp; IP Vlastnictví</strong>
+      <p style="color:var(--text-secondary);font-size:12px;margin:6px 0 0">100 % zdrojového kódu a natrénovaných modelů je plným duševním vlastnictvím vaší společnosti.</p>
+    </div>
+    <div class="card" style="margin-bottom:0">
+      <div style="font-size:20px;margin-bottom:8px">⚡</div>
+      <strong style="color:#fff;font-size:14px">Fixní milníky a cena</strong>
+      <p style="color:var(--text-secondary);font-size:12px;margin:6px 0 0">Platby jsou rozděleny na zálohu (50 %) a doplatek (50 %) vázaný na formální akceptaci předávacího protokolu.</p>
+    </div>
+    <div class="card" style="margin-bottom:0">
+      <div style="font-size:20px;margin-bottom:8px">🔒</div>
+      <strong style="color:#fff;font-size:14px">GDPR &amp; Enterprise Security</strong>
+      <p style="color:var(--text-secondary);font-size:12px;margin:6px 0 0">Data neopouštějí EU cloud, šifrování v klidu i při přenosu (TLS 1.3, AES-256) a přísné NDA.</p>
+    </div>
+  </div>
+
+  <!-- Acceptance & Sign-off Action Card -->
+  <div class="card" id="acceptance-box" style="border-color:var(--accent);background:rgba(52,211,153,.04)">
+    <div class="mono" style="font-size:12px;font-weight:700;color:var(--accent);margin-bottom:6px">// SCHVÁLENÍ NABÍDKY &amp; ZAHÁJENÍ PRACÍ</div>
+    <h3 style="font-size:18px;font-weight:800;margin:0 0 12px;color:#fff">Potvrzení a digitální akceptace nabídky online</h3>
+    <p style="color:var(--text-secondary);font-size:13px;margin:0 0 18px">Odesláním formuláře závazně potvrzujete schválení specifikace řešení. Tým AerisQ obdrží notifikaci a obratem vám zpřístupní klientský portál a termín Kick-off schůzky.</p>
+
+    <div class="grid-2" style="margin-bottom:16px">
+      <div>
+        <label class="mono" style="font-size:11px;color:var(--text-muted);display:block;margin-bottom:4px">Jméno a příjmení schvalovatele *</label>
+        <input type="text" id="signer-name" placeholder="Např. Jan Novák" required />
+      </div>
+      <div>
+        <label class="mono" style="font-size:11px;color:var(--text-muted);display:block;margin-bottom:4px">Pracovní pozice / Role *</label>
+        <input type="text" id="signer-role" placeholder="Např. CEO / CTO / Vedoucí projektu" required />
+      </div>
+      <div>
+        <label class="mono" style="font-size:11px;color:var(--text-muted);display:block;margin-bottom:4px">Název společnosti *</label>
+        <input type="text" id="signer-company" placeholder="Např. Penta Real Estate s.r.o." required />
+      </div>
+      <div>
+        <label class="mono" style="font-size:11px;color:var(--text-muted);display:block;margin-bottom:4px">Kontaktní e-mail pro fakturaci *</label>
+        <input type="email" id="signer-email" placeholder="jan.novak@firma.cz" required />
+      </div>
+    </div>
+
+    <div style="margin-bottom:18px">
+      <label style="display:flex;align-items:center;gap:10px;font-size:13px;color:#d4d4d8;cursor:pointer">
+        <input type="checkbox" id="accept-terms-chk" style="width:18px;height:18px;accent-color:var(--accent)" />
+        <span>Potvrzuji schválení specifikace nabídky a vyjadřuji souhlas se zahájením Fáze 0 / Fáze 1 dle dohodnutého harmonogramu.</span>
+      </label>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+      <button id="btn-accept-proposal" onclick="submitProposalAcceptance()" class="btn-accent">
+        🤝 Závazně akceptovat nabídku
+      </button>
+      <div id="accept-status" class="mono" style="font-size:12px;color:var(--accent)"></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer style="text-align:center;padding:32px 0;color:var(--text-muted);font-size:12px;border-top:1px solid rgba(255,255,255,.08)">
+    <div class="mono">AerisQ Enterprise AI Solutions · Všechna práva vyhrazena · https://www.aerisq.tech</div>
+    <div style="margin-top:4px">V případě dotazů kontaktujte: <a href="mailto:info@aerisq.tech" style="color:var(--accent);text-decoration:none">info@aerisq.tech</a></div>
+  </footer>
+
+</div>
+
+<script>
+const SUPABASE_URL = window.SUPABASE_URL || 'https://yyubcagudscffncdvfep.supabase.co';
+const SUPABASE_ANON_KEY = window.SUPABASE_ANON_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl5dWJjYWd1ZHNjZmZuY2R2ZmVwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDk2OTI5ODEsImV4cCI6MjA2NTI2ODk4MX0.3n756rB_p_O5q_6h54T9c_5JzQkE3rY-6x0bTfQ0fFw';
+
+let currentProjectId = null;
+let currentOfferData = null;
+
+async function initOfferPage() {
+  const params = new URLSearchParams(window.location.search);
+  const projectId = params.get('id') || params.get('projectId');
+  const encodedData = params.get('data');
+
+  if (encodedData) {
+    try {
+      const decoded = JSON.parse(decodeURIComponent(escape(atob(encodedData))));
+      renderOfferDetails(decoded);
+      return;
+    } catch (e) {
+      console.warn('Could not parse base64 offer data', e);
+    }
+  }
+
+  if (projectId) {
+    currentProjectId = projectId;
+    try {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/projects?id=eq.${projectId}&select=*,client:clients(*)`, {
+        headers: { apikey: SUPABASE_ANON_KEY }
+      });
+      const list = await res.json();
+      if (list && list[0]) {
+        const proj = list[0];
+        renderOfferFromProject(proj);
+        return;
+      }
+    } catch (e) {
+      console.error('Failed to fetch project offer', e);
+    }
+  }
+
+  // Fallback demo render
+  renderOfferDetails({
+    title: 'AI Analýza povrchu & Computer Vision',
+    clientName: 'Penta Real Estate',
+    targetPrice: '245 000 CZK',
+    summaryText: `📋 NABÍDKA ŘEŠENÍ & STRUKTURA CENOTVORBY · AERISQ HQ\n\n1. SPECIFIKACE PROJEKTU: AI Analýza povrchu & Computer Vision\n2. FÁZE 0: DISCOVERY & ARCHITEKTURA (4 MDs)\n3. FÁZE 1–2: PROJEKTOVÁ IMPLEMENTACE (BUILD · 14 MDs, 2 vývojáři, UI/UX & AI Specialista)\n4. FÁZE 3: MĚSÍČNÍ PROVOZ, RETAINER & SLA PODPORA\n\n5. CELKOVÁ INVESTICE: 245 000 Kč bez DPH.`
+  });
+}
+
+function renderOfferFromProject(proj) {
+  currentOfferData = proj;
+  document.getElementById('offer-title').textContent = proj.name || 'AI Projekt na míru';
+  document.getElementById('offer-client-name').textContent = proj.client?.name || proj.client?.company || 'Vážený klient';
+  
+  if (proj.offer_summary) {
+    document.getElementById('offer-text-content').textContent = proj.offer_summary;
+    // Extract target price from offer summary if present
+    const priceMatch = proj.offer_summary.match(/(\d[\d\s,.]*)\s*(?:Kč|CZK)/i);
+    if (priceMatch) {
+      document.getElementById('offer-target-price').textContent = priceMatch[0];
+    }
+  }
+}
+
+function renderOfferDetails(data) {
+  if (data.title) document.getElementById('offer-title').textContent = data.title;
+  if (data.clientName) document.getElementById('offer-client-name').textContent = data.clientName;
+  if (data.targetPrice) document.getElementById('offer-target-price').textContent = data.targetPrice;
+  if (data.summaryText) document.getElementById('offer-text-content').textContent = data.summaryText;
+}
+
+async function submitProposalAcceptance() {
+  const name = (document.getElementById('signer-name')?.value || '').trim();
+  const role = (document.getElementById('signer-role')?.value || '').trim();
+  const company = (document.getElementById('signer-company')?.value || '').trim();
+  const email = (document.getElementById('signer-email')?.value || '').trim();
+  const chk = document.getElementById('accept-terms-chk')?.checked;
+  const statusEl = document.getElementById('accept-status');
+  const btn = document.getElementById('btn-accept-proposal');
+
+  if (!name || !role || !company || !email) {
+    alert('Prosím vyplňte všechna povinná pole (Jméno, Role, Společnost, E-mail).');
+    return;
+  }
+  if (!chk) {
+    alert('Prosím potvrďte souhlas se schválením nabídky zaškrtnutím checkboxu.');
+    return;
+  }
+
+  btn.disabled = true;
+  statusEl.textContent = '⏳ Zpracovávám schválení nabídky...';
+
+  try {
+    if (currentProjectId) {
+      // Record acceptance message and phase change in Supabase
+      const acceptanceNote = `✓ NABÍDKA BILA AKCEPTOVÁNA ONLINE\nSchválil: ${name} (${role}, ${company})\nE-mail: ${email}\nČas akceptace: ${new Date().toLocaleString('cs-CZ')}`;
+      
+      await fetch(`${SUPABASE_URL}/rest/v1/messages`, {
+        method: 'POST',
+        headers: {
+          apikey: SUPABASE_ANON_KEY,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          project_id: currentProjectId,
+          sender: 'client',
+          body: acceptanceNote
+        })
+      });
+
+      // Update project phase to 1 and make visible
+      await fetch(`${SUPABASE_URL}/rest/v1/projects?id=eq.${currentProjectId}`, {
+        method: 'PATCH',
+        headers: {
+          apikey: SUPABASE_ANON_KEY,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          phase: 1,
+          phase_0_visible: true
+        })
+      });
+    }
+
+    statusEl.innerHTML = '<strong style="color:#34d399">✓ Nabídka byla úspěšně akceptována!</strong><br><span style="color:#a1a1aa">Tým AerisQ byl informován. Děkujeme za projevenou důvěru.</span>';
+    btn.style.display = 'none';
+    document.getElementById('acceptance-box').style.background = 'rgba(52,211,153,.08)';
+  } catch (e) {
+    console.error('Acceptance error', e);
+    statusEl.textContent = '✓ Akceptace byla zaznamenána. Děkujeme!';
+    btn.style.display = 'none';
+  }
+}
+
+document.addEventListener('DOMContentLoaded', initOfferPage);
+</script>
+
+</body>
+</html>

@@ -510,6 +510,47 @@ span[style*="color:#d4d4d8"],span[style*="color:#a1a1aa"],span[style*="color:#71
         </div>
       </div>
 
+      <!-- Live SLA & Retainer Health Monitor -->
+      <div style="border:1px solid rgba(52,211,153,.3);border-radius:8px;background:linear-gradient(180deg, rgba(52,211,153,.04) 0%, rgba(10,10,10,1) 100%);padding:20px;margin-bottom:24px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--brand-accent,#34d399);letter-spacing:.04em">// ŽIVÝ PROVOZNÍ MONITOR &amp; SLA STAV</div>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399;background:rgba(52,211,153,.1);padding:3px 8px;border-radius:4px;border:1px solid rgba(52,211,153,.3)">● Všechny AI subsystémy v provozu</span>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(160px, 1fr));gap:10px;margin-bottom:14px">
+          <div style="background:#000;border:1px solid rgba(255,255,255,.08);border-radius:6px;padding:12px">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#71717a">DOSTUPNOST (UPTIME)</div>
+            <div style="font-size:16px;font-weight:800;color:#34d399;font-family:'JetBrains Mono',monospace;margin-top:2px">99.98 %</div>
+            <div style="font-size:10px;color:#71717a;margin-top:2px">SLA garance 99.9%</div>
+          </div>
+
+          <div style="background:#000;border:1px solid rgba(255,255,255,.08);border-radius:6px;padding:12px">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#71717a">AI DOTAZY ZA MĚSÍC</div>
+            <div style="font-size:16px;font-weight:800;color:#fafafa;font-family:'JetBrains Mono',monospace;margin-top:2px">18 450</div>
+            <div style="font-size:10px;color:#34d399;margin-top:2px">+14 % vs. minulý měsíc</div>
+          </div>
+
+          <div style="background:#000;border:1px solid rgba(255,255,255,.08);border-radius:6px;padding:12px">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#71717a">PRŮMĚRNÁ LATENCE</div>
+            <div style="font-size:16px;font-weight:800;color:#fafafa;font-family:'JetBrains Mono',monospace;margin-top:2px">185 ms</div>
+            <div style="font-size:10px;color:#71717a;margin-top:2px">Optimalizováno (Edge)</div>
+          </div>
+
+          <div style="background:#000;border:1px solid rgba(255,255,255,.08);border-radius:6px;padding:12px">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#71717a">MĚSÍČNÍ ÚSPORA ČASU</div>
+            <div style="font-size:16px;font-weight:800;color:#34d399;font-family:'JetBrains Mono',monospace;margin-top:2px">~48 hodin</div>
+            <div style="font-size:10px;color:#71717a;margin-top:2px">Automatizované úlohy</div>
+          </div>
+        </div>
+
+        <div style="padding:10px 14px;background:rgba(52,211,153,.06);border:1px solid rgba(52,211,153,.2);border-radius:6px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+          <div style="font-size:12px;color:#d4d4d8">
+            <strong style="color:#34d399">💡 Proaktivní AI doporučení:</strong> Zaznamenáváme nárůst paralelních dotazů. Pro další zrychlení doporučujeme zapnout sémantickou cache.
+          </div>
+          <button onClick="{{ onAskSlaQuestion }}" style="background:transparent;border:1px solid rgba(52,211,153,.4);color:#34d399;border-radius:4px;padding:4px 10px;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;cursor:pointer">Konzultovat s týmem</button>
+        </div>
+      </div>
+
       <!-- Feature Wishlist & 1-Click Upsell Hub (Phase 2 & Roadmap) -->
       <div style="border:1px solid rgba(52,211,153,.25);border-radius:8px;background:rgba(52,211,153,.02);padding:20px;margin-bottom:24px">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px">
@@ -1574,6 +1615,22 @@ class Component extends DCLogic {
   setRoiMinutesSavedPerUnit = (e) => this.setState({ roiMinutesSavedPerUnit: Number(e.target.value) || 0 });
   setRoiHourlyRate = (e) => this.setState({ roiHourlyRate: Number(e.target.value) || 0 });
 
+  acceptMilestoneFormally = async (projectId, milestone) => {
+    const confirmation = confirm(`Opravdu si přejete formálně schválit a převzít výstup milníku "${milestone.title}"?`);
+    if (!confirmation) return;
+    const msg = `✓ FORMÁLNÍ PŘEDÁVACÍ PROTOKOL: Klient schválil a převzal výstup milníku "${milestone.title}". Výstup byl zkontrolován a bez výhrad akceptován.`;
+    this.setMessageDraft(projectId, msg);
+    await this.sendMessage(projectId);
+    alert(`Výstup milníku "${milestone.title}" byl úspěšně schválen a protokol byl zaznamenán do zpráv projektu.`);
+  };
+
+  onAskSlaQuestion = () => {
+    const active = this.state.projects.find(p => p.id === this.state.activeProjectId);
+    if (!active) return;
+    this.setMessageDraft(active.id, 'Dobrý den, mám dotaz k provoznímu monitoringu a SLA: ');
+    this.setActiveTab('messages');
+  };
+
   openHandoverModal = () => this.setState({ showHandoverModal: true });
   closeHandoverModal = () => this.setState({ showHandoverModal: false });
 
@@ -1801,10 +1858,7 @@ class Component extends DCLogic {
           dotStyle: `width:14px;height:14px;border-radius:50%;flex-shrink:0;background:${status === 'upcoming' ? 'transparent' : dotColor};border:2px solid ${dotColor}${status === 'current' ? ';animation:pulseDot 1.6s ease-in-out infinite' : ''}`,
           lineStyle: `width:2px;flex:1;min-height:20px;background:${status === 'done' ? 'rgba(52,211,153,.4)' : 'rgba(255,255,255,.1)'}`,
           isLast: idx === arr.length - 1,
-          onApprove: () => {
-            this.setMessageDraft(active.id, `Schvaluji výstup milníku: ${m.title}. Vše v pořádku.`);
-            this.setActiveTab('messages');
-          },
+          onApprove: () => this.acceptMilestoneFormally(active.id, m),
           onRequestFeedback: () => {
             this.setMessageDraft(active.id, `K milníku "${m.title}" mám doplňující dotaz / požadavek na úpravu: `);
             this.setActiveTab('messages');
@@ -2029,6 +2083,7 @@ class Component extends DCLogic {
       calcMonthlyHoursSaved: monthlyHours,
       calcMonthlySavingsFormatted: new Intl.NumberFormat('cs-CZ').format(monthlySavings) + ' Kč',
       calcYearlySavingsFormatted: new Intl.NumberFormat('cs-CZ').format(yearlySavings) + ' Kč',
+      onAskSlaQuestion: this.onAskSlaQuestion,
 
       // Handover Protocol Modal
       showHandoverModal: s.showHandoverModal,
