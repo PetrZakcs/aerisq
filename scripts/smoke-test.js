@@ -28,7 +28,7 @@ async function check(name, fn) {
 async function main() {
   console.log(`Smoke-testing ${BASE}\n`);
 
-  for (const path of ['/', '/admin', '/clients', '/portal']) {
+  for (const path of ['/', '/admin', '/clients', '/portal', '/blog', '/careers', '/obory/reality', '/o-nas', '/kontakt']) {
     await check(`GET ${path} returns 200`, async () => {
       const res = await fetch(`${BASE}${path}`);
       return res.status === 200;

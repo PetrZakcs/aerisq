@@ -1388,8 +1388,8 @@ create table if not exists demo_stats (
 create table if not exists demo_leads (
   id uuid primary key default gen_random_uuid(),
   created_at timestamptz not null default now(),
-  name text not null,
-  email text not null,
+  name text,
+  email text,
   phone text,
   company text,
   sector text,
@@ -1397,8 +1397,18 @@ create table if not exists demo_leads (
   lang text,
   utm_source text,
   utm_medium text,
-  utm_campaign text
+  utm_campaign text,
+  ecom_platform text,
+  calendly_booked boolean default false,
+  calendly_booked_at timestamptz
 );
+
+-- Pokud již tabulku demo_leads máte vytvořenou, přidejte nové sloupce:
+alter table demo_leads add column if not exists ecom_platform text;
+alter table demo_leads add column if not exists calendly_booked boolean default false;
+alter table demo_leads add column if not exists calendly_booked_at timestamptz;
+alter table demo_leads alter column email drop not null;
+alter table demo_leads alter column name drop not null;
 
 -- Atomic increment (avoids losing counts to a read-then-write race under ad traffic).
 create or replace function increment_demo_stat(p_sector text)
@@ -1420,9 +1430,17 @@ $$;
 
 alter table demo_stats enable row level security;
 alter table demo_leads enable row level security;
--- No public policies needed: both tables are only ever read/written via the service_role key in
--- /api/demo-stat.js and /api/submit-demo-lead.js (same pattern as audit_requests), never directly
--- from the browser with the anon key.
+
+-- Staff RLS politiky pro zobrazení a správu demo leads v Admin panelu:
+drop policy if exists staff_read_demo_leads on demo_leads;
+create policy staff_read_demo_leads on demo_leads for select using (
+  exists (select 1 from team_members where email = auth.email())
+);
+
+drop policy if exists staff_all_demo_leads on demo_leads;
+create policy staff_all_demo_leads on demo_leads for all using (
+  exists (select 1 from team_members where email = auth.email())
+);
 ```
 
 Bez tohoto kroku demo dál funguje (formulář se odešle, Calendly se zobrazí), jen živý čítač

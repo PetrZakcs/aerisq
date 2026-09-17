@@ -35,12 +35,18 @@ module.exports = async (req, res) => {
       return;
     }
 
+    const primaryEmail = (client.email || '').split(/[,;]/)[0].trim();
+    if (!primaryEmail) {
+      res.status(400).json({ error: 'invalid_email' });
+      return;
+    }
+
     // Already invited: just resend the magic link instead of trying (and failing) to create a
     // second auth account for the same email.
     if (!client.auth_user_id) {
       let authUserId;
       try {
-        const created = await adminCreateUser({ email: client.email, emailConfirm: true });
+        const created = await adminCreateUser({ email: primaryEmail, emailConfirm: true });
         authUserId = created.id;
       } catch (e) {
         // The email already has a Supabase Auth account — most commonly a staff member's own
@@ -48,14 +54,14 @@ module.exports = async (req, res) => {
         // auth_user_id link got lost. Recover by linking to that existing account instead of
         // failing the whole invite.
         if (!e.isDuplicateEmail) throw e;
-        const existing = await getUserByEmail(client.email);
+        const existing = await getUserByEmail(primaryEmail);
         if (!existing) throw e;
         authUserId = existing.id;
       }
       await updateRow('clients', `id=eq.${encodeURIComponent(clientId)}`, { auth_user_id: authUserId });
     }
 
-    const emailSent = await sendMagicLink(client.email, PORTAL_URL);
+    const emailSent = await sendMagicLink(primaryEmail, PORTAL_URL);
     if (!emailSent) {
       // The account exists at this point even if the email failed (rate limit, no SMTP
       // configured, etc.) — say so plainly instead of a blanket ok:true so admin.html can show a

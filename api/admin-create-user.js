@@ -15,17 +15,28 @@ module.exports = async (req, res) => {
     return;
   }
   try {
-    const caller = await getCallerStaff(req, ['admin']);
+    const caller = await getCallerStaff(req, ['super_admin', 'admin']);
     if (!caller) {
       res.status(401).json({ error: 'not_authenticated' });
       return;
     }
 
+    const { getStaffRole } = require('./_lib/supabaseAdmin');
+    const callerRole = await getStaffRole(caller.id);
+
     const body = req.body || {};
     const fullName = String(body.fullName || '').trim();
     const email = String(body.email || '').trim();
     const password = String(body.password || '');
-    const role = ['admin', 'editor', 'viewer', 'sales'].includes(body.role) ? body.role : 'admin';
+    const requestedRole = ['super_admin', 'admin', 'developer', 'editor', 'viewer', 'sales'].includes(body.role) ? body.role : 'admin';
+
+    // Strict security rule: Only an existing super_admin can create or assign a super_admin account
+    if (requestedRole === 'super_admin' && callerRole !== 'super_admin') {
+      res.status(403).json({ error: 'forbidden', message: 'Pouze Super Admin může vytvářet další účty s rolí Super Admin.' });
+      return;
+    }
+
+    const role = requestedRole;
 
     if (!fullName || !/^\S+@\S+\.\S+$/.test(email) || password.length < 8) {
       res.status(400).json({ error: 'invalid_input', message: 'Full name, valid email, and a password of at least 8 characters are required.' });

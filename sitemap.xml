@@ -79,6 +79,12 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
-  <!-- Locked for now (thin/coming-soon content, noindex on the live page): vyroba, stavebnictvi,
-       ecommerce-logistika. Add back here once each has real page content. -->
+  <url>
+    <loc>https://aerisq.tech/obory/ecommerce-logistika</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://aerisq.tech/obory/ecommerce-logistika"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aerisq.tech/obory/ecommerce-logistika?lang=en"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <!-- Locked for now (thin/coming-soon content, noindex on the live page): vyroba, stavebnictvi. Add back here once each has real page content. -->
 </urlset>
