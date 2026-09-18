@@ -1585,6 +1585,9 @@
                   <div>
                     <h3 style="margin:0 0 4px;font-size:15px;color:#fafafa">{{ bk.displayName }}</h3>
                     <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#71717a">{{ bk.displayContact }}</div>
+                    <sc-if value="{{ bk.hasRoiContext }}" hint-placeholder-val="{{ false }}">
+                      <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#fbbf24;margin-top:4px">📊 {{ bk.roi_context }}</div>
+                    </sc-if>
                   </div>
                   <span style="padding:5px 10px;background:rgba(52,211,153,.1);color:#34d399;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;white-space:nowrap">{{ bk.serviceLabel }}</span>
                 </div>
@@ -2835,7 +2838,7 @@ const BOOKING_SERVICE_LABELS = {
   ecommerce: 'E-commerce & Logistika',
   offering_ai: 'AI integrace', offering_mvp: 'MVP engineering',
   offering_enterprise: 'Enterprise škálovatelnost', offering_training: 'Trénink týmu',
-  audit_wizard: 'Audit (hlavní formulář)'
+  audit_wizard: 'Audit (hlavní formulář)', roi_calculator: 'ROI kalkulačka'
 };
 // Formats a lead's ROI figure with the right currency symbol/suffix -- see the "audit request
 // leads" section (roiSummary) for why this exists (roi_saved_yearly used to always render as
@@ -6704,6 +6707,7 @@ Vygenerováno z AerisQ Enterprise OS · https://www.aerisq.tech/admin`;
           // instead of a blank name/line.
           displayName: b.invitee_name || 'Dokončeno na Calendly (bez detailu)',
           displayContact: b.invitee_email || '—',
+          hasRoiContext: !!b.roi_context,
           notes: notesValue,
           onNotesChange: (e) => {
             const val = e.target.value;

@@ -17,7 +17,7 @@ module.exports.config = { api: { bodyParser: false } };
 
 const ALLOWED_SERVICES = new Set([
   'hospitality', 'realestate', 'construction', 'manufacturing', 'offering_ai', 'offering_mvp', 'offering_enterprise',
-  'offering_training', 'audit_wizard', 'ecommerce', 'unknown'
+  'offering_training', 'audit_wizard', 'ecommerce', 'roi_calculator', 'unknown'
 ]);
 
 async function readRawBody(req) {
@@ -107,10 +107,15 @@ module.exports = async (req, res) => {
     }
     const service = ALLOWED_SERVICES.has(body.service) ? body.service : 'unknown';
     const email = body.email ? String(body.email).trim().toLowerCase() : null;
+    // Snapshot of the ROI calculator's sliders at the moment the visitor clicked through to
+    // Calendly (see openRoiCalendly/computeRoiContext in index.html) -- only ever set for the
+    // roi_calculator service, null for every other caller.
+    const roiContext = body.roiContext ? String(body.roiContext).slice(0, 300) : null;
     await insertRow('bookings', {
       service,
       invitee_name: body.name ? String(body.name).slice(0, 300) : null,
-      invitee_email: email ? email.slice(0, 300) : null
+      invitee_email: email ? email.slice(0, 300) : null,
+      roi_context: roiContext
     });
     if (email) {
       try {

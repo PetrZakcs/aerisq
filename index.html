@@ -4170,7 +4170,7 @@ const DICT = {
     heroTitle: 'Cut 40+ hours of manual overhead per person. Scale operations with zero headcount bloat.',
     heroSub: "No generic chatbot templates. We eliminate repetitive copy-paste workflows and replace them with enterprise-grade autonomous AI agents. Zero data entry errors in CRM & ERP, faster turnaround, and a measurable ROI case.",
     heroSub2: "Or: we engineer your startup's MVP on the same high-scale Silicon Valley tech stack.",
-    ctaDeployAI: 'Calculate Savings in ROI Tool ↓', ctaBuildMVP: 'Initiate Audit / MVP →',
+    ctaDeployAI: 'Book a Call About Your Savings →', ctaBuildMVP: 'Initiate Audit / MVP →',
     heroTrust1: '100% Private Cloud / GDPR', heroTrust2: 'Working PoC in 14 days', heroTrust3: 'Zero changes to CRM/ERP',
     roiEyebrow: '// FINANCIAL IMPACT & ROI', roiTitle: 'What is manual routine work costing your business?',
     roiTeamSize: 'Team Size (back-office / ops / support)', roiWeeklyHours: 'Weekly Routine Hours per Person',
@@ -4408,7 +4408,7 @@ const DICT = {
     heroTitle: 'Ušetřete 40+ hodin manuální práce na zaměstnance.',
     heroSub: 'Nahradíme chybové přepisování e-mailů, faktur a tabulek spolehlivými AI agenty přímo ve vašich systémech. Nulová chybovost v CRM a ERP, okamžitá odezva a měřitelná návratnost investice.',
     heroSub2: 'Nebo: postavíme MVP vašeho startupu na stejném technologickém stacku jako v Silicon Valley.',
-    ctaDeployAI: 'Spočítat úspory v kalkulačce ↓', ctaBuildMVP: 'Poptat audit / MVP →',
+    ctaDeployAI: 'Domluvit hovor o úsporách →', ctaBuildMVP: 'Poptat audit / MVP →',
     heroTrust1: '100% privátní cloud / GDPR', heroTrust2: 'Funkční PoC do 14 dnů', heroTrust3: 'Bez nutnosti měnit CRM/ERP',
     roiEyebrow: '// FINANČNÍ NÁVRATNOST & ROI', roiTitle: 'Kolik peněz ztrácí vaše firma na manuální rutině?',
     roiTeamSize: 'Velikost týmu (podpora / administrativa / back-office)', roiWeeklyHours: 'Hodin týdně na rutinní práci na osobu',
@@ -5695,9 +5695,11 @@ class Component extends DCLogic {
     postToApi('/api/calendly-webhook', {
       service: this._pendingBookingService || 'unknown',
       email: this.state.ecomEmail || undefined,
-      name: this.state.ecomName || undefined
+      name: this.state.ecomName || undefined,
+      roiContext: this._pendingRoiContext || undefined
     });
     this._pendingBookingService = null;
+    this._pendingRoiContext = null;
   };
 
   scrollToId(id) {
@@ -5761,6 +5763,36 @@ class Component extends DCLogic {
     trackEvent('audit_cta_click', { source: serviceKey });
     this._pendingBookingService = serviceKey;
     const url = `${CALENDLY_URL}?utm_campaign=${serviceKey}&utm_source=aerisq_site&hide_gdpr_banner=1`;
+    window.open(url, '_blank');
+  };
+
+  // Same formula as the #roi section's render-time calculation (see the HOURLY_RATE_*/
+  // AUTOMATION_SHARE constants in render()) -- duplicated rather than shared since render() computes
+  // it inline from locals that aren't otherwise exposed as instance state. Produces a short, plain-
+  // language summary of whatever the visitor currently has the sliders set to, so a staff member
+  // reading admin's bookings list knows what number the visitor was looking at before they booked.
+  computeRoiContext() {
+    const s = this.state;
+    const HOURLY_RATE_CZK = 280, HOURLY_RATE_EUR = 25, HOURLY_RATE_GBP = 22, AUTOMATION_SHARE = 0.35;
+    const savedHoursMonthly = Math.round(s.employees * s.hoursPerDay * AUTOMATION_SHARE * 4.33);
+    const hourlyRate = s.lang === 'cs' ? HOURLY_RATE_CZK : (s.roiCurrency === 'GBP' ? HOURLY_RATE_GBP : HOURLY_RATE_EUR);
+    const savedYearly = Math.round(savedHoursMonthly * 12 * hourlyRate);
+    const fteSaved = (savedHoursMonthly / 160).toFixed(1);
+    const currencyLabel = s.lang === 'cs' ? 'Kč' : (s.roiCurrency === 'GBP' ? '£' : '€');
+    const yearlyFormatted = savedYearly.toLocaleString(s.lang === 'cs' ? 'cs-CZ' : 'en-US');
+    return `${s.employees} employees, ${s.hoursPerDay}h/day -> ~${fteSaved} FTE, ~${currencyLabel}${yearlyFormatted}/yr`;
+  }
+
+  // Same "straight to Calendly, nothing required" pattern as goToServiceCalendly above -- used by
+  // the hero's savings CTA and the ROI section's own CTA, which used to just scroll further down the
+  // page (to the calculator, then to the on-page audit wizard) instead of going straight to booking.
+  // The ROI numbers still reach admin: computeRoiContext() snapshots them now, onCalendlyMessage
+  // attaches that snapshot to the booking once Calendly confirms it actually happened.
+  openRoiCalendly = (source) => {
+    trackEvent('audit_cta_click', { source });
+    this._pendingBookingService = 'roi_calculator';
+    this._pendingRoiContext = this.computeRoiContext();
+    const url = `${CALENDLY_URL}?utm_campaign=roi_calculator&utm_source=aerisq_site&hide_gdpr_banner=1`;
     window.open(url, '_blank');
   };
   goCareers = () => this.goTo('careers');
@@ -5943,9 +5975,9 @@ class Component extends DCLogic {
     }
   };
 
-  heroDeployAI = () => { trackEvent('audit_cta_click', { source: 'hero_deploy_ai' }); this.goTo('home', 'roi'); };
+  heroDeployAI = () => this.openRoiCalendly('hero_deploy_ai');
   heroBuildMVP = () => { trackEvent('audit_cta_click', { source: 'hero_build_mvp' }); this.goTo('home', 'audit'); };
-  goAuditWithRoi = () => { trackEvent('audit_cta_click', { source: 'roi_calculator' }); this.goTo('home', 'audit'); };
+  goAuditWithRoi = () => this.openRoiCalendly('roi_calculator_cta');
 
   // --- Hospitality "try the agent" demo -------------------------------------------------------
 
