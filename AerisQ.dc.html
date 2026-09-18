@@ -1022,6 +1022,10 @@ body{animation:pageFadeIn .35s ease both}
       <div style="font-family:'Geist Mono',monospace;font-size:11px;color:{{ accentColor }};letter-spacing:.04em;margin-bottom:10px;text-transform:uppercase">{{ t.commitTitle }}</div>
       <div style="font-family:'Geist',sans-serif;font-size:14px;color:#a1a1aa;line-height:1.6">{{ t.commitDesc }}</div>
     </div>
+    <div class="interactive-card" style="border:1px solid rgba(255,255,255,.08);border-radius:6px;padding:26px;background:#0a0a0b">
+      <div style="font-family:'Geist Mono',monospace;font-size:11px;color:{{ accentColor }};letter-spacing:.04em;margin-bottom:10px;text-transform:uppercase">{{ t.onpremTitle }}</div>
+      <div style="font-family:'Geist',sans-serif;font-size:14px;color:#a1a1aa;line-height:1.6">{{ t.onpremDesc }}</div>
+    </div>
   </div>
 </section>
 
@@ -4275,6 +4279,7 @@ const DICT = {
       { who: 'AI consultants', what: 'Analysis and recommendations', where: 'They hand over a report. Implementation stays with you.', isUs: false },
       { who: 'Dev agencies', what: 'Custom code to spec', where: "They hand over a repo. Whether the team uses it isn't their problem.", isUs: false },
       { who: 'No-code AI tools', what: 'A chatbot that answers a few questions', where: 'They work for a demo. Not for production with edge cases and exceptions.', isUs: false },
+      { who: 'Transformation consultancies', what: 'A strategy roadmap and workshops', where: "They hand over a plan. Building it, and getting your team to actually use it, is a separate engagement.", isUs: false },
       { who: 'AerisQ', what: 'Architecture, code, and a trained team', where: 'We stay until your team owns the new way of working, not just the code. And we stay after that too.', isUs: true }
     ],
     slaEyebrow: '// TECHNICAL GUARANTEES', slaTitle: 'SLA & security checklist.',
@@ -4282,8 +4287,9 @@ const DICT = {
     hallucTitle: 'GROUNDED AI RESPONSES', hallucDesc: 'Our RAG architecture strictly grounds AI responses in verified data from your internal documents.',
     speedTitle: 'DELIVERY SPEED', speedDesc: 'We deliver the first working prototype (PoC) within 14 days of kickoff.',
     commitTitle: 'SLA AFTER LAUNCH', commitDesc: "Once deployed, the system runs under continuous automated monitoring and an agreed SLA — not unsupervised until you happen to report a problem.",
+    onpremTitle: 'ON-PREMISE HOSTING', onpremDesc: "For data that can't leave the building, we deploy the same agents and models on your own hardware — no cloud round-trip, no vendor lock-in on the model layer.",
     processClosing: "The engagement doesn't end on a date — it ends when your team can actually run it. Even then we stay available for changes and consultations, as the team that built the system, not a ticket queue.",
-    auditEyebrow: '// SYSTEM AUDIT', auditTitle: 'Initiate your infrastructure audit', auditScarcity: '◆ Only 3 audit slots open this quarter',
+    auditEyebrow: '// OPERATIONS AUDIT', auditTitle: 'Initiate your operations audit', auditScarcity: '◆ We take on a limited number of new engagements at a time',
     stepLabel: 'STEP', step1Title: 'Select Infrastructure Focus', step2Title: 'Target Budget / Scope',
     qualifyStepTitle: "A Few Quick Questions", qualifyStepSub: 'Pick whatever fits best — this is what actually shapes the audit.',
     step4Title: 'Contact Details',
@@ -4342,7 +4348,7 @@ const DICT = {
     caseEyebrow: '// CASE STUDIES', caseTitle: 'Systems we shipped into production.',
     caseSub1: 'Real project breakdowns — problem, solution, stack. Added here once client work wraps and clears for public sharing.',
     caseEmpty: 'Case studies coming soon.',
-    caseFilterAll: 'All', caseFilterAi: 'AI Integration', caseFilterMvp: 'Startup MVP', caseFilterEnterprise: 'Enterprise Scalability',
+    caseFilterAll: 'All', caseFilterAi: 'AI Integration', caseFilterMvp: 'Rapid Prototyping', caseFilterEnterprise: 'Enterprise Scalability',
     offeringTrainingLabel: 'Team Training', offeringTrainingTitle: 'Team Training & Handover',
     offeringTrainingText: 'We deploy AI agents and tools directly into your operations — but without a trained team, they sit unused within a month. We teach the people who will actually use them daily: how to prompt effectively, when not to trust an AI output, and how to extend the tool on their own. After handover we stay available for consultations and changes, just at a smaller scale. No generic "future of AI" workshops — just hands-on work on your own data and your own processes.',
     clientPortal: 'Client Portal',
@@ -4499,6 +4505,7 @@ const DICT = {
     case02Solution: 'Python pipeline automaticky čte přílohy, extrahuje data přes LLM a zapisuje je přímo do ERP přes jeho API s nulovou chybovostí.',
     problemLabel: 'PROBLÉM', solutionLabel: 'ŘEŠENÍ',
     roadmapEyebrow: '// PRACOVNÍ POSTUP', roadmapTitle: 'Jak pracujeme.',
+    auditEyebrow: '// AUDIT PROVOZU', auditTitle: 'Zahajte audit svého provozu', auditScarcity: '◆ Nový běh přijímáme jen v omezeném počtu najednou',
     phase01Title: 'Placená fáze discovery', phase01Time: '2–6 TÝDNŮ (DLE VELIKOSTI)',
     phase01Desc: 'Technický audit vašeho současného stacku, analýza interních dat a dodání robustního architektonického blueprintu s jasným ROI odhadem a pevnou cenou. Poplatek se vrací zpět při podpisu celého projektu.',
     phase01Badge: 'GARANCE PEVNÉ CENY — 100% refundovatelná discovery fáze',
@@ -4514,6 +4521,7 @@ const DICT = {
       { who: 'AI konzultanti', what: 'Analýzu a doporučení', where: 'Předají zprávu. Implementace zůstává na vás.', isUs: false },
       { who: 'Vývojářské agentury', what: 'Kód na zakázku podle zadání', where: 'Předají repozitář. Jestli ho tým používá, už neřeší.', isUs: false },
       { who: 'No-code AI nástroje', what: 'Chatbot, co odpoví na pár otázek', where: 'Fungují na demo. Ne na provoz s výjimkami a edge-case daty.', isUs: false },
+      { who: 'Transformační poradenské firmy', what: 'Strategický plán a workshopy', where: 'Předají plán. Jeho stavba a to, aby ho tým reálně používal, je samostatná (a další) zakázka.', isUs: false },
       { who: 'AerisQ', what: 'Architekturu, kód i zaškolený tým', where: 'Zůstáváme, dokud tým nezvládne nový způsob práce, ne jen kód. A zůstáváme i pak.', isUs: true }
     ],
     slaEyebrow: '// TECHNICKÉ ZÁRUKY', slaTitle: 'SLA a bezpečnostní checklist.',
@@ -4521,6 +4529,7 @@ const DICT = {
     hallucTitle: 'ODPOVĚDI VÁZANÉ NA DATA', hallucDesc: 'Naše RAG architektura striktně omezuje odpovědi AI na ověřená data z vašich interních dokumentů.',
     speedTitle: 'RYCHLOST DODÁNÍ', speedDesc: 'První funkční prototyp (PoC) dodáváme do 14 dnů od zahájení.',
     commitTitle: 'SLA PO SPUŠTĚNÍ', commitDesc: 'Nasazený systém běží pod nepřetržitým automatizovaným monitoringem a dohodnutým SLA — ne bez dohledu, dokud sami nenahlásíte problém.',
+    onpremTitle: 'ON-PREMISE HOSTING', onpremDesc: 'Pro data, která nemohou opustit budovu, nasadíme stejné agenty a modely přímo na vašem hardwaru — bez cesty do cloudu a bez závislosti na jednom modelovém dodavateli.',
     processClosing: 'Konec spolupráce neurčuje kalendář, ale to, jestli to váš tým reálně provozuje sám. I pak zůstáváme dostupní pro úpravy a konzultace — jako tým, který systém postavil, ne jako podpora do e-mailu.',
     stepLabel: 'KROK', step1Title: 'Vyberte oblast zaměření', step2Title: 'Cílový rozpočet / rozsah',
     qualifyStepTitle: 'Pár rychlých otázek', qualifyStepSub: 'Vyberte, co nejlíp sedí — tohle nám ve skutečnosti audit nasměruje.',
@@ -4580,7 +4589,7 @@ const DICT = {
     caseEyebrow: '// PŘÍPADOVÉ STUDIE', caseTitle: 'Systémy, které jsme dodali do produkce.',
     caseSub1: 'Rozbor reálných projektů — problém, řešení, použitý stack. Přidáváme je, jak se spolupráce s klienty uzavírá a dostaneme svolení je zveřejnit.',
     caseEmpty: 'Případové studie již brzy.',
-    caseFilterAll: 'Vše', caseFilterAi: 'Integrace AI', caseFilterMvp: 'MVP pro startup', caseFilterEnterprise: 'Enterprise škálovatelnost',
+    caseFilterAll: 'Vše', caseFilterAi: 'Integrace AI', caseFilterMvp: 'Rychlé prototypování', caseFilterEnterprise: 'Enterprise škálovatelnost',
     offeringTrainingLabel: 'Trénink týmu', offeringTrainingTitle: 'Trénink a předání týmu',
     offeringTrainingText: 'Nasazujeme AI agenty a nástroje přímo do vašeho provozu — ale bez zaškoleného týmu skončí za měsíc nepoužívané. Naučíme lidi, kteří s nimi budou pracovat každý den: jak promptovat, kdy AI výstupu nevěřit a jak nástroj rozšiřovat sami. Po předání zůstáváme dostupní na konzultace a úpravy, jen v menším rozsahu. Žádné obecné workshopy o „budoucnosti AI" — jen praktická práce na vašich datech a vašich procesech.'
   }
@@ -6459,7 +6468,7 @@ class Component extends DCLogic {
       storyTitle: 'Od ranní výměny pokojů po noční směnu, kde je člověk nahrazen agentem',
       lobbyLabel: 'RECEPCE',
       heroLine1: 'Recepce, co spí.', heroLine2: 'Provoz, co nespí.',
-      heroSub: 'Stavíme AI agenty a interní nástroje, které zvládnou rezervace ze všech kanálů, objednávky mezi kuchyní a obsluhou i sledování spokojenosti hostů — bez nového PMS systému na míru za milion.',
+      heroSub: 'Zmapujeme provoz recepce, kuchyně i úklidu a nasadíme AI přímo do něj — rezervace ze všech kanálů, propojení kuchyně a obsluhy, sledování spokojenosti hostů. Zůstáváme, dokud to takhle reálně běží, bez nového PMS systému na míru za milion.',
       storyStages: [
         { num: '01 · 07:00 — RANNÍ VÝMĚNA POKOJŮ', title: '15–30 minut mezi odhlášením a tím, než se to dozví pokojská', desc: 'Recepce odhlásí hosta, pokojská se to dozví telefonem, vysílačkou, nebo až se sama vrátí na centrálu. U 30 odhlášení za den to znamená klidně 7–15 hodin nasčítaného zpoždění — ne z kapacity úklidu, ale z komunikace. AI agent předá stav pokoje mezi recepcí a pokojskou okamžitě a v reálném čase.', tags: ['Stav pokoje v reálném čase', 'Bez vysílačkové fronty'] },
         { num: '02 · 12:00 — POPTÁVKY ZE VŠECH KANÁLŮ', title: 'OTA, telefon a e-mail v jednom kalendáři', desc: 'V poledne přichází nejvíc rezervačních dotazů. AI agent odpoví na cenu a dostupnost okamžitě a sjednotí rezervace z Bookingu, telefonu i webu do jednoho PMS — recepce nekouká do tří otevřených karet v prohlížeči.', tags: ['Sjednocené rezervace', 'Dynamická cena'] },
@@ -6490,7 +6499,7 @@ class Component extends DCLogic {
       storyTitle: 'From morning room turnover to the night shift, where human routine is replaced by an agent',
       lobbyLabel: 'FRONT DESK',
       heroLine1: 'A front desk that sleeps.', heroLine2: 'Operations that don’t.',
-      heroSub: "We build AI agents and internal tools that handle reservations across every channel, kitchen-to-service order flow, and guest satisfaction tracking — without a bespoke six-figure PMS build.",
+      heroSub: "We map how your front desk, kitchen, and housekeeping actually run, then deploy AI straight into that operation — reservations across every channel, kitchen-to-service handoff, guest satisfaction tracking. We stay until it runs this way for real, without a bespoke six-figure PMS build.",
       storyStages: [
         { num: '01 · 7:00 AM — MORNING ROOM TURNOVER', title: 'A 15–30 minute gap between checkout and housekeeping finding out', desc: "The front desk checks a guest out; housekeeping finds out by phone, radio, or only once they're back at the central desk. Across 30 checkouts a day that adds up to 7–15 hours of accumulated delay — not a cleaning-capacity problem, a communication one. An AI agent passes room status between the front desk and housekeeping instantly, in real time.", tags: ['Real-time room status', 'No radio queue'] },
         { num: '02 · 12:00 PM — INQUIRIES FROM EVERY CHANNEL', title: 'OTA, phone, and email in one calendar', desc: "Midday brings the highest volume of booking questions. An AI agent answers on price and availability instantly and consolidates bookings from Booking.com, phone, and the website into one PMS — the front desk isn't juggling three open browser tabs.", tags: ['Unified bookings', 'Dynamic pricing'] },
@@ -6520,7 +6529,7 @@ class Component extends DCLogic {
     const constructionText = s.lang === 'cs' ? (cms.constTextCs || 'AI vytěžování výkazů výměr, kontrola rozpočtů a automatizované stavební deníky pro generální dodavatele a stavební firmy.') : (cms.constTextEn || 'AI bill of quantities parsing, budget variance tracking, and automated mobile site logs for general contractors and construction firms.');
     const constPage = s.lang === 'cs' ? {
       sectorEyebrow: '// ODVĚTVÍ · REALIZACE & STAVBY',
-      heroSub: 'Automatizujeme kontrolu rozpočtů, harmonogramů a stavebních deníků. AI agenti vytěžují výkazy výměr, hlídají vícepráce a zrychlují koordinaci mezi stavbyvedoucím, investorem a subdodavateli.',
+      heroSub: 'Zmapujeme, jak dnes běží rozpočty, harmonogramy i stavební deníky, a nasadíme AI přímo do toho provozu — vytěžení výkazů výměr, hlídání víceprací, rychlejší koordinace mezi stavbyvedoucím, investorem a subdodavateli. Zůstáváme, dokud si to tým osvojí jako svůj běžný způsob práce.',
       strip: [
         { k: 'Výkazy výměr & Rozpočty', pre: 'Srovnání nabídkového a kontrolního rozpočtu → ', bold: 'úspora 80 % času kalkulanta' },
         { k: 'Stavební deník & Foto', pre: 'Hlasový zápis ze stavby a automatické třídění fotodokumentace → ', bold: 'deník hotový za 3 minuty' },
@@ -6550,7 +6559,7 @@ class Component extends DCLogic {
       ]
     } : {
       sectorEyebrow: '// SECTOR · CONSTRUCTION & DELIVERY',
-      heroSub: 'We automate budget variance checks, project schedules, and daily site logs. AI agents parse bills of quantities, track change orders, and accelerate coordination between site managers, investors, and subcontractors.',
+      heroSub: 'We map how budgets, schedules, and site logs actually run today, then deploy AI directly into that workflow — bill-of-quantities extraction, change-order tracking, faster coordination between site managers, investors, and subcontractors. We stay until your team owns it as their everyday way of working.',
       strip: [
         { k: 'Bills of Quantities & Budgets', pre: 'Cross-checking bid vs control estimates → ', bold: '80% time saved for estimators' },
         { k: 'Daily Site Logs & Photos', pre: 'Voice notes and automatic photo sorting on site → ', bold: 'daily log done in 3 mins' },
@@ -6586,7 +6595,7 @@ class Component extends DCLogic {
       storyEyebrow: '// CELÝ ŽIVOTNÍ CYKLUS PROJEKTU',
       storyTitle: 'Od prvního výkresu po správu hotové budovy',
       heroLine1: 'Rozestavěnost v hlavě.', heroLine2: 'Přehled na papíře.',
-      heroSub: 'Stavíme AI agenty a interní nástroje, které zvládnou poptávky od zájemců, přehled rozestavěnosti projektů i předávání dokumentace mezi prodejem, projektem a právním — bez nového interního CRM na míru za milion.',
+      heroSub: 'Zmapujeme provoz mezi prodejem, projektem a právním oddělením a nasadíme AI přímo do něj — poptávky od zájemců, přehled rozestavěnosti, předávání dokumentace. Zůstáváme, dokud tým nový způsob práce reálně používá, bez nového interního CRM na míru za milion.',
       storyStages: [
         { num: '01 · PŘED ZAHÁJENÍM', title: 'Jedna špatně formátovaná příloha vrátí povolení na začátek', desc: 'Stavební úřad dnes vrací žádosti nejen kvůli chybám v projektu, ale kvůli formálním nedostatkům — třeba špatnému formátu PDF přílohy. V krajním případě to zpochybní i už vydané povolení a řízení běží od nuly. AI agent projde dokumentaci před podáním, zkontroluje formální náležitosti a srovná ji s aktuálními požadavky dotčených orgánů.', tags: ['Kontrola náležitostí podání', 'Formát dokumentace', 'Požadavky dotčených orgánů'] },
         { num: '02 · BĚHEM VÝSTAVBY', title: 'Vícepráce, faktury a report bance — ne jen „milníky"', desc: 'Dohoda na vícepráci padne ústně na place, papírování se „doladí potom" — a pak je z toho spor o zaplacení. AI agent zapíše změnu hned a srovná ji se smlouvou a rozpočtem. Při čerpání dalšího tranše úvěru sestaví podklady pro banku z faktur, fotek a stavebního deníku za hodiny, ne za týden ručního dolování z e-mailů a tabulek.', tags: ['Vícepráce & méněpráce', 'Čerpání úvěru / report bance', 'Fakturace dle % dokončení'] },
@@ -6631,7 +6640,7 @@ class Component extends DCLogic {
       storyEyebrow: '// FULL PROJECT LIFECYCLE',
       storyTitle: 'From initial blueprints to post-handover property management',
       heroLine1: 'Construction status in one head.', heroLine2: 'Overview stuck on paper.',
-      heroSub: "We build AI agents and internal tools that handle buyer inquiries, cross-project construction status, and documentation handover between sales, project management, and legal — without a bespoke CRM build costing a fortune.",
+      heroSub: "We map how sales, project management, and legal actually hand off work today, then deploy AI directly into that flow — buyer inquiries, cross-project construction status, documentation handover. We stay until your team is actually using the new way of working, without a bespoke CRM build costing a fortune.",
       storyStages: [
         { num: '01 · BEFORE BREAKING GROUND', title: 'One badly formatted attachment sends a permit back to square one', desc: 'Building authorities today reject applications not just for design errors but for formal shortcomings — like a PDF attachment in the wrong format. In the worst case it can even undermine a permit already issued, and the whole process restarts. An AI agent checks documentation before submission, verifies formal requirements, and cross-checks it against the current requirements of every involved authority.', tags: ['Submission checklist', 'Documentation format', 'Authority requirements'] },
         { num: '02 · DURING CONSTRUCTION', title: 'Change orders, invoices, and bank reporting — not just "milestones"', desc: "A change order gets agreed verbally on site, the paperwork gets 'sorted out later' — and it turns into a payment dispute. An AI agent logs the change immediately and checks it against the contract and budget. When drawing down the next loan tranche, it assembles the bank's supporting documents from invoices, photos, and the site log in hours, not a week of manually digging through email and spreadsheets.", tags: ['Change orders', 'Loan drawdown / bank reporting', 'Invoicing by % complete'] },
@@ -6676,7 +6685,7 @@ class Component extends DCLogic {
     const manufacturingText = s.lang === 'cs' ? (cms.mfgTextCs || 'AI vytěžování technických výkresů, automatizace kusovníků (BOM) a napojení výroby na ERP (Helios, Abra, SAP) bez chyb a zbytečných prostojů.') : (cms.mfgTextEn || 'AI engineering drawing extraction, automated BOM processing, and real-time ERP integration (SAP, Helios) with zero manual data entry.');
     const mfgPage = s.lang === 'cs' ? {
       sectorEyebrow: '// ODVĚTVÍ · STROJÍRENSTVÍ & VÝROBA',
-      heroSub: 'Automatizujeme vytěžování poptávek, výkresů a kusovníků (BOM) přímo do vašeho ERP (Helios, Abra, SAP). Technologové neztrácí hodiny ručním přepisováním a eliminujete chyby v objednávkách materiálu.',
+      heroSub: 'Zmapujeme, jak dnes technologové zpracovávají poptávky, výkresy a kusovníky (BOM), a nasadíme AI přímo do toho provozu s napojením na váš ERP (Helios, Abra, SAP). Zůstáváme, dokud nový způsob práce nahradí ruční přepisování a chyby v objednávkách materiálu.',
       strip: [
         { k: 'Poptávky a výkresy', pre: 'Ruční přepis kusovníků a rozměrů do ERP → ', bold: '30–60 minut na poptávku' },
         { k: 'Objednávky materiálu', pre: 'Překlepy v kódech hutního materiálu → ', bold: 'zbytečné ztráty a zdržení' },
@@ -6706,7 +6715,7 @@ class Component extends DCLogic {
       ]
     } : {
       sectorEyebrow: '// SECTOR · MECHANICAL & MANUFACTURING',
-      heroSub: 'We automate technical RFQ extraction, drawings parsing, and BOM processing straight into your ERP (SAP, Helios). Process engineers save hours on manual data entry with zero ordering errors.',
+      heroSub: 'We map how your engineers actually process RFQs, drawings, and BOMs today, then deploy AI directly into that workflow, wired into your ERP (SAP, Helios). We stay until the new way of working replaces manual data entry and ordering errors for good.',
       strip: [
         { k: 'RFQs & Drawings', pre: 'Manual typing of BOMs and dimensions into ERP → ', bold: '30–60 min per RFQ' },
         { k: 'Material Orders', pre: 'Typos in part codes and specifications → ', bold: 'costly delays & scrap' },
@@ -6740,7 +6749,7 @@ class Component extends DCLogic {
     const ecomPage = s.lang === 'cs' ? {
       heroEyebrow: '// ŽIVÝ PIPELINE · E-COMMERCE & LOGISTICKÁ AUTOMATIZACE',
       heroTitle: 'Od nákupu na webu po automatický ping do ERP, balírny a 24/7 AI vratky',
-      heroSub: 'Sledujte, jak objednávka vteřinu po vteřině protéká celým vaším ekosystémem. Žádné ruční přepisování adres, žádné zpožděné faktury a nula manuálních chyb.',
+      heroSub: 'Zmapujeme, jak dnes objednávka protéká celým vaším ekosystémem, a nasadíme AI přímo do toho — žádné ruční přepisování adres, žádné zpožděné faktury, nula manuálních chyb. Zůstáváme, dokud to takhle běží samo.',
       steps: [
         { time: '08:30 · FÁZE 01', title: 'Nákup & Validace' },
         { time: '08:31 · FÁZE 02', title: 'ERP & Účetnictví' },
@@ -6947,7 +6956,7 @@ class Component extends DCLogic {
     } : {
       heroEyebrow: '// LIVE PIPELINE · E-COMMERCE & LOGISTICS AUTOMATION',
       heroTitle: 'From online checkout to automated ERP ping, warehouse packing, and 24/7 AI returns',
-      heroSub: 'Watch how an order flows through your entire ecosystem second by second. Zero address re-typing, zero delayed invoices, and zero manual errors.',
+      heroSub: 'We map how an order actually flows through your ecosystem today, then deploy AI directly into it — zero address re-typing, zero delayed invoices, zero manual errors. We stay until it runs this way on its own.',
       steps: [
         { time: '08:30 · PHASE 01', title: 'Checkout & Validation' },
         { time: '08:31 · PHASE 02', title: 'ERP & Invoicing' },
@@ -7159,8 +7168,8 @@ class Component extends DCLogic {
       : 'Custom RAG pipelines over your own data, autonomous agents for internal business processes, and secure deployment of local LLMs (e.g. Llama 3) on your own infrastructure. Responses are strictly grounded in your verified documents — no hallucination by design, no data leaving to train public models.';
     const offeringMvpTitle = t.caseFilterMvp;
     const offeringMvpText = s.lang === 'cs'
-      ? 'Rychlé prototypování na stacku Next.js, TypeScript, Python a Supabase, navržené tak, aby obstálo při technické due diligence investorů. První funkční prototyp do 14 dnů od zahájení, s dvoutýdenními deployment review na živém Vercel stagingu.'
-      : 'Rapid prototyping on Next.js, TypeScript, Python, and Supabase, architected to withstand VC technical due diligence. First working prototype delivered within 14 days of kickoff, with bi-weekly deployment reviews on live Vercel staging environments.';
+      ? 'Když transformace potřebuje nový interní nástroj, ne jen napojení na existující systémy, postavíme ho rychle — na stacku Next.js, TypeScript, Python a Supabase. První funkční verze v provozu do 14 dnů, s dvoutýdenními deployment review, a zůstáváme u toho, dokud ji tým reálně používá.'
+      : 'When a transformation needs a new internal tool, not just integration into what already exists, we build it fast — on Next.js, TypeScript, Python, and Supabase. First working version live within 14 days, with bi-weekly deployment reviews, and we stay on it until your team is actually using it.';
     const offeringEnterpriseTitle = t.caseFilterEnterprise;
     const offeringEnterpriseText = s.lang === 'cs'
       ? 'Refaktoring technického dluhu, orchestrace komplexních API a infrastruktura škálovatelná do cloudu. Pracujeme přímo uvnitř vašeho stávajícího stacku a zůstáváme, dokud provoz neběží spolehlivě sám — se zero-trust architekturou a průběžným monitoringem.'
@@ -7719,7 +7728,7 @@ class Component extends DCLogic {
       {
         badge: isCs ? 'PILÍŘ 03 · VÝVOJ & MVP' : 'PILLAR 03 · SYSTEMS & MVP',
         title: offeringMvpTitle,
-        text: isCs ? 'Zakázkový vývoj klientských portálů, interních systémů a rychlých MVP. Postaveno na moderním stacku Next.js, Supabase, TypeScript a Python.' : 'Custom client portals, internal operational tools, and startup MVPs engineered on Next.js, Supabase, TypeScript, and Python.',
+        text: isCs ? 'Zakázkový vývoj klientských portálů, interních systémů a rychlých prototypů — vždy jako součást širší transformace, ne jako izolovaný projekt. Postaveno na moderním stacku Next.js, Supabase, TypeScript a Python.' : 'Custom client portals, internal operational tools, and rapid prototypes — always part of a wider transformation, never a standalone project. Engineered on Next.js, Supabase, TypeScript, and Python.',
         deliverable: isCs ? 'Výstup: Produkční kód ve vašem Git repozitáři · Škálovatelná architektura' : 'Deliverable: Production code in your Git repo · Scalable serverless infra',
         onClick: () => this.selectOffering('mvp')
       },
