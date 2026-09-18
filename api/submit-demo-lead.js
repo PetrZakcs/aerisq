@@ -7,12 +7,17 @@
 // store URL at first touch. A calendly_booked flag is set to true by /api/calendly-webhook.js
 // when Calendly fires its booking.created event for this lead's email.
 const { insertRow } = require('./_lib/supabaseAdmin');
+const { checkRateLimit } = require('./_lib/rateLimit');
 
 const EMAIL_RE = /^\S+@\S+\.\S+$/;
 
 module.exports = async (req, res) => {
   if (req.method !== 'POST') {
     res.status(405).json({ error: 'method_not_allowed' });
+    return;
+  }
+  if (!(await checkRateLimit(req, 'submit-demo-lead'))) {
+    res.status(429).json({ error: 'rate_limited' });
     return;
   }
   try {
@@ -48,6 +53,18 @@ module.exports = async (req, res) => {
       ecom_platform: platform || null,
       calendly_booked: false
     });
+
+    // Piggybacks the demo-gate-stage A/B test's "conversion" event onto this existing lead-capture
+    // call rather than a new endpoint/direct-from-browser insert path — see index.html's
+    // getAbVariant/handleDemoSubmit. Optional and best-effort: never let this fail the real submit.
+    const { abTestName, abVariant } = body;
+    if (abTestName && abVariant) {
+      try {
+        await insertRow('ab_test_events', { test_name: String(abTestName).slice(0, 100), variant: String(abVariant).slice(0, 20), event: 'conversion', sector });
+      } catch (e) {
+        console.error('[submit-demo-lead] ab_test_events conversion insert failed', e);
+      }
+    }
 
     res.status(200).json({ ok: true });
   } catch (e) {
