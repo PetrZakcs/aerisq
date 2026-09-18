@@ -27,7 +27,7 @@
    required here because inline style="" attributes otherwise always win over a stylesheet rule. */
 @media (max-width: 680px) {
   [style*="display:flex"] { flex-wrap: wrap !important; }
-  button, input, select, textarea { min-height: 40px; }
+  button, input, select, textarea { min-height: 44px; }
   input[type="checkbox"] { min-height: 0; }
 }
 /* Viewer role: RLS already blocks every write (see SETUP.md's staff_read_only_* policies), this
@@ -2467,6 +2467,37 @@
       </div>
     </sc-if>
 
+    <sc-if value="{{ isAbTestingTab }}" hint-placeholder-val="{{ false }}">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;letter-spacing:.04em;margin-bottom:16px">// SPLIT TESTY NA WEBU</div>
+      <sc-if value="{{ hasAbTestRows }}" hint-placeholder-val="{{ false }}">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
+          <sc-for list="{{ abTestRows }}" as="ab" hint-placeholder-count="2">
+            <div style="border:1px solid rgba(255,255,255,.1);border-radius:6px;background:#0a0a0a;padding:20px">
+              <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#71717a;letter-spacing:.04em;margin-bottom:4px">{{ ab.testName }}</div>
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px">
+                <span style="background:rgba(52,211,153,.15);color:#34d399;padding:2px 8px;border-radius:10px;font-size:11px;font-family:'JetBrains Mono',monospace;font-weight:700">VARIANTA {{ ab.variantLabel }}</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:13px">
+                <span style="color:#d4d4d8">Zobrazení</span>
+                <span style="color:#71717a;font-family:'JetBrains Mono',monospace">{{ ab.exposures }}</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:13px">
+                <span style="color:#d4d4d8">Odemčení</span>
+                <span style="color:#71717a;font-family:'JetBrains Mono',monospace">{{ ab.conversions }}</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;padding:10px 0 0;font-size:14px">
+                <span style="color:#fafafa;font-weight:600">Conversion rate</span>
+                <span style="color:#34d399;font-family:'JetBrains Mono',monospace;font-weight:700">{{ ab.conversionRatePct }}%</span>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+      <sc-if value="{{ noAbTestRows }}" hint-placeholder-val="{{ true }}">
+        <div style="border:1px solid rgba(255,255,255,.1);border-radius:6px;background:#0a0a0a;padding:40px;text-align:center;color:#71717a;font-size:13px">Zatím žádná data — objeví se, jak lidé projdou demem na hotelnictví/reality.</div>
+      </sc-if>
+    </sc-if>
+
     <sc-if value="{{ isSalesTeamTab }}" hint-placeholder-val="{{ false }}">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:12px">
         <div>
@@ -2853,9 +2884,9 @@ class Component extends DCLogic {
     heroTitleCs: 'Nahrazujeme vaše manuální procesy AI agenty, kteří běží v produkci.',
     heroSubCs: 'Žádné demo chatbota. Zmapujeme váš skutečný problém — faktury, tickety, ruční přepis dat — postavíme pipeline, která ho nahradí, nasadíme ji do vaší infrastruktury a zůstaneme, dokud ji váš tým neumí provozovat sám.',
     auditScarcity: '◆ Only 3 audit slots open this quarter',
-    openWorkHiring: false,
-    openWorkTitle: "We're not hiring right now — but we're always looking.",
-    openWorkDesc: "No open roles at the moment. If you're a strong Python, TypeScript, or AI-systems engineer, send us your work — we keep good people on file for when a seat opens.",
+    openWorkHiring: true,
+    openWorkTitle: "We're hiring.",
+    openWorkDesc: "We're actively growing the team. If you're a strong Python, TypeScript, or AI-systems engineer, check the open tracks below and apply.",
     hospTitleCs: 'Hotelnictví a gastro',
     hospTextCs: 'Zde se nachází popis řešení pro Hotelnictví a gastro.',
     hospTitleEn: 'Hotels & Hospitality',
@@ -2896,7 +2927,7 @@ class Component extends DCLogic {
     // row matches this session's email is "me", regardless of how many rows came back.
     myRole: null, myTeamMemberId: null,
     repRewards: [],
-    auditLog: [], serverErrors: [],
+    auditLog: [], serverErrors: [], abTestEvents: [],
     accountNameDraft: undefined, accountPhoneDraft: undefined, newPasswordDraft: '',
     accountSaveBusy: false, accountError: '', accountSaved: false,
     mfaFactors: [], mfaEnrollStep: 'idle', mfaFactorId: '', mfaChallengeId: '',
@@ -4106,7 +4137,7 @@ Tým AerisQ`;
   };
 
   loadAll = async (session) => {
-    const [audit, newsletter, apps, bookings, demoLeadsRows, clients, projects, milestones, invoices, docs, msgs, blog, cases, roles, team, settingsRows, rewards, auditLogRows, projectTeam, weeklyUpdates, projectReports, serverErrors] = await Promise.all([
+    const [audit, newsletter, apps, bookings, demoLeadsRows, clients, projects, milestones, invoices, docs, msgs, blog, cases, roles, team, settingsRows, rewards, auditLogRows, projectTeam, weeklyUpdates, projectReports, serverErrors, abTestEventRows] = await Promise.all([
       this.fetchTable('audit_requests', session, '&order=created_at.desc'),
       this.fetchTable('newsletter_subscribers', session, '&order=created_at.desc'),
       this.fetchTable('applications', session, '&order=created_at.desc'),
@@ -4130,7 +4161,8 @@ Tým AerisQ`;
       this.fetchTable('project_team', session, '&order=sort_order.asc'),
       this.fetchTable('weekly_updates', session, '&order=week_start.desc'),
       this.fetchTable('project_reports', session, '&order=created_at.desc'),
-      this.fetchTable('server_errors', session, '&order=created_at.desc&limit=50')
+      this.fetchTable('server_errors', session, '&order=created_at.desc&limit=50'),
+      this.fetchTable('ab_test_events', session, '&order=created_at.desc&limit=5000')
     ]);
     // RLS restricts a 'sales' row to selecting only its own team_members row (self_read_team_members
     // policy — see SETUP.md), so whichever row's email matches this session is "me", regardless of
@@ -4160,7 +4192,7 @@ Tým AerisQ`;
       clients, projects, milestonesByProject, invoicesByProject, documents: docs, messagesByProject, projectTeamByProject, weeklyUpdatesByProject, projectReportsByProject,
       blogPosts: blog, caseStudiesList: cases, jobRoles: roles.length > 0 ? roles : this.state.jobRoles, teamMembers: team,
       repRewards: rewards, myRole: me?.role || null, myTeamMemberId: me?.id || null,
-      auditLog: auditLogRows, serverErrors,
+      auditLog: auditLogRows, serverErrors, abTestEvents: abTestEventRows || [],
       runwayCashBalance: (ceo.runwayCashBalance !== undefined && ceo.runwayCashBalance !== null && ceo.runwayCashBalance !== '') ? Number(ceo.runwayCashBalance) : (localStorage.getItem('aerisq_runway_cash') !== null ? Number(localStorage.getItem('aerisq_runway_cash')) : 2450000),
       runwaySimHires: (ceo.runwaySimHires !== undefined && ceo.runwaySimHires !== null) ? Number(ceo.runwaySimHires) : 0,
       runwaySimRetainerDeltaPct: (ceo.runwaySimRetainerDeltaPct !== undefined && ceo.runwaySimRetainerDeltaPct !== null) ? Number(ceo.runwaySimRetainerDeltaPct) : 0,
@@ -4935,6 +4967,7 @@ Tým AerisQ`;
       { key: 'documents', label: 'Documents' },
       { key: 'sales_team', label: '👥 Tým & Payouts' },
       { key: 'stats', label: 'Statistiky' },
+      { key: 'ab_testing', label: '🧪 A/B Testy' },
       { key: 'site_content', label: 'Website CMS' },
       { key: 'users', label: 'Team & Permissions' },
       { key: 'audit_log', label: 'Audit log' },
@@ -5324,6 +5357,29 @@ Tým AerisQ`;
         retentionPct: retPct
       };
     });
+
+    // A/B test results — grouped by test_name + variant, counting the two event kinds each demo
+    // flow logs (see api/demo-stat.js's exposure insert and api/submit-demo-lead.js's conversion
+    // insert). Computed fresh from s.abTestEvents on every render rather than re-fetched, same
+    // pattern as statTiles/cohortRows above.
+    const abGroups = {};
+    s.abTestEvents.forEach(ev => {
+      const key = `${ev.test_name}::${ev.variant}`;
+      if (!abGroups[key]) abGroups[key] = { testName: ev.test_name, variant: ev.variant, exposures: 0, conversions: 0 };
+      if (ev.event === 'exposure') abGroups[key].exposures++;
+      else if (ev.event === 'conversion') abGroups[key].conversions++;
+    });
+    const abTestRows = Object.values(abGroups)
+      .sort((a, b) => a.testName === b.testName ? a.variant.localeCompare(b.variant) : a.testName.localeCompare(b.testName))
+      .map(g => ({
+        testName: g.testName,
+        variantLabel: g.variant.toUpperCase(),
+        exposures: g.exposures,
+        conversions: g.conversions,
+        conversionRatePct: g.exposures > 0 ? Math.round((g.conversions / g.exposures) * 1000) / 10 : 0
+      }));
+    const hasAbTestRows = abTestRows.length > 0;
+    const noAbTestRows = !hasAbTestRows;
 
     // Executive Dashboard & Financial Results (Týdenní / Měsíční / Kvartální / Roční / Celkově)
     const activeDashboardPeriod = s.dashboardPeriod || 'month';
@@ -6464,6 +6520,7 @@ Vygenerováno z AerisQ Enterprise OS · https://www.aerisq.tech/admin`;
       isLeadsTab: s.activeTab === 'leads', isClientsTab: s.activeTab === 'clients',
       isDocumentsTab: s.activeTab === 'documents',
       isStatsTab: s.activeTab === 'stats',
+      isAbTestingTab: s.activeTab === 'ab_testing',
       isSalesTeamTab: s.activeTab === 'sales_team',
       isCmsTab: s.activeTab === 'site_content',
       isUsersTab: s.activeTab === 'users',
@@ -6485,6 +6542,7 @@ Vygenerováno z AerisQ Enterprise OS · https://www.aerisq.tech/admin`;
       onDisableMfa: mfaVerifiedFactor ? () => this.disableMfaFactor(mfaVerifiedFactor.id) : null,
       mfaBusy: s.mfaBusy, mfaError: s.mfaError,
       statTiles, phaseBreakdown, invoiceBreakdown, cohortRows, averageLtvFormatted,
+      abTestRows, hasAbTestRows, noAbTestRows,
       leadSearchQuery: s.leadSearchQuery, setLeadSearchQuery: this.setLeadSearchQuery, clearLeadSearchQuery: this.clearLeadSearchQuery,
       clientSearchQuery: s.clientSearchQuery, setClientSearchQuery: this.setClientSearchQuery, clearClientSearchQuery: this.clearClientSearchQuery,
       exportLeadsToCsv: this.exportLeadsToCsv, exportClientsToCsv: this.exportClientsToCsv,
