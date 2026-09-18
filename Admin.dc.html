@@ -728,16 +728,16 @@
               <!-- Dodatečné Příjmy -->
               <div style="background:#0a0a0a;border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:20px;display:flex;flex-direction:column;gap:14px">
                 <div style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:#34d399">➕ Dodatečné měsíční příjmy</div>
-                <div style="display:flex;gap:8px">
-                  <input id="new-cf-inc-name" type="text" placeholder="Název příjmu (např. licence, hosting)" style="{{ inputStyle }};flex:2">
-                  <input id="new-cf-inc-amount" type="number" placeholder="Částka (Kč)" style="{{ inputStyle }};flex:1">
+                <div style="display:flex;gap:8px;flex-wrap:wrap">
+                  <input type="text" placeholder="Název příjmu (např. licence, hosting)" value="{{ newIncomeTitle }}" onChange="{{ setNewIncomeTitle }}" style="{{ inputStyle }};flex:2;min-width:160px">
+                  <input type="number" placeholder="Částka (Kč)" value="{{ newIncomeAmount }}" onChange="{{ setNewIncomeAmount }}" style="{{ inputStyle }};flex:1;min-width:100px">
                   <button onClick="{{ addCashflowIncome }}" style="background:#34d399;color:#000;border:none;border-radius:4px;padding:0 14px;font-weight:700;font-size:12px;cursor:pointer">Přidat</button>
                 </div>
                 <div style="display:flex;flex-direction:column;gap:6px;max-height:220px;overflow-y:auto">
                   <sc-for list="{{ cashflowIncomesList }}" as="inc" hint-placeholder-count="2">
                     <div style="display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);padding:8px 12px;border-radius:4px">
                       <div>
-                        <div style="font-size:13px;color:#fafafa">{{ inc.name }}</div>
+                        <div style="font-size:13px;color:#fafafa">{{ inc.title }}</div>
                         <div style="font-size:11px;color:#34d399;font-family:'JetBrains Mono',monospace">{{ inc.amountFormatted }} / měsíc</div>
                       </div>
                       <button onClick="{{ inc.onRemove }}" style="background:transparent;border:none;color:#ef4444;cursor:pointer;font-size:13px">✕</button>
@@ -749,22 +749,60 @@
               <!-- Provozní Výdaje -->
               <div style="background:#0a0a0a;border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:20px;display:flex;flex-direction:column;gap:14px">
                 <div style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:#ef4444">➖ Fixní provozní výdaje (SaaS, LLM, Cloud)</div>
-                <div style="display:flex;gap:8px">
-                  <input id="new-cf-exp-name" type="text" placeholder="Název výdaje (např. OpenAI API, AWS)" style="{{ inputStyle }};flex:2">
-                  <input id="new-cf-exp-amount" type="number" placeholder="Částka (Kč)" style="{{ inputStyle }};flex:1">
+                <div style="display:flex;gap:8px;flex-wrap:wrap">
+                  <input type="text" placeholder="Název výdaje (např. OpenAI API, AWS)" value="{{ newExpenseTitle }}" onChange="{{ setNewExpenseTitle }}" style="{{ inputStyle }};flex:2;min-width:160px">
+                  <input type="number" placeholder="Částka (Kč)" value="{{ newExpenseAmount }}" onChange="{{ setNewExpenseAmount }}" style="{{ inputStyle }};flex:1;min-width:100px">
+                  <select value="{{ newExpenseCategory }}" onChange="{{ setNewExpenseCategory }}" style="{{ inputStyle }}">
+                    <option value="ai_tokens">AI / LLM tokeny</option>
+                    <option value="servers">Servery & Cloud</option>
+                    <option value="salaries">Mzdy & Fixní paušály</option>
+                    <option value="rent">Nájem & Hardware</option>
+                    <option value="tools">Nástroje / SaaS</option>
+                    <option value="legal">Právní & Účetní</option>
+                    <option value="ads">Reklama / Marketing</option>
+                  </select>
                   <button onClick="{{ addCashflowExpense }}" style="background:#ef4444;color:#fff;border:none;border-radius:4px;padding:0 14px;font-weight:700;font-size:12px;cursor:pointer">Přidat</button>
                 </div>
                 <div style="display:flex;flex-direction:column;gap:6px;max-height:220px;overflow-y:auto">
                   <sc-for list="{{ cashflowExpensesList }}" as="exp" hint-placeholder-count="3">
                     <div style="display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);padding:8px 12px;border-radius:4px">
                       <div>
-                        <div style="font-size:13px;color:#fafafa">{{ exp.name }}</div>
+                        <div style="font-size:13px;color:#fafafa">{{ exp.title }}</div>
                         <div style="font-size:11px;color:#ef4444;font-family:'JetBrains Mono',monospace">{{ exp.amountFormatted }} / měsíc</div>
                       </div>
                       <button onClick="{{ exp.onRemove }}" style="background:transparent;border:none;color:#ef4444;cursor:pointer;font-size:13px">✕</button>
                     </div>
                   </sc-for>
                 </div>
+              </div>
+
+              <!-- Reklamní výdaje (Ads) — vlastní karta, ale zapisuje do stejného
+                   cashflowCustomExpenses seznamu (category: 'ads'), takže se automaticky počítá do
+                   celkových měsíčních výdajů. Prostor pro budoucí napojení na Meta Ads API. -->
+              <div style="background:#0a0a0a;border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:20px;display:flex;flex-direction:column;gap:14px">
+                <div style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:#f472b6">📢 Reklamní výdaje (Ads)</div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap">
+                  <input type="text" placeholder="Kampaň (např. Meta Ads, Google Ads)" value="{{ newAdSpendTitle }}" onChange="{{ setNewAdSpendTitle }}" style="{{ inputStyle }};flex:2;min-width:160px">
+                  <input type="number" placeholder="Částka (Kč)" value="{{ newAdSpendAmount }}" onChange="{{ setNewAdSpendAmount }}" style="{{ inputStyle }};flex:1;min-width:100px">
+                  <button onClick="{{ addAdSpend }}" style="background:#f472b6;color:#000;border:none;border-radius:4px;padding:0 14px;font-weight:700;font-size:12px;cursor:pointer">Přidat</button>
+                </div>
+                <sc-if value="{{ hasAdSpend }}" hint-placeholder-val="{{ false }}">
+                  <div style="display:flex;flex-direction:column;gap:6px;max-height:220px;overflow-y:auto">
+                    <sc-for list="{{ adSpendList }}" as="ad" hint-placeholder-count="2">
+                      <div style="display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);padding:8px 12px;border-radius:4px">
+                        <div>
+                          <div style="font-size:13px;color:#fafafa">{{ ad.title }}</div>
+                          <div style="font-size:11px;color:#f472b6;font-family:'JetBrains Mono',monospace">{{ ad.amountFormatted }} / měsíc</div>
+                        </div>
+                        <button onClick="{{ ad.onRemove }}" style="background:transparent;border:none;color:#ef4444;cursor:pointer;font-size:13px">✕</button>
+                      </div>
+                    </sc-for>
+                  </div>
+                </sc-if>
+                <sc-if value="{{ hasNoAdSpend }}" hint-placeholder-val="{{ true }}">
+                  <div style="font-size:12px;color:#71717a;text-align:center;padding:8px">Zatím žádné reklamní výdaje — zadejte manuálně výše, nebo počkejte na napojení Meta Ads API.</div>
+                </sc-if>
+                <div style="font-size:11px;color:#71717a">Celkem: <span style="color:#f472b6;font-weight:700">{{ adSpendMonthlyTotalFormatted }} / měsíc</span></div>
               </div>
             </div>
           </div>
@@ -3000,6 +3038,7 @@ class Component extends DCLogic {
     ])),
     newIncomeTitle: '', newIncomeAmount: '', newIncomeType: 'retainer', newIncomeClient: '',
     newExpenseTitle: '', newExpenseAmount: '', newExpenseCategory: 'ai_tokens',
+    newAdSpendTitle: '', newAdSpendAmount: '',
 
     runwayCashBalance: localStorage.getItem('aerisq_runway_cash') !== null ? Number(localStorage.getItem('aerisq_runway_cash')) : 2450000,
     // Replaces the old flat "N new hires x 85k/měs" assumption -- new hires are mostly IČO
@@ -3416,6 +3455,24 @@ Tým AerisQ`;
     const updated = this.state.cashflowCustomExpenses.filter(e => e.id !== id);
     localStorage.setItem('aerisq_cf_expenses', JSON.stringify(updated));
     this.setState({ cashflowCustomExpenses: updated });
+  };
+
+  // Ad spend (Meta/Google Ads etc.) -- deliberately its own quick-add form that writes into the
+  // SAME cashflowCustomExpenses list as the generic expense tracker above (just with category
+  // hardcoded to 'ads'), rather than a separate list: that way it automatically counts toward
+  // totalCashOutflowMonthly and persists via the existing saveCeoToolsSettings path with no new
+  // wiring needed. The dedicated card below is just a category-filtered view of that same list.
+  setNewAdSpendTitle = (e) => this.setState({ newAdSpendTitle: e.target.value });
+  setNewAdSpendAmount = (e) => this.setState({ newAdSpendAmount: e.target.value });
+  addAdSpend = () => {
+    const s = this.state;
+    const title = s.newAdSpendTitle.trim();
+    const amount = Number(String(s.newAdSpendAmount).replace(/[^0-9]/g, '')) || 0;
+    if (!title || !amount) return;
+    const item = { id: 'exp-' + Date.now(), title, amount, category: 'ads', recurring: true, date: new Date().toISOString().slice(0, 10) };
+    const updated = [item, ...s.cashflowCustomExpenses];
+    localStorage.setItem('aerisq_cf_expenses', JSON.stringify(updated));
+    this.setState({ cashflowCustomExpenses: updated, newAdSpendTitle: '', newAdSpendAmount: '' });
   };
 
   setNewPositionTitle = (e) => this.setState({ newPositionTitle: e.target.value });
@@ -6150,6 +6207,18 @@ Vygenerováno z AerisQ Enterprise OS · https://www.aerisq.tech/admin`;
       amountFormatted: (Number(e.amount) || 0).toLocaleString('cs-CZ') + ' Kč',
       onRemove: () => this.removeCashflowExpense(e.id)
     }));
+    // Ads card is a category-filtered view of the same cashflowCustomExpenses list, not a separate
+    // data source -- see addAdSpend's comment above.
+    const adSpendEntries = (s.cashflowCustomExpenses || []).filter(e => e.category === 'ads');
+    const adSpendList = adSpendEntries.map(e => ({
+      ...e,
+      amountFormatted: (Number(e.amount) || 0).toLocaleString('cs-CZ') + ' Kč',
+      onRemove: () => this.removeCashflowExpense(e.id)
+    }));
+    const hasAdSpend = adSpendList.length > 0;
+    const hasNoAdSpend = !hasAdSpend;
+    const adSpendMonthlyTotal = adSpendEntries.reduce((sum, e) => sum + (Number(e.amount) || 0), 0);
+    const adSpendMonthlyTotalFormatted = adSpendMonthlyTotal.toLocaleString('cs-CZ') + ' Kč';
     const hiringPositionsList = (s.hiringPositions || []).map(p => ({
       ...p,
       monthlyCostFormatted: (Number(p.monthlyCost) || 0).toLocaleString('cs-CZ') + ' Kč',
@@ -6404,6 +6473,20 @@ Vygenerováno z AerisQ Enterprise OS · https://www.aerisq.tech/admin`;
       cashflowExpensesList,
       addCashflowIncome: this.addCashflowIncome,
       addCashflowExpense: this.addCashflowExpense,
+      // Previously defined but never actually bound to the add-forms below -- the inputs had no
+      // value/onChange, so typing into them never touched this state and "Přidat" silently no-op'd.
+      newIncomeTitle: s.newIncomeTitle, setNewIncomeTitle: this.setNewIncomeTitle,
+      newIncomeAmount: s.newIncomeAmount, setNewIncomeAmount: this.setNewIncomeAmount,
+      newExpenseTitle: s.newExpenseTitle, setNewExpenseTitle: this.setNewExpenseTitle,
+      newExpenseAmount: s.newExpenseAmount, setNewExpenseAmount: this.setNewExpenseAmount,
+      newExpenseCategory: s.newExpenseCategory, setNewExpenseCategory: this.setNewExpenseCategory,
+
+      // Ad spend (Meta/Google Ads) -- category-filtered view of cashflowCustomExpenses
+      adSpendList, hasAdSpend, hasNoAdSpend, adSpendMonthlyTotalFormatted,
+      newAdSpendTitle: s.newAdSpendTitle, setNewAdSpendTitle: this.setNewAdSpendTitle,
+      newAdSpendAmount: s.newAdSpendAmount, setNewAdSpendAmount: this.setNewAdSpendAmount,
+      addAdSpend: this.addAdSpend,
+
       saveCeoToolsSettings: this.saveCeoToolsSettings,
       ceoSaveBusy: !!s.ceoSaveBusy,
 
