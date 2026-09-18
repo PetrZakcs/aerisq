@@ -105,6 +105,30 @@
   window.pdfjsLib = pdfjsLib;
 </script>
 <style>
+/* Design tokens -- index.html had zero CSS custom properties before this (every color was a
+   repeated hex literal, 350+ occurrences per the 17 Sep 2026 audit). Introduced incrementally:
+   existing inline hex values are NOT being mass-replaced here (that diff would be too large to
+   verify without a browser), but new/touched sections should use these from now on. accentColor
+   stays a separate JS-bound {{ accentColor }} value (it's dynamic, user-configurable per session),
+   not one of these static tokens. Naming loosely follows offer.html's existing --bg-dark/--accent/
+   --text-* convention (the one place in this project that already had real tokens) rather than
+   inventing a second naming scheme. */
+:root {
+  --bg-primary: #0a0a0b;
+  --bg-secondary: #0a0a0a;
+  --bg-deep: #050505;
+  --panel-bg: #111113;
+  --text-primary: #fafafa;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+  --text-faint: #52525b;
+  --border-subtle: rgba(255,255,255,.08);
+  --border-default: rgba(255,255,255,.1);
+  --border-strong: rgba(255,255,255,.14);
+  --error: #f87171;
+  --error-light: #fca5a5;
+  --purple-accent: #c084fc;
+}
 html{scroll-behavior:smooth}
 body{margin:0;background:#0a0a0b}
 @media (prefers-reduced-motion: reduce) {
@@ -232,96 +256,108 @@ body{animation:pageFadeIn .35s ease both}
 .nav-menu-all:hover { background: rgba(52, 211, 153, 0.1) !important; color: var(--accent-hover, #34d399) !important; }
 .cta-lift:hover { transform: translateY(-1px); }
 
+/* Mobile nav: below 860px (covers phones and portrait tablets) the desktop link row is replaced by
+   a hamburger + off-canvas drawer, since 7 inline items (2 mega-menus, Blog, Careers, lang toggle,
+   CTA) just wrapped onto multiple rows before this existed. !important is needed because the
+   desktop row's display:flex is set inline, which otherwise always wins over a stylesheet rule --
+   same pattern admin.html already uses for its own responsive patch. */
+.mobile-nav-trigger { display: none; background: transparent; border: 1px solid var(--border-strong); border-radius: 6px; color: var(--text-primary); width: 40px; height: 40px; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
+.mobile-nav-overlay { animation: fadeUp .15s ease both; }
+@media (max-width: 860px) {
+  .nav-links-desktop { display: none !important; }
+  .mobile-nav-trigger { display: inline-flex !important; }
+}
+
 /* ---------- Shared "detail page" system: Nabídka + Odvětví subpages ---------- */
 .pg-wrap { max-width: 1100px; margin: 0 auto; padding-inline: clamp(20px,4vw,48px); }
 .pg-eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .06em; margin-bottom: 16px; }
 .pg-hero { padding: clamp(56px,7vw,88px) 0 clamp(40px,5vw,56px); max-width: 720px; }
 .pg-hero h1 { font-family: 'Unbounded', sans-serif; font-size: clamp(28px,4vw,46px); font-weight: 800; letter-spacing: -.02em; line-height: 1.12; margin: 0 0 18px; }
-.pg-hero p { color: #a1a1aa; font-size: 15.5px; line-height: 1.7; font-family: 'Geist', sans-serif; margin: 0 0 28px; max-width: 560px; }
+.pg-hero p { color: var(--text-secondary); font-size: 15.5px; line-height: 1.7; font-family: 'Geist', sans-serif; margin: 0 0 28px; max-width: 560px; }
 .pg-hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
 
-.pg-strip { border-top: 1px solid rgba(255,255,255,.08); border-bottom: 1px solid rgba(255,255,255,.08); background: rgba(255,255,255,.012); }
+.pg-strip { border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); background: rgba(255,255,255,.012); }
 .pg-strip-inner { max-width: 1100px; margin: 0 auto; padding: 26px clamp(20px,4vw,48px); display: grid; grid-template-columns: repeat(3,1fr); gap: 0; }
 .pg-strip-item { padding: 0 28px; }
-.pg-strip-item + .pg-strip-item { border-left: 1px solid rgba(255,255,255,.08); }
-.pg-strip-item .k { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: .06em; color: #71717a; text-transform: uppercase; margin-bottom: 8px; }
-.pg-strip-item .v { font-family: 'JetBrains Mono', monospace; font-size: 13.5px; color: #a1a1aa; line-height: 1.6; }
-.pg-strip-item .v .bold { color: #fafafa; font-weight: 600; }
-@media (max-width: 760px) { .pg-strip-inner { grid-template-columns: 1fr; gap: 18px; } .pg-strip-item + .pg-strip-item { border-left: none; border-top: 1px solid rgba(255,255,255,.08); padding-top: 18px; } }
+.pg-strip-item + .pg-strip-item { border-left: 1px solid var(--border-subtle); }
+.pg-strip-item .k { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: .06em; color: var(--text-muted); text-transform: uppercase; margin-bottom: 8px; }
+.pg-strip-item .v { font-family: 'JetBrains Mono', monospace; font-size: 13.5px; color: var(--text-secondary); line-height: 1.6; }
+.pg-strip-item .v .bold { color: var(--text-primary); font-weight: 600; }
+@media (max-width: 760px) { .pg-strip-inner { grid-template-columns: 1fr; gap: 18px; } .pg-strip-item + .pg-strip-item { border-left: none; border-top: 1px solid var(--border-subtle); padding-top: 18px; } }
 
-.pg-section { padding: clamp(48px,6vw,72px) 0; border-top: 1px solid rgba(255,255,255,.08); }
+.pg-section { padding: clamp(48px,6vw,72px) 0; border-top: 1px solid var(--border-subtle); }
 .pg-section-head { margin-bottom: clamp(28px,4vw,40px); max-width: 640px; }
 .pg-section-head h2 { font-family: 'Unbounded', sans-serif; font-size: clamp(22px,2.8vw,30px); font-weight: 800; margin: 14px 0 12px; line-height: 1.24; }
-.pg-section-head p { color: #71717a; font-size: 14px; line-height: 1.6; font-family: 'Geist', sans-serif; margin: 0; }
+.pg-section-head p { color: var(--text-muted); font-size: 14px; line-height: 1.6; font-family: 'Geist', sans-serif; margin: 0; }
 
-.pg-pillars { display: grid; grid-template-columns: repeat(3,1fr); border: 1px solid rgba(255,255,255,.08); border-radius: 6px; overflow: hidden; background: rgba(255,255,255,.01); }
-.pg-pillar { padding: 30px 26px; background: #0a0a0b; display: flex; flex-direction: column; gap: 16px; transition: background-color .2s; }
-.pg-pillar + .pg-pillar { border-left: 1px solid rgba(255,255,255,.08); }
+.pg-pillars { display: grid; grid-template-columns: repeat(3,1fr); border: 1px solid var(--border-subtle); border-radius: 6px; overflow: hidden; background: rgba(255,255,255,.01); }
+.pg-pillar { padding: 30px 26px; background: var(--bg-primary); display: flex; flex-direction: column; gap: 16px; transition: background-color .2s; }
+.pg-pillar + .pg-pillar { border-left: 1px solid var(--border-subtle); }
 .pg-pillar:hover { background: rgba(255,255,255,.015); }
-.pg-pillar .tag { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: #71717a; }
+.pg-pillar .tag { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); }
 .pg-pillar h3 { font-family: 'Unbounded', sans-serif; font-size: 16px; font-weight: 700; margin: 0; line-height: 1.35; }
-.pg-pillar p { color: #a1a1aa; font-size: 13.5px; line-height: 1.6; margin: 0; font-family: 'Geist', sans-serif; }
+.pg-pillar p { color: var(--text-secondary); font-size: 13.5px; line-height: 1.6; margin: 0; font-family: 'Geist', sans-serif; }
 .pg-pillar-list { display: flex; flex-direction: column; gap: 8px; margin-top: auto; }
 .pg-pillar-list div { display: flex; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #d4d4d8; }
-@media (max-width: 860px) { .pg-pillars { grid-template-columns: 1fr; } .pg-pillar + .pg-pillar { border-left: none; border-top: 1px solid rgba(255,255,255,.08); } }
+@media (max-width: 860px) { .pg-pillars { grid-template-columns: 1fr; } .pg-pillar + .pg-pillar { border-left: none; border-top: 1px solid var(--border-subtle); } }
 
-.pg-process { display: flex; flex-direction: column; border: 1px solid rgba(255,255,255,.08); border-radius: 6px; overflow: hidden; }
-.pg-pstep { display: grid; grid-template-columns: 120px 1fr auto; gap: 22px; align-items: center; padding: 22px 26px; background: #0a0a0b; }
-.pg-pstep + .pg-pstep { border-top: 1px solid rgba(255,255,255,.08); }
-.pg-pstep .ph { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #71717a; letter-spacing: .05em; }
+.pg-process { display: flex; flex-direction: column; border: 1px solid var(--border-subtle); border-radius: 6px; overflow: hidden; }
+.pg-pstep { display: grid; grid-template-columns: 120px 1fr auto; gap: 22px; align-items: center; padding: 22px 26px; background: var(--bg-primary); }
+.pg-pstep + .pg-pstep { border-top: 1px solid var(--border-subtle); }
+.pg-pstep .ph { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text-muted); letter-spacing: .05em; }
 .pg-pstep h3 { font-family: 'Unbounded', sans-serif; font-size: 15px; font-weight: 700; margin: 4px 0 5px; }
-.pg-pstep p { font-size: 13.5px; color: #a1a1aa; line-height: 1.55; margin: 0; max-width: 460px; font-family: 'Geist', sans-serif; }
-.pg-pstep .pill { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: #a1a1aa; border: 1px solid rgba(255,255,255,.16); border-radius: 4px; padding: 6px 10px; white-space: nowrap; justify-self: start; }
+.pg-pstep p { font-size: 13.5px; color: var(--text-secondary); line-height: 1.55; margin: 0; max-width: 460px; font-family: 'Geist', sans-serif; }
+.pg-pstep .pill { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--text-secondary); border: 1px solid var(--border-strong); border-radius: 4px; padding: 6px 10px; white-space: nowrap; justify-self: start; }
 @media (max-width: 700px) { .pg-pstep { grid-template-columns: 1fr; gap: 6px; } }
 
-.pg-deliv { border: 1px solid rgba(255,255,255,.08); border-radius: 6px; background: #0a0a0b; padding: clamp(26px,4vw,36px); }
+.pg-deliv { border: 1px solid var(--border-subtle); border-radius: 6px; background: var(--bg-primary); padding: clamp(26px,4vw,36px); }
 .pg-deliv-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 16px 32px; }
 .pg-deliv-item { display: flex; gap: 12px; align-items: flex-start; }
 .pg-deliv-item svg { flex: none; margin-top: 3px; color: #34d399; }
-.pg-deliv-item b { display: block; font-size: 13.5px; color: #fafafa; margin-bottom: 3px; }
-.pg-deliv-item span { font-size: 12.5px; color: #a1a1aa; line-height: 1.55; }
+.pg-deliv-item b { display: block; font-size: 13.5px; color: var(--text-primary); margin-bottom: 3px; }
+.pg-deliv-item span { font-size: 12.5px; color: var(--text-secondary); line-height: 1.55; }
 @media (max-width: 700px) { .pg-deliv-grid { grid-template-columns: 1fr; } }
 
-.pg-faq-item { border-bottom: 1px solid rgba(255,255,255,.08); }
-.pg-faq-item summary { list-style: none; cursor: pointer; padding: 18px 2px; display: flex; justify-content: space-between; align-items: center; gap: 20px; font-size: 14.5px; font-weight: 600; color: #fafafa; transition: color .15s; }
+.pg-faq-item { border-bottom: 1px solid var(--border-subtle); }
+.pg-faq-item summary { list-style: none; cursor: pointer; padding: 18px 2px; display: flex; justify-content: space-between; align-items: center; gap: 20px; font-size: 14.5px; font-weight: 600; color: var(--text-primary); transition: color .15s; }
 .pg-faq-item summary::-webkit-details-marker { display: none; }
 .pg-faq-item summary:hover { color: #34d399; }
-.pg-faq-item .plus { flex: none; width: 20px; height: 20px; border: 1px solid rgba(255,255,255,.16); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #a1a1aa; font-family: 'JetBrains Mono', monospace; font-size: 13px; transition: transform .25s cubic-bezier(.16,1,.3,1); }
+.pg-faq-item .plus { flex: none; width: 20px; height: 20px; border: 1px solid var(--border-strong); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--text-secondary); font-family: 'JetBrains Mono', monospace; font-size: 13px; transition: transform .25s cubic-bezier(.16,1,.3,1); }
 .pg-faq-item[open] .plus { transform: rotate(45deg); }
-.pg-faq-item p { padding: 0 2px 18px; color: #a1a1aa; font-size: 13.5px; line-height: 1.6; max-width: 640px; font-family: 'Geist', sans-serif; margin: 0; }
+.pg-faq-item p { padding: 0 2px 18px; color: var(--text-secondary); font-size: 13.5px; line-height: 1.6; max-width: 640px; font-family: 'Geist', sans-serif; margin: 0; }
 
-.pg-related { display: grid; grid-template-columns: repeat(4,1fr); border: 1px solid rgba(255,255,255,.08); border-radius: 6px; overflow: hidden; }
-.pg-related a { padding: 18px; text-decoration: none; background: #0a0a0b; display: flex; flex-direction: column; gap: 5px; transition: background-color .2s; cursor: pointer; }
-.pg-related a:nth-child(n+2) { border-left: 1px solid rgba(255,255,255,.08); }
+.pg-related { display: grid; grid-template-columns: repeat(4,1fr); border: 1px solid var(--border-subtle); border-radius: 6px; overflow: hidden; }
+.pg-related a { padding: 18px; text-decoration: none; background: var(--bg-primary); display: flex; flex-direction: column; gap: 5px; transition: background-color .2s; cursor: pointer; }
+.pg-related a:nth-child(n+2) { border-left: 1px solid var(--border-subtle); }
 .pg-related a:hover { background: rgba(255,255,255,.02); }
 .pg-related a:hover .pg-related-label { color: #34d399; }
-.pg-related-eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #71717a; text-transform: uppercase; letter-spacing: .05em; }
-.pg-related-label { font-size: 13.5px; font-weight: 600; color: #fafafa; transition: color .15s; }
-@media (max-width: 860px) { .pg-related { grid-template-columns: repeat(2,1fr); } .pg-related a:nth-child(2n+1) { border-left: none; } .pg-related a:nth-child(n+3) { border-top: 1px solid rgba(255,255,255,.08); } }
+.pg-related-eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: .05em; }
+.pg-related-label { font-size: 13.5px; font-weight: 600; color: var(--text-primary); transition: color .15s; }
+@media (max-width: 860px) { .pg-related { grid-template-columns: repeat(2,1fr); } .pg-related a:nth-child(2n+1) { border-left: none; } .pg-related a:nth-child(n+3) { border-top: 1px solid var(--border-subtle); } }
 
 /* Competitor comparison table — plain grid rows via display:contents so each row's cells share the
    parent's column tracks like a real table, without using <table> (matches this site's div-based
    layout convention everywhere else). Below 760px it drops the grid and prints as labeled cards. */
-.compare-grid { display: grid; grid-template-columns: 1fr 1.3fr 1.7fr; border: 1px solid rgba(255,255,255,.08); border-radius: 6px; overflow: hidden; }
+.compare-grid { display: grid; grid-template-columns: 1fr 1.3fr 1.7fr; border: 1px solid var(--border-subtle); border-radius: 6px; overflow: hidden; }
 .compare-row { display: contents; }
-.compare-cell { padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,.06); font-size: 13.5px; line-height: 1.55; color: #a1a1aa; font-family: 'Geist', sans-serif; }
-.compare-head .compare-cell { background: #050505; font-family: 'Geist Mono', monospace; font-size: 10.5px; color: #71717a; letter-spacing: .05em; text-transform: uppercase; border-bottom: 1px solid rgba(255,255,255,.08); }
+.compare-cell { padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,.06); font-size: 13.5px; line-height: 1.55; color: var(--text-secondary); font-family: 'Geist', sans-serif; }
+.compare-head .compare-cell { background: var(--bg-deep); font-family: 'Geist Mono', monospace; font-size: 10.5px; color: var(--text-muted); letter-spacing: .05em; text-transform: uppercase; border-bottom: 1px solid var(--border-subtle); }
 .compare-row.is-us .compare-cell { background: rgba(52,211,153,.06); border-bottom-color: rgba(52,211,153,.15); }
 .compare-row:last-child .compare-cell { border-bottom: none; }
-.compare-who { font-weight: 700; color: #fafafa; }
+.compare-who { font-weight: 700; color: var(--text-primary); }
 .compare-row.is-us .compare-who { color: #34d399; }
 @media (max-width: 760px) {
   .compare-grid { grid-template-columns: 1fr; }
-  .compare-row { display: block; border-bottom: 1px solid rgba(255,255,255,.08); }
+  .compare-row { display: block; border-bottom: 1px solid var(--border-subtle); }
   .compare-row.compare-head { display: none; }
   .compare-row:last-child { border-bottom: none; }
   .compare-cell { display: block; padding: 10px 20px; border-bottom: none; }
-  .compare-cell::before { content: attr(data-label); display: block; font-family: 'Geist Mono', monospace; font-size: 9.5px; color: #71717a; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 3px; }
+  .compare-cell::before { content: attr(data-label); display: block; font-family: 'Geist Mono', monospace; font-size: 9.5px; color: var(--text-muted); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 3px; }
 }
 
-.pg-closing { border: 1px solid rgba(255,255,255,.08); border-radius: 8px; background: #0a0a0b; padding: clamp(32px,5vw,48px); display: flex; justify-content: space-between; align-items: center; gap: 28px; flex-wrap: wrap; }
+.pg-closing { border: 1px solid var(--border-subtle); border-radius: 8px; background: var(--bg-primary); padding: clamp(32px,5vw,48px); display: flex; justify-content: space-between; align-items: center; gap: 28px; flex-wrap: wrap; }
 .pg-closing h2 { font-family: 'Unbounded', sans-serif; font-size: clamp(20px,2.4vw,25px); font-weight: 800; max-width: 440px; line-height: 1.28; margin: 0; }
-.pg-closing p { color: #71717a; font-size: 13px; margin: 8px 0 0; max-width: 400px; line-height: 1.55; }
+.pg-closing p { color: var(--text-muted); font-size: 13px; margin: 8px 0 0; max-width: 400px; line-height: 1.55; }
 
 /* ===== Scroll-linked sector stories (Developeři & Reality tower / Hotelnictví day cycle) ===== */
 .story { position: relative; padding: clamp(40px,6vw,64px) 0 24px; scroll-margin-top: 88px; }
@@ -547,7 +583,7 @@ body{animation:pageFadeIn .35s ease both}
       <span style="font-family:'Unbounded',sans-serif;font-weight:700;font-size:18px;letter-spacing:-.03em;color:#fafafa">Aeris<span style="color:{{ accentColor }}">Q</span></span>
     </a>
   </div>
-  <div style="display:flex;align-items:center;gap:clamp(10px,2vw,20px);flex-wrap:wrap;justify-content:flex-end">
+  <div class="nav-links-desktop" style="display:flex;align-items:center;gap:clamp(10px,2vw,20px);flex-wrap:wrap;justify-content:flex-end">
     <div data-nav-menu style="position:relative;display:inline-block">
       <button class="nav-menu-trigger" onClick="{{ toggleOfferingsMenu }}" aria-expanded="{{ offeringsMenuOpenAria }}" aria-haspopup="true" style="background:transparent;border:none;color:#a1a1aa;font-size:13.5px;cursor:pointer;font-family:'Geist',sans-serif;font-weight:500;padding:4px 8px;display:flex;align-items:center;gap:4px">
         {{ t.navOffering }}
@@ -601,7 +637,64 @@ body{animation:pageFadeIn .35s ease both}
     </div>
     <a onClick="{{ goAudit }}" style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border:1px solid {{ accentColor }};color:#000;background:{{ accentColor }};border-radius:4px;text-decoration:none;font-size:12.5px;font-weight:700;font-family:'Geist',sans-serif;transition:all .2s;cursor:pointer;box-shadow:0 4px 12px rgba(52,211,153,.15)" style-hover="transform:translateY(-1px);box-shadow:0 6px 16px rgba(52,211,153,.3)">{{ t.navAudit }}</a>
   </div>
+  <button class="mobile-nav-trigger" onClick="{{ toggleMobileNav }}" aria-label="Menu" aria-expanded="{{ mobileNavOpenAria }}" aria-haspopup="true">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+  </button>
 </nav>
+
+<sc-if value="{{ mobileNavOpen }}" hint-placeholder-val="{{ false }}">
+  <div class="mobile-nav-overlay" onClick="{{ closeMobileNav }}" style="position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.7);backdrop-filter:blur(4px)">
+    <div onClick="{{ stopPropMobileNav }}" style="position:absolute;top:0;right:0;bottom:0;width:min(88vw,360px);background:#0a0a0b;border-left:1px solid rgba(255,255,255,.1);box-shadow:-20px 0 60px rgba(0,0,0,.5);overflow-y:auto;padding:16px 20px 28px;box-sizing:border-box">
+      <div style="display:flex;justify-content:flex-end;margin-bottom:8px">
+        <button onClick="{{ closeMobileNav }}" aria-label="Zavřít menu" style="background:transparent;border:1px solid rgba(255,255,255,.14);border-radius:6px;color:#fafafa;width:40px;height:40px;font-size:16px;cursor:pointer">✕</button>
+      </div>
+
+      <div data-nav-menu style="border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:6px;margin-bottom:6px">
+        <button onClick="{{ toggleMobileOfferings }}" aria-expanded="{{ mobileOfferingsOpenAria }}" style="width:100%;display:flex;align-items:center;justify-content:space-between;background:transparent;border:none;color:#fafafa;font-family:'Geist',sans-serif;font-size:16px;font-weight:600;padding:14px 4px;cursor:pointer;min-height:44px">
+          {{ t.navOffering }}
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transition:transform .2s;transform:{{ mobileOfferingsChevronTransform }}"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <sc-if value="{{ mobileOfferingsOpen }}" hint-placeholder-val="{{ false }}">
+          <div style="padding:0 4px 10px">
+            <sc-for list="{{ offeringMenuItems }}" as="item" hint-placeholder-count="4">
+              <button onClick="{{ item.onClick }}" style="width:100%;text-align:left;background:transparent;border:none;color:#a1a1aa;font-family:'Geist',sans-serif;font-size:14.5px;font-weight:600;padding:12px 8px;cursor:pointer;min-height:44px;display:flex;align-items:center;gap:10px">
+                <span style="font-family:'Geist Mono',monospace;font-size:10.5px;color:{{ accentColor }}">{{ item.idx }}</span>{{ item.label }}
+              </button>
+            </sc-for>
+            <button onClick="{{ goNabidka }}" style="width:100%;text-align:left;background:transparent;border:none;color:{{ accentColor }};font-family:'Geist Mono',monospace;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:12px 8px;cursor:pointer;min-height:44px">{{ t.navOfferingAll }} →</button>
+          </div>
+        </sc-if>
+      </div>
+
+      <div data-nav-menu style="border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:6px;margin-bottom:6px">
+        <button onClick="{{ toggleMobileSectors }}" aria-expanded="{{ mobileSectorsOpenAria }}" style="width:100%;display:flex;align-items:center;justify-content:space-between;background:transparent;border:none;color:#fafafa;font-family:'Geist',sans-serif;font-size:16px;font-weight:600;padding:14px 4px;cursor:pointer;min-height:44px">
+          {{ t.navSectors }}
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transition:transform .2s;transform:{{ mobileSectorsChevronTransform }}"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <sc-if value="{{ mobileSectorsOpen }}" hint-placeholder-val="{{ false }}">
+          <div style="padding:0 4px 10px">
+            <sc-for list="{{ sectorMenuItems }}" as="item" hint-placeholder-count="5">
+              <button onClick="{{ item.onClick }}" style="width:100%;text-align:left;background:transparent;border:none;color:#a1a1aa;font-family:'Geist',sans-serif;font-size:14.5px;font-weight:600;padding:12px 8px;cursor:pointer;min-height:44px;display:flex;align-items:center;gap:10px">
+                <span style="font-family:'Geist Mono',monospace;font-size:10.5px;color:{{ accentColor }}">{{ item.idx }}</span>{{ item.label }}
+              </button>
+            </sc-for>
+            <button onClick="{{ goObory }}" style="width:100%;text-align:left;background:transparent;border:none;color:#71717a;font-family:'Geist Mono',monospace;font-size:12px;padding:12px 8px;cursor:pointer;min-height:44px">{{ t.navSectorsAll }} →</button>
+          </div>
+        </sc-if>
+      </div>
+
+      <a onClick="{{ goBlog }}" style="display:flex;align-items:center;color:#fafafa;text-decoration:none;font-size:16px;font-weight:600;font-family:'Geist',sans-serif;padding:14px 4px;cursor:pointer;border-bottom:1px solid rgba(255,255,255,.08);min-height:44px;box-sizing:border-box">{{ t.navBlog }}</a>
+      <a onClick="{{ goCareers }}" style="display:flex;align-items:center;color:#fafafa;text-decoration:none;font-size:16px;font-weight:600;font-family:'Geist',sans-serif;padding:14px 4px;cursor:pointer;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:16px;min-height:44px;box-sizing:border-box">{{ t.navCareers }}</a>
+
+      <div role="group" aria-label="Language selection" style="display:flex;align-items:center;border:1px solid rgba(255,255,255,.1);border-radius:6px;overflow:hidden;margin-bottom:16px">
+        <button onClick="{{ setLangCs }}" aria-pressed="{{ langCsPressed }}" style="{{ langBtnCsStyle }};flex:1;min-height:44px;text-align:center;font-size:13px">CS</button>
+        <button onClick="{{ setLangEn }}" aria-pressed="{{ langEnPressed }}" style="{{ langBtnEnStyle }};flex:1;min-height:44px;text-align:center;font-size:13px">EN</button>
+      </div>
+
+      <a onClick="{{ goAudit }}" style="display:flex;align-items:center;justify-content:center;gap:6px;padding:14px;border:1px solid {{ accentColor }};color:#000;background:{{ accentColor }};border-radius:6px;text-decoration:none;font-size:14px;font-weight:700;font-family:'Geist',sans-serif;cursor:pointer;min-height:44px;box-sizing:border-box">{{ t.navAudit }}</a>
+    </div>
+  </div>
+</sc-if>
 
 <sc-if value="{{ isHiringActive }}" hint-placeholder-val="{{ false }}">
 <div style="position:sticky;top:53px;z-index:39;padding:10px clamp(20px,4vw,48px);background:rgba(10,25,18,.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(52,211,153,.3);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
@@ -827,7 +920,10 @@ body{animation:pageFadeIn .35s ease both}
     <sc-for list="{{ homeCaseStudies }}" as="cs" hint-placeholder-count="2">
       <div class="interactive-card" style="flex:0 0 min(540px,85vw);scroll-snap-align:start;border:1px solid rgba(255,255,255,.08);border-radius:6px;background:#0a0a0b;padding:32px;display:flex;flex-direction:column;justify-content:space-between">
         <div>
-          <div style="font-family:'Geist Mono',monospace;font-size:11px;color:#71717a;letter-spacing:.04em;margin-bottom:16px">{{ cs.kicker }} — {{ cs.tag }}</div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:16px">
+            <span style="display:inline-flex;align-items:center;font-family:'Geist Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.05em;color:var(--text-secondary);border:1px solid var(--border-strong);border-radius:3px;padding:2px 6px;text-transform:uppercase;white-space:nowrap">{{ cs.kicker }}</span>
+            <span style="font-family:'Geist Mono',monospace;font-size:11px;color:var(--text-muted);letter-spacing:.04em">{{ cs.tag }}</span>
+          </div>
           <h3 style="font-family:'Unbounded',sans-serif;font-size:18px;font-weight:700;margin:0 0 4px;letter-spacing:-.01em">{{ cs.title }}</h3>
           <div style="font-size:13px;color:{{ accentColor }};font-family:'Geist Mono',monospace;margin-bottom:18px">{{ cs.subhead }}</div>
           <div style="display:flex;flex-direction:column;gap:14px">
@@ -1006,11 +1102,11 @@ body{animation:pageFadeIn .35s ease both}
       <sc-if value="{{ isStep4 }}" hint-placeholder-val="{{ false }}">
         <h3 style="font-size:19px;font-weight:700;margin:0 0 20px">{{ t.step4Title }}</h3>
         <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:28px">
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px">
             <input placeholder="{{ t.namePlaceholder }}" value="{{ name }}" onChange="{{ setName }}" style="padding:13px 14px;background:#000;border:1px solid rgba(255,255,255,.14);border-radius:4px;color:#fafafa;font-size:14px;font-family:'Manrope',sans-serif" style-focus="border-color:{{ accentColor }};outline:none">
             <input placeholder="{{ t.emailPlaceholder }}" value="{{ email }}" onChange="{{ setEmail }}" style="padding:13px 14px;background:#000;border:1px solid rgba(255,255,255,.14);border-radius:4px;color:#fafafa;font-size:14px;font-family:'Manrope',sans-serif" style-focus="border-color:{{ accentColor }};outline:none">
           </div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px">
             <input placeholder="{{ t.companyPlaceholder }}" value="{{ company }}" onChange="{{ setCompany }}" style="padding:13px 14px;background:#000;border:1px solid rgba(255,255,255,.14);border-radius:4px;color:#fafafa;font-size:14px;font-family:'Manrope',sans-serif" style-focus="border-color:{{ accentColor }};outline:none">
             <input placeholder="{{ t.phonePlaceholder }}" value="{{ phone }}" onChange="{{ setPhone }}" style="padding:13px 14px;background:#000;border:1px solid rgba(255,255,255,.14);border-radius:4px;color:#fafafa;font-size:14px;font-family:'Manrope',sans-serif" style-focus="border-color:{{ accentColor }};outline:none">
           </div>
@@ -1479,6 +1575,14 @@ body{animation:pageFadeIn .35s ease both}
               <sc-if value="{{ demoShowReply }}" hint-placeholder-val="{{ false }}">
                 <div style="background:#000;border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:16px 18px;font-size:14px;line-height:1.6;color:#fafafa;margin-bottom:12px">{{ demoReplyText }}</div>
 
+                <sc-if value="{{ demoShowEarlyGate }}" hint-placeholder-val="{{ false }}">
+                  <div style="max-width:480px;margin:8px auto 20px;text-align:center;border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:22px">
+                    <h3 style="font-size:16px;font-weight:700;margin:0 0 8px">{{ t.demoEarlyGateTitle }}</h3>
+                    <p style="color:#a1a1aa;font-size:13.5px;line-height:1.6;margin:0 0 16px">{{ t.demoEarlyGateSub }}</p>
+                    <button onClick="{{ openDemoContact }}" style="padding:13px 24px;background:{{ accentColor }};color:#000;border:none;border-radius:4px;font-weight:700;font-size:13.5px;cursor:pointer;font-family:'Geist',sans-serif">{{ t.demoEarlyGateCta }}</button>
+                  </div>
+                </sc-if>
+
                 <sc-if value="{{ demoShowAutomation }}" hint-placeholder-val="{{ false }}">
                   <div style="margin-bottom:20px;padding:16px 18px;border:1px solid rgba(255,255,255,.08);border-radius:8px;background:#000">
                     <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:{{ accentColor }};margin-bottom:12px">{{ t.demoAutomationEyebrow }}</div>
@@ -1525,25 +1629,29 @@ body{animation:pageFadeIn .35s ease both}
                       <button onClick="{{ openDemoContact }}" style="padding:13px 24px;background:{{ accentColor }};color:#000;border:none;border-radius:4px;font-weight:700;font-size:13.5px;cursor:pointer;font-family:'Geist',sans-serif">{{ t.demoContactCta }}</button>
                     </div>
                   </sc-if>
+                </sc-if>
 
-                  <sc-if value="{{ demoShowContactForm }}" hint-placeholder-val="{{ false }}">
-                    <div style="max-width:400px;margin:28px auto 0;border-top:1px solid rgba(255,255,255,.08);padding-top:24px;display:flex;flex-direction:column;gap:10px;position:relative">
-                      <input placeholder="{{ t.namePlaceholder }}" value="{{ demoName }}" onChange="{{ setDemoName }}" style="padding:13px 14px;background:#000;border:1px solid rgba(255,255,255,.14);border-radius:4px;color:#fafafa;font-size:14px;font-family:'Manrope',sans-serif" style-focus="border-color:{{ accentColor }};outline:none">
-                      <input placeholder="{{ t.emailPlaceholder }}" value="{{ demoEmail }}" onChange="{{ setDemoEmail }}" style="padding:13px 14px;background:#000;border:1px solid rgba(255,255,255,.14);border-radius:4px;color:#fafafa;font-size:14px;font-family:'Manrope',sans-serif" style-focus="border-color:{{ accentColor }};outline:none">
-                      <input placeholder="{{ t.phonePlaceholder }}" value="{{ demoPhone }}" onChange="{{ setDemoPhone }}" style="padding:13px 14px;background:#000;border:1px solid rgba(255,255,255,.14);border-radius:4px;color:#fafafa;font-size:14px;font-family:'Manrope',sans-serif" style-focus="border-color:{{ accentColor }};outline:none">
-                      <input type="text" tabindex="-1" autocomplete="off" aria-hidden="true" value="{{ demoHp }}" onChange="{{ setDemoHp }}" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" />
-                      <button onClick="{{ handleDemoSubmit }}" disabled="{{ demoSubmitDisabled }}" style="{{ demoSubmitBtnStyle }}">{{ t.demoContactCta }}</button>
-                    </div>
-                  </sc-if>
+                <!-- Deliberately siblings of demoShowKeycard, not nested inside it: for the
+                     demo_gate_stage A/B test's variant b, demoShowKeycard is gated on demoSubmitted
+                     (see the getter above), so the contact form that LEADS to demoSubmitted becoming
+                     true can never live inside a block that requires it to already be true. -->
+                <sc-if value="{{ demoShowContactForm }}" hint-placeholder-val="{{ false }}">
+                  <div style="max-width:400px;margin:28px auto 0;border-top:1px solid rgba(255,255,255,.08);padding-top:24px;display:flex;flex-direction:column;gap:10px;position:relative">
+                    <input placeholder="{{ t.namePlaceholder }}" value="{{ demoName }}" onChange="{{ setDemoName }}" style="padding:13px 14px;background:#000;border:1px solid rgba(255,255,255,.14);border-radius:4px;color:#fafafa;font-size:14px;font-family:'Manrope',sans-serif" style-focus="border-color:{{ accentColor }};outline:none">
+                    <input placeholder="{{ t.emailPlaceholder }}" value="{{ demoEmail }}" onChange="{{ setDemoEmail }}" style="padding:13px 14px;background:#000;border:1px solid rgba(255,255,255,.14);border-radius:4px;color:#fafafa;font-size:14px;font-family:'Manrope',sans-serif" style-focus="border-color:{{ accentColor }};outline:none">
+                    <input placeholder="{{ t.phonePlaceholder }}" value="{{ demoPhone }}" onChange="{{ setDemoPhone }}" style="padding:13px 14px;background:#000;border:1px solid rgba(255,255,255,.14);border-radius:4px;color:#fafafa;font-size:14px;font-family:'Manrope',sans-serif" style-focus="border-color:{{ accentColor }};outline:none">
+                    <input type="text" tabindex="-1" autocomplete="off" aria-hidden="true" value="{{ demoHp }}" onChange="{{ setDemoHp }}" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" />
+                    <button onClick="{{ handleDemoSubmit }}" disabled="{{ demoSubmitDisabled }}" style="{{ demoSubmitBtnStyle }}">{{ t.demoContactCta }}</button>
+                  </div>
+                </sc-if>
 
-                  <sc-if value="{{ demoSubmitted }}" hint-placeholder-val="{{ false }}">
-                    <div style="max-width:420px;margin:28px auto 0;border-top:1px solid rgba(255,255,255,.08);padding-top:24px;text-align:center">
-                      <h3 style="font-size:17px;font-weight:700;margin:0 0 6px">{{ t.demoConfirmedTitle }}</h3>
-                      <p style="color:#a1a1aa;font-size:13.5px;margin:0 0 18px">{{ t.demoConfirmedSub }}</p>
-                      <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:{{ accentColor }};text-align:center;letter-spacing:.06em;margin-bottom:12px">{{ t.calendlyLabel }}</div>
-                      <div class="calendly-inline-widget" data-url="{{ demoCalendlyEmbedUrl }}" style="min-width:280px;height:600px"></div>
-                    </div>
-                  </sc-if>
+                <sc-if value="{{ demoSubmitted }}" hint-placeholder-val="{{ false }}">
+                  <div style="max-width:420px;margin:28px auto 0;border-top:1px solid rgba(255,255,255,.08);padding-top:24px;text-align:center">
+                    <h3 style="font-size:17px;font-weight:700;margin:0 0 6px">{{ t.demoConfirmedTitle }}</h3>
+                    <p style="color:#a1a1aa;font-size:13.5px;margin:0 0 18px">{{ t.demoConfirmedSub }}</p>
+                    <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:{{ accentColor }};text-align:center;letter-spacing:.06em;margin-bottom:12px">{{ t.calendlyLabel }}</div>
+                    <div class="calendly-inline-widget" data-url="{{ demoCalendlyEmbedUrl }}" style="min-width:280px;height:600px"></div>
+                  </div>
                 </sc-if>
               </sc-if>
             </div>
@@ -1949,6 +2057,14 @@ body{animation:pageFadeIn .35s ease both}
               <sc-if value="{{ reDemoShowReply }}" hint-placeholder-val="{{ false }}">
                 <div style="background:#000;border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:16px 18px;font-size:14px;line-height:1.6;color:#fafafa;margin-bottom:12px">{{ reDemoReplyText }}</div>
 
+                <sc-if value="{{ reDemoShowEarlyGate }}" hint-placeholder-val="{{ false }}">
+                  <div style="max-width:480px;margin:8px auto 20px;text-align:center;border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:22px">
+                    <h3 style="font-size:16px;font-weight:700;margin:0 0 8px">{{ t.reDemoEarlyGateTitle }}</h3>
+                    <p style="color:#a1a1aa;font-size:13.5px;line-height:1.6;margin:0 0 16px">{{ t.reDemoEarlyGateSub }}</p>
+                    <button onClick="{{ openReDemoContact }}" style="padding:13px 24px;background:{{ accentColor }};color:#000;border:none;border-radius:4px;font-weight:700;font-size:13.5px;cursor:pointer;font-family:'Geist',sans-serif">{{ t.reDemoEarlyGateCta }}</button>
+                  </div>
+                </sc-if>
+
                 <sc-if value="{{ reDemoShowAutomation }}" hint-placeholder-val="{{ false }}">
                   <div style="margin-bottom:20px;padding:16px 18px;border:1px solid rgba(255,255,255,.08);border-radius:8px;background:#000">
                     <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:{{ accentColor }};margin-bottom:12px">{{ t.reDemoAutomationEyebrow }}</div>
@@ -1995,25 +2111,27 @@ body{animation:pageFadeIn .35s ease both}
                       <button onClick="{{ openReDemoContact }}" style="padding:13px 24px;background:{{ accentColor }};color:#000;border:none;border-radius:4px;font-weight:700;font-size:13.5px;cursor:pointer;font-family:'Geist',sans-serif">{{ t.reDemoContactCta }}</button>
                     </div>
                   </sc-if>
+                </sc-if>
 
-                  <sc-if value="{{ reDemoShowContactForm }}" hint-placeholder-val="{{ false }}">
-                    <div style="max-width:400px;margin:28px auto 0;border-top:1px solid rgba(255,255,255,.08);padding-top:24px;display:flex;flex-direction:column;gap:10px;position:relative">
-                      <input placeholder="{{ t.namePlaceholder }}" value="{{ reDemoName }}" onChange="{{ setReDemoName }}" style="padding:13px 14px;background:#000;border:1px solid rgba(255,255,255,.14);border-radius:4px;color:#fafafa;font-size:14px;font-family:'Manrope',sans-serif" style-focus="border-color:{{ accentColor }};outline:none">
-                      <input placeholder="{{ t.emailPlaceholder }}" value="{{ reDemoEmail }}" onChange="{{ setReDemoEmail }}" style="padding:13px 14px;background:#000;border:1px solid rgba(255,255,255,.14);border-radius:4px;color:#fafafa;font-size:14px;font-family:'Manrope',sans-serif" style-focus="border-color:{{ accentColor }};outline:none">
-                      <input placeholder="{{ t.phonePlaceholder }}" value="{{ reDemoPhone }}" onChange="{{ setReDemoPhone }}" style="padding:13px 14px;background:#000;border:1px solid rgba(255,255,255,.14);border-radius:4px;color:#fafafa;font-size:14px;font-family:'Manrope',sans-serif" style-focus="border-color:{{ accentColor }};outline:none">
-                      <input type="text" tabindex="-1" autocomplete="off" aria-hidden="true" value="{{ reDemoHp }}" onChange="{{ setReDemoHp }}" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" />
-                      <button onClick="{{ handleReDemoSubmit }}" disabled="{{ reDemoSubmitDisabled }}" style="{{ reDemoSubmitBtnStyle }}">{{ t.reDemoContactCta }}</button>
-                    </div>
-                  </sc-if>
+                <!-- Siblings of reDemoShowKeycard, not nested inside it -- see the equivalent
+                     hospitality comment above for why (demo_gate_stage A/B test, variant b). -->
+                <sc-if value="{{ reDemoShowContactForm }}" hint-placeholder-val="{{ false }}">
+                  <div style="max-width:400px;margin:28px auto 0;border-top:1px solid rgba(255,255,255,.08);padding-top:24px;display:flex;flex-direction:column;gap:10px;position:relative">
+                    <input placeholder="{{ t.namePlaceholder }}" value="{{ reDemoName }}" onChange="{{ setReDemoName }}" style="padding:13px 14px;background:#000;border:1px solid rgba(255,255,255,.14);border-radius:4px;color:#fafafa;font-size:14px;font-family:'Manrope',sans-serif" style-focus="border-color:{{ accentColor }};outline:none">
+                    <input placeholder="{{ t.emailPlaceholder }}" value="{{ reDemoEmail }}" onChange="{{ setReDemoEmail }}" style="padding:13px 14px;background:#000;border:1px solid rgba(255,255,255,.14);border-radius:4px;color:#fafafa;font-size:14px;font-family:'Manrope',sans-serif" style-focus="border-color:{{ accentColor }};outline:none">
+                    <input placeholder="{{ t.phonePlaceholder }}" value="{{ reDemoPhone }}" onChange="{{ setReDemoPhone }}" style="padding:13px 14px;background:#000;border:1px solid rgba(255,255,255,.14);border-radius:4px;color:#fafafa;font-size:14px;font-family:'Manrope',sans-serif" style-focus="border-color:{{ accentColor }};outline:none">
+                    <input type="text" tabindex="-1" autocomplete="off" aria-hidden="true" value="{{ reDemoHp }}" onChange="{{ setReDemoHp }}" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" />
+                    <button onClick="{{ handleReDemoSubmit }}" disabled="{{ reDemoSubmitDisabled }}" style="{{ reDemoSubmitBtnStyle }}">{{ t.reDemoContactCta }}</button>
+                  </div>
+                </sc-if>
 
-                  <sc-if value="{{ reDemoSubmitted }}" hint-placeholder-val="{{ false }}">
-                    <div style="max-width:420px;margin:28px auto 0;border-top:1px solid rgba(255,255,255,.08);padding-top:24px;text-align:center">
-                      <h3 style="font-size:17px;font-weight:700;margin:0 0 6px">{{ t.reDemoConfirmedTitle }}</h3>
-                      <p style="color:#a1a1aa;font-size:13.5px;margin:0 0 18px">{{ t.reDemoConfirmedSub }}</p>
-                      <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:{{ accentColor }};text-align:center;letter-spacing:.06em;margin-bottom:12px">{{ t.calendlyLabel }}</div>
-                      <div class="calendly-inline-widget" data-url="{{ reDemoCalendlyEmbedUrl }}" style="min-width:280px;height:600px"></div>
-                    </div>
-                  </sc-if>
+                <sc-if value="{{ reDemoSubmitted }}" hint-placeholder-val="{{ false }}">
+                  <div style="max-width:420px;margin:28px auto 0;border-top:1px solid rgba(255,255,255,.08);padding-top:24px;text-align:center">
+                    <h3 style="font-size:17px;font-weight:700;margin:0 0 6px">{{ t.reDemoConfirmedTitle }}</h3>
+                    <p style="color:#a1a1aa;font-size:13.5px;margin:0 0 18px">{{ t.reDemoConfirmedSub }}</p>
+                    <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:{{ accentColor }};text-align:center;letter-spacing:.06em;margin-bottom:12px">{{ t.calendlyLabel }}</div>
+                    <div class="calendly-inline-widget" data-url="{{ reDemoCalendlyEmbedUrl }}" style="min-width:280px;height:600px"></div>
+                  </div>
                 </sc-if>
               </sc-if>
             </div>
@@ -3318,6 +3436,7 @@ body{animation:pageFadeIn .35s ease both}
     <a href="mailto:petr@aerisq.tech" style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#52525b;text-decoration:none" style-hover="color:#fafafa">petr@aerisq.tech</a>
   </div>
   <div style="display:flex;align-items:center;gap:22px;flex-wrap:wrap">
+    <a onClick="{{ goAudit }}" style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:{{ accentColor }};text-decoration:none;cursor:pointer;border:1px solid {{ accentColor }};padding:4px 10px;border-radius:4px" style-hover="background:{{ accentColor }};color:#000">{{ t.navAudit }}</a>
     <a onClick="{{ goHome }}" style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#71717a;text-decoration:none;cursor:pointer" style-hover="color:#fafafa">{{ t.footerHome }}</a>
     <a href="https://www.instagram.com/aerisq.tech/" target="_blank" rel="noopener" style="color:#71717a;text-decoration:none;display:flex" style-hover="color:{{ accentColor }}">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"></rect><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
@@ -3375,7 +3494,7 @@ body{animation:pageFadeIn .35s ease both}
               </div>
             </div>
 
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px">
               <div>
                 <label style="display:block;font-family:'JetBrains Mono',monospace;font-size:11px;color:#d4d4d8;margin-bottom:6px">Váš e-mail (pro pozvánku)</label>
                 <input type="email" placeholder="jan@firma.cz" value="{{ auditEmail }}" onChange="{{ setAuditEmail }}" style="width:100%;box-sizing:border-box;padding:12px 14px;background:#03060a;border:1px solid rgba(255,255,255,.16);border-radius:6px;color:#fff;font-size:14px;font-family:'Geist',sans-serif;outline:none" />
@@ -3417,7 +3536,7 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 const SECTOR_SLUGS = { hospitality: 'hotelnictvi-gastro', construction: 'stavebnictvi', realestate: 'reality', manufacturing: 'vyroba', ecommerce: 'ecommerce-logistika' };
 const OFFERING_SLUGS = { ai: 'ai-integrace', mvp: 'mvp-engineering', enterprise: 'enterprise-software', training: 'trenink-tymu' };
 
-const LOCKED_SECTORS = ['manufacturing', 'construction'];
+const LOCKED_SECTORS = [];
 
 const SECTOR_MODAL_CONFIGS = {
   ecommerce: {
@@ -3661,6 +3780,25 @@ function captureUtm() {
 // Silently no-ops if analytics hasn't loaded yet (e.g. ad/tracker blockers) — never blocks the UI.
 function trackEvent(name, data) {
   try { if (window.va) window.va('event', data ? { name, data } : { name }); } catch (e) { /* ignore */ }
+}
+
+// Sticky per-visitor A/B variant assignment ('a'/'b', 50/50) for the named test, persisted in
+// localStorage so the same visitor always sees the same variant across sectors/sessions -- one
+// visitor mixing both variants would muddy the exposure/conversion counts in admin.html's A/B
+// Testy tab. Falls back to 'a' (the pre-existing control behavior) if localStorage is unavailable
+// (private browsing, blocked storage) rather than throwing.
+function getAbVariant(testName) {
+  const key = `aerisq_ab_${testName}`;
+  try {
+    let v = localStorage.getItem(key);
+    if (v !== 'a' && v !== 'b') {
+      v = Math.random() < 0.5 ? 'a' : 'b';
+      localStorage.setItem(key, v);
+    }
+    return v;
+  } catch (e) {
+    return 'a';
+  }
 }
 
 // Loads the Calendly inline-widget script once, lazily — only once a lead is actually about to see
@@ -4096,18 +4234,18 @@ const DICT = {
     namePlaceholder: 'Full name', emailPlaceholder: 'Business email',
     companyPlaceholder: 'Company name', phonePlaceholder: 'Phone', websitePlaceholder: 'Company website',
     calendlyLabel: '// BOOK A CALL', estimateLabel: '// PRELIMINARY ESTIMATE',
-    confirmedTitle: 'Audit request confirmed', confirmedFootnote: "We'll respond within one business day.",
+    confirmedTitle: 'Audit request confirmed', confirmedFootnote: "Your data is in the system. Book a 15-minute slot below to walk through the results together — no need to wait for an email.",
     mapEyebrow: '// WHERE WE WORK', mapCaption: 'Engineers based in CET — full-day overlap with EU teams, no timezone handoff delay.',
-    openWorkEyebrow: '// OPEN WORK', openWorkTitle: "We're not hiring right now — but we're always looking.",
-    openWorkEmpty: "No open roles at the moment. If you're a strong Python, TypeScript, or AI-systems engineer, send us your work — we keep good people on file for when a seat opens.",
+    openWorkEyebrow: '// OPEN WORK', openWorkTitle: "We're hiring.",
+    openWorkEmpty: "We're actively growing the team. If you're a strong Python, TypeScript, or AI-systems engineer, check the open tracks below and apply.",
     openWorkCta: 'View roles & apply →',
     newsletterEyebrow: '// STAY IN THE LOOP', newsletterTitle: 'Engineering notes, no spam.', newsletterCta: 'Subscribe', newsletterConfirmed: 'Subscribed — welcome aboard.',
     focusManufacturing: 'Mechanical & Manufacturing', focusEcommerce: 'E-commerce & Logistics',
     roiAssumption: (e,h,fte,hrs) => `Reclaims ~${hrs} hours/month (equivalent to ~${fte} full-time back-office capacity) back into revenue-generating work. Typical payback: < 3 months.`,
 
-    carEyebrow: '// CAREERS', carTitle: "We're not actively hiring — but we're always looking.",
-    carSub: "AerisQ stays small and senior on purpose. When a seat opens, we go straight to engineers we already know are strong. Tell us about yourself and we'll keep you on file.",
-    carTracksLabel: '// TRACKS WE HIRE FOR WHEN OPEN',
+    carEyebrow: '// CAREERS', carTitle: "We're hiring — join AerisQ.",
+    carSub: "We're actively growing our small, senior team. Check the open tracks below, tell us about yourself, and we'll get back to you.",
+    carTracksLabel: '// OPEN TRACKS',
     carTracksData: [
       { title: 'AI / ML Engineer', stack: 'Python · LangChain · RAG' },
       { title: 'Full-Stack Engineer', stack: 'TypeScript · Next.js · Supabase' },
@@ -4142,8 +4280,7 @@ const DICT = {
     nabidkaProcessSub: 'Every phase has a concrete deliverable, a go/no-go milestone, and zero disruption to daily revenue flows.',
 
     caseEyebrow: '// CASE STUDIES', caseTitle: 'Systems we shipped into production.',
-    caseSub1: 'No mockups. No "coming soon." Every project below runs in a real business today.',
-    caseSub2: 'PhasQ is a live client engagement. Other entries are representative examples pending final case-study sign-off.',
+    caseSub1: 'Real project breakdowns — problem, solution, stack. Added here once client work wraps and clears for public sharing.',
     caseEmpty: 'Case studies coming soon.',
     caseFilterAll: 'All', caseFilterAi: 'AI Integration', caseFilterMvp: 'Startup MVP', caseFilterEnterprise: 'Enterprise Scalability',
     offeringTrainingLabel: 'Team Training', offeringTrainingTitle: 'Team Training & Handover',
@@ -4166,6 +4303,9 @@ const DICT = {
     demoUnlockTitle: 'Want this running on your real emails and reviews?',
     demoUnlockSub: "We'll send you this card by email and talk through what it would look like for your operation.",
     demoContactCta: 'Send me this card & discuss deployment →',
+    demoEarlyGateTitle: 'Want to see exactly how the agent would automate this?',
+    demoEarlyGateSub: "Enter your email and we'll reveal the automation breakdown and the concrete time/cost savings for this scenario.",
+    demoEarlyGateCta: 'Unlock the full breakdown →',
     demoConfirmedTitle: 'Your card is on its way', demoConfirmedSub: "We'll be in touch within one business day — or pick a time below right now.",
     demoCounterText: (n) => `Agent has handled ${n} hospitality requests today`,
     demoAutomationEyebrow: '// HOW THIS WOULD WORK IN YOUR OPERATION',
@@ -4179,6 +4319,9 @@ const DICT = {
     reDemoUnlockTitle: 'Want this running on your real CRM and inbox?',
     reDemoUnlockSub: "We'll send you this card by email and talk through what it would look like for your portfolio.",
     reDemoContactCta: 'Send me this card & discuss deployment →',
+    reDemoEarlyGateTitle: 'Want to see exactly how the agent would automate this?',
+    reDemoEarlyGateSub: "Enter your email and we'll reveal the automation breakdown and the concrete time/cost savings for this scenario.",
+    reDemoEarlyGateCta: 'Unlock the full breakdown →',
     reDemoConfirmedTitle: 'Your card is on its way', reDemoConfirmedSub: "We'll be in touch within one business day — or pick a time below right now.",
     reDemoCounterText: (n) => `Agent has handled ${n} buyer & investor requests today`,
     reDemoAutomationEyebrow: '// HOW THIS WOULD WORK IN YOUR OPERATION',
@@ -4223,6 +4366,9 @@ const DICT = {
     demoUnlockTitle: 'Chcete tohle nasazené na vaše skutečné e-maily a recenze?',
     demoUnlockSub: 'Necháme vám poslat tuhle kartu na e-mail a probereme, jak by to vypadalo přesně pro váš provoz.',
     demoContactCta: 'Poslat mi kartu a probrat nasazení →',
+    demoEarlyGateTitle: 'Chcete vidět přesně, jak by to agent automatizoval?',
+    demoEarlyGateSub: 'Zadejte e-mail a odhalíme rozpad automatizace i konkrétní úspory času a peněz pro tento scénář.',
+    demoEarlyGateCta: 'Odemknout celý rozpad →',
     demoConfirmedTitle: 'Karta je na cestě', demoConfirmedSub: 'Ozveme se do jednoho pracovního dne — nebo si rovnou vyberte termín níž.',
     demoCounterText: (n) => `Agent dnes zpracoval ${n} dotazů z hotelového provozu`,
     demoAutomationEyebrow: '// JAK BY TO FUNGOVALO VE VAŠEM PROVOZU',
@@ -4236,6 +4382,9 @@ const DICT = {
     reDemoUnlockTitle: 'Chcete tohle nasazené na vaše skutečné CRM a schránku?',
     reDemoUnlockSub: 'Necháme vám poslat tuhle kartu na e-mail a probereme, jak by to vypadalo přesně pro vaše portfolio.',
     reDemoContactCta: 'Poslat mi kartu a probrat nasazení →',
+    reDemoEarlyGateTitle: 'Chcete vidět přesně, jak by to agent automatizoval?',
+    reDemoEarlyGateSub: 'Zadejte e-mail a odhalíme rozpad automatizace i konkrétní úspory času a peněz pro tento scénář.',
+    reDemoEarlyGateCta: 'Odemknout celý rozpad →',
     reDemoConfirmedTitle: 'Karta je na cestě', reDemoConfirmedSub: 'Ozveme se do jednoho pracovního dne — nebo si rovnou vyberte termín níž.',
     reDemoCounterText: (n) => `Agent dnes zpracoval ${n} dotazů od kupujících a investorů`,
     reDemoAutomationEyebrow: '// JAK BY TO FUNGOVALO VE VAŠEM PROVOZU',
@@ -4322,18 +4471,18 @@ const DICT = {
     namePlaceholder: 'Celé jméno', emailPlaceholder: 'Firemní e-mail',
     companyPlaceholder: 'Název firmy', phonePlaceholder: 'Telefon', websitePlaceholder: 'Webová stránka',
     calendlyLabel: '// REZERVOVAT HOVOR', estimateLabel: '// PŘEDBĚŽNÝ ODHAD',
-    confirmedTitle: 'Žádost o audit potvrzena', confirmedFootnote: 'Ozveme se vám do jednoho pracovního dne.',
+    confirmedTitle: 'Žádost o audit potvrzena', confirmedFootnote: 'Vaše data jsou v systému. Zarezervujte si 15minutový slot níže a probereme výsledky spolu — nemusíte čekat na e-mail.',
     mapEyebrow: '// KDE PŮSOBÍME', mapCaption: 'Naši inženýři sídlí v CET — plné pracovní překrytí s EU týmy, žádné čekání na časové pásmo.',
-    openWorkEyebrow: '// OTEVŘENÉ POZICE', openWorkTitle: 'Teď zrovna nenabíráme — ale hledáme pořád.',
-    openWorkEmpty: 'Momentálně nemáme otevřené pozice. Pokud jste silný Python, TypeScript nebo AI-systems inženýr, pošlete nám ukázku práce — dobré lidi si držíme v evidenci pro chvíli, kdy se místo uvolní.',
+    openWorkEyebrow: '// OTEVŘENÉ POZICE', openWorkTitle: 'Nabíráme.',
+    openWorkEmpty: 'Aktivně rozšiřujeme tým. Pokud jste silný Python, TypeScript nebo AI-systems inženýr, mrkněte na otevřené pozice níže a přihlaste se.',
     openWorkCta: 'Zobrazit pozice a přihlásit se →',
     newsletterEyebrow: '// ZŮSTAŇTE V OBRAZE', newsletterTitle: 'Inženýrské poznámky, žádný spam.', newsletterCta: 'Odebírat', newsletterConfirmed: 'Přihlášeno — vítejte na palubě.',
     focusManufacturing: 'Strojírenství & Výroba', focusEcommerce: 'E-commerce & Logistika',
     roiAssumption: (e,h,fte,hrs) => `Uvolní ~${hrs} hodin měsíčně (ekvivalent ~${fte} plného úvazku FTE) z manuální rutiny na ziskové aktivity. Návratnost investice (payback): < 3 měsíce.`,
 
-    carEyebrow: '// KARIÉRA', carTitle: 'Teď zrovna nenabíráme — ale hledáme pořád.',
-    carSub: 'AerisQ zůstává záměrně malé a seniorní. Když se uvolní místo, oslovíme přímo inženýry, o kterých už víme, že jsou dobří. Napište nám o sobě a necháme si vás v evidenci.',
-    carTracksLabel: '// POZICE, KTERÉ OBSAZUJEME',
+    carEyebrow: '// KARIÉRA', carTitle: 'Nabíráme — přidejte se k nám.',
+    carSub: 'Aktivně rozšiřujeme náš malý, seniorní tým. Mrkněte na otevřené pozice níže, napište nám o sobě a ozveme se.',
+    carTracksLabel: '// OTEVŘENÉ POZICE',
     carTracksData: [
       { title: 'AI / ML inženýr', stack: 'Python · LangChain · RAG' },
       { title: 'Full-Stack inženýr', stack: 'TypeScript · Next.js · Supabase' },
@@ -4368,8 +4517,7 @@ const DICT = {
     nabidkaProcessSub: 'Každá fáze má jasný výstup, rozhodovací milník a nulové narušení vašeho stávajícího denního byznysu.',
 
     caseEyebrow: '// PŘÍPADOVÉ STUDIE', caseTitle: 'Systémy, které jsme dodali do produkce.',
-    caseSub1: 'Žádné mockupy. Žádné "brzy přijde." Každý projekt níže reálně běží v provozu.',
-    caseSub2: 'PhasQ je aktivní klientská spolupráce. Ostatní záznamy jsou ukázkové příklady, čekající na finální odsouhlasení.',
+    caseSub1: 'Rozbor reálných projektů — problém, řešení, použitý stack. Přidáváme je, jak se spolupráce s klienty uzavírá a dostaneme svolení je zveřejnit.',
     caseEmpty: 'Případové studie již brzy.',
     caseFilterAll: 'Vše', caseFilterAi: 'Integrace AI', caseFilterMvp: 'MVP pro startup', caseFilterEnterprise: 'Enterprise škálovatelnost',
     offeringTrainingLabel: 'Trénink týmu', offeringTrainingTitle: 'Trénink a předání týmu',
@@ -5023,6 +5171,14 @@ class Component extends DCLogic {
     cmsCustomSettings: null,
     sectorsMenuOpen: false,
     offeringsMenuOpen: false,
+    mobileNavOpen: false,
+    mobileOfferingsOpen: false,
+    mobileSectorsOpen: false,
+    // A/B test: does gating the hospitality/realestate demo's automation+value reveal behind the
+    // contact form EARLIER (variant b, after stage 2) convert better than the current control
+    // (variant a, ask only after everything's already shown for free at stage 4)? See
+    // getAbVariant, runDemoAgent/runReDemoAgent, and the demoShow*/reDemoShow* getters below.
+    abDemoGateVariant: getAbVariant('demo_gate_stage'),
 
     // Hospitality "try the agent" demo (see HOSP_DEMO above).
     demoBizName: '', demoScenario: null, demoGuestMsg: '',
@@ -5094,6 +5250,25 @@ class Component extends DCLogic {
       this.setState({ sectorsMenuOpen: false, offeringsMenuOpen: false });
     }
   };
+
+  // Off-canvas mobile nav (<=860px, see .mobile-nav-trigger/.nav-links-desktop CSS) -- separate
+  // state from the desktop mega-menus above so opening an accordion in the drawer never also marks
+  // the (hidden) desktop dropdown open. Closes itself on any real navigation via goTo() instead of
+  // needing every link's onClick individually updated.
+  toggleMobileNav = (e) => {
+    e.stopPropagation();
+    this.setState(s => ({ mobileNavOpen: !s.mobileNavOpen, mobileOfferingsOpen: false, mobileSectorsOpen: false }));
+  };
+  closeMobileNav = () => this.setState({ mobileNavOpen: false, mobileOfferingsOpen: false, mobileSectorsOpen: false });
+  stopPropMobileNav = (e) => e.stopPropagation();
+  toggleMobileOfferings = (e) => { e.stopPropagation(); this.setState(s => ({ mobileOfferingsOpen: !s.mobileOfferingsOpen })); };
+  toggleMobileSectors = (e) => { e.stopPropagation(); this.setState(s => ({ mobileSectorsOpen: !s.mobileSectorsOpen })); };
+
+  get mobileNavOpenAria() { return this.state.mobileNavOpen ? 'true' : 'false'; }
+  get mobileOfferingsOpenAria() { return this.state.mobileOfferingsOpen ? 'true' : 'false'; }
+  get mobileSectorsOpenAria() { return this.state.mobileSectorsOpen ? 'true' : 'false'; }
+  get mobileOfferingsChevronTransform() { return this.state.mobileOfferingsOpen ? 'rotate(180deg)' : 'rotate(0deg)'; }
+  get mobileSectorsChevronTransform() { return this.state.mobileSectorsOpen ? 'rotate(180deg)' : 'rotate(0deg)'; }
 
   initScrollReveal = () => {
     setTimeout(() => {
@@ -5546,7 +5721,10 @@ class Component extends DCLogic {
     const newUrl = qsString ? `${path}?${qsString}` : path;
     
     window.history.pushState({ page, blogSlug }, '', newUrl);
-    this.setState({ page, blogSlug: blogSlug || null });
+    // Every navigation goes through here, so this is the one place that needs to close the mobile
+    // drawer -- covers goHome/goCareers/goBlog/selectSector/selectOffering/goObory/goNabidka/
+    // goAudit/etc. without having to touch each of those handlers individually.
+    this.setState({ page, blogSlug: blogSlug || null, mobileNavOpen: false, mobileOfferingsOpen: false, mobileSectorsOpen: false });
     this.scrollToId(anchor);
     if (page === 'hospitality' && this.state.demoStatsCount === null) this.fetchDemoStat();
     if (page === 'realestate' && this.state.reDemoStatsCount === null) this.fetchReDemoStat();
@@ -5790,7 +5968,11 @@ class Component extends DCLogic {
     if (!s.demoScenario || !s.demoBizName.trim() || s.demoRunning) return;
     trackEvent('demo_input_submit', { sector: 'hospitality', scenario: s.demoScenario });
     this.setState({ demoRunning: true, demoRevealStage: 0 });
-    const schedule = [700, 1100, 700, 700]; // term lines → reply → automation breakdown → keycard/counter/CTA
+    // demo_gate_stage A/B test, variant b: stop the free reveal after the reply (stage 2) instead
+    // of running all 4 stages -- automation breakdown + value card only appear once the visitor
+    // submits contact info (see demoShowAutomation/demoShowKeycard/demoShowEarlyGate below).
+    const isVariantB = s.abDemoGateVariant === 'b';
+    const schedule = isVariantB ? [700, 1100] : [700, 1100, 700, 700]; // term lines → reply → [automation breakdown → keycard/counter/CTA]
     let elapsed = 0;
     schedule.forEach((delay, i) => {
       elapsed += delay;
@@ -5799,7 +5981,7 @@ class Component extends DCLogic {
         this.setState({ demoRevealStage: stage });
         if (stage === schedule.length) {
           this.setState({ demoRunning: false });
-          trackEvent('demo_result_view', { sector: 'hospitality', scenario: s.demoScenario });
+          trackEvent('demo_result_view', { sector: 'hospitality', scenario: s.demoScenario, variant: s.abDemoGateVariant });
           this.bumpDemoStat();
         }
       }, elapsed);
@@ -5814,7 +5996,7 @@ class Component extends DCLogic {
     } catch (e) { /* live counter is a nice-to-have — fail silently, keep showing nothing */ }
   };
   bumpDemoStat = async () => {
-    const res = await postToApi('/api/demo-stat', { sector: 'hospitality' });
+    const res = await postToApi('/api/demo-stat', { sector: 'hospitality', abTestName: 'demo_gate_stage', abVariant: this.state.abDemoGateVariant });
     if (res.ok && typeof res.data.count === 'number') this.setState({ demoStatsCount: res.data.count });
   };
 
@@ -5832,13 +6014,14 @@ class Component extends DCLogic {
     if (!(s.demoName.trim().length > 0 && /\S+@\S+\.\S+/.test(s.demoEmail))) return;
     this.setState({ demoSubmitted: true });
     ensureCalendlyScript();
-    trackEvent('demo_contact_submit', { sector: 'hospitality', scenario: s.demoScenario });
+    trackEvent('demo_contact_submit', { sector: 'hospitality', scenario: s.demoScenario, variant: s.abDemoGateVariant });
     const utm = captureUtm();
     await postToApi('/api/submit-demo-lead', {
       name: s.demoName, email: s.demoEmail, phone: s.demoPhone, company: s.demoBizName,
       sector: 'hospitality', scenario: s.demoScenario, lang: s.lang,
       utmSource: utm.source, utmMedium: utm.medium, utmCampaign: utm.campaign,
-      demoHp: s.demoHp
+      demoHp: s.demoHp,
+      abTestName: 'demo_gate_stage', abVariant: s.abDemoGateVariant
     });
   };
 
@@ -5860,7 +6043,10 @@ class Component extends DCLogic {
     if (!s.reDemoScenario || !s.reDemoBizName.trim() || s.reDemoRunning) return;
     trackEvent('demo_input_submit', { sector: 'realestate', scenario: s.reDemoScenario });
     this.setState({ reDemoRunning: true, reDemoRevealStage: 0 });
-    const schedule = [700, 1100, 700, 700];
+    // demo_gate_stage A/B test, variant b: see runDemoAgent's comment above -- same test, shared
+    // variant (this.state.abDemoGateVariant), applied identically to this sector's demo.
+    const isVariantB = s.abDemoGateVariant === 'b';
+    const schedule = isVariantB ? [700, 1100] : [700, 1100, 700, 700];
     let elapsed = 0;
     schedule.forEach((delay, i) => {
       elapsed += delay;
@@ -5869,7 +6055,7 @@ class Component extends DCLogic {
         this.setState({ reDemoRevealStage: stage });
         if (stage === schedule.length) {
           this.setState({ reDemoRunning: false });
-          trackEvent('demo_result_view', { sector: 'realestate', scenario: s.reDemoScenario });
+          trackEvent('demo_result_view', { sector: 'realestate', scenario: s.reDemoScenario, variant: s.abDemoGateVariant });
           this.bumpReDemoStat();
         }
       }, elapsed);
@@ -5884,7 +6070,7 @@ class Component extends DCLogic {
     } catch (e) { /* live counter is a nice-to-have — fail silently, keep showing nothing */ }
   };
   bumpReDemoStat = async () => {
-    const res = await postToApi('/api/demo-stat', { sector: 'realestate' });
+    const res = await postToApi('/api/demo-stat', { sector: 'realestate', abTestName: 'demo_gate_stage', abVariant: this.state.abDemoGateVariant });
     if (res.ok && typeof res.data.count === 'number') this.setState({ reDemoStatsCount: res.data.count });
   };
 
@@ -5902,13 +6088,14 @@ class Component extends DCLogic {
     if (!(s.reDemoName.trim().length > 0 && /\S+@\S+\.\S+/.test(s.reDemoEmail))) return;
     this.setState({ reDemoSubmitted: true });
     ensureCalendlyScript();
-    trackEvent('demo_contact_submit', { sector: 'realestate', scenario: s.reDemoScenario });
+    trackEvent('demo_contact_submit', { sector: 'realestate', scenario: s.reDemoScenario, variant: s.abDemoGateVariant });
     const utm = captureUtm();
     await postToApi('/api/submit-demo-lead', {
       name: s.reDemoName, email: s.reDemoEmail, phone: s.reDemoPhone, company: s.reDemoBizName,
       sector: 'realestate', scenario: s.reDemoScenario, lang: s.lang,
       utmSource: utm.source, utmMedium: utm.medium, utmCampaign: utm.campaign,
-      demoHp: s.reDemoHp
+      demoHp: s.reDemoHp,
+      abTestName: 'demo_gate_stage', abVariant: s.abDemoGateVariant
     });
   };
 
@@ -7657,6 +7844,12 @@ class Component extends DCLogic {
       sectorMenuItems: this.sectorMenuItems, sectorsMenuOpenAria: this.sectorsMenuOpenAria, goObory: this.goObory,
       toggleOfferingsMenu: this.toggleOfferingsMenu, offeringsChevronTransform: this.offeringsChevronTransform,
       offeringMenuItems: this.offeringMenuItems, offeringsMenuOpenAria: this.offeringsMenuOpenAria, goNabidka: this.goNabidka,
+      mobileNavOpen: s.mobileNavOpen, mobileNavOpenAria: this.mobileNavOpenAria,
+      toggleMobileNav: this.toggleMobileNav, closeMobileNav: this.closeMobileNav, stopPropMobileNav: this.stopPropMobileNav,
+      mobileOfferingsOpen: s.mobileOfferingsOpen, mobileOfferingsOpenAria: this.mobileOfferingsOpenAria,
+      toggleMobileOfferings: this.toggleMobileOfferings, mobileOfferingsChevronTransform: this.mobileOfferingsChevronTransform,
+      mobileSectorsOpen: s.mobileSectorsOpen, mobileSectorsOpenAria: this.mobileSectorsOpenAria,
+      toggleMobileSectors: this.toggleMobileSectors, mobileSectorsChevronTransform: this.mobileSectorsChevronTransform,
       langBtnCsStyle: langBtnStyle(s.lang === 'cs'), langBtnEnStyle: langBtnStyle(s.lang === 'en'),
       langCsPressed: s.lang === 'cs' ? 'true' : 'false', langEnPressed: s.lang === 'en' ? 'true' : 'false',
       setLangCs: this.setLangCs, setLangEn: this.setLangEn,
@@ -7719,7 +7912,12 @@ class Component extends DCLogic {
       demoRunBtnStyle: `padding:13px 22px;background:${accent};color:#000;border:none;border-radius:4px;font-weight:700;font-size:13.5px;cursor:pointer;opacity:${(s.demoScenario && s.demoBizName.trim()) ? 1 : 0.4};font-family:'Geist',sans-serif;white-space:nowrap`,
       demoRunDisabled: !(s.demoScenario && s.demoBizName.trim()) || s.demoRunning,
       demoShowTerm: s.demoRevealStage >= 1, demoShowReply: s.demoRevealStage >= 2,
-      demoShowAutomation: s.demoRevealStage >= 3, demoShowKeycard: s.demoRevealStage >= 4,
+      // demo_gate_stage A/B test: variant b withholds the automation/value payoff until contact is
+      // submitted (see runDemoAgent's shortened schedule for that variant); variant a (control)
+      // shows it as soon as the reveal reaches that stage, same as before this test existed.
+      demoShowAutomation: s.abDemoGateVariant === 'b' ? s.demoSubmitted : s.demoRevealStage >= 3,
+      demoShowKeycard: s.abDemoGateVariant === 'b' ? s.demoSubmitted : s.demoRevealStage >= 4,
+      demoShowEarlyGate: s.abDemoGateVariant === 'b' && s.demoRevealStage >= 2 && !s.demoContactOpen && !s.demoSubmitted,
       demoReplyText: s.demoScenario ? HOSP_DEMO[s.lang][s.demoScenario].reply(s.demoBizName.trim() || (s.lang === 'cs' ? 'Náš tým' : 'Our Team')) : '',
       demoBizNameForCard: s.demoBizName.trim() || (s.lang === 'cs' ? 'Váš podnik' : 'Your business'),
       demoImpactLine: s.demoScenario ? t.demoImpactLine(
@@ -7760,7 +7958,10 @@ class Component extends DCLogic {
       reDemoRunBtnStyle: `padding:13px 22px;background:${accent};color:#000;border:none;border-radius:4px;font-weight:700;font-size:13.5px;cursor:pointer;opacity:${(s.reDemoScenario && s.reDemoBizName.trim()) ? 1 : 0.4};font-family:'Geist',sans-serif;white-space:nowrap`,
       reDemoRunDisabled: !(s.reDemoScenario && s.reDemoBizName.trim()) || s.reDemoRunning,
       reDemoShowTerm: s.reDemoRevealStage >= 1, reDemoShowReply: s.reDemoRevealStage >= 2,
-      reDemoShowAutomation: s.reDemoRevealStage >= 3, reDemoShowKeycard: s.reDemoRevealStage >= 4,
+      // demo_gate_stage A/B test -- same test/variant as the hospitality demo, see its comment above.
+      reDemoShowAutomation: s.abDemoGateVariant === 'b' ? s.reDemoSubmitted : s.reDemoRevealStage >= 3,
+      reDemoShowKeycard: s.abDemoGateVariant === 'b' ? s.reDemoSubmitted : s.reDemoRevealStage >= 4,
+      reDemoShowEarlyGate: s.abDemoGateVariant === 'b' && s.reDemoRevealStage >= 2 && !s.reDemoContactOpen && !s.reDemoSubmitted,
       reDemoReplyText: s.reDemoScenario ? REAL_DEMO[s.lang][s.reDemoScenario].reply(s.reDemoBizName.trim() || (s.lang === 'cs' ? 'Náš tým' : 'Our Team')) : '',
       reDemoBizNameForCard: s.reDemoBizName.trim() || (s.lang === 'cs' ? 'Vaše kancelář' : 'Your agency'),
       reDemoImpactLine: s.reDemoScenario ? t.reDemoImpactLine(
