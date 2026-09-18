@@ -3497,7 +3497,7 @@ body{animation:pageFadeIn .35s ease both}
 
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px">
               <div>
-                <label style="display:block;font-family:'JetBrains Mono',monospace;font-size:11px;color:#d4d4d8;margin-bottom:6px">Váš e-mail (pro pozvánku)</label>
+                <label style="display:block;font-family:'JetBrains Mono',monospace;font-size:11px;color:#d4d4d8;margin-bottom:6px">Váš e-mail (pro pozvánku) *</label>
                 <input type="email" placeholder="jan@firma.cz" value="{{ auditEmail }}" onChange="{{ setAuditEmail }}" style="width:100%;box-sizing:border-box;padding:12px 14px;background:#03060a;border:1px solid rgba(255,255,255,.16);border-radius:6px;color:#fff;font-size:14px;font-family:'Geist',sans-serif;outline:none" />
               </div>
               <div>
@@ -6265,7 +6265,10 @@ class Component extends DCLogic {
   handleAuditSubmit = async () => {
     const s = this.state;
     const bizName = (s.auditBizName || s.ecomStoreName || '').trim();
-    if (!bizName && !(s.auditName && /\S+@\S+\.\S+/.test(s.auditEmail))) return;
+    // Email used to be optional here (a fabricated lead@<bizname>.cz placeholder covered its
+    // absence) -- now required, same bar as bizName, so every lead this modal captures has a real
+    // address staff can actually follow up on.
+    if (!bizName || !/\S+@\S+\.\S+/.test(s.auditEmail)) return;
     this.setState({ auditSubmitting: true, ecomSubmitting: true });
     const sec = s.auditSector || 'general';
     this._pendingBookingService = sec;
@@ -6274,7 +6277,7 @@ class Component extends DCLogic {
     try {
       await postToApi('/api/submit-demo-lead', {
         name: s.auditName || bizName,
-        email: s.auditEmail || (bizName ? 'lead@' + bizName.toLowerCase().replace(/[^a-z0-9]/g, '') + '.cz' : ''),
+        email: s.auditEmail,
         phone: s.auditPhone,
         company: bizName,
         platform: s.auditPlatform,
@@ -7654,7 +7657,7 @@ class Component extends DCLogic {
       style: `padding:7px 14px;border-radius:6px;font-size:12px;font-family:'JetBrains Mono',monospace;cursor:pointer;transition:all .15s;background:${currentPlatform === ch.id ? accent + '22' : 'rgba(255,255,255,.05)'};color:${currentPlatform === ch.id ? accent : '#a1a1aa'};border:1px solid ${currentPlatform === ch.id ? accent : 'rgba(255,255,255,.12)'}`
     }));
 
-    const auditSubmitDisabled = !(currentBizName.trim().length > 0 || (s.auditName && /\S+@\S+\.\S+/.test(s.auditEmail))) || isAuditSubmitting;
+    const auditSubmitDisabled = !(currentBizName.trim().length > 0 && /\S+@\S+\.\S+/.test(s.auditEmail)) || isAuditSubmitting;
     const auditSubmitBtnStyle = `width:100%;padding:14px 24px;background:${accent};color:#000;border:none;border-radius:6px;font-weight:700;font-size:14px;cursor:pointer;opacity:${(!auditSubmitDisabled) ? 1 : 0.4};font-family:'Geist',sans-serif;transition:opacity .2s`;
     const auditSubmitBtnText = isAuditSubmitting ? (isCs ? 'Odesílám…' : 'Submitting…') : (isCs ? 'Pokračovat k výběru termínu na Calendly ➔' : 'Proceed to Calendly booking ➔');
     const auditModalSuccessTitle = (auditConfig.successTitle || 'Podklady pro {name} jsou připraveny').replace('{name}', currentBizName || (isCs ? 'vaši firmu' : 'your business'));
