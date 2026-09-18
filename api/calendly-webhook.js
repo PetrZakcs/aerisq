@@ -1,5 +1,6 @@
 const crypto = require('crypto');
 const { insertRow, updateRow } = require('./_lib/supabaseAdmin');
+const { checkRateLimit } = require('./_lib/rateLimit');
 
 // Handles two different callers that both end up recording a row in `bookings` — kept in one
 // function (rather than a separate api/log-booking.js) to stay under Vercel Hobby's serverless
@@ -91,8 +92,19 @@ module.exports = async (req, res) => {
     }
 
     // Path 2: our own frontend logging a completed booking, free-tier path — no signature to
-    // check, just an allow-listed service tag.
+    // check (there's nothing to verify it against), so unlike Path 1 this is reachable by anyone
+    // who can POST here directly, not just our own frontend. Rate-limit it the same way every other
+    // public write endpoint in this project is (see api/_lib/rateLimit.js) — otherwise it's an open
+    // door to flood `bookings` or forge `demo_leads.calendly_booked` for an arbitrary email.
+    if (!(await checkRateLimit(req, 'calendly-webhook'))) {
+      res.status(429).json({ error: 'rate_limited' });
+      return;
+    }
     const body = JSON.parse(rawBody || '{}');
+    if (body.bookingHp) {
+      res.status(200).json({ ok: true });
+      return;
+    }
     const service = ALLOWED_SERVICES.has(body.service) ? body.service : 'unknown';
     const email = body.email ? String(body.email).trim().toLowerCase() : null;
     await insertRow('bookings', {

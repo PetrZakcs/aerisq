@@ -1,10 +1,15 @@
 const { insertRow } = require('./_lib/supabaseAdmin');
+const { checkRateLimit } = require('./_lib/rateLimit');
 
 const EMAIL_RE = /^\S+@\S+\.\S+$/;
 
 module.exports = async (req, res) => {
   if (req.method !== 'POST') {
     res.status(405).json({ error: 'method_not_allowed' });
+    return;
+  }
+  if (!(await checkRateLimit(req, 'subscribe-newsletter'))) {
+    res.status(429).json({ error: 'rate_limited' });
     return;
   }
   try {

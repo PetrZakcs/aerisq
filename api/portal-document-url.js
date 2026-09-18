@@ -69,6 +69,15 @@ const PORTAL_URL = process.env.PORTAL_URL || 'https://aerisq.tech/clients';
 // policy already enforces for direct table access.
 const requireStaff = (req) => getCallerStaff(req);
 
+// Stricter than requireStaff above: for actions that read/mutate a SPECIFIC OTHER PERSON's private
+// data (any client's password, invoices, Trello progress, or signed document URL) rather than the
+// caller's own stuff. requireStaff's broad default (any team_members role, incl. sales/viewer)// is
+// correct for e.g. notify-client or audit-log, but 'sales' and 'viewer' explicitly do NOT get this
+// level of access via RLS on direct-REST calls (see SETUP.md's sales-role migration) -- these
+// service-role-backed handlers must not reopen access RLS was written to deny. Matches the
+// admin/editor bar every staff_full_access_* RLS policy in this project already enforces.
+const requireStaffFull = (req) => getCallerStaff(req, ['super_admin', 'admin', 'editor']);
+
 const EVENT_COPY = {
   message: { subject: 'Nová zpráva v projektu', lead: 'Tým AerisQ vám napsal novou zprávu.' },
   invoice: { subject: 'Nová faktura v projektu', lead: 'V portálu přibyla nová faktura.' },
@@ -279,7 +288,7 @@ async function handleDocumentUrl(req, res) {
   }
 
   // A staff member (admin/editor) may always fetch a signed URL for any document.
-  const staffUser = await requireStaff(req);
+  const staffUser = await requireStaffFull(req);
   let authorized = !!staffUser;
 
   // Otherwise, this must be a client who owns the document's project.
@@ -307,7 +316,7 @@ async function handleInvoices(req, res) {
 
   let client = null;
   if (explicitClientId) {
-    const staffUser = await requireStaff(req);
+    const staffUser = await requireStaffFull(req);
     if (!staffUser) {
       res.status(401).json({ error: 'not_authenticated' });
       return;
@@ -333,7 +342,7 @@ async function handleProgress(req, res) {
     return;
   }
 
-  const staffUser = await requireStaff(req);
+  const staffUser = await requireStaffFull(req);
   let project = null;
   if (staffUser) {
     const rows = await selectRows('projects', `id=eq.${encodeURIComponent(projectId)}&select=id,trello_board_id`);
@@ -400,7 +409,7 @@ async function handleUpdateMyProfile(req, res) {
 // on an email that isn't arriving. Same account-creation-or-recovery logic as invite-client.js
 // when the client has no auth_user_id yet (duplicate-email recovery included).
 async function handleSetClientPassword(req, res) {
-  const staffUser = await requireStaff(req);
+  const staffUser = await requireStaffFull(req);
   if (!staffUser) {
     res.status(401).json({ error: 'not_authenticated' });
     return;
@@ -446,7 +455,8 @@ async function handleSetClientPassword(req, res) {
     }
   } catch (e) {
     console.error('[portal-document-url] set-client-password failed', e);
-    res.status(500).json({ error: 'server_error', message: String(e.message || e) });
+    logServerError('portal-document-url:set-client-password', e);
+    res.status(500).json({ error: 'server_error' });
     return;
   }
 
@@ -455,7 +465,7 @@ async function handleSetClientPassword(req, res) {
 }
 
 async function handleCreateReport(req, res) {
-  const staffUser = await requireStaff(req);
+  const staffUser = await requireStaffFull(req);
   if (!staffUser) {
     res.status(401).json({ error: 'not_authenticated' });
     return;
@@ -474,7 +484,8 @@ async function handleCreateReport(req, res) {
     report = await createReport({ title });
   } catch (e) {
     console.error('[portal-document-url] create-report failed', e);
-    res.status(502).json({ error: 'google_docs_failed', message: String(e.message || e) });
+    logServerError('portal-document-url:create-report', e);
+    res.status(502).json({ error: 'google_docs_failed' });
     return;
   }
 
