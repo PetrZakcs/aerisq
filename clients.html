@@ -20,6 +20,18 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>html{scroll-behavior:smooth}body{margin:0;background:#000}
 @keyframes pulseDot{0%,100%{opacity:1}50%{opacity:.6}}
+/* Portal was built with zero responsive treatment beyond print styles -- every row is
+   inline-styled display:flex with no wrap, so on a phone it overflows/squishes instead of
+   stacking. Same fix admin.html already uses (!important is required since inline style=""
+   always wins over a stylesheet rule otherwise), but 44px touch targets from the start rather
+   than admin's original 40px -- a client on their phone is a less forgiving UX bar than internal
+   staff tooling. Grid-based layouts (grid-template-columns:repeat(auto-fit,minmax(...))) already
+   reflow correctly on their own and don't need this. */
+@media (max-width: 680px) {
+  [style*="display:flex"] { flex-wrap: wrap !important; }
+  button, input, select, textarea { min-height: 44px; }
+  input[type="checkbox"] { min-height: 0; }
+}
 @media print{
 nav,button,input,select,textarea,.no-print{display:none!important}
 body{background:#fff!important;color:#000!important;font-size:12pt}
