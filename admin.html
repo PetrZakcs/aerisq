@@ -801,11 +801,6 @@
                 </div>
 
                 <div>
-                  <label style="font-size:11px;color:#a1a1aa;font-family:'JetBrains Mono',monospace;display:block;margin-bottom:6px">Noví lidé na fixní paušál (+85k/měs)</label>
-                  <input type="number" min="0" max="20" value="{{ runwaySimHires }}" onChange="{{ setRunwaySimHires }}" onInput="{{ setRunwaySimHires }}" style="{{ inputStyle }};width:100%">
-                </div>
-
-                <div>
                   <label style="font-size:11px;color:#a1a1aa;font-family:'JetBrains Mono',monospace;display:block;margin-bottom:6px">Změna stávajících retainerů (±%)</label>
                   <input type="number" min="-100" max="200" value="{{ runwaySimRetainerDeltaPct }}" onChange="{{ setRunwaySimRetainerDeltaPct }}" onInput="{{ setRunwaySimRetainerDeltaPct }}" style="{{ inputStyle }};width:100%">
                 </div>
@@ -819,6 +814,35 @@
                   <label style="font-size:11px;color:#a1a1aa;font-family:'JetBrains Mono',monospace;display:block;margin-bottom:6px">Marketing / Ads rozpočet (+kKč/měs)</label>
                   <input type="number" min="0" value="{{ runwaySimMarketingKczk }}" onChange="{{ setRunwaySimMarketingKczk }}" onInput="{{ setRunwaySimMarketingKczk }}" style="{{ inputStyle }};width:100%">
                 </div>
+              </div>
+
+              <!-- Plánované nové pozice -- nahrazuje starý flat "N hires x 85k/měs" vstup. IČO/
+                   junior/per-projekt pozice se nedají vyjádřit jedním číslem, tak si Petr vede
+                   vlastní seznam, každá pozice s vlastním Kč/měs ekvivalentem. -->
+              <div style="background:#0a0a0a;border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:20px;display:flex;flex-direction:column;gap:14px">
+                <div style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:#60a5fa">👥 Plánované nové pozice (IČO / per-projekt — Kč/měs ekvivalent)</div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap">
+                  <input type="text" placeholder="Pozice (např. Junior Developer, IČO)" value="{{ newPositionTitle }}" onChange="{{ setNewPositionTitle }}" style="{{ inputStyle }};flex:2;min-width:180px">
+                  <input type="number" placeholder="Kč/měsíc ekvivalent" value="{{ newPositionCost }}" onChange="{{ setNewPositionCost }}" style="{{ inputStyle }};flex:1;min-width:120px">
+                  <button onClick="{{ addHiringPosition }}" style="background:#60a5fa;color:#000;border:none;border-radius:4px;padding:0 14px;font-weight:700;font-size:12px;cursor:pointer">Přidat</button>
+                </div>
+                <sc-if value="{{ hasHiringPositions }}" hint-placeholder-val="{{ false }}">
+                  <div style="display:flex;flex-direction:column;gap:6px;max-height:220px;overflow-y:auto">
+                    <sc-for list="{{ hiringPositionsList }}" as="pos" hint-placeholder-count="2">
+                      <div style="display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);padding:8px 12px;border-radius:4px">
+                        <div>
+                          <div style="font-size:13px;color:#fafafa">{{ pos.title }}</div>
+                          <div style="font-size:11px;color:#60a5fa;font-family:'JetBrains Mono',monospace">{{ pos.monthlyCostFormatted }} / měsíc</div>
+                        </div>
+                        <button onClick="{{ pos.onRemove }}" style="background:transparent;border:none;color:#ef4444;cursor:pointer;font-size:13px">✕</button>
+                      </div>
+                    </sc-for>
+                  </div>
+                </sc-if>
+                <sc-if value="{{ hasNoHiringPositions }}" hint-placeholder-val="{{ true }}">
+                  <div style="font-size:12px;color:#71717a;text-align:center;padding:8px">Zatím žádné plánované pozice — přidejte první výše.</div>
+                </sc-if>
+                <div style="font-size:11px;color:#71717a">Celkem: <span style="color:#60a5fa;font-weight:700">{{ hiringPositionsMonthlyTotalFormatted }} / měsíc</span></div>
               </div>
 
               <!-- Simulation Output breakdown -->
@@ -2978,7 +3002,12 @@ class Component extends DCLogic {
     newExpenseTitle: '', newExpenseAmount: '', newExpenseCategory: 'ai_tokens',
 
     runwayCashBalance: localStorage.getItem('aerisq_runway_cash') !== null ? Number(localStorage.getItem('aerisq_runway_cash')) : 2450000,
-    runwaySimHires: 0,
+    // Replaces the old flat "N new hires x 85k/měs" assumption -- new hires are mostly IČO
+    // contractors on project-rate billing now, not salaried employees on one fixed retainer, so a
+    // single flat rate no longer fits. Petr manages his own list of planned positions here instead,
+    // each with its own monthly cash-outflow-equivalent estimate; the runway simulator sums them.
+    hiringPositions: JSON.parse(localStorage.getItem('aerisq_hiring_positions') || '[]'),
+    newPositionTitle: '', newPositionCost: '',
     runwaySimRetainerDeltaPct: 0,
     runwaySimNewClientsKczk: 0,
     runwaySimMarketingKczk: 0,
@@ -3333,7 +3362,6 @@ Tým AerisQ`;
     localStorage.setItem('aerisq_runway_cash', String(num));
     this.setState({ runwayCashBalance: num });
   };
-  setRunwaySimHires = (e) => this.setState({ runwaySimHires: Number(e.target.value) || 0 });
   setRunwaySimRetainerDeltaPct = (e) => this.setState({ runwaySimRetainerDeltaPct: Number(e.target.value) || 0 });
   setRunwaySimNewClientsKczk = (e) => this.setState({ runwaySimNewClientsKczk: Number(e.target.value) || 0 });
   setRunwaySimMarketingKczk = (e) => this.setState({ runwaySimMarketingKczk: Number(e.target.value) || 0 });
@@ -3390,22 +3418,41 @@ Tým AerisQ`;
     this.setState({ cashflowCustomExpenses: updated });
   };
 
+  setNewPositionTitle = (e) => this.setState({ newPositionTitle: e.target.value });
+  setNewPositionCost = (e) => this.setState({ newPositionCost: e.target.value });
+  addHiringPosition = () => {
+    const s = this.state;
+    const title = s.newPositionTitle.trim();
+    const cost = Number(String(s.newPositionCost).replace(/[^0-9]/g, '')) || 0;
+    if (!title || !cost) return;
+    const item = { id: 'pos-' + Date.now(), title, monthlyCost: cost };
+    const updated = [...s.hiringPositions, item];
+    localStorage.setItem('aerisq_hiring_positions', JSON.stringify(updated));
+    this.setState({ hiringPositions: updated, newPositionTitle: '', newPositionCost: '' });
+  };
+  removeHiringPosition = (id) => {
+    const updated = this.state.hiringPositions.filter(p => p.id !== id);
+    localStorage.setItem('aerisq_hiring_positions', JSON.stringify(updated));
+    this.setState({ hiringPositions: updated });
+  };
+
   saveCeoToolsSettings = async () => {
     const s = this.state;
     this.setState({ ceoSaveBusy: true });
     const ceoData = {
       runwayCashBalance: s.runwayCashBalance,
-      runwaySimHires: s.runwaySimHires,
       runwaySimRetainerDeltaPct: s.runwaySimRetainerDeltaPct,
       runwaySimNewClientsKczk: s.runwaySimNewClientsKczk,
       runwaySimMarketingKczk: s.runwaySimMarketingKczk,
       cashflowCustomIncomes: s.cashflowCustomIncomes,
-      cashflowCustomExpenses: s.cashflowCustomExpenses
+      cashflowCustomExpenses: s.cashflowCustomExpenses,
+      hiringPositions: s.hiringPositions
     };
     try {
       localStorage.setItem('aerisq_runway_cash', String(s.runwayCashBalance));
       localStorage.setItem('aerisq_cf_incomes', JSON.stringify(s.cashflowCustomIncomes));
       localStorage.setItem('aerisq_cf_expenses', JSON.stringify(s.cashflowCustomExpenses));
+      localStorage.setItem('aerisq_hiring_positions', JSON.stringify(s.hiringPositions));
     } catch (e) {}
 
     const currentSettings = s.cmsSettingsRaw || {};
@@ -4200,12 +4247,12 @@ Tým AerisQ`;
       repRewards: rewards, myRole: me?.role || null, myTeamMemberId: me?.id || null,
       auditLog: auditLogRows, serverErrors, abTestEvents: abTestEventRows || [],
       runwayCashBalance: (ceo.runwayCashBalance !== undefined && ceo.runwayCashBalance !== null && ceo.runwayCashBalance !== '') ? Number(ceo.runwayCashBalance) : (localStorage.getItem('aerisq_runway_cash') !== null ? Number(localStorage.getItem('aerisq_runway_cash')) : 2450000),
-      runwaySimHires: (ceo.runwaySimHires !== undefined && ceo.runwaySimHires !== null) ? Number(ceo.runwaySimHires) : 0,
       runwaySimRetainerDeltaPct: (ceo.runwaySimRetainerDeltaPct !== undefined && ceo.runwaySimRetainerDeltaPct !== null) ? Number(ceo.runwaySimRetainerDeltaPct) : 0,
       runwaySimNewClientsKczk: (ceo.runwaySimNewClientsKczk !== undefined && ceo.runwaySimNewClientsKczk !== null) ? Number(ceo.runwaySimNewClientsKczk) : 0,
       runwaySimMarketingKczk: (ceo.runwaySimMarketingKczk !== undefined && ceo.runwaySimMarketingKczk !== null) ? Number(ceo.runwaySimMarketingKczk) : 0,
       cashflowCustomIncomes: Array.isArray(ceo.cashflowCustomIncomes) && ceo.cashflowCustomIncomes.length > 0 ? ceo.cashflowCustomIncomes : (JSON.parse(localStorage.getItem('aerisq_cf_incomes') || '[]')),
       cashflowCustomExpenses: Array.isArray(ceo.cashflowCustomExpenses) && ceo.cashflowCustomExpenses.length > 0 ? ceo.cashflowCustomExpenses : (JSON.parse(localStorage.getItem('aerisq_cf_expenses') || '[]')),
+      hiringPositions: Array.isArray(ceo.hiringPositions) && ceo.hiringPositions.length > 0 ? ceo.hiringPositions : (JSON.parse(localStorage.getItem('aerisq_hiring_positions') || '[]')),
       cmsSettingsRaw: cmsData,
       heroTitleEn: cmsData.heroTitleEn || this.state.heroTitleEn,
       heroSubEn: cmsData.heroSubEn || this.state.heroSubEn,
@@ -6103,16 +6150,27 @@ Vygenerováno z AerisQ Enterprise OS · https://www.aerisq.tech/admin`;
       amountFormatted: (Number(e.amount) || 0).toLocaleString('cs-CZ') + ' Kč',
       onRemove: () => this.removeCashflowExpense(e.id)
     }));
+    const hiringPositionsList = (s.hiringPositions || []).map(p => ({
+      ...p,
+      monthlyCostFormatted: (Number(p.monthlyCost) || 0).toLocaleString('cs-CZ') + ' Kč',
+      onRemove: () => this.removeHiringPosition(p.id)
+    }));
+    const hasHiringPositions = (s.hiringPositions || []).length > 0;
+    const hasNoHiringPositions = !hasHiringPositions;
+    const hiringPositionsMonthlyTotalFormatted = hiringPositionsMonthlyTotal.toLocaleString('cs-CZ') + ' Kč';
 
     // 2. Runway & Simulator computations
     const runwayCashBalance = (s.runwayCashBalance !== undefined && s.runwayCashBalance !== null && s.runwayCashBalance !== '') ? Number(s.runwayCashBalance) : 0;
-    const simHires = Number(s.runwaySimHires) || 0;
     const simRetainerDeltaPct = Number(s.runwaySimRetainerDeltaPct) || 0;
     const simNewClientsKczk = Number(s.runwaySimNewClientsKczk) || 0;
     const simMarketingKczk = Number(s.runwaySimMarketingKczk) || 0;
+    // Sum of Petr's own planned-positions list (each row its own Kč/měs equivalent) -- replaces the
+    // old flat "N hires x 85k/měs" assumption, which no longer fit once new hires became IČO
+    // contractors on project-rate billing rather than salaried staff on one fixed retainer.
+    const hiringPositionsMonthlyTotal = (s.hiringPositions || []).reduce((sum, p) => sum + (Number(p.monthlyCost) || 0), 0);
 
     const simInflowMonthly = Math.round(totalCashInflowMonthly * (1 + simRetainerDeltaPct / 100) + (simNewClientsKczk * 1000));
-    const simOutflowMonthly = Math.round(totalCashOutflowMonthly + (simHires * 85000) + (simMarketingKczk * 1000));
+    const simOutflowMonthly = Math.round(totalCashOutflowMonthly + hiringPositionsMonthlyTotal + (simMarketingKczk * 1000));
     const simNetBurn = simOutflowMonthly - simInflowMonthly;
 
     let runwayMonthsText = '';
@@ -6349,12 +6407,21 @@ Vygenerováno z AerisQ Enterprise OS · https://www.aerisq.tech/admin`;
       saveCeoToolsSettings: this.saveCeoToolsSettings,
       ceoSaveBusy: !!s.ceoSaveBusy,
 
+      // Hiring positions (replaces the old flat "N hires x 85k/měs" input)
+      hiringPositionsList,
+      hasHiringPositions,
+      hasNoHiringPositions,
+      hiringPositionsMonthlyTotalFormatted,
+      newPositionTitle: s.newPositionTitle,
+      setNewPositionTitle: this.setNewPositionTitle,
+      newPositionCost: s.newPositionCost,
+      setNewPositionCost: this.setNewPositionCost,
+      addHiringPosition: this.addHiringPosition,
+
       // Runway exports
       runwayCashBalance,
       runwayCashBalanceFormatted: runwayCashBalance.toLocaleString('cs-CZ') + ' Kč',
       setRunwayCashBalance: this.setRunwayCashBalance,
-      runwaySimHires: s.runwaySimHires,
-      setRunwaySimHires: this.setRunwaySimHires,
       runwaySimRetainerDeltaPct: s.runwaySimRetainerDeltaPct,
       setRunwaySimRetainerDeltaPct: this.setRunwaySimRetainerDeltaPct,
       runwaySimNewClientsKczk: s.runwaySimNewClientsKczk,
