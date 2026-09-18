@@ -64,7 +64,7 @@
   "name": "AerisQ",
   "url": "https://aerisq.tech/",
   "logo": "https://aerisq.tech/favicon.png",
-  "description": "AerisQ is an engineering studio based in Prague, building production AI agents, RAG systems, and MVP infrastructure for startups and enterprises across the EU and UK.",
+  "description": "AerisQ is an AI transformation partner based in Prague, deploying production AI agents and RAG systems directly into client operations — and staying on-site until teams across the EU and UK adopt the new way of working.",
   "email": "petr@aerisq.tech",
   "sameAs": ["https://www.instagram.com/aerisq.tech/", "https://www.linkedin.com/company/aerisqtech/"],
   "address": [
@@ -77,15 +77,15 @@
 {
   "@context": "https://schema.org",
   "@type": "Service",
-  "serviceType": "AI Integration and Software Engineering",
+  "serviceType": "AI Operations & Process Transformation",
   "provider": { "@type": "Organization", "name": "AerisQ" },
   "areaServed": ["EU", "GB"],
   "hasOfferCatalog": {
     "@type": "OfferCatalog",
     "name": "AerisQ Services",
     "itemListElement": [
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "AI Integration & Adaptation", "description": "Custom RAG pipelines, autonomous business agents, secure local LLM deployment." } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Startup MVP Engine (0→1)", "description": "Rapid prototyping on Next.js, TypeScript, Python, and Supabase for startup MVPs." } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "AI Integration & Adaptation", "description": "Custom RAG pipelines, autonomous business agents, secure on-premise or local LLM deployment." } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Rapid Prototyping", "description": "Fast internal tools and portals on Next.js, TypeScript, Python, and Supabase, built as part of a wider transformation engagement." } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "High-Performance Enterprise Software", "description": "Legacy tech-debt refactoring, complex API orchestration, cloud-scale infrastructure." } }
     ]
   }
@@ -4232,7 +4232,7 @@ const DICT = {
     footerHome: 'Home', footerPrivacy: 'Privacy Policy', footerTerms: 'Terms of Service', footerTagline: "We don't abandon what we deploy.", footerEuBadge: 'Engineered in Prague, European Union 🇪🇺',
     heroTitle: "We don't just ship an AI tool. We transform how your operation actually runs.",
     heroSub: "We map your data, processes, and people. Then we deploy AI directly into operations and stay until the new way of working sticks — at the front desk, in the warehouse, in the books.",
-    heroSub2: "Or: we engineer your startup's MVP on the same high-scale Silicon Valley tech stack.",
+    heroSub2: "Or, when the transformation calls for a new internal tool: we build it fast on the same high-scale tech stack.",
     ctaDeployAI: 'Book a Call About Your Savings →', ctaBuildMVP: 'Start the Transformation →',
     heroTrust1: '100% Private Cloud / GDPR', heroTrust2: '40+ hours saved per person, per month', heroTrust3: 'Zero changes to CRM/ERP',
     roiEyebrow: '// FINANCIAL IMPACT & ROI', roiTitle: 'What is manual routine work costing your business?',
@@ -4473,7 +4473,7 @@ const DICT = {
     heroStatement2: 'transformujeme firmy na plně AI-first systémy.',
     heroTitle: 'Nestavíme jen AI nástroj. Transformujeme, jak váš provoz reálně funguje.',
     heroSub: 'Zmapujeme vaše data, procesy a lidi. Nasadíme AI přímo do provozu a zůstaneme, dokud se nový způsob práce nezažije — na recepci, na skladě, v účetnictví.',
-    heroSub2: 'Nebo: postavíme MVP vašeho startupu na stejném technologickém stacku jako v Silicon Valley.',
+    heroSub2: 'Nebo, když transformace potřebuje nový interní nástroj: postavíme ho rychle na stejném technologickém stacku.',
     ctaDeployAI: 'Domluvit hovor o úsporách →', ctaBuildMVP: 'Zahájit transformaci →',
     heroTrust1: '100% privátní cloud / GDPR', heroTrust2: '40+ hodin ušetřeno na osobu měsíčně', heroTrust3: 'Bez nutnosti měnit CRM/ERP',
     roiEyebrow: '// FINANČNÍ NÁVRATNOST & ROI', roiTitle: 'Kolik peněz ztrácí vaše firma na manuální rutině?',
@@ -7238,60 +7238,60 @@ class Component extends DCLogic {
     };
 
     const offMvpPage = s.lang === 'cs' ? {
-      offeringEyebrow: '// NABÍDKA · STARTUP MVP ENGINE',
+      offeringEyebrow: '// NABÍDKA · RYCHLÉ PROTOTYPOVÁNÍ',
       strip: [
         { k: 'První prototyp', pre: 'Od zahájení vývoje → ', bold: 'funkční verze do 14 dnů' },
-        { k: 'Stack & Architektura', pre: 'Next.js, TypeScript, Python, Supabase → ', bold: 'due-diligence ready' },
+        { k: 'Stack & Architektura', pre: 'Next.js, TypeScript, Python, Supabase → ', bold: 'produkčně připravené' },
         { k: 'Sprintové review', pre: 'Deployment review na živém stagingu → ', bold: 'každé 2 týdny' }
       ],
       pillars: [
-        { tag: 'Prototyp', title: 'Rychlé prototypování na moderním stacku', desc: 'Next.js, TypeScript, Python a Supabase — stack, který investoři znají a který se dá rychle škálovat, když MVP zafunguje.', items: ['Funkční prototyp do 14 dnů', 'Autentizace, databáze a platby hned od začátku', 'Nasazení na Vercel od prvního dne'] },
-        { tag: 'Due diligence', title: 'Architektura připravená na technickou due diligence', desc: 'Kód psaný tak, aby obstál při prověrce investora nebo technického poradce — ne rychlokvaška, kterou za měsíc přepisujete od nuly.', items: ['Čistá struktura projektu a testy', 'Bezpečnostní základy (auth, RLS, env proměnné)', 'Dokumentace architektury pro investory'] },
+        { tag: 'Prototyp', title: 'Rychlé prototypování na moderním stacku', desc: 'Next.js, TypeScript, Python a Supabase — stack, který zvládne reálnou provozní zátěž a rychle se škáluje, jakmile nástroj začne sloužit celému týmu.', items: ['Funkční prototyp do 14 dnů', 'Autentizace, databáze a platby hned od začátku', 'Nasazení na Vercel od prvního dne'] },
+        { tag: 'Produkční kvalita', title: 'Architektura postavená na provoz, ne na demo', desc: 'Kód psaný tak, aby obstál v každodenním provozu vašeho týmu — ne rychlokvaška, kterou za měsíc přepisujete od nuly.', items: ['Čistá struktura projektu a testy', 'Bezpečnostní základy (auth, RLS, env proměnné)', 'Dokumentace architektury pro váš tým'] },
         { tag: 'Iterace', title: 'Dvoutýdenní deployment review', desc: 'Pravidelné nasazení na živý staging, ne měsíce ticha a pak jedno velké odhalení — vidíte progres a můžete měnit směr za pochodu.', items: ['Nasazení na staging každé dva týdny', 'Prioritizace podle zpětné vazby uživatelů', 'Rychlá změna směru bez zahození práce'] }
       ],
       process: [
-        { phase: 'FÁZE 01', time: '2–4 dny', title: 'Scoping a architektura', desc: 'Definujeme jádro produktu — co MUSÍ fungovat pro první demo, a co počká na verzi 2.', pill: 'Bez závazku' },
+        { phase: 'FÁZE 01', time: '2–4 dny', title: 'Scoping a architektura', desc: 'Definujeme jádro nástroje — co MUSÍ fungovat pro první nasazení do provozu, a co počká na verzi 2.', pill: 'Bez závazku' },
         { phase: 'FÁZE 02', time: '14 dní', title: 'První funkční prototyp', desc: 'Klikatelný, skutečně fungující prototyp nasazený na staging — ne wireframe, ne Figma, produkční kód.', pill: 'Funkční prototyp' },
-        { phase: 'FÁZE 03', time: 'Průběžně', title: 'Iterace podle zpětné vazby', desc: 'Dvoutýdenní cykly nasazení, dokud produkt nesedí — s předáním kódu a dokumentace vašemu týmu, pokud budete pokračovat sami.', pill: 'Dokumentace v ceně' }
+        { phase: 'FÁZE 03', time: 'Průběžně', title: 'Iterace podle zpětné vazby', desc: 'Dvoutýdenní cykly nasazení, dokud nástroj nesedí do provozu — s předáním kódu a dokumentace vašemu týmu, a zůstáváme, dokud ho reálně nepoužívá.', pill: 'Dokumentace v ceně' }
       ],
       deliverables: [
         { title: 'Funkční prototyp nasazený na Vercel', desc: 'Klikatelný a použitelný, ne jen prezentace.' },
-        { title: 'Základ autentizace, databáze a plateb', desc: 'To, co potřebujete hned, ne až po fundraisingu.' },
-        { title: 'Architektura pro technickou due diligence', desc: 'Dokumentace, kterou ukážete investorovi bez rozpaků.' },
+        { title: 'Základ autentizace, databáze a plateb', desc: 'To, co potřebujete hned, ne až po měsících.' },
+        { title: 'Architektura připravená na předání', desc: 'Dokumentace, kterou předáte svému týmu bez rozpaků.' },
         { title: 'Kompletní předání zdrojového kódu', desc: 'Žádný vendor lock-in — kód je od začátku váš.' }
       ],
       faq: [
         { q: 'Nemáme ještě žádný kód, vadí to?', a: 'Ne, naopak — začínáme scopingem od nuly a stavíme architekturu tak, aby od prvního řádku kódu počítala se škálováním.' },
-        { q: 'Jak rychle to zvládneme ukázat investorům?', a: 'První klikatelný prototyp do 14 dnů od zahájení. Co bude v něm hotové, se odvíjí od scopingu — domluvíme si prioritně to, co potřebujete na pitch.' },
+        { q: 'Jak rychle to uvidí náš tým reálně v provozu?', a: 'První klikatelná verze do 14 dnů od zahájení. Co bude v ní hotové, se odvíjí od scopingu — domluvíme si prioritně to, co potřebujete nasadit nejdřív.' },
         { q: 'Co když se zadání po cestě změní?', a: 'Počítáme s tím — proto dvoutýdenní review cykly místo jednoho velkého odevzdání za tři měsíce. Směr měníte bez zahození předchozí práce.' },
         { q: 'Zůstává nám kód, nebo jsme závislí na vás?', a: 'Kód je od prvního commitu váš, v repozitáři, který vlastníte vy. Po předání ho může provozovat váš tým nebo kdokoliv jiný.' }
       ]
     } : {
-      offeringEyebrow: '// SERVICE · STARTUP MVP ENGINE',
+      offeringEyebrow: '// SERVICE · RAPID PROTOTYPING',
       strip: [
         { k: 'First Prototype', pre: 'From kickoff to deployment → ', bold: 'working version in 14 days' },
-        { k: 'Stack & Architecture', pre: 'Next.js, TypeScript, Python, Supabase → ', bold: 'due-diligence ready' },
+        { k: 'Stack & Architecture', pre: 'Next.js, TypeScript, Python, Supabase → ', bold: 'production-ready' },
         { k: 'Sprint Review', pre: 'Live staging deployment review → ', bold: 'every 2 weeks' }
       ],
       pillars: [
-        { tag: 'Prototype', title: 'Rapid prototyping on a modern stack', desc: 'Next.js, TypeScript, Python, and Supabase — a stack investors recognize and that scales fast once the MVP works.', items: ['Working prototype within 14 days', 'Auth, database, and payments from day one', 'Deployed on Vercel from day one'] },
-        { tag: 'Due diligence', title: 'Architecture built for technical due diligence', desc: "Code written to survive an investor's or technical advisor's review — not a quick hack you rewrite from scratch a month later.", items: ['Clean project structure and tests', 'Security fundamentals (auth, RLS, env vars)', 'Architecture documentation for investors'] },
+        { tag: 'Prototype', title: 'Rapid prototyping on a modern stack', desc: 'Next.js, TypeScript, Python, and Supabase — a stack built to handle real operational load and scale fast once the tool serves the whole team.', items: ['Working prototype within 14 days', 'Auth, database, and payments from day one', 'Deployed on Vercel from day one'] },
+        { tag: 'Production-Grade', title: 'Architecture built for daily operation, not a demo', desc: "Code written to survive daily use by your team — not a quick hack you rewrite from scratch a month later.", items: ['Clean project structure and tests', 'Security fundamentals (auth, RLS, env vars)', 'Architecture documentation for your team'] },
         { tag: 'Iteration', title: 'Bi-weekly deployment reviews', desc: "Regular deploys to live staging, not months of silence followed by one big reveal — you see progress and can change direction along the way.", items: ['Staging deployment every two weeks', 'Prioritization based on user feedback', 'Fast pivots without throwing work away'] }
       ],
       process: [
-        { phase: 'PHASE 01', time: '2–4 days', title: 'Scoping and architecture', desc: "We define the product core — what MUST work for the first demo, and what waits for v2.", pill: 'No commitment' },
+        { phase: 'PHASE 01', time: '2–4 days', title: 'Scoping and architecture', desc: "We define the tool's core — what MUST work for the first real deployment, and what waits for v2.", pill: 'No commitment' },
         { phase: 'PHASE 02', time: '14 days', title: 'First working prototype', desc: 'A clickable, genuinely working prototype deployed to staging — not a wireframe, not a Figma file, production code.', pill: 'Working prototype' },
-        { phase: 'PHASE 03', time: 'Ongoing', title: 'Iteration based on feedback', desc: "Bi-weekly deployment cycles until the product fits, with code and documentation handed to your team if you continue on your own.", pill: 'Docs included' }
+        { phase: 'PHASE 03', time: 'Ongoing', title: 'Iteration based on feedback', desc: "Bi-weekly deployment cycles until it fits your operation, with full code and documentation handed to your team — and we stay until they're actually using it.", pill: 'Docs included' }
       ],
       deliverables: [
         { title: 'A working prototype deployed on Vercel', desc: 'Clickable and usable, not just a slide deck.' },
-        { title: 'Auth, database, and payments foundation', desc: "What you need right away, not only after fundraising." },
-        { title: 'Architecture built for technical due diligence', desc: 'Documentation you can show an investor without flinching.' },
+        { title: 'Auth, database, and payments foundation', desc: "What you need right away, not months down the line." },
+        { title: 'Architecture ready to hand over', desc: 'Documentation you can hand to your team without hesitation.' },
         { title: 'Full source code handover', desc: 'No vendor lock-in — the code is yours from the start.' }
       ],
       faq: [
         { q: "We don't have any code yet, is that a problem?", a: "No, quite the opposite — we start from a scoping session and build the architecture to expect scale from the first line of code." },
-        { q: 'How fast can we show this to investors?', a: 'A first clickable prototype within 14 days of kickoff. What exactly is ready depends on scoping — we prioritize what you need for the pitch.' },
+        { q: 'How fast will our team see this live?', a: 'A first clickable prototype within 14 days of kickoff. What exactly is ready depends on scoping — we prioritize what you need deployed first.' },
         { q: 'What if the scope changes along the way?', a: 'We plan for that — that\'s why we run two-week review cycles instead of one big handoff after three months. You can change direction without throwing away prior work.' },
         { q: 'Do we keep the code, or are we locked into you?', a: 'The code is yours from the first commit, in a repository you own. After handover, your team or anyone else can run it.' }
       ]
@@ -7589,7 +7589,7 @@ class Component extends DCLogic {
       },
       careers: {
         title: isCs ? 'Kariéra v AerisQ — Připoj se k inženýrskému týmu' : 'Careers at AerisQ — Join Our Engineering Team',
-        description: isCs ? 'Otevřené pozice v AerisQ: full-stack a AI inženýři pracující na produkčních RAG systémech a MVP pro startupy.' : 'Open roles at AerisQ: full-stack and AI engineers building production RAG systems and startup MVPs.'
+        description: isCs ? 'Otevřené pozice v AerisQ: full-stack a AI inženýři, kteří nasazují produkční RAG systémy a AI agenty přímo do provozu klientů.' : 'Open roles at AerisQ: full-stack and AI engineers deploying production RAG systems and AI agents directly into client operations.'
       },
       blog: {
         title: isBlogDetail && activeBlogPost ? `${activeBlogPost.title} — AerisQ Blog` : (isCs ? 'Technický Blog & Architektura — AerisQ' : 'Technical Blog & Architecture — AerisQ'),
@@ -7597,7 +7597,7 @@ class Component extends DCLogic {
       },
       'case-studies': {
         title: isCs ? 'Případové studie — AerisQ' : 'Case Studies — AerisQ',
-        description: isCs ? 'Jak AerisQ nasazuje AI agenty a MVP infrastrukturu pro klienty v praxi.' : 'How AerisQ deploys AI agents and MVP infrastructure for clients in production.'
+        description: isCs ? 'Jak AerisQ nasazuje AI agenty přímo do provozu klientů a zůstává, dokud se nový způsob práce nezažije.' : 'How AerisQ deploys AI agents directly into client operations and stays until the new way of working sticks.'
       },
       privacy: {
         title: isCs ? 'Zásady ochrany osobních údajů — AerisQ' : 'Privacy Policy — AerisQ',
@@ -7618,7 +7618,7 @@ class Component extends DCLogic {
       },
       nabidka: {
         title: isCs ? 'Kompletní nabídka služeb — AerisQ' : 'Full Service Offering — AerisQ',
-        description: isCs ? 'Co AerisQ staví: AI agenti, Enterprise RAG, zakázkový vývoj systémů & MVP a procesní AI diagnostika.' : 'What AerisQ builds: AI agents, Enterprise RAG, custom software & MVPs, and diagnostic AI audits.'
+        description: isCs ? 'Co AerisQ nasazuje: AI agenti, Enterprise RAG, rychlé prototypy na míru a procesní AI diagnostika.' : 'What AerisQ deploys: AI agents, Enterprise RAG, custom rapid prototypes, and diagnostic AI audits.'
       },
       ai: { title: `${offeringAiTitle} — AerisQ`, description: offeringAiText },
       mvp: { title: `${offeringMvpTitle} — AerisQ`, description: offeringMvpText },
@@ -7760,7 +7760,7 @@ class Component extends DCLogic {
       title: 'Zásady ochrany osobních údajů',
       lastUpdated: 'Poslední aktualizace: 15. září 2026.',
       sections: [
-        { title: '1. Kdo jsme', body: 'AerisQ („my“, „nás“) je technologické studio se sídlem v Praze, Česká republika, které navrhuje a vyvíjí AI integrace, RAG systémy a zakázkový software pro startupy a firmy v rámci EU a Velké Británie. Tyto zásady vysvětlují, jaké osobní údaje shromažďujeme prostřednictvím tohoto webu a jak s nimi nakládáme v plném souladu s obecným nařízením EU o ochraně osobních údajů (GDPR).' },
+        { title: '1. Kdo jsme', body: 'AerisQ („my“, „nás“) je partner pro AI transformaci se sídlem v Praze, Česká republika, který nasazuje AI integrace, RAG systémy a zakázkový software přímo do provozu firem v rámci EU a Velké Británie. Tyto zásady vysvětlují, jaké osobní údaje shromažďujeme prostřednictvím tohoto webu a jak s nimi nakládáme v plném souladu s obecným nařízením EU o ochraně osobních údajů (GDPR).' },
         { title: '2. Jaké údaje sbíráme', body: 'Prostřednictvím formuláře procesního auditu a přihlášení k odběru sbíráme: vaše jméno, firemní e-mail, telefon, specifikaci procesních úzkých hrdel, preferovaný rozpočtový rámec a obsah zpráv, které nám zašlete. Vědomě neshromažďujeme údaje od osob mladších 16 let.' },
         { title: '3. Proč údaje sbíráme (právní základ)', body: 'Údaje zpracováváme na základě vašeho souhlasu (odesláním formuláře) a našeho oprávněného zájmu na vyřízení vaší obchodní poptávky. Údaje využíváme výhradně k přípravě podkladů pro technický audit, komunikaci a poskytování našich inženýrských služeb.' },
         { title: '4. Kde jsou data uložena a zabezpečení', body: 'Data z formulářů a klientského portálu jsou bezpečně uložena v databázi Supabase v privátním cloudu v rámci Evropské unie s šifrováním v klidu (encryption at rest). Transakční e-maily jsou odesílány přes zabezpečenou službu Resend. Fakturační údaje jsou zpracovávány v systému Fakturoid.' },
@@ -7774,7 +7774,7 @@ class Component extends DCLogic {
       title: 'Privacy Policy',
       lastUpdated: 'Last updated: 15 September 2026.',
       sections: [
-        { title: '1. Who we are', body: 'AerisQ ("we", "us") is an engineering studio based in Prague, Czech Republic, building AI integrations and software for startups and enterprises across the EU and UK. This policy explains what personal data we collect through this site and how we use it, in line with the EU General Data Protection Regulation (GDPR).' },
+        { title: '1. Who we are', body: 'AerisQ ("we", "us") is an AI transformation partner based in Prague, Czech Republic, deploying AI integrations and software into the operations of businesses across the EU and UK. This policy explains what personal data we collect through this site and how we use it, in line with the EU General Data Protection Regulation (GDPR).' },
         { title: '2. What we collect', body: 'Through the infrastructure audit form and newsletter signup, we collect: your name, business email address, self-reported infrastructure focus and budget range, and any message content you submit. We do not knowingly collect data from anyone under 16.' },
         { title: '3. Why we collect it (legal basis)', body: 'We process this data based on your consent (submitting the form) and our legitimate interest in responding to business inquiries. We use it to reply to your audit request, send the newsletter if you opted in, and improve our services.' },
         { title: '4. Where it\'s stored', body: 'Form submissions, newsletter emails, and client-portal data are stored in Supabase (database, authentication, file storage). Transactional emails (magic links, notifications) are sent via Resend. Clients working with us may also have data processed by Fakturoid (invoicing), Trello (project boards), and Google (project reports via Google Docs) where those integrations are used for their engagement.' },
@@ -7790,7 +7790,7 @@ class Component extends DCLogic {
       title: 'Obchodní podmínky',
       lastUpdated: 'Poslední aktualizace: 15. září 2026.',
       sections: [
-        { title: '1. Přijetí podmínek', body: 'Používáním tohoto webu nebo objednáním služeb AerisQ vyjadřujete souhlas s těmito obchodními podmínkami. AerisQ působí jako inženýrské a technologické studio se sídlem v Praze, Česká republika.' },
+        { title: '1. Přijetí podmínek', body: 'Používáním tohoto webu nebo objednáním služeb AerisQ vyjadřujete souhlas s těmito obchodními podmínkami. AerisQ působí jako partner pro AI transformaci se sídlem v Praze, Česká republika.' },
         { title: '2. Poskytované služby', body: 'AerisQ poskytuje vývoj softwaru, AI integrace, RAG architektury a konzultační inženýrské služby. Rozsah, harmonogram, etapy a cena konkrétní spolupráce jsou vždy definovány v samostatné písemné smlouvě o dílo nebo objednávce.' },
         { title: '3. Diagnostická a auditní fáze', body: 'Podmínky, cena a rozsah vstupní procesní diagnostiky jsou stanoveny v individuální nabídce. Informace na tomto webu mají informativní charakter a jsou závazně potvrzeny v písemné dohodě.' },
         { title: '4. Duševní vlastnictví', body: 'Pokud není písemně dohodnuto jinak, veškerá softwarová díla a výstupy vytvořené pro klienta se po úplném zaplacení stávají výhradním vlastnictvím klienta. AerisQ si vyhrazuje právo využívat své obecné inženýrské know-how, generické knihovny a interní nástroje.' },
@@ -7803,7 +7803,7 @@ class Component extends DCLogic {
       title: 'Terms of Service',
       lastUpdated: 'Last updated: 15 September 2026.',
       sections: [
-        { title: '1. Acceptance of terms', body: 'By using this site or engaging AerisQ for services, you agree to these terms. AerisQ is an engineering studio based in Prague, Czech Republic. If you do not agree, please do not use the site or engage our services.' },
+        { title: '1. Acceptance of terms', body: 'By using this site or engaging AerisQ for services, you agree to these terms. AerisQ is an AI transformation partner based in Prague, Czech Republic. If you do not agree, please do not use the site or engage our services.' },
         { title: '2. Services', body: 'AerisQ provides software engineering, AI integration, and infrastructure consulting services. The scope, timeline, and price of any engagement are defined in a separate signed agreement or statement of work — this website does not itself constitute a service contract.' },
         { title: '3. Discovery phase fee', body: 'Where a paid discovery/audit phase is offered, its fee, scope, and refund/credit conditions are set out in the corresponding proposal. Any statement on this site is indicative and confirmed in writing per engagement.' },
         { title: '4. Intellectual property', body: 'Unless otherwise agreed in writing, deliverables built for a client become the client\'s property upon full payment. AerisQ retains the right to reuse general know-how, non-confidential methods, and internal tooling.' },
