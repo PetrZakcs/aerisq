@@ -710,7 +710,7 @@ body{animation:pageFadeIn .35s ease both}
 <div style="position:relative;z-index:39;padding:5px clamp(20px,4vw,48px);background:rgba(0,0,0,.9);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.06);display:flex;justify-content:flex-end;flex-wrap:wrap">
   <div style="display:flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#71717a;letter-spacing:.02em;flex-wrap:wrap;justify-content:flex-end">
     <span style="width:6px;height:6px;border-radius:50%;background:{{ accentColor }};display:inline-block;animation:pulseDot 2s infinite"></span>
-    VERCEL EDGE: 12ms <span style="color:#3f3f46">//</span> SUPABASE RLS: ACTIVE <span style="color:#3f3f46">//</span> PIPELINE THROUGHPUT: 99.99%
+    VERCEL EDGE NETWORK <span style="color:#3f3f46">//</span> SUPABASE RLS: ACTIVE <span style="color:#3f3f46">//</span> ZERO-DOWNTIME DEPLOYS
   </div>
 </div>
 
@@ -804,7 +804,8 @@ body{animation:pageFadeIn .35s ease both}
           <div style="font-family:'Unbounded',sans-serif;font-size:14px;font-weight:700;color:{{ accentColor }}">{{ fteSaved }} FTE <span style="font-size:11px;font-weight:400;color:#a1a1aa">({{ savedHoursMonthly }} h/m)</span></div>
         </div>
       </div>
-      <div style="font-family:'Geist',sans-serif;font-size:12.5px;color:#a1a1aa;line-height:1.55;margin-bottom:20px">{{ roiAssumption }}</div>
+      <div style="font-family:'Geist',sans-serif;font-size:12.5px;color:#a1a1aa;line-height:1.55;margin-bottom:8px">{{ roiAssumption }}</div>
+      <div style="font-family:'Geist',sans-serif;font-size:11px;color:#71717a;line-height:1.5;margin-bottom:20px">{{ t.roiDisclaimer }}</div>
       <a onClick="{{ goAuditWithRoi }}" style="display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;background:{{ accentColor }};color:#000;border-radius:4px;font-weight:700;font-size:13px;text-decoration:none;transition:transform .15s;cursor:pointer;font-family:'Geist',sans-serif" style-hover="transform:translateY(-2px)">{{ t.roiCta }}</a>
     </div>
   </div>
@@ -3748,14 +3749,53 @@ const SECTOR_MODAL_CONFIGS = {
       successTitle: 'Materials for {name} are ready',
       successSub: 'Select a time for a 20-minute strategic call. We will go through the technical scope and delivery roadmap.'
     }
+  },
+  roi_calculator: {
+    cs: {
+      badge: 'MODEL ÚSPOR & AI AUDIT',
+      title: 'Probereme vaši úsporu na 20min callu',
+      desc: 'Zadejte název vaší firmy. Vaše čísla z kalkulačky si vezmeme s sebou a na callu proberem, jak by to vypadalo konkrétně u vás.',
+      entityLabel: 'Název vaší firmy *',
+      entityPlaceholder: 'např. Acme Corp s.r.o.',
+      platformLabel: 'Co vás nejvíc zajímá?',
+      chips: [
+        { id: 'ai_agents', label: 'AI Agenti & Automatizace' },
+        { id: 'web_admin', label: 'Web & Admin na míru' },
+        { id: 'surface_ai', label: 'AI Analýza & Vision' },
+        { id: 'rag_kb', label: 'Firemní RAG & Knowledge Base' },
+        { id: 'audit_strat', label: 'AI Audit & Strategie' }
+      ],
+      successTitle: 'Podklady pro {name} jsou připraveny',
+      successSub: 'Vyberte si termín 20min callu. Proberem vaši úsporu a konkrétní plán nasazení.'
+    },
+    en: {
+      badge: 'SAVINGS MODEL & AI AUDIT',
+      title: "Let's talk through your savings on a 20-min call",
+      desc: 'Enter your company name. We will bring your calculator numbers with us and go through what this would actually look like for you.',
+      entityLabel: 'Company name *',
+      entityPlaceholder: 'e.g. Acme Corp Ltd.',
+      platformLabel: "What's most interesting to you?",
+      chips: [
+        { id: 'ai_agents', label: 'Autonomous AI Agents' },
+        { id: 'web_admin', label: 'Custom Web & Admin' },
+        { id: 'surface_ai', label: 'Computer Vision & AI' },
+        { id: 'rag_kb', label: 'Enterprise RAG & KB' },
+        { id: 'audit_strat', label: 'AI Audit & Strategy' }
+      ],
+      successTitle: 'Materials for {name} are ready',
+      successSub: 'Select a time for a 20-minute call. We will go through your savings and a concrete deployment plan.'
+    }
   }
 };
 
-// All primary CTAs ("Zahájit audit", "Chci audit zdarma", hero/ROI buttons) route into the internal
-// multi-step audit form (isHome + 'audit' anchor) instead of opening Calendly directly. Calendly is
-// now the LAST step, shown inline once /api/submit-audit has already captured the lead in Supabase —
-// this way a visitor who closes the tab before booking still leaves a contact behind. See goAudit,
-// heroDeployAI, heroBuildMVP, goAuditWithRoi and the "submitted" block of the audit form.
+// Two intake paths both end up showing Calendly only as the LAST step, after a lead is already
+// captured in Supabase -- never opening Calendly's own page directly -- so a visitor who closes the
+// tab before booking still leaves a contact behind, and the whole flow stays in AerisQ's own colors
+// instead of handing them off to calendly.com's default styling:
+//  1. goAudit/heroBuildMVP route into the internal multi-step audit form (isHome + 'audit' anchor),
+//     Calendly shown inline in its final "submitted" step.
+//  2. heroDeployAI/goAuditWithRoi (openRoiAuditModal) and the sector/service CTAs (openAuditModal)
+//     route into the popup modal instead, Calendly shown inline once auditSubmitted is true.
 const CALENDLY_URL = 'https://calendly.com/petr-aerisq/aerisq';
 
 // First-touch UTM capture: goTo() only ever keeps ?lang/&anchor in the URL (see below), so a visitor
@@ -3799,6 +3839,25 @@ function getAbVariant(testName) {
   } catch (e) {
     return 'a';
   }
+}
+
+// Single source of truth for the ROI calculator's math -- used to be copy-pasted independently at
+// render() (the #roi section's live display), the on-page audit wizard's submit handler (roi_*
+// columns sent to /api/submit-audit), and computeRoiContext() (the snapshot attached to Calendly
+// bookings/demo leads). Three copies drifting out of sync silently was the actual risk (e.g.
+// tweaking AUTOMATION_SHARE in one place and forgetting the other two), not any one copy being
+// wrong -- consolidated here so there's exactly one place to get it right.
+// AUTOMATION_SHARE (35%) and the blended hourly rates are business assumptions/estimates, not
+// measured data from real client engagements -- shown to visitors with a disclaimer for that reason
+// (see roiDisclaimer in the #roi section).
+function computeRoiNumbers(state) {
+  const HOURLY_RATE_CZK = 280, HOURLY_RATE_EUR = 25, HOURLY_RATE_GBP = 22, AUTOMATION_SHARE = 0.35;
+  const savedHoursMonthly = Math.round(state.employees * state.hoursPerDay * AUTOMATION_SHARE * 4.33);
+  const hourlyRate = state.lang === 'cs' ? HOURLY_RATE_CZK : (state.roiCurrency === 'GBP' ? HOURLY_RATE_GBP : HOURLY_RATE_EUR);
+  const savedMonthly = Math.round(savedHoursMonthly * hourlyRate);
+  const savedYearly = Math.round(savedHoursMonthly * 12 * hourlyRate);
+  const fteSaved = (savedHoursMonthly / 160).toFixed(1);
+  return { savedHoursMonthly, hourlyRate, savedMonthly, savedYearly, fteSaved };
 }
 
 // Loads the Calendly inline-widget script once, lazily — only once a lead is actually about to see
@@ -4177,6 +4236,7 @@ const DICT = {
     roiResultLabel: 'ESTIMATED ANNUAL HARD SAVINGS', roiPerMonth: '/ month', roiPerYear: '/ year',
     roiMetricMonthly: 'MONTHLY SAVINGS', roiMetricFte: 'UNLOCKED CAPACITY',
     roiCta: 'Get Detailed ROI Audit & Action Plan →',
+    roiDisclaimer: 'Estimate based on ~35% of routine work being automatable — we’ll pin down the real number for your team on the call.',
     servicesEyebrow: '// CORE SERVICES', servicesTitle: 'What we actually build.',
     servicesSub: 'No strategy decks. We redesign your core operational workflows to eliminate repetitive labor, stitch systems together via n8n & APIs, and write bulletproof backend code.',
     pillar01Tag: 'PILLAR 01', pillar01Title: 'Zero-Error Workflow Automation',
@@ -4415,6 +4475,7 @@ const DICT = {
     roiResultLabel: 'PŘEDPOKLÁDANÁ ČISTÁ ROČNÍ ÚSPORA', roiPerMonth: '/ měsíc', roiPerYear: '/ rok',
     roiMetricMonthly: 'MĚSÍČNÍ ÚSPORA', roiMetricFte: 'UVOLNĚNÁ KAPACITA',
     roiCta: 'Získat detailní audit úspor a plán →',
+    roiDisclaimer: 'Odhad založený na ~35% automatizovatelné rutinní práce — přesné číslo pro váš provoz probereme na callu.',
     servicesEyebrow: '// HLAVNÍ SLUŽBY', servicesTitle: 'Co reálně stavíme.',
     servicesSub: 'Žádné prezentace do šuplíku. Odstraníme rutinní manuální práci, propojíme systémy přes n8n a napíšeme custom integrační kód pro 100% spolehlivost.',
     pillar01Tag: 'PILÍŘ 01', pillar01Title: 'Automatizace procesů bez chyb',
@@ -5766,34 +5827,29 @@ class Component extends DCLogic {
     window.open(url, '_blank');
   };
 
-  // Same formula as the #roi section's render-time calculation (see the HOURLY_RATE_*/
-  // AUTOMATION_SHARE constants in render()) -- duplicated rather than shared since render() computes
-  // it inline from locals that aren't otherwise exposed as instance state. Produces a short, plain-
-  // language summary of whatever the visitor currently has the sliders set to, so a staff member
-  // reading admin's bookings list knows what number the visitor was looking at before they booked.
+  // Produces a short, plain-language summary of whatever the visitor currently has the ROI sliders
+  // set to, so a staff member reading admin's bookings/leads list knows what number the visitor was
+  // looking at before they booked/submitted.
   computeRoiContext() {
     const s = this.state;
-    const HOURLY_RATE_CZK = 280, HOURLY_RATE_EUR = 25, HOURLY_RATE_GBP = 22, AUTOMATION_SHARE = 0.35;
-    const savedHoursMonthly = Math.round(s.employees * s.hoursPerDay * AUTOMATION_SHARE * 4.33);
-    const hourlyRate = s.lang === 'cs' ? HOURLY_RATE_CZK : (s.roiCurrency === 'GBP' ? HOURLY_RATE_GBP : HOURLY_RATE_EUR);
-    const savedYearly = Math.round(savedHoursMonthly * 12 * hourlyRate);
-    const fteSaved = (savedHoursMonthly / 160).toFixed(1);
+    const { savedYearly, fteSaved } = computeRoiNumbers(s);
     const currencyLabel = s.lang === 'cs' ? 'Kč' : (s.roiCurrency === 'GBP' ? '£' : '€');
     const yearlyFormatted = savedYearly.toLocaleString(s.lang === 'cs' ? 'cs-CZ' : 'en-US');
     return `${s.employees} employees, ${s.hoursPerDay}h/day -> ~${fteSaved} FTE, ~${currencyLabel}${yearlyFormatted}/yr`;
   }
 
-  // Same "straight to Calendly, nothing required" pattern as goToServiceCalendly above -- used by
-  // the hero's savings CTA and the ROI section's own CTA, which used to just scroll further down the
-  // page (to the calculator, then to the on-page audit wizard) instead of going straight to booking.
-  // The ROI numbers still reach admin: computeRoiContext() snapshots them now, onCalendlyMessage
-  // attaches that snapshot to the booking once Calendly confirms it actually happened.
-  openRoiCalendly = (source) => {
-    trackEvent('audit_cta_click', { source });
-    this._pendingBookingService = 'roi_calculator';
+  // Used by the hero's savings CTA and the ROI section's own CTA, which used to just scroll
+  // further down the page (to the calculator, then to the on-page audit wizard) instead of going
+  // straight to booking. Opens the same in-page popup (own colors, own short form) every other
+  // sector/service CTA already uses, rather than redirecting out to Calendly's own page -- stays
+  // on-brand and lets the visitor optionally leave contact details before they even see Calendly.
+  // The ROI numbers still reach admin either way: computeRoiContext() snapshots them now,
+  // handleAuditSubmit attaches that snapshot to the lead if they fill the short form, and
+  // onCalendlyMessage attaches it to the booking once Calendly confirms it actually happened
+  // (which fires whether the widget is embedded in this modal or opened standalone).
+  openRoiAuditModal = () => {
     this._pendingRoiContext = this.computeRoiContext();
-    const url = `${CALENDLY_URL}?utm_campaign=roi_calculator&utm_source=aerisq_site&hide_gdpr_banner=1`;
-    window.open(url, '_blank');
+    this.openAuditModal('roi_calculator');
   };
   goCareers = () => this.goTo('careers');
   goBlog = () => this.goTo('blog', null, null);
@@ -5934,16 +5990,9 @@ class Component extends DCLogic {
 
     // ROI numbers and the step-3 qualifying answers now go as real columns (roi_* / qualification
     // jsonb) instead of a free-text note buried in `problem` — mirrors the ROI section's own
-    // calculation (see renderVals) so the lead carries the visitor's own numbers, but sortable
-    // and filterable in admin instead of a paragraph to parse by hand.
-    // HOURLY_RATE_EUR: blended EU/UK back-office labor cost including employer overhead (NI/
-    // pension/benefits, not just take-home pay) -- was previously 11, which undersold the ROI
-    // calculator's own output for anyone outside Czechia (a UK visitor in particular would see an
-    // implausibly small "money saved" figure and discount the tool, not just the number).
-    const HOURLY_RATE_CZK = 280, HOURLY_RATE_EUR = 25, HOURLY_RATE_GBP = 22, AUTOMATION_SHARE = 0.35;
-    const savedHoursMonthly = Math.round(s.employees * s.hoursPerDay * AUTOMATION_SHARE * 4.33);
-    const hourlyRate = s.lang === 'cs' ? HOURLY_RATE_CZK : (s.roiCurrency === 'GBP' ? HOURLY_RATE_GBP : HOURLY_RATE_EUR);
-    const savedYearly = Math.round(savedHoursMonthly * 12 * hourlyRate);
+    // calculation (see computeRoiNumbers) so the lead carries the visitor's own numbers, but
+    // sortable and filterable in admin instead of a paragraph to parse by hand.
+    const { savedHoursMonthly, savedYearly } = computeRoiNumbers(s);
 
     const utm = captureUtm();
     const utmNote = (utm.source || utm.medium || utm.campaign)
@@ -5975,9 +6024,9 @@ class Component extends DCLogic {
     }
   };
 
-  heroDeployAI = () => this.openRoiCalendly('hero_deploy_ai');
+  heroDeployAI = () => this.openRoiAuditModal();
   heroBuildMVP = () => { trackEvent('audit_cta_click', { source: 'hero_build_mvp' }); this.goTo('home', 'audit'); };
-  goAuditWithRoi = () => this.openRoiCalendly('roi_calculator_cta');
+  goAuditWithRoi = () => this.openRoiAuditModal();
 
   // --- Hospitality "try the agent" demo -------------------------------------------------------
 
@@ -6235,7 +6284,8 @@ class Component extends DCLogic {
         utmSource: utm.source,
         utmMedium: utm.medium,
         utmCampaign: utm.campaign || `${sec}_audit`,
-        demoHp: s.auditHp
+        demoHp: s.auditHp,
+        roiContext: sec === 'roi_calculator' ? this._pendingRoiContext : undefined
       });
     } catch(e) {}
     this.setState({ auditSubmitted: true, auditSubmitting: false, ecomSubmitted: true, ecomSubmitting: false });
@@ -7392,18 +7442,11 @@ class Component extends DCLogic {
       enterprise: t.caseFilterEnterprise
     };
 
-    // HOURLY_RATE_EUR: blended EU/UK back-office labor cost including employer overhead (NI/
-    // pension/benefits, not just take-home pay) -- was previously 11, which undersold the ROI
-    // calculator's own output for anyone outside Czechia (a UK visitor in particular would see an
-    // implausibly small "money saved" figure and discount the tool, not just the number).
-    const HOURLY_RATE_CZK = 280, HOURLY_RATE_EUR = 25, HOURLY_RATE_GBP = 22, AUTOMATION_SHARE = 0.35;
-    const savedHoursMonthly = Math.round(s.employees * s.hoursPerDay * AUTOMATION_SHARE * 4.33);
-    const hourlyRate = s.lang === 'cs' ? HOURLY_RATE_CZK : (s.roiCurrency === 'GBP' ? HOURLY_RATE_GBP : HOURLY_RATE_EUR);
-    const savedMonthly = Math.round(savedHoursMonthly * hourlyRate);
-    const savedYearly = Math.round(savedHoursMonthly * 12 * hourlyRate);
+    // See computeRoiNumbers for the actual formula/constants (AUTOMATION_SHARE, blended hourly
+    // rates) -- this used to be copy-pasted here independently of the other two call sites.
+    const { savedHoursMonthly, savedMonthly, savedYearly, fteSaved } = computeRoiNumbers(s);
     const savedCzkYearlyFormatted = savedYearly.toLocaleString(s.lang === 'cs' ? 'cs-CZ' : 'en-US');
     const savedMonthlyFormatted = savedMonthly.toLocaleString(s.lang === 'cs' ? 'cs-CZ' : 'en-US');
-    const fteSaved = (savedHoursMonthly / 160).toFixed(1);
     const currencySymbol = s.roiCurrency === 'GBP' ? '£' : '€';
 
     const codeTabStyle = (key) => `padding:12px 18px;background:${s.codeTab===key?'#111':'transparent'};color:${s.codeTab===key?'#fafafa':'#71717a'};border:none;border-right:1px solid rgba(255,255,255,.08);font-family:'JetBrains Mono',monospace;font-size:12px;cursor:pointer`;

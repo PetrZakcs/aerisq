@@ -39,6 +39,10 @@ module.exports = async (req, res) => {
       return;
     }
 
+    // Snapshot of the ROI calculator's sliders at the moment the visitor opened this form (see
+    // openRoiAuditModal/computeRoiContext in index.html) -- only ever set for the roi_calculator
+    // sector, null for every other caller.
+    const roiContext = body.roiContext ? String(body.roiContext).slice(0, 300) : null;
     await insertRow('demo_leads', {
       name: name || company,
       email: EMAIL_RE.test(email) ? email : null,
@@ -51,7 +55,8 @@ module.exports = async (req, res) => {
       utm_medium: String(body.utmMedium || '').slice(0, 200),
       utm_campaign: String(body.utmCampaign || '').slice(0, 200),
       ecom_platform: platform || null,
-      calendly_booked: false
+      calendly_booked: false,
+      roi_context: roiContext
     });
 
     // Piggybacks the demo-gate-stage A/B test's "conversion" event onto this existing lead-capture

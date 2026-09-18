@@ -1487,6 +1487,9 @@
                         <sc-if value="{{ dl.hasSector }}" hint-placeholder-val="{{ true }}"><span>🏷 Sektor: {{ dl.sector }}</span></sc-if>
                         <span style="color:#71717a">{{ dl.created_at }}</span>
                       </div>
+                      <sc-if value="{{ dl.hasRoiContext }}" hint-placeholder-val="{{ false }}">
+                        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#fbbf24;margin-top:6px">📊 {{ dl.roi_context }}</div>
+                      </sc-if>
                     </div>
                     <div style="display:flex;align-items:center;gap:8px">
                       <button onClick="{{ dl.onDelete }}" style="background:transparent;border:1px solid rgba(248,113,113,.3);color:#f87171;border-radius:4px;padding:4px 10px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer">Smazat</button>
@@ -6672,6 +6675,7 @@ Vygenerováno z AerisQ Enterprise OS · https://www.aerisq.tech/admin`;
         hasPhone: !!dl.phone,
         hasSector: !!dl.sector,
         calendly_booked: !!dl.calendly_booked,
+        hasRoiContext: !!dl.roi_context,
         onDelete: () => this.deleteDemoLead(dl.id)
       })),
       newsletterSubs: s.newsletterSubs,
