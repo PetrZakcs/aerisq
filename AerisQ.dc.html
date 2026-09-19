@@ -873,30 +873,18 @@ body{animation:pageFadeIn .35s ease both}
 </section>
 
 <section style="max-width:1280px;margin:0 auto;padding:clamp(40px,6vw,72px) clamp(20px,4vw,48px);border-top:1px solid rgba(255,255,255,.08)" class="tf-grid-line tf-grid-line-x reveal-on-scroll">
-  <div style="font-family:'Geist Mono',monospace;font-size:12px;color:{{ accentColor }};letter-spacing:.08em;margin-bottom:14px;text-transform:uppercase">{{ t.archEyebrow }}</div>
-  <h2 style="font-family:'Unbounded',sans-serif;font-size:clamp(24px,3vw,34px);font-weight:800;letter-spacing:-.02em;margin:0 0 32px;max-width:700px;line-height:1.25">{{ t.archTitle }}</h2>
-  <div style="border:1px solid rgba(255,255,255,.08);border-radius:8px;background:#0a0a0b;overflow:hidden;max-width:760px">
-    <div role="tablist" aria-label="Code sample" style="display:flex;align-items:center;border-bottom:1px solid rgba(255,255,255,.08);background:#050505;overflow-x:auto">
-      <button role="tab" aria-selected="{{ isRagTabAria }}" onClick="{{ showRagTab }}" style="{{ ragTabStyle }}">secure_rag.py</button>
-      <button role="tab" aria-selected="{{ isEdgeTabAria }}" onClick="{{ showEdgeTab }}" style="{{ edgeTabStyle }}">edge_auth.ts</button>
-    </div>
-    <sc-if value="{{ isRagTab }}" hint-placeholder-val="{{ true }}">
-      <pre style="margin:0;padding:24px;font-family:'Geist Mono',monospace;font-size:12.5px;line-height:1.8;color:#d4d4d8;overflow-x:auto"><span style="color:#71717a">from</span> langchain.vectorstores <span style="color:#71717a">import</span> SupabaseVectorStore
-
-<span style="color:#71717a">def</span> <span style="color:{{ accentColor }}">secure_query</span>(question: <span style="color:#a78bfa">str</span>) -&gt; <span style="color:#a78bfa">str</span>:
-    <span style="color:#52525b"># embeds locally, never leaves your VPC</span>
-    docs = vector_store.similarity_search(question, k=<span style="color:#22d3ee">4</span>)
-    <span style="color:#71717a">return</span> llm.generate(context=docs, query=question)</pre>
-    </sc-if>
-    <sc-if value="{{ isEdgeTab }}" hint-placeholder-val="{{ false }}">
-      <pre style="margin:0;padding:24px;font-family:'Geist Mono',monospace;font-size:12.5px;line-height:1.8;color:#d4d4d8;overflow-x:auto"><span style="color:#71717a">export async function</span> <span style="color:{{ accentColor }}">middleware</span>(req: NextRequest) {
-  <span style="color:#71717a">const</span> token = req.cookies.get(<span style="color:#a78bfa">'sb-token'</span>)
-  <span style="color:#71717a">const</span> { data } = <span style="color:#71717a">await</span> supabase.auth.getUser(token)
-  <span style="color:#52525b">// zero-trust: every edge request re-verified</span>
-  <span style="color:#71717a">return</span> data.user ? NextResponse.next() : redirect(<span style="color:#a78bfa">'/login'</span>)
-}</pre>
-    </sc-if>
+  <div style="font-family:'Geist Mono',monospace;font-size:12px;color:{{ accentColor }};letter-spacing:.08em;margin-bottom:14px;text-transform:uppercase">{{ t.sectorsHomeEyebrow }}</div>
+  <h2 style="font-family:'Unbounded',sans-serif;font-size:clamp(24px,3vw,34px);font-weight:800;letter-spacing:-.02em;margin:0 0 32px;max-width:700px;line-height:1.25">{{ t.sectorsHomeTitle }}</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:20px;margin-bottom:32px">
+    <sc-for list="{{ oboryCards }}" as="card" hint-placeholder-count="5">
+      <div class="interactive-card" onClick="{{ card.onClick }}" style="cursor:pointer;padding:26px;border:1px solid rgba(255,255,255,.08);border-radius:10px;background:#0a0a0b;display:flex;flex-direction:column;gap:12px">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.05em;color:{{ accentColor }};text-transform:uppercase">{{ card.badge }}</span>
+        <h3 style="font-family:'Unbounded',sans-serif;font-size:16px;font-weight:700;margin:0;color:#fafafa;letter-spacing:-.01em">{{ card.title }}</h3>
+        <p style="color:#a1a1aa;font-size:13.5px;line-height:1.6;margin:0;font-family:'Geist',sans-serif">{{ card.text }}</p>
+      </div>
+    </sc-for>
   </div>
+  <button onClick="{{ goObory }}" style="background:transparent;border:1px solid rgba(255,255,255,.16);color:#fafafa;padding:12px 22px;border-radius:4px;font-family:'Geist Mono',monospace;font-size:12.5px;cursor:pointer;transition:all .15s" style-hover="border-color:{{ accentColor }};color:{{ accentColor }}">{{ t.navSectorsAll }} →</button>
 </section>
 
 <section id="stack" style="max-width:1280px;margin:0 auto;padding:clamp(40px,6vw,72px) clamp(20px,4vw,48px);border-top:1px solid rgba(255,255,255,.08)" class="tf-grid-line tf-grid-line-x reveal-on-scroll">
@@ -4252,7 +4240,7 @@ const DICT = {
     pillar03Tag: 'PILLAR 03', pillar03Title: 'Custom Software & Coding',
     pillar03Desc: 'Where no-code falls short, we write high-performance backend code in Python and Node.js for bulletproof production systems.',
     pillar03Item1: 'Secure local LLM deployment', pillar03Item2: 'Custom Python & TS microservices', pillar03Item3: 'Database & cloud optimization',
-    archEyebrow: '// ARCHITECTURE PREVIEW', archTitle: 'This is the actual shape of what we ship.',
+    sectorsHomeEyebrow: '// OUR INDUSTRIES', sectorsHomeTitle: 'Operations we understand from the inside.',
     stackEyebrow: '// TECH STACK PROOF', stackTitle: 'Strict technical dominance.',
     stackSub: "We don't build on legacy platforms or fragile tools. We engineer with the exact toolchain that powers modern high-scale Silicon Valley tech.",
     thinkEyebrow: '// HOW WE THINK', thinkTitle: 'What working with us looks like. Zero buzzwords.', illustrativeExampleLabel: 'ILLUSTRATIVE EXAMPLE',
@@ -4493,7 +4481,7 @@ const DICT = {
     pillar03Tag: 'PILÍŘ 03', pillar03Title: 'Zakázkový vývoj a custom kód',
     pillar03Desc: 'Kde no-code nestačí, tam píšeme čistý kód. Vývoj robustních backendů v Pythonu a Node.js pro stabilní produkční provoz.',
     pillar03Item1: 'Bezpečné lokální nasazení LLM', pillar03Item2: 'Custom Python a TypeScript microservices', pillar03Item3: 'Optimalizace databází a cloudové infrastruktury',
-    archEyebrow: '// UKÁZKA ARCHITEKTURY', archTitle: 'Takhle skutečně vypadá to, co dodáváme.',
+    sectorsHomeEyebrow: '// NAŠE ODVĚTVÍ', sectorsHomeTitle: 'Provozy, kterým rozumíme zevnitř.',
     stackEyebrow: '// DŮKAZ TECHNOLOGIÍ', stackTitle: 'Přísně moderní technologický stack.',
     stackSub: 'Nestavíme na zastaralých platformách ani křehkých řešeních. Vyvíjíme s přesně tím stackem, který spolehlivě škáluje špičkové technologické firmy.',
     thinkEyebrow: '// JAK PŘEMÝŠLÍME', thinkTitle: 'Jak vypadá spolupráce s námi. Žádné buzzwordy.', illustrativeExampleLabel: 'ILUSTRAČNÍ PŘÍKLAD',
@@ -5225,7 +5213,6 @@ class Component extends DCLogic {
     // regardless of where they actually are.
     roiCurrency: 'EUR',
     mouseX: 50, mouseY: 50,
-    codeTab: 'rag',
     newsletterEmail: '', newsletterSubmitted: false, newsletterHp: '',
 
     roleInterest: null,
@@ -5981,9 +5968,6 @@ class Component extends DCLogic {
     const y = (e.clientY / window.innerHeight) * 100;
     this.setState({ mouseX: x, mouseY: y });
   };
-  showRagTab = () => this.setState({ codeTab: 'rag' });
-  showEdgeTab = () => this.setState({ codeTab: 'edge' });
-
   handleSubmit = async () => {
     const s = this.state;
     const valid = s.name.trim().length > 0 && /\S+@\S+\.\S+/.test(s.email);
@@ -7461,7 +7445,6 @@ class Component extends DCLogic {
     const savedMonthlyFormatted = savedMonthly.toLocaleString(s.lang === 'cs' ? 'cs-CZ' : 'en-US');
     const currencySymbol = s.roiCurrency === 'GBP' ? '£' : '€';
 
-    const codeTabStyle = (key) => `padding:12px 18px;background:${s.codeTab===key?'#111':'transparent'};color:${s.codeTab===key?'#fafafa':'#71717a'};border:none;border-right:1px solid rgba(255,255,255,.08);font-family:'JetBrains Mono',monospace;font-size:12px;cursor:pointer`;
     const langBtnStyle = (active) => `padding:6px 10px;background:${active?accent:'transparent'};color:${active?'#000':'#a1a1aa'};border:none;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;cursor:pointer`;
 
     const roleOptions = t.carRoleOptions.map(role => ({
@@ -7968,9 +7951,6 @@ class Component extends DCLogic {
       estimateHeadline: this.estimateFor(s.focus, s.budget, s.lang).headline,
       estimateSubline: this.estimateFor(s.focus, s.budget, s.lang).subline,
       mouseX: s.mouseX, mouseY: s.mouseY, handleMouseMove: this.handleMouseMove,
-      isRagTab: s.codeTab === 'rag', isEdgeTab: s.codeTab === 'edge', ragTabStyle: codeTabStyle('rag'), edgeTabStyle: codeTabStyle('edge'),
-      isRagTabAria: s.codeTab === 'rag' ? 'true' : 'false', isEdgeTabAria: s.codeTab === 'edge' ? 'true' : 'false',
-      showRagTab: this.showRagTab, showEdgeTab: this.showEdgeTab,
       employees: s.employees, hoursPerDay: s.hoursPerDay, setEmployees: this.setEmployees, setHoursPerDay: this.setHoursPerDay,
       savedHoursMonthly, savedCzkYearlyFormatted,
       accentColor: accent,
