@@ -3501,18 +3501,18 @@ body{animation:pageFadeIn .35s ease both}
 
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px">
               <div>
-                <label style="display:block;font-family:'JetBrains Mono',monospace;font-size:11px;color:#d4d4d8;margin-bottom:6px">Váš e-mail (pro pozvánku) *</label>
-                <input type="email" placeholder="jan@firma.cz" value="{{ auditEmail }}" onChange="{{ setAuditEmail }}" style="width:100%;box-sizing:border-box;padding:12px 14px;background:#03060a;border:1px solid rgba(255,255,255,.16);border-radius:6px;color:#fff;font-size:14px;font-family:'Geist',sans-serif;outline:none" />
+                <label style="display:block;font-family:'JetBrains Mono',monospace;font-size:11px;color:#d4d4d8;margin-bottom:6px">{{ auditEmailLabel }}</label>
+                <input type="email" placeholder="{{ auditEmailPlaceholder }}" value="{{ auditEmail }}" onChange="{{ setAuditEmail }}" style="width:100%;box-sizing:border-box;padding:12px 14px;background:#03060a;border:1px solid rgba(255,255,255,.16);border-radius:6px;color:#fff;font-size:14px;font-family:'Geist',sans-serif;outline:none" />
               </div>
               <div>
-                <label style="display:block;font-family:'JetBrains Mono',monospace;font-size:11px;color:#d4d4d8;margin-bottom:6px">Vaše jméno</label>
-                <input type="text" placeholder="Jan Novák" value="{{ auditName }}" onChange="{{ setAuditName }}" style="width:100%;box-sizing:border-box;padding:12px 14px;background:#03060a;border:1px solid rgba(255,255,255,.16);border-radius:6px;color:#fff;font-size:14px;font-family:'Geist',sans-serif;outline:none" />
+                <label style="display:block;font-family:'JetBrains Mono',monospace;font-size:11px;color:#d4d4d8;margin-bottom:6px">{{ auditNameLabel }}</label>
+                <input type="text" placeholder="{{ auditNamePlaceholder }}" value="{{ auditName }}" onChange="{{ setAuditName }}" style="width:100%;box-sizing:border-box;padding:12px 14px;background:#03060a;border:1px solid rgba(255,255,255,.16);border-radius:6px;color:#fff;font-size:14px;font-family:'Geist',sans-serif;outline:none" />
               </div>
             </div>
 
             <div>
-              <label style="display:block;font-family:'JetBrains Mono',monospace;font-size:11px;color:#d4d4d8;margin-bottom:6px">Telefonní číslo (volitelné)</label>
-              <input type="tel" placeholder="+420 777 000 000" value="{{ auditPhone }}" onChange="{{ setAuditPhone }}" style="width:100%;box-sizing:border-box;padding:12px 14px;background:#03060a;border:1px solid rgba(255,255,255,.16);border-radius:6px;color:#fff;font-size:14px;font-family:'Geist',sans-serif;outline:none" />
+              <label style="display:block;font-family:'JetBrains Mono',monospace;font-size:11px;color:#d4d4d8;margin-bottom:6px">{{ auditPhoneLabel }}</label>
+              <input type="tel" placeholder="{{ auditPhonePlaceholder }}" value="{{ auditPhone }}" onChange="{{ setAuditPhone }}" style="width:100%;box-sizing:border-box;padding:12px 14px;background:#03060a;border:1px solid rgba(255,255,255,.16);border-radius:6px;color:#fff;font-size:14px;font-family:'Geist',sans-serif;outline:none" />
             </div>
             
             <input type="text" tabindex="-1" autocomplete="off" aria-hidden="true" value="{{ auditHp }}" onChange="{{ setAuditHp }}" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" />
@@ -6541,9 +6541,9 @@ class Component extends DCLogic {
         { tag: 'Vícepráce a koordinace', title: 'Evidence změn a komunikace se subdodavateli', desc: 'Okamžité zaevidování změnového listu na stavbě, kontrola dopadu na rozpočet a odeslání ke schválení technickému dozoru investora.', items: ['Digitální změnové listy s fotodokumentací', 'Hlídání vlivu víceprací na celkový rozpočet', 'Automatické notifikace subdodavatelům'] }
       ],
       process: [
-        { phase: 'FÁZE 01', time: '1–2 týdny', title: 'Audit toku rozpočtů a dokumentace', desc: 'Zmapujeme, kde na stavbách a v přípravě vznikají prostoje — v kalkulacích, zápisech do deníku nebo v nejasných vícepracích.', pill: 'Bez závazku' },
-        { phase: 'FÁZE 02', time: '2–4 týdny', title: 'Pilotní nasazení na vybrané stavbě', desc: 'Nasazení hlasového deníku nebo parseru rozpočtů na konkrétní projekt — stavbyvedoucí testuje nástroj přímo v terénu.', pill: 'Funkční pilot' },
-        { phase: 'FÁZE 03', time: 'Dle rozsahu', title: 'Předání a zapojení do firmy', desc: 'Napojení na váš stávající software, zaškolení mistrů a stavbyvedoucích, kompletní technická podpora.', pill: 'Plná podpora' }
+        { phase: 'FÁZE 01', time: '2–6 týdnů (dle velikosti)', title: 'Audit toku rozpočtů a dokumentace', desc: 'Ne obecný report o „digitalizaci". Zmapujeme, kde na stavbách a v přípravě reálně vznikají prostoje — v kalkulacích, zápisech do deníku nebo v nejasných vícepracích.', pill: 'Bez závazku' },
+        { phase: 'FÁZE 02', time: '2–4 týdny', title: 'Pilotní nasazení na vybrané stavbě', desc: 'Ne demo na schůzce. Nasazení hlasového deníku nebo parseru rozpočtů na konkrétní projekt — stavbyvedoucí testuje nástroj přímo v terénu.', pill: 'Funkční pilot' },
+        { phase: 'FÁZE 03', time: 'Dle rozsahu', title: 'Předání a zapojení do firmy', desc: 'Ne jednorázová dodávka. Napojení na váš stávající software, zaškolení mistrů a stavbyvedoucích, kompletní technická podpora.', pill: 'Plná podpora' }
       ],
       deliverables: [
         { title: 'Analýzu toku rozpočtů a dokumentace', desc: 'Zmapované, kde na stavbách a v přípravě reálně vznikají prostoje a chyby.' },
@@ -6571,9 +6571,9 @@ class Component extends DCLogic {
         { tag: 'Change Orders', title: 'Change Order Tracking & Subcontractor Sync', desc: 'Log on-site changes immediately, compute budget impacts, and request engineer approval without delays.', items: ['Digital change orders with photos', 'Real-time project budget variance tracking', 'Automated sub-tier notifications'] }
       ],
       process: [
-        { phase: 'PHASE 01', time: '1–2 weeks', title: 'Estimating & field workflow audit', desc: 'We identify where time is lost — manual BOQ entry, site log backlog, or delayed change order approvals.', pill: 'No commitment' },
-        { phase: 'PHASE 02', time: '2–4 weeks', title: 'Active project pilot', desc: 'Deploying the voice site log or BOQ parser on a live project — field engineers test the tool on site.', pill: 'Working pilot' },
-        { phase: 'PHASE 03', time: 'Scope-dependent', title: 'Handover & company rollout', desc: 'Integration with your construction management software, onboarding project teams, and full support.', pill: 'Full handover' }
+        { phase: 'PHASE 01', time: '2–6 weeks (depending on size)', title: 'Estimating & field workflow audit', desc: "Not a generic 'digitalization' report. We identify where time is actually lost — manual BOQ entry, site log backlog, or delayed change order approvals.", pill: 'No commitment' },
+        { phase: 'PHASE 02', time: '2–4 weeks', title: 'Active project pilot', desc: 'Not a meeting-room demo. The voice site log or BOQ parser deployed on a live project — field engineers test the tool on site.', pill: 'Working pilot' },
+        { phase: 'PHASE 03', time: 'Scope-dependent', title: 'Handover & company rollout', desc: 'Not a one-off delivery. Integration with your construction management software, onboarding project teams, and full support.', pill: 'Full handover' }
       ],
       deliverables: [
         { title: 'An audit of your budget and documentation flow', desc: 'Mapping where delays and errors actually happen on-site and in prep.' },
@@ -6618,9 +6618,9 @@ class Component extends DCLogic {
         { name: 'Park Living Brno', pct: 41 }
       ],
       process: [
-        { phase: 'FÁZE 01', time: '2–6 týdnů (dle velikosti)', title: 'Audit toku poptávka → prodej → dokumentace', desc: 'Zmapujeme, kde se ztrácí zájemci, kde vedení nemá přehled a kde dokumentace žije jen v hlavě jednoho člověka.', pill: 'Bez závazku', dotBg: accent, dotBorder: 'none' },
-        { phase: 'FÁZE 02', time: '2–6 týdnů', title: 'Pilotní nasazení jedné věci naostro', desc: 'Jeden AI agent nebo dashboard nasazený na reálný provoz — ne demo na schůzce, ale nástroj, který prodejní tým použije hned v pondělí.', pill: 'Funkční pilot', dotBg: '#0e0e10', dotBorder: `2px solid ${accent}` },
-        { phase: 'FÁZE 03', time: 'Podle rozsahu', title: 'Škálování a předání týmu', desc: 'Napojení na zbytek procesů, dokumentace a předání tak, aby to firma dál provozovala i bez nás.', pill: 'Dokumentace v ceně', dotBg: '#0e0e10', dotBorder: '2px solid rgba(255,255,255,.25)' }
+        { phase: 'FÁZE 01', time: '2–6 týdnů (dle velikosti)', title: 'Audit toku poptávka → prodej → dokumentace', desc: 'Ne obecný report o „digitalizaci". Zmapujeme, kde se ztrácí zájemci, kde vedení nemá přehled a kde dokumentace žije jen v hlavě jednoho člověka.', pill: 'Bez závazku', dotBg: accent, dotBorder: 'none' },
+        { phase: 'FÁZE 02', time: '2–6 týdnů', title: 'Pilotní nasazení jedné věci naostro', desc: 'Ne demo na schůzce. Jeden AI agent nebo dashboard nasazený na reálný provoz — nástroj, který prodejní tým použije hned v pondělí.', pill: 'Funkční pilot', dotBg: '#0e0e10', dotBorder: `2px solid ${accent}` },
+        { phase: 'FÁZE 03', time: 'Podle rozsahu', title: 'Škálování a předání týmu', desc: 'Ne konec spolupráce. Napojení na zbytek procesů, dokumentace a předání tak, aby to firma dál provozovala i bez nás.', pill: 'Dokumentace v ceně', dotBg: '#0e0e10', dotBorder: '2px solid rgba(255,255,255,.25)' }
       ],
       deliverables: [
         { title: 'Analýzu vašeho provozu', desc: 'Zmapované procesy mezi prodejem, projektem a právním — kde vznikají zpoždění.' },
@@ -6663,9 +6663,9 @@ class Component extends DCLogic {
         { name: 'Park Living Brno', pct: 41 }
       ],
       process: [
-        { phase: 'PHASE 01', time: '2–6 weeks (depending on size)', title: 'Audit of inquiry → sale → documentation flow', desc: 'We map where buyers fall through, where leadership lacks visibility, and where documentation lives only in one person’s head.', pill: 'No commitment', dotBg: accent, dotBorder: 'none' },
-        { phase: 'PHASE 02', time: '2–6 weeks', title: 'One pilot, deployed for real', desc: 'One AI agent or dashboard deployed on real operations — not a demo, a tool your sales team actually uses on Monday.', pill: 'Working pilot', dotBg: '#0e0e10', dotBorder: `2px solid ${accent}` },
-        { phase: 'PHASE 03', time: 'Scope-dependent', title: 'Scaling and handover', desc: 'Connecting the rest of your processes, documentation, and handover so your team can run it without us.', pill: 'Docs included', dotBg: '#0e0e10', dotBorder: '2px solid rgba(255,255,255,.25)' }
+        { phase: 'PHASE 01', time: '2–6 weeks (depending on size)', title: 'Audit of inquiry → sale → documentation flow', desc: "Not a generic 'digitalization' report. We map where buyers fall through, where leadership lacks visibility, and where documentation lives only in one person’s head.", pill: 'No commitment', dotBg: accent, dotBorder: 'none' },
+        { phase: 'PHASE 02', time: '2–6 weeks', title: 'One pilot, deployed for real', desc: 'Not a meeting-room demo. One AI agent or dashboard deployed on real operations — a tool your sales team actually uses on Monday.', pill: 'Working pilot', dotBg: '#0e0e10', dotBorder: `2px solid ${accent}` },
+        { phase: 'PHASE 03', time: 'Scope-dependent', title: 'Scaling and handover', desc: "Not the end of the relationship. Connecting the rest of your processes, documentation, and handover so your team can run it without us.", pill: 'Docs included', dotBg: '#0e0e10', dotBorder: '2px solid rgba(255,255,255,.25)' }
       ],
       deliverables: [
         { title: 'An analysis of your operation', desc: 'Sales, project, and legal handoffs mapped — where delays actually happen.' },
@@ -6697,9 +6697,9 @@ class Component extends DCLogic {
         { tag: 'Dokumentace & RAG', title: 'Privátní AI asistent nad technickou dokumentací', desc: 'Lokální RAG nad normami ČSN/ISO, technickými listy a servisní historií strojů. Běží 100% v privátním prostředí bez rizika úniku výrobního know-how.', items: ['Vyhledávání ve výkresech a technických normách', 'Evidence revizí a servisních protokolů', '100% on-premise bezpečnost (žádný únik dat)'] }
       ],
       process: [
-        { phase: 'FÁZE 01', time: '1–2 týdny', title: 'Audit toku poptávek, výkresů a ERP', desc: 'Zmapujeme, kde v přípravě výroby reálně mizí čas — v ručním přepisu poptávek, dohledávání norem nebo v chybách v kusovnících.', pill: 'Bez závazku' },
-        { phase: 'FÁZE 02', time: '2–4 týdny', title: 'Pilotní nasazení na reálných datech', desc: 'Nasazení parseru poptávek nebo AI asistenta na reálné zakázky — technolog dostane funkční nástroj přímo do svého workflow.', pill: 'Funkční PoC' },
-        { phase: 'FÁZE 03', time: 'Dle rozsahu', title: 'Napojení na ERP a zaškolení týmu', desc: 'Plná integrace s vaším stávajícím ERP/MES systémem, předání dokumentace a zaškolení technologů i nákupčích.', pill: 'Plná podpora' }
+        { phase: 'FÁZE 01', time: '2–6 týdnů (dle velikosti)', title: 'Audit toku poptávek, výkresů a ERP', desc: 'Ne obecný report o „digitalizaci". Zmapujeme, kde v přípravě výroby reálně mizí čas — v ručním přepisu poptávek, dohledávání norem nebo v chybách v kusovnících.', pill: 'Bez závazku' },
+        { phase: 'FÁZE 02', time: '2–4 týdny', title: 'Pilotní nasazení na reálných datech', desc: 'Ne demo na schůzce. Nasazení parseru poptávek nebo AI asistenta na reálné zakázky — technolog dostane funkční nástroj přímo do svého workflow.', pill: 'Funkční PoC' },
+        { phase: 'FÁZE 03', time: 'Dle rozsahu', title: 'Napojení na ERP a zaškolení týmu', desc: 'Ne jednorázová dodávka. Plná integrace s vaším stávajícím ERP/MES systémem, předání dokumentace a zaškolení technologů i nákupčích.', pill: 'Plná podpora' }
       ],
       deliverables: [
         { title: 'Analýzu zpracování poptávek a výkresů', desc: 'Zmapované, kde dnes vznikají prostoje a chyby při ručním přepisu.' },
@@ -6727,9 +6727,9 @@ class Component extends DCLogic {
         { tag: 'Documentation & RAG', title: 'Private AI Assistant over Technical Docs', desc: 'Private on-premise RAG over ISO/DIN standards, technical sheets, and machine maintenance history. 100% private to safeguard your manufacturing IP.', items: ['Instant semantic search across drawings & standards', 'Full revision & maintenance log tracking', '100% on-premise security (no data leaks)'] }
       ],
       process: [
-        { phase: 'PHASE 01', time: '1–2 weeks', title: 'Audit of RFQ, drawings and ERP flow', desc: 'We map where your engineers lose time — manual data entry, searching standards, or BOM errors.', pill: 'No commitment' },
-        { phase: 'PHASE 02', time: '2–4 weeks', title: 'Live pilot on your actual files', desc: 'Deploying the RFQ parser or documentation assistant on live orders — your engineers get a working tool on day one.', pill: 'Working PoC' },
-        { phase: 'PHASE 03', time: 'Scope-dependent', title: 'Full ERP integration & training', desc: 'Connecting the pipeline to your live ERP/MES, handing over complete documentation, and training your team.', pill: 'Full handover' }
+        { phase: 'PHASE 01', time: '2–6 weeks (depending on size)', title: 'Audit of RFQ, drawings and ERP flow', desc: "Not a generic 'digitalization' report. We map where your engineers actually lose time — manual data entry, searching standards, or BOM errors.", pill: 'No commitment' },
+        { phase: 'PHASE 02', time: '2–4 weeks', title: 'Live pilot on your actual files', desc: 'Not a meeting-room demo. The RFQ parser or documentation assistant deployed on live orders — your engineers get a working tool on day one.', pill: 'Working PoC' },
+        { phase: 'PHASE 03', time: 'Scope-dependent', title: 'Full ERP integration & training', desc: 'Not a one-off delivery. Connecting the pipeline to your live ERP/MES, handing over complete documentation, and training your team.', pill: 'Full handover' }
       ],
       deliverables: [
         { title: "An analysis of your RFQ and drawing intake", desc: "Mapping where delays and errors happen in today's manual data entry." },
@@ -6937,9 +6937,9 @@ class Component extends DCLogic {
         { tag: 'Katalog a Data', title: 'Inteligentní správa katalogu a feedů', desc: 'Automatické obohacování produktových dat z dodavatelských PDF/XML feedů, generování unikátních SEO popisků, překlady do cizích jazyků a kategorizace zboží.', items: ['Automatické párování a čištění dodavatelských feedů', 'Generování konverzních popisků a parametrů', 'Lokalizace do 10+ jazyků pro zahraniční expanzi'] }
       ],
       process: [
-        { phase: 'FÁZE 01', time: '1–2 týdny', title: 'Audit procesů a integrací e-shopu', desc: 'Zmapujeme toky objednávek, slabá místa v zákaznické podpoře a manuální rutiny ve skladu i administrativě.', pill: 'Bez závazku' },
-        { phase: 'FÁZE 02', time: '2–4 týdny', title: 'Pilotní AI agent nebo automatizace', desc: 'Nasazení podpůrného agenta nebo vratkového toku na reálném provozu — se stoprocentním měřením úspěšnosti a úspory času.', pill: 'Funkční pilot' },
-        { phase: 'FÁZE 03', time: 'Dle rozsahu', title: 'Plná integrace a škálování', desc: 'Propojení se všemi prodejními kanály, dopravci a skladovým ERP, kompletní dokumentace a předání vašemu týmu.', pill: 'Plná podpora' }
+        { phase: 'FÁZE 01', time: '2–6 týdnů (dle velikosti)', title: 'Audit procesů a integrací e-shopu', desc: 'Ne obecný report o „digitalizaci". Zmapujeme toky objednávek, slabá místa v zákaznické podpoře a manuální rutiny ve skladu i administrativě.', pill: 'Bez závazku' },
+        { phase: 'FÁZE 02', time: '2–4 týdny', title: 'Pilotní AI agent nebo automatizace', desc: 'Ne demo na schůzce. Nasazení podpůrného agenta nebo vratkového toku na reálném provozu, s měřením úspěšnosti a úspory času přímo na vašich datech.', pill: 'Funkční pilot' },
+        { phase: 'FÁZE 03', time: 'Dle rozsahu', title: 'Plná integrace a škálování', desc: 'Ne jednorázová dodávka. Propojení se všemi prodejními kanály, dopravci a skladovým ERP, kompletní dokumentace a předání vašemu týmu.', pill: 'Plná podpora' }
       ],
       deliverables: [
         { title: 'Analýzu objednávkového a podpůrného toku', desc: 'Zmapované, kde vznikají zpoždění mezi e-shopem, skladem a podporou.' },
@@ -7144,9 +7144,9 @@ class Component extends DCLogic {
         { tag: 'Catalog & Data', title: 'AI Product Catalog & Feed Engine', desc: 'Automated enrichment of product catalog from supplier PDF/XML feeds, generating conversion-focused SEO copy, multilingual localization, and automated taxonomy categorization.', items: ['Supplier feed ingestion and deduplication', 'High-converting SEO product copy & specs', 'Seamless 10+ language localization for expansion'] }
       ],
       process: [
-        { phase: 'PHASE 01', time: '1–2 weeks', title: 'E-commerce & logistics process audit', desc: 'We map order flows, customer service bottlenecks, and manual routines across your warehouse and backoffice.', pill: 'No commitment' },
-        { phase: 'PHASE 02', time: '2–4 weeks', title: 'Live pilot deployment', desc: 'Deploying the AI support agent or returns pipeline on live traffic — with measurable accuracy and hours saved from day one.', pill: 'Working pilot' },
-        { phase: 'PHASE 03', time: 'Scope-dependent', title: 'Full rollout & integrations', desc: 'Deep integration across all sales channels, ERP, and carriers, with comprehensive documentation and team onboarding.', pill: 'Full handover' }
+        { phase: 'PHASE 01', time: '2–6 weeks (depending on size)', title: 'E-commerce & logistics process audit', desc: "Not a generic 'digitalization' report. We map order flows, customer service bottlenecks, and manual routines across your warehouse and backoffice.", pill: 'No commitment' },
+        { phase: 'PHASE 02', time: '2–4 weeks', title: 'Live pilot deployment', desc: 'Not a meeting-room demo. The AI support agent or returns pipeline deployed on live traffic, with accuracy and hours saved measured on your own data.', pill: 'Working pilot' },
+        { phase: 'PHASE 03', time: 'Scope-dependent', title: 'Full rollout & integrations', desc: 'Not a one-off delivery. Deep integration across all sales channels, ERP, and carriers, with comprehensive documentation and team onboarding.', pill: 'Full handover' }
       ],
       deliverables: [
         { title: 'An analysis of your order and support flow', desc: 'Mapping where delays happen between your store, warehouse, and support.' },
@@ -7190,9 +7190,9 @@ class Component extends DCLogic {
         { tag: 'Lokální nasazení', title: 'Bezpečné nasazení lokálních LLM', desc: 'Modely jako Llama 3 nasazené na vaší vlastní infrastruktuře nebo v izolovaném cloudu, když citlivost dat neumožňuje veřejné API.', items: ['Nasazení on-premise nebo v soukromém cloudu', 'Žádná data neopouští vaši infrastrukturu', 'Výkon laděný na vaše konkrétní úlohy'] }
       ],
       process: [
-        { phase: 'FÁZE 01', time: '2–6 týdnů (dle velikosti)', title: 'Audit dat a procesů vhodných pro AI', desc: 'Zmapujeme, kde máte strukturovaná data a opakující se rozhodnutí, na kterých se AI agent reálně vyplatí nasadit.', pill: 'Bez závazku' },
-        { phase: 'FÁZE 02', time: '2–6 týdnů', title: 'Pilotní nasazení jednoho agenta naostro', desc: 'Jeden RAG agent nebo automatizace nasazená na reálný provoz — ne demo na schůzce, ale nástroj, který tým použije hned v pondělí.', pill: 'Funkční pilot' },
-        { phase: 'FÁZE 03', time: 'Podle rozsahu', title: 'Škálování a předání týmu', desc: 'Rozšíření na další procesy, dokumentace a předání tak, aby to firma dál provozovala i bez nás.', pill: 'Dokumentace v ceně' }
+        { phase: 'FÁZE 01', time: '2–6 týdnů (dle velikosti)', title: 'Audit dat a procesů vhodných pro AI', desc: 'Ne obecný report o „digitalizaci". Zmapujeme, kde máte strukturovaná data a opakující se rozhodnutí, na kterých se AI agent reálně vyplatí nasadit.', pill: 'Bez závazku' },
+        { phase: 'FÁZE 02', time: '2–6 týdnů', title: 'Pilotní nasazení jednoho agenta naostro', desc: 'Ne demo na schůzce. Jeden RAG agent nebo automatizace nasazená na reálný provoz — nástroj, který tým použije hned v pondělí.', pill: 'Funkční pilot' },
+        { phase: 'FÁZE 03', time: 'Podle rozsahu', title: 'Škálování a předání týmu', desc: 'Ne konec spolupráce. Rozšíření na další procesy, dokumentace a předání tak, aby to firma dál provozovala i bez nás.', pill: 'Dokumentace v ceně' }
       ],
       deliverables: [
         { title: 'Analýzu dat a procesů vhodných pro AI', desc: 'Zmapované, kde máte strukturovaná data a opakující se rozhodnutí.' },
@@ -7219,9 +7219,9 @@ class Component extends DCLogic {
         { tag: 'Local deployment', title: 'Secure deployment of local LLMs', desc: "Models like Llama 3 deployed on your own infrastructure or an isolated cloud, when data sensitivity rules out public APIs.", items: ['On-premise or private cloud deployment', 'No data ever leaves your infrastructure', 'Performance tuned to your specific tasks'] }
       ],
       process: [
-        { phase: 'PHASE 01', time: '2–6 weeks (depending on size)', title: 'Audit of data and AI-suitable processes', desc: 'We map where you have structured data and repeatable decisions where an AI agent is actually worth deploying.', pill: 'No commitment' },
-        { phase: 'PHASE 02', time: '2–6 weeks', title: 'One agent, deployed for real', desc: 'One RAG agent or automation deployed on real operations — not a demo, a tool the team actually uses on Monday.', pill: 'Working pilot' },
-        { phase: 'PHASE 03', time: 'Scope-dependent', title: 'Scaling and handover', desc: 'Extending to further processes, documentation, and handover so your team can run it without us.', pill: 'Docs included' }
+        { phase: 'PHASE 01', time: '2–6 weeks (depending on size)', title: 'Audit of data and AI-suitable processes', desc: "Not a generic 'digitalization' report. We map where you have structured data and repeatable decisions where an AI agent is actually worth deploying.", pill: 'No commitment' },
+        { phase: 'PHASE 02', time: '2–6 weeks', title: 'One agent, deployed for real', desc: 'Not a meeting-room demo. One RAG agent or automation deployed on real operations — a tool the team actually uses on Monday.', pill: 'Working pilot' },
+        { phase: 'PHASE 03', time: 'Scope-dependent', title: 'Scaling and handover', desc: 'Not the end of the relationship. Extending to further processes, documentation, and handover so your team can run it without us.', pill: 'Docs included' }
       ],
       deliverables: [
         { title: 'An analysis of your data and AI-suitable processes', desc: 'Mapping where you have structured data and repeatable decisions.' },
@@ -7310,8 +7310,8 @@ class Component extends DCLogic {
         { tag: 'Infrastruktura', title: 'Cloudová infrastruktura škálovatelná podle zátěže', desc: 'Infrastruktura, která roste s provozem, ne infrastruktura navržená na maximální zátěž, kterou platíte celý rok.', items: ['Auto-scaling podle reálné zátěže', 'Zero-trust přístupová architektura', 'Průběžný monitoring a alerting'] }
       ],
       process: [
-        { phase: 'FÁZE 01', time: '2–3 týdny', title: 'Audit stávajícího stacku a rizik', desc: 'Zmapujeme technický dluh, bezpečnostní rizika a místa, kde systém nejvíc bolí — s konkrétní prioritizací, ne obecným reportem.', pill: 'Bez závazku' },
-        { phase: 'FÁZE 02', time: '4–8 týdnů', title: 'Postupný refaktoring nebo integrace', desc: 'Řešíme nejvyšší riziko první, s testy a monitoringem před i po každé změně — provoz neběží naslepo.', pill: 'Měřitelný pokrok' },
+        { phase: 'FÁZE 01', time: '2–6 týdnů (dle velikosti)', title: 'Audit stávajícího stacku a rizik', desc: 'Ne obecný report o „digitalizaci". Zmapujeme technický dluh, bezpečnostní rizika a místa, kde systém nejvíc bolí — s konkrétní prioritizací.', pill: 'Bez závazku' },
+        { phase: 'FÁZE 02', time: '4–8 týdnů', title: 'Postupný refaktoring nebo integrace', desc: 'Ne provoz naslepo. Řešíme nejvyšší riziko první, s testy a monitoringem před i po každé změně.', pill: 'Měřitelný pokrok' },
         { phase: 'FÁZE 03', time: 'Průběžně', title: 'Zůstáváme, dokud to neběží samo', desc: 'Na rozdíl od jednorázové zakázky zůstáváme u provozu, dokud spolehlivě neběží bez nás — a pak předáváme dokumentaci a znalosti.', pill: 'Dokumentace v ceně' }
       ],
       deliverables: [
@@ -7339,8 +7339,8 @@ class Component extends DCLogic {
         { tag: 'Infrastructure', title: 'Cloud infrastructure that scales with load', desc: "Infrastructure that grows with your operations, not infrastructure sized for peak load you pay for year-round.", items: ['Auto-scaling based on real load', 'Zero-trust access architecture', 'Continuous monitoring and alerting'] }
       ],
       process: [
-        { phase: 'PHASE 01', time: '2–3 weeks', title: 'Audit of the current stack and risk', desc: 'We map technical debt, security risk, and where the system actually hurts — with concrete prioritization, not a generic report.', pill: 'No commitment' },
-        { phase: 'PHASE 02', time: '4–8 weeks', title: 'Incremental refactoring or integration', desc: "We tackle the highest risk first, with tests and monitoring before and after each change — operations never run blind.", pill: 'Measurable progress' },
+        { phase: 'PHASE 01', time: '2–6 weeks (depending on size)', title: 'Audit of the current stack and risk', desc: "Not a generic 'digitalization' report. We map technical debt, security risk, and where the system actually hurts — with concrete prioritization.", pill: 'No commitment' },
+        { phase: 'PHASE 02', time: '4–8 weeks', title: 'Incremental refactoring or integration', desc: "Not operations running blind. We tackle the highest risk first, with tests and monitoring before and after each change.", pill: 'Measurable progress' },
         { phase: 'PHASE 03', time: 'Ongoing', title: 'We stay until it runs on its own', desc: 'Unlike a one-off engagement, we stay with operations until they run reliably without us — then hand over documentation and knowledge.', pill: 'Docs included' }
       ],
       deliverables: [
@@ -7670,6 +7670,12 @@ class Component extends DCLogic {
     const auditSubmitBtnStyle = `width:100%;padding:14px 24px;background:${accent};color:#000;border:none;border-radius:6px;font-weight:700;font-size:14px;cursor:pointer;opacity:${(!auditSubmitDisabled) ? 1 : 0.4};font-family:'Geist',sans-serif;transition:opacity .2s`;
     const auditSubmitBtnText = isAuditSubmitting ? (isCs ? 'Odesílám…' : 'Submitting…') : (isCs ? 'Pokračovat k výběru termínu na Calendly ➔' : 'Proceed to Calendly booking ➔');
     const auditModalSuccessTitle = (auditConfig.successTitle || 'Podklady pro {name} jsou připraveny').replace('{name}', currentBizName || (isCs ? 'vaši firmu' : 'your business'));
+    const auditEmailLabel = isCs ? 'Váš e-mail (pro pozvánku) *' : 'Your email (for the invite) *';
+    const auditEmailPlaceholder = isCs ? 'jan@firma.cz' : 'jan@company.com';
+    const auditNameLabel = isCs ? 'Vaše jméno' : 'Your name';
+    const auditNamePlaceholder = isCs ? 'Jan Novák' : 'John Doe';
+    const auditPhoneLabel = isCs ? 'Telefonní číslo (volitelné)' : 'Phone number (optional)';
+    const auditPhonePlaceholder = isCs ? '+420 777 000 000' : '+1 555 000 0000';
     const auditCalendlyEmbedUrl = `${CALENDLY_URL}?name=${encodeURIComponent(s.auditName || currentBizName)}&email=${encodeURIComponent(s.auditEmail || '')}&a1=${encodeURIComponent(currentBizName + ' (' + currentPlatform + ' / ' + activeAuditSector + ')')}&utm_campaign=${activeAuditSector}_audit&hide_gdpr_banner=1`;
 
     const oboryCards = [
@@ -7870,6 +7876,7 @@ class Component extends DCLogic {
       auditEntityPlaceholder: auditConfig.entityPlaceholder,
       auditPlatformLabel: auditConfig.platformLabel,
       auditPlatformChips,
+      auditEmailLabel, auditEmailPlaceholder, auditNameLabel, auditNamePlaceholder, auditPhoneLabel, auditPhonePlaceholder,
       auditBizName: currentBizName,
       auditEmail: s.auditEmail || s.ecomEmail,
       auditName: s.auditName || s.ecomName,
