@@ -1354,6 +1354,12 @@
                   <input type="text" placeholder="Kdo (např. CEO, Petr)" value="{{ newPriorityOwner }}" onChange="{{ setNewPriorityOwner }}" style="{{ inputStyle }};flex:1">
                   <button onClick="{{ addCeoPriority }}" style="background:#34d399;color:#000;border:none;border-radius:4px;padding:0 14px;font-weight:700;font-size:12px;cursor:pointer">Přidat</button>
                 </div>
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+                  <span style="font-size:10.5px;color:#71717a;font-family:'JetBrains Mono',monospace">👁 Viditelné pro (prázdné = pro všechny):</span>
+                  <sc-for list="{{ priorityVisibleRoleChips }}" as="chip" hint-placeholder-count="5">
+                    <button onClick="{{ chip.onClick }}" style="padding:3px 9px;border-radius:10px;font-size:10.5px;font-family:'JetBrains Mono',monospace;cursor:pointer;background:{{ chip.active ? 'rgba(52,211,153,.15)' : 'transparent' }};border:1px solid {{ chip.active ? 'rgba(52,211,153,.4)' : 'rgba(255,255,255,.14)' }};color:{{ chip.active ? '#34d399' : '#71717a' }}">{{ chip.label }}</button>
+                  </sc-for>
+                </div>
 
                 <div style="display:flex;flex-direction:column;gap:8px;margin-top:6px">
                   <sc-for list="{{ ceoPrioritiesList }}" as="prio" hint-placeholder-count="3">
@@ -1380,17 +1386,31 @@
                   <input type="text" placeholder="Popis problému..." value="{{ newBlockerText }}" onChange="{{ setNewBlockerText }}" style="{{ inputStyle }};flex:2">
                   <button onClick="{{ addCeoBlocker }}" style="background:#ef4444;color:#fff;border:none;border-radius:4px;padding:0 14px;font-weight:700;font-size:12px;cursor:pointer">Eskalovat</button>
                 </div>
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+                  <span style="font-size:10.5px;color:#71717a;font-family:'JetBrains Mono',monospace">👁 Viditelné pro (prázdné = pro všechny):</span>
+                  <sc-for list="{{ blockerVisibleRoleChips }}" as="chip" hint-placeholder-count="5">
+                    <button onClick="{{ chip.onClick }}" style="padding:3px 9px;border-radius:10px;font-size:10.5px;font-family:'JetBrains Mono',monospace;cursor:pointer;background:{{ chip.active ? 'rgba(239,68,68,.15)' : 'transparent' }};border:1px solid {{ chip.active ? 'rgba(239,68,68,.4)' : 'rgba(255,255,255,.14)' }};color:{{ chip.active ? '#ef4444' : '#71717a' }}">{{ chip.label }}</button>
+                  </sc-for>
+                </div>
 
                 <div style="display:flex;flex-direction:column;gap:8px;margin-top:6px">
                   <sc-for list="{{ ceoBlockersList }}" as="blk" hint-placeholder-count="2">
-                    <div style="display:flex;align-items:center;justify-content:space-between;background:rgba(239,68,68,.05);border:1px solid rgba(239,68,68,.2);padding:10px 14px;border-radius:6px">
-                      <div>
-                        <div style="font-size:13px;font-weight:700;color:#fafafa">{{ blk.project }}: <span style="font-weight:400;color:#fca5a5">{{ blk.issue }}</span></div>
-                        <sc-if value="{{ blk.hasMeta }}" hint-placeholder-val="{{ false }}">
-                        <div style="font-size:11px;color:#a1a1aa;font-family:'JetBrains Mono',monospace;margin-top:2px">{{ blk.metaLine }}</div>
-                        </sc-if>
+                    <div style="display:flex;flex-direction:column;gap:8px;background:{{ blk.isResolved ? 'rgba(255,255,255,.03)' : 'rgba(239,68,68,.05)' }};border:1px solid {{ blk.isResolved ? 'rgba(255,255,255,.06)' : 'rgba(239,68,68,.2)' }};padding:10px 14px;border-radius:6px">
+                      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+                        <div style="display:flex;align-items:center;gap:10px">
+                          <button onClick="{{ blk.onToggleResolved }}" style="background:transparent;border:none;cursor:pointer;font-size:16px">{{ blk.isResolved ? '✅' : '⬜' }}</button>
+                          <div>
+                            <div style="font-size:13px;font-weight:700;color:{{ blk.isResolved ? '#71717a' : '#fafafa' }};text-decoration:{{ blk.isResolved ? 'line-through' : 'none' }}">{{ blk.project }}: <span style="font-weight:400;color:{{ blk.isResolved ? '#71717a' : '#fca5a5' }}">{{ blk.issue }}</span></div>
+                            <sc-if value="{{ blk.hasMeta }}" hint-placeholder-val="{{ false }}">
+                            <div style="font-size:11px;color:#a1a1aa;font-family:'JetBrains Mono',monospace;margin-top:2px">{{ blk.metaLine }}</div>
+                            </sc-if>
+                          </div>
+                        </div>
+                        <button onClick="{{ blk.onRemove }}" style="background:transparent;border:none;color:#71717a;cursor:pointer;font-size:12px">✕</button>
                       </div>
-                      <button onClick="{{ blk.onRemove }}" style="background:transparent;border:1px solid rgba(255,255,255,.15);border-radius:4px;color:#34d399;cursor:pointer;padding:4px 8px;font-size:11px;font-family:'JetBrains Mono',monospace">Vyřešeno</button>
+                      <sc-if value="{{ blk.isResolved }}" hint-placeholder-val="{{ false }}">
+                      <input type="text" placeholder="Poznámka k vyřešení (volitelné)..." value="{{ blk.resolvedNote }}" onChange="{{ blk.onNoteChange }}" style="{{ inputStyle }};font-size:12px;padding:8px 10px">
+                      </sc-if>
                     </div>
                   </sc-for>
                 </div>
@@ -2899,6 +2919,10 @@ const LEAD_KANBAN_STATUSES = [
   { key: 'resolved', label: '🏁 Vyřešeno' },
   { key: 'not_interested', label: '❌ Nezájem' }
 ];
+// Roles that can see the CEO Desk tab in the first place (see isStaffRole) -- 'sales' is excluded
+// on purpose since that role never reaches this UI at all.
+const CEO_DESK_ROLES = ['super_admin', 'admin', 'developer', 'editor', 'viewer'];
+const CEO_DESK_ROLE_LABELS = { super_admin: 'Super Admin', admin: 'Admin', developer: 'Programátor', editor: 'Editor', viewer: 'Viewer' };
 const BOOKING_SERVICE_LABELS = {
   hospitality: 'Hotelnictví a gastro', realestate: 'Developeři & Reality',
   construction: 'Stavebnictví', manufacturing: 'Výroba & Průmysl',
@@ -3098,15 +3122,15 @@ class Component extends DCLogic {
     isConvertingPricing: false,
 
     ceoPriorities: JSON.parse(localStorage.getItem('aerisq_ceo_priorities') || JSON.stringify([
-      { id: 'prio-1', title: 'Uzavřít kontrakt s novým hotelovým řetězcem (MRR 65k)', completed: false, owner: 'Petr', deadline: '' },
-      { id: 'prio-2', title: 'Spustit v2.4 ArchLight insolations pro Penta Real Estate', completed: true, owner: 'Tech Tým', deadline: '' },
-      { id: 'prio-3', title: 'Finalizovat hiring senior AI architekta', completed: false, owner: 'CEO', deadline: '' }
+      { id: 'prio-1', title: 'Uzavřít kontrakt s novým hotelovým řetězcem (MRR 65k)', completed: false, owner: 'Petr', deadline: '', visibleTo: [] },
+      { id: 'prio-2', title: 'Spustit v2.4 ArchLight insolations pro Penta Real Estate', completed: true, owner: 'Tech Tým', deadline: '', visibleTo: [] },
+      { id: 'prio-3', title: 'Finalizovat hiring senior AI architekta', completed: false, owner: 'CEO', deadline: '', visibleTo: [] }
     ])),
-    newPriorityText: '', newPriorityOwner: 'CEO',
+    newPriorityText: '', newPriorityOwner: 'CEO', newPriorityVisibleTo: [],
     ceoBlockers: JSON.parse(localStorage.getItem('aerisq_ceo_blockers') || JSON.stringify([
-      { id: 'block-1', project: 'Klient B', issue: 'Čeká se na dodání datových schémat', owner: '', impact: '' }
+      { id: 'block-1', project: 'Klient B', issue: 'Čeká se na dodání datových schémat', owner: '', impact: '', resolved: false, resolvedNote: '', visibleTo: [] }
     ])),
-    newBlockerProject: '', newBlockerText: ''
+    newBlockerProject: '', newBlockerText: '', newBlockerVisibleTo: []
   };
 
   componentDidMount() {
@@ -3505,13 +3529,17 @@ Tým AerisQ`;
       runwaySimMarketingKczk: s.runwaySimMarketingKczk,
       cashflowCustomIncomes: s.cashflowCustomIncomes,
       cashflowCustomExpenses: s.cashflowCustomExpenses,
-      hiringPositions: s.hiringPositions
+      hiringPositions: s.hiringPositions,
+      ceoPriorities: s.ceoPriorities,
+      ceoBlockers: s.ceoBlockers
     };
     try {
       localStorage.setItem('aerisq_runway_cash', String(s.runwayCashBalance));
       localStorage.setItem('aerisq_cf_incomes', JSON.stringify(s.cashflowCustomIncomes));
       localStorage.setItem('aerisq_cf_expenses', JSON.stringify(s.cashflowCustomExpenses));
       localStorage.setItem('aerisq_hiring_positions', JSON.stringify(s.hiringPositions));
+      localStorage.setItem('aerisq_ceo_priorities', JSON.stringify(s.ceoPriorities));
+      localStorage.setItem('aerisq_ceo_blockers', JSON.stringify(s.ceoBlockers));
     } catch (e) {}
 
     const currentSettings = s.cmsSettingsRaw || {};
@@ -3776,13 +3804,18 @@ Tým AerisQ`;
 
   setNewPriorityText = (e) => this.setState({ newPriorityText: e.target.value });
   setNewPriorityOwner = (e) => this.setState({ newPriorityOwner: e.target.value });
+  togglePriorityVisibleRole = (role) => {
+    const current = this.state.newPriorityVisibleTo || [];
+    const updated = current.includes(role) ? current.filter(r => r !== role) : [...current, role];
+    this.setState({ newPriorityVisibleTo: updated });
+  };
   addCeoPriority = () => {
     const s = this.state;
     if (!s.newPriorityText) return;
-    const item = { id: 'prio-' + Date.now(), title: s.newPriorityText.trim(), owner: s.newPriorityOwner || 'CEO', completed: false, deadline: '' };
+    const item = { id: 'prio-' + Date.now(), title: s.newPriorityText.trim(), owner: s.newPriorityOwner || 'CEO', completed: false, deadline: '', visibleTo: s.newPriorityVisibleTo || [] };
     const updated = [...s.ceoPriorities, item];
     localStorage.setItem('aerisq_ceo_priorities', JSON.stringify(updated));
-    this.setState({ ceoPriorities: updated, newPriorityText: '' });
+    this.setState({ ceoPriorities: updated, newPriorityText: '', newPriorityVisibleTo: [] });
   };
   toggleCeoPriority = (id) => {
     const updated = this.state.ceoPriorities.map(p => p.id === id ? { ...p, completed: !p.completed } : p);
@@ -3797,13 +3830,28 @@ Tým AerisQ`;
 
   setNewBlockerProject = (e) => this.setState({ newBlockerProject: e.target.value });
   setNewBlockerText = (e) => this.setState({ newBlockerText: e.target.value });
+  toggleBlockerVisibleRole = (role) => {
+    const current = this.state.newBlockerVisibleTo || [];
+    const updated = current.includes(role) ? current.filter(r => r !== role) : [...current, role];
+    this.setState({ newBlockerVisibleTo: updated });
+  };
   addCeoBlocker = () => {
     const s = this.state;
     if (!s.newBlockerText) return;
-    const item = { id: 'block-' + Date.now(), project: s.newBlockerProject.trim(), issue: s.newBlockerText.trim(), owner: '', impact: '' };
+    const item = { id: 'block-' + Date.now(), project: s.newBlockerProject.trim(), issue: s.newBlockerText.trim(), owner: '', impact: '', resolved: false, resolvedNote: '', visibleTo: s.newBlockerVisibleTo || [] };
     const updated = [...s.ceoBlockers, item];
     localStorage.setItem('aerisq_ceo_blockers', JSON.stringify(updated));
-    this.setState({ ceoBlockers: updated, newBlockerProject: '', newBlockerText: '' });
+    this.setState({ ceoBlockers: updated, newBlockerProject: '', newBlockerText: '', newBlockerVisibleTo: [] });
+  };
+  toggleCeoBlockerResolved = (id) => {
+    const updated = this.state.ceoBlockers.map(b => b.id === id ? { ...b, resolved: !b.resolved } : b);
+    localStorage.setItem('aerisq_ceo_blockers', JSON.stringify(updated));
+    this.setState({ ceoBlockers: updated });
+  };
+  setCeoBlockerNote = (id, e) => {
+    const updated = this.state.ceoBlockers.map(b => b.id === id ? { ...b, resolvedNote: e.target.value } : b);
+    localStorage.setItem('aerisq_ceo_blockers', JSON.stringify(updated));
+    this.setState({ ceoBlockers: updated });
   };
   removeCeoBlocker = (id) => {
     const updated = this.state.ceoBlockers.filter(b => b.id !== id);
@@ -4312,6 +4360,8 @@ Tým AerisQ`;
       cashflowCustomIncomes: Array.isArray(ceo.cashflowCustomIncomes) && ceo.cashflowCustomIncomes.length > 0 ? ceo.cashflowCustomIncomes : (JSON.parse(localStorage.getItem('aerisq_cf_incomes') || '[]')),
       cashflowCustomExpenses: Array.isArray(ceo.cashflowCustomExpenses) && ceo.cashflowCustomExpenses.length > 0 ? ceo.cashflowCustomExpenses : (JSON.parse(localStorage.getItem('aerisq_cf_expenses') || '[]')),
       hiringPositions: Array.isArray(ceo.hiringPositions) && ceo.hiringPositions.length > 0 ? ceo.hiringPositions : (JSON.parse(localStorage.getItem('aerisq_hiring_positions') || '[]')),
+      ceoPriorities: Array.isArray(ceo.ceoPriorities) && ceo.ceoPriorities.length > 0 ? ceo.ceoPriorities : (JSON.parse(localStorage.getItem('aerisq_ceo_priorities') || '[]')),
+      ceoBlockers: Array.isArray(ceo.ceoBlockers) && ceo.ceoBlockers.length > 0 ? ceo.ceoBlockers : (JSON.parse(localStorage.getItem('aerisq_ceo_blockers') || '[]')),
       cmsSettingsRaw: cmsData,
       heroTitleEn: cmsData.heroTitleEn || this.state.heroTitleEn,
       heroSubEn: cmsData.heroSubEn || this.state.heroSubEn,
@@ -6412,23 +6462,44 @@ Vygenerováno z AerisQ Enterprise OS · https://www.aerisq.tech/admin`;
     this._lastProjectPriceTarget = projectPriceTarget;
 
     // 6. Weekly CEO Dashboard computations
-    const ceoPrioritiesList = (s.ceoPriorities || []).map(p => ({
+    // A blank/missing visibleTo means "visible to everyone who reaches this tab" (backwards
+    // compatible with items added before this field existed) -- otherwise only staff whose role is
+    // in the list can see the item at all. This is UI-level filtering, not an RLS boundary: anyone
+    // with staff access to site_settings can still read the raw row, same trust model as the rest
+    // of this CEO Tools tab (visible to every non-sales role already).
+    const canSeeCeoItem = (item) => !Array.isArray(item.visibleTo) || item.visibleTo.length === 0 || item.visibleTo.includes(s.myRole);
+    const ceoPrioritiesList = (s.ceoPriorities || []).filter(canSeeCeoItem).map(p => ({
       ...p,
       isDone: !!p.completed,
       metaLine: 'Odpovídá: ' + (p.owner || 'CEO') + (p.deadline ? ' · Termín: ' + p.deadline : ''),
       onToggle: () => this.toggleCeoPriority(p.id),
       onRemove: () => this.removeCeoPriority(p.id)
     }));
-    const ceoBlockersList = (s.ceoBlockers || []).map(b => ({
+    const ceoBlockersList = (s.ceoBlockers || []).filter(canSeeCeoItem).map(b => ({
       ...b,
+      isResolved: !!b.resolved,
       hasMeta: !!(b.owner || b.impact),
       metaLine: [b.owner ? 'Řeší: ' + b.owner : '', b.impact ? 'Dopad: ' + b.impact : ''].filter(Boolean).join(' · '),
+      onToggleResolved: () => this.toggleCeoBlockerResolved(b.id),
+      onNoteChange: (e) => this.setCeoBlockerNote(b.id, e),
       onRemove: () => this.removeCeoBlocker(b.id)
     }));
     const completedPrioritiesCount = ceoPrioritiesList.filter(p => p.isDone).length;
     const totalPrioritiesCount = ceoPrioritiesList.length;
+    const priorityVisibleRoleChips = CEO_DESK_ROLES.map(role => ({
+      role, label: CEO_DESK_ROLE_LABELS[role],
+      active: (s.newPriorityVisibleTo || []).includes(role),
+      onClick: () => this.togglePriorityVisibleRole(role)
+    }));
+    const blockerVisibleRoleChips = CEO_DESK_ROLES.map(role => ({
+      role, label: CEO_DESK_ROLE_LABELS[role],
+      active: (s.newBlockerVisibleTo || []).includes(role),
+      onClick: () => this.toggleBlockerVisibleRole(role)
+    }));
 
-    const weeklyCeoReportText = `📋 AERISQ WEEKLY CEO EXECUTIVE SUMMARY\nTýden končící: ${new Date().toLocaleDateString('cs-CZ')}\n\n1. Finanční puls:\n- MRR: ${totalCashInflowMonthly.toLocaleString('cs-CZ')} Kč\n- Runway: ${runwayMonthsText}\n- Aktivních klientů: ${activeClientsList.length}\n\n2. Klíčové priority týdne (${completedPrioritiesCount}/${totalPrioritiesCount} splněno):\n${ceoPrioritiesList.map(p => `${p.isDone ? '✅' : '⏳'} [${p.owner || 'CEO'}] ${p.title} (do ${p.deadline || 'tento týden'})`).join('\n')}\n\n3. Blokátory & Rizika (${ceoBlockersList.length}):\n${ceoBlockersList.length > 0 ? ceoBlockersList.map(b => `⚠️ [${b.project}] ${b.issue} -> Řeší: ${b.owner} (Dopad: ${b.impact})`).join('\n') : '✅ Žádné kritické blokátory'}\n\nGenerováno automaticky z AERISQ HQ.`;
+    const activeCeoBlockers = ceoBlockersList.filter(b => !b.isResolved);
+    const resolvedCeoBlockers = ceoBlockersList.filter(b => b.isResolved);
+    const weeklyCeoReportText = `📋 AERISQ WEEKLY CEO EXECUTIVE SUMMARY\nTýden končící: ${new Date().toLocaleDateString('cs-CZ')}\n\n1. Finanční puls:\n- MRR: ${totalCashInflowMonthly.toLocaleString('cs-CZ')} Kč\n- Runway: ${runwayMonthsText}\n- Aktivních klientů: ${activeClientsList.length}\n\n2. Klíčové priority týdne (${completedPrioritiesCount}/${totalPrioritiesCount} splněno):\n${ceoPrioritiesList.map(p => `${p.isDone ? '✅' : '⏳'} [${p.owner || 'CEO'}] ${p.title} (do ${p.deadline || 'tento týden'})`).join('\n')}\n\n3. Aktivní blokátory & Rizika (${activeCeoBlockers.length}):\n${activeCeoBlockers.length > 0 ? activeCeoBlockers.map(b => `⚠️ [${b.project}] ${b.issue}${b.owner ? ' -> Řeší: ' + b.owner : ''}${b.impact ? ' (Dopad: ' + b.impact + ')' : ''}`).join('\n') : '✅ Žádné kritické blokátory'}${resolvedCeoBlockers.length > 0 ? `\n\nVyřešeno tento týden (${resolvedCeoBlockers.length}):\n${resolvedCeoBlockers.map(b => `✅ [${b.project}] ${b.issue}${b.resolvedNote ? ' -> ' + b.resolvedNote : ''}`).join('\n')}` : ''}\n\nGenerováno automaticky z AERISQ HQ.`;
 
     return {
       isLoggedOut: !s.session,
@@ -6634,6 +6705,7 @@ Vygenerováno z AerisQ Enterprise OS · https://www.aerisq.tech/admin`;
       newPriorityOwner: s.newPriorityOwner, setNewPriorityOwner: this.setNewPriorityOwner,
       newBlockerProject: s.newBlockerProject, setNewBlockerProject: this.setNewBlockerProject,
       newBlockerText: s.newBlockerText, setNewBlockerText: this.setNewBlockerText,
+      priorityVisibleRoleChips, blockerVisibleRoleChips,
       addCeoPriority: this.addCeoPriority,
       addCeoBlocker: this.addCeoBlocker,
       weeklyCeoReportText,
