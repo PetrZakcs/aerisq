@@ -1350,8 +1350,8 @@
                 <div style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:#34d399">🎯 Klíčové CEO priority týdne</div>
                 
                 <div style="display:flex;gap:8px">
-                  <input id="new-ceo-prio-title" type="text" placeholder="Zadejte prioritu týdne..." style="{{ inputStyle }};flex:2">
-                  <input id="new-ceo-prio-owner" type="text" placeholder="Kdo (např. CEO, Petr)" style="{{ inputStyle }};flex:1">
+                  <input type="text" placeholder="Zadejte prioritu týdne..." value="{{ newPriorityText }}" onChange="{{ setNewPriorityText }}" style="{{ inputStyle }};flex:2">
+                  <input type="text" placeholder="Kdo (např. CEO, Petr)" value="{{ newPriorityOwner }}" onChange="{{ setNewPriorityOwner }}" style="{{ inputStyle }};flex:1">
                   <button onClick="{{ addCeoPriority }}" style="background:#34d399;color:#000;border:none;border-radius:4px;padding:0 14px;font-weight:700;font-size:12px;cursor:pointer">Přidat</button>
                 </div>
 
@@ -1362,7 +1362,7 @@
                         <button onClick="{{ prio.onToggle }}" style="background:transparent;border:none;cursor:pointer;font-size:16px">{{ prio.isDone ? '✅' : '⬜' }}</button>
                         <div>
                           <div style="font-size:13px;color:{{ prio.isDone ? '#71717a' : '#fafafa' }};text-decoration:{{ prio.isDone ? 'line-through' : 'none' }}">{{ prio.title }}</div>
-                          <div style="font-size:11px;color:#71717a;font-family:'JetBrains Mono',monospace">Odpovídá: {{ prio.owner }} · Termín: {{ prio.deadline }}</div>
+                          <div style="font-size:11px;color:#71717a;font-family:'JetBrains Mono',monospace">{{ prio.metaLine }}</div>
                         </div>
                       </div>
                       <button onClick="{{ prio.onRemove }}" style="background:transparent;border:none;color:#71717a;cursor:pointer;font-size:12px">✕</button>
@@ -1376,8 +1376,8 @@
                 <div style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:#ef4444">🚨 Kritické blokátory a eskalace</div>
 
                 <div style="display:flex;gap:8px">
-                  <input id="new-ceo-blk-proj" type="text" placeholder="Projekt / Klient" style="{{ inputStyle }};flex:1">
-                  <input id="new-ceo-blk-issue" type="text" placeholder="Popis problému..." style="{{ inputStyle }};flex:2">
+                  <input type="text" placeholder="Projekt / Klient" value="{{ newBlockerProject }}" onChange="{{ setNewBlockerProject }}" style="{{ inputStyle }};flex:1">
+                  <input type="text" placeholder="Popis problému..." value="{{ newBlockerText }}" onChange="{{ setNewBlockerText }}" style="{{ inputStyle }};flex:2">
                   <button onClick="{{ addCeoBlocker }}" style="background:#ef4444;color:#fff;border:none;border-radius:4px;padding:0 14px;font-weight:700;font-size:12px;cursor:pointer">Eskalovat</button>
                 </div>
 
@@ -1386,7 +1386,9 @@
                     <div style="display:flex;align-items:center;justify-content:space-between;background:rgba(239,68,68,.05);border:1px solid rgba(239,68,68,.2);padding:10px 14px;border-radius:6px">
                       <div>
                         <div style="font-size:13px;font-weight:700;color:#fafafa">{{ blk.project }}: <span style="font-weight:400;color:#fca5a5">{{ blk.issue }}</span></div>
-                        <div style="font-size:11px;color:#a1a1aa;font-family:'JetBrains Mono',monospace;margin-top:2px">Řeší: {{ blk.owner }} · Dopad: {{ blk.impact }}</div>
+                        <sc-if value="{{ blk.hasMeta }}" hint-placeholder-val="{{ false }}">
+                        <div style="font-size:11px;color:#a1a1aa;font-family:'JetBrains Mono',monospace;margin-top:2px">{{ blk.metaLine }}</div>
+                        </sc-if>
                       </div>
                       <button onClick="{{ blk.onRemove }}" style="background:transparent;border:1px solid rgba(255,255,255,.15);border-radius:4px;color:#34d399;cursor:pointer;padding:4px 8px;font-size:11px;font-family:'JetBrains Mono',monospace">Vyřešeno</button>
                     </div>
@@ -3096,15 +3098,15 @@ class Component extends DCLogic {
     isConvertingPricing: false,
 
     ceoPriorities: JSON.parse(localStorage.getItem('aerisq_ceo_priorities') || JSON.stringify([
-      { id: 'prio-1', text: 'Uzavřít kontrakt s novým hotelovým řetězcem (MRR 65k)', done: false, owner: 'Petr' },
-      { id: 'prio-2', text: 'Spustit v2.4 ArchLight insolations pro Penta Real Estate', done: true, owner: 'Tech Tým' },
-      { id: 'prio-3', text: 'Finalizovat hiring senior AI architekta', done: false, owner: 'CEO' }
+      { id: 'prio-1', title: 'Uzavřít kontrakt s novým hotelovým řetězcem (MRR 65k)', completed: false, owner: 'Petr', deadline: '' },
+      { id: 'prio-2', title: 'Spustit v2.4 ArchLight insolations pro Penta Real Estate', completed: true, owner: 'Tech Tým', deadline: '' },
+      { id: 'prio-3', title: 'Finalizovat hiring senior AI architekta', completed: false, owner: 'CEO', deadline: '' }
     ])),
     newPriorityText: '', newPriorityOwner: 'CEO',
     ceoBlockers: JSON.parse(localStorage.getItem('aerisq_ceo_blockers') || JSON.stringify([
-      { id: 'block-1', text: 'Čeká se na dodání datových schémat od klienta B', severity: 'high' }
+      { id: 'block-1', project: 'Klient B', issue: 'Čeká se na dodání datových schémat', owner: '', impact: '' }
     ])),
-    newBlockerText: '', newBlockerSeverity: 'high'
+    newBlockerProject: '', newBlockerText: ''
   };
 
   componentDidMount() {
@@ -3777,13 +3779,13 @@ Tým AerisQ`;
   addCeoPriority = () => {
     const s = this.state;
     if (!s.newPriorityText) return;
-    const item = { id: 'prio-' + Date.now(), text: s.newPriorityText.trim(), done: false, owner: s.newPriorityOwner };
+    const item = { id: 'prio-' + Date.now(), title: s.newPriorityText.trim(), owner: s.newPriorityOwner || 'CEO', completed: false, deadline: '' };
     const updated = [...s.ceoPriorities, item];
     localStorage.setItem('aerisq_ceo_priorities', JSON.stringify(updated));
     this.setState({ ceoPriorities: updated, newPriorityText: '' });
   };
   toggleCeoPriority = (id) => {
-    const updated = this.state.ceoPriorities.map(p => p.id === id ? { ...p, done: !p.done } : p);
+    const updated = this.state.ceoPriorities.map(p => p.id === id ? { ...p, completed: !p.completed } : p);
     localStorage.setItem('aerisq_ceo_priorities', JSON.stringify(updated));
     this.setState({ ceoPriorities: updated });
   };
@@ -3793,15 +3795,15 @@ Tým AerisQ`;
     this.setState({ ceoPriorities: updated });
   };
 
+  setNewBlockerProject = (e) => this.setState({ newBlockerProject: e.target.value });
   setNewBlockerText = (e) => this.setState({ newBlockerText: e.target.value });
-  setNewBlockerSeverity = (e) => this.setState({ newBlockerSeverity: e.target.value });
   addCeoBlocker = () => {
     const s = this.state;
     if (!s.newBlockerText) return;
-    const item = { id: 'block-' + Date.now(), text: s.newBlockerText.trim(), severity: s.newBlockerSeverity };
+    const item = { id: 'block-' + Date.now(), project: s.newBlockerProject.trim(), issue: s.newBlockerText.trim(), owner: '', impact: '' };
     const updated = [...s.ceoBlockers, item];
     localStorage.setItem('aerisq_ceo_blockers', JSON.stringify(updated));
-    this.setState({ ceoBlockers: updated, newBlockerText: '' });
+    this.setState({ ceoBlockers: updated, newBlockerProject: '', newBlockerText: '' });
   };
   removeCeoBlocker = (id) => {
     const updated = this.state.ceoBlockers.filter(b => b.id !== id);
@@ -6413,11 +6415,14 @@ Vygenerováno z AerisQ Enterprise OS · https://www.aerisq.tech/admin`;
     const ceoPrioritiesList = (s.ceoPriorities || []).map(p => ({
       ...p,
       isDone: !!p.completed,
+      metaLine: 'Odpovídá: ' + (p.owner || 'CEO') + (p.deadline ? ' · Termín: ' + p.deadline : ''),
       onToggle: () => this.toggleCeoPriority(p.id),
       onRemove: () => this.removeCeoPriority(p.id)
     }));
     const ceoBlockersList = (s.ceoBlockers || []).map(b => ({
       ...b,
+      hasMeta: !!(b.owner || b.impact),
+      metaLine: [b.owner ? 'Řeší: ' + b.owner : '', b.impact ? 'Dopad: ' + b.impact : ''].filter(Boolean).join(' · '),
       onRemove: () => this.removeCeoBlocker(b.id)
     }));
     const completedPrioritiesCount = ceoPrioritiesList.filter(p => p.isDone).length;
@@ -6625,6 +6630,10 @@ Vygenerováno z AerisQ Enterprise OS · https://www.aerisq.tech/admin`;
       ceoBlockersList,
       completedPrioritiesCount,
       totalPrioritiesCount,
+      newPriorityText: s.newPriorityText, setNewPriorityText: this.setNewPriorityText,
+      newPriorityOwner: s.newPriorityOwner, setNewPriorityOwner: this.setNewPriorityOwner,
+      newBlockerProject: s.newBlockerProject, setNewBlockerProject: this.setNewBlockerProject,
+      newBlockerText: s.newBlockerText, setNewBlockerText: this.setNewBlockerText,
       addCeoPriority: this.addCeoPriority,
       addCeoBlocker: this.addCeoBlocker,
       weeklyCeoReportText,
