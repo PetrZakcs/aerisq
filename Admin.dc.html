@@ -6226,6 +6226,10 @@ Vygenerováno z AerisQ Enterprise OS · https://www.aerisq.tech/admin`;
     }));
     const hasHiringPositions = (s.hiringPositions || []).length > 0;
     const hasNoHiringPositions = !hasHiringPositions;
+    // Sum of Petr's own planned-positions list (each row its own Kč/měs equivalent) -- replaces the
+    // old flat "N hires x 85k/měs" assumption, which no longer fit once new hires became IČO
+    // contractors on project-rate billing rather than salaried staff on one fixed retainer.
+    const hiringPositionsMonthlyTotal = (s.hiringPositions || []).reduce((sum, p) => sum + (Number(p.monthlyCost) || 0), 0);
     const hiringPositionsMonthlyTotalFormatted = hiringPositionsMonthlyTotal.toLocaleString('cs-CZ') + ' Kč';
 
     // 2. Runway & Simulator computations
@@ -6233,10 +6237,6 @@ Vygenerováno z AerisQ Enterprise OS · https://www.aerisq.tech/admin`;
     const simRetainerDeltaPct = Number(s.runwaySimRetainerDeltaPct) || 0;
     const simNewClientsKczk = Number(s.runwaySimNewClientsKczk) || 0;
     const simMarketingKczk = Number(s.runwaySimMarketingKczk) || 0;
-    // Sum of Petr's own planned-positions list (each row its own Kč/měs equivalent) -- replaces the
-    // old flat "N hires x 85k/měs" assumption, which no longer fit once new hires became IČO
-    // contractors on project-rate billing rather than salaried staff on one fixed retainer.
-    const hiringPositionsMonthlyTotal = (s.hiringPositions || []).reduce((sum, p) => sum + (Number(p.monthlyCost) || 0), 0);
 
     const simInflowMonthly = Math.round(totalCashInflowMonthly * (1 + simRetainerDeltaPct / 100) + (simNewClientsKczk * 1000));
     const simOutflowMonthly = Math.round(totalCashOutflowMonthly + hiringPositionsMonthlyTotal + (simMarketingKczk * 1000));
