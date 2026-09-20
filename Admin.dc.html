@@ -1357,7 +1357,7 @@
                 <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
                   <span style="font-size:10.5px;color:#71717a;font-family:'JetBrains Mono',monospace">👁 Viditelné pro (prázdné = pro všechny):</span>
                   <sc-for list="{{ priorityVisibleRoleChips }}" as="chip" hint-placeholder-count="5">
-                    <button onClick="{{ chip.onClick }}" style="padding:3px 9px;border-radius:10px;font-size:10.5px;font-family:'JetBrains Mono',monospace;cursor:pointer;background:{{ chip.active ? 'rgba(52,211,153,.15)' : 'transparent' }};border:1px solid {{ chip.active ? 'rgba(52,211,153,.4)' : 'rgba(255,255,255,.14)' }};color:{{ chip.active ? '#34d399' : '#71717a' }}">{{ chip.label }}</button>
+                    <button onClick="{{ chip.onClick }}" style="{{ chip.style }}">{{ chip.label }}</button>
                   </sc-for>
                 </div>
 
@@ -1389,7 +1389,7 @@
                 <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
                   <span style="font-size:10.5px;color:#71717a;font-family:'JetBrains Mono',monospace">👁 Viditelné pro (prázdné = pro všechny):</span>
                   <sc-for list="{{ blockerVisibleRoleChips }}" as="chip" hint-placeholder-count="5">
-                    <button onClick="{{ chip.onClick }}" style="padding:3px 9px;border-radius:10px;font-size:10.5px;font-family:'JetBrains Mono',monospace;cursor:pointer;background:{{ chip.active ? 'rgba(239,68,68,.15)' : 'transparent' }};border:1px solid {{ chip.active ? 'rgba(239,68,68,.4)' : 'rgba(255,255,255,.14)' }};color:{{ chip.active ? '#ef4444' : '#71717a' }}">{{ chip.label }}</button>
+                    <button onClick="{{ chip.onClick }}" style="{{ chip.style }}">{{ chip.label }}</button>
                   </sc-for>
                 </div>
 
@@ -6486,16 +6486,15 @@ Vygenerováno z AerisQ Enterprise OS · https://www.aerisq.tech/admin`;
     }));
     const completedPrioritiesCount = ceoPrioritiesList.filter(p => p.isDone).length;
     const totalPrioritiesCount = ceoPrioritiesList.length;
-    const priorityVisibleRoleChips = CEO_DESK_ROLES.map(role => ({
-      role, label: CEO_DESK_ROLE_LABELS[role],
-      active: (s.newPriorityVisibleTo || []).includes(role),
-      onClick: () => this.togglePriorityVisibleRole(role)
-    }));
-    const blockerVisibleRoleChips = CEO_DESK_ROLES.map(role => ({
-      role, label: CEO_DESK_ROLE_LABELS[role],
-      active: (s.newBlockerVisibleTo || []).includes(role),
-      onClick: () => this.toggleBlockerVisibleRole(role)
-    }));
+    const visibleRoleChipStyle = (active, accentHex) => `padding:3px 9px;border-radius:10px;font-size:10.5px;font-family:'JetBrains Mono',monospace;cursor:pointer;background:${active ? accentHex + '26' : 'transparent'};border:1px solid ${active ? accentHex + '66' : 'rgba(255,255,255,.14)'};color:${active ? accentHex : '#71717a'}`;
+    const priorityVisibleRoleChips = CEO_DESK_ROLES.map(role => {
+      const active = (s.newPriorityVisibleTo || []).includes(role);
+      return { role, label: CEO_DESK_ROLE_LABELS[role], active, style: visibleRoleChipStyle(active, '#34d399'), onClick: () => this.togglePriorityVisibleRole(role) };
+    });
+    const blockerVisibleRoleChips = CEO_DESK_ROLES.map(role => {
+      const active = (s.newBlockerVisibleTo || []).includes(role);
+      return { role, label: CEO_DESK_ROLE_LABELS[role], active, style: visibleRoleChipStyle(active, '#ef4444'), onClick: () => this.toggleBlockerVisibleRole(role) };
+    });
 
     const activeCeoBlockers = ceoBlockersList.filter(b => !b.isResolved);
     const resolvedCeoBlockers = ceoBlockersList.filter(b => b.isResolved);
