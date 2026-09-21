@@ -1365,9 +1365,9 @@
                   <sc-for list="{{ ceoPrioritiesList }}" as="prio" hint-placeholder-count="3">
                     <div style="display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);padding:10px 14px;border-radius:6px">
                       <div style="display:flex;align-items:center;gap:10px">
-                        <button onClick="{{ prio.onToggle }}" style="background:transparent;border:none;cursor:pointer;font-size:16px">{{ prio.isDone ? '✅' : '⬜' }}</button>
+                        <button onClick="{{ prio.onToggle }}" style="background:transparent;border:none;cursor:pointer;font-size:16px">{{ prio.toggleIcon }}</button>
                         <div>
-                          <div style="font-size:13px;color:{{ prio.isDone ? '#71717a' : '#fafafa' }};text-decoration:{{ prio.isDone ? 'line-through' : 'none' }}">{{ prio.title }}</div>
+                          <div style="{{ prio.titleStyle }}">{{ prio.title }}</div>
                           <div style="font-size:11px;color:#71717a;font-family:'JetBrains Mono',monospace">{{ prio.metaLine }}</div>
                         </div>
                       </div>
@@ -1395,12 +1395,12 @@
 
                 <div style="display:flex;flex-direction:column;gap:8px;margin-top:6px">
                   <sc-for list="{{ ceoBlockersList }}" as="blk" hint-placeholder-count="2">
-                    <div style="display:flex;flex-direction:column;gap:8px;background:{{ blk.isResolved ? 'rgba(255,255,255,.03)' : 'rgba(239,68,68,.05)' }};border:1px solid {{ blk.isResolved ? 'rgba(255,255,255,.06)' : 'rgba(239,68,68,.2)' }};padding:10px 14px;border-radius:6px">
+                    <div style="{{ blk.cardStyle }}">
                       <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
                         <div style="display:flex;align-items:center;gap:10px">
-                          <button onClick="{{ blk.onToggleResolved }}" style="background:transparent;border:none;cursor:pointer;font-size:16px">{{ blk.isResolved ? '✅' : '⬜' }}</button>
+                          <button onClick="{{ blk.onToggleResolved }}" style="background:transparent;border:none;cursor:pointer;font-size:16px">{{ blk.toggleIcon }}</button>
                           <div>
-                            <div style="font-size:13px;font-weight:700;color:{{ blk.isResolved ? '#71717a' : '#fafafa' }};text-decoration:{{ blk.isResolved ? 'line-through' : 'none' }}">{{ blk.project }}: <span style="font-weight:400;color:{{ blk.isResolved ? '#71717a' : '#fca5a5' }}">{{ blk.issue }}</span></div>
+                            <div style="{{ blk.projectLineStyle }}">{{ blk.project }}: <span style="{{ blk.issueSpanStyle }}">{{ blk.issue }}</span></div>
                             <sc-if value="{{ blk.hasMeta }}" hint-placeholder-val="{{ false }}">
                             <div style="font-size:11px;color:#a1a1aa;font-family:'JetBrains Mono',monospace;margin-top:2px">{{ blk.metaLine }}</div>
                             </sc-if>
@@ -6474,9 +6474,15 @@ Vygenerováno z AerisQ Enterprise OS · https://www.aerisq.tech/admin`;
     // to curate what OTHER roles see, not to accidentally lock themselves out of their own items by
     // picking a role list that doesn't happen to include their own.
     const canSeeCeoItem = (item) => s.myRole === 'super_admin' || s.myRole === 'admin' || !Array.isArray(item.visibleTo) || item.visibleTo.length === 0 || item.visibleTo.includes(s.myRole);
+    // Every dynamic value here is fully precomputed in JS, never a ternary written inline inside a
+    // {{ }} template binding -- this template compiler only evaluates a plain property-path lookup
+    // inside {{ }}, not arbitrary expressions, so `{{ cond ? 'a' : 'b' }}` silently fails (this bit
+    // us twice already: the visibility chips' style, and the toggle icons showing the wrong glyph).
     const ceoPrioritiesList = (s.ceoPriorities || []).filter(canSeeCeoItem).map(p => ({
       ...p,
       isDone: !!p.completed,
+      toggleIcon: p.completed ? '✅' : '⬜',
+      titleStyle: `font-size:13px;color:${p.completed ? '#71717a' : '#fafafa'};text-decoration:${p.completed ? 'line-through' : 'none'}`,
       metaLine: 'Odpovídá: ' + (p.owner || 'CEO') + (p.deadline ? ' · Termín: ' + p.deadline : ''),
       onToggle: () => this.toggleCeoPriority(p.id),
       onRemove: () => this.removeCeoPriority(p.id)
@@ -6484,6 +6490,10 @@ Vygenerováno z AerisQ Enterprise OS · https://www.aerisq.tech/admin`;
     const ceoBlockersList = (s.ceoBlockers || []).filter(canSeeCeoItem).map(b => ({
       ...b,
       isResolved: !!b.resolved,
+      toggleIcon: b.resolved ? '✅' : '⬜',
+      cardStyle: `display:flex;flex-direction:column;gap:8px;background:${b.resolved ? 'rgba(255,255,255,.03)' : 'rgba(239,68,68,.05)'};border:1px solid ${b.resolved ? 'rgba(255,255,255,.06)' : 'rgba(239,68,68,.2)'};padding:10px 14px;border-radius:6px`,
+      projectLineStyle: `font-size:13px;font-weight:700;color:${b.resolved ? '#71717a' : '#fafafa'};text-decoration:${b.resolved ? 'line-through' : 'none'}`,
+      issueSpanStyle: `font-weight:400;color:${b.resolved ? '#71717a' : '#fca5a5'}`,
       hasMeta: !!(b.owner || b.impact),
       metaLine: [b.owner ? 'Řeší: ' + b.owner : '', b.impact ? 'Dopad: ' + b.impact : ''].filter(Boolean).join(' · '),
       onToggleResolved: () => this.toggleCeoBlockerResolved(b.id),
