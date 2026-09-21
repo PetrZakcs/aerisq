@@ -7572,11 +7572,11 @@ class Component extends DCLogic {
       strip: [
         { k: 'Nasazení', pre: 'Server na míru u vás nebo v datacentru → ', bold: 'plná kontrola nad daty' },
         { k: 'Modely', pre: 'Otevřené modely i komerční API dle potřeby → ', bold: 'bez vendor lock-inu' },
-        { k: 'Bezpečnost', pre: 'Žádná data neopouští vaši infrastrukturu → ', bold: '100% on-premise' }
+        { k: 'Bezpečnost', pre: 'Žádná data neopouští vaši infrastrukturu → ', bold: 'auditní log každého požadavku' }
       ],
       pillars: [
         { tag: 'Infrastruktura', title: 'Server dedikovaný jen vaší AI', desc: 'Vlastní hardware u vás nebo v datacentru podle vaší volby — žádné sdílené prostředí, žádný veřejný cloud v cestě.', items: ['Nasazení on-premise nebo v privátním datacentru', 'Sizing podle reálné zátěže vašich agentů', 'Plná kontrola nad tím, kde data fyzicky leží'] },
-        { tag: 'Modely', title: 'Otevřené i komerční modely podle potřeby', desc: 'Nasadíme open-source modely tam, kde stačí, nebo napojíme komerční API tam, kde potřebujete nejvyšší kvalitu — bez závislosti na jednom dodavateli.', items: ['Nasazení otevřených modelů na vašem hardwaru', 'Napojení na komerční API tam, kde dává smysl', 'Změna modelu bez přepisování celého systému'] },
+        { tag: 'Modely', title: 'Otevřené modely tam, kde musí zůstat u vás', desc: 'Kde citlivost dat vyžaduje, aby model běžel jen na vašem hardwaru, nasadíme otevřený model. Kde to dává smysl, doplníme komerční API pro nejnáročnější úlohy — vy rozhodujete, co kam patří, ne my.', items: ['Nasazení otevřených modelů na vašem hardwaru', 'Volitelné napojení na komerční API pro necitlivé úlohy', 'Změna modelu bez přepisování celého systému'] },
         { tag: 'Bezpečnost & Compliance', title: 'Data, která nikdy neopustí budovu', desc: 'Pro provozy s citlivými daty — zpracování probíhá výhradně ve vaší infrastruktuře, ne u externího poskytovatele.', items: ['Žádná data odcházející k trénování veřejných modelů', 'Auditní log každého požadavku', 'Splňuje požadavky na lokální zpracování dat'] }
       ],
       process: [
@@ -7591,7 +7591,7 @@ class Component extends DCLogic {
         { title: 'Start nasazení podle schváleného návrhu', desc: 'Testovací pilot pak jde podle harmonogramu z návrhu.' }
       ],
       faq: [
-        { q: 'Jak drahý je vlastní server na AI?', a: 'Záleží na zátěži — menší nasazení běží na jednotkách tisíc korun měsíčně za hosting, větší na dedikovaném hardwaru. Přesné číslo dáme až po auditu, ne odhadem předem.' },
+        { q: 'Jak drahý je vlastní server na AI?', a: 'Záleží na zátěži, velikosti modelu a na tom, jestli jde o pronajatý privátní server nebo vlastní hardware — rozptyl je velký. Přesné číslo dáme až po auditu vaší zátěže, ne odhadem předem.' },
         { q: 'Musíme mít vlastní datacentrum?', a: 'Ne. Server může běžet u vás v serverovně, nebo v pronajatém privátním prostoru v ČR/EU — hlavní je, že data neopouští smluvně vymezené prostředí, ne že to fyzicky vlastníte.' },
         { q: 'Je open-source model horší než ChatGPT?', a: 'Na obecné úlohy ano, bývá slabší. Na úzce definovanou úlohu nad vašimi daty (RAG, klasifikace, extrakce) je rozdíl často minimální — a získáte plnou kontrolu nad daty.' },
         { q: 'Můžeme později přejít na komerční API, když se rozhodneme?', a: 'Ano, architektura je navržená tak, aby výměna modelu nevyžadovala přepis celého systému.' }
@@ -7601,11 +7601,11 @@ class Component extends DCLogic {
       strip: [
         { k: 'Deployment', pre: 'Dedicated hardware on-site or in a data centre → ', bold: 'full data control' },
         { k: 'Models', pre: 'Open-source models or commercial APIs as needed → ', bold: 'no vendor lock-in' },
-        { k: 'Security', pre: 'No data ever leaves your infrastructure → ', bold: '100% on-premise' }
+        { k: 'Security', pre: 'No data ever leaves your infrastructure → ', bold: 'audit log of every request' }
       ],
       pillars: [
         { tag: 'Infrastructure', title: 'A server dedicated to your AI', desc: 'Your own hardware on-site or in a data centre of your choice — no shared environment, no public cloud in the loop.', items: ['On-premise or private data centre deployment', 'Sized to your agents\' actual load', 'Full control over where your data physically lives'] },
-        { tag: 'Models', title: 'Open-source or commercial models as needed', desc: 'We deploy open-source models where they\'re enough, or wire up commercial APIs where you need top-tier quality — without locking you into one vendor.', items: ['Open-source models deployed on your own hardware', 'Commercial API integration where it makes sense', 'Swapping models without rewriting the whole system'] },
+        { tag: 'Models', title: 'Open-source models where they need to stay with you', desc: "Where data sensitivity requires the model to run only on your own hardware, we deploy an open-source model. Where it makes sense, we add a commercial API for the most demanding tasks — you decide what goes where, not us.", items: ['Open-source models deployed on your own hardware', 'Optional commercial API integration for non-sensitive tasks', 'Swapping models without rewriting the whole system'] },
         { tag: 'Security & Compliance', title: 'Data that never leaves the building', desc: 'For operations with sensitive data — processing happens exclusively inside your own infrastructure, never at an external provider.', items: ['No data ever used to train public models', 'Audit log of every request', 'Meets local data-processing requirements'] }
       ],
       process: [
@@ -7620,7 +7620,7 @@ class Component extends DCLogic {
         { title: 'Deployment kickoff on the approved plan', desc: "The test pilot follows the proposal's timeline." }
       ],
       faq: [
-        { q: 'How expensive is running our own AI server?', a: "It depends on load — smaller deployments run for a few thousand crowns a month in hosting, larger ones need dedicated hardware. We give you an exact number after the audit, not a guess upfront." },
+        { q: 'How expensive is running our own AI server?', a: "It depends on load, model size, and whether it's a leased private server or your own hardware — the range is wide. We give you an exact number after auditing your actual load, not a guess upfront." },
         { q: 'Do we need our own data centre?', a: "No. The server can run in your own server room, or in a leased private space in the EU — what matters is that data never leaves a contractually defined environment, not that you physically own the box." },
         { q: 'Is an open-source model worse than ChatGPT?', a: "For general tasks, usually yes. For a narrowly defined task over your own data (RAG, classification, extraction), the gap is often minimal — and you get full control over your data." },
         { q: 'Can we move to a commercial API later if we change our minds?', a: "Yes, the architecture is designed so swapping the model doesn't require rewriting the whole system." }
