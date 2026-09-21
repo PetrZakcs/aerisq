@@ -2921,8 +2921,11 @@ const LEAD_KANBAN_STATUSES = [
 ];
 // Roles that can see the CEO Desk tab in the first place (see isStaffRole) -- 'sales' is excluded
 // on purpose since that role never reaches this UI at all.
-const CEO_DESK_ROLES = ['super_admin', 'admin', 'developer', 'editor', 'viewer'];
-const CEO_DESK_ROLE_LABELS = { super_admin: 'Super Admin', admin: 'Admin', developer: 'Programátor', editor: 'Editor', viewer: 'Viewer' };
+// Admin/super_admin are deliberately left out here -- they always see every CEO Desk item
+// regardless of visibleTo (see canSeeCeoItem), so offering them as restriction targets would just
+// look like a working toggle that quietly does nothing.
+const CEO_DESK_ROLES = ['developer', 'editor', 'viewer'];
+const CEO_DESK_ROLE_LABELS = { developer: 'Programátor', editor: 'Editor', viewer: 'Viewer' };
 const BOOKING_SERVICE_LABELS = {
   hospitality: 'Hotelnictví a gastro', realestate: 'Developeři & Reality',
   construction: 'Stavebnictví', manufacturing: 'Výroba & Průmysl',
@@ -6467,7 +6470,10 @@ Vygenerováno z AerisQ Enterprise OS · https://www.aerisq.tech/admin`;
     // in the list can see the item at all. This is UI-level filtering, not an RLS boundary: anyone
     // with staff access to site_settings can still read the raw row, same trust model as the rest
     // of this CEO Tools tab (visible to every non-sales role already).
-    const canSeeCeoItem = (item) => !Array.isArray(item.visibleTo) || item.visibleTo.length === 0 || item.visibleTo.includes(s.myRole);
+    // admin/super_admin always see everything regardless of visibleTo -- this tool exists for them
+    // to curate what OTHER roles see, not to accidentally lock themselves out of their own items by
+    // picking a role list that doesn't happen to include their own.
+    const canSeeCeoItem = (item) => s.myRole === 'super_admin' || s.myRole === 'admin' || !Array.isArray(item.visibleTo) || item.visibleTo.length === 0 || item.visibleTo.includes(s.myRole);
     const ceoPrioritiesList = (s.ceoPriorities || []).filter(canSeeCeoItem).map(p => ({
       ...p,
       isDone: !!p.completed,
