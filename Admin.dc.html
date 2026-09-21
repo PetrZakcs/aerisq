@@ -1355,7 +1355,7 @@
                   <button onClick="{{ addCeoPriority }}" style="background:#34d399;color:#000;border:none;border-radius:4px;padding:0 14px;font-weight:700;font-size:12px;cursor:pointer">Přidat</button>
                 </div>
                 <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
-                  <span style="font-size:10.5px;color:#71717a;font-family:'JetBrains Mono',monospace">👁 Viditelné pro (prázdné = pro všechny):</span>
+                  <span style="font-size:10.5px;color:#71717a;font-family:'JetBrains Mono',monospace">👁 Viditelné pro (prázdné = jen pro vás):</span>
                   <sc-for list="{{ priorityVisibleRoleChips }}" as="chip" hint-placeholder-count="5">
                     <button onClick="{{ chip.onClick }}" style="{{ chip.style }}">{{ chip.label }}</button>
                   </sc-for>
@@ -1387,7 +1387,7 @@
                   <button onClick="{{ addCeoBlocker }}" style="background:#ef4444;color:#fff;border:none;border-radius:4px;padding:0 14px;font-weight:700;font-size:12px;cursor:pointer">Eskalovat</button>
                 </div>
                 <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
-                  <span style="font-size:10.5px;color:#71717a;font-family:'JetBrains Mono',monospace">👁 Viditelné pro (prázdné = pro všechny):</span>
+                  <span style="font-size:10.5px;color:#71717a;font-family:'JetBrains Mono',monospace">👁 Viditelné pro (prázdné = jen pro vás):</span>
                   <sc-for list="{{ blockerVisibleRoleChips }}" as="chip" hint-placeholder-count="5">
                     <button onClick="{{ chip.onClick }}" style="{{ chip.style }}">{{ chip.label }}</button>
                   </sc-for>
@@ -3815,7 +3815,7 @@ Tým AerisQ`;
   addCeoPriority = () => {
     const s = this.state;
     if (!s.newPriorityText) return;
-    const item = { id: 'prio-' + Date.now(), title: s.newPriorityText.trim(), owner: s.newPriorityOwner || 'CEO', completed: false, deadline: '', visibleTo: s.newPriorityVisibleTo || [] };
+    const item = { id: 'prio-' + Date.now(), title: s.newPriorityText.trim(), owner: s.newPriorityOwner || 'CEO', completed: false, deadline: '', visibleTo: s.newPriorityVisibleTo || [], createdById: s.myTeamMemberId || null };
     const updated = [...s.ceoPriorities, item];
     localStorage.setItem('aerisq_ceo_priorities', JSON.stringify(updated));
     this.setState({ ceoPriorities: updated, newPriorityText: '', newPriorityVisibleTo: [] });
@@ -3841,7 +3841,7 @@ Tým AerisQ`;
   addCeoBlocker = () => {
     const s = this.state;
     if (!s.newBlockerText) return;
-    const item = { id: 'block-' + Date.now(), project: s.newBlockerProject.trim(), issue: s.newBlockerText.trim(), owner: '', impact: '', resolved: false, resolvedNote: '', visibleTo: s.newBlockerVisibleTo || [] };
+    const item = { id: 'block-' + Date.now(), project: s.newBlockerProject.trim(), issue: s.newBlockerText.trim(), owner: '', impact: '', resolved: false, resolvedNote: '', visibleTo: s.newBlockerVisibleTo || [], createdById: s.myTeamMemberId || null };
     const updated = [...s.ceoBlockers, item];
     localStorage.setItem('aerisq_ceo_blockers', JSON.stringify(updated));
     this.setState({ ceoBlockers: updated, newBlockerProject: '', newBlockerText: '', newBlockerVisibleTo: [] });
@@ -6466,24 +6466,28 @@ Vygenerováno z AerisQ Enterprise OS · https://www.aerisq.tech/admin`;
 
     // 6. Weekly CEO Dashboard computations
     // A blank/missing visibleTo means "visible to everyone who reaches this tab" (backwards
-    // compatible with items added before this field existed) -- otherwise only staff whose role is
-    // in the list can see the item at all. This is UI-level filtering, not an RLS boundary: anyone
-    // with staff access to site_settings can still read the raw row, same trust model as the rest
-    // of this CEO Tools tab (visible to every non-sales role already).
-    // admin/super_admin always see everything regardless of visibleTo -- this tool exists for them
-    // to curate what OTHER roles see, not to accidentally lock themselves out of their own items by
-    // picking a role list that doesn't happen to include their own.
-    const canSeeCeoItem = (item) => s.myRole === 'super_admin' || s.myRole === 'admin' || !Array.isArray(item.visibleTo) || item.visibleTo.length === 0 || item.visibleTo.includes(s.myRole);
+    // Private by default: a blank visibleTo means only the creator (and admin/super_admin, who
+    // always see everything since this tool exists for them to curate what OTHER roles see) can
+    // see the item. Picking specific roles shares it with them too. This is UI-level filtering, not
+    // an RLS boundary: anyone with staff access to site_settings can still read the raw row, same
+    // trust model as the rest of this CEO Tools tab (visible to every non-sales role already).
+    const canSeeCeoItem = (item) =>
+      s.myRole === 'super_admin' || s.myRole === 'admin' ||
+      (!!item.createdById && item.createdById === s.myTeamMemberId) ||
+      (Array.isArray(item.visibleTo) && item.visibleTo.length > 0 && item.visibleTo.includes(s.myRole));
     // Every dynamic value here is fully precomputed in JS, never a ternary written inline inside a
     // {{ }} template binding -- this template compiler only evaluates a plain property-path lookup
     // inside {{ }}, not arbitrary expressions, so `{{ cond ? 'a' : 'b' }}` silently fails (this bit
     // us twice already: the visibility chips' style, and the toggle icons showing the wrong glyph).
+    const ceoVisibilityLabel = (item) => (Array.isArray(item.visibleTo) && item.visibleTo.length > 0)
+      ? '👁 Vidí: ' + item.visibleTo.map(r => CEO_DESK_ROLE_LABELS[r] || r).join(', ')
+      : '👁 Jen pro vás';
     const ceoPrioritiesList = (s.ceoPriorities || []).filter(canSeeCeoItem).map(p => ({
       ...p,
       isDone: !!p.completed,
       toggleIcon: p.completed ? '✅' : '⬜',
       titleStyle: `font-size:13px;color:${p.completed ? '#71717a' : '#fafafa'};text-decoration:${p.completed ? 'line-through' : 'none'}`,
-      metaLine: 'Odpovídá: ' + (p.owner || 'CEO') + (p.deadline ? ' · Termín: ' + p.deadline : ''),
+      metaLine: 'Odpovídá: ' + (p.owner || 'CEO') + (p.deadline ? ' · Termín: ' + p.deadline : '') + ' · ' + ceoVisibilityLabel(p),
       onToggle: () => this.toggleCeoPriority(p.id),
       onRemove: () => this.removeCeoPriority(p.id)
     }));
@@ -6494,8 +6498,8 @@ Vygenerováno z AerisQ Enterprise OS · https://www.aerisq.tech/admin`;
       cardStyle: `display:flex;flex-direction:column;gap:8px;background:${b.resolved ? 'rgba(255,255,255,.03)' : 'rgba(239,68,68,.05)'};border:1px solid ${b.resolved ? 'rgba(255,255,255,.06)' : 'rgba(239,68,68,.2)'};padding:10px 14px;border-radius:6px`,
       projectLineStyle: `font-size:13px;font-weight:700;color:${b.resolved ? '#71717a' : '#fafafa'};text-decoration:${b.resolved ? 'line-through' : 'none'}`,
       issueSpanStyle: `font-weight:400;color:${b.resolved ? '#71717a' : '#fca5a5'}`,
-      hasMeta: !!(b.owner || b.impact),
-      metaLine: [b.owner ? 'Řeší: ' + b.owner : '', b.impact ? 'Dopad: ' + b.impact : ''].filter(Boolean).join(' · '),
+      hasMeta: true,
+      metaLine: [b.owner ? 'Řeší: ' + b.owner : '', b.impact ? 'Dopad: ' + b.impact : '', ceoVisibilityLabel(b)].filter(Boolean).join(' · '),
       onToggleResolved: () => this.toggleCeoBlockerResolved(b.id),
       onNoteChange: (e) => this.setCeoBlockerNote(b.id, e),
       onRemove: () => this.removeCeoBlocker(b.id)
