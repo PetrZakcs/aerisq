@@ -6,7 +6,7 @@
 // staff-only endpoint actually rejecting an unauthenticated/unauthorized caller. The 12 Sep 2026
 // authorization-bypass fix (see SETUP.md) is the whole reason this script exists — a regression on
 // any of these lines is exactly that bug coming back.
-const BASE = process.argv[2] || 'https://www.aerisq.tech';
+const BASE = process.argv[2] || 'https://www.aerisq.cz';
 
 let failures = 0;
 

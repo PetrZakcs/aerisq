@@ -57,7 +57,7 @@ const { sendEmail } = require('./_lib/resend');
 const { escapeHtml } = require('./_lib/text');
 const { logServerError } = require('./_lib/errorLog');
 
-const PORTAL_URL = process.env.PORTAL_URL || 'https://aerisq.tech/clients';
+const PORTAL_URL = process.env.PORTAL_URL || 'https://aerisq.cz/clients';
 
 // Every "staff" branch below used to check only getUserFromToken -- i.e. "is this ANY valid
 // Supabase session", which a logged-in *client* also satisfies. That let a client pass an
@@ -598,7 +598,7 @@ ${section(`💬 Čeká na odpověď (${needsReply.length})`, needsReply.map(p =>
 ${section(`💸 Faktury po splatnosti (${overdueInvoices.length})`, overdueInvoices.map(i => `${clientNameById[projectById[i.project_id]?.client_id] || '—'} — ${i.amount} ${i.currency} (splatnost ${i.due_date})`))}
 ${section(`🐢 Leady beze změny 5+ dní (${staleLeads.length})`, staleLeads.map(l => `${l.name}${l.company ? ' — ' + l.company : ''}`))}
 ${section(`📅 Chybí týdenní update 7+ dní (${staleWeeklyUpdates.length})`, staleWeeklyUpdates.map(p => `${p.name} — ${clientNameById[p.client_id] || '—'}`))}
-<tr><td style="padding-top:24px"><a href="https://aerisq.tech/admin" style="background:#34d399;color:#0a0a0b;text-decoration:none;padding:12px 24px;border-radius:6px;font-size:14px;font-weight:600;display:inline-block;">Otevřít admin</a></td></tr>
+<tr><td style="padding-top:24px"><a href="https://aerisq.cz/admin" style="background:#34d399;color:#0a0a0b;text-decoration:none;padding:12px 24px;border-radius:6px;font-size:14px;font-weight:600;display:inline-block;">Otevřít admin</a></td></tr>
 </table>
 </td></tr></table>
 </body>`;

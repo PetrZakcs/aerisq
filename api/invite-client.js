@@ -8,7 +8,7 @@ const { adminCreateUser, getUserByEmail, updateRow, selectRows, sendMagicLink } 
 const { getCallerStaff } = require('./_lib/portalAuth');
 const { logServerError } = require('./_lib/errorLog');
 
-const PORTAL_URL = process.env.PORTAL_URL || 'https://aerisq.tech/clients';
+const PORTAL_URL = process.env.PORTAL_URL || 'https://aerisq.cz/clients';
 
 module.exports = async (req, res) => {
   if (req.method !== 'POST') {

@@ -2238,7 +2238,7 @@
             <div>
               <input placeholder="URL adresa (slug) — vyplní se sama z názvu, klidně uprav" value="{{ newBlogSlug }}" onChange="{{ setNewBlogSlug }}" style="{{ inputStyle }};width:100%;box-sizing:border-box" />
               <sc-if value="{{ newBlogSlug }}" hint-placeholder-val="{{ false }}">
-                <div style="color:#52525b;font-size:11px;font-family:'JetBrains Mono',monospace;margin-top:4px">aerisq.tech/blog/{{ newBlogSlug }}</div>
+                <div style="color:#52525b;font-size:11px;font-family:'JetBrains Mono',monospace;margin-top:4px">aerisq.cz/blog/{{ newBlogSlug }}</div>
               </sc-if>
             </div>
             <textarea placeholder="Perex / Krátký popis článku" value="{{ newBlogExcerpt }}" onChange="{{ setNewBlogExcerpt }}" rows="2" style="{{ inputStyle }};resize:vertical"></textarea>
@@ -2252,7 +2252,7 @@
                   <strong style="color:#fafafa;font-size:14px">{{ post.title }}</strong>
                   <div style="color:#71717a;font-size:12px">{{ post.excerpt }}</div>
                   <sc-if value="{{ post.hasSlug }}" hint-placeholder-val="{{ true }}">
-                    <div style="color:#52525b;font-size:11px;font-family:'JetBrains Mono',monospace;margin-top:2px">aerisq.tech/blog/{{ post.slug }}</div>
+                    <div style="color:#52525b;font-size:11px;font-family:'JetBrains Mono',monospace;margin-top:2px">aerisq.cz/blog/{{ post.slug }}</div>
                   </sc-if>
                   <sc-if value="{{ post.noSlug }}" hint-placeholder-val="{{ false }}">
                     <div style="color:#fbbf24;font-size:11px;font-family:'JetBrains Mono',monospace;margin-top:2px">⚠ bez URL adresy — na webu zatím nejde otevřít samostatně</div>
@@ -2942,7 +2942,7 @@ const ROI_CURRENCY_FORMAT = {
   EUR: (n) => `€${n}`,
   GBP: (n) => `£${n}`
 };
-// Turns a blog post title into a URL-safe slug (aerisq.tech/blog/<slug>) -- strips Czech
+// Turns a blog post title into a URL-safe slug (aerisq.cz/blog/<slug>) -- strips Czech
 // diacritics rather than leaving them in the URL (browsers handle unicode URLs fine, but plain
 // ascii is the safer default for links shared outside a browser, e.g. in Slack/email).
 const CZECH_DIACRITICS = { á: 'a', č: 'c', ď: 'd', é: 'e', ě: 'e', í: 'i', ň: 'n', ó: 'o', ř: 'r', š: 's', ť: 't', ú: 'u', ů: 'u', ý: 'y', ž: 'z' };
@@ -3196,7 +3196,7 @@ ${doneMilestones.length > 0 ? doneMilestones.map(m => `  ✓ ${m.title}`).join('
 ${upcomingMilestones.length > 0 ? upcomingMilestones.slice(0, 3).map(m => `  → ${m.title} (termín: ${m.due_date || 'brzy'})`).join('\n') : '  → Testování na produkčních datech a finální deploy'}
 
 🔗 STAGING & SANDBOX PŘÍSTUP:
-  Portál projektu: https://www.aerisq.tech/portal
+  Portál projektu: https://www.aerisq.cz/portal
 
 Případné dotazy vyřešíme přímo v klientském portálu nebo na callu.
 Děkujeme za spolupráci!
@@ -4436,7 +4436,7 @@ Tým AerisQ`;
 
   updateUserRole = async (id, role) => {
     const s = this.state;
-    const isSuperAdmin = s.myRole === 'super_admin' || s.session?.email === 'info@aerisq.tech';
+    const isSuperAdmin = s.myRole === 'super_admin' || s.session?.email === 'info@aerisq.cz' || s.session?.email === 'info@aerisq.tech';
     if (role === 'super_admin' && !isSuperAdmin) {
       this.showToast('⚠️ Pouze Super Admin může povýšit uživatele na roli Super Admin.');
       return;
@@ -5262,7 +5262,7 @@ Tým AerisQ`;
         projectProfitFormatted: `${pProfitVal.toLocaleString('cs-CZ')} CZK`,
         projectMarginPct: pMarginPct,
         onOpenWeeklyDigestModal: () => this.openProjectWeeklyDigest(p.id),
-        onCopyOfferLink: () => this.copyDigestToClipboard(`https://aerisq.tech/offer?id=${p.id}`),
+        onCopyOfferLink: () => this.copyDigestToClipboard(`https://aerisq.cz/offer?id=${p.id}`),
         teamMembers, hasNoTeamMembers: teamMembers.length === 0,
         newTeamMemberName: draft.teamMemberName,
         newTeamMemberRole: draft.teamMemberRole,
@@ -5891,7 +5891,7 @@ Tým AerisQ`;
 🎯 Celkový lead pool: ${totalLeadsCount} poptávek (${enterpriseLeadsCount} Tier 1 Enterprise)
 🛡️ Zdraví klientů: ${healthyClientsCount} 🟢 v pořádku, ${warningClientsCount} 🟡 vyžaduje péči, ${criticalClientsCount} 🔴 v riziku
 ==================================================
-Vygenerováno z AerisQ Enterprise OS · https://www.aerisq.tech/admin`;
+Vygenerováno z AerisQ Enterprise OS · https://www.aerisq.cz/admin`;
 
     const urgentMatterItems = [
       ...urgentRepliesProjects.map(p => {
@@ -6533,7 +6533,7 @@ Vygenerováno z AerisQ Enterprise OS · https://www.aerisq.tech/admin`;
       logout: this.logout,
       mutationError: s.mutationError, dismissMutationError: this.dismissMutationError,
       isSalesRole: s.myRole === 'sales', isStaffRole: !!s.session && !!s.myRole && s.myRole !== 'sales',
-      isSuperAdminRole: s.myRole === 'super_admin' || s.session?.email === 'info@aerisq.tech',
+      isSuperAdminRole: s.myRole === 'super_admin' || s.session?.email === 'info@aerisq.cz' || s.session?.email === 'info@aerisq.tech',
       isViewerRole: s.myRole === 'viewer',
       viewerReadonlyClass: s.myRole === 'viewer' ? 'readonly-mode' : '',
       tabs,
