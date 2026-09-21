@@ -727,6 +727,7 @@ body{animation:pageFadeIn .35s ease both}
       <span style="display:flex;align-items:center;gap:5px"><span style="color:{{ accentColor }}">✓</span> {{ t.heroTrust2 }}</span>
       <span style="display:flex;align-items:center;gap:5px"><span style="color:{{ accentColor }}">✓</span> {{ t.heroTrust3 }}</span>
     </div>
+    <div style="margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.06);font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;color:#52525b;text-transform:uppercase">{{ t.heroPhaseTag }}</div>
   </div>
 
   <div style="animation:fadeUp .6s ease .1s both">
@@ -869,6 +870,16 @@ body{animation:pageFadeIn .35s ease both}
       </div>
     </div>
 
+  </div>
+</section>
+
+<section style="max-width:1280px;margin:0 auto;padding:clamp(48px,7vw,88px) clamp(20px,4vw,48px);border-top:1px solid rgba(255,255,255,.08)" class="reveal-on-scroll">
+  <div style="font-family:'Geist Mono',monospace;font-size:12px;color:{{ accentColor }};letter-spacing:.08em;margin-bottom:28px;text-transform:uppercase">{{ t.manifestoEyebrow }}</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:32px">
+    <p style="font-family:'Unbounded',sans-serif;font-size:clamp(18px,2.2vw,24px);font-weight:700;letter-spacing:-.01em;line-height:1.35;margin:0;color:#fafafa">{{ t.manifesto1 }}</p>
+    <p style="font-family:'Unbounded',sans-serif;font-size:clamp(18px,2.2vw,24px);font-weight:700;letter-spacing:-.01em;line-height:1.35;margin:0;color:#fafafa">{{ t.manifesto2 }}</p>
+    <p style="font-family:'Unbounded',sans-serif;font-size:clamp(18px,2.2vw,24px);font-weight:700;letter-spacing:-.01em;line-height:1.35;margin:0;color:#fafafa">{{ t.manifesto3 }}</p>
+    <p style="font-family:'Unbounded',sans-serif;font-size:clamp(18px,2.2vw,24px);font-weight:700;letter-spacing:-.01em;line-height:1.35;margin:0;color:#fafafa">{{ t.manifesto4 }}</p>
   </div>
 </section>
 
@@ -1018,6 +1029,19 @@ body{animation:pageFadeIn .35s ease both}
       <div style="font-family:'Geist Mono',monospace;font-size:11px;color:{{ accentColor }};letter-spacing:.04em;margin-bottom:10px;text-transform:uppercase">{{ t.onpremTitle }}</div>
       <div style="font-family:'Geist',sans-serif;font-size:14px;color:#a1a1aa;line-height:1.6">{{ t.onpremDesc }}</div>
     </div>
+  </div>
+</section>
+
+<section style="max-width:900px;margin:0 auto;padding:clamp(40px,6vw,72px) clamp(20px,4vw,48px);border-top:1px solid rgba(255,255,255,.08)" class="reveal-on-scroll">
+  <div style="font-family:'Geist Mono',monospace;font-size:12px;color:{{ accentColor }};letter-spacing:.08em;margin-bottom:14px;text-transform:uppercase">{{ t.homeFaqEyebrow }}</div>
+  <h2 style="font-family:'Unbounded',sans-serif;font-size:clamp(24px,3vw,34px);font-weight:800;letter-spacing:-.02em;margin:0 0 32px;max-width:700px;line-height:1.25">{{ t.homeFaqTitle }}</h2>
+  <div>
+    <sc-for list="{{ homeFaqItems }}" as="item" hint-placeholder-count="4">
+      <details class="pg-faq-item">
+        <summary>{{ item.q }}<span class="plus">+</span></summary>
+        <p>{{ item.a }}</p>
+      </details>
+    </sc-for>
   </div>
 </section>
 
@@ -3410,6 +3434,123 @@ body{animation:pageFadeIn .35s ease both}
 </div>
 </sc-if>
 
+<sc-if value="{{ isOfferingOnprem }}" hint-placeholder-val="{{ false }}">
+<div class="pg-wrap">
+  <section class="pg-hero">
+    <div class="pg-eyebrow" style="color:{{ accentColor }}">{{ offOnpremPage.offeringEyebrow }}</div>
+    <h1>{{ offeringOnpremTitle }}</h1>
+    <p>{{ offeringOnpremText }}</p>
+    <div class="pg-hero-ctas">
+      <a onClick="{{ goAuditOffOnprem }}" class="cta-lift" style="display:inline-flex;align-items:center;gap:6px;padding:12px 24px;border:1px solid {{ accentColor }};color:#000;background:{{ accentColor }};border-radius:4px;text-decoration:none;font-size:13.5px;font-weight:700;font-family:'Geist',sans-serif;transition:transform .2s;cursor:pointer">{{ t.bookCallBtn }}</a>
+    </div>
+  </section>
+</div>
+
+<div class="pg-strip">
+  <div class="pg-strip-inner">
+    <sc-for list="{{ offOnpremPage.strip }}" as="item" hint-placeholder-count="3">
+      <div class="pg-strip-item">
+        <div class="k">{{ item.k }}</div>
+        <div class="v">{{ item.pre }}<span class="bold">{{ item.bold }}</span></div>
+      </div>
+    </sc-for>
+  </div>
+</div>
+
+<div class="pg-wrap">
+  <section class="pg-section">
+    <div class="pg-section-head">
+      <div class="pg-eyebrow" style="color:{{ accentColor }}">{{ t.pgApproachEyebrow }}</div>
+      <h2>{{ t.pgApproachTitle }}</h2>
+      <p>{{ t.pgApproachSub }}</p>
+    </div>
+    <div class="pg-pillars">
+      <sc-for list="{{ offOnpremPage.pillars }}" as="p" hint-placeholder-count="3">
+        <div class="pg-pillar">
+          <div class="tag">{{ p.tag }}</div>
+          <h3>{{ p.title }}</h3>
+          <p>{{ p.desc }}</p>
+          <div class="pg-pillar-list">
+            <sc-for list="{{ p.items }}" as="it" hint-placeholder-count="3">
+              <div><span style="color:{{ accentColor }}">▸</span>{{ it }}</div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section class="pg-section">
+    <div class="pg-section-head">
+      <div class="pg-eyebrow" style="color:{{ accentColor }}">{{ t.pgProcessEyebrow }}</div>
+      <h2>{{ t.pgProcessTitle }}</h2>
+    </div>
+    <div class="pg-process">
+      <sc-for list="{{ offOnpremPage.process }}" as="step" hint-placeholder-count="3">
+        <div class="pg-pstep">
+          <div><div class="ph">{{ step.phase }}</div><div class="ph" style="color:{{ accentColor }};margin-top:4px">{{ step.time }}</div></div>
+          <div><h3>{{ step.title }}</h3><p>{{ step.desc }}</p></div>
+          <div class="pill">{{ step.pill }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section class="pg-section">
+    <div class="pg-section-head">
+      <div class="pg-eyebrow" style="color:{{ accentColor }}">{{ t.pgDelivEyebrow }}</div>
+      <h2>{{ t.pgDelivTitle }}</h2>
+    </div>
+    <div class="pg-deliv">
+      <div class="pg-deliv-grid">
+        <sc-for list="{{ offOnpremPage.deliverables }}" as="d" hint-placeholder-count="4">
+          <div class="pg-deliv-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <div><b>{{ d.title }}</b><span>{{ d.desc }}</span></div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section class="pg-section">
+    <div class="pg-section-head">
+      <div class="pg-eyebrow" style="color:{{ accentColor }}">{{ t.pgFaqEyebrow }}</div>
+      <h2>{{ t.pgFaqTitle }}</h2>
+    </div>
+    <div>
+      <sc-for list="{{ offOnpremPage.faq }}" as="item" hint-placeholder-count="4">
+        <details class="pg-faq-item">
+          <summary>{{ item.q }}<span class="plus">+</span></summary>
+          <p>{{ item.a }}</p>
+        </details>
+      </sc-for>
+    </div>
+  </section>
+
+  <section class="pg-section">
+    <div class="pg-closing">
+      <div>
+        <h2>{{ t.pgClosingTitle }}</h2>
+        <p>{{ t.pgClosingSub }}</p>
+      </div>
+      <a onClick="{{ goAuditOffOnprem }}" class="cta-lift" style="display:inline-flex;align-items:center;justify-content:center;padding:14px 26px;background:{{ accentColor }};color:#000;border-radius:4px;font-weight:700;font-size:13.5px;text-decoration:none;transition:transform .2s;cursor:pointer;font-family:'Geist',sans-serif">{{ t.bookCallBtn }}</a>
+    </div>
+  </section>
+
+  <section class="pg-section" style="padding-top:0">
+    <div class="pg-section-head" style="margin-bottom:20px">
+      <div class="pg-eyebrow" style="color:{{ accentColor }}">{{ t.pgRelatedOfferingEyebrow }}</div>
+    </div>
+    <div class="pg-related">
+      <sc-for list="{{ relatedOfferingLinks }}" as="l" hint-placeholder-count="3">
+        <a onClick="{{ l.onClick }}"><span class="pg-related-eyebrow">{{ t.navOffering }}</span><span class="pg-related-label">{{ l.label }}</span></a>
+      </sc-for>
+    </div>
+  </section>
+</div>
+</sc-if>
+
 <sc-if value="{{ isTerms }}" hint-placeholder-val="{{ false }}">
 <section style="max-width:760px;margin:0 auto;padding:clamp(48px,7vw,80px) clamp(20px,4vw,48px) clamp(64px,8vw,96px)">
   <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:{{ accentColor }};letter-spacing:.06em;margin-bottom:16px">{{ termsPage.eyebrow }}</div>
@@ -3531,7 +3672,7 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 // keys (used everywhere else: state.page, CMS field names, sc-if bindings) unchanged while giving
 // nested, human-readable URLs. Add a new key here + a title/text pair in renderVals() to add a page.
 const SECTOR_SLUGS = { hospitality: 'hotelnictvi-gastro', construction: 'stavebnictvi', realestate: 'reality', manufacturing: 'vyroba', ecommerce: 'ecommerce-logistika' };
-const OFFERING_SLUGS = { ai: 'ai-integrace', mvp: 'mvp-engineering', enterprise: 'enterprise-software', training: 'trenink-tymu' };
+const OFFERING_SLUGS = { ai: 'ai-integrace', mvp: 'mvp-engineering', enterprise: 'enterprise-software', training: 'trenink-tymu', onprem: 'on-premise-ai' };
 
 const LOCKED_SECTORS = [];
 
@@ -4227,6 +4368,13 @@ const DICT = {
     heroSub2: "Or, when the transformation calls for a new internal tool: we build it fast on the same high-scale tech stack.",
     ctaDeployAI: 'Book a Call About Your Savings →', ctaBuildMVP: 'Start the Transformation →',
     heroTrust1: '100% Private Cloud / GDPR', heroTrust2: 'Dozens of hours saved per person, per month', heroTrust3: 'Zero changes to CRM/ERP',
+    heroPhaseTag: '01 Strategy · 02 Deployment · 03 Result',
+    manifestoEyebrow: '// PRINCIPLE',
+    manifesto1: 'Not tasks. The whole operation.',
+    manifesto2: 'Not a demo in a conference room. Deployed into live operations.',
+    manifesto3: 'Not an isolated tool for three people. One AI layer for the whole company.',
+    manifesto4: 'We leave once it runs without us.',
+    homeFaqEyebrow: '// COMMON OBJECTIONS', homeFaqTitle: 'Before you reach out, read this',
     roiEyebrow: '// FINANCIAL IMPACT & ROI', roiTitle: 'What is manual routine work costing your business?',
     roiTeamSize: 'Team Size (back-office / ops / support)', roiWeeklyHours: 'Weekly Routine Hours per Person',
     roiResultLabel: 'ESTIMATED ANNUAL HARD SAVINGS', roiPerMonth: '/ month', roiPerYear: '/ year',
@@ -4343,6 +4491,8 @@ const DICT = {
     caseFilterAll: 'All', caseFilterAi: 'AI Integration', caseFilterMvp: 'Rapid Prototyping', caseFilterEnterprise: 'Enterprise Scalability',
     offeringTrainingLabel: 'Team Training', offeringTrainingTitle: 'Team Training & Handover',
     offeringTrainingText: 'We deploy AI agents and tools directly into your operations — but without a trained team, they sit unused within a month. We teach the people who will actually use them daily: how to prompt effectively, when not to trust an AI output, and how to extend the tool on their own. After handover we stay available for consultations and changes, just at a smaller scale. No generic "future of AI" workshops — just hands-on work on your own data and your own processes.',
+    offeringOnpremTitle: 'On-Premise AI',
+    offeringOnpremText: "The same AI agents and models deployed on your own hardware or private cloud — for data that can't leave the building. No round-trip to a public cloud, no lock-in to a single model vendor.",
     clientPortal: 'Client Portal',
     sectorLockedBadge: 'IN PROGRESS', sectorLockedBrowse: 'See what is live →',
     sectorLockedText: "We're still building this page for your specific industry — no generic filler. Reach out directly and we'll walk through your operation, or see what's already live.",
@@ -4468,6 +4618,13 @@ const DICT = {
     heroSub2: 'Nebo, když transformace potřebuje nový interní nástroj: postavíme ho rychle na stejném technologickém stacku.',
     ctaDeployAI: 'Domluvit hovor o úsporách →', ctaBuildMVP: 'Zahájit transformaci →',
     heroTrust1: '100% privátní cloud / GDPR', heroTrust2: 'Desítky hodin ušetřeno na osobu měsíčně', heroTrust3: 'Bez nutnosti měnit CRM/ERP',
+    heroPhaseTag: '01 Strategie · 02 Nasazení · 03 Výsledek',
+    manifestoEyebrow: '// PRINCIP',
+    manifesto1: 'Ne úkoly. Celý provoz.',
+    manifesto2: 'Ne demo v konferenčce. Nasazení v ostrém provozu.',
+    manifesto3: 'Ne izolovaný nástroj pro tři lidi. Jedna AI vrstva pro celou firmu.',
+    manifesto4: 'Odcházíme, až to běží bez nás.',
+    homeFaqEyebrow: '// ČASTÉ NÁMITKY', homeFaqTitle: 'Než napíšete, přečtěte si tohle',
     roiEyebrow: '// FINANČNÍ NÁVRATNOST & ROI', roiTitle: 'Kolik peněz ztrácí vaše firma na manuální rutině?',
     roiTeamSize: 'Velikost týmu (podpora / administrativa / back-office)', roiWeeklyHours: 'Hodin týdně na rutinní práci na osobu',
     roiResultLabel: 'PŘEDPOKLÁDANÁ ČISTÁ ROČNÍ ÚSPORA', roiPerMonth: '/ měsíc', roiPerYear: '/ rok',
@@ -4583,7 +4740,9 @@ const DICT = {
     caseEmpty: 'Případové studie již brzy.',
     caseFilterAll: 'Vše', caseFilterAi: 'Integrace AI', caseFilterMvp: 'Rychlé prototypování', caseFilterEnterprise: 'Enterprise škálovatelnost',
     offeringTrainingLabel: 'Trénink týmu', offeringTrainingTitle: 'Trénink a předání týmu',
-    offeringTrainingText: 'Nasazujeme AI agenty a nástroje přímo do vašeho provozu — ale bez zaškoleného týmu skončí za měsíc nepoužívané. Naučíme lidi, kteří s nimi budou pracovat každý den: jak promptovat, kdy AI výstupu nevěřit a jak nástroj rozšiřovat sami. Po předání zůstáváme dostupní na konzultace a úpravy, jen v menším rozsahu. Žádné obecné workshopy o „budoucnosti AI" — jen praktická práce na vašich datech a vašich procesech.'
+    offeringTrainingText: 'Nasazujeme AI agenty a nástroje přímo do vašeho provozu — ale bez zaškoleného týmu skončí za měsíc nepoužívané. Naučíme lidi, kteří s nimi budou pracovat každý den: jak promptovat, kdy AI výstupu nevěřit a jak nástroj rozšiřovat sami. Po předání zůstáváme dostupní na konzultace a úpravy, jen v menším rozsahu. Žádné obecné workshopy o „budoucnosti AI" — jen praktická práce na vašich datech a vašich procesech.',
+    offeringOnpremTitle: 'On-Premise AI',
+    offeringOnpremText: 'Stejní AI agenti a modely nasazení přímo na vašem hardwaru nebo ve vašem privátním cloudu — pro data, která nemohou opustit budovu. Žádná cesta do veřejného cloudu, žádná závislost na jednom modelovém dodavateli.'
   }
 };
 
@@ -5919,7 +6078,8 @@ class Component extends DCLogic {
       { idx: '01', key: 'ai', label: t.caseFilterAi, onClick: () => this.selectOffering('ai') },
       { idx: '02', key: 'mvp', label: t.caseFilterMvp, onClick: () => this.selectOffering('mvp') },
       { idx: '03', key: 'enterprise', label: t.caseFilterEnterprise, onClick: () => this.selectOffering('enterprise') },
-      { idx: '04', key: 'training', label: t.offeringTrainingLabel, onClick: () => this.selectOffering('training') }
+      { idx: '04', key: 'training', label: t.offeringTrainingLabel, onClick: () => this.selectOffering('training') },
+      { idx: '05', key: 'onprem', label: t.offeringOnpremTitle, onClick: () => this.selectOffering('onprem') }
     ];
   }
 
@@ -7164,6 +7324,8 @@ class Component extends DCLogic {
       : 'Legacy tech-debt refactoring, complex API orchestration, and cloud-scale infrastructure. We work directly inside your existing stack and stay until the operation runs reliably on its own — with zero-trust architecture and continuous monitoring.';
     const offeringTrainingTitle = t.offeringTrainingTitle;
     const offeringTrainingText = t.offeringTrainingText;
+    const offeringOnpremTitle = t.offeringOnpremTitle;
+    const offeringOnpremText = t.offeringOnpremText;
 
     const offAiPage = s.lang === 'cs' ? {
       offeringEyebrow: '// NABÍDKA · AI INTEGRACE A ADAPTACE',
@@ -7405,6 +7567,66 @@ class Component extends DCLogic {
       ]
     };
 
+    const offOnpremPage = s.lang === 'cs' ? {
+      offeringEyebrow: '// NABÍDKA · ON-PREMISE AI',
+      strip: [
+        { k: 'Nasazení', pre: 'Server na míru u vás nebo v datacentru → ', bold: 'plná kontrola nad daty' },
+        { k: 'Modely', pre: 'Otevřené modely i komerční API dle potřeby → ', bold: 'bez vendor lock-inu' },
+        { k: 'Bezpečnost', pre: 'Žádná data neopouští vaši infrastrukturu → ', bold: '100% on-premise' }
+      ],
+      pillars: [
+        { tag: 'Infrastruktura', title: 'Server dedikovaný jen vaší AI', desc: 'Vlastní hardware u vás nebo v datacentru podle vaší volby — žádné sdílené prostředí, žádný veřejný cloud v cestě.', items: ['Nasazení on-premise nebo v privátním datacentru', 'Sizing podle reálné zátěže vašich agentů', 'Plná kontrola nad tím, kde data fyzicky leží'] },
+        { tag: 'Modely', title: 'Otevřené i komerční modely podle potřeby', desc: 'Nasadíme open-source modely tam, kde stačí, nebo napojíme komerční API tam, kde potřebujete nejvyšší kvalitu — bez závislosti na jednom dodavateli.', items: ['Nasazení otevřených modelů na vašem hardwaru', 'Napojení na komerční API tam, kde dává smysl', 'Změna modelu bez přepisování celého systému'] },
+        { tag: 'Bezpečnost & Compliance', title: 'Data, která nikdy neopustí budovu', desc: 'Pro provozy s citlivými daty — zpracování probíhá výhradně ve vaší infrastruktuře, ne u externího poskytovatele.', items: ['Žádná data odcházející k trénování veřejných modelů', 'Auditní log každého požadavku', 'Splňuje požadavky na lokální zpracování dat'] }
+      ],
+      process: [
+        { phase: 'FÁZE 01', time: '2–6 týdnů (dle velikosti)', title: 'Audit dat, hardwaru a compliance požadavků', desc: 'Ne obecný report o „digitalizaci". Zmapujeme, jaká data musí zůstat uvnitř, jaký hardware už máte a co bude potřeba doplnit.', pill: 'Bez závazku' },
+        { phase: 'FÁZE 02', time: '2–4 týdny', title: 'Nasazení modelu na testovací zátěž', desc: 'Ne demo na schůzce. Model nasazený na váš skutečný hardware a testovaný na reálných datech z vašeho provozu.', pill: 'Funkční pilot' },
+        { phase: 'FÁZE 03', time: 'Dle rozsahu', title: 'Plný provoz a předání', desc: 'Ne jednorázová dodávka. Monitoring, škálování podle zátěže a předání dokumentace vašemu týmu.', pill: 'Plná podpora' }
+      ],
+      deliverables: [
+        { title: 'Analýzu dat a compliance požadavků', desc: 'Zmapované, která data musí zůstat uvnitř a proč.' },
+        { title: 'Vyhodnocení hardwaru a doporučení', desc: 'Konkrétní doporučení, co dokoupit nebo pronajmout, ne obecný seznam.' },
+        { title: 'Návrh technického řešení', desc: 'Architektura nasazení modelu na váš hardware nebo privátní cloud.' },
+        { title: 'Start nasazení podle schváleného návrhu', desc: 'Testovací pilot pak jde podle harmonogramu z návrhu.' }
+      ],
+      faq: [
+        { q: 'Jak drahý je vlastní server na AI?', a: 'Záleží na zátěži — menší nasazení běží na jednotkách tisíc korun měsíčně za hosting, větší na dedikovaném hardwaru. Přesné číslo dáme až po auditu, ne odhadem předem.' },
+        { q: 'Musíme mít vlastní datacentrum?', a: 'Ne. Server může běžet u vás v serverovně, nebo v pronajatém privátním prostoru v ČR/EU — hlavní je, že data neopouští smluvně vymezené prostředí, ne že to fyzicky vlastníte.' },
+        { q: 'Je open-source model horší než ChatGPT?', a: 'Na obecné úlohy ano, bývá slabší. Na úzce definovanou úlohu nad vašimi daty (RAG, klasifikace, extrakce) je rozdíl často minimální — a získáte plnou kontrolu nad daty.' },
+        { q: 'Můžeme později přejít na komerční API, když se rozhodneme?', a: 'Ano, architektura je navržená tak, aby výměna modelu nevyžadovala přepis celého systému.' }
+      ]
+    } : {
+      offeringEyebrow: '// SERVICE · ON-PREMISE AI',
+      strip: [
+        { k: 'Deployment', pre: 'Dedicated hardware on-site or in a data centre → ', bold: 'full data control' },
+        { k: 'Models', pre: 'Open-source models or commercial APIs as needed → ', bold: 'no vendor lock-in' },
+        { k: 'Security', pre: 'No data ever leaves your infrastructure → ', bold: '100% on-premise' }
+      ],
+      pillars: [
+        { tag: 'Infrastructure', title: 'A server dedicated to your AI', desc: 'Your own hardware on-site or in a data centre of your choice — no shared environment, no public cloud in the loop.', items: ['On-premise or private data centre deployment', 'Sized to your agents\' actual load', 'Full control over where your data physically lives'] },
+        { tag: 'Models', title: 'Open-source or commercial models as needed', desc: 'We deploy open-source models where they\'re enough, or wire up commercial APIs where you need top-tier quality — without locking you into one vendor.', items: ['Open-source models deployed on your own hardware', 'Commercial API integration where it makes sense', 'Swapping models without rewriting the whole system'] },
+        { tag: 'Security & Compliance', title: 'Data that never leaves the building', desc: 'For operations with sensitive data — processing happens exclusively inside your own infrastructure, never at an external provider.', items: ['No data ever used to train public models', 'Audit log of every request', 'Meets local data-processing requirements'] }
+      ],
+      process: [
+        { phase: 'PHASE 01', time: '2–6 weeks (depending on size)', title: 'Audit of data, hardware, and compliance needs', desc: "Not a generic 'digitalization' report. We map what data must stay inside, what hardware you already have, and what needs adding.", pill: 'No commitment' },
+        { phase: 'PHASE 02', time: '2–4 weeks', title: 'Model deployed under test load', desc: 'Not a meeting-room demo. A model deployed on your actual hardware and tested on real data from your operation.', pill: 'Working pilot' },
+        { phase: 'PHASE 03', time: 'Scope-dependent', title: 'Full operation and handover', desc: 'Not a one-off delivery. Monitoring, scaling with load, and documentation handed over to your team.', pill: 'Full support' }
+      ],
+      deliverables: [
+        { title: 'An analysis of your data and compliance needs', desc: 'Mapping what data must stay inside, and why.' },
+        { title: 'A hardware evaluation and recommendation', desc: 'A concrete recommendation on what to buy or lease, not a generic checklist.' },
+        { title: 'A technical solution proposal', desc: 'Architecture for deploying the model on your hardware or private cloud.' },
+        { title: 'Deployment kickoff on the approved plan', desc: "The test pilot follows the proposal's timeline." }
+      ],
+      faq: [
+        { q: 'How expensive is running our own AI server?', a: "It depends on load — smaller deployments run for a few thousand crowns a month in hosting, larger ones need dedicated hardware. We give you an exact number after the audit, not a guess upfront." },
+        { q: 'Do we need our own data centre?', a: "No. The server can run in your own server room, or in a leased private space in the EU — what matters is that data never leaves a contractually defined environment, not that you physically own the box." },
+        { q: 'Is an open-source model worse than ChatGPT?', a: "For general tasks, usually yes. For a narrowly defined task over your own data (RAG, classification, extraction), the gap is often minimal — and you get full control over your data." },
+        { q: 'Can we move to a commercial API later if we change our minds?', a: "Yes, the architecture is designed so swapping the model doesn't require rewriting the whole system." }
+      ]
+    };
+
     const focusMeta = [
       { key: 'ai', label: t.caseFilterAi },
       { key: 'mvp', label: t.caseFilterMvp },
@@ -7610,7 +7832,8 @@ class Component extends DCLogic {
       ai: { title: `${offeringAiTitle} — AerisQ`, description: offeringAiText },
       mvp: { title: `${offeringMvpTitle} — AerisQ`, description: offeringMvpText },
       enterprise: { title: `${offeringEnterpriseTitle} — AerisQ`, description: offeringEnterpriseText },
-      training: { title: `${offeringTrainingTitle} — AerisQ`, description: offeringTrainingText }
+      training: { title: `${offeringTrainingTitle} — AerisQ`, description: offeringTrainingText },
+      onprem: { title: `${offeringOnpremTitle} — AerisQ`, description: offeringOnpremText }
     };
     const activeMeta = pageMetaCopy[s.page] || pageMetaCopy.home;
     const metaTitle = activeMeta.title;
@@ -7664,6 +7887,18 @@ class Component extends DCLogic {
     const auditPhoneLabel = isCs ? 'Telefonní číslo (volitelné)' : 'Phone number (optional)';
     const auditPhonePlaceholder = isCs ? '+420 777 000 000' : '+1 555 000 0000';
     const auditCalendlyEmbedUrl = `${CALENDLY_URL}?name=${encodeURIComponent(s.auditName || currentBizName)}&email=${encodeURIComponent(s.auditEmail || '')}&a1=${encodeURIComponent(currentBizName + ' (' + currentPlatform + ' / ' + activeAuditSector + ')')}&utm_campaign=${activeAuditSector}_audit&hide_gdpr_banner=1`;
+
+    const homeFaqItems = isCs ? [
+      { q: 'Zkoušeli jsme AI a nic se nezměnilo. Proč by to teď mělo být jinak?', a: 'Nástroj samotný firmu nezmění. Ke změně dojde, když se s ním změní procesy a to, kdo za co odpovídá. Proto nezačínáme nástrojem, ale zmapováním vašeho reálného provozu.' },
+      { q: 'Máme pilotní projekt, který se nikdy nedostal do produkce. Co uděláte jinak?', a: 'Pilot ověří technologii. Provoz navíc potřebuje pravidla, odpovědnost a lidi, co nástroj denně používají — proto stavíme přímo v ostrém provozu, a jestli to tým reálně používá, počítáme jako součást dodávky, ne jako bonus na konci.' },
+      { q: 'Zkusili jsme ChatGPT nebo proškolili tým, a stejně se nic nezměnilo. Co je u vás jinak?', a: 'ChatGPT pomáhá jednotlivci u jednoho úkolu. Změna v celé firmě potřebuje napojení na vaše data a denní procesy — stavíme systém, který se dá dál rozvíjet, ne jednorázový trik na demo.' },
+      { q: 'Jak dlouho u nás reálně zůstanete?', a: 'Podle rozsahu provozu — u větších to jsou měsíce, ne týdny. Konec definuje výsledek, tedy že to tým reálně provozuje sám, ne datum ve smlouvě.' }
+    ] : [
+      { q: 'We tried AI and nothing changed. Why would this be different?', a: "A tool alone doesn't change a company. Change happens when the processes and who's accountable for what change with it. That's why we don't start with a tool — we start by mapping your actual operation." },
+      { q: 'We have a pilot that never made it to production. What would you do differently?', a: 'A pilot proves the technology. Operations also need rules, accountability, and people who use the tool daily — so we build directly into live operations, and whether your team actually uses it is part of the delivery, not a bonus at the end.' },
+      { q: "We tried ChatGPT or trained the team, and still nothing changed. What's different here?", a: 'ChatGPT helps one person with one task. Company-wide change needs a connection to your own data and daily processes — we build a system that can keep evolving, not a one-off demo trick.' },
+      { q: 'How long do you actually stay?', a: 'Depends on the scope of the operation — for larger ones, months, not weeks. The end is defined by the outcome, meaning your team actually runs it themselves, not a date in a contract.' }
+    ];
 
     const oboryCards = [
       {
@@ -7731,6 +7966,13 @@ class Component extends DCLogic {
         text: isCs ? 'Ne workshop o budoucnosti AI. Procesní diagnostika stávající práce, mapování úzkých hrdel a praktický trénink týmu — odcházíme, až systém firma spolehlivě vede sama.' : 'Not a workshop about the future of AI. Operational workflow diagnostic, bottleneck mapping, and hands-on team training — we leave once your team runs the system reliably on its own.',
         deliverable: isCs ? 'Výstup: Technický blueprint · Kalkulace návratnosti (ROI)' : 'Deliverable: Technical Architecture Blueprint · Defensible ROI Model',
         onClick: () => this.selectOffering('training')
+      },
+      {
+        badge: isCs ? 'PILÍŘ 05 · ON-PREMISE' : 'PILLAR 05 · ON-PREMISE',
+        title: offeringOnpremTitle,
+        text: isCs ? 'Ne data odcházející do veřejného cloudu. Server dedikovaný jen vaší AI, u vás nebo v datacentru — otevřené i komerční modely podle potřeby, bez vendor lock-inu.' : "Not data leaving to a public cloud. A server dedicated to your AI alone, on-site or in a data centre — open-source or commercial models as needed, with no vendor lock-in.",
+        deliverable: isCs ? 'Výstup: Nasazení modelu na váš hardware · Auditní log každého požadavku' : 'Deliverable: Model deployed on your own hardware · Audit log of every request',
+        onClick: () => this.selectOffering('onprem')
       }
     ];
 
@@ -7820,13 +8062,13 @@ class Component extends DCLogic {
       isObory: s.page === 'obory', isNabidka: s.page === 'nabidka',
       sectorsMenuOpen: s.sectorsMenuOpen, offeringsMenuOpen: s.offeringsMenuOpen,
       isOfferingAi: s.page === 'ai', isOfferingMvp: s.page === 'mvp', isOfferingEnterprise: s.page === 'enterprise',
-      isOfferingTraining: s.page === 'training',
+      isOfferingTraining: s.page === 'training', isOfferingOnprem: s.page === 'onprem',
       offeringAiTitle, offeringAiText, offeringMvpTitle, offeringMvpText, offeringEnterpriseTitle, offeringEnterpriseText,
       offeringTrainingTitle, offeringTrainingText,
-      constPage, ecomPage, mfgPage, realPage, hospPage, offAiPage, offMvpPage, offEnterprisePage, offTrainingPage,
+      constPage, ecomPage, mfgPage, realPage, hospPage, offAiPage, offMvpPage, offEnterprisePage, offTrainingPage, offOnpremPage,
       relatedSectorLinks: this.sectorMenuItems.filter(i => i.key !== s.page),
       relatedOfferingLinks: this.offeringMenuItems.filter(i => i.key !== s.page),
-      oboryCards,
+      oboryCards, homeFaqItems,
       nabidkaCards,
       nabidkaPhases,
       hospTitle: hospitalityTitle,
@@ -7849,6 +8091,7 @@ class Component extends DCLogic {
       goAuditOffMvp: () => this.openAuditModal('offering_mvp'),
       goAuditOffEnterprise: () => this.openAuditModal('offering_enterprise'),
       goAuditOffTraining: () => this.openAuditModal('offering_training'),
+      goAuditOffOnprem: () => this.openAuditModal('offering_onprem'),
 
       // Universal Sector & Service Audit Modal exports
       openAuditModal: this.openAuditModal,
