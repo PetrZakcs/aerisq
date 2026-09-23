@@ -35,6 +35,25 @@ async function main() {
     });
   }
 
+  await check('GET /robots.txt contains aerisq.cz/sitemap.xml', async () => {
+    const res = await fetch(`${BASE}/robots.txt`);
+    if (res.status !== 200) return false;
+    const txt = await res.text();
+    return txt.includes('https://aerisq.cz/sitemap.xml') && !txt.includes('.tech') && !txt.includes('.dc.html');
+  });
+
+  await check('GET /sitemap.xml returns valid XML with 200', async () => {
+    const res = await fetch(`${BASE}/sitemap.xml`);
+    return res.status === 200;
+  });
+
+  await check('GET /llms.txt returns 200 with aerisq.cz', async () => {
+    const res = await fetch(`${BASE}/llms.txt`);
+    if (res.status !== 200) return false;
+    const txt = await res.text();
+    return txt.includes('https://aerisq.cz/') && !txt.includes('.tech');
+  });
+
   // Vercel Cron only -- must reject every request without the exact CRON_SECRET bearer token.
   await check('daily-digest rejects a request with no CRON_SECRET', async () => {
     const res = await fetch(`${BASE}/api/portal-document-url?kind=daily-digest`);

@@ -22,7 +22,5 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Disallow: /Privacy-Policy.dc.html
-Disallow: /Terms-of-Service.dc.html
+Sitemap: https://aerisq.cz/sitemap.xml
 
-Sitemap: https://aerisq.tech/sitemap.xml

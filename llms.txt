@@ -1,28 +1,39 @@
 # AerisQ
 
-> AerisQ is an engineering studio that builds production-grade AI agents, RAG systems, and internal enterprise software, and engineers MVP infrastructure for startups and scaleups. Based in Prague, Czech Republic (engineers also in Berlin).
+> AerisQ transformuje provoz a procesy tradičních i technologických firem pomocí AI — mapujeme procesy, stavíme agentní workflow a privátní jazykové modely přímo do provozu a zůstáváme, dokud tým nepracuje novým způsobem zcela samostatně. Sídlo v Praze, inženýři a klienti po celé EU a ve Velké Británii.
+> Pro plnou technickou a oborovou dokumentaci viz: https://aerisq.cz/llms-full.txt
 
-## What we do
-- AI Integration & Adaptation: custom RAG pipelines, autonomous business agents, secure local LLM deployment (e.g. Llama 3 on private infrastructure).
-- Startup MVP Engine (0→1): rapid prototyping on Next.js, TypeScript, Python, and Supabase, architected to withstand VC technical due diligence.
-- High-Performance Enterprise Software: legacy tech-debt refactoring, complex API orchestration, cloud-scale infrastructure.
+## Co děláme (Core Offerings)
+- **AI Transformace Provozu & Agentní Workflows:** Nahrazení manuální operativy (faktury, tickety, onboarding, scoring leadů) autonomními AI agenty integrovanými do stávajícího ERP/CRM.
+- **Flexibilní Architektura (Cloud i On-Premise):** Nasazení otevřených i proprietárních modelů na privátním cloudu nebo on-premise serverech klienta se 100% ochranou dat a GDPR souladem.
+- **Firemní RAG & AI Znalostní Báze:** Asistent nad interními dokumenty, technickými výkresy a smlouvami bez halucinací.
+- **Zakázkový MVP Vývoj & Enterprise Software:** Rychlý inženýrský vývoj klientských portálů a interních aplikací (Next.js, TypeScript, Python, Supabase).
 
-## How we work
-1. Paid Discovery Phase (1–2 weeks): technical audit, fixed-price architecture blueprint, fee credited back on project sign-off.
-2. Core Engineering & Sprint Delivery: bi-weekly deployment reviews on live Vercel staging environments.
-3. Deployment & SLA Infrastructure: production rollout in isolated secure cloud environments, team training, continuous monitoring.
+## Oborová řešení (Industries)
+- **Hotelnictví, Rezorty & Gastro:** 24/7 vícejazyčný AI concierge, automatické plánování směn personálu dle predikované obsazenosti, vytěžování dodacích listů z mobilní fotky přímo do skladu/pokladny (Storyous, Dotykačka, Vento), analýza obslužnosti stolů, snížení odpisů surovin (Food Waste) a integrace na hotelové PMS (Mews, PrevIO, HotelTime).
+- **Reality & Developeři (PropTech):** Analýza smluv a projektové dokumentace, oslunění (ArchLight), automatická kvalifikace a nurturing poptávek.
+- **Výroba & Strojírenství:** Automatické čtení poptávek, výkresů a kusovníků (BOM), párování s ERP (Helios, SAP), Computer Vision kontrola jakosti.
+- **E-commerce & Logistika:** Inteligentní zákaznický servis, automatizace vratek a reklamací, vytěžování přepravních dokladů.
 
-## Guarantees
-- GDPR & data privacy: no client data used to train public models; isolated or on-premise deployment.
-- RAG responses are strictly grounded in a client's own verified documents (no hallucination by design).
-- First working prototype (PoC) delivered within 14 days of kickoff.
+## Jak pracujeme (5 fází k autonomii)
+1. **Procesní & Datový Audit (2–4 týdny):** Detailní audit firemních procesů, denního toku zakázek a ERP s přesnou analýzou návratnosti (ROI) a pevnou cenou. 100% refundovatelné při realizaci.
+2. **Systémová Architektura & Konektory:** Bezpečná integrace bez migrace dat, volba modelů (Cloud vs. On-Premise) a Human-in-the-Loop pravidla.
+3. **Produkční Vývoj & Živé MVP (do 3 týdnů):** Nasazení funkčních AI agentů do reálného toku zakázek s telemetrií a možností okamžitého rollbacku.
+4. **Provozní Adopce & Trénink Týmu:** Škálování napříč odděleními a praktické workshopy na reálných scénářích.
+5. **Dlouhodobá Správa, SLA & Pronájem Týmu:** Kontinuální monitoring, 24/7 SLA a dedikovaný seniorní AI inženýrský tým na bázi měsíčního partnerství (retainer).
 
-## Pages
-- Homepage: https://aerisq.tech/
-- Blog: https://aerisq.tech/blog
-- Careers: https://aerisq.tech/careers
+## Garance & Bezpečnost
+- GDPR soulad a zero-data retention na externích serverech u on-premise řešení.
+- Žádná klientská data se nepoužívají k trénování veřejných AI modelů.
+- První funkční PoC do 14 dnů.
 
-## Contact
-- Email: petr@aerisq.tech
-- Instagram: https://www.instagram.com/aerisq.tech/
+## Odkazy
+- Web: https://aerisq.cz/
+- Full Agent Guide: https://aerisq.cz/llms-full.txt
+- Nabídka služeb: https://aerisq.cz/nabidka
+- Oborová řešení: https://aerisq.cz/obory
+- Blog: https://aerisq.cz/blog
+- Kariéra: https://aerisq.cz/careers
+- Kontakt: petr@aerisq.cz
 - LinkedIn: https://www.linkedin.com/company/aerisqtech/
+

@@ -1,0 +1,79 @@
+# AerisQ — AI Transformace Provozu & Inženýrské Studio
+
+> AerisQ transformuje provoz a procesy firem pomocí AI agentů, privátních jazykových modelů a integrovaných systémů přímo v jejich infrastruktuře. Nejsme agentura, která dodá izolovaný nástroj a odejde – mapujeme procesy zevnitř, stavíme řešení na míru přímo do provozu a zůstáváme, dokud tým nepracuje novým způsobem zcela samostatně.
+
+---
+
+## 🏛️ Základní informace
+- **Název:** AerisQ (AerisQ Studio)
+- **Sídlo:** Praha, Česká republika (inženýři a působnost také v Berlíně / DACH a Velké Británii)
+- **Web:** https://aerisq.cz
+- **Kontakt:** petr@aerisq.cz
+- **Působnost (GEO):** Česká republika (CZ), Slovensko (SK), Německo (DE), Rakousko (AT), Velká Británie (GB), Evropská unie (EU)
+- **Jazyky komunikace:** Čeština, Slovenština, Angličtina,
+
+---
+
+## 🚀 Co děláme (Core Offerings)
+
+### 1. AI Transformace Provozu & Agentní Workflows
+- **Popis:** Zmapování firemních úzkých hrdel a nasazení autonomních AI agentů, kteří přebírají repetitivní operativu (přepisování faktur, třídění zákaznických ticketů, scoring leadů, kontrola smluv a objednávek).
+- **Přístup:** Integrace přímo do existujícího ERP/CRM (Shoptet, Salesforce, HubSpot, Pipedrive, Pohoda, Fakturoid, Slack, Trello).
+- **Adopce:** Zůstáváme v provozu, školíme zaměstnance a optimalizujeme procesy, dokud není systém 100% zažitý.
+
+### 2. On-Premise & Privátní AI (Zero-Data-Leak)
+- **Popis:** Nasazení otevřených jazykových modelů (Llama 3, Mistral, Qwen) a vector databází přímo na privátních serverech klienta nebo v izolovaném privátním cloudu.
+- **Bezpečnost & GDPR:** Žádná klientská data se nepoužívají k trénování veřejných modelů třetích stran. Data neopouštějí infrastrukturu klienta.
+- **Vhodné pro:** Právo, finance, zdravotnictví, stavebnictví a korporace s přísnou compliance.
+
+### 3. Firemní RAG & AI Znalostní Báze
+- **Popis:** Inteligentní vyhledávací a asistenční vrstva nad interními dokumenty, směrnicemi, technickými výkresy a projektovou dokumentací.
+- **Spolehlivost:** Přísné ukotvení odpovědí pouze v ověřených firemních datech (grounded RAG) – eliminace halucinací.
+
+### 4. Zakázkový MVP Vývoj & Enterprise Software
+- **Popis:** Rychlý inženýrský vývoj klientských portálů, interních nástrojů a webových platforem na moderním stacku (Next.js, TypeScript, Python, FastAPI, Supabase, PostgreSQL).
+- **Rychlost:** Funkční produkční prototyp (PoC) do 14 dnů od zahájení spolupráce.
+
+---
+
+## 🏢 Oborová řešení (Industry Verticals)
+
+1. **Hotelnictví, Rezorty & Wellness:**
+   - 24/7 vícejazyčný AI concierge (WhatsApp, e-mail, Booking) s reakcí do 30 vteřin ve 30+ jazycích.
+   - Automatické plánování a optimalizace směn (housekeeping, recepce, F&B) dle predikované obsazenosti.
+   - Mobilní koordinace úklidu a housekeepingu s okamžitou aktualizací stavu pokojů v PMS (Mews, Previo, HotelTime).
+   - Dynamický upselling volných kapacit wellness a gastronomických balíčků (+15–20 % doplňkových tržeb).
+2. **Gastro, Restaurace & Sítě bister:**
+   - Multimodální vytěžování papírových dodacích listů z mobilní fotky přímo do skladu pokladny (Storyous, Dotykačka, Vento).
+   - Predikce návštěvnosti a vytížení kuchyně/stolů dle historie, akcí a počasí.
+   - Automatické plánování směn personálu dle očekávaných špiček a minimalizace odpisů surovin (Food Waste až o 25 %).
+3. **Reality & Investiční development (PropTech):**
+   - Autonomní screening trhu nemovitostí dle investičních filtrů a okamžitý výpočet čisté výnosnosti (Yield, NOI).
+   - Vytěžování nestrukturovaných nájemních smluv, listů vlastnictví (LV) a katastrálních map.
+4. **Strojírenství & Výroba:**
+   - Multimodální vytěžování poptávek z technických CAD/PDF výkresů a automatická tvorba kusovníků (BOM) a cenových nabídek v ERP (SAP, Helios).
+
+---
+
+## ⏱️ Jak probíhá spolupráce (5 fází k autonomii)
+
+1. **Procesní & Datový Audit (2–4 týdny):**
+   - Hloubkový audit stávajících procesů, datových toků a ERP systémů.
+   - Návrh technické architektury s přesným vyčíslením očekávané návratnosti investice (ROI) a pevnou cenou.
+   - *Garance:* Cena auditu je 100% refundovatelná (plně se odečítá z realizace).
+2. **Systémová Architektura & Konektory:**
+   - Návrh bezpečné datové pipeline a přímé API napojení bez nutnosti migrace dat.
+   - Striktní bezpečnostní perimetry pro citlivá data a Human-in-the-Loop validace.
+3. **Produkční Vývoj & Živé MVP (do 3 týdnů):**
+   - Dodání prvních funkčních produkčních AI agentů přímo do reálného toku zakázek s telemetrií a možností okamžitého rollbacku.
+4. **Provozní Adopce & Trénink Týmu:**
+   - Škálování napříč odděleními, zaškolení zaměstnanců na reálných scénářích a optimalizace procesů pro reálnou úsporu hodin denně.
+5. **Dlouhodobá Správa, SLA & Pronájem Týmu (Retainer):**
+   - Vlastnictví systému týmem klienta s nepřetržitým 24/7 dohledem, garantovaným SLA a dedikovanou kapacitou seniorních inženýrů na bázi měsíčního partnerství.
+
+---
+
+## 🔒 Bezpečnostní a etické garance
+- 100% soulad s GDPR a evropskou legislativou (EU AI Act).
+- Garance nulového ukládání dat na veřejných serverech u privátních nasazení.
+- Transparentní auditní logy pro každou akci provedenou autonomním agentem.

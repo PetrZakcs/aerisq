@@ -2976,10 +2976,10 @@ class Component extends DCLogic {
     newProjectDraftsByClient: {},
     newDocProjectId: '', newDocTitle: '', newDocCategory: 'general', newDocFile: null,
     projectDrafts: {},
-    heroTitleEn: 'We replace your manual workflows with AI agents that run in production.',
-    heroSubEn: 'Not a chatbot demo. We map your actual bottleneck — invoices, tickets, back-office data entry — build the pipeline that replaces it, deploy it into your existing stack, and stay until your team runs it without us.',
-    heroTitleCs: 'Nahrazujeme vaše manuální procesy AI agenty, kteří běží v produkci.',
-    heroSubCs: 'Žádné demo chatbota. Zmapujeme váš skutečný problém — faktury, tickety, ruční přepis dat — postavíme pipeline, která ho nahradí, nasadíme ji do vaší infrastruktury a zůstaneme, dokud ji váš tým neumí provozovat sám.',
+    heroTitleEn: "We don't just ship an AI tool. We transform how your operation actually runs.",
+    heroSubEn: 'We are not an agency that builds a tool and disappears. We map your internal processes, build tailored infrastructure directly for you, and stay on-site with your team until they run the new way of working 100% independently.',
+    heroTitleCs: 'Nestavíme jen AI nástroj. Transformujeme, jak váš provoz reálně funguje.',
+    heroSubCs: 'Nejsme agentura, která vyvine nástroj a zmizí. Zmapujeme vaše interní procesy, postavíme infrastrukturu přímo Vám na míru a zůstáváme v provozu s vašimi lidmi, dokud nový způsob práce neřídí váš tým 100% samostatně.',
     auditScarcity: '◆ Only 3 audit slots open this quarter',
     openWorkHiring: true,
     openWorkTitle: "We're hiring.",
@@ -4105,7 +4105,7 @@ Tým AerisQ`;
     const company = lead.company || lead.name || 'Klient';
     const problem = lead.problem || 'Automatizace kritických procesů a nasazení AI agenta';
 
-    const proposal = `✨ NÁVRH SPOLUPRÁCE & PHASE 0 SCOPE PRO: ${company}\n\n1. CÍL PROJEKTU:\nEliminace manuální rutiny (${problem.slice(0, 120)}...) a nasazení autonomní AI pipeline na EU infrastruktuře.\n\n2. ARCHITEKTURA ŘEŠENÍ:\n• Fáze 1 (Discovery & Architektura, 1–2 týdny): Mapování datových toků, specifikace webhooků, napojení na CRM/ERP.\n• Fáze 2 (Engineering & RAG Agents, 3–4 týdny): Vývoj integrační vrstvy, zero-retention guardrails, testovací sandbox.\n• Fáze 3 (Deployment & SLA, 1 týden): Produkční nasazení, školení týmu, předání zdrojových kódů a SLA monitoring.\n\n3. GARANCE & BEZPEČNOST:\n• Zero Data Retention (žádná klientská data pro veřejný trénink)\n• SLA odezva < 4 hodiny\n• 100% vlastnictví zdrojového kódu klientem`;
+    const proposal = `✨ NÁVRH SPOLUPRÁCE & PHASE 0 SCOPE PRO: ${company}\n\n1. CÍL PROJEKTU:\nEliminace manuální rutiny (${problem.slice(0, 120)}...) a nasazení autonomní AI pipeline na EU infrastruktuře.\n\n2. ARCHITEKTURA ŘEŠENÍ:\n• Fáze 1 (Discovery & Architektura, 2–6 týdnů): Mapování datových toků, specifikace webhooků, napojení na CRM/ERP.\n• Fáze 2 (Engineering & RAG Agents, 3–4 týdny): Vývoj integrační vrstvy, zero-retention guardrails, testovací sandbox.\n• Fáze 3 (Deployment & SLA, 1 týden): Produkční nasazení, školení týmu, předání zdrojových kódů a SLA monitoring.\n\n3. GARANCE & BEZPEČNOST:\n• Zero Data Retention (žádná klientská data pro veřejný trénink)\n• SLA odezva < 4 hodiny\n• 100% vlastnictví zdrojového kódu klientem`;
 
     const existingNotes = (s.leadNotesDrafts[leadId] !== undefined) ? s.leadNotesDrafts[leadId] : (lead.notes || '');
     const updatedNotes = existingNotes ? `${existingNotes}\n\n${proposal}` : proposal;
