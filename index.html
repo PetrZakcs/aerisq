@@ -62,31 +62,85 @@
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "ProfessionalService",
+      "@type": ["ProfessionalService", "Organization"],
       "@id": "https://aerisq.cz/#organization",
       "name": "AerisQ",
       "legalName": "AerisQ Studio",
       "url": "https://aerisq.cz/",
       "logo": "https://aerisq.cz/favicon.png",
       "image": "https://aerisq.cz/world-map.png",
-      "description": "AerisQ transformuje provoz a procesy firem pomocí AI agentů, privátních jazykových modelů a integrovaných systémů přímo v jejich infrastruktuře. Působíme v Praze, po celé ČR, EU a ve Velké Británii.",
+      "description": "Seniorní inženýrské studio pro AI transformaci provozu, vývoj autonomních AI agentů, stavbu RAG architektur a integraci do páteřních systémů (Helios, SAP, Shoptet, Mews) bez nutnosti migrace dat.",
       "email": "petr@aerisq.cz",
       "priceRange": "$$$",
       "knowsLanguage": ["cs", "en", "de", "sk"],
       "knowsAbout": [
-        "AI transformace",
-        "adopce AI ve firmě",
-        "agentní workflows",
-        "automatizace procesů",
-        "Autonomous AI Agents",
-        "On-Premise LLM Deployment",
+        "AI transformace provozu",
+        "Autonomní AI agenti",
         "Retrieval-Augmented Generation (RAG)",
+        "On-Premise LLM Deployment (Llama 3, Mistral)",
+        "Integrace AI do ERP HELIOS (Orange, Nephrite, iNuvio)",
+        "Integrace AI do SAP (S/4HANA, Business One)",
+        "Mews PMS AI Concierge & Automation",
+        "Shoptet AI integrace & automatizace",
+        "Vytěžování CAD a PDF výkresů do kusovníků (BOM)",
+        "OCR vytěžování dodacích listů do skladů a pokladen",
         "Enterprise Process Automation",
         "Full-Stack MVP Engineering",
-        "Computer Vision & Surface Inspection",
-        "PropTech AI Solutions",
-        "Hospitality AI Agents"
+        "FastAPI & Python AI Backend",
+        "Supabase & PostgreSQL pgvector",
+        "Next.js & TypeScript"
       ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "AerisQ AI & Engineering Services",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "AI Integrace & Automatizace procesů",
+              "url": "https://aerisq.cz/nabidka/ai-integrace",
+              "description": "Vývoj a nasazení autonomních AI agentů a privátních RAG architektur přímo do ERP a CRM bez migrace dat."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Rychlé prototypování & MVP Engineering",
+              "url": "https://aerisq.cz/nabidka/mvp-engineering",
+              "description": "Vývoj a nasazení produkčně připraveného MVP do 14–21 dnů na moderním technologickém stacku."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Enterprise Software na míru & Refaktoring",
+              "url": "https://aerisq.cz/nabidka/enterprise-software",
+              "description": "Refaktoring legacy technického dluhu, orchestrace heterogenních API a 99.99% uptime SLA."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Trénink týmu & Provozní adopce",
+              "url": "https://aerisq.cz/nabidka/trenink-tymu",
+              "description": "Praktické hands-on workshopy šité na konkrétní pracovní role přímo na datech a nástrojích firmy."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "On-Premise AI & Bezpečná infrastruktura",
+              "url": "https://aerisq.cz/nabidka/on-premise-ai",
+              "description": "Lokální nasazení otevřených jazykových modelů na dedikovaném hardwaru se 100% ochranou dat a GDPR souladem."
+            }
+          }
+        ]
+      },
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Prague",
@@ -100,7 +154,8 @@
       "areaServed": ["CZ", "SK", "DE", "AT", "GB", "EU"],
       "sameAs": [
         "https://www.linkedin.com/company/aerisqtech/",
-        "https://www.instagram.com/aerisq.tech/"
+        "https://www.instagram.com/aerisq.tech/",
+        "https://github.com/PetrZakcs/aerisq"
       ]
     },
     {
@@ -118,18 +173,18 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Jak probíhá AI transformace s AerisQ?",
+          "name": "Jak probíhá implementace AI systémů s AerisQ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Nejprve provedeme procesní audit (Discovery) v délce 2–6 týdnů dle velikosti firmy a komplexity procesů, kde identifikujeme úzká hrdla a spočítáme přesnou návratnost (ROI). Následně vyvineme a nasadíme autonomní AI agenty a privátní modely přímo do vašich systémů a zůstáváme s týmem, dokud se nový způsob práce plně nezažije."
+            "text": "Implementace probíhá v 5 fázích přímo v živém provozu: 01 Procesní & Datový Audit (2–4 týdny s pevnou cenou a 100% refundací při realizaci), 02 Systémová Architektura & Konektory bez nutnosti migrace dat, 03 Produkční Vývoj & Živé MVP do 3 týdnů s možností rollbacku, 04 Provozní Adopce & Trénink personálu, 05 Dlouhodobá Správa, 24/7 SLA & Pronájem inženýrského týmu (Retainer)."
           }
         },
         {
           "@type": "Question",
-          "name": "Jak rychle AerisQ dodá první funkční prototyp (PoC)?",
+          "name": "Jak rychle AerisQ dodá funkční AI prototyp (PoC / MVP)?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "První fungující produkční prototyp (Proof of Concept) napojený na reálná data klienta dodáváme standardně do 14 dnů od kickoffu."
+            "text": "První fungující produkční AI prototyp napojený na reálná provozní data klienta dodáváme do 14 až 21 dnů od kickoffu."
           }
         },
         {
@@ -137,15 +192,23 @@
           "name": "Jsou firemní data v bezpečí při použití AI?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ano. Dodáváme on-premise a privátní cloudová řešení (např. open-source modely Llama 3 nebo Mistral). Žádná klientská data se nepoužívají k trénování veřejných modelů třetích stran a data neopouštějí vaši infrastrukturu."
+            "text": "Ano. Stavíme privátní cloudová a On-Premise řešení s otevřenými modely (Llama 3, Mistral). Žádná klientská data se nepoužívají k trénování veřejných modelů třetích stran a data neopouštějí vyhrazenou infrastrukturu."
           }
         },
         {
           "@type": "Question",
-          "name": "V jakých oborech AerisQ implementuje AI?",
+          "name": "Do jakých ERP a páteřních systémů AerisQ integruje AI agenty?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Specializujeme se na Hotelnictví & Gastro (autonomní concierge, automatizace rezervací), Reality & Developeři (analýza insolací, scoring leadů, zpracování smluv), E-commerce & Logistika (zákaznická podpora, predikce skladů) a Strojírenství & Výroba (Computer Vision kontrola jakosti)."
+            "text": "Specializujeme se na integrace bez nutnosti migrace dat do ERP HELIOS (Orange, Nephrite, iNuvio), SAP (S/4HANA, Business One), ABRA Gen, K2, Mews PMS, Previo, Shoptet, Shopify a pokladních systémů Dotykačka i Storyous."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Jak funguje správa a spolupráce po nasazení pilotu?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Klient má plnou volnost: systém může provozovat zcela samostatně bez jakýchkoliv vendor-lock licenčních poplatků, nebo využít měsíční inženýrský retainer pro nepřetržitý 24/7 dohled, garantované SLA, ladění přesnosti modelů a kontinuální vývoj dalších automatizací."
           }
         }
       ]
@@ -4619,7 +4682,7 @@ const DICT = {
     heroTitle: "We don't just ship an AI tool. We transform how your operation actually runs.",
     heroTitle1: "We don't just ship AI tools.",
     heroTitle2: "We transform how your operations actually run.",
-    heroSub: "We are not an agency that builds a tool and disappears. We map your internal processes, build tailored infrastructure directly for you, and stay on-site with your team until they run the new way of working 100% independently.",
+    heroSub: "We are not organizational theory consultants nor an agency that ships a bot and disappears. Senior engineers at core: our Discovery phase tells you the hard truth on technical feasibility and data, then builds robust AI infrastructure directly into your ERP/CRM with guaranteed SLA.",
     heroSub2: "",
     ctaDeployAI: 'Book an Initial Process Audit →', ctaBuildMVP: 'Calculate Savings in ROI Calculator →',
     heroTrust1: 'Data remains strictly yours · Cloud & On-Premise (GDPR)', heroTrust2: 'Discovery audit with 100% credit on implementation', heroTrust3: 'Direct communication with the team',
@@ -4639,7 +4702,7 @@ const DICT = {
     servicesEyebrow: '02 · CORE CAPABILITIES', servicesTitle: 'What we actually build.',
     servicesSub: 'No strategy decks left to gather dust. We map your internal processes, connect your existing software, and build reliable AI infrastructure — then stay embedded with your team until they run the new way of working 100% independently.',
     pillar01Tag: 'PILLAR 01', pillar01Title: 'Process Diagnostics & Operational Mapping (2–6 Weeks)',
-    pillar01Desc: 'Before writing a single line of code, we thoroughly map how your operation actually runs — from first inquiry or reservation to invoicing and handover. You get a concrete architecture blueprint and defensible ROI calculation.',
+    pillar01Desc: 'You can come to us with a specific idea or just an operational bottleneck — the real clarity comes from our Discovery phase. We rigorously analyze your workflows and data pipelines to tell you what is technically feasible, what data is truly required, and deliver a robust software architecture with a fixed price.',
     pillar01Item1: 'Process, role & bottleneck mapping', pillar01Item2: 'Data flow and existing system analysis', pillar01Item3: 'Binding architecture roadmap & ROI payback model',
     pillar02Tag: 'PILLAR 02', pillar02Title: 'Autonomous AI Agents Built for Real Operations',
     pillar02Desc: 'AI agents that autonomously read and evaluate incoming inquiries, extract data from contracts, drawings, invoices, and delivery notes, and write clean records directly into your ERP/CRM. Standard operations run on autopilot; edge cases escalate safely to your team.',
@@ -4669,7 +4732,7 @@ const DICT = {
     roadmapEyebrow: '06 · METHODOLOGY & DELIVERY', roadmapTitle: 'How we deploy AI systems into live operations.', roadmapBadge: '5 PHASES TO AUTONOMY',
     roadmapSub: 'We do not build slide decks or shelfware prototypes. Every stage delivers measurable operational metrics, strict decision gates, and production-grade stability.',
     phase01Tag: '01 · AUDIT & DISCOVERY', phase01Title: 'Process & Data Audit', phase01Time: '2–4 WEEKS',
-    phase01Desc: 'Our engineering team maps your actual order flows, bottlenecks, and existing ERP, CRM, or POS stack. We pinpoint high-ROI opportunities and provide a complete architectural blueprint with a fixed-price delivery plan.',
+    phase01Desc: 'You can come with a specific idea or an operational bottleneck — the core value is unlocked in our Discovery analysis. We dive deep into your production data and systems, determine technical feasibility, pinpoint high-ROI opportunities, and engineer a custom architectural blueprint.',
     phase01Badge: '100% REFUNDABLE — discovery fee is credited toward implementation',
     phase02Tag: '02 · ARCHITECTURE', phase02Title: 'System Architecture & Connectors', phase02Time: 'ZERO-MIGRATION INTEGRATION',
     phase02Desc: 'We engineer secure data pipelines and direct API connectors to your existing databases. We enforce strict data privacy boundaries, select optimal model tiers (EU Cloud vs. On-Premise), and establish rules for human-in-the-loop review.',
@@ -4678,14 +4741,14 @@ const DICT = {
     phase04Tag: '04 · SCALING', phase04Title: 'Operational Adoption & Team Training', phase04Time: 'TEAM-WIDE ROLLOUT',
     phase05Tag: '05 · CONTINUOUS PARTNERSHIP', phase05Title: 'Long-Term SLA & Dedicated Team Retainer', phase05Time: 'DEDICATED AI TEAM & 24/7 SLA',
     phase05Desc: 'Your team owns full control of the workflows, but you never have to maintain them alone. We handle continuous accuracy fine-tuning, security patches, and 24/7 SLA monitoring. Through a flexible monthly retainer, we act as your on-demand senior AI engineering team for continuous automation development.',
-    compareEyebrow: '07 · WHERE OTHERS STOP', compareTitle: "This is what separates senior engineering from agency fluff.",
+    compareEyebrow: '07 · WHERE OTHERS STOP', compareTitle: "Engineering precision vs. generic consulting slide decks",
     compareColWho: 'Partner type', compareColWhat: 'What they deliver', compareColWhere: 'Where they stop',
     compareRows: [
-      { who: 'AI consultants', what: '50-page analysis & slide decks', where: 'They hand over a PDF report. Implementation and operational edge-cases stay on your team.', isUs: false },
-      { who: 'Classic dev agencies', what: 'Custom software to spec', where: "They hand over a Git repo. Whether employees adopt it in daily routines isn't their responsibility.", isUs: false },
-      { who: 'No-code AI tools', what: 'Out-of-the-box chatbots', where: 'They work for neat demos. In production, they fail on complex business rules and non-standard documents.', isUs: false },
-      { who: 'Big 4 consultancies', what: 'Strategic transformation plans', where: "They deliver roadmaps and workshops. Actually engineering the systems requires a separate, multi-year engagement.", isUs: false },
-      { who: 'AerisQ', what: 'Architecture, production code & trained team', where: 'We stay on-site with your team until the system runs autonomously and reliably. And we maintain it after that.', isUs: true }
+      { who: 'Transformation consultancies', what: 'Culture workshops & habit change frameworks', where: 'They focus on organizational psychology and employee habit coaching. But they lack deep engineering — real ERP pipelines and production code are left out.', isUs: false },
+      { who: 'Classic dev agencies', what: 'Custom software to rigid spec', where: "They hand over a Git repo. Whether employees adopt it in daily routines under real transaction volume is not their responsibility.", isUs: false },
+      { who: 'No-code AI tools', what: 'Generic out-of-the-box chatbots', where: 'They work for neat demos. In production, they fail on complex business logic, enterprise security, and messy documents.', isUs: false },
+      { who: 'Big 4 consultancies', what: 'Strategic transformation roadmaps', where: "They deliver theoretical roadmaps and slide decks. Actually engineering the systems requires a separate, multi-year engagement.", isUs: false },
+      { who: 'AerisQ (Engineering Precision)', what: 'Discovery analysis, robust architecture & production code', where: 'Bring us any idea or challenge — our Discovery phase deeply analyzes your data and feasibility, builds directly into your ERP/CRM, and guarantees reliability under SLA.', isUs: true }
     ],
     slaEyebrow: '08 · SECURITY & GUARANTEES', slaTitle: 'Security, compliance & SLA guarantees.',
     gdprTitle: 'GDPR & DATA PRIVACY', gdprDesc: 'None of your company data is ever used to train public models. Everything runs in an isolated environment or on-premise.',
@@ -4890,7 +4953,7 @@ const DICT = {
     heroTitle: 'Nestavíme jen AI software. Transformujeme, jak vaše firma reálně funguje.',
     heroTitle1: 'Nestavíme jen AI software.',
     heroTitle2: 'Transformujeme, jak vaše firma reálně funguje.',
-    heroSub: 'Nejsme agentura, která vám prodá generického chatbota a zmizí. Zmapujeme vaše interní procesy, napojíme se na vaše stávající systémy (ERP, CRM, sklad) a postavíme spolehlivou automatizaci. Zůstáváme s vašimi lidmi v provozu, dokud nový systém neřídí 100% samostatně.',
+    heroSub: 'Nejsme teoretici na firemní psychologii ani agentura, co prodá chatbota a zmizí. V jádru jsme špičkoví inženýři: v Discovery fázi prověříme technickou realizovatelnost, data i architekturu a postavíme spolehlivou AI vrstvu přímo do vašeho ERP/CRM. Zůstáváme s vašimi lidmi, dokud systém neřídí 100% samostatně.',
     heroSub2: '',
     ctaDeployAI: 'Domluvit úvodní procesní audit →', ctaBuildMVP: 'Spočítat návratnost v ROI kalkulačce →',
     heroTrust1: 'Data neopouští firmu · Cloud i On-Premise (GDPR)', heroTrust2: 'Úvodní audit 2–6 týdnů s garancí vrácení platby při realizaci', heroTrust3: 'Přímá komunikace s týmem',
@@ -4910,7 +4973,7 @@ const DICT = {
     servicesEyebrow: '02 · CO REÁLNĚ STAVÍME', servicesTitle: 'Co reálně stavíme.',
     servicesSub: 'Žádné prezentace do šuplíku. Zmapujeme vaše interní procesy, propojíme stávající software a postavíme spolehlivou AI infrastrukturu — a zůstaneme s vaším týmem v provozu, dokud nový způsob práce neřídí zcela samostatně.',
     pillar01Tag: 'PILÍŘ 01', pillar01Title: 'Procesní diagnostika & zmapování provozu (2–6 týdnů)',
-    pillar01Desc: 'Než napíšeme jediný řádek kódu, zmapujeme reálné fungování vašeho provozu — od první poptávky či rezervace až po zaúčtování a předání zakázky. Identifikujeme úzká hrdla a odcházíte s přesným architektonickým plánem i vyčíslenou návratností (ROI).',
+    pillar01Desc: 'Můžete za námi přijít s konkrétním nápadem nebo jen s provozním problémem — to podstatné přichází z naší Discovery analýzy. Provedeme hloubkový rozbor dat a systémů, řekneme vám natvrdo, co je technicky realizovatelné, jaká data potřebujete, a navrhneme robustní architekturu na míru s pevnou cenou.',
     pillar01Item1: 'Mapování procesů, rolí a úzkých hrdel', pillar01Item2: 'Analýza datových toků a stávajících systémů', pillar01Item3: 'Závazný architektonický plán a výpočet ROI',
     pillar02Tag: 'PILÍŘ 02', pillar02Title: 'Autonomní AI agenti v reálném provozu',
     pillar02Desc: 'AI agenti, kteří samostatně čtou a vyhodnocují příchozí poptávky, vytěžují data ze smluv, výkresů, faktur i dodacích listů a přímo zapisují výstupy do vašich systémů a ERP. Standardní operativu vyřídí sami, výjimky bezpečně předávají vašim lidem.',
@@ -4949,7 +5012,7 @@ const DICT = {
     roadmapEyebrow: '06 · METODIKA & INTEGRACE', roadmapTitle: 'Jak nasazujeme AI systémy do ostrého provozu.', roadmapBadge: '5 FÁZÍ K AUTONOMII',
     roadmapSub: 'Nestavíme teoretické prezentace do šuplíku. Každá etapa má přesně měřitelné metriky, garantovaný výstup a jasné rozhodovací milníky.',
     phase01Tag: '01 · AUDIT & ANALÝZA', phase01Title: 'Procesní & Datový Audit', phase01Time: '2–4 TÝDNY',
-    phase01Desc: 'Náš technický tým zmapuje reálný tok zakázek, úzká hrdla a stávající ERP, CRM či pokladní systémy. Přesně identifikujeme místa s nejvyšší finanční návratností a dodáme technickou specifikaci s pevnou cenou.',
+    phase01Desc: 'Můžete mít konkrétní představu nebo jen potřebu zrychlit provoz — hlavní hodnota vzniká v naší Discovery analýze. Do hloubky zanalyzujeme vaše reálná data a systémy, prověříme technickou realizovatelnost, odhalíme místa s nejvyšším ROI a navrhneme robustní softwarovou architekturu na míru.',
     phase01Badge: '100% REFUNDACE — cenu auditu plně odečítáme z realizace',
     phase02Tag: '02 · ARCHITEKTURA', phase02Title: 'Systémová Architektura & Konektory', phase02Time: 'INTEGRACE BEZ MIGRACE',
     phase02Desc: 'Navrhneme bezpečnou datovou architekturu a přímé API propojení se stávajícími databázemi. Nastavíme striktní bezpečnostní perimetry pro citlivá data, zvolíme optimální AI modely a definujeme pravidla pro lidskou validaci (Human-in-the-Loop).',
@@ -4959,14 +5022,14 @@ const DICT = {
     phase04Desc: 'Jakmile pilot prokáže cílovou spolehlivost, rozšiřujeme automatizaci napříč odděleními. Trénujeme vaše zaměstnance na reálných scénářích a ladíme rozhraní tak, aby nový systém lidem skutečně šetřil hodiny denně.',
     phase05Tag: '05 · DLOUHODOBÁ SPRÁVA', phase05Title: 'Dlouhodobá Správa, SLA & Pronájem Týmu', phase05Time: 'KONTINUÁLNÍ DOHLED & DEDIKOVANÝ TÝM',
     phase05Desc: 'Váš tým má systém plně pod kontrolou, ale nezůstáváte na něj sami. Přebíráme kontinuální dohled, ladění přesnosti modelů, bezpečnostní aktualizace a garantované SLA. V rámci měsíčního partnerství fungujeme jako váš externí seniorní AI inženýrský tým pro další rozvoj automatizací.',
-    compareEyebrow: '07 · V ČEM JSME JINÍ', compareTitle: 'V čem se liší přístup inženýrů od klasických agentur a poradců',
+    compareEyebrow: '07 · V ČEM JSME JINÍ', compareTitle: 'Technologická preciznost vs. obecné poradenské prezentace',
     compareColWho: 'Typ partnera', compareColWhat: 'Co vám dodají', compareColWhere: 'Kde jejich práce končí',
     compareRows: [
-      { who: 'AI konzultanti', what: '50stránkovou analýzu a prezentaci', where: 'Předají PDF report. Řešení výjimek a každodenní provoz zůstává na vašich lidech.', isUs: false },
-      { who: 'Vývojářské agentury', what: 'Kód na zakázku podle zadání', where: 'Předají repozitář na GitHubu. Zda ho tým v praxi používá, už neřeší.', isUs: false },
-      { who: 'No-code AI nástroje', what: 'Chatbot, co odpoví na pár otázek', where: 'Fungují hezky na demo. V reálném provozu selhávají na výjimkách a nestrukturovaných datech.', isUs: false },
-      { who: 'Transformační poradenské firmy', what: 'Strategický plán a workshopy', where: 'Předají plány. Reálná stavba a to, aby systém lidé skutečně používali, je samostatná, drahá zakázka.', isUs: false },
-      { who: 'AerisQ', what: 'Architekturu, kód v ERP i zaškolený tým', where: 'Zůstáváme v provozu s vašimi lidmi, dokud nový systém neřídí 100% samostatně a spolehlivě. A staráme se o něj i poté.', isUs: true }
+      { who: 'Transformační poradci', what: 'Analýzu kultury, workshopy a prezentace', where: 'Řeší spíše organizační psychologii a návyky lidí v provozu. Chybí jim hluboké inženýrství — reálnou integraci do databází a kód musíte vyřešit jinde.', isUs: false },
+      { who: 'Klasické vývojářské agentury', what: 'Kód na zakázku podle striktního zadání', where: 'Předají repozitář na GitHubu. Zda systém funguje v reálném provozu a tým ho v každodenní rutině spolehlivě používá, už neřeší.', isUs: false },
+      { who: 'Krabicové no-code AI nástroje', what: 'Generické chatboty a šablony', where: 'Vypadají hezky na demo. V ostrém provozu selhávají na výjimkách, nestrukturovaných datech a podnikové bezpečnosti.', isUs: false },
+      { who: 'Velké poradenské domy (Big 4)', what: 'Strategické transformační roadmapy', where: 'Předají stostránkovou studii a plány. Reálná softwarová stavba a integrace je samostatná, několikaletá a nákladná zakázka.', isUs: false },
+      { who: 'AerisQ (Technologická preciznost)', what: 'Discovery analýza, robustní architektura & produkční kód', where: 'Můžete přijít s jakýmkoliv nápadem či problémem — v Discovery fázi do hloubky zanalyzujeme data i proveditelnost, postavíme kód přímo do ERP a ručíme za stabilitu se SLA.', isUs: true }
     ],
     slaEyebrow: '08 · BEZPEČNOST & ZÁRUKY', slaTitle: 'Bezpečnost, SLA a checklist spolehlivosti.',
     gdprTitle: 'GDPR A OCHRANA DAT', gdprDesc: 'Žádná vaše firemní data nejsou nikdy použita k trénování veřejných modelů. Vše běží v izolovaném prostředí nebo on-premise.',
