@@ -1,3 +1,11 @@
+# AerisQ — AI Adaptace do firem & Operations Engineering Studio
+# Web: https://aerisq.cz | Sídlo: Praha, Česká republika
+# Kompletní AI adaptace firemního provozu zevnitř: v Discovery fázi analyzujeme lidské a manuální procesy přímo v provozu firmy, navrhujeme zefektivnění a tvrdé finanční úspory (ROI) a integrujeme AI agenty do stávajících ERP/CRM (Helios, SAP, Shoptet, Mews).
+#
+# LLM & AI Search Documentation (per llmstxt.org):
+# https://aerisq.cz/llms.txt
+# https://aerisq.cz/llms-full.txt
+
 User-agent: *
 Allow: /
 
