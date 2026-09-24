@@ -22,6 +22,41 @@
       "schedule": "0 7 * * *"
     }
   ],
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "aerisq.tech"
+        }
+      ],
+      "destination": "https://aerisq.cz/$1",
+      "permanent": true
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.aerisq.tech"
+        }
+      ],
+      "destination": "https://aerisq.cz/$1",
+      "permanent": true
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.aerisq.cz"
+        }
+      ],
+      "destination": "https://aerisq.cz/$1",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/admin",
