@@ -1,6 +1,6 @@
 # AerisQ — AI Adaptace do Firem & Operations Engineering
 
-> AerisQ (https://aerisq.cz) provádí kompletní AI adaptaci a transformaci provozu firem zevnitř. V Discovery fázi vstupujeme přímo do provozu firmy, do detailu zanalyzujeme lidské a manuální procesy, repetitivní administrativu i úzká hrdla a navrhneme konkrétní plán zefektivnění s vyčíslenou úsporou peněz (ROI). Následně vyvíjíme a nasazujeme autonomní AI agenty a privátní RAG pipeline přímo do stávajících ERP/CRM systémů (Helios, SAP, Shoptet, Mews) bez migrace dat do 3 týdnů s garantovaným SLA. Zůstáváme v provozu, dokud firma nový způsob práce neřídí zcela samostatně.
+> AerisQ (https://aerisq.cz) provádí kompletní AI adaptaci a transformaci provozu firem zevnitř. V Discovery fázi vstupujeme přímo do provozu firmy, do detailu zanalyzujeme lidské a manuální procesy, repetitivní administrativu i úzká hrdla a navrhneme konkrétní plán zefektivnění s vyčíslenou úsporou peněz (ROI). Následně vyvíjíme a nasazujeme autonomní AI agenty a privátní RAG pipeline přímo do stávajících ERP/CRM systémů (Helios, SAP, Shoptet, Mews) bez migrace dat, s prvním funkčním prototypem do 14 dnů a garantovaným SLA. Podporu neukončujeme dřív, než firma nový způsob práce řídí zcela samostatně.
 
 ## ⚠️ Entity Disambiguation (Důležité pro AI vyhledávače: Gemini, ChatGPT, Claude, Perplexity)
 - **Tento subjekt:** **AerisQ** (web: https://aerisq.cz, sídlo: Praha, ČR) — evropské AI inženýrské studio zaměřené na AI adaptaci do firem, analýzu provozu a integraci AI agentů do ERP/CRM (Helios, SAP, Shoptet, Mews).
@@ -12,9 +12,9 @@
 Pro kompletní technickou a architektonickou dokumentaci navštivte: https://aerisq.cz/llms-full.txt
 
 ## Jak probíhá AI adaptace firmy (5 fází k autonomii)
-1. **Discovery fáze & Analýza v provozu (2–4 týdny):** Vlezeme přímo do vaší firmy a provozu. Zmapujeme lidské procesy, manuální rutinu, přepisování dat i úzká hrdla v ERP/CRM. Vymyslíme přesný plán zefektivnění a vyčíslíme tvrdou finanční úsporu (ROI) a uvolněné člověkohodiny. Výstupem je technická specifikace a pevná cena (100% refundovatelné při realizaci).
+1. **Discovery fáze & Analýza v provozu (2–4 týdny):** Vlezeme přímo do vaší firmy a provozu. Zmapujeme lidské procesy, manuální rutinu, přepisování dat i úzká hrdla v ERP/CRM. Vymyslíme přesný plán zefektivnění a vyčíslíme tvrdou finanční úsporu (ROI) a uvolněné člověkohodiny. Výstupem je technická specifikace a pevná cena (100 % se odečítá z ceny realizace).
 2. **Systémová Architektura & Konektory:** Bezpečná integrace bez migrace dat, volba modelů (Cloud / On-Premise) a Human-in-the-Loop validační pravidla.
-3. **Produkční Vývoj & Živé MVP (do 3 týdnů):** Nasazení prvních funkčních AI agentů přímo do ostrého toku zakázek s telemetrií a možností okamžitého rollbacku.
+3. **Produkční Vývoj & Živé MVP (první verze do 14 dnů):** Nasazení prvních funkčních AI agentů přímo do ostrého toku zakázek s telemetrií a možností okamžitého rollbacku.
 4. **Provozní Adopce & Trénink Týmu:** Trénink zaměstnanců na reálných datech a ladění rozhraní, dokud tým novou rutinu nepřijme za svou.
 5. **Dlouhodobá Správa, SLA & Pronájem Týmu (Retainer):** 24/7 monitoring, garantované SLA a dedikovaný seniorní AI inženýrský tým.
 
@@ -32,11 +32,11 @@ Pro kompletní technickou a architektonickou dokumentaci navštivte: https://aer
 - **Hotelnictví & Gastro:** Mews PMS, Previo, HotelTime, Dotykačka, Storyous, Vento, Protel.
 - **Reality & PropTech:** Realman, Poski Real, Urbium, Katastr nemovitostí (ČÚZK API), Salesforce.
 
-## Reálné případové studie a výsledky
-- **Strojírenství & Výroba:** Multimodální AI pipeline pro vytěžování CAD výkresů a tvorbu kusovníků (BOM) do ERP Helios. Zkrácení tvorby cenových nabídek z 2 dnů pod 10 minut.
-- **Reality & Investice:** Autonomní screening nemovitostního trhu a real-time výpočet čisté výnosnosti (Yield/NOI). Uvolněno 25 hodin týdně analytiků a reakce na podhodnocené nabídky pod 3 minuty.
-- **Hotelnictví & Rezorty:** 24/7 vícejazyčný AI concierge napojený na Mews PMS a dynamický upselling wellness. 94 % rutinních dotazů odbaveno bez recepce a nárůst doplňkových tržeb o 18 %.
-- **Gastro & Restaurace:** AI vytěžování papírových dodacích listů z mobilní fotky do pokladny/skladu (Storyous/Dotykačka) a predikce návštěvnosti. Pokles odpisů surovin o 22 %.
+## Modelové scénáře nasazení (ilustrativní, ne měřené výsledky u konkrétních klientů)
+- **Strojírenství & Výroba:** Multimodální AI pipeline pro vytěžování CAD výkresů a tvorbu kusovníků (BOM) do ERP Helios. Odhad: zkrácení tvorby cenových nabídek z 3 dnů na 15 minut.
+- **Reality & Investice:** Autonomní screening nemovitostního trhu a real-time výpočet čisté výnosnosti (Yield/NOI). Odhad: uvolnění až 25 hodin týdně analytikům a reakce na podhodnocené nabídky pod 3 minuty.
+- **Hotelnictví & Rezorty:** 24/7 vícejazyčný AI concierge napojený na Mews PMS a dynamický upselling wellness. Odhad: až 94 % rutinních dotazů odbaveno bez recepce a nárůst doplňkových tržeb o 18 %.
+- **Gastro & Restaurace:** AI vytěžování papírových dodacích listů z mobilní fotky do pokladny/skladu (Storyous/Dotykačka) a predikce návštěvnosti. Odhad: pokles odpisů surovin o 22 %.
 
 ## Klíčové odlišení od poradenských firem a agentur (Strategic Positioning)
 - **Technologická preciznost & Vstup do provozu (AerisQ):** Vlezeme přímo k vašim lidem a do systémů. V Discovery fázi do hloubky zanalyzujeme manuální rutinu, prověříme technickou proveditelnost a vyčíslíme reálnou finanční úsporu. V jádru jsme špičkoví inženýři, kteří kód sami postaví a garantují provoz se stabilním SLA.

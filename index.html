@@ -187,7 +187,7 @@
           "name": "Jak probíhá implementace AI systémů s AerisQ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Implementace probíhá v 5 fázích přímo v živém provozu: 01 Procesní & Datový Audit (2–4 týdny s pevnou cenou a 100% refundací při realizaci), 02 Systémová Architektura & Konektory bez nutnosti migrace dat, 03 Produkční Vývoj & Živé MVP do 3 týdnů s možností rollbacku, 04 Provozní Adopce & Trénink personálu, 05 Dlouhodobá Správa, 24/7 SLA & Pronájem inženýrského týmu (Retainer)."
+            "text": "Implementace probíhá v 5 fázích přímo v živém provozu: 01 Procesní & Datový Audit (2–4 týdny s pevnou cenou a 100% odečtením z ceny při realizaci), 02 Systémová Architektura & Konektory bez nutnosti migrace dat, 03 Produkční Vývoj & Živé MVP do 14 dnů s možností rollbacku, 04 Provozní Adopce & Trénink personálu, 05 Dlouhodobá Správa, 24/7 SLA & Pronájem inženýrského týmu (Retainer)."
           }
         },
         {
@@ -1168,7 +1168,8 @@ body{animation:pageFadeIn .35s ease both}
   <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;margin-bottom:32px">
     <div>
       <div style="font-family:'Geist Mono',monospace;font-size:12px;color:{{ accentColor }};letter-spacing:.08em;margin-bottom:14px;text-transform:uppercase">{{ t.thinkEyebrow }}</div>
-      <h2 style="font-family:'Unbounded',sans-serif;font-size:clamp(24px,3vw,34px);font-weight:800;letter-spacing:-.02em;margin:0;max-width:700px;line-height:1.25">{{ t.thinkTitle }}</h2>
+      <h2 style="font-family:'Unbounded',sans-serif;font-size:clamp(24px,3vw,34px);font-weight:800;letter-spacing:-.02em;margin:0 0 12px;max-width:700px;line-height:1.25">{{ t.thinkTitle }}</h2>
+      <p style="color:#71717a;font-family:'Geist Mono',monospace;font-size:13px;line-height:1.6;margin:0;max-width:640px">{{ t.thinkSub }}</p>
     </div>
     <!-- Carousel Controls & Live Auto-Scroll Counter -->
     <div style="display:flex;align-items:center;gap:12px">
@@ -4693,16 +4694,16 @@ const DICT = {
     heroTitle: "End-to-end AI adaptation for enterprise operations. From human workflows to production code.",
     heroTitle1: "End-to-end AI adaptation.",
     heroTitle2: "Transforming manual operations into lean efficiency.",
-    heroSub: "We step directly inside your company: during Discovery, we analyze your human and manual workflows, pinpoint operational bottlenecks, and engineer concrete efficiency gains that save significant capital. We then build robust AI systems directly into your ERP/CRM and stay embedded until your team operates them 100% independently.",
+    heroSub: "We work from inside your company: during Discovery, we analyze your human and manual workflows, pinpoint operational bottlenecks, and engineer concrete efficiency gains that save significant capital. We then build robust AI systems directly into your ERP/CRM, and our support doesn't end until your team is running it completely on its own.",
     heroSub2: "",
     ctaDeployAI: 'Book an Initial Process Audit →', ctaBuildMVP: 'Calculate Savings in ROI Calculator →',
     heroTrust1: 'Data remains strictly yours · Cloud & On-Premise (GDPR)', heroTrust2: 'Discovery audit with 100% credit on implementation', heroTrust3: 'Direct communication with the team',
     heroPhaseTag: '01 Strategy · 02 Deployment · 03 Result',
     manifestoEyebrow: '01 · PRINCIPLE',
-    manifesto1: 'We step directly into your daily operations. No armchair consulting.',
+    manifesto1: 'We work directly inside daily operations, not from a slide deck.',
     manifesto2: 'We map human & manual workflows and calculate hard financial savings.',
     manifesto3: 'We deploy AI agents directly into your ERP/CRM with zero data migration.',
-    manifesto4: 'We stay embedded until the business runs it autonomously.',
+    manifesto4: "Our support doesn't end until the business runs it independently.",
     homeFaqEyebrow: '09 · FREQUENTLY ASKED QUESTIONS', homeFaqTitle: 'Before you reach out, read this',
     roiEyebrow: 'FINANCIAL IMPACT & ROI', roiTitle: 'What is manual routine work costing your business?',
     roiTeamSize: 'Team Size (back-office / ops / support)', roiWeeklyHours: 'Weekly Routine Hours per Person',
@@ -4726,19 +4727,22 @@ const DICT = {
     stackSub: "No need to replace your ERP, CRM, or POS. We build an intelligent autonomous layer between your daily business software and cutting-edge AI infrastructure.",
     stackErpLabel: 'CLIENT ERP & BUSINESS SYSTEMS',
     stackAiLabel: 'AI, ORCHESTRATION & CODE INFRASTRUCTURE',
-    thinkEyebrow: '05 · PRODUCTION CASE STUDIES', thinkTitle: 'Real systems deployed into production. Zero buzzwords.', illustrativeExampleLabel: 'PRODUCTION CASE STUDY',
-    case01Tag: 'CASE #01 — REAL ESTATE & INVESTMENTS', case01Headline: 'Autonomous property screening & real-time Net Yield calculation', case01Subhead: 'Unlocked 25h/week for senior analysts & reduced undervalued deal response time under 3 minutes',
-    case01Problem: 'Investment analysts spent hours daily manually scraping portals, land registries, and price maps. By the time they calculated net yield (ROI/NOI) and flagged risks, the best acquisitions were gone.',
-    case01Solution: 'An AI agent continuously monitors the market against precise investment criteria, auto-calculates cost models and rental yields, and instantly compiles an acquisition brief for leadership.',
-    case02Tag: 'CASE #02 — MANUFACTURING & ENGINEERING', case02Headline: 'Automated RFQ parsing from technical drawings & instant quote generation', case02Subhead: 'Quote turnaround cut from 3 days to 15 minutes with 0% BOM extraction error',
-    case02Problem: 'Engineers spent days manually transcribing dimensions, tolerances, and material specs from unstructured PDF drawings and emails into estimation spreadsheets and ERP (SAP/Helios).',
-    case02Solution: 'A multimodal AI pipeline ingests technical drawings and CAD specs, extracts geometry and BOMs, validates ERP inventory availability, and drafts an accurate quote for one-click engineer sign-off.',
-    case03Tag: 'CASE #03 — HOSPITALITY & RESORTS', case03Headline: 'Occupancy prediction, 24/7 multilingual concierge & dynamic guest upselling', case03Subhead: '94% of routine inquiries & bookings resolved without front-desk + 18% ancillary revenue bump',
-    case03Problem: 'Front-desk and reservations teams were flooded with foreign-language emails and manual data entry between OTAs and hotel PMS (Mews/PrevIO), with no visibility into real-time wellness utilization.',
-    case03Solution: 'An AI layer connected to PMS handles guest inquiries across 20+ languages, coordinates housekeeping, and dynamically offers spa, dining, and activity bookings based on live resort capacity.',
-    case04Tag: 'CASE #04 — GASTRO & RESTAURANTS', case04Headline: 'Table turn optimization, shift scheduling & delivery note OCR automation', case04Subhead: 'Raw material shrinkage down 22% and instant delivery note reconciliation into POS/inventory',
-    case04Problem: 'Restaurant managers spent hours transcribing paper supplier delivery notes into POS/inventory (Storyous/Dotykačka). Shift schedules and food prep were planned on guesswork.',
-    case04Solution: 'An AI agent extracts line items and prices from mobile photos of delivery notes into inventory. Analyzing bookings and turn rates, it forecasts table flow and optimizes shifts and purchases.',
+    thinkEyebrow: '05 · CURRENT PROJECTS', thinkTitle: 'Real projects with real clients. We publish numbers once they carry weight.', thinkSub: "None of these have numbers worth publishing yet — we'd rather wait for data from longer real-world use than report a result after one week. The team using the system goes through our training, and we keep helping as long as needed, with monthly tuning based on real data.", illustrativeExampleLabel: 'MODEL SCENARIO', inProgressLabel: 'CURRENTLY BUILDING', liveLabel: 'LIVE', seekingClientsLabel: 'SEEKING FIRST CLIENTS',
+    case01Tag: 'DEVELOPERS & REAL ESTATE', case01Headline: 'Automated market screening for land & property acquisition', case01Subhead: "A real, live tool for a developer client — we'll publish results once we have enough data from longer use.",
+    case01Problem: 'A developer needed to continuously track the market in Prague and northern Bohemia for land and properties matching their criteria — traditionally handled by paying a large team of scouts, which is slow and expensive.',
+    case01Solution: 'The tool continuously scans the market, flags properties matching the brief, and connects to the Czech land registry (ČÚZK) and other sources — the report immediately shows the owner, ownership structure, and local pricing, so the client no longer needs a scouting team.',
+    case02Tag: 'MANUFACTURING & ENGINEERING', case02Headline: 'Automating quote requests, machine capacity, and shift planning', case02Subhead: "A real, in-progress project for a smaller metalworking client — live for only a few days, so we're still waiting on real data to evaluate it.",
+    case02Problem: 'Office planners manually searched past job history for pricing references, manually scheduled a limited number of machines, and manually built shift rosters around attendance, vacation, and current order load.',
+    case02Solution: 'The system searches job history for similar past projects and drafts pricing for quick human sign-off, plans machine capacity so planners now just verify the output, and builds shift rosters with exactly the staffing level each day needs.',
+    case03Tag: 'HOSPITALITY & RESORTS', case03Headline: '24/7 multilingual concierge, dynamic upselling & staff shift planning', case03Subhead: "A real project for a resort with a hotel, restaurant, and wellness — live for only a short time, so we're still waiting on real data to evaluate it.",
+    case03Problem: 'Front-desk and reservations were flooded with foreign-language emails and manual data entry from booking platforms into the PMS. On top of that, housekeeping and wellness shifts were scheduled manually, without regard to actual occupancy.',
+    case03Solution: 'An AI layer connected to the PMS handles guest inquiries across 20+ languages and offers spa, dining, and activity bookings based on live capacity, while also scheduling housekeeping and wellness shifts according to forecasted occupancy.',
+    case04Tag: 'GASTRO & RESTAURANTS', case04Headline: 'Floor-staff coordination & a live manager dashboard', case04Subhead: "A real project for the same resort's restaurant — live for only a short time, so we're still waiting on real data to evaluate it.",
+    case04Problem: "The restaurant had a staffing problem: incoming guests, table occupancy, and kitchen orders were handled without a shared system, and the manager had no data on service speed or stock levels.",
+    case04Solution: "One person on the floor, responsible for operations, carries a tablet that logs incoming guests and table occupancy and automatically sends orders to the kitchen, where stock levels are visible. The restaurant manager then opens a single dashboard showing table occupancy, service speed, best-selling items, stock levels, and where orders are getting delayed.",
+    eshopTag: 'E-COMMERCE & LOGISTICS', eshopHeadline: 'Automated fulfillment, returns & supplier price sync for online stores', eshopSubhead: "We're looking for our first 5 online stores for a pilot partnership — reach out if you want to be among the first.",
+    eshopProblem: 'Online stores often reconcile payments, process returns, and update supplier price lists by hand — time that could go into growing the business instead.',
+    eshopSolution: "We're building an AI layer that automates fulfillment, returns, payment reconciliation, and supplier price-feed sync, wired directly into your store and warehouse system.",
     problemLabel: 'PROBLEM', solutionLabel: 'SOLUTION',
     roadmapEyebrow: '06 · METHODOLOGY & DELIVERY', roadmapTitle: 'How we deploy AI systems into live operations.', roadmapBadge: '5 PHASES TO AUTONOMY',
     roadmapSub: 'We do not build slide decks or shelfware prototypes. Every stage delivers measurable operational metrics, strict decision gates, and production-grade stability.',
@@ -4747,7 +4751,7 @@ const DICT = {
     phase01Badge: '100% REFUNDABLE — discovery fee is credited toward implementation',
     phase02Tag: '02 · ARCHITECTURE', phase02Title: 'System Architecture & Connectors', phase02Time: 'ZERO-MIGRATION INTEGRATION',
     phase02Desc: 'We engineer secure data pipelines and direct API connectors to your existing databases. We enforce strict data privacy boundaries, select optimal model tiers (EU Cloud vs. On-Premise), and establish rules for human-in-the-loop review.',
-    phase03Tag: '03 · BUILD & PILOT', phase03Title: 'Production Build & Live MVP', phase03Time: 'DEPLOYMENT WITHIN 3 WEEKS',
+    phase03Tag: '03 · BUILD & PILOT', phase03Title: 'Production Build & Live MVP', phase03Time: 'FIRST VERSION WITHIN 14 DAYS',
     phase03Desc: 'We construct and deploy the first AI agents directly into your live transaction flow. Every sprint is validated against production data with real-time accuracy telemetry and zero-downtime rollback capabilities.',
     phase04Tag: '04 · SCALING', phase04Title: 'Operational Adoption & Team Training', phase04Time: 'TEAM-WIDE ROLLOUT',
     phase05Tag: '05 · CONTINUOUS PARTNERSHIP', phase05Title: 'Long-Term SLA & Dedicated Team Retainer', phase05Time: 'DEDICATED AI TEAM & 24/7 SLA',
@@ -4828,7 +4832,7 @@ const DICT = {
     blogCtaBannerSub: "Let's inspect your current data flows and ERP systems. In a 20-minute technical session, we'll tell you straight what makes sense to automate and what doesn't.",
     blogCtaBannerBtn: 'Book Technical Audit →',
     blogRelatedTitle: 'RECOMMENDED TECHNICAL POSTS',
-    oboryIntroSub: 'Operational bottlenecks break differently in every industry. We design tailored autonomous workflows directly connected to your core software.',
+    oboryIntroSub: 'Every industry has its own bottlenecks and its own software stack already in place. We build workflows that plug directly into the systems you run today.',
     nabidkaIntroSub: 'We don’t deliver slide decks. We engineer, integrate into your live databases, and train your team until the system runs autonomously.',
     nabidkaProcessTitle: '5 Phases from Diagnostic Audit to Autonomous Operation',
     nabidkaProcessSub: 'Every phase has a concrete deliverable, a go/no-go milestone, and zero disruption to daily revenue flows.',
@@ -4849,7 +4853,7 @@ const DICT = {
     pgProcessEyebrow: 'HOW IT PLAYS OUT', pgProcessTitle: 'What working together looks like',
     pgDelivEyebrow: 'FIRST 30 DAYS', pgDelivTitle: 'What you actually get, not promises',
     pgFaqEyebrow: 'FAQ', pgFaqTitle: 'Before you reach out',
-    pgClosingTitle: 'Want to see where you’re actually losing time?', pgClosingSub: 'A 20-minute strategy call and paid discovery audit (100% refundable upon full project sign-off) — we map the real flow and tell you straight whether an AI agent makes sense.',
+    pgClosingTitle: 'Want to see where you’re actually losing time?', pgClosingSub: 'A 20-minute strategy call and paid discovery audit (100% credited toward the final project price upon sign-off) — we map the real flow and tell you straight whether an AI agent makes sense.',
     demoEyebrow: 'INTERACTIVE AGENT DEMO', demoTitle: 'Before you decide on a change, try it yourself',
     demoSub: "Enter your business name, pick a situation you're dealing with this week, and watch how a deployed AI agent would actually respond to it.",
     demoBizPlaceholder: 'Your hotel / restaurant name', demoScenarioLabel: "What are you dealing with?",
@@ -4912,7 +4916,7 @@ const DICT = {
     pgProcessEyebrow: 'PRŮBĚH', pgProcessTitle: 'Jak vypadá spolupráce v čase',
     pgDelivEyebrow: 'PRVNÍCH 30 DNÍ', pgDelivTitle: 'Co konkrétně dostanete, ne sliby',
     pgFaqEyebrow: 'NEJČASTĚJŠÍ OTÁZKY', pgFaqTitle: 'Než napíšete zprávu',
-    pgClosingTitle: 'Chcete vidět, kde konkrétně u vás mizí čas?', pgClosingSub: 'Krátký 20min strategický hovor a placený discovery audit (100% refundovatelný při realizaci) — zmapujeme reálný tok a řekneme na rovinu, jestli má AI agent smysl.',
+    pgClosingTitle: 'Chcete vidět, kde konkrétně u vás mizí čas?', pgClosingSub: 'Krátký 20min strategický hovor a placený discovery audit (100 % se odečítá z ceny finální realizace) — zmapujeme reálný tok a řekneme na rovinu, jestli má AI agent smysl.',
     demoEyebrow: 'VYZKOUŠEJTE AGENTA', demoTitle: 'Než se rozhodnete pro změnu, zkuste si to sami',
     demoSub: 'Zadejte název svého podniku, vyberte situaci, kterou tenhle týden řešíte, a sledujte, jak by na ni reálně reagoval nasazený AI agent.',
     demoBizPlaceholder: 'Název vašeho hotelu / restaurace', demoScenarioLabel: 'Co dnes řešíte?',
@@ -4964,16 +4968,16 @@ const DICT = {
     heroTitle: 'Kompletní AI adaptace do firemního provozu. Od lidských procesů po produkční kód.',
     heroTitle1: 'Kompletní AI adaptace.',
     heroTitle2: 'Transformujeme manuální provoz na efektivní firmu.',
-    heroSub: 'Vlezeme přímo do vaší firmy: v Discovery fázi detailně zanalyzujeme lidské i manuální procesy, odhalíme úzká hrdla a vymyslíme konkrétní zefektivnění, které vám ušetří miliony ročně. Následně postavíme robustní AI vrstvu přímo do vašich ERP/CRM systémů a zůstáváme v provozu, dokud nový způsob práce neřídíte 100% samostatně.',
+    heroSub: 'Pracujeme uvnitř vaší firmy: v Discovery fázi do hloubky zmapujeme lidské i manuální procesy, odhalíme úzká hrdla a navrhneme konkrétní zefektivnění, které ušetří miliony ročně. Následně zabudujeme robustní AI vrstvu přímo do vašich ERP/CRM systémů a podporu neukončujeme dřív, než nový způsob práce váš tým zvládá zcela samostatně.',
     heroSub2: '',
     ctaDeployAI: 'Domluvit úvodní procesní audit →', ctaBuildMVP: 'Spočítat návratnost v ROI kalkulačce →',
-    heroTrust1: 'Data neopouští firmu · Cloud i On-Premise (GDPR)', heroTrust2: 'Úvodní audit 2–6 týdnů s garancí vrácení platby při realizaci', heroTrust3: 'Přímá komunikace s týmem',
+    heroTrust1: 'Data neopouští firmu · Cloud i On-Premise (GDPR)', heroTrust2: 'Úvodní audit 2–6 týdnů, cena se v plné výši odečte z realizace', heroTrust3: 'Přímá komunikace s týmem',
     heroPhaseTag: '01 Strategie · 02 Nasazení · 03 Výsledek',
     manifestoEyebrow: '01 · PRINCIP',
-    manifesto1: 'Vlezeme přímo do vašeho provozu. Žádné teoretizování z kanceláře.',
+    manifesto1: 'Pracujeme přímo ve vašem provozu, ne od stolu v kanceláři.',
     manifesto2: 'Zanalyzujeme lidské i manuální procesy a spočítáme tvrdou finanční úsporu.',
     manifesto3: 'Postavíme AI agenty přímo do stávajícího ERP/CRM bez migrace dat.',
-    manifesto4: 'Zůstáváme v provozu, dokud to firma nevede sama.',
+    manifesto4: 'Podporu neukončujeme dřív, než to firma zvládá zcela samostatně.',
     homeFaqEyebrow: '09 · ČASTÉ DOTAZY', homeFaqTitle: 'Než napíšete, přečtěte si tohle',
     roiEyebrow: 'FINANČNÍ NÁVRATNOST & ROI', roiTitle: 'Kolik peněz ztrácí vaše firma na manuální rutině?',
     roiTeamSize: 'Velikost týmu (podpora / administrativa / back-office)', roiWeeklyHours: 'Hodin týdně na rutinní práci na osobu',
@@ -4997,19 +5001,22 @@ const DICT = {
     stackSub: 'Nenutíme vás měnit zavedené ERP, CRM ani pokladní systémy. Stavíme spolehlivou autonomní vrstvu mezi vaším stávajícím softwarem a moderní inženýrskou AI infrastrukturou.',
     stackErpLabel: 'FIREMNÍ SYSTÉMY & ERP NAŠICH KLIENTŮ',
     stackAiLabel: 'AI, AUTOMATIZACE & INŽENÝRSKÁ INFRASTRUKTURA',
-    thinkEyebrow: '05 · REÁLNÉ PŘÍPADOVÉ STUDIE', thinkTitle: 'Reálné systémy nasazené do provozu. Žádné buzzwordy.', illustrativeExampleLabel: 'PŘÍPADOVÁ STUDIE',
-    case01Tag: 'CASE #01 — REALITY & INVESTICE', case01Headline: 'Autonomní screening nemovitostí & okamžitý výpočet čisté výnosnosti (Yield)', case01Subhead: 'Uvolněno 25 h/týdně analytiků a zkrácení reakce na podhodnocené nabídky pod 3 minuty',
-    case01Problem: 'Investiční analytici trávili hodiny denně manuálním procházením inzerátů, katastru a cenových map. Než spočítali reálný výnos (ROI/NOI) a prověřili rizika, výhodná akvizice byla pryč.',
-    case01Solution: 'AI agent nepřetržitě skenuje trh dle přesných investičních kritérií, automaticky počítá nákladový model i odhadované nájemné a při splnění parametrů okamžitě generuje akviziční list pro vedení.',
-    case02Tag: 'CASE #02 — STROJÍRENSTVÍ & VÝROBA', case02Headline: 'Vytěžování poptávek z technických výkresů & automatická příprava nabídek', case02Subhead: 'Zkrácení tvorby cenové nabídky z 3 dnů na 15 minut s nulovou chybovostí v kusovníku (BOM)',
-    case02Problem: 'Technologové trávili dny ručním přepisem rozměrů, tolerancí a specifikací z nestrukturovaných PDF výkresů a e-mailů do kalkulačních tabulek a ERP (SAP/Helios).',
-    case02Solution: 'Multimodální AI pipeline čte technické výkresy i specifikace, extrahuje geometrii a kusovníky (BOM), ověří skladovou dostupnost v ERP a připraví nabídku k rychlému schválení technologem.',
-    case03Tag: 'CASE #03 — HOTELNICTVÍ & REZORTY', case03Headline: 'Predikce obsazenosti, 24/7 vícejazyčný concierge & dynamický upselling', case03Subhead: '94 % rutinních dotazů a rezervací odbaveno bez recepce + 18% nárůst doplňkových tržeb',
-    case03Problem: 'Recepce a rezervační oddělení byly přetíženy e-maily v cizích jazycích a ručním přepisováním dat z Bookingu do PMS (Mews/PrevIO). Chyběl přehled o reálné obsazenosti wellness a služeb.',
-    case03Solution: 'AI vrstva napojená na hotelové PMS odbavuje hosty ve 20+ jazycích, koordinuje úklidy s housekeepingem a v reálném čase hostům nabízí wellness a zážitky dle aktuální kapacity rezortu.',
-    case04Tag: 'CASE #04 — GASTRO & RESTAURACE', case04Headline: 'Analýza obslužnosti stolů, optimalizace směn & automatizace dodacích listů', case04Subhead: 'Snížení odpisů surovin o 22 % a automatické zaúčtování dodáků z fotky do pokladny',
-    case04Problem: 'Manažeři restaurací trávili hodiny přepisem papírových dodáků od dodavatelů do skladového systému (Storyous/Dotykačka). Plánování nákupů a směn probíhalo odhadem.',
-    case04Solution: 'AI agent z fotky dodacího listu vytěží položky a ceny a zapíše je do skladu. Z rezervací a historické obrátky predikuje zaplněnost stolů a navrhuje optimální směny i nákupy.',
+    thinkEyebrow: '05 · AKTUÁLNÍ PROJEKTY', thinkTitle: 'Reálné projekty u klientů. Čísla zveřejníme, až budou mít váhu.', thinkSub: 'U žádného z nich zatím nemáme čísla, která by stála za zveřejnění — radši počkáme na data z delšího reálného provozu, než na výsledek po týdnu. Tým, který vrstvu používá, prochází naším zaškolením a dál mu pomáháme, dokud je potřeba, s měsíčními úpravami podle reálných dat.', illustrativeExampleLabel: 'MODELOVÝ SCÉNÁŘ', inProgressLabel: 'PRÁVĚ STAVÍME', liveLabel: 'V PROVOZU', seekingClientsLabel: 'HLEDÁME PRVNÍ KLIENTY',
+    case01Tag: 'DEVELOPEŘI & REALITY', case01Headline: 'Automatický screening trhu pro akvizice pozemků a nemovitostí', case01Subhead: 'Reálný, již nasazený nástroj pro developerského klienta — čísla zveřejníme, až budeme mít dost dat z delšího používání.',
+    case01Problem: 'Developer potřeboval průběžně sledovat trh v Praze a na severu Čech a najít nemovitosti podle zadaných kritérií — tradičně to řeší velký tým tipařů, což je drahé a pomalé.',
+    case01Solution: 'Nástroj nepřetržitě sleduje trh, vyhledává nemovitosti podle zadání a napojuje se na katastr nemovitostí i další zdroje — report hned ukazuje vlastníka, vlastnické vztahy a podíly i ceny v lokalitě, takže klient už nepotřebuje platit tým tipařů.',
+    case02Tag: 'STROJÍRENSTVÍ & VÝROBA', case02Headline: 'Automatizace poptávek, kapacitního plánování strojů a směn', case02Subhead: 'Reálný projekt pro menší kovoobráběčskou firmu — v provozu teprve pár dní, na reálná data k vyhodnocení ještě čekáme.',
+    case02Problem: 'Kancelářští plánovači ručně prohledávali historii podobných zakázek kvůli nacenění, ručně plánovali vytížení omezeného počtu strojů a ručně skládali směny podle docházky, dovolené a aktuálních zakázek.',
+    case02Solution: 'Systém projíždí historii a hledá podobné projekty, sám připraví nacenění k rychlému schválení člověkem, naplánuje využití strojů (plánovači už jen kontrolují výstup) a poskládá směny tak, aby na nich bylo přesně tolik lidí, kolik je ten den potřeba.',
+    case03Tag: 'HOTELNICTVÍ & REZORTY', case03Headline: '24/7 vícejazyčný concierge, dynamický upselling & plánování směn personálu', case03Subhead: 'Reálný projekt pro resort s hotelem, restaurací a wellness — v provozu teprve krátce, na reálná data k vyhodnocení ještě čekáme.',
+    case03Problem: 'Recepce a rezervace byly přetížené e-maily v cizích jazycích a ručním přepisem dat z rezervačních portálů do PMS. Zároveň se směny housekeepingu a wellness plánovaly ručně, bez ohledu na skutečnou obsazenost.',
+    case03Solution: 'AI vrstva napojená na PMS odbavuje hosty ve 20+ jazycích a nabízí wellness a zážitky podle aktuální kapacity, zároveň plánuje směny housekeepingu a wellness týmu přesně podle predikované obsazenosti.',
+    case04Tag: 'GASTRO & RESTAURACE', case04Headline: 'Koordinace obsluhy na lokále & manažerský přehled v reálném čase', case04Subhead: 'Reálný projekt pro restauraci téhož resortu — v provozu teprve krátce, na reálná data ještě čekáme.',
+    case04Problem: 'Restaurace měla personální problém s koordinací obsluhy — příchozí hosté, obsazenost stolů a objednávky do kuchyně se řešily bez jednotného přehledu, manažer neměl data o rychlosti obsluhy ani skladových zásobách.',
+    case04Solution: 'Jeden člověk na lokále odpovědný za provoz má v ruce tablet, který eviduje příchozí hosty a obsazenost stolů a automaticky posílá objednávky do kuchyně, kde je vidět stav zásob. Manažer restaurace pak v jedné vrstvě vidí obsazenost stolů, rychlost obsluhy, nejprodávanější položky, stav zásob i to, kde se objednávky zpožďují.',
+    eshopTag: 'E-COMMERCE & LOGISTIKA', eshopHeadline: 'Automatizace expedice, vratek a synchronizace cen dodavatelů pro e-shopy', eshopSubhead: 'Hledáme prvních 5 e-shopů pro pilotní spolupráci — pokud chcete být mezi prvními, ozvěte se.',
+    eshopProblem: 'E-shopy často ručně párují platby, zpracovávají vratky a aktualizují ceníky od dodavatelů — čas, který by šel využít jinde.',
+    eshopSolution: 'Stavíme AI vrstvu, která automatizuje expedici, vratky, párování plateb a synchronizaci dodavatelských ceníků přímo napojenou na váš e-shop a sklad.',
     auditEyebrow: '10 · PROCESNÍ & TECHNICKÝ AUDIT', auditTitle: 'Zahajte audit provozu & připravte se na technický hovor', auditScarcity: '◆ Osobní konzultace přímo se seniorními inženýry · Omezená měsíční kapacita',
     auditWhatYouGetTitle: 'Co přesně získáte na 20min technickém hovoru s inženýry',
     auditWhatYouGet1Title: '01 · Architektonický blueprint',
@@ -5023,11 +5030,11 @@ const DICT = {
     roadmapEyebrow: '06 · METODIKA & INTEGRACE', roadmapTitle: 'Jak nasazujeme AI systémy do ostrého provozu.', roadmapBadge: '5 FÁZÍ K AUTONOMII',
     roadmapSub: 'Nestavíme teoretické prezentace do šuplíku. Každá etapa má přesně měřitelné metriky, garantovaný výstup a jasné rozhodovací milníky.',
     phase01Tag: '01 · AUDIT & DISCOVERY', phase01Title: 'Discovery & Analýza v Provozu', phase01Time: '2–4 TÝDNY',
-    phase01Desc: 'Vlezeme přímo do vaší firmy a provozu. Do hloubky zanalyzujeme lidské i manuální procesy, toky zakázek a stávající ERP/CRM. Vymyslíme konkrétní zefektivnění, které reálně ušetří peníze a uvolní kapacity týmu. Výstupem je technická specifikace s pevnou cenou a 100% refundací při realizaci.',
+    phase01Desc: 'Vlezeme přímo do vaší firmy a provozu. Do hloubky zanalyzujeme lidské i manuální procesy, toky zakázek a stávající ERP/CRM. Vymyslíme konkrétní zefektivnění, které reálně ušetří peníze a uvolní kapacity týmu. Výstupem je technická specifikace s pevnou cenou a 100% odečtením z ceny při realizaci.',
     phase01Badge: '100% REFUNDACE — cenu auditu plně odečítáme z realizace',
     phase02Tag: '02 · ARCHITEKTURA', phase02Title: 'Systémová Architektura & Konektory', phase02Time: 'INTEGRACE BEZ MIGRACE',
     phase02Desc: 'Navrhneme bezpečnou datovou architekturu a přímé API propojení se stávajícími databázemi. Nastavíme striktní bezpečnostní perimetry pro citlivá data, zvolíme optimální AI modely a definujeme pravidla pro lidskou validaci (Human-in-the-Loop).',
-    phase03Tag: '03 · VÝVOJ & PILOT', phase03Title: 'Produkční Vývoj & Živé MVP', phase03Time: 'NASAZENÍ DO 3 TÝDNŮ',
+    phase03Tag: '03 · VÝVOJ & PILOT', phase03Title: 'Produkční Vývoj & Živé MVP', phase03Time: 'PRVNÍ VERZE DO 14 DNŮ',
     phase03Desc: 'Stavíme a nasazujeme první AI agenty přímo do reálného toku zakázek v provozu. Každý krok testujeme na ostrých datech s telemetrií chybovosti, detailním logováním a možností okamžitého rollbacku.',
     phase04Tag: '04 · ŠKÁLOVÁNÍ', phase04Title: 'Provozní Adopce & Trénink Týmu', phase04Time: 'ŠKÁLOVÁNÍ V TÝMU',
     phase04Desc: 'Jakmile pilot prokáže cílovou spolehlivost, rozšiřujeme automatizaci napříč odděleními. Trénujeme vaše zaměstnance na reálných scénářích a ladíme rozhraní tak, aby nový systém lidem skutečně šetřil hodiny denně.',
@@ -5099,8 +5106,8 @@ const DICT = {
     blogCtaBannerSub: 'Pojďme se podívat na vaši stávající infrastrukturu a toky dat. Během 20minutového technického hovoru vám na rovinu řekneme, co dává smysl automatizovat a co ne.',
     blogCtaBannerBtn: 'Sjednat technický audit →',
     blogRelatedTitle: 'DOPORUČENÉ TECHNICKÉ ČLÁNKY',
-    oboryIntroSub: 'V každém odvětví se úzká hrdla lámou na jiných systémech. Stavíme řešení přímo napojená na software, kterým se vaše firma živí.',
-    nabidkaIntroSub: 'Nekončíme doporučením na slidech. Stavíme přímo do vašich databází a zůstáváme, dokud systém neběží spolehlivě v provozu.',
+    oboryIntroSub: 'Každé odvětví má svá vlastní úzká hrdla a vlastní software. Řešení stavíme přesně na systémy, se kterými váš provoz už dnes pracuje.',
+    nabidkaIntroSub: 'Nekončíme doporučením na slidech. Stavíme přímo do vašich databází a zaškolujeme váš tým, dokud systém neběží spolehlivě a samostatně.',
     nabidkaProcessTitle: '5 fází od vstupní diagnostiky po autonomní provoz',
     nabidkaProcessSub: 'Každá fáze má jasný výstup, rozhodovací milník a nulové narušení vašeho stávajícího denního byznysu.',
 
@@ -7275,7 +7282,7 @@ class Component extends DCLogic {
         { title: 'Procesní audit vašeho provozu (2–6 týdnů)', desc: 'Zmapování toku hostů, rezervací, směn, skladového hospodářství i komunikace s vyčíslením konkrétních časových a finančních úspor.' },
         { title: 'Kalkulace úspory personálu a nárůstu tržeb', desc: 'Přesný model ROI založený na vašich reálných číslech (obsazenost, počet pokojů/stolů, cena práce).' },
         { title: 'Integrace na vaše stávající PMS & POS systémy', desc: 'Napojení AI vrstvy na Mews, Previo, HotelTime, Storyous, Dotykačku či Vento bez nutnosti měnit zaběhnutý software.' },
-        { title: 'Spuštění ostrého pilota s garancí adopce', desc: 'Nasadíme systém přímo s personálem na recepci, v kuchyni i provozu a zůstáváme, dokud vše neběží spolehlivě a samostatně.' }
+        { title: 'Spuštění ostrého pilota s garancí adopce', desc: 'Nasadíme systém přímo s personálem na recepci, v kuchyni i provozu a zajišťujeme podporu, dokud vše neběží spolehlivě a samostatně.' }
       ],
       faq: [
         { q: 'Musíme kvůli AI měnit náš stávající rezervační systém nebo pokladnu?', a: 'V žádném případě. Stavíme AI vrstvu jako most nad vašimi stávajícími systémy (např. Mews, Previo, HotelTime, Storyous, Dotykačka). Využíváme jejich API nebo zabezpečené datové toky — personál i hosté pracují v prostředí, na které jsou zvyklí.' },
@@ -7323,7 +7330,7 @@ class Component extends DCLogic {
     const constructionText = s.lang === 'cs' ? (cms.constTextCs || 'AI vytěžování výkazů výměr, kontrola rozpočtů a automatizované stavební deníky pro generální dodavatele a stavební firmy.') : (cms.constTextEn || 'AI bill of quantities parsing, budget variance tracking, and automated mobile site logs for general contractors and construction firms.');
     const constPage = s.lang === 'cs' ? {
       sectorEyebrow: 'ODVĚTVÍ · REALIZACE & STAVBY',
-      heroSub: 'Zmapujeme, jak dnes běží rozpočty, harmonogramy i stavební deníky, a nasadíme AI přímo do toho provozu — vytěžení výkazů výměr, hlídání víceprací, rychlejší koordinace mezi stavbyvedoucím, investorem a subdodavateli. Zůstáváme, dokud si to tým osvojí jako svůj běžný způsob práce.',
+      heroSub: 'Zmapujeme, jak dnes běží rozpočty, harmonogramy i stavební deníky, a nasadíme AI přímo do toho provozu — vytěžení výkazů výměr, hlídání víceprací, rychlejší koordinace mezi stavbyvedoucím, investorem a subdodavateli. Podporu předáváme až ve chvíli, kdy si to tým osvojí jako svůj běžný způsob práce.',
       strip: [
         { k: 'Výkazy výměr & Rozpočty', pre: 'Srovnání nabídkového a kontrolního rozpočtu → ', bold: 'úspora 80 % času kalkulanta' },
         { k: 'Stavební deník & Foto', pre: 'Hlasový zápis ze stavby a automatické třídění fotodokumentace → ', bold: 'deník hotový za 3 minuty' },
@@ -7353,7 +7360,7 @@ class Component extends DCLogic {
       ]
     } : {
       sectorEyebrow: 'SECTOR · CONSTRUCTION & DELIVERY',
-      heroSub: 'We map how budgets, schedules, and site logs actually run today, then deploy AI directly into that workflow — bill-of-quantities extraction, change-order tracking, faster coordination between site managers, investors, and subcontractors. We stay until your team owns it as their everyday way of working.',
+      heroSub: 'We map how budgets, schedules, and site logs actually run today, then deploy AI directly into that workflow — bill-of-quantities extraction, change-order tracking, faster coordination between site managers, investors, and subcontractors. Our involvement continues until your team owns it as their everyday way of working.',
       strip: [
         { k: 'Bills of Quantities & Budgets', pre: 'Cross-checking bid vs control estimates → ', bold: '80% time saved for estimators' },
         { k: 'Daily Site Logs & Photos', pre: 'Voice notes and automatic photo sorting on site → ', bold: 'daily log done in 3 mins' },
@@ -7389,7 +7396,7 @@ class Component extends DCLogic {
       storyEyebrow: 'CELÝ ŽIVOTNÍ CYKLUS PROJEKTU',
       storyTitle: 'Od prvního výkresu po správu hotové budovy',
       heroLine1: 'Rozestavěnost v hlavě.', heroLine2: 'Přehled na papíře.',
-      heroSub: 'Zmapujeme provoz mezi prodejem, projektem a právním oddělením a nasadíme AI přímo do něj — poptávky od zájemců, přehled rozestavěnosti, předávání dokumentace. Zůstáváme, dokud tým nový způsob práce reálně používá, bez nového interního CRM na míru za milion.',
+      heroSub: 'Zmapujeme provoz mezi prodejem, projektem a právním oddělením a nasadíme AI přímo do něj — poptávky od zájemců, přehled rozestavěnosti, předávání dokumentace. Podporu neukončujeme dřív, než tým nový způsob práce reálně používá, bez nového interního CRM na míru za milion.',
       storyStages: [
         { num: '01 · PŘED ZAHÁJENÍM', title: 'Jedna špatně formátovaná příloha vrátí povolení na začátek', desc: 'Stavební úřad dnes vrací žádosti nejen kvůli chybám v projektu, ale kvůli formálním nedostatkům — třeba špatnému formátu PDF přílohy. V krajním případě to zpochybní i už vydané povolení a řízení běží od nuly. AI agent projde dokumentaci před podáním, zkontroluje formální náležitosti a srovná ji s aktuálními požadavky dotčených orgánů.', tags: ['Kontrola náležitostí podání', 'Formát dokumentace', 'Požadavky dotčených orgánů'] },
         { num: '02 · BĚHEM VÝSTAVBY', title: 'Vícepráce, faktury a report bance — ne jen „milníky"', desc: 'Dohoda na vícepráci padne ústně na place, papírování se „doladí potom" — a pak je z toho spor o zaplacení. AI agent zapíše změnu hned a srovná ji se smlouvou a rozpočtem. Při čerpání dalšího tranše úvěru sestaví podklady pro banku z faktur, fotek a stavebního deníku za hodiny, ne za týden ručního dolování z e-mailů a tabulek.', tags: ['Vícepráce & méněpráce', 'Čerpání úvěru / report bance', 'Fakturace dle % dokončení'] },
@@ -7434,7 +7441,7 @@ class Component extends DCLogic {
       storyEyebrow: 'FULL PROJECT LIFECYCLE',
       storyTitle: 'From initial blueprints to post-handover property management',
       heroLine1: 'Construction status in one head.', heroLine2: 'Overview stuck on paper.',
-      heroSub: "We map how sales, project management, and legal actually hand off work today, then deploy AI directly into that flow — buyer inquiries, cross-project construction status, documentation handover. We stay until your team is actually using the new way of working, without a bespoke CRM build costing a fortune.",
+      heroSub: "We map how sales, project management, and legal actually hand off work today, then deploy AI directly into that flow — buyer inquiries, cross-project construction status, documentation handover. Our support doesn't end until your team is actually using the new way of working, without a bespoke CRM build costing a fortune.",
       storyStages: [
         { num: '01 · BEFORE BREAKING GROUND', title: 'One badly formatted attachment sends a permit back to square one', desc: 'Building authorities today reject applications not just for design errors but for formal shortcomings — like a PDF attachment in the wrong format. In the worst case it can even undermine a permit already issued, and the whole process restarts. An AI agent checks documentation before submission, verifies formal requirements, and cross-checks it against the current requirements of every involved authority.', tags: ['Submission checklist', 'Documentation format', 'Authority requirements'] },
         { num: '02 · DURING CONSTRUCTION', title: 'Change orders, invoices, and bank reporting — not just "milestones"', desc: "A change order gets agreed verbally on site, the paperwork gets 'sorted out later' — and it turns into a payment dispute. An AI agent logs the change immediately and checks it against the contract and budget. When drawing down the next loan tranche, it assembles the bank's supporting documents from invoices, photos, and the site log in hours, not a week of manually digging through email and spreadsheets.", tags: ['Change orders', 'Loan drawdown / bank reporting', 'Invoicing by % complete'] },
@@ -7479,7 +7486,7 @@ class Component extends DCLogic {
     const manufacturingText = s.lang === 'cs' ? (cms.mfgTextCs || 'AI vytěžování technických výkresů, automatizace kusovníků (BOM) a napojení výroby na ERP (Helios, Abra, SAP) bez chyb a zbytečných prostojů.') : (cms.mfgTextEn || 'AI engineering drawing extraction, automated BOM processing, and real-time ERP integration (SAP, Helios) with zero manual data entry.');
     const mfgPage = s.lang === 'cs' ? {
       sectorEyebrow: 'ODVĚTVÍ · STROJÍRENSTVÍ & VÝROBA',
-      heroSub: 'Zmapujeme, jak dnes technologové zpracovávají poptávky, výkresy a kusovníky (BOM), a nasadíme AI přímo do toho provozu s napojením na váš ERP (Helios, Abra, SAP). Zůstáváme, dokud nový způsob práce nahradí ruční přepisování a chyby v objednávkách materiálu.',
+      heroSub: 'Zmapujeme, jak dnes technologové zpracovávají poptávky, výkresy a kusovníky (BOM), a nasadíme AI přímo do toho provozu s napojením na váš ERP (Helios, Abra, SAP). Podporu neukončujeme dřív, než nový způsob práce nahradí ruční přepisování a chyby v objednávkách materiálu.',
       strip: [
         { k: 'Poptávky a výkresy', pre: 'Ruční přepis kusovníků a rozměrů do ERP → ', bold: '30–60 minut na poptávku' },
         { k: 'Objednávky materiálu', pre: 'Překlepy v kódech hutního materiálu → ', bold: 'zbytečné ztráty a zdržení' },
@@ -7509,7 +7516,7 @@ class Component extends DCLogic {
       ]
     } : {
       sectorEyebrow: 'SECTOR · MECHANICAL & MANUFACTURING',
-      heroSub: 'We map how your engineers actually process RFQs, drawings, and BOMs today, then deploy AI directly into that workflow, wired into your ERP (SAP, Helios). We stay until the new way of working replaces manual data entry and ordering errors for good.',
+      heroSub: 'We map how your engineers actually process RFQs, drawings, and BOMs today, then deploy AI directly into that workflow, wired into your ERP (SAP, Helios). Our support doesn\'t end until the new way of working replaces manual data entry and ordering errors for good.',
       strip: [
         { k: 'RFQs & Drawings', pre: 'Manual typing of BOMs and dimensions into ERP → ', bold: '30–60 min per RFQ' },
         { k: 'Material Orders', pre: 'Typos in part codes and specifications → ', bold: 'costly delays & scrap' },
@@ -7543,7 +7550,7 @@ class Component extends DCLogic {
     const ecomPage = s.lang === 'cs' ? {
       heroEyebrow: 'ŽIVÝ PIPELINE · E-COMMERCE & LOGISTICKÁ AUTOMATIZACE',
       heroTitle: 'Od nákupu na webu po automatický ping do ERP, balírny a 24/7 AI vratky',
-      heroSub: 'Zmapujeme, jak dnes objednávka protéká celým vaším ekosystémem, a nasadíme AI přímo do toho — žádné ruční přepisování adres, žádné zpožděné faktury, nula manuálních chyb. Zůstáváme, dokud to takhle běží samo.',
+      heroSub: 'Zmapujeme, jak dnes objednávka protéká celým vaším ekosystémem, a nasadíme AI přímo do toho — žádné ruční přepisování adres, žádné zpožděné faktury, nula manuálních chyb. Podporu neukončujeme dřív, než to takhle běží samo.',
       steps: [
         { time: '08:30 · FÁZE 01', title: 'Nákup & Validace' },
         { time: '08:31 · FÁZE 02', title: 'ERP & Účetnictví' },
@@ -7714,7 +7721,7 @@ class Component extends DCLogic {
       capTitle: 'Co umíme nasadit — vždy přesně na míru vašeho e-shopu',
       capSub: 'Nejsme omezeni na tři moduly. Rozsah pilotu i plného nasazení vždy vychází z vašich reálných procesů, velikosti provozu a priorit — ať provozujete 100 nebo 100 000 objednávek za měsíc.',
       tailoredBadge: 'Scope dle vašich potřeb',
-      tailoredText: 'Každý projekt začíná placenou discovery fází a detailním auditem procesů (100% refundovatelným při podpisu projektu). Teprve pak navrhneme, co dává smysl nasadit — a v jakém pořadí. Žádné předdefinované balíčky, žádný vendor lock-in.',
+      tailoredText: 'Každý projekt začíná placenou discovery fází a detailním auditem procesů (100 % se odečítá z ceny při podpisu projektu). Teprve pak navrhneme, co dává smysl nasadit — a v jakém pořadí. Žádné předdefinované balíčky, žádný vendor lock-in.',
       caps: [
         { code: '01', tag: 'Checkout & Objednávky', title: 'Validace a automatizace objednávkového toku', desc: 'Webhookové napojení na Shoptet / Shopify / WooCommerce, korekce adres vůči registru, blokování podvodných plateb a real-time notifikace zákazníkům.', chips: ['Shoptet', 'Shopify', 'WooCommerce', 'Magento'] },
         { code: '02', tag: 'ERP & Účetnictví', title: 'Automatický ping do ERP a vystavení dokladu', desc: 'Bleskový odpis zásoby, párování plateb a vystavení faktury bez ručního přepisování. Napojení na Helios, Pohoda, SAP, Money S4/S5, K2.', chips: ['Helios', 'Pohoda', 'SAP', 'Money', 'K2', 'Fakturoid'] },
@@ -7750,7 +7757,7 @@ class Component extends DCLogic {
     } : {
       heroEyebrow: 'LIVE PIPELINE · E-COMMERCE & LOGISTICS AUTOMATION',
       heroTitle: 'From online checkout to automated ERP ping, warehouse packing, and 24/7 AI returns',
-      heroSub: 'We map how an order actually flows through your ecosystem today, then deploy AI directly into it — zero address re-typing, zero delayed invoices, zero manual errors. We stay until it runs this way on its own.',
+      heroSub: "We map how an order actually flows through your ecosystem today, then deploy AI directly into it — zero address re-typing, zero delayed invoices, zero manual errors. Our support doesn't end until it runs this way on its own.",
       steps: [
         { time: '08:30 · PHASE 01', title: 'Checkout & Validation' },
         { time: '08:31 · PHASE 02', title: 'ERP & Invoicing' },
@@ -7921,7 +7928,7 @@ class Component extends DCLogic {
       capTitle: 'What we deploy — always tailored to your e-commerce operation',
       capSub: 'We are not limited to three modules. Every engagement is scoped to your actual processes, order volume, and priorities — whether you ship 100 or 100,000 orders a month.',
       tailoredBadge: 'Scope defined by your needs',
-      tailoredText: 'Every project starts with a paid discovery phase and in-depth process audit (100% refundable upon project kickoff). Only then do we propose what makes sense to deploy — and in what order. No predefined packages, no vendor lock-in.',
+      tailoredText: 'Every project starts with a paid discovery phase and in-depth process audit (100% credited toward the project price upon kickoff). Only then do we propose what makes sense to deploy — and in what order. No predefined packages, no vendor lock-in.',
       caps: [
         { code: '01', tag: 'Checkout & Orders', title: 'Checkout validation & order flow automation', desc: 'Webhook integration with Shopify / Shoptet / WooCommerce, address verification against carrier registries, fraud block, and real-time buyer notifications.', chips: ['Shopify', 'Shoptet', 'WooCommerce', 'Magento'] },
         { code: '02', tag: 'ERP & Invoicing', title: 'Automatic ERP ping and invoice issuance', desc: 'Instant inventory deduction, payment matching, and invoice generation without any manual data entry. Supports SAP, NetSuite, Helios, Pohoda, Money, K2.', chips: ['SAP', 'NetSuite', 'Helios', 'Pohoda', 'Money', 'Xero'] },
@@ -7962,12 +7969,12 @@ class Component extends DCLogic {
       : 'Custom RAG pipelines over your own data, autonomous agents for internal business processes, and secure deployment of local LLMs (e.g. Llama 3) on your own infrastructure. Responses are strictly grounded in your verified documents — no hallucination by design, no data leaving to train public models.';
     const offeringMvpTitle = t.caseFilterMvp;
     const offeringMvpText = s.lang === 'cs'
-      ? 'Když transformace potřebuje nový interní nástroj, ne jen napojení na existující systémy, postavíme ho rychle — na stacku Next.js, TypeScript, Python a Supabase. První funkční verze v provozu do 14 dnů, s dvoutýdenními deployment review, a zůstáváme u toho, dokud ji tým reálně používá.'
-      : 'When a transformation needs a new internal tool, not just integration into what already exists, we build it fast — on Next.js, TypeScript, Python, and Supabase. First working version live within 14 days, with bi-weekly deployment reviews, and we stay on it until your team is actually using it.';
+      ? 'Když transformace potřebuje nový interní nástroj, ne jen napojení na existující systémy, postavíme ho rychle — na stacku Next.js, TypeScript, Python a Supabase. První funkční verze v provozu do 14 dnů, s dvoutýdenními deployment review, a podporu neukončujeme dřív, než ji tým reálně používá.'
+      : "When a transformation needs a new internal tool, not just integration into what already exists, we build it fast — on Next.js, TypeScript, Python, and Supabase. First working version live within 14 days, with bi-weekly deployment reviews, and our support doesn't end until your team is actually using it.";
     const offeringEnterpriseTitle = t.caseFilterEnterprise;
     const offeringEnterpriseText = s.lang === 'cs'
-      ? 'Refaktoring technického dluhu, orchestrace komplexních API a infrastruktura škálovatelná do cloudu. Pracujeme přímo uvnitř vašeho stávajícího stacku a zůstáváme, dokud provoz neběží spolehlivě sám — se zero-trust architekturou a průběžným monitoringem.'
-      : 'Legacy tech-debt refactoring, complex API orchestration, and cloud-scale infrastructure. We work directly inside your existing stack and stay until the operation runs reliably on its own — with zero-trust architecture and continuous monitoring.';
+      ? 'Refaktoring technického dluhu, orchestrace komplexních API a infrastruktura škálovatelná do cloudu. Pracujeme přímo uvnitř vašeho stávajícího stacku a podporu neukončujeme dřív, než provoz běží spolehlivě sám — se zero-trust architekturou a průběžným monitoringem.'
+      : "Legacy tech-debt refactoring, complex API orchestration, and cloud-scale infrastructure. We work directly inside your existing stack, and our support doesn't end until the operation runs reliably on its own — with zero-trust architecture and continuous monitoring.";
     const offeringTrainingTitle = t.offeringTrainingTitle;
     const offeringTrainingText = t.offeringTrainingText;
     const offeringOnpremTitle = t.offeringOnpremTitle;
@@ -8048,7 +8055,7 @@ class Component extends DCLogic {
       process: [
         { phase: 'FÁZE 01', time: '2–4 dny', title: 'Scoping a architektura', desc: 'Definujeme jádro nástroje — co MUSÍ fungovat pro první nasazení do provozu, a co počká na verzi 2.', pill: 'Bez závazku' },
         { phase: 'FÁZE 02', time: '14 dní', title: 'První funkční prototyp', desc: 'Klikatelný, skutečně fungující prototyp nasazený na staging — ne wireframe, ne Figma, produkční kód.', pill: 'Funkční prototyp' },
-        { phase: 'FÁZE 03', time: 'Průběžně', title: 'Iterace podle zpětné vazby', desc: 'Dvoutýdenní cykly nasazení, dokud nástroj nesedí do provozu — s předáním kódu a dokumentace vašemu týmu, a zůstáváme, dokud ho reálně nepoužívá.', pill: 'Dokumentace v ceně' }
+        { phase: 'FÁZE 03', time: 'Průběžně', title: 'Iterace podle zpětné vazby', desc: 'Dvoutýdenní cykly nasazení, dokud nástroj nesedí do provozu — s předáním kódu a dokumentace vašemu týmu, a podporu neukončujeme dřív, než ho tým reálně používá.', pill: 'Dokumentace v ceně' }
       ],
       deliverables: [
         { title: 'Funkční prototyp nasazený na Vercel', desc: 'Klikatelný a použitelný, ne jen prezentace.' },
@@ -8077,7 +8084,7 @@ class Component extends DCLogic {
       process: [
         { phase: 'PHASE 01', time: '2–4 days', title: 'Scoping and architecture', desc: "We define the tool's core — what MUST work for the first real deployment, and what waits for v2.", pill: 'No commitment' },
         { phase: 'PHASE 02', time: '14 days', title: 'First working prototype', desc: 'A clickable, genuinely working prototype deployed to staging — not a wireframe, not a Figma file, production code.', pill: 'Working prototype' },
-        { phase: 'PHASE 03', time: 'Ongoing', title: 'Iteration based on feedback', desc: "Bi-weekly deployment cycles until it fits your operation, with full code and documentation handed to your team — and we stay until they're actually using it.", pill: 'Docs included' }
+        { phase: 'PHASE 03', time: 'Ongoing', title: 'Iteration based on feedback', desc: "Bi-weekly deployment cycles until it fits your operation, with full code and documentation handed to your team — and our support doesn't end until they're actually using it.", pill: 'Docs included' }
       ],
       deliverables: [
         { title: 'A working prototype deployed on Vercel', desc: 'Clickable and usable, not just a slide deck.' },
@@ -8108,7 +8115,7 @@ class Component extends DCLogic {
       process: [
         { phase: 'FÁZE 01', time: '2–6 týdnů (dle velikosti)', title: 'Audit stávajícího stacku a rizik', desc: 'Ne obecný report o „digitalizaci". Zmapujeme technický dluh, bezpečnostní rizika a místa, kde systém nejvíc bolí — s konkrétní prioritizací.', pill: 'Bez závazku' },
         { phase: 'FÁZE 02', time: '4–8 týdnů', title: 'Postupný refaktoring nebo integrace', desc: 'Ne provoz naslepo. Řešíme nejvyšší riziko první, s testy a monitoringem před i po každé změně.', pill: 'Měřitelný pokrok' },
-        { phase: 'FÁZE 03', time: 'Průběžně', title: 'Zůstáváme, dokud to neběží samo', desc: 'Na rozdíl od jednorázové zakázky zůstáváme u provozu, dokud spolehlivě neběží bez nás — a pak předáváme dokumentaci a znalosti.', pill: 'Dokumentace v ceně' }
+        { phase: 'FÁZE 03', time: 'Průběžně', title: 'Podporu předáváme, až to běží samo', desc: 'Na rozdíl od jednorázové zakázky podporujeme provoz, dokud spolehlivě neběží bez nás — a pak předáváme dokumentaci a znalosti.', pill: 'Dokumentace v ceně' }
       ],
       deliverables: [
         { title: 'Prioritizovaný audit rizik a technického dluhu', desc: 'Konkrétní seznam, ne obecné doporučení „modernizujte".' },
@@ -8137,7 +8144,7 @@ class Component extends DCLogic {
       process: [
         { phase: 'PHASE 01', time: '2–6 weeks (depending on size)', title: 'Audit of the current stack and risk', desc: "Not a generic 'digitalization' report. We map technical debt, security risk, and where the system actually hurts — with concrete prioritization.", pill: 'No commitment' },
         { phase: 'PHASE 02', time: '4–8 weeks', title: 'Incremental refactoring or integration', desc: "Not operations running blind. We tackle the highest risk first, with tests and monitoring before and after each change.", pill: 'Measurable progress' },
-        { phase: 'PHASE 03', time: 'Ongoing', title: 'We stay until it runs on its own', desc: 'Unlike a one-off engagement, we stay with operations until they run reliably without us — then hand over documentation and knowledge.', pill: 'Docs included' }
+        { phase: 'PHASE 03', time: 'Ongoing', title: 'We hand off once it runs on its own', desc: 'Unlike a one-off engagement, we support operations until they run reliably without us — then hand over documentation and knowledge.', pill: 'Docs included' }
       ],
       deliverables: [
         { title: 'A prioritized risk and tech-debt audit', desc: "A concrete list, not a generic ‘modernize’ recommendation." },
@@ -8364,7 +8371,7 @@ class Component extends DCLogic {
       {
         num: '03',
         title: `Harmonogram MVP pilotu na objem ${userVolume}`,
-        desc: `Jasný technický plán nasazení prvního funkčního agenta do 3 týdnů s garantovaným SLA a reálnými firemními daty.`
+        desc: `Jasný technický plán nasazení prvního funkčního agenta do 14 dnů s garantovaným SLA a reálnými firemními daty.`
       },
       {
         num: '04',
@@ -8384,7 +8391,7 @@ class Component extends DCLogic {
       },
       {
         num: '03',
-        title: `3-Week MVP Deployment Plan for ${userVolume}`,
+        title: `14-Day Working Prototype Plan for ${userVolume}`,
         desc: `Actionable technical timeline to roll out a validated production agent tested on your actual volume.`
       },
       {
@@ -8489,10 +8496,11 @@ class Component extends DCLogic {
     const noCaseStudies = !hasCaseStudies;
 
     const defaultHomeCases = [
-      { idx: 1, kicker: t.illustrativeExampleLabel, tag: t.case01Tag, title: t.case01Headline, subhead: t.case01Subhead, problem: t.case01Problem, solution: t.case01Solution, tagList: ['Real-Time Screening', 'Yield / NOI Model', 'Automated Alerts'], hasTags: true },
-      { idx: 2, kicker: t.illustrativeExampleLabel, tag: t.case02Tag, title: t.case02Headline, subhead: t.case02Subhead, problem: t.case02Problem, solution: t.case02Solution, tagList: ['Multimodal LLM', 'Drawing / BOM Extraction', 'ERP Integration'], hasTags: true },
-      { idx: 3, kicker: t.illustrativeExampleLabel, tag: t.case03Tag, title: t.case03Headline, subhead: t.case03Subhead, problem: t.case03Problem, solution: t.case03Solution, tagList: ['PMS / Mews API', 'Multilingual Concierge', 'Dynamic Upselling'], hasTags: true },
-      { idx: 4, kicker: t.illustrativeExampleLabel, tag: t.case04Tag, title: t.case04Headline, subhead: t.case04Subhead, problem: t.case04Problem, solution: t.case04Solution, tagList: ['OCR Extraction', 'POS & Inventory Sync', 'Table Flow Analytics'], hasTags: true }
+      { idx: 1, kicker: t.inProgressLabel, tag: t.case02Tag, title: t.case02Headline, subhead: t.case02Subhead, problem: t.case02Problem, solution: t.case02Solution, tagList: ['Job History Matching', 'Machine Capacity Planning', 'Shift Scheduling'], hasTags: true },
+      { idx: 2, kicker: t.liveLabel, tag: t.case01Tag, title: t.case01Headline, subhead: t.case01Subhead, problem: t.case01Problem, solution: t.case01Solution, tagList: ['Land Registry (ČÚZK)', 'Ownership Structure', 'Local Price Analysis'], hasTags: true },
+      { idx: 3, kicker: t.inProgressLabel, tag: t.case03Tag, title: t.case03Headline, subhead: t.case03Subhead, problem: t.case03Problem, solution: t.case03Solution, tagList: ['PMS Integration', 'Multilingual Concierge', 'Staff Shift Planning'], hasTags: true },
+      { idx: 4, kicker: t.inProgressLabel, tag: t.case04Tag, title: t.case04Headline, subhead: t.case04Subhead, problem: t.case04Problem, solution: t.case04Solution, tagList: ['Floor-Staff Coordination', 'Live Manager Dashboard', 'Inventory Sync'], hasTags: true },
+      { idx: 5, kicker: t.seekingClientsLabel, tag: t.eshopTag, title: t.eshopHeadline, subhead: t.eshopSubhead, problem: t.eshopProblem, solution: t.eshopSolution, tagList: ['Shoptet · Shopify · WooCommerce', 'Returns & Refunds', 'Payment Reconciliation'], hasTags: true }
     ];
     const customHomeCases = liveCaseStudies
       .filter(cs => cs.show_on_home)
@@ -8614,17 +8622,17 @@ class Component extends DCLogic {
     const auditCalendlyEmbedUrl = `${CALENDLY_URL}?name=${encodeURIComponent(s.auditName || currentBizName)}&email=${encodeURIComponent(s.auditEmail || '')}&a1=${encodeURIComponent(currentBizName + ' (' + currentPlatform + ' / ' + activeAuditSector + ')')}&utm_campaign=${activeAuditSector}_audit&hide_gdpr_banner=1`;
 
     const homeFaqItems = isCs ? [
-      { q: 'Zkoušeli jsme AI a nic se nezměnilo. Proč by to teď mělo být jinak?', a: 'Nástroj samotný firmu nezmění. Ke změně dojde, když se s ním změní procesy a to, kdo za co odpovídá. Proto nezačínáme nástrojem, ale zmapováním vašeho reálného provozu.' },
-      { q: 'Máme pilotní projekt, který se nikdy nedostal do produkce. Co uděláte jinak?', a: 'Pilot ověří technologii. Provoz navíc potřebuje pravidla, odpovědnost a lidi, co nástroj denně používají — proto stavíme přímo v ostrém provozu, a jestli to tým reálně používá, počítáme jako součást dodávky, ne jako bonus na konci.' },
-      { q: 'Jak funguje správa a spolupráce po nasazení pilotu?', a: 'Máte plnou volnost: systém provozujete bez jakýchkoliv licenčních vendor-lock poplatků, nebo využijete náš měsíční inženýrský retainer. V rámci něj držíme 24/7 dohled, garantované SLA, ladění přesnosti modelů na nových datech a dedikovanou kapacitu seniorních inženýrů pro kontinuální rozvoj automatizací.' },
-      { q: 'Zkusili jsme ChatGPT nebo proškolili tým, a stejně se nic nezměnilo. Co je u vás jinak?', a: 'ChatGPT pomáhá jednotlivci u jednoho úkolu. Změna v celé firmě potřebuje napojení na vaše data a denní procesy — stavíme systém, který se dá dál rozvíjet, ne jednorázový trik na demo.' },
-      { q: 'Jak dlouho u nás reálně zůstanete?', a: 'Podle rozsahu provozu — u větších to jsou měsíce, ne týdny. Konec definuje výsledek, tedy že to tým reálně provozuje sám, ne datum ve smlouvě.' }
+      { q: 'Proč nestačí koupit hotový AI nástroj nebo no-code automatizaci typu Zapier či Make?', a: 'Hotové nástroje fungují, dokud nenarazí na výjimku — jiný formát dokladu, neobvyklý dotaz, chybějící pole v ERP. V reálném provozu tvoří výjimky většinu práce. Píšeme kód na míru vašim datům a systémům, ne univerzální šablonu.' },
+      { q: 'Měli jsme agenturu, co po odevzdání kódu zmizela. Jak to řešíte vy?', a: 'Proto je součástí nabídky i SLA retainer. Po nasazení systém běží pod naším dohledem s garantovanou reakční dobou na incidenty — ne jen předaný repozitář na GitHubu a konec komunikace.' },
+      { q: 'Jak poznáme, že úvodní audit není jen obchodní trik, abyste nám pak prodali cokoliv?', a: 'Protože se jeho cena v plné výši odečítá z ceny realizace. Pokud se rozhodnete nepokračovat, zaplatíte jen za samotnou analýzu — nic navíc.' },
+      { q: 'Neskončí naše firemní data v trénování nějakého veřejného AI modelu?', a: 'Ne. Data nikdy neopouští vaši infrastrukturu ani neslouží k trénování veřejných modelů — běží ve vašem cloudu, nebo přímo on-premise, podle toho, co potřebujete.' },
+      { q: 'Proč věřit malému studiu místo velké poradenské firmy?', a: 'Protože s vámi mluví přímo inženýři, kteří kód píšou — ne account manager předávající zadání týmu, který nikdy nepotkáte. Menší tým znamená rychlejší rozhodování a žádné vrstvy byrokracie.' }
     ] : [
-      { q: 'We tried AI and nothing changed. Why would this be different?', a: "A tool alone doesn't change a company. Change happens when the processes and who's accountable for what change with it. That's why we don't start with a tool — we start by mapping your actual operation." },
-      { q: 'We have a pilot that never made it to production. What would you do differently?', a: 'A pilot proves the technology. Operations also need rules, accountability, and people who use the tool daily — so we build directly into live operations, and whether your team actually uses it is part of the delivery, not a bonus at the end.' },
-      { q: 'How does long-term management and collaboration work after launch?', a: 'You have full flexibility: your team can run the solution with zero vendor lock-in, or you can leverage our monthly engineering retainer. We provide 24/7 monitoring, guaranteed SLA, continuous model fine-tuning, and dedicated senior engineering bandwidth to build new automation pipelines.' },
-      { q: "We tried ChatGPT or trained the team, and still nothing changed. What's different here?", a: 'ChatGPT helps one person with one task. Company-wide change needs a connection to your own data and daily processes — we build a system that can keep evolving, not a one-off demo trick.' },
-      { q: 'How long do you actually stay?', a: 'Depends on the scope of the operation — for larger ones, months, not weeks. The end is defined by the outcome, meaning your team actually runs it themselves, not a date in a contract.' }
+      { q: "Why isn't a ready-made AI tool or no-code automation like Zapier or Make enough?", a: 'Off-the-shelf tools work right up until they hit an exception — a different invoice format, an unusual request, a missing ERP field. In real operations, exceptions are most of the work. We write code tailored to your actual data and systems, not a generic template.' },
+      { q: "We've worked with an agency that disappeared after handing over the code. How is this different?", a: "That's why an SLA retainer is part of the offer. Once deployed, the system runs under our monitoring with a guaranteed incident response time — not just a GitHub repo and radio silence." },
+      { q: "How do we know the initial audit isn't just a sales tactic to get us to buy anything afterward?", a: "Because its fee is fully credited toward the implementation price. If you decide not to proceed, you only pay for the analysis itself — nothing more." },
+      { q: 'Will our company data end up training some public AI model?', a: "No. Your data never leaves your infrastructure or trains public models — it runs in your cloud, or on-premise, whichever you need." },
+      { q: 'Why trust a small studio over a large consulting firm?', a: "Because you talk directly to the engineers writing the code — not an account manager relaying requirements to a team you'll never meet. A smaller team means faster decisions and no layers of bureaucracy." }
     ];
 
     const oboryCards = [
@@ -8706,13 +8714,13 @@ class Component extends DCLogic {
     const nabidkaPhases = isCs ? [
       { num: '01', time: '2–4 TÝDNY', title: 'Procesní & Datový Audit', desc: 'Zmapujeme reálný tok zakázek, úzká hrdla a ERP systémy. Identifikujeme místa s nejvyšším ROI a dodáme technickou specifikaci s pevnou cenou.' },
       { num: '02', time: 'ARCHITEKTURA', title: 'Systémová Architektura & Konektory', desc: 'Bezpečná datová pipeline a přímé API napojení na stávající ERP bez nutnosti migrace dat, se striktním oddělením citlivých dat.' },
-      { num: '03', time: 'DO 3 TÝDNŮ', title: 'Produkční Vývoj & Živé MVP', desc: 'Nasazení prvních funkčních AI agentů přímo do ostrého toku dat s měřením přesnosti a možností okamžitého rollbacku.' },
+      { num: '03', time: 'DO 14 DNŮ', title: 'Produkční Vývoj & Živé MVP', desc: 'Nasazení prvních funkčních AI agentů přímo do ostrého toku dat s měřením přesnosti a možností okamžitého rollbacku.' },
       { num: '04', time: 'PRŮBĚŽNĚ', title: 'Provozní Adopce & Trénink Týmu', desc: 'Škálování napříč odděleními, zaškolení zaměstnanců a optimalizace procesů tak, aby nový systém lidem reálně šetřil hodiny denně.' },
       { num: '05', time: 'DLOUHODOBĚ', title: 'Dlouhodobá Správa & Pronájem Týmu', desc: 'Kontinuální dohled, ladění přesnosti modelů, 24/7 SLA a dedikovaný inženýrský tým na bázi flexibilního měsíčního partnerství.' }
     ] : [
       { num: '01', time: '2–4 WEEKS', title: 'Process & Data Audit', desc: 'We map real order flows, bottlenecks, and ERP systems. You receive a concrete blueprint, defensible ROI model, and fixed-price plan.' },
       { num: '02', time: 'ARCHITECTURE', title: 'System Architecture & Connectors', desc: 'Secure data pipelines and direct API connectors to your existing databases without risky data migrations.' },
-      { num: '03', time: 'UNDER 3 WEEKS', title: 'Production Build & Live MVP', desc: 'Deploying the first working AI agents straight into your live transaction stream with real-time telemetry and rollback guarantees.' },
+      { num: '03', time: 'WITHIN 14 DAYS', title: 'Production Build & Live MVP', desc: 'Deploying the first working AI agents straight into your live transaction stream with real-time telemetry and rollback guarantees.' },
       { num: '04', time: 'ONGOING', title: 'Operational Adoption & Training', desc: 'Scaling across departments, hands-on staff enablement, and workflow tuning to ensure genuine daily time savings.' },
       { num: '05', time: 'CONTINUOUS', title: 'Long-Term SLA & Team Retainer', desc: '24/7 uptime monitoring, continuous model fine-tuning, and on-demand senior engineering capacity via a monthly retainer.' }
     ];
