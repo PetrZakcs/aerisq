@@ -52,9 +52,9 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://aerisq.cz/nabidka/trenink-tymu</loc>
-    <xhtml:link rel="alternate" hreflang="cs" href="https://aerisq.cz/nabidka/trenink-tymu"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://aerisq.cz/nabidka/trenink-tymu?lang=en"/>
+    <loc>https://aerisq.cz/nabidka/trenink-a-prednasky</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://aerisq.cz/nabidka/trenink-a-prednasky"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aerisq.cz/nabidka/trenink-a-prednasky?lang=en"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -66,16 +66,16 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://aerisq.cz/obory/reality</loc>
-    <xhtml:link rel="alternate" hreflang="cs" href="https://aerisq.cz/obory/reality"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://aerisq.cz/obory/reality?lang=en"/>
+    <loc>https://aerisq.cz/obory/reality-development</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://aerisq.cz/obory/reality-development"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aerisq.cz/obory/reality-development?lang=en"/>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://aerisq.cz/obory/hotelnictvi-gastro</loc>
-    <xhtml:link rel="alternate" hreflang="cs" href="https://aerisq.cz/obory/hotelnictvi-gastro"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://aerisq.cz/obory/hotelnictvi-gastro?lang=en"/>
+    <loc>https://aerisq.cz/obory/hotelnictvi-restaurace</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://aerisq.cz/obory/hotelnictvi-restaurace"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aerisq.cz/obory/hotelnictvi-restaurace?lang=en"/>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -86,5 +86,5 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
-  <!-- Locked for now (thin/coming-soon content, noindex on the live page): vyroba, stavebnictvi. Add back here once each has real page content. -->
+  <!-- vyroba, stavebnictvi and nabidka/on-premise-ai were removed (19 Oct 2026); 301s live in vercel.json. -->
 </urlset>

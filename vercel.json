@@ -22,6 +22,14 @@
       "schedule": "0 7 * * *"
     }
   ],
+  "redirects": [
+    { "source": "/obory/reality", "destination": "/obory/reality-development", "permanent": true },
+    { "source": "/obory/stavebnictvi", "destination": "/obory/reality-development", "permanent": true },
+    { "source": "/obory/hotelnictvi-gastro", "destination": "/obory/hotelnictvi-restaurace", "permanent": true },
+    { "source": "/obory/vyroba", "destination": "/obory", "permanent": true },
+    { "source": "/nabidka/trenink-tymu", "destination": "/nabidka/trenink-a-prednasky", "permanent": true },
+    { "source": "/nabidka/on-premise-ai", "destination": "/nabidka", "permanent": true }
+  ],
   "rewrites": [
     {
       "source": "/admin",

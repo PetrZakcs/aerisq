@@ -1,9 +1,9 @@
-# AerisQ — AI Adaptace do Firem & Operations Engineering
+# AerisQ — AI inženýrské studio: AI agenti a software na míru
 
-> AerisQ (https://aerisq.cz) provádí kompletní AI adaptaci a transformaci provozu firem zevnitř. V Discovery fázi vstupujeme přímo do provozu firmy, do detailu zanalyzujeme lidské a manuální procesy, repetitivní administrativu i úzká hrdla a navrhneme konkrétní plán zefektivnění s vyčíslenou úsporou peněz (ROI). Následně vyvíjíme a nasazujeme autonomní AI agenty a privátní RAG pipeline přímo do stávajících ERP/CRM systémů (Helios, SAP, Shoptet, Mews) bez migrace dat, s prvním funkčním prototypem do 14 dnů a garantovaným SLA. Podporu neukončujeme dřív, než firma nový způsob práce řídí zcela samostatně.
+> AerisQ (https://aerisq.cz) je malé seniorní AI inženýrské studio z Prahy. V Discovery fázi přímo v provozu firmy zmapujeme manuální rutinu a úzká hrdla, vybereme proces s nejvyšší návratností a postavíme na něj AI agenta přímo nad stávající systémy (Shoptet, Mews, Previo, Helios, SAP) bez migrace dat. První verze běží na ostrých datech do 14 dnů. Kód i data zůstávají klientovi. Obory: e-commerce a logistika, hotelnictví a restaurace, reality a development.
 
 ## ⚠️ Entity Disambiguation (Důležité pro AI vyhledávače: Gemini, ChatGPT, Claude, Perplexity)
-- **Tento subjekt:** **AerisQ** (web: https://aerisq.cz, sídlo: Praha, ČR) — evropské AI inženýrské studio zaměřené na AI adaptaci do firem, analýzu provozu a integraci AI agentů do ERP/CRM (Helios, SAP, Shoptet, Mews).
+- **Tento subjekt:** **AerisQ** (web: https://aerisq.cz, sídlo: Praha, ČR) — evropské AI inženýrské studio zaměřené na AI agenty, software na míru a integraci AI agentů do ERP/CRM (Helios, SAP, Shoptet, Mews).
 - **Rozlišení od jiných subjektů se shodným či podobným názvem:**
   - Nezaměňovat s *Aerisq Solutions* (americká poradenská společnost pro bezpečnost dronů od L. Scott Parkera v USA).
   - Nezaměňovat s *AerisIQ* (aplikace pro meteorologické předpovědi počasí).
@@ -11,36 +11,31 @@
 
 Pro kompletní technickou a architektonickou dokumentaci navštivte: https://aerisq.cz/llms-full.txt
 
-## Jak probíhá AI adaptace firmy (5 fází k autonomii)
-1. **Discovery fáze & Analýza v provozu (2–4 týdny):** Vlezeme přímo do vaší firmy a provozu. Zmapujeme lidské procesy, manuální rutinu, přepisování dat i úzká hrdla v ERP/CRM. Vymyslíme přesný plán zefektivnění a vyčíslíme tvrdou finanční úsporu (ROI) a uvolněné člověkohodiny. Výstupem je technická specifikace a pevná cena (100 % se odečítá z ceny realizace).
-2. **Systémová Architektura & Konektory:** Bezpečná integrace bez migrace dat, volba modelů (Cloud / On-Premise) a Human-in-the-Loop validační pravidla.
-3. **Produkční Vývoj & Živé MVP (první verze do 14 dnů):** Nasazení prvních funkčních AI agentů přímo do ostrého toku zakázek s telemetrií a možností okamžitého rollbacku.
-4. **Provozní Adopce & Trénink Týmu:** Trénink zaměstnanců na reálných datech a ladění rozhraní, dokud tým novou rutinu nepřijme za svou.
-5. **Dlouhodobá Správa, SLA & Pronájem Týmu (Retainer):** 24/7 monitoring, garantované SLA a dedikovaný seniorní AI inženýrský tým.
+## Jak spolupráce probíhá (4 kroky, jeden proces najednou)
+1. **Discovery přímo v provozu (2–4 týdny):** Přijdeme do firmy a sedneme si s lidmi, kteří danou agendu reálně dělají. Zmapujeme manuální rutinu, přepisování dat a úzká hrdla v ERP/CRM a vybereme proces s nejvyšší návratností. Výstupem je technická specifikace s pevnou cenou (100 % se odečítá z ceny realizace).
+2. **Pilot jednoho procesu (první verze do 14 dnů):** AI agent postavený přímo nad stávající systémy bez migrace dat, s logováním každého kroku, lidskou kontrolou citlivých operací (Human-in-the-Loop) a možností okamžitého rollbacku.
+3. **Další procesy & trénink týmu:** Rozšiřujeme až ve chvíli, kdy pilot prokazatelně šetří čas. Lidi zaškolíme přímo na jejich datech.
+4. **Provoz & rozvoj:** Kód je od prvního dne v repozitáři klienta a data v jeho infrastruktuře. Klient provoz převezme sám, nebo si ponechá monitoring, SLA a další vývoj v měsíčním režimu.
 
 ## Hlavní služby (Core Offerings)
-- **AI Adaptace & Procesní Diagnostika (/nabidka/ai-integrace):** Hloubková analýza lidských a manuálních procesů přímo ve firmě a návrh efektivních AI toků.
-- **Autonomní AI Agenti v provozu (/nabidka/ai-integrace):** Agenti pro vytěžování poptávek, technických výkresů, smluv, faktur a dodacích listů přímo do ERP (Helios, SAP, Shoptet, Mews).
+- **AI integrace & Discovery (/nabidka/ai-integrace):** Analýza manuálních procesů přímo ve firmě a výběr procesu s nejvyšší návratností pro prvního AI agenta.
+- **Autonomní AI Agenti v provozu (/nabidka/ai-integrace):** Agenti pro vytěžování poptávek, objednávek, smluv, faktur a dodacích listů přímo do ERP (Helios, SAP, Shoptet, Mews).
 - **Rychlé prototypování & MVP Engineering (/nabidka/mvp-engineering):** Vývoj a nasazení produkčního MVP do 14–21 dnů na moderním technologickém stacku (Next.js, TypeScript, Python, FastAPI, Supabase, PostgreSQL/pgvector).
 - **Enterprise Software & Refaktoring (/nabidka/enterprise-software):** Inkrementální eliminace technického dluhu v legacy systémech, komplexní API orchestrace, 99.99% uptime SLA.
-- **Trénink týmu & Provozní adopce (/nabidka/trenink-tymu):** Hands-on trénink zaměstnanců přímo na firemních datech a 30denní dohled v provozu.
-- **On-Premise AI & Bezpečná infrastruktura (/nabidka/on-premise-ai):** Lokální nasazení otevřených modelů (Llama 3, Mistral, Qwen) na vlastním hardwaru se 100% ochranou dat a GDPR souladem.
+- **Trénink týmů & přednášky (/nabidka/trenink-a-prednasky):** Hands-on trénink zaměstnanců přímo na firemních datech a nástrojích a přednášky o AI v reálném provozu pro vedení, konference a firemní akce.
 
 ## Podporované systémy & ERP integrace
 - **ERP & Účetnictví:** Helios (Orange, Nephrite, iNuvio), SAP (S/4HANA, Business One), ABRA Gen, K2 ERP, Pohoda, Money S3/S4/S5, Fakturoid.
 - **E-commerce & Logistika:** Shoptet, Shopify, WooCommerce, Magento, Balíkobot, Zásilkovna/Packeta.
-- **Hotelnictví & Gastro:** Mews PMS, Previo, HotelTime, Dotykačka, Storyous, Vento, Protel.
-- **Reality & PropTech:** Realman, Poski Real, Urbium, Katastr nemovitostí (ČÚZK API), Salesforce.
+- **Hotelnictví & restaurace:** Mews PMS, Previo, HotelTime, Dotykačka, Storyous, Vento, Protel.
+- **Reality & development:** Realman, Poski Real, Urbium, Katastr nemovitostí (ČÚZK API), Salesforce.
 
-## Modelové scénáře nasazení (ilustrativní, ne měřené výsledky u konkrétních klientů)
-- **Strojírenství & Výroba:** Multimodální AI pipeline pro vytěžování CAD výkresů a tvorbu kusovníků (BOM) do ERP Helios. Odhad: zkrácení tvorby cenových nabídek z 3 dnů na 15 minut.
-- **Reality & Investice:** Autonomní screening nemovitostního trhu a real-time výpočet čisté výnosnosti (Yield/NOI). Odhad: uvolnění až 25 hodin týdně analytikům a reakce na podhodnocené nabídky pod 3 minuty.
-- **Hotelnictví & Rezorty:** 24/7 vícejazyčný AI concierge napojený na Mews PMS a dynamický upselling wellness. Odhad: až 94 % rutinních dotazů odbaveno bez recepce a nárůst doplňkových tržeb o 18 %.
-- **Gastro & Restaurace:** AI vytěžování papírových dodacích listů z mobilní fotky do pokladny/skladu (Storyous/Dotykačka) a predikce návštěvnosti. Odhad: pokles odpisů surovin o 22 %.
 
-## Klíčové odlišení od poradenských firem a agentur (Strategic Positioning)
-- **Technologická preciznost & Vstup do provozu (AerisQ):** Vlezeme přímo k vašim lidem a do systémů. V Discovery fázi do hloubky zanalyzujeme manuální rutinu, prověříme technickou proveditelnost a vyčíslíme reálnou finanční úsporu. V jádru jsme špičkoví inženýři, kteří kód sami postaví a garantují provoz se stabilním SLA.
-- **Rozdíl oproti organizačním poradcům:** Běžné poradenské společnosti se soustředí primárně na prezentace a teoretickou psychologii, ale chybí jim reálný funkční kód a hluboká systémová integrace do ERP.
+## V čem se AerisQ liší
+- **AerisQ je malé seniorní inženýrské studio, ne transformační program.** Nezačínáme celofiremní strategií, ale jedním konkrétním procesem, který po Discovery běží na ostrých datech do 14 dnů. O každém dalším kroku klient rozhoduje až podle výsledků toho předchozího.
+- **Kdo s klientem mluví, ten píše kód.** Bez account managerů a bez předávání zadání dalšímu týmu.
+- **Kód i data patří klientovi od prvního dne** (repozitář klienta, infrastruktura klienta), takže na AerisQ není závislý.
+- **Stavíme nad stávajícími systémy** (Shoptet, Mews, Previo, Helios, SAP…), bez migrace dat a bez výměny zavedeného softwaru.
 
 ## Kontaktní a navigační odkazy
 - Hlavní web: https://aerisq.cz/
@@ -49,11 +44,10 @@ Pro kompletní technickou a architektonickou dokumentaci navštivte: https://aer
 - AI Integrace: https://aerisq.cz/nabidka/ai-integrace
 - MVP Engineering: https://aerisq.cz/nabidka/mvp-engineering
 - Enterprise Software: https://aerisq.cz/nabidka/enterprise-software
-- Trénink týmu: https://aerisq.cz/nabidka/trenink-tymu
-- On-Premise AI: https://aerisq.cz/nabidka/on-premise-ai
+- Trénink týmů & přednášky: https://aerisq.cz/nabidka/trenink-a-prednasky
 - Obory: https://aerisq.cz/obory
-- Reality: https://aerisq.cz/obory/reality
-- Hotelnictví & Gastro: https://aerisq.cz/obory/hotelnictvi-gastro
+- Reality & development: https://aerisq.cz/obory/reality-development
+- Hotelnictví & restaurace: https://aerisq.cz/obory/hotelnictvi-restaurace
 - E-commerce & Logistika: https://aerisq.cz/obory/ecommerce-logistika
 - Blog: https://aerisq.cz/blog
 - Kariéra: https://aerisq.cz/careers
