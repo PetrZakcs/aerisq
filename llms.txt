@@ -49,6 +49,5 @@ Pro kompletní technickou a architektonickou dokumentaci navštivte: https://aer
 - Reality & development: https://aerisq.cz/obory/reality-development
 - Hotelnictví & restaurace: https://aerisq.cz/obory/hotelnictvi-restaurace
 - E-commerce & Logistika: https://aerisq.cz/obory/ecommerce-logistika
-- Blog: https://aerisq.cz/blog
 - Kariéra: https://aerisq.cz/careers
 - E-mail: petr@aerisq.cz
