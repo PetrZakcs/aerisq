@@ -35,7 +35,9 @@
     { "source": "/offering", "destination": "/services", "permanent": true },
     { "source": "/offering/:slug", "destination": "/services/:slug", "permanent": true },
     { "source": "/blog", "destination": "/", "permanent": false },
-    { "source": "/blog/:path*", "destination": "/", "permanent": false }
+    { "source": "/blog/:path*", "destination": "/", "permanent": false },
+    { "source": "/clients", "destination": "/portal", "permanent": true },
+    { "source": "/clients/:path*", "destination": "/portal/:path*", "permanent": true }
   ],
   "rewrites": [
     {
@@ -51,16 +53,16 @@
       "destination": "/portal.html"
     },
     {
-      "source": "/clients",
-      "destination": "/portal.html"
-    },
-    {
       "source": "/offer",
       "destination": "/offer.html"
     },
     {
       "source": "/offer/:path*",
       "destination": "/offer.html"
+    },
+    {
+      "source": "/case-studies",
+      "destination": "/"
     },
     {
       "source": "/case-studies/:slug",
