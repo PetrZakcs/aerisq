@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Copies the shared top nav + footer (scripts/site-chrome/) into the static case-study pages so they
-// match index.html, which is a templated SPA and can't be included from a static page.
+// match index.html, which is a templated SPA and can't be included from a static page. Also fills the
+// short booking form (form.css/form.js) between the aq-site-form markers, with each sector's questions.
 // Run after editing anything in scripts/site-chrome/: node scripts/sync-site-chrome.js
 // First run replaces each page's own <nav>/<footer>; later runs only rewrite between the markers.
 const fs = require('fs');
@@ -11,11 +12,21 @@ const DIR = path.join(__dirname, 'site-chrome');
 const read = f => fs.readFileSync(path.join(DIR, f), 'utf8').trim();
 
 // cta = the page's own call booking form, so the nav button doesn't send people away from the page
+// form.sector is what /api/submit-demo-lead stores in demo_leads.sector
+const WHEN = ['Hned', 'Do 3 měsíců', 'Zatím se rozhlížím'];
 const PAGES = [
-  { file: 'case-studies/developer.html', self: '/case-studies/developer', cta: '#hovor' },
-  { file: 'case-studies/ecommerce.html', self: '/case-studies/ecommerce', cta: '#hovor' },
-  { file: 'case-studies/resort.html', self: '/case-studies/resort', cta: '#audit' },
-  { file: 'case-studies/strojirenstvi.html', self: '/case-studies/strojirenstvi', cta: '#audit' },
+  { file: 'case-studies/developer.html', self: '/case-studies/developer', cta: '#hovor', form: { sector: 'developer_case_study',
+    needs: ['Hledání nabídek a výpočet marže', 'Náklady a průběh staveb', 'Nájemníci a platby', 'Financování a banka'],
+    sizeQ: 'Kolik projektů vedete najednou?', sizes: ['1–2 projekty', '3–5 projektů', '6 a více'] } },
+  { file: 'case-studies/ecommerce.html', self: '/case-studies/ecommerce', cta: '#hovor', form: { sector: 'ecommerce_case_study',
+    needs: ['Produkty a fotky do e-shopu', 'Sklad, dodavatelé a rozvážka', 'Fakturace bez měsíčních licencí', 'Zákaznická podpora a hovory'],
+    sizeQ: 'Kolik máte objednávek měsíčně?', sizes: ['Do 500', '500–2 500', 'Víc než 2 500'] } },
+  { file: 'case-studies/resort.html', self: '/case-studies/resort', cta: '#audit', form: { sector: 'hospitality_case_study',
+    needs: ['Pošta a dotazy hostů', 'Stoly, plac a kuchyň', 'Sklad a zásoby', 'Směny a brigádníci na sezonu'],
+    sizeQ: 'Jak velký je váš provoz?', sizes: ['Jen restaurace', 'Do 40 pokojů', '40 a více pokojů'] } },
+  { file: 'case-studies/strojirenstvi.html', self: '/case-studies/strojirenstvi', cta: '#audit', form: { sector: 'manufacturing_case_study',
+    needs: ['Rychlejší cenové nabídky', 'Čtení výkresů a materiálu', 'Předkalkulace z historie zakázek', 'Přehled poptávek na jednom místě'],
+    sizeQ: 'Kolik poptávek měsíčně naceňujete?', sizes: ['Do 20', '20–60', 'Víc než 60'] } },
 ];
 
 const chev = n => `<svg width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>`;
@@ -46,6 +57,26 @@ function put(html, name, block, findOld) {
 const firstTag = tag => html => { const body = html.search(/<body[\s>]/); const rel = html.slice(body).search(new RegExp(`<${tag}[\\s>]`)); if (body === -1 || rel === -1) return null; const a = body + rel; const close = `</${tag}>`; return [a, html.indexOf(close, a) + close.length]; };
 const before = marker => html => { const a = html.lastIndexOf(marker); return a === -1 ? null : [a, a]; };
 
+const escA = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+const opts = (name, type, list) => `<div class="aqx-opts">${list.map(v => `<label class="aqx-opt"><input type="${type}" name="${name}" value="${escA(v)}"><span>${escA(v)}</span></label>`).join('')}</div>`;
+const formHtml = f => `<div class="aqx" data-sector="${f.sector}" data-later="${escA(WHEN[2])}">
+<form class="aqx-form" novalidate>
+<span class="aqx-time">Zabere asi 30 vteřin</span>
+<fieldset class="aqx-q"><legend>Co chcete vyřešit jako první? <small>(můžete víc)</small></legend>${opts('need', 'checkbox', f.needs)}</fieldset>
+<fieldset class="aqx-q"><legend>${f.sizeQ}</legend>${opts('size', 'radio', f.sizes)}</fieldset>
+<fieldset class="aqx-q"><legend>Kdy byste chtěli začít?</legend>${opts('when', 'radio', WHEN)}</fieldset>
+<div class="aqx-grid">
+<label class="aqx-f"><span>Jméno</span><input name="name" autocomplete="name"></label>
+<label class="aqx-f"><span>Pracovní e-mail</span><input name="email" type="email" autocomplete="email" inputmode="email"></label>
+<label class="aqx-f"><span>Telefon <small>(nepovinné)</small></span><input name="phone" type="tel" autocomplete="tel"></label>
+</div>
+<input class="aqx-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="aqx-foot"><button class="aqx-btn" type="submit">Vybrat termín hovoru →</button><p class="aqx-err" role="alert"></p></div>
+<p class="aqx-note">Odesláním souhlasíte se zpracováním údajů kvůli domluvě hovoru. <a href="/privacy">Zásady</a></p>
+</form>
+<div class="aqx-done" hidden aria-live="polite"></div>
+</div>`;
+
 for (const page of PAGES) {
   const file = path.join(ROOT, page.file);
   let html = fs.readFileSync(file, 'utf8');
@@ -53,6 +84,12 @@ for (const page of PAGES) {
   html = put(html, 'nav', fill(read('nav.html'), page), firstTag('nav'));
   html = put(html, 'footer', fill(read('footer.html'), page), firstTag('footer'));
   html = put(html, 'js', `<script>\n${read('chrome.js')}\n</script>`, before('</body>'));
+  // the form markers are placed by hand where each page's form sits, so only fill them if present
+  if (html.includes('<!-- aq-site-form:start -->')) {
+    html = put(html, 'formcss', `<style>\n${read('form.css')}\n</style>`, before('</head>'));
+    html = put(html, 'form', formHtml(page.form), () => null);
+    html = put(html, 'formjs', `<script>\n${read('form.js')}\n</script>`, before('</body>'));
+  }
   fs.writeFileSync(file, html);
   console.log(`✓ ${page.file}`);
 }

@@ -1,0 +1,36 @@
+/* Short booking form on case studies. One screen: three tap questions, name, e-mail, then Calendly. */
+.aqx{border:1px solid rgba(255,255,255,.14);border-radius:10px;background:#111113;overflow:hidden;font-family:'Geist',system-ui,sans-serif;line-height:1.5;letter-spacing:normal;color:#fafafa;max-width:760px;width:100%;box-sizing:border-box}
+.aqx *,.aqx *::before,.aqx *::after{box-sizing:border-box}
+.aqx-form{padding:clamp(18px,3vw,28px);display:flex;flex-direction:column;gap:20px;margin:0}
+.aqx-time{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#34d399}
+.aqx-q{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;min-width:0}
+.aqx-q legend{padding:0;margin-bottom:10px;font-weight:600;font-size:15px;color:#fafafa}
+.aqx-q legend small{color:#71717a;font-weight:400;font-size:13px}
+.aqx-opts{display:flex;flex-wrap:wrap;gap:8px}
+.aqx-opt{position:relative;cursor:pointer}
+.aqx-opt input{position:absolute;opacity:0;pointer-events:none}
+.aqx-opt span{display:inline-block;padding:10px 14px;border:1px solid rgba(255,255,255,.16);border-radius:6px;font-size:14px;color:#d4d4d8;background:rgba(0,0,0,.25);transition:border-color .15s,background .15s}
+.aqx-opt:hover span{border-color:rgba(255,255,255,.3)}
+.aqx-opt input:checked + span{border-color:#34d399;color:#fafafa;background:rgba(52,211,153,.12)}
+.aqx-opt input:focus-visible + span{outline:2px solid #34d399;outline-offset:2px}
+.aqx-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.aqx-f{display:flex;flex-direction:column;gap:6px;font-size:13.5px;font-weight:600}
+.aqx-f small{color:#71717a;font-weight:400}
+.aqx-f input{width:100%;font:inherit;font-weight:400;font-size:15px;color:#fafafa;background:#0a0a0b;border:1px solid rgba(255,255,255,.16);border-radius:6px;padding:11px 12px}
+.aqx-f input:focus{border-color:#34d399;outline:none}
+.aqx-f input.bad{border-color:#f87171}
+.aqx-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.aqx-foot{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.aqx-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 22px;border:0;border-radius:6px;background:#34d399;color:#04140d;font:inherit;font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 0 28px rgba(52,211,153,.18)}
+.aqx-btn:hover{filter:brightness(1.06)}
+.aqx-btn[disabled]{opacity:.6;cursor:wait}
+.aqx-err{margin:0;color:#f87171;font-size:13px}
+.aqx-note{margin:-6px 0 0;color:#71717a;font-size:12px}
+.aqx-note a{color:#a1a1aa}
+.aqx-done{padding:clamp(18px,3vw,28px);display:flex;flex-direction:column;gap:12px}
+.aqx-done[hidden]{display:none}
+.aqx-done h3{margin:0;font-family:'Unbounded',sans-serif;font-size:20px;line-height:1.3;letter-spacing:-.02em}
+.aqx-done p{margin:0;color:#a1a1aa;font-size:14.5px}
+.aqx-done a{color:#34d399}
+.aqx-cal{width:100%;height:700px;border:0;border-radius:8px;background:#fff;margin-top:4px}
+@media (max-width:640px){.aqx-grid{grid-template-columns:minmax(0,1fr)}.aqx-btn{width:100%}.aqx-cal{height:760px}}

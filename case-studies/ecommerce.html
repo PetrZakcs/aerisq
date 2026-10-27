@@ -269,7 +269,46 @@ footer a:hover{color:var(--ink)}
 .aqf-tag{font-size:12px;color:#52525b;letter-spacing:.03em}
 @media (max-width:640px){.aqf{justify-content:center}}
 </style>
-<!-- aq-site-css:end --></head>
+<!-- aq-site-css:end --><!-- aq-site-formcss:start -->
+<style>
+/* Short booking form on case studies. One screen: three tap questions, name, e-mail, then Calendly. */
+.aqx{border:1px solid rgba(255,255,255,.14);border-radius:10px;background:#111113;overflow:hidden;font-family:'Geist',system-ui,sans-serif;line-height:1.5;letter-spacing:normal;color:#fafafa;max-width:760px;width:100%;box-sizing:border-box}
+.aqx *,.aqx *::before,.aqx *::after{box-sizing:border-box}
+.aqx-form{padding:clamp(18px,3vw,28px);display:flex;flex-direction:column;gap:20px;margin:0}
+.aqx-time{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#34d399}
+.aqx-q{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;min-width:0}
+.aqx-q legend{padding:0;margin-bottom:10px;font-weight:600;font-size:15px;color:#fafafa}
+.aqx-q legend small{color:#71717a;font-weight:400;font-size:13px}
+.aqx-opts{display:flex;flex-wrap:wrap;gap:8px}
+.aqx-opt{position:relative;cursor:pointer}
+.aqx-opt input{position:absolute;opacity:0;pointer-events:none}
+.aqx-opt span{display:inline-block;padding:10px 14px;border:1px solid rgba(255,255,255,.16);border-radius:6px;font-size:14px;color:#d4d4d8;background:rgba(0,0,0,.25);transition:border-color .15s,background .15s}
+.aqx-opt:hover span{border-color:rgba(255,255,255,.3)}
+.aqx-opt input:checked + span{border-color:#34d399;color:#fafafa;background:rgba(52,211,153,.12)}
+.aqx-opt input:focus-visible + span{outline:2px solid #34d399;outline-offset:2px}
+.aqx-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.aqx-f{display:flex;flex-direction:column;gap:6px;font-size:13.5px;font-weight:600}
+.aqx-f small{color:#71717a;font-weight:400}
+.aqx-f input{width:100%;font:inherit;font-weight:400;font-size:15px;color:#fafafa;background:#0a0a0b;border:1px solid rgba(255,255,255,.16);border-radius:6px;padding:11px 12px}
+.aqx-f input:focus{border-color:#34d399;outline:none}
+.aqx-f input.bad{border-color:#f87171}
+.aqx-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.aqx-foot{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.aqx-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 22px;border:0;border-radius:6px;background:#34d399;color:#04140d;font:inherit;font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 0 28px rgba(52,211,153,.18)}
+.aqx-btn:hover{filter:brightness(1.06)}
+.aqx-btn[disabled]{opacity:.6;cursor:wait}
+.aqx-err{margin:0;color:#f87171;font-size:13px}
+.aqx-note{margin:-6px 0 0;color:#71717a;font-size:12px}
+.aqx-note a{color:#a1a1aa}
+.aqx-done{padding:clamp(18px,3vw,28px);display:flex;flex-direction:column;gap:12px}
+.aqx-done[hidden]{display:none}
+.aqx-done h3{margin:0;font-family:'Unbounded',sans-serif;font-size:20px;line-height:1.3;letter-spacing:-.02em}
+.aqx-done p{margin:0;color:#a1a1aa;font-size:14.5px}
+.aqx-done a{color:#34d399}
+.aqx-cal{width:100%;height:700px;border:0;border-radius:8px;background:#fff;margin-top:4px}
+@media (max-width:640px){.aqx-grid{grid-template-columns:minmax(0,1fr)}.aqx-btn{width:100%}.aqx-cal{height:760px}}
+</style>
+<!-- aq-site-formcss:end --></head>
 <body>
 
 <!-- aq-site-nav:start -->
@@ -493,7 +532,7 @@ footer a:hover{color:var(--ink)}
       <div>
         <span class="eyebrow">Příprava na Black Friday & Vánoce</span>
         <h2>Chcete před sezónou odbourat manuální rutinu a licence?</h2>
-        <p class="sub">Vyplňte krátký dotazník. Spočítáme, kde v provozu ztrácíte nejvíc hodin a kolik ušetříte na zrušených licencích a brigádnících. Do 24 hodin navrhneme termín technického auditu.</p>
+        <p class="sub">Tři klepnutí a kontakt, hned potom si vyberete termín hovoru. Na něm projdeme, kde v provozu ztrácíte nejvíc času.</p>
         <div class="side-card" style="margin-top:28px">
           <b>Jak audit probíhá:</b>
           <span>1. Projdeme vaše současné toky (produkty, sklad, faktury, podpora).</span>
@@ -502,10 +541,25 @@ footer a:hover{color:var(--ink)}
           <span>Cena auditu se při zahájení realizace 100% odečítá z ceny projektu.</span>
         </div>
       </div>
-      <div class="fcard" id="form">
-        <div class="fsteps"><span id="st1" class="on">1. Váš provoz</span><span id="st2">2. Kontakt</span><span id="st3">3. Termín</span></div>
-        <div id="pane"></div>
-      </div>
+      <!-- aq-site-form:start -->
+<div class="aqx" data-sector="ecommerce_case_study" data-later="Zatím se rozhlížím">
+<form class="aqx-form" novalidate>
+<span class="aqx-time">Zabere asi 30 vteřin</span>
+<fieldset class="aqx-q"><legend>Co chcete vyřešit jako první? <small>(můžete víc)</small></legend><div class="aqx-opts"><label class="aqx-opt"><input type="checkbox" name="need" value="Produkty a fotky do e-shopu"><span>Produkty a fotky do e-shopu</span></label><label class="aqx-opt"><input type="checkbox" name="need" value="Sklad, dodavatelé a rozvážka"><span>Sklad, dodavatelé a rozvážka</span></label><label class="aqx-opt"><input type="checkbox" name="need" value="Fakturace bez měsíčních licencí"><span>Fakturace bez měsíčních licencí</span></label><label class="aqx-opt"><input type="checkbox" name="need" value="Zákaznická podpora a hovory"><span>Zákaznická podpora a hovory</span></label></div></fieldset>
+<fieldset class="aqx-q"><legend>Kolik máte objednávek měsíčně?</legend><div class="aqx-opts"><label class="aqx-opt"><input type="radio" name="size" value="Do 500"><span>Do 500</span></label><label class="aqx-opt"><input type="radio" name="size" value="500–2 500"><span>500–2 500</span></label><label class="aqx-opt"><input type="radio" name="size" value="Víc než 2 500"><span>Víc než 2 500</span></label></div></fieldset>
+<fieldset class="aqx-q"><legend>Kdy byste chtěli začít?</legend><div class="aqx-opts"><label class="aqx-opt"><input type="radio" name="when" value="Hned"><span>Hned</span></label><label class="aqx-opt"><input type="radio" name="when" value="Do 3 měsíců"><span>Do 3 měsíců</span></label><label class="aqx-opt"><input type="radio" name="when" value="Zatím se rozhlížím"><span>Zatím se rozhlížím</span></label></div></fieldset>
+<div class="aqx-grid">
+<label class="aqx-f"><span>Jméno</span><input name="name" autocomplete="name"></label>
+<label class="aqx-f"><span>Pracovní e-mail</span><input name="email" type="email" autocomplete="email" inputmode="email"></label>
+<label class="aqx-f"><span>Telefon <small>(nepovinné)</small></span><input name="phone" type="tel" autocomplete="tel"></label>
+</div>
+<input class="aqx-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="aqx-foot"><button class="aqx-btn" type="submit">Vybrat termín hovoru →</button><p class="aqx-err" role="alert"></p></div>
+<p class="aqx-note">Odesláním souhlasíte se zpracováním údajů kvůli domluvě hovoru. <a href="/privacy">Zásady</a></p>
+</form>
+<div class="aqx-done" hidden aria-live="polite"></div>
+</div>
+<!-- aq-site-form:end -->
     </div>
   </section>
 
@@ -621,152 +675,6 @@ footer a:hover{color:var(--ink)}
   if (!reduce) setInterval(() => { t = (t + 1) % names.length; show(names[t]); }, 6500);
 })();
 
-const F = { needs: [], volume: '', platform: '', people: '', when: '', name: '', email: '', phone: '', ico: '', role: '', consent: false };
-let step = 1;
-const NEEDS = ['Katalog & AI tvorba fotek', 'Vratky & linka na sklad/dodavatele', 'Zrušení poplatků za externí fakturaci', 'AI podpora & hovory na call centru'];
-const VOLUMES = ['Do 500 objednávek / měsíc', '500–2 500 objednávek / měsíc', '2 500–10 000 objednávek / měsíc', '10 000+ objednávek / měsíc'];
-const PLATFORMS = ['Česká krabicová platforma', 'WordPress / open-source', 'Zahraniční SaaS platforma', 'Vlastní systém / ERP'];
-const PEOPLE = ['1–2 lidé', '3–5 lidí', 'více než 5 lidí'];
-const WHEN = ['Před Black Friday (ihned)', 'Do konce roku', 'Začátkem příštího roku'];
-const ROLES = ['majitel / jednatel', 'ředitel e-shopu', 'provozní manažer', 'vedoucí logistiky / skladu', 'jiná role'];
-
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const opts = (name, list, type, val) => `<div class="opts">${list.map(o => `<label class="opt"><input type="${type}" name="${name}" value="${esc(o)}" ${type === 'checkbox' ? (val.includes(o) ? 'checked' : '') : (val === o ? 'checked' : '')}><span>${o}</span></label>`).join('')}</div>`;
-const icoValid = v => { if (!/^\d{8}$/.test(v)) return false; const d = v.split('').map(Number); const s = d.slice(0, 7).reduce((a, x, i) => a + x * (8 - i), 0); return ((11 - s % 11) % 10) === d[7]; };
-
-function score() {
-  let s = 0;
-  if (icoValid(F.ico)) s += 3;
-  if (['majitel / jednatel', 'ředitel e-shopu'].includes(F.role)) s += 2;
-  if (['2 500–10 000 objednávek / měsíc', '10 000+ objednávek / měsíc'].includes(F.volume)) s += 3;
-  if (F.when === 'Před Black Friday (ihned)') s += 3;
-  if (F.email && !/@(gmail|seznam|email|centrum|post|volny|outlook|hotmail|icloud)\./i.test(F.email)) s += 1;
-  return s;
-}
-
-function steps() { ['st1', 'st2', 'st3'].forEach((id, i) => { document.getElementById(id).className = i + 1 === step ? 'on' : i + 1 < step ? 'done' : ''; }); }
-
-function render() {
-  steps();
-  const p = document.getElementById('pane');
-  if (step === 1) p.innerHTML = `<div class="fbody">
-      <div class="q"><span class="ql">Co vás před sezónou nejvíc pálí? <small>(víc možností)</small></span>${opts('needs', NEEDS, 'checkbox', F.needs)}</div>
-      <div class="q"><span class="ql">Měsíční objem objednávek:</span>${opts('volume', VOLUMES, 'radio', F.volume)}</div>
-      <div class="grid2">
-        <div class="q"><span class="ql">E-shopová platforma / ERP:</span>${opts('platform', PLATFORMS, 'radio', F.platform)}</div>
-        <div class="q"><span class="ql">Kolik lidí řeší manuální rutinu?</span>${opts('people', PEOPLE, 'radio', F.people)}</div>
-      </div>
-      <div class="q"><span class="ql">Kdy potřebujete systém spustit?</span>${opts('when', WHEN, 'radio', F.when)}</div>
-    </div>
-    <div class="factions"><span class="err-msg" id="err" role="alert"></span><button type="button" class="btn primary" id="next1">Pokračovat →</button></div>`;
-  
-  if (step === 2) p.innerHTML = `<div class="fbody">
-      <div class="grid2">
-        <div class="q"><label for="f-name">Jméno a příjmení</label><input id="f-name" class="inp" autocomplete="name" value="${esc(F.name)}"></div>
-        <div class="q"><label for="f-role">Role ve firmě</label><select id="f-role" class="inp"><option value="">Vyberte</option>${ROLES.map(r => `<option ${F.role === r ? 'selected' : ''}>${r}</option>`).join('')}</select></div>
-        <div class="q"><label for="f-email">Pracovní e-mail</label><input id="f-email" class="inp" type="email" autocomplete="email" value="${esc(F.email)}"></div>
-        <div class="q"><label for="f-phone">Telefon <small>(nepovinné)</small></label><input id="f-phone" class="inp" type="tel" autocomplete="tel" value="${esc(F.phone)}"></div>
-        <div class="q"><label for="f-ico">IČO firmy</label><input id="f-ico" class="inp" inputmode="numeric" maxlength="8" value="${esc(F.ico)}"><span class="hint" id="ico-hint">Ověříme firmu v ARES, ať víme, s kým mluvíme.</span></div>
-      </div>
-      <input class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" id="f-website" placeholder="web">
-      <label class="consent"><input type="checkbox" id="f-consent" ${F.consent ? 'checked' : ''}><span>Souhlasím se zpracováním údajů pro sjednání termínu auditu. <a href="/privacy">Zásady soukromí</a></span></label>
-    </div>
-    <div class="factions"><button type="button" class="btn" id="back2">← Zpět</button><span class="err-msg" id="err" role="alert"></span><button type="button" class="btn primary" id="next2">Odeslat a vybrat termín →</button></div>`;
-  
-  if (step === 3) {
-    const s = score(), tier = s >= 6 ? 'high' : s >= 3 ? 'mid' : 'low';
-    const needs = F.needs.length ? F.needs.join(', ').toLowerCase() : 'váš e-shopový provoz';
-    p.innerHTML = `<div class="fbody result">
-      ${tier === 'high' ? `<h3>Díky, ${esc(F.name.split(' ')[0] || '')}. Vyberte termín auditu.</h3><p>Hovor připravíme přímo na míru pro ${esc(needs)}. Potvrzení termínu vám obratem dorazí na ${esc(F.email)}.</p>
-        <iframe class="cal-frame" title="Výběr termínu hovoru" src="${calendlyUrl()}" loading="lazy"></iframe>`
-      : tier === 'mid' ? `<h3>Díky, ozveme se do 24 hodin.</h3><p>Projdeme vaše zadání a navrhneme termín, který bude dávat smysl pro ${esc(needs)}. Mezitím si projděte <a href="/case-studies">další případové studie</a>.</p>`
-      : `<h3>Díky za váš zájem.</h3><p>Na e-mail jsme vám odeslali souhrn případové studie a podklady pro optimalizaci e-shopu před sezónou.</p>`}
-    </div>
-    ${sendError ? `<div class="factions"><span class="err-msg">Odeslání se nepovedlo. Napište nám prosím na petr@aerisq.cz, ozveme se.</span></div>` : ''}`;
-  }
-  bind();
-}
-
-function collect1() {
-  const f = document.getElementById('form');
-  F.needs = [...f.querySelectorAll('input[name=needs]:checked')].map(i => i.value);
-  ['volume', 'platform', 'people', 'when'].forEach(k => { const c = f.querySelector(`input[name=${k}]:checked`); F[k] = c ? c.value : ''; });
-}
-
-function collect2() {
-  const g = id => document.getElementById(id);
-  F.name = g('f-name').value.trim();
-  F.role = g('f-role').value;
-  F.email = g('f-email').value.trim();
-  F.phone = g('f-phone').value.trim();
-  F.ico = g('f-ico').value.replace(/\D/g, '');
-  F.consent = g('f-consent').checked;
-}
-
-let sendError = false;
-const UTM = (() => {
-  const q = new URLSearchParams(location.search), k = ['utm_source', 'utm_medium', 'utm_campaign'];
-  let saved = {}; try { saved = JSON.parse(sessionStorage.getItem('aq_utm') || '{}'); } catch (e) {}
-  const now = {}; k.forEach(x => { if (q.get(x)) now[x] = q.get(x); });
-  const u = Object.keys(now).length ? now : saved; try { sessionStorage.setItem('aq_utm', JSON.stringify(u)); } catch (e) {}
-  return u;
-})();
-
-const calendlyUrl = () => 'https://calendly.com/petr-aerisq/aerisq?embed_domain=' + encodeURIComponent(location.hostname) + '&embed_type=Inline&hide_gdpr_banner=1&name=' + encodeURIComponent(F.name) + '&email=' + encodeURIComponent(F.email);
-
-async function submitLead() {
-  const btn = document.getElementById('next2');
-  if (btn) { btn.disabled = true; btn.textContent = 'Odesílám…'; }
-  const s = score(), tier = s >= 6 ? 'high' : s >= 3 ? 'mid' : 'low';
-  const details = ['Role: ' + F.role, 'IČO: ' + F.ico, 'Řeší: ' + F.needs.join(', '), 'Objem: ' + F.volume, 'Platforma: ' + F.platform, 'Lidé: ' + F.people, 'Kdy: ' + F.when, 'Skóre: ' + s + ' (' + tier + ')'].join(' | ');
-  sendError = false;
-  try {
-    const r = await fetch('/api/submit-demo-lead', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        name: F.name, email: F.email, phone: F.phone, company: 'IČO ' + F.ico, sector: 'ecommerce_case_study', scenario: 'case_study_' + tier,
-        platform: F.platform, lang: 'cs', utmSource: UTM.utm_source || '', utmMedium: UTM.utm_medium || '', utmCampaign: UTM.utm_campaign || '',
-        details, demoHp: (document.getElementById('f-website') || {}).value || ''
-      })
-    });
-    if (!r.ok) sendError = true;
-  } catch (e) { sendError = true; }
-  step = 3;
-  render();
-}
-
-function bind() {
-  const $ = id => document.getElementById(id);
-  if ($('next1')) $('next1').onclick = () => {
-    collect1();
-    if (!F.needs.length || !F.volume || !F.when) {
-      $('err').textContent = 'Vyberte prosím, co řešíte, objem objednávek a kdy chcete začít.';
-      return;
-    }
-    step = 2; render(); $('f-name').focus();
-  };
-  if ($('back2')) $('back2').onclick = () => { collect2(); step = 1; render(); };
-  if ($('f-ico')) $('f-ico').oninput = e => {
-    const v = e.target.value.replace(/\D/g, ''), h = $('ico-hint');
-    if (v.length < 8) { h.className = 'hint'; h.textContent = 'Ověříme firmu v ARES, ať víme, s kým mluvíme.'; e.target.classList.remove('bad'); return; }
-    if (icoValid(v)) { h.className = 'hint ok'; h.textContent = 'IČO má platný formát.'; e.target.classList.remove('bad'); }
-    else { h.className = 'hint err'; h.textContent = 'Tohle IČO neprošlo kontrolním součtem.'; e.target.classList.add('bad'); }
-  };
-  if ($('next2')) $('next2').onclick = () => {
-    collect2();
-    if ($('f-website').value) return;
-    const errs = [];
-    if (!F.name) errs.push('jméno');
-    if (!/^\S+@\S+\.\S+$/.test(F.email)) errs.push('e-mail');
-    if (!icoValid(F.ico)) errs.push('platné IČO');
-    if (!F.role) errs.push('roli');
-    if (errs.length) { $('err').textContent = 'Doplňte prosím ' + errs.join(', ') + '.'; return; }
-    if (!F.consent) { $('err').textContent = 'Potřebujeme souhlas se zpracováním údajů.'; return; }
-    submitLead();
-  };
-}
-render();
 </script>
 <!-- aq-site-js:start -->
 <script>
@@ -787,5 +695,53 @@ render();
   document.addEventListener('keydown', function(e){ if(e.key==='Escape'){ closeAll(); setDrawer(false); } });
 })();
 </script>
-<!-- aq-site-js:end --></body>
+<!-- aq-site-js:end --><!-- aq-site-formjs:start -->
+<script>
+(function(){
+  var box = document.querySelector('.aqx'); if(!box) return;
+  var form = box.querySelector('.aqx-form'), done = box.querySelector('.aqx-done'), err = box.querySelector('.aqx-err'), btn = box.querySelector('.aqx-btn');
+  var sector = box.getAttribute('data-sector'), later = box.getAttribute('data-later');
+  var esc = function(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+  var utm = (function(){ var q = new URLSearchParams(location.search), k = ['utm_source','utm_medium','utm_campaign'], saved = {}, now = {};
+    try { saved = JSON.parse(sessionStorage.getItem('aq_utm') || '{}'); } catch(e) {}
+    k.forEach(function(x){ if(q.get(x)) now[x] = q.get(x); });
+    var u = Object.keys(now).length ? now : saved; try { sessionStorage.setItem('aq_utm', JSON.stringify(u)); } catch(e) {}
+    return u; })();
+  var picked = function(name){ return [].slice.call(form.querySelectorAll('input[name="'+name+'"]:checked')).map(function(i){ return i.value; }); };
+  form.addEventListener('change', function(){ err.textContent = ''; });
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if(form.querySelector('.aqx-hp').value) return;
+    var needs = picked('need'), size = picked('size')[0] || '', when = picked('when')[0] || '';
+    var name = form.elements.name.value.trim(), email = form.elements.email.value.trim(), phone = form.elements.phone.value.trim();
+    var missing = [];
+    if(!needs.length) missing.push('co chcete řešit');
+    if(!size) missing.push('velikost provozu');
+    if(!when) missing.push('kdy začít');
+    if(!name) missing.push('jméno');
+    var okMail = /^\S+@\S+\.\S+$/.test(email); form.elements.email.classList.toggle('bad', !!email && !okMail);
+    if(!okMail) missing.push('e-mail');
+    if(missing.length){ err.textContent = 'Doplňte prosím: ' + missing.join(', ') + '.'; return; }
+    btn.disabled = true; btn.textContent = 'Odesílám…';
+    var hot = when !== later;
+    var details = ['Řeší: ' + needs.join(', '), 'Velikost: ' + size, 'Začátek: ' + when].join(' | ');
+    var failed = false;
+    fetch('/api/submit-demo-lead', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({
+      name: name, email: email, phone: phone, company: '', sector: sector, scenario: 'case_study_' + (hot ? 'call' : 'later'), lang: 'cs',
+      utmSource: utm.utm_source || '', utmMedium: utm.utm_medium || '', utmCampaign: utm.utm_campaign || '', details: details, demoHp: '' }) })
+      .then(function(r){ if(!r.ok) failed = true; }, function(){ failed = true; })
+      .then(function(){
+        var first = esc(name.split(' ')[0]);
+        var cal = 'https://calendly.com/petr-aerisq/aerisq?embed_domain=' + encodeURIComponent(location.hostname) + '&embed_type=Inline&hide_gdpr_banner=1&name=' + encodeURIComponent(name) + '&email=' + encodeURIComponent(email);
+        done.innerHTML = (hot
+          ? '<h3>Díky, ' + first + '. Vyberte si termín.</h3><p>Hovor trvá 30 minut a připravíme ho na to, co jste vybrali. Potvrzení přijde na ' + esc(email) + '.</p><iframe class="aqx-cal" title="Výběr termínu hovoru" src="' + cal + '" loading="lazy"></iframe>'
+          : '<h3>Díky, ' + first + '.</h3><p>Ozveme se e-mailem s krátkým shrnutím. Kdybyste chtěli mluvit dřív, <a href="' + cal + '">vyberte si termín tady</a>.</p>')
+          + (failed ? '<p style="color:#f87171">Odeslání se nepovedlo. Napište nám prosím na <a href="mailto:petr@aerisq.cz">petr@aerisq.cz</a>.</p>' : '');
+        form.hidden = true; done.hidden = false;
+        box.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      });
+  });
+})();
+</script>
+<!-- aq-site-formjs:end --></body>
 </html>
