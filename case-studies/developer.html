@@ -382,7 +382,7 @@ footer a:hover{color:var(--ink)}
     </div>
     <a class="aqn-link" href="/case-studies" aria-current="page">Případové studie</a>
     <a class="aqn-link" href="/careers">Kariéra</a>
-    <div class="aqn-lang" role="group" aria-label="Jazyk"><a class="on" href="/case-studies/developer" aria-current="true">CS</a><a href="/en">EN</a></div>
+    <div class="aqn-lang" role="group" aria-label="Jazyk"><a class="on" href="/case-studies/developer" data-lang-link="cs" aria-current="true">CS</a><a href="/case-studies/developer?lang=en" data-lang-link="en">EN</a></div>
     <a class="aqn-cta" href="#hovor">Zahájit audit →</a>
   </div>
   <button type="button" class="aqn-burger" aria-label="Menu" aria-expanded="false" aria-controls="aqn-drawer">
@@ -396,7 +396,7 @@ footer a:hover{color:var(--ink)}
     <details class="aqn-sec"><summary>Odvětví <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></summary><a class="aqn-row" role="menuitem" href="/obory/hotelnictvi-restaurace"><em>01</em><span>Hotelnictví & restaurace</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a><a class="aqn-row" role="menuitem" href="/obory/reality-development"><em>02</em><span>Reality & development</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a><a class="aqn-row" role="menuitem" href="/obory/ecommerce-logistika"><em>03</em><span>E-commerce & Logistika</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a><a class="aqn-row" role="menuitem" href="/obory/strojirenstvi-vyroba"><em>04</em><span>Strojírenství & Výroba</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a><a class="aqn-all" href="/obory">Všechny obory →</a></details>
     <a class="aqn-mlink" href="/case-studies">Případové studie</a>
     <a class="aqn-mlink" href="/careers">Kariéra</a>
-    <div class="aqn-lang" role="group" aria-label="Jazyk"><a class="on" href="/case-studies/developer" aria-current="true">CS</a><a href="/en">EN</a></div>
+    <div class="aqn-lang" role="group" aria-label="Jazyk"><a class="on" href="/case-studies/developer" data-lang-link="cs" aria-current="true">CS</a><a href="/case-studies/developer?lang=en" data-lang-link="en">EN</a></div>
     <a class="aqn-cta" href="#hovor">Zahájit audit →</a>
   </div>
 </div>
@@ -700,6 +700,7 @@ footer a:hover{color:var(--ink)}
   document.addEventListener('keydown', function(e){ if(e.key==='Escape'){ closeAll(); setDrawer(false); } });
 })();
 </script>
+<script src="/case-studies/i18n.js"></script>
 <!-- aq-site-js:end --><!-- aq-site-formjs:start -->
 <script>
 (function(){

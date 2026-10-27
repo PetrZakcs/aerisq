@@ -220,21 +220,33 @@
   </url>
   <url>
     <loc>https://aerisq.cz/case-studies/developer</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://aerisq.cz/case-studies/developer"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aerisq.cz/case-studies/developer?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aerisq.cz/case-studies/developer"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://aerisq.cz/case-studies/ecommerce</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://aerisq.cz/case-studies/ecommerce"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aerisq.cz/case-studies/ecommerce?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aerisq.cz/case-studies/ecommerce"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://aerisq.cz/case-studies/strojirenstvi</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://aerisq.cz/case-studies/strojirenstvi"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aerisq.cz/case-studies/strojirenstvi?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aerisq.cz/case-studies/strojirenstvi"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://aerisq.cz/case-studies/resort</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://aerisq.cz/case-studies/resort"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aerisq.cz/case-studies/resort?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aerisq.cz/case-studies/resort"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

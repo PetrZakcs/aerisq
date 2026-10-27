@@ -1879,7 +1879,7 @@ body{animation:pageFadeIn .35s ease both}
         </div>
       </div>
       <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
-        <a href="/case-studies/resort" style="display:inline-flex;align-items:center;gap:8px;padding:11px 18px;background:{{ accentColor }};color:#04140d;font-weight:700;font-size:13.5px;border-radius:6px;text-decoration:none">
+        <a href="{{ hospPage.caseUrl }}" style="display:inline-flex;align-items:center;gap:8px;padding:11px 18px;background:{{ accentColor }};color:#04140d;font-weight:700;font-size:13.5px;border-radius:6px;text-decoration:none">
           {{ hospPage.caseCta }}
         </a>
         <a href="/demo/resort" style="display:inline-flex;align-items:center;padding:11px 18px;border:1px solid rgba(255,255,255,.16);color:#fafafa;font-weight:600;font-size:13.5px;border-radius:6px;text-decoration:none">
@@ -2166,7 +2166,7 @@ body{animation:pageFadeIn .35s ease both}
         </div>
       </div>
       <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
-        <a href="/case-studies/developer" style="display:inline-flex;align-items:center;gap:8px;padding:11px 18px;background:{{ accentColor }};color:#04140d;font-weight:700;font-size:13.5px;border-radius:6px;text-decoration:none">
+        <a href="{{ realPage.caseUrl }}" style="display:inline-flex;align-items:center;gap:8px;padding:11px 18px;background:{{ accentColor }};color:#04140d;font-weight:700;font-size:13.5px;border-radius:6px;text-decoration:none">
           {{ realPage.caseCta }}
         </a>
         <a href="/demo/developer" style="display:inline-flex;align-items:center;padding:11px 18px;border:1px solid rgba(255,255,255,.16);color:#fafafa;font-weight:600;font-size:13.5px;border-radius:6px;text-decoration:none">
@@ -2520,7 +2520,7 @@ body{animation:pageFadeIn .35s ease both}
     <p>{{ ecomPage.heroSub }}</p>
     <div class="pg-hero-ctas" style="display:flex;gap:12px;flex-wrap:wrap">
       <a onClick="{{ goAuditEcom }}" class="cta-lift" style="display:inline-flex;align-items:center;gap:6px;padding:12px 24px;border:1px solid {{ accentColor }};color:#000;background:{{ accentColor }};border-radius:4px;text-decoration:none;font-size:13.5px;font-weight:700;font-family:'Geist',sans-serif;transition:transform .2s;cursor:pointer">{{ t.bookCallBtn }}</a>
-      <a href="/case-studies/ecommerce" class="cta-lift" style="display:inline-flex;align-items:center;gap:6px;padding:12px 24px;border:1px solid rgba(255,255,255,.16);color:#fafafa;background:rgba(255,255,255,.04);border-radius:4px;text-decoration:none;font-size:13.5px;font-weight:600;font-family:'Geist',sans-serif;transition:all .2s">{{ ecomPage.caseCta }}</a>
+      <a href="{{ ecomPage.caseUrl }}" class="cta-lift" style="display:inline-flex;align-items:center;gap:6px;padding:12px 24px;border:1px solid rgba(255,255,255,.16);color:#fafafa;background:rgba(255,255,255,.04);border-radius:4px;text-decoration:none;font-size:13.5px;font-weight:600;font-family:'Geist',sans-serif;transition:all .2s">{{ ecomPage.caseCta }}</a>
       <a href="/demo/ecommerce" class="cta-lift" style="display:inline-flex;align-items:center;gap:6px;padding:12px 20px;border:1px solid rgba(52,211,153,.3);color:#34d399;background:rgba(52,211,153,.08);border-radius:4px;text-decoration:none;font-size:13.5px;font-weight:600;font-family:'Geist',sans-serif;transition:all .2s">{{ ecomPage.caseDemo }} ➔</a>
     </div>
   </section>
@@ -2551,7 +2551,7 @@ body{animation:pageFadeIn .35s ease both}
       </div>
     </div>
     <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
-      <a href="/case-studies/ecommerce" style="display:inline-flex;align-items:center;gap:8px;padding:11px 18px;background:{{ accentColor }};color:#04140d;font-weight:700;font-size:13.5px;border-radius:6px;text-decoration:none">
+      <a href="{{ ecomPage.caseUrl }}" style="display:inline-flex;align-items:center;gap:8px;padding:11px 18px;background:{{ accentColor }};color:#04140d;font-weight:700;font-size:13.5px;border-radius:6px;text-decoration:none">
         {{ ecomPage.caseCta }}
       </a>
       <a href="/demo/ecommerce" style="display:inline-flex;align-items:center;padding:11px 18px;border:1px solid rgba(255,255,255,.16);color:#fafafa;font-weight:600;font-size:13.5px;border-radius:6px;text-decoration:none">
@@ -3110,7 +3110,7 @@ body{animation:pageFadeIn .35s ease both}
     <p>{{ mfgPage.heroSub }}</p>
     <div class="pg-hero-ctas" style="display:flex;gap:12px;flex-wrap:wrap">
       <a onClick="{{ goAuditMfg }}" class="cta-lift" style="display:inline-flex;align-items:center;gap:6px;padding:12px 24px;border:1px solid {{ accentColor }};color:#000;background:{{ accentColor }};border-radius:4px;text-decoration:none;font-size:13.5px;font-weight:700;font-family:'Geist',sans-serif;transition:transform .2s;cursor:pointer">{{ t.bookCallBtn }}</a>
-      <a href="/case-studies/strojirenstvi" class="cta-lift" style="display:inline-flex;align-items:center;gap:6px;padding:12px 24px;border:1px solid rgba(255,255,255,.16);color:#fafafa;background:rgba(255,255,255,.04);border-radius:4px;text-decoration:none;font-size:13.5px;font-weight:600;font-family:'Geist',sans-serif;transition:all .2s">{{ mfgPage.caseCta }}</a>
+      <a href="{{ mfgPage.caseUrl }}" class="cta-lift" style="display:inline-flex;align-items:center;gap:6px;padding:12px 24px;border:1px solid rgba(255,255,255,.16);color:#fafafa;background:rgba(255,255,255,.04);border-radius:4px;text-decoration:none;font-size:13.5px;font-weight:600;font-family:'Geist',sans-serif;transition:all .2s">{{ mfgPage.caseCta }}</a>
       <a href="/demo/strojirenstvi" class="cta-lift" style="display:inline-flex;align-items:center;gap:6px;padding:12px 20px;border:1px solid rgba(52,211,153,.3);color:#34d399;background:rgba(52,211,153,.08);border-radius:4px;text-decoration:none;font-size:13.5px;font-weight:600;font-family:'Geist',sans-serif;transition:all .2s">{{ mfgPage.caseDemo }} ➔</a>
     </div>
   </section>
@@ -3141,7 +3141,7 @@ body{animation:pageFadeIn .35s ease both}
       </div>
     </div>
     <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
-      <a href="/case-studies/strojirenstvi" style="display:inline-flex;align-items:center;gap:8px;padding:11px 18px;background:{{ accentColor }};color:#04140d;font-weight:700;font-size:13.5px;border-radius:6px;text-decoration:none">
+      <a href="{{ mfgPage.caseUrl }}" style="display:inline-flex;align-items:center;gap:8px;padding:11px 18px;background:{{ accentColor }};color:#04140d;font-weight:700;font-size:13.5px;border-radius:6px;text-decoration:none">
         {{ mfgPage.caseCta }}
       </a>
       <a href="/demo/strojirenstvi" style="display:inline-flex;align-items:center;padding:11px 18px;border:1px solid rgba(255,255,255,.16);color:#fafafa;font-weight:600;font-size:13.5px;border-radius:6px;text-decoration:none">
@@ -7404,6 +7404,7 @@ class Component extends DCLogic {
       caseTitle: 'Autonomní provoz resortu: Recepce, hotelová pošta, F&B i pivovar',
       caseDesc: 'AI agent na hotelovou poštu s kontrolou recepce (HITL), automatická příjemka z fotky dodacího listu a propojení napříč hotelem, restaurací a vlastním pivovarem.',
       caseCta: 'Přečíst případovou studii →',
+      caseUrl: '/case-studies/resort',
       caseDemo: 'Vyzkoušet veřejné demo resortu →',
       storyEyebrow: 'JEDEN DEN V PROVOZU',
       storyTitle: 'Od ranní výměny pokojů, plánování směn a dodáků až po nočního 24/7 concierge',
@@ -7443,6 +7444,7 @@ class Component extends DCLogic {
       caseTitle: 'Autonomous Resort Operations: Front Desk, Guest Inbox, F&B & Brewery',
       caseDesc: 'AI guest email assistant with human-in-the-loop reception approval, mobile delivery note OCR into inventory, and unified management across hotel, dining, and craft brewery.',
       caseCta: 'Read Case Study ➔',
+      caseUrl: '/case-studies/resort?lang=en',
       caseDemo: 'Try Interactive Resort Demo ➔',
       storyEyebrow: 'ONE DAY IN OPERATIONS',
       storyTitle: 'From morning housekeeping and automated shift rosters to 24/7 AI guest concierge',
@@ -7528,6 +7530,7 @@ class Component extends DCLogic {
       caseTitle: 'Jeden systém pro developera: Akvizice, stavby a nájmy',
       caseDesc: 'V ostrém provozu od 10/2026. Jak systém počítá marži u každé nabídky, hlídá náklady staveb a obsluhuje nájemníky.',
       caseCta: 'Přečíst případovou studii →',
+      caseUrl: '/case-studies/developer',
       caseDemo: 'Živá ukázka'
     } : {
       sectorEyebrow: 'SECTOR · REAL ESTATE & DEVELOPMENT',
@@ -7578,6 +7581,7 @@ class Component extends DCLogic {
       caseTitle: 'One Operating System for Developers: Acquisitions, Construction & Leasing',
       caseDesc: 'Live in production since Oct 2026. How the system calculates margin on every listing, tracks construction costs and handles tenants.',
       caseCta: 'Read Case Study →',
+      caseUrl: '/case-studies/developer?lang=en',
       caseDemo: 'Live Demo'
     };
     const ecommerceTitle = s.lang === 'cs' ? (cms.ecomTitleCs || 'E-commerce & Logistika') : (cms.ecomTitleEn || 'E-commerce & Logistics');
@@ -7588,6 +7592,7 @@ class Component extends DCLogic {
       caseTitle: 'Systém pro e-shop: Katalogová AI pipeline, linka sklad ↔ dodavatel ↔ rozvážka a vlastní fakturace',
       caseDesc: 'Příprava na Black Friday a Vánoce: automatické naskladnění závozů na rampě, zero-touch tisk štítků rozvážky DPD/Zásilkovna, AI tvorba fotek i textů, 0 Kč měsíčně za fakturační SaaS a bleskové vyhodnocení hovorů pro volače do 4 s.',
       caseCta: 'Přečíst případovou studii e-shopu →',
+      caseUrl: '/case-studies/ecommerce',
       caseDemo: 'Živá ukázka (Demo)',
       heroEyebrow: 'ŽIVÝ PIPELINE · E-COMMERCE & LOGISTICKÁ AUTOMATIZACE',
       heroTitle: 'Od nákupu na webu po automatický ping do ERP, balírny a 24/7 AI vratky',
@@ -7801,6 +7806,7 @@ class Component extends DCLogic {
       caseTitle: 'Operating System for E-Commerce: Catalog AI Pipeline, Warehouse ↔ Supplier ↔ Courier Bridge & Zero SaaS Fees',
       caseDesc: 'Peak season preparation for Black Friday & Q4: automated ramp intake of supplier deliveries, zero-touch courier label generation (DPD/Zásilkovna), AI copy and lifestyle imagery, zero SaaS fees, and instant voice call debriefs.',
       caseCta: 'Read E-Commerce Case Study →',
+      caseUrl: '/case-studies/ecommerce?lang=en',
       caseDemo: 'Interactive Demo',
       heroEyebrow: 'LIVE PIPELINE · E-COMMERCE & LOGISTICS AUTOMATION',
       heroTitle: 'From online checkout to automated ERP ping, warehouse packing, and 24/7 AI returns',
@@ -8022,6 +8028,7 @@ class Component extends DCLogic {
       caseTitle: 'Akviziční poptávkový kanál: Vytěžování výkresů, AI předkalkulace a nabídky do 15 minut',
       caseDesc: 'Reálný systém pro zakázkovou strojírenskou firmu: automatické čtení výkresů, návrh normohodin na soustruhu a CNC frézce, schvalovací panel pro technologa a odeslání nabídky zákazníkovi bez prostojů. Aktuálně rozšiřujeme o kapacitní plánování CNC strojů.',
       caseCta: 'Přečíst případovou studii strojírenství →',
+      caseUrl: '/case-studies/strojirenstvi',
       caseDemo: 'Živá ukázka (Demo)',
       strip: [
         { k: 'Čtení technického výkresu', pre: 'Rozpoznání materiálu, rozměrů a tolerancí → ', bold: 'analýza do 30 vteřin' },
@@ -8210,6 +8217,7 @@ class Component extends DCLogic {
       caseTitle: 'Automated RFQ Intake: Engineering Drawing Extraction, AI Estimation & Quotes in 15 Minutes',
       caseDesc: 'A live production pipeline for a custom CNC machining shop: automated technical drawing parsing, machine cycle time estimation, technologist approval dashboard, and instant PDF quote dispatch. Capacity planning currently in development.',
       caseCta: 'Read machining case study →',
+      caseUrl: '/case-studies/strojirenstvi?lang=en',
       caseDemo: 'Live Demo',
       strip: [
         { k: 'Technical Drawing Intake', pre: 'Recognition of material, dimensions, and tolerances → ', bold: 'extracted in 30 seconds' },
@@ -8938,7 +8946,7 @@ class Component extends DCLogic {
         tagList: ['Margin & rent calculation', 'Receipts from a photo', 'Projects on mobile', 'One tenant inbox'],
         tags: 'Margin & rent calculation · Receipts from a photo · Projects on mobile · One tenant inbox',
         hasTags: true,
-        safeUrl: '/case-studies/developer',
+        safeUrl: '/case-studies/developer?lang=en',
         hasUrl: true,
         demoUrl: '/demo/developer',
         hasDemoUrl: true
@@ -8954,7 +8962,7 @@ class Component extends DCLogic {
         tagList: ['AI Copy & Image Generation', 'Warehouse, Supplier & Courier Bridge', 'Zero-Fee Custom Invoicing', 'Instant Call AI Debrief'],
         tags: 'AI Copy & Image Generation · Warehouse, Supplier & Courier Bridge · Zero-Fee Custom Invoicing · Instant Call AI Debrief',
         hasTags: true,
-        safeUrl: '/case-studies/ecommerce',
+        safeUrl: '/case-studies/ecommerce?lang=en',
         hasUrl: true,
         demoUrl: '/demo/ecommerce',
         hasDemoUrl: true
@@ -8970,7 +8978,7 @@ class Component extends DCLogic {
         tagList: ['PDF & CAD Drawing Extraction', 'Historical Job Matching', 'Human-in-the-Loop Oversight', '15-Minute Quote Generation'],
         tags: 'PDF & CAD Drawing Extraction · Historical Job Matching · Human-in-the-Loop Oversight · 15-Minute Quote Generation',
         hasTags: true,
-        safeUrl: '/case-studies/strojirenstvi',
+        safeUrl: '/case-studies/strojirenstvi?lang=en',
         hasUrl: true,
         demoUrl: '/demo/strojirenstvi',
         hasDemoUrl: true
@@ -8986,7 +8994,7 @@ class Component extends DCLogic {
         tagList: ['24/7 Multilingual AI Concierge', 'Mobile Delivery Note OCR to Stock', 'Predictive Shift Rostering', 'Unified Hotel & F&B Hub'],
         tags: '24/7 Multilingual AI Concierge · Mobile Delivery Note OCR to Stock · Predictive Shift Rostering · Unified Hotel & F&B Hub',
         hasTags: true,
-        safeUrl: '/case-studies/resort',
+        safeUrl: '/case-studies/resort?lang=en',
         hasUrl: true,
         demoUrl: '/demo/resort',
         hasDemoUrl: true

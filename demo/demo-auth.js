@@ -247,6 +247,7 @@
     const isSuperAdmin = window.AerisQDemoAuth.isSuperAdmin();
 
     // 1. Update Presenter Bar
+    const isEn = (localStorage.getItem('aerisq_lang') === 'en') || document.documentElement.lang === 'en';
     let bar = document.getElementById('sa-presenter-bar');
     if (isSuperAdmin) {
       if (!bar) {
@@ -258,18 +259,18 @@
       bar.innerHTML = `
         <div class="sa-badge">
           <span class="sa-dot"></span>
-          <span>PREZENTAČNÍ REŽIM</span>
+          <span>${isEn ? 'PRESENTER MODE' : 'PREZENTAČNÍ REŽIM'}</span>
           <span style="opacity:0.6;font-weight:400">· ${auth.name || 'AerisQ'}</span>
         </div>
         <div class="sa-actions">
-          <span style="font-size:10.5px;color:#a1a1aa;margin-right:4px">Mód zobrazení pro hovor:</span>
+          <span style="font-size:10.5px;color:#a1a1aa;margin-right:4px">${isEn ? 'Display mode for call:' : 'Mód zobrazení pro hovor:'}</span>
           <button type="button" class="sa-toggle-btn ${viewMode === 'superadmin' ? 'active' : ''}" onclick="window.AerisQDemoAuth.setViewMode('superadmin')">
-            Odemčeno
+            ${isEn ? 'Unlocked' : 'Odemčeno'}
           </button>
           <button type="button" class="sa-toggle-btn ${viewMode === 'public' ? 'active' : ''}" onclick="window.AerisQDemoAuth.setViewMode('public')">
-            Veřejný náhled
+            ${isEn ? 'Public Preview' : 'Veřejný náhled'}
           </button>
-          <a href="/admin.html" style="color:#71717a;text-decoration:none;font-size:11px;margin-left:8px">← Zpět do Adminu</a>
+          <a href="/admin.html" style="color:#71717a;text-decoration:none;font-size:11px;margin-left:8px">${isEn ? '← Back to Admin' : '← Zpět do Adminu'}</a>
         </div>
       `;
     } else if (bar) {
@@ -288,7 +289,7 @@
     // 3. Update top public bar note if present
     const noteEl = document.querySelector('.pub-bar .muted-s');
     if (noteEl && isUnlocked) {
-      noteEl.innerHTML = `<b style="color:#34d399">Prezentační režim</b> · smyšlená data`;
+      noteEl.innerHTML = isEn ? `<b style="color:#34d399">Presenter Mode</b> · mock data` : `<b style="color:#34d399">Prezentační režim</b> · smyšlená data`;
     }
   }
 
@@ -297,6 +298,7 @@
     const existing = document.getElementById('aq-demo-modal');
     if (existing) existing.remove();
 
+    const isEn = (localStorage.getItem('aerisq_lang') === 'en') || document.documentElement.lang === 'en';
     const m = document.createElement('div');
     m.id = 'aq-demo-modal';
     m.className = 'aq-modal-backdrop';
@@ -305,19 +307,19 @@
         <div style="display:flex;align-items:center;justify-content:space-between">
           <div style="display:flex;align-items:center;gap:8px">
             <span style="font-size:18px">🔒</span>
-            <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399;font-weight:700">UKÁŽEME NA HOVORU</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399;font-weight:700">${isEn ? "WE'LL SHOW THIS ON A CALL" : 'UKÁŽEME NA HOVORU'}</span>
           </div>
           <button style="background:none;border:none;color:#71717a;font-size:18px;cursor:pointer" onclick="document.getElementById('aq-demo-modal').remove()">✕</button>
         </div>
-        <h3 style="margin:0;font-size:18px;font-weight:700">${title || 'Tenhle krok ukážeme na hovoru'}</h3>
-        <p style="margin:0;font-size:13px;color:#a1a1aa;line-height:1.5">${desc || 'Ve veřejné ukázce tenhle krok nespouštíme. Projdeme ho na online hovoru, nad daty podobnými vašim.'}</p>
+        <h3 style="margin:0;font-size:18px;font-weight:700">${title || (isEn ? "We'll walk through this step on a call" : 'Tenhle krok ukážeme na hovoru')}</h3>
+        <p style="margin:0;font-size:13px;color:#a1a1aa;line-height:1.5">${desc || (isEn ? "We don't trigger this action in the public demo. We'll walk through it live during an online call using data tailored to your operations." : 'Ve veřejné ukázce tenhle krok nespouštíme. Projdeme ho na online hovoru, nad daty podobnými vašim.')}</p>
         
         <div style="display:flex;flex-direction:column;gap:10px;margin-top:8px">
           <a href="/#audit" class="aq-locked-cta" style="justify-content:center;padding:11px 18px;font-size:13px">
-            Domluvit 20min online technický hovor ➔
+            ${isEn ? 'Book 20-min technical call ➔' : 'Domluvit 20min online technický hovor ➔'}
           </a>
           <a href="/admin" style="color:#71717a;font-size:11px;text-align:center;text-decoration:underline">
-            Jste z AerisQ? Přihlaste se v administraci
+            ${isEn ? 'AerisQ team member? Sign in to Admin' : 'Jste z AerisQ? Přihlaste se v administraci'}
           </a>
         </div>
       </div>

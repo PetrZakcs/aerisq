@@ -83,7 +83,7 @@ for (const page of PAGES) {
   html = put(html, 'css', `<style>\n${read('chrome.css')}\n</style>`, before('</head>'));
   html = put(html, 'nav', fill(read('nav.html'), page), firstTag('nav'));
   html = put(html, 'footer', fill(read('footer.html'), page), firstTag('footer'));
-  html = put(html, 'js', `<script>\n${read('chrome.js')}\n</script>`, before('</body>'));
+  html = put(html, 'js', `<script>\n${read('chrome.js')}\n</script>\n<script src="/case-studies/i18n.js"></script>`, before('</body>'));
   // the form markers are placed by hand where each page's form sits, so only fill them if present
   if (html.includes('<!-- aq-site-form:start -->')) {
     html = put(html, 'formcss', `<style>\n${read('form.css')}\n</style>`, before('</head>'));
