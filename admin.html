@@ -225,6 +225,26 @@
           </div>
         </div>
 
+        <!-- Super Admin Live Demos Presenter Hub -->
+        <sc-if value="{{ isSuperAdminRole }}" hint-placeholder-val="{{ true }}">
+          <div style="background:linear-gradient(135deg,rgba(52,211,153,.1) 0%,rgba(10,10,12,.8) 100%);border:1px solid rgba(52,211,153,.4);border-radius:8px;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;box-shadow:0 8px 30px rgba(0,0,0,.6)">
+            <div>
+              <div style="display:flex;align-items:center;gap:8px">
+                <span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#34d399;box-shadow:0 0 10px #34d399"></span>
+                <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#34d399;font-weight:700;letter-spacing:.04em">// SUPER ADMIN · VIP DEMO PRESENTER HUB</span>
+              </div>
+              <h3 style="font-size:16px;font-weight:800;margin:4px 0 2px;color:#fafafa">Živá odemčená dema pro online hovory s klienty</h3>
+              <div style="font-size:12.5px;color:#a1a1aa">Veřejnost vidí citlivé ERP/bankovní toky rozmazané se zámkem. Vy jako Super Admin zde otevíráte 100% odemčenou produkční verzi pro prezentaci na Google Meet / Teams.</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+              <a href="/demo/ecommerce.html?superadmin=1" target="_blank" style="text-decoration:none;background:#34d399;color:#04140d;font-weight:700;font-size:12px;font-family:'JetBrains Mono',monospace;padding:9px 15px;border-radius:4px;display:inline-flex;align-items:center;gap:6px;box-shadow:0 4px 15px rgba(52,211,153,.25)">📱 E-commerce (Full VIP) ↗</a>
+              <a href="/demo/strojirenstvi.html?superadmin=1" target="_blank" style="text-decoration:none;background:#18181b;color:#fafafa;border:1px solid rgba(52,211,153,.5);font-weight:600;font-size:12px;font-family:'JetBrains Mono',monospace;padding:9px 15px;border-radius:4px;display:inline-flex;align-items:center;gap:6px">⚙️ Strojírenství (Full VIP) ↗</a>
+              <a href="/demo/developer.html?superadmin=1" target="_blank" style="text-decoration:none;background:#18181b;color:#fafafa;border:1px solid rgba(255,255,255,.16);font-weight:600;font-size:12px;font-family:'JetBrains Mono',monospace;padding:9px 15px;border-radius:4px;display:inline-flex;align-items:center;gap:6px">🏢 Developer (Full VIP) ↗</a>
+              <a href="/demo/resort.html?superadmin=1" target="_blank" style="text-decoration:none;background:#18181b;color:#fafafa;border:1px solid rgba(255,255,255,.16);font-weight:600;font-size:12px;font-family:'JetBrains Mono',monospace;padding:9px 15px;border-radius:4px;display:inline-flex;align-items:center;gap:6px">🏨 Resort (Full VIP) ↗</a>
+            </div>
+          </div>
+        </sc-if>
+
         <!-- Target vs. Actual Teploměr (Měsíční cíl obratu) -->
         <div style="background:#0a0a0a;border:1px solid rgba(52,211,153,.3);border-radius:8px;padding:20px;display:flex;flex-direction:column;gap:14px">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
@@ -1574,6 +1594,9 @@
                       <sc-if value="{{ dl.hasRoiContext }}" hint-placeholder-val="{{ false }}">
                         <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#fbbf24;margin-top:6px">📊 {{ dl.roi_context }}</div>
                       </sc-if>
+                      <sc-if value="{{ dl.hasDetails }}" hint-placeholder-val="{{ false }}">
+                        <div style="font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#38bdf8;margin-top:6px;line-height:1.5;background:rgba(56,189,248,.08);padding:6px 10px;border-radius:4px;border:1px solid rgba(56,189,248,.2)">📋 {{ dl.details }}</div>
+                      </sc-if>
                     </div>
                     <div style="display:flex;align-items:center;gap:8px">
                       <button onClick="{{ dl.onDelete }}" style="background:transparent;border:1px solid rgba(248,113,113,.3);color:#f87171;border-radius:4px;padding:4px 10px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer">Smazat</button>
@@ -2275,6 +2298,7 @@
             <textarea placeholder="Problém klienta" value="{{ newCaseProblem }}" onChange="{{ setNewCaseProblem }}" rows="2" style="{{ inputStyle }};resize:vertical"></textarea>
             <textarea placeholder="Naše řešení" value="{{ newCaseSolution }}" onChange="{{ setNewCaseSolution }}" rows="2" style="{{ inputStyle }};resize:vertical"></textarea>
             <input placeholder="Tagy a technologie (např. Llama 3, Vector DB, Python)" value="{{ newCaseTags }}" onChange="{{ setNewCaseTags }}" style="{{ inputStyle }}" />
+            <input placeholder="Odkaz na detail case study (nepovinné, např. /case-studies/developer)" value="{{ newCaseUrl }}" onChange="{{ setNewCaseUrl }}" style="{{ inputStyle }}" />
             <label style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#fafafa;cursor:pointer;display:flex;align-items:center;gap:8px">
               <input type="checkbox" checked="{{ newCaseShowOnHome }}" onChange="{{ toggleNewCaseShowOnHome }}" style="accent-color:#34d399" />
               Zobrazit v sekci "How We Think / Jak přemýšlíme" na hlavní stránce
@@ -3007,7 +3031,7 @@ class Component extends DCLogic {
     cmsSaved: false,
 
     blogPosts: [], newBlogTitle: '', newBlogSlug: '', newBlogSlugTouched: false, newBlogExcerpt: '', newBlogContent: '',
-    caseStudiesList: [], newCaseTitle: '', newCaseSubhead: '', newCaseProblem: '', newCaseSolution: '', newCaseTags: '',
+    caseStudiesList: [], newCaseTitle: '', newCaseSubhead: '', newCaseProblem: '', newCaseSolution: '', newCaseTags: '', newCaseUrl: '',
     jobRoles: [
       { id: 'default-1', title: 'AI / ML Engineer', stack: 'Python · LangChain · RAG', description: 'Autonomous agent pipelines & vector search' },
       { id: 'default-2', title: 'Full-Stack Engineer', stack: 'TypeScript · Next.js · Supabase', description: 'High performance edge applications' },
@@ -4011,6 +4035,7 @@ Tým AerisQ`;
 
   logout = () => {
     localStorage.removeItem('aerisq_admin_session');
+    localStorage.removeItem('aerisq_superadmin_auth');
     this.setState({ session: null });
   };
 
@@ -4330,7 +4355,10 @@ Tým AerisQ`;
     // RLS restricts a 'sales' row to selecting only its own team_members row (self_read_team_members
     // policy — see SETUP.md), so whichever row's email matches this session is "me", regardless of
     // how many rows came back (one for sales, all of them for admin/editor).
-    const me = team.find(t => t.email === session.email);
+    const userEmail = (session?.email || '').toLowerCase().trim();
+    const isSuperAdminEmail = ['petr@aerisq.tech', 'petr@aerisq.cz', 'info@aerisq.cz', 'info@aerisq.tech'].includes(userEmail);
+    const me = team.find(t => (t.email || '').toLowerCase().trim() === userEmail);
+    const derivedRole = me?.role || (isSuperAdminEmail ? 'super_admin' : (this.state.myRole || 'admin'));
     const milestonesByProject = {};
     milestones.forEach(m => { (milestonesByProject[m.project_id] = milestonesByProject[m.project_id] || []).push(m); });
     const invoicesByProject = {};
@@ -4354,7 +4382,7 @@ Tým AerisQ`;
       auditRequests: audit, newsletterSubs: newsletter, applications: apps, bookings, demoLeads: demoLeadsRows || [],
       clients, projects, milestonesByProject, invoicesByProject, documents: docs, messagesByProject, projectTeamByProject, weeklyUpdatesByProject, projectReportsByProject,
       blogPosts: blog, caseStudiesList: cases, jobRoles: roles.length > 0 ? roles : this.state.jobRoles, teamMembers: team,
-      repRewards: rewards, myRole: me?.role || null, myTeamMemberId: me?.id || null,
+      repRewards: rewards, myRole: derivedRole, myTeamMemberId: me?.id || null,
       auditLog: auditLogRows, serverErrors, abTestEvents: abTestEventRows || [],
       runwayCashBalance: (ceo.runwayCashBalance !== undefined && ceo.runwayCashBalance !== null && ceo.runwayCashBalance !== '') ? Number(ceo.runwayCashBalance) : (localStorage.getItem('aerisq_runway_cash') !== null ? Number(localStorage.getItem('aerisq_runway_cash')) : 2450000),
       runwaySimRetainerDeltaPct: (ceo.runwaySimRetainerDeltaPct !== undefined && ceo.runwaySimRetainerDeltaPct !== null) ? Number(ceo.runwaySimRetainerDeltaPct) : 0,
@@ -4400,6 +4428,19 @@ Tým AerisQ`;
     // actually have a Trello board configured, so we're not spamming their API for nothing.
     projects.forEach(p => { if (p.trello_board_id) this.loadAdminLiveProgress(p.id); });
     this.loadMfaStatus();
+
+    // Sync Super Admin presenter credential for client presentation calls
+    if (derivedRole === 'super_admin' || isSuperAdminEmail) {
+      try {
+        localStorage.setItem('aerisq_superadmin_auth', JSON.stringify({
+          isSuperAdmin: true,
+          email: session?.email || 'petr@aerisq.tech',
+          name: me?.full_name || 'Petr Žák (Super Admin)',
+          role: 'super_admin',
+          unlockedAt: Date.now()
+        }));
+      } catch (e) {}
+    }
   };
 
   setNewUserFullName = (e) => this.setState({ newUserFullName: e.target.value });
@@ -4481,6 +4522,7 @@ Tým AerisQ`;
   setNewCaseProblem = (e) => this.setState({ newCaseProblem: e.target.value });
   setNewCaseSolution = (e) => this.setState({ newCaseSolution: e.target.value });
   setNewCaseTags = (e) => this.setState({ newCaseTags: e.target.value });
+  setNewCaseUrl = (e) => this.setState({ newCaseUrl: e.target.value });
   toggleNewCaseShowOnHome = (e) => this.setState({ newCaseShowOnHome: e.target.checked });
 
   createCaseStudy = async () => {
@@ -4488,9 +4530,10 @@ Tým AerisQ`;
     if (!s.newCaseTitle.trim()) return;
     const ok = await this.mutate('POST', '/rest/v1/case_studies', {
       title: s.newCaseTitle, subhead: s.newCaseSubhead, problem: s.newCaseProblem,
-      solution: s.newCaseSolution, tags: s.newCaseTags, show_on_home: !!s.newCaseShowOnHome
+      solution: s.newCaseSolution, tags: s.newCaseTags, show_on_home: !!s.newCaseShowOnHome,
+      url: s.newCaseUrl.trim() || null
     });
-    if (ok) this.setState({ newCaseTitle: '', newCaseSubhead: '', newCaseProblem: '', newCaseSolution: '', newCaseTags: '', newCaseShowOnHome: false });
+    if (ok) this.setState({ newCaseTitle: '', newCaseSubhead: '', newCaseProblem: '', newCaseSolution: '', newCaseTags: '', newCaseUrl: '', newCaseShowOnHome: false });
     this.loadAll(s.session);
   };
 
@@ -6532,8 +6575,9 @@ Vygenerováno z AerisQ Enterprise OS · https://www.aerisq.cz/admin`;
       loginError: s.loginError,
       logout: this.logout,
       mutationError: s.mutationError, dismissMutationError: this.dismissMutationError,
-      isSalesRole: s.myRole === 'sales', isStaffRole: !!s.session && !!s.myRole && s.myRole !== 'sales',
-      isSuperAdminRole: s.myRole === 'super_admin' || s.session?.email === 'info@aerisq.cz' || s.session?.email === 'info@aerisq.tech',
+      isSalesRole: s.myRole === 'sales',
+      isStaffRole: !!s.session && s.myRole !== 'sales',
+      isSuperAdminRole: s.myRole === 'super_admin' || ['petr@aerisq.tech', 'petr@aerisq.cz', 'info@aerisq.cz', 'info@aerisq.tech'].includes((s.session?.email || '').toLowerCase().trim()),
       isViewerRole: s.myRole === 'viewer',
       viewerReadonlyClass: s.myRole === 'viewer' ? 'readonly-mode' : '',
       tabs,
@@ -6838,8 +6882,8 @@ Vygenerováno z AerisQ Enterprise OS · https://www.aerisq.cz/admin`;
       createBlogPost: this.createBlogPost, newBlogCannotSubmit: !s.newBlogTitle.trim(),
 
       caseStudiesList: s.caseStudiesList.map(c => ({ ...c, onDelete: () => this.deleteCaseStudy(c.id) })),
-      newCaseTitle: s.newCaseTitle, newCaseSubhead: s.newCaseSubhead, newCaseProblem: s.newCaseProblem, newCaseSolution: s.newCaseSolution, newCaseTags: s.newCaseTags,
-      setNewCaseTitle: this.setNewCaseTitle, setNewCaseSubhead: this.setNewCaseSubhead, setNewCaseProblem: this.setNewCaseProblem, setNewCaseSolution: this.setNewCaseSolution, setNewCaseTags: this.setNewCaseTags,
+      newCaseTitle: s.newCaseTitle, newCaseSubhead: s.newCaseSubhead, newCaseProblem: s.newCaseProblem, newCaseSolution: s.newCaseSolution, newCaseTags: s.newCaseTags, newCaseUrl: s.newCaseUrl,
+      setNewCaseTitle: this.setNewCaseTitle, setNewCaseSubhead: this.setNewCaseSubhead, setNewCaseProblem: this.setNewCaseProblem, setNewCaseSolution: this.setNewCaseSolution, setNewCaseTags: this.setNewCaseTags, setNewCaseUrl: this.setNewCaseUrl,
       createCaseStudy: this.createCaseStudy, newCaseCannotSubmit: !s.newCaseTitle.trim(),
 
       jobRoles: s.jobRoles.map(r => ({ ...r, onDelete: () => this.deleteJobRole(r.id) })),
@@ -6926,6 +6970,7 @@ Vygenerováno z AerisQ Enterprise OS · https://www.aerisq.cz/admin`;
         hasSector: !!dl.sector,
         calendly_booked: !!dl.calendly_booked,
         hasRoiContext: !!dl.roi_context,
+        hasDetails: !!dl.details,
         onDelete: () => this.deleteDemoLead(dl.id)
       })),
       newsletterSubs: s.newsletterSubs,

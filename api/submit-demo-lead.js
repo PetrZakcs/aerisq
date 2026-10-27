@@ -43,7 +43,10 @@ module.exports = async (req, res) => {
     // openRoiAuditModal/computeRoiContext in index.html) -- only ever set for the roi_calculator
     // sector, null for every other caller.
     const roiContext = body.roiContext ? String(body.roiContext).slice(0, 300) : null;
-    await insertRow('demo_leads', {
+    // Qualification answers from the developer case study questionnaire (needs, size, role, IČO,
+    // score). Stored in demo_leads.details — see SETUP.md for the one-time SQL step.
+    const details = body.details ? String(body.details).slice(0, 1000) : null;
+    const row = {
       name: name || company,
       email: EMAIL_RE.test(email) ? email : null,
       phone: String(body.phone || '').slice(0, 100),
@@ -57,7 +60,18 @@ module.exports = async (req, res) => {
       ecom_platform: platform || null,
       calendly_booked: false,
       roi_context: roiContext
-    });
+    };
+    if (details) {
+      try {
+        await insertRow('demo_leads', { ...row, details });
+      } catch (e) {
+        // details column not created yet (SETUP.md) -- keep the lead, append the answers to roi_context instead
+        console.error('[submit-demo-lead] insert with details failed, retrying without', e);
+        await insertRow('demo_leads', { ...row, roi_context: (roiContext ? roiContext + ' | ' : '') + details.slice(0, 300) });
+      }
+    } else {
+      await insertRow('demo_leads', row);
+    }
 
     // Piggybacks the demo-gate-stage A/B test's "conversion" event onto this existing lead-capture
     // call rather than a new endpoint/direct-from-browser insert path — see index.html's

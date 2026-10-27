@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Případová studie: systém pro developera — AerisQ</title>
+<meta name="description" content="Víc projektů se stejným týmem. Systém, který hledá nemovitosti a počítá marži, hlídá náklady všech staveb a obsluhuje nájemníky. Postaveno pro developera, v provozu od října 2026.">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&amp;family=Geist+Mono:wght@400;500;600;700&amp;family=Unbounded:wght@500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a0b; --bg-2:#0a0a0a; --deep:#050505; --panel:#111113; --ink:#fafafa; --ink-2:#d4d4d8; --muted:#a1a1aa; --faint:#71717a; --dim:#52525b;
+  --line:rgba(255,255,255,.08); --line-2:rgba(255,255,255,.1); --line-3:rgba(255,255,255,.14);
+  --acc:#34d399; --acc-btn:#34d399; --acc-ink:#04140d; --err:#f87171; --warn:#fbbf24;
+  --display:'Unbounded',ui-sans-serif,system-ui,sans-serif; --sans:'Geist',ui-sans-serif,system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(60% 40% at 0% 0%,rgba(52,211,153,.07),transparent 70%),linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);background-size:auto,64px 64px,64px 64px}
+a{color:inherit}
+.wrap{max-width:1280px;margin:0 auto;padding-left:clamp(20px,4vw,48px);padding-right:clamp(20px,4vw,48px)}
+.lbl{display:inline-flex;align-items:center;gap:8px;padding:5px 10px;border:1px solid rgba(52,211,153,.28);border-radius:4px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);background:rgba(52,211,153,.04)}
+.lbl i{width:6px;height:6px;background:var(--acc)}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+.idx{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--faint)}
+h1,h2,h3{font-family:var(--display);letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,56px);line-height:1.06;font-weight:700;margin:22px 0 22px}
+h2{font-size:clamp(26px,3.3vw,38px);line-height:1.12;font-weight:700;margin:14px 0 16px}
+h3{font-size:18px;line-height:1.3;font-weight:600;margin:0}
+.lead{color:var(--muted);font-size:16.5px;max-width:560px;margin:0 0 30px}
+.sub{color:var(--muted);max-width:62ch;margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:6px;font-weight:600;font-size:14px;text-decoration:none;cursor:pointer;border:1px solid var(--line-3);background:transparent;color:var(--ink);font-family:var(--sans);transition:all .2s ease}
+.btn:hover{border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.04);transform:translateY(-1px)}
+.btn.primary{background:var(--acc);border-color:var(--acc);color:var(--acc-ink);box-shadow:0 4px 14px rgba(52,211,153,.2);font-weight:700}
+.btn.primary:hover{filter:brightness(1.08);box-shadow:0 6px 20px rgba(52,211,153,.35)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+
+nav{position:sticky;top:0;z-index:40;background:rgba(10,10,11,.8);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.07)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none}
+.logo .dots{display:flex;align-items:center;gap:4px}
+.logo .dots .d{width:5px;height:5px;border-radius:50%;background:#52525b;display:block}
+.logo .dots .b{width:12px;height:1px;background:#52525b;display:block}
+.logo .dots .c{width:7px;height:7px;border-radius:50%;background:var(--acc);display:block}
+.logo b{font-family:var(--display);font-weight:700;font-size:18px;letter-spacing:-.03em;color:#fafafa}
+.logo b em{font-style:normal;color:var(--acc)}
+.nav-r{display:flex;align-items:center;gap:20px;font-size:13.5px;color:var(--muted);font-weight:500}
+.nav-r a{text-decoration:none;transition:color .15s}
+.nav-r a:hover{color:var(--ink)}
+.nav-r .nav-back{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.nav-r .nav-back:hover{color:var(--acc)}
+.nav-r .btn{padding:8px 16px;font-size:13px}
+
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center;padding-block:clamp(56px,8vw,110px) clamp(48px,6vw,80px)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.checks{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.checks span{font-family:var(--mono);font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:5px 10px;background:rgba(17,17,19,.7)}
+.term{border:1px solid var(--line-2);border-radius:8px;background:radial-gradient(120% 120% at 50% 0%,rgba(255,255,255,.03) 0%,#080809 100%);box-shadow:0 30px 80px rgba(0,0,0,.55);overflow:hidden}
+.term-h{display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:11px;color:var(--faint)}
+.term-h i{width:9px;height:9px;border-radius:50%}
+.term-tabs{display:flex;gap:6px;padding:10px 14px 0;flex-wrap:wrap}
+.term-tabs span{font-family:var(--mono);font-size:11px;padding:4px 9px;border:1px solid var(--line-2);border-radius:4px;color:var(--faint)}
+.term-tabs span.on{color:var(--acc);border-color:rgba(52,211,153,.4);background:rgba(52,211,153,.06)}
+.term-b{padding:14px 16px 18px;font-family:var(--mono);font-size:12.5px;line-height:1.95;color:#a1a1aa;min-height:240px}
+.term-b .k{color:#71717a}.term-b .ok{color:var(--acc)}.term-b .w{color:var(--ink)}
+.term-f{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding:12px 14px;font-family:var(--mono);font-size:10.5px;color:var(--dim);letter-spacing:.05em;text-transform:uppercase}
+.term-f .dot{width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 8px var(--acc)}
+
+section{padding-block:clamp(56px,8vw,104px);border-top:1px solid rgba(255,255,255,.05)}
+.sec-h{max-width:760px;margin-bottom:40px}
+
+.gain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.gain > div{border:1px solid var(--line-2);border-radius:8px;background:rgba(17,17,19,.65);padding:28px;display:flex;flex-direction:column;gap:12px}
+.gain p{margin:0;color:var(--muted);font-size:14.5px}
+
+.leak{border:1px solid var(--line-2);border-radius:8px;background:rgba(8,8,9,.85);overflow:hidden}
+.leak-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.leak-col{padding:22px 20px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
+.leak-col:last-child{border-right:0}
+.leak-col .st{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;color:var(--ink);text-transform:uppercase;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.leak-col .st em{font-style:normal;color:var(--dim);margin-right:8px}
+.drip{font-size:13.5px;color:var(--muted);padding-left:16px;position:relative}
+.drip::before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;border-radius:50%;border:1.5px solid var(--err)}
+.leak-f{border-top:1px solid var(--line);padding:16px 20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.leak-f div{display:flex;gap:12px;align-items:baseline}
+.leak-f b{font-family:var(--display);font-size:22px;font-weight:600;letter-spacing:-.03em;white-space:nowrap}
+.leak-f span{color:var(--muted);font-size:13px}
+.leak-f a{color:var(--faint);font-family:var(--mono);font-size:10.5px;text-decoration:none;white-space:nowrap}
+.leak-f a:hover{color:var(--acc)}
+.leak-note{color:var(--faint);font-size:13px;margin-top:14px}
+
+.mods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.mod{border:1px solid var(--line-2);border-radius:8px;background:radial-gradient(120% 120% at 50% 0%,rgba(255,255,255,.03) 0%,#080809 100%);padding:26px;display:flex;flex-direction:column;gap:16px}
+.mod .eyebrow{font-size:11px}
+.mod p{margin:0;color:var(--muted);font-size:14.5px}
+.mod ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--ink-2)}
+.mod li::before{content:"▸";color:var(--acc);margin-right:10px;font-size:11px}
+.viz{border:1px solid var(--line);border-radius:6px;background:var(--deep);padding:12px 14px;font-size:12.5px;display:flex;flex-direction:column;gap:8px}
+.viz .r{display:flex;justify-content:space-between;gap:10px}
+.viz .r span:first-child{color:var(--ink-2)}
+.viz .m{font-family:var(--mono);color:var(--acc)}
+.viz .bar{height:4px;border-radius:2px;background:rgba(255,255,255,.06);overflow:hidden}
+.viz .bar i{display:block;height:100%;background:var(--acc)}
+.viz .msg{align-self:flex-start;max-width:90%;padding:7px 10px;border-radius:8px;background:#18181b;color:var(--ink-2)}
+.viz .msg.out{align-self:flex-end;background:rgba(52,211,153,.14);color:var(--ink)}
+.viz .sys{font-family:var(--mono);font-size:10.5px;color:var(--faint);text-align:center}
+
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--line-2);border-radius:8px;overflow:hidden;background:rgba(17,17,19,.6)}
+.fact{padding:24px 22px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.fact:last-child{border-right:0}
+.fact b{font-family:var(--display);font-size:30px;font-weight:600;letter-spacing:-.04em;line-height:1.05}
+.fact span{color:var(--muted);font-size:13.5px}
+.procs{margin-top:16px;border:1px solid var(--line-2);border-radius:8px;overflow:hidden}
+.proc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) auto;gap:20px;padding:14px 20px;border-bottom:1px solid var(--line);align-items:center;font-size:14px}
+.proc:last-child{border-bottom:0}
+.proc b{font-weight:600}
+.proc span{color:var(--muted)}
+.tag{font-style:normal;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;padding:3px 8px;border-radius:4px;border:1px solid rgba(52,211,153,.4);color:var(--acc);background:rgba(52,211,153,.06)}
+.tag.pilot{border-color:rgba(251,191,36,.4);color:var(--warn);background:rgba(251,191,36,.06)}
+.model{margin-top:16px;border:1px dashed rgba(52,211,153,.35);border-radius:8px;padding:20px 22px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:start;background:rgba(52,211,153,.025)}
+.model p{margin:0;color:var(--ink-2)}
+.model small{display:block;color:var(--faint);margin-top:6px;font-size:12.5px}
+.honest{margin-top:14px;color:var(--faint);font-size:13px;max-width:70ch}
+
+.band{border:1px solid var(--line-3);border-radius:10px;background:linear-gradient(180deg,#111113,#0a0a0b);padding:clamp(28px,4vw,48px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:36px;align-items:center}
+.band p{color:var(--muted);margin:0 0 22px}
+.locked{display:flex;flex-direction:column;gap:8px}
+.locked div{display:flex;justify-content:space-between;gap:12px;padding:11px 14px;border:1px solid var(--line);border-radius:6px;font-size:13.5px;color:var(--ink-2);background:rgba(0,0,0,.3)}
+.locked div span:last-child{font-family:var(--mono);font-size:10.5px;color:var(--faint);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.locked div.open span:last-child{color:var(--acc)}
+
+.trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.trust div{border-top:1px solid var(--line-3);padding-top:18px;display:flex;flex-direction:column;gap:8px}
+.trust p{margin:0;color:var(--muted);font-size:14.5px}
+
+.steps30{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s}
+.steps30 div{border:1px solid var(--line-2);border-radius:8px;padding:22px;background:rgba(17,17,19,.6);display:flex;flex-direction:column;gap:10px}
+.steps30 p{margin:0;color:var(--muted);font-size:14px}
+
+.form{border:1px solid var(--line-3);border-radius:10px;background:var(--panel);overflow:hidden;max-width:840px}
+.fsteps{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
+.fsteps span{padding:12px 18px;font-family:var(--mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--dim);border-right:1px solid var(--line)}
+.fsteps span:last-child{border-right:0}
+.fsteps span.on{color:var(--acc);background:rgba(52,211,153,.05)}
+.fsteps span.done{color:var(--muted)}
+.fbody{padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:22px}
+.q{display:flex;flex-direction:column;gap:10px}
+.q > label,.q > .ql{font-weight:600;font-size:14.5px}
+.q small{color:var(--faint);font-weight:400}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt span{display:inline-block;padding:9px 14px;border:1px solid var(--line-3);border-radius:6px;font-size:14px;color:var(--ink-2);cursor:pointer;background:rgba(0,0,0,.25)}
+.opt input:checked + span{border-color:var(--acc);color:var(--ink);background:rgba(52,211,153,.1)}
+.opt input:focus-visible + span{outline:2px solid var(--acc);outline-offset:2px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.inp{width:100%;font:inherit;font-size:14.5px;color:var(--ink);background:#0a0a0b;border:1px solid var(--line-3);border-radius:6px;padding:11px 12px}
+.inp:focus{border-color:var(--acc);outline:none}
+.inp.bad{border-color:var(--err)}
+.hint{font-size:12.5px;color:var(--faint)}
+.hint.ok{color:var(--acc)} .hint.err{color:var(--err)}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted)}
+.consent input{margin-top:3px;accent-color:#34d399}
+.factions{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);padding:16px clamp(20px,3vw,32px)}
+.err-msg{color:var(--err);font-size:13px}
+.result{display:flex;flex-direction:column;gap:14px}
+.result h3{font-size:21px}
+.result p{margin:0;color:var(--muted)}
+.cal-frame{width:100%;height:700px;border:0;border-radius:8px;background:#fff}
+.cal{border:1px dashed var(--line-3);border-radius:8px;min-height:260px;display:grid;place-items:center;text-align:center;color:var(--faint);font-family:var(--mono);font-size:12px;padding:20px;background:repeating-linear-gradient(135deg,transparent 0 10px,rgba(255,255,255,.015) 10px 20px)}
+.preview-note{font-family:var(--mono);font-size:10.5px;color:var(--warn);border:1px solid rgba(251,191,36,.3);border-radius:5px;padding:6px 10px;align-self:flex-start;background:rgba(251,191,36,.05)}
+.hp{position:absolute;left:-9999px}
+.form-side{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px;align-items:start}
+.side-card{border:1px solid var(--line-2);border-radius:8px;padding:22px;background:rgba(17,17,19,.6);display:flex;flex-direction:column;gap:12px;font-size:14px;color:var(--muted)}
+.side-card b{color:var(--ink)}
+
+.faq{max-width:840px;border-top:1px solid var(--line-2)}
+.faq details{border-bottom:1px solid var(--line-2)}
+.faq summary{list-style:none;cursor:pointer;padding:18px 0;font-weight:600;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--acc);font-family:var(--mono);font-size:18px;line-height:1}
+.faq details[open] summary::after{content:"−"}
+.faq p{margin:0 0 18px;color:var(--muted);max-width:68ch}
+
+.final{text-align:left;display:flex;flex-direction:column;gap:18px;align-items:flex-start}
+footer{border-top:1px solid var(--line);padding-block:30px;color:var(--faint);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{text-decoration:none}
+footer a:hover{color:var(--ink)}
+.sticky-cta{display:none}
+.crumbs{padding-top:18px;font-family:var(--mono);font-size:11.5px;color:var(--faint);display:flex;gap:10px;letter-spacing:.04em}
+.crumbs a{text-decoration:none;color:var(--muted)}
+.crumbs a:hover{color:var(--acc)}
+.situ{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.situ > div{border:1px solid var(--line-2);border-radius:8px;background:rgba(17,17,19,.6);padding:26px;display:flex;flex-direction:column;gap:12px}
+.situ ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--ink-2)}
+.situ li::before{content:"▸";color:var(--acc);margin-right:10px;font-size:11px}
+.situ p{margin:0;color:var(--muted);font-size:14.5px}
+@media (max-width:980px){.situ{grid-template-columns:minmax(0,1fr)}}
+
+
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--line-2);border-radius:8px;overflow:hidden;background:rgba(8,8,9,.85);margin-bottom:40px}
+.flow > div{padding:22px 20px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:8px;position:relative}
+.flow > div:last-child{border-right:0}
+.flow > div:not(:last-child)::after{content:"→";position:absolute;right:-9px;top:22px;width:18px;height:18px;display:grid;place-items:center;background:var(--bg);color:var(--acc);font-family:var(--mono);font-size:12px;z-index:1}
+.flow b{font-family:var(--display);font-size:16px;font-weight:600;letter-spacing:-.02em}
+.flow p{margin:0;color:var(--muted);font-size:13.5px}
+.flow .t{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--acc);text-transform:uppercase}
+.feat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.feat-col{border:1px solid var(--line-2);border-radius:8px;background:rgba(17,17,19,.6);overflow:hidden}
+.feat-col > span{display:block;padding:14px 20px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+.feat{padding:14px 20px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:3px}
+.feat:last-child{border-bottom:0}
+.feat b{font-weight:600;font-size:14.5px;color:var(--ink)}
+.feat span{color:var(--muted);font-size:13.5px}
+.also{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+.also span{font-family:var(--mono);font-size:11px;color:var(--ink-2);border:1px solid var(--line-2);border-radius:5px;padding:6px 10px;background:rgba(17,17,19,.7)}
+@media (max-width:980px){.feat-grid{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.flow > div:nth-child(2){border-right:0}.flow > div:nth-child(n+3){border-top:1px solid var(--line)}.flow > div::after{display:none}}
+@media (max-width:640px){.flow{grid-template-columns:minmax(0,1fr)}.flow > div{border-right:0!important}.flow > div + div{border-top:1px solid var(--line)}}
+@media (max-width:980px){
+  .hero,.band,.form-side{grid-template-columns:minmax(0,1fr)}
+  .gain,.mods,.trust{grid-template-columns:minmax(0,1fr)}
+  .leak-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .leak-col:nth-child(2){border-right:0}
+  .leak-col:nth-child(n+3){border-top:1px solid var(--line)}
+  .leak-f{grid-template-columns:minmax(0,1fr)}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fact:nth-child(2){border-right:0}
+  .fact:nth-child(n+3){border-top:1px solid var(--line)}
+  .steps30{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .proc{grid-template-columns:minmax(0,1fr) auto}
+  .proc span{grid-column:1/-1;order:3}
+}
+@media (max-width:640px){
+  .nav-r .hide-s{display:none}
+  .leak-grid,.facts,.steps30{grid-template-columns:minmax(0,1fr)}
+  .leak-col,.fact{border-right:0!important}
+  .leak-col + .leak-col,.fact + .fact{border-top:1px solid var(--line)}
+  .grid2{grid-template-columns:minmax(0,1fr)}
+  .model{grid-template-columns:minmax(0,1fr)}
+  .fsteps span{padding:10px;font-size:10px}
+  .sticky-cta{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:rgba(10,10,11,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);gap:8px}
+  .sticky-cta .btn{flex:1;padding:11px}
+  body{padding-bottom:70px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Hlavní navigace">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="AerisQ, domů" style="text-decoration:none;display:flex;align-items:center;gap:8px">
+      <span class="dots" aria-hidden="true" style="display:flex;align-items:center;gap:4px">
+        <span style="width:5px;height:5px;border-radius:50%;background:#52525b;display:block"></span>
+        <span style="width:12px;height:1px;background:#52525b;display:block"></span>
+        <span style="width:7px;height:7px;border-radius:50%;background:var(--acc);display:block"></span>
+        <span style="width:12px;height:1px;background:#52525b;display:block"></span>
+        <span style="width:5px;height:5px;border-radius:50%;background:#52525b;display:block"></span>
+      </span>
+      <b>Aeris<em>Q</em></b>
+    </a>
+    <div class="nav-r">
+      <a class="nav-back" href="/" style="display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:12px;color:var(--muted)">← Zpět na web</a>
+      <a class="hide-s" href="/obory/reality-development">Obory · Reality</a>
+      <a class="hide-s" href="/case-studies">Případové studie</a>
+      <a class="hide-s" href="/demo/developer" style="color:var(--ink);font-weight:600">Živá ukázka</a>
+      <a class="btn primary" href="#hovor">Rezervovat hovor →</a>
+    </div>
+  </div>
+</nav>
+<div class="wrap crumbs"><a href="/case-studies">Případové studie</a><span>/</span>Systém pro developera</div>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <span class="lbl"><i></i>Případová studie · Development · v provozu od 10/2026</span>
+      <h1>Jak developer vede víc projektů se stejným týmem.</h1>
+      <p class="lead">Místo analytika, pěti aplikací a Excelu jeden systém: hledá nemovitosti a počítá marži, hlídá náklady všech staveb a obsluhuje nájemníky. Klient je pod NDA, data v ukázce jsou smyšlená.</p>
+      <div class="ctas">
+        <a class="btn primary" href="#hovor">Rezervovat hovor →</a>
+        <a class="btn" href="/demo/developer">Proklikat ukázku</a>
+      </div>
+      <div class="checks"><span>✓ Klient pod NDA</span><span>✓ Web i mobilní aplikace</span><span>✓ Data v EU</span></div>
+    </div>
+    <div class="term" aria-label="Ukázka toho, co systém dělá během dne">
+      <div class="term-h"><i style="background:#f87171"></i><i style="background:#fbbf24"></i><i style="background:#34d399"></i><span style="margin-left:8px">aerisq@developer · ostrý provoz</span></div>
+      <div class="term-tabs"><span class="on">Akvizice</span><span>Stavby</span><span>Nájemníci</span></div>
+      <div class="term-b" id="term"></div>
+      <div class="term-f"><span class="dot"></span>Ukázková data · skutečný klient je pod NDA</div>
+    </div>
+  </div>
+
+  <section id="situace">
+    <div class="wrap">
+      <div class="sec-h"><span class="eyebrow">Klient a výchozí situace</span><h2>Několik staveb, osmnáct nájemních jednotek a čísla v pěti různých nástrojích.</h2><p class="sub">Regionální developer a investor. Skupuje byty k rekonstrukci, vede několik staveb najednou a pronajímá 18 jednotek ve 3 domech.</p></div>
+      <div class="situ">
+        <div><span class="idx">Před</span><h3>Jak to fungovalo</h3><ul><li>nabídky ručně, portál po portálu</li><li>propočty nabídek v Excelu</li><li>náklady staveb v e-mailech a fotkách v chatu</li><li>nájemníci přes osobní telefon a samostatný software</li></ul></div>
+        <div><span class="idx">Zadání</span><h3>Co klient chtěl</h3><ul><li>vidět všechna čísla na jednom místě</li><li>nepotřebovat tým analytiků</li><li>řídit stavby z telefonu</li><li>nájemníky v jednom kanálu bez licencí navíc</li></ul></div>
+        <div><span class="idx">Výsledek</span><h3>Co jsme postavili</h3><p>Jeden systém s webem a mobilní aplikací. Koupený byt se v něm stane stavbou a pak jednotkou v nájmu, bez přepisování. V provozu od 1. 10. 2026, výsledky měříme do 30. 11.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="jak">
+    <div class="wrap">
+      <div class="sec-h"><span class="eyebrow">Jak to řešíme</span><h2>Tři moduly, jedna databáze. Nic se nepřepisuje.</h2><p class="sub">Koupený byt se v systému stane stavbou a pak jednotkou v nájmu. Stejná data od prvního inzerátu po poslední platbu.</p></div>
+      <div class="mods">
+        <div class="mod"><span class="eyebrow">01 · Akvizice</span><h3>Nabídky s marží, každé ráno v e-mailu</h3><p>Systém hledá podle vašeho zadání a u každé nabídky spočítá, kolik na ní vyděláte.</p>
+          <div class="viz" aria-hidden="true"><div class="r"><span>Puchmajerova 7 · 2+kk</span><span class="m">17,6 %</span></div><div class="r"><span>Hlavní třída 63 · 3+1</span><span class="m">14,4 %</span></div><div class="r"><span>Brněnská 21 · 2+1</span><span class="m">10,8 %</span></div><div class="r" style="color:var(--faint);font-size:11px;font-family:var(--mono)"><span style="color:var(--faint)">ukázková data</span><span>marže po všech nákladech</span></div></div>
+          <ul><li>tržní cena a nájem v lokalitě</li><li>náklady rekonstrukce podle stavu</li><li>stav bytu z popisu, mapy a fotek</li><li>denní a týdenní report</li></ul></div>
+        <div class="mod"><span class="eyebrow">02 · Stavby</span><h3>Všechny projekty v jednom telefonu</h3><p>Náklady a časová osa každé stavby na jednom místě. Doklad stačí vyfotit.</p>
+          <div class="viz" aria-hidden="true"><div class="r"><span>Českobratrská 18</span><span class="m">47 %</span></div><div class="bar"><i style="width:47%"></i></div><div class="r"><span>Riegrova 9</span><span class="m">51 %</span></div><div class="bar"><i style="width:51%"></i></div><div class="r"><span>Masarykova třída 27</span><span class="m">97 %</span></div><div class="bar"><i style="width:97%"></i></div></div>
+          <ul><li>účtenka z fotky, výdaj se zařadí sám</li><li>ceny rekonstrukcí z vašich faktur</li><li>účetní má přístup jen pro čtení</li></ul></div>
+        <div class="mod"><span class="eyebrow">03 · Nájemníci</span><h3>Jeden kanál místo několika licencí</h3><p>E-mail, SMS i WhatsApp v jedné schránce. Běžné požadavky vyřídí systém sám.</p>
+          <div class="viz" aria-hidden="true"><span class="msg">Kape nám baterie v kuchyni.</span><span class="sys">reklamace · voda · předáno instalatérovi</span><span class="msg out">Opravu jsme předali, navrhuje úterý 9–11.</span></div>
+          <ul><li>reklamace roztříděné a předané dodavateli</li><li>párování plateb a upomínky</li><li>citlivé případy jen jako návrh ke schválení</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="vse">
+    <div class="wrap">
+      <div class="sec-h"><span class="eyebrow">Všechno, co za vás udělá</span><h2>Práci, kterou dnes dělá člověk ručně, udělá systém sám.</h2><p class="sub">Žádné opisování z účtenek, žádné propočty v Excelu, žádné hledání v e-mailech. Tady je celý výčet.</p></div>
+
+      <div class="flow" aria-label="Cesta dokladu od fotky po rozpočet">
+        <div><span class="t">01 · Na stavbě</span><b>Vyfotíte účtenku</b><p>Fakturu nebo účtenku stačí vyfotit telefonem, třeba hned u pokladny.</p></div>
+        <div><span class="t">02 · Hned</span><b>Systém ji přečte</b><p>Vyčte dodavatele, položky, částku i DPH. Nic se nepřepisuje ručně.</p></div>
+        <div><span class="t">03 · Hned</span><b>Zařadí výdaj</b><p>Sám pozná, ke které stavbě a etapě doklad patří, a navrhne zařazení.</p></div>
+        <div><span class="t">04 · Hned</span><b>Rozpočet i účetní ví</b><p>Rozpočet stavby se přepočítá a účetní doklad vidí bez přeposílání.</p></div>
+      </div>
+
+      <div class="feat-grid">
+        <div class="feat-col"><span>01 · Akvizice</span>
+          <div class="feat"><b>Hledá za vás každý den</b><span>Prochází realitní portály, makléře a přímé prodejce podle vašeho zadání.</span></div>
+          <div class="feat"><b>Slučuje duplicity</b><span>Stejný byt od pěti makléřů uvidíte jednou, ne pětkrát.</span></div>
+          <div class="feat"><b>Počítá marži po všech nákladech</b><span>Kupní cena, rekonstrukce, rezerva, financování, provoz i prodej v jednom čísle.</span></div>
+          <div class="feat"><b>Zná tržní cenu a nájem v lokalitě</b><span>Porovná nabídku se skutečnými prodeji a nájmy v okolí.</span></div>
+          <div class="feat"><b>Odhadne stav bytu</b><span>Z popisu inzerátu, mapy a fotek pozná, kolik bude stát rekonstrukce.</span></div>
+          <div class="feat"><b>Učí se z vašich staveb</b><span>Ceny rekonstrukcí zpřesňuje z faktur vašich dokončených projektů.</span></div>
+          <div class="feat"><b>Vše v jedné tabulce a v reportu</b><span>Denní a týdenní přehled nejlepších nabídek rovnou v e-mailu.</span></div>
+        </div>
+        <div class="feat-col"><span>02 · Stavby a doklady</span>
+          <div class="feat"><b>Účtenka z fotky</b><span>Vyfotit, zkontrolovat, uložit. Údaje se vyplní samy.</span></div>
+          <div class="feat"><b>Automatické zařazení výdajů</b><span>Každý doklad skončí u správné stavby a etapy.</span></div>
+          <div class="feat"><b>Rozpočet v reálném čase</b><span>Kolik je vyčerpáno a kolik zbývá, vidíte ve chvíli, kdy výdaj vznikne.</span></div>
+          <div class="feat"><b>Všechny stavby v telefonu</b><span>Náklady a časová osa každého projektu na jednom místě, i na stavbě.</span></div>
+          <div class="feat"><b>Účetní bez přeposílání</b><span>Vlastní přístup jen pro čtení. Žádné faktury v e-mailu, žádné ztracené účtenky.</span></div>
+          <div class="feat"><b>Data pro další nákup</b><span>Skutečné náklady staveb zpřesňují výpočty u dalších nabídek.</span></div>
+        </div>
+        <div class="feat-col"><span>03 · Nájemníci a platby</span>
+          <div class="feat"><b>Jedna schránka pro všechno</b><span>E-mail, SMS i WhatsApp nájemníků na jednom místě, bez osobního telefonu.</span></div>
+          <div class="feat"><b>Automatické odpovědi</b><span>Běžné dotazy a reklamace vyřídí systém sám, rychle a s historií.</span></div>
+          <div class="feat"><b>Reklamace se roztřídí samy</b><span>Systém pozná, o co jde, a předá požadavek správnému dodavateli.</span></div>
+          <div class="feat"><b>Párování plateb z banky</b><span>Ví, kdo zaplatil a kdo ne, bez kontroly výpisů.</span></div>
+          <div class="feat"><b>Upomínky samy</b><span>Po splatnosti odejde upomínka automaticky, potvrzení platby taky.</span></div>
+          <div class="feat"><b>Citlivé věci schvalujete vy</b><span>Vady, spory a výpovědi systém jen připraví, odeslání je na vás.</span></div>
+        </div>
+      </div>
+      <div class="also"><span>✓ Jedna databáze od nákupu po nájem</span><span>✓ Web i mobilní aplikace</span><span>✓ Denní a týdenní reporty</span><span>✓ Data v EU, kód je váš</span><span>✓ Bez dalších licencí</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-h"><span class="eyebrow">Co už běží · stav k 25. 10. 2026</span><h2>Žádná roadmapa. Běžící provoz u developera.</h2><p class="sub">Klienta nejmenujeme a čísla nezaokrouhlujeme. Tohle je jediné místo na stránce, kde jsou čísla o nás.</p></div>
+      <div class="facts">
+        <div class="fact"><b>1 kanál</b><span>pro e-mail, SMS a WhatsApp nájemníků</span></div>
+        <div class="fact"><b>18 jednotek</b><span>ve 3 domech v pilotu od 1. 10. 2026</span></div>
+        <div class="fact"><b>6 procesů</b><span>v provozu nebo v pilotu</span></div>
+        <div class="fact"><b>60 dní</b><span>do prvního měřeného vyhodnocení</span></div>
+      </div>
+      <div class="procs">
+        <div class="proc"><b>Sken nabídek podle zadání</b><span>najde nové inzeráty, sloučí duplicity, spočítá marži a výnos</span><em class="tag">BĚŽÍ</em></div>
+        <div class="proc"><b>Denní a týdenní report</b><span>pošle souhrn nabídek nad cílovou marží</span><em class="tag">BĚŽÍ</em></div>
+        <div class="proc"><b>Doklad z fotky</b><span>přečte účtenku nebo fakturu a zařadí výdaj do etapy stavby</span><em class="tag">BĚŽÍ</em></div>
+        <div class="proc"><b>Přístup účetní</b><span>doklady a platby jen pro čtení, bez přeposílání</span><em class="tag">BĚŽÍ</em></div>
+        <div class="proc"><b>Třídění zpráv nájemníků</b><span>rozpozná požadavek, předá ho dodavateli, připraví odpověď</span><em class="tag pilot">PILOT</em></div>
+        <div class="proc"><b>Párování plateb a upomínky</b><span>spáruje platby z banky, po splatnosti pošle upomínku</span><em class="tag pilot">PILOT</em></div>
+      </div>
+      <div class="model"><span class="eyebrow">Modelový výpočet</span><p>40 nabídek týdně × 20 minut ručního propočtu = přes 13 hodin práce analytika každý týden. Systém je přepočítá při každém skenu.<small>Ilustrativní předpoklady, ne naměřený výsledek. Skutečná čísla z provozu doplníme po vyhodnocení 30. 11. 2026.</small></p></div>
+    </div>
+  </section>
+
+  <section id="co-ziskate">
+    <div class="wrap">
+      <div class="sec-h"><span class="eyebrow">Co z toho máte vy</span><h2>Vyděláte na tom, co víte dřív než ostatní.</h2><p class="sub">Nejde o další aplikaci. Jde o to, abyste nekupovali naslepo, nestavěli bez přehledu a nenechávali peníze ležet v administrativě.</p></div>
+      <div class="gain">
+        <div><span class="idx">01</span><h3>Kupujete jen to, co vydělá</h3><p>U každé nabídky víte marži po všech nákladech dřív, než pojedete na prohlídku. Špatné obchody odpadnou, než vás stojí čas.</p></div>
+        <div><span class="idx">02</span><h3>Víc projektů bez dalších lidí</h3><p>Prověřování nabídek, zařazování dokladů a odpovědi nájemníkům dělá systém. Kapacita firmy přestane stát na jednom člověku.</p></div>
+        <div><span class="idx">03</span><h3>Víte to hned, ne na kontrolním dnu</h3><p>Náklady, časovou osu staveb i platby nájemníků vidíte v telefonu ve chvíli, kdy vzniknou. Rozhodujete o příčině, ne o následku.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-h"><span class="eyebrow">Kudy odtékají peníze</span><h2>Marže se neztrácí jednou velkou chybou. Odtéká po kapkách.</h2><p class="sub">Každá z těch kapek je malá. Dohromady jsou to obchody, které jste nestihli, a faktury, o kterých se dozvíte poslední.</p></div>
+      <div class="leak">
+        <div class="leak-grid">
+          <div class="leak-col"><span class="st"><em>01</em>Nákup</span><span class="drip">dobrá nabídka zmizí, než ji někdo spočítá</span><span class="drip">propočet v Excelu bez rezervy a úroků</span><span class="drip">nabídky se procházejí ručně, portál po portálu</span></div>
+          <div class="leak-col"><span class="st"><em>02</em>Stavba</span><span class="drip">účtenka zůstane v autě, rozpočet se dozví pozdě</span><span class="drip">vícepráce domluvená ústně na stavbě</span><span class="drip">stav projektu jen v hlavě stavbyvedoucího</span></div>
+          <div class="leak-col"><span class="st"><em>03</em>Nájem</span><span class="drip">nájemník čeká na odpověď a odchází</span><span class="drip">reklamace putuje e-mailem bez historie</span><span class="drip">platba po splatnosti, kterou nikdo nehlídá</span></div>
+          <div class="leak-col"><span class="st"><em>04</em>Přehled</span><span class="drip">čísla z pěti nástrojů a Excelu</span><span class="drip">report se skládá ručně před poradou</span><span class="drip">rozhoduje se podle paměti, ne podle dat</span></div>
+        </div>
+        <div class="leak-f">
+          <div><b>93 %</b><span>developerů trápí zdlouhavé povolování <a href="https://www.hypoindex.cz/clanky/pruzkum-zdlouhave-a-nepredvidatelne-povolovani-trapi-80-stavebnich-firem-a-93-developeru/" target="_blank" rel="noopener">CEEC ↗</a></span></div>
+          <div><b>54 %</b><span>firem nesežene dost subdodavatelů <a href="https://www.banky.cz/clanky/proc-personalni-krize-ve-stavebnictvi-zdrazuje-vystavbu/" target="_blank" rel="noopener">Banky.cz ↗</a></span></div>
+          <div><b>13 %</b><span>je průměrný zisk developera, stavba tvoří 49 % ceny m² <a href="https://www.deloitte.com/cz-sk/cs/about/press-room/ceny-novych-bytu-v-praze-sly-nahoru-i-ve-ctvrtem-kvartalu.html" target="_blank" rel="noopener">Deloitte ↗</a></span></div>
+        </div>
+      </div>
+      <p class="leak-note">Čísla popisují trh, ne naše výsledky.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap band">
+      <div>
+        <span class="eyebrow">Veřejná ukázka</span>
+        <h2>Než se rozhodnete, proklikejte si to sami.</h2>
+        <p>Přehled, stavby, nájemníci a mobilní aplikace na smyšlených datech. Zbytek systému ukážeme na online hovoru, nad tím, co řešíte vy.</p>
+        <div class="ctas"><a class="btn primary" href="/demo/developer">Otevřít ukázku →</a><a class="btn" href="/demo/developer#app">Mobilní verze</a></div>
+      </div>
+      <div class="locked" aria-label="Co je v ukázce a co na hovoru">
+        <div class="open"><span>Přehled, stavby, nájemníci, kalendář</span><span>v ukázce</span></div>
+        <div class="open"><span>Mobilní aplikace</span><span>v ukázce</span></div>
+        <div><span>Detailní kalkulace a předpoklady</span><span>na hovoru</span></div>
+        <div><span>Financování, banka a cash-flow</span><span>na hovoru</span></div>
+        <div><span>Dodavatelé, faktury, záruky, povolení</span><span>na hovoru</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-h"><span class="eyebrow">Data zůstanou vaše</span><h2>Vaše ceny a smlouvy nikam neodtečou.</h2></div>
+      <div class="trust">
+        <div><h3>Uložená v EU</h3><p>Data leží v EU a kód je váš od prvního dne. Žádná licence, kterou vám někdo vypne.</p></div>
+        <div><h3>Účetní jen pro čtení</h3><p>Účetní vidí doklady a platby, ale nic nezmění. Žádné přeposílání faktur e-mailem.</p></div>
+        <div><h3>Každé číslo má původ</h3><p>Marže není odhad od oka. U každé nabídky je rozpis, ze kterého vyšla.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-h"><span class="eyebrow">Prvních 30 dní</span><h2>Co konkrétně dostanete, ne sliby.</h2></div>
+      <div class="steps30">
+        <div><span class="idx">01</span><h3>Mapa vašeho provozu</h3><p>Kde dnes mizí čas a peníze mezi nákupem, stavbou a nájmem.</p></div>
+        <div><span class="idx">02</span><h3>Odhad úspory z vašich dat</h3><p>Konkrétní číslo z vašich projektů, ne obecný slajd.</p></div>
+        <div><span class="idx">03</span><h3>Návrh, co postavit první</h3><p>Jeden modul, který se vám vrátí nejdřív, s cenou a termínem.</p></div>
+        <div><span class="idx">04</span><h3>Start stavby podle návrhu</h3><p>První modul se staví nad vašimi daty a nástroji, ne v prezentaci.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="hovor">
+    <div class="wrap">
+      <div class="sec-h"><span class="eyebrow">Online hovor · 30 minut</span><h2>Ukážeme vám to nad vaším provozem.</h2><p class="sub">Dvě krátké obrazovky. Podle odpovědí připravíme hovor jen o tom, co řešíte vy.</p></div>
+      <div class="form-side">
+        <form class="form" id="form" novalidate>
+          <div class="fsteps"><span id="st1" class="on">1 · Co řešíte</span><span id="st2">2 · Kontakt</span><span id="st3">3 · Termín</span></div>
+          <div id="pane"></div>
+        </form>
+        <aside class="side-card"><span class="eyebrow">Na hovoru</span><span><b>Ukážeme plnou verzi</b> nad tím, co vás pálí nejvíc.</span><span><b>Spočítáme</b>, kolik vám dnes uniká na jednom vašem projektu.</span><span><b>Řekneme na rovinu</b>, jestli to pro vás má smysl.</span><span style="color:var(--faint);font-size:12.5px">Mluvíte přímo s tím, kdo systém staví.</span></aside>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-h" style="margin-bottom:20px"><span class="eyebrow">Nejčastější otázky</span><h2>Než si rezervujete hovor</h2></div>
+      <div class="faq">
+        <details><summary>Je to hotový produkt, nebo vývoj na míru?</summary><p>Systém běží u developera v ostrém provozu. U vás vyjdeme z toho, co už máte, a postavíme jen to, co vám chybí. Nic nekupujete naslepo.</p></details>
+        <details><summary>Musíme mít vlastní IT?</summary><p>Ne. Napojení, správu i úpravy děláme my. Od vás potřebujeme přístup k datům a jednoho člověka, který zná provoz.</p></details>
+        <details><summary>Co když už používáme Excel nebo jiný software?</summary><p>Data převezmeme a napojíme se na to, co dává smysl nechat. Cílem je méně nástrojů, ne další.</p></details>
+        <details><summary>Kde jsou naše data?</summary><p>V EU. Kód i data zůstávají vaše, i kdybyste s námi skončili.</p></details>
+        <details><summary>Kolik to stojí?</summary><p>Záleží na rozsahu. Orientační cenu řekneme na konci prvního hovoru, dřív než se k čemukoli zavážete.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap final">
+      <span class="eyebrow">Další krok</span>
+      <h2 style="max-width:760px">Chcete vidět, kolik vám dnes uniká?</h2>
+      <p class="sub">Třicet minut, váš provoz, jedno konkrétní číslo. Na konci víte, jestli a kde začít.</p>
+      <div class="ctas"><a class="btn primary" href="#hovor">Rezervovat hovor →</a><a class="btn" href="/demo/developer">Proklikat ukázku</a></div>
+    </div>
+  </section>
+</main>
+
+<footer style="border-top:1px solid rgba(255,255,255,.08);padding:48px 0;margin-top:40px;background:#050505">
+  <div class="wrap" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:24px">
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <div style="display:flex;align-items:center;gap:8px">
+        <span style="display:flex;align-items:center;gap:4px">
+          <span style="width:5px;height:5px;border-radius:50%;background:#52525b;display:block"></span>
+          <span style="width:12px;height:1px;background:#52525b;display:block"></span>
+          <span style="width:7px;height:7px;border-radius:50%;background:var(--acc);display:block"></span>
+          <span style="width:12px;height:1px;background:#52525b;display:block"></span>
+          <span style="width:5px;height:5px;border-radius:50%;background:#52525b;display:block"></span>
+        </span>
+        <span style="font-family:var(--display);font-weight:700;font-size:16px;color:#fafafa">Aeris<span style="color:var(--acc)">Q</span></span>
+      </div>
+      <span style="font-family:var(--mono);font-size:11.5px;color:#71717a">AI inženýrské studio · Autonomní provoz & software na míru</span>
+      <span style="font-family:var(--mono);font-size:11px;color:#52525b">AerisQ © 2026 · Vyvíjeno v Praze, Evropská unie · Data i kód zůstávají klientovi</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;font-family:var(--mono);font-size:12px;color:#a1a1aa">
+      <a href="/" style="text-decoration:none;transition:color .15s">Úvodní stránka</a>
+      <a href="/obory" style="text-decoration:none;transition:color .15s">Obory</a>
+      <a href="/nabidka" style="text-decoration:none;transition:color .15s">Nabídka služeb</a>
+      <a href="/case-studies" style="text-decoration:none;transition:color .15s">Případové studie</a>
+      <a href="/demo/developer" style="text-decoration:none;color:var(--acc)">Živé demo</a>
+      <a href="/privacy" style="text-decoration:none;color:#71717a">Soukromí</a>
+    </div>
+  </div>
+</footer>
+<div class="sticky-cta"><a class="btn" href="/demo/developer">Ukázka</a><a class="btn primary" href="#hovor">Rezervovat hovor</a></div>
+
+<script>
+(function(){
+  const sets = {
+    'Akvizice':[['06:00','SKEN','1 284 inzerátů · 3 nové v zadání','ok'],['06:01','MARŽE','Puchmajerova 7 · 17,6 % po všech nákladech','w'],['07:00','REPORT','denní přehled odeslán e-mailem','ok']],
+    'Stavby':[['10:42','DOKLAD','účtenka 18 640 Kč → Koupelna & WC','w'],['10:42','ROZPOČET','Českobratrská 18 · fakturováno 47 %','ok'],['11:05','DENÍK','zápis stavbyvedoucího · 4 fotky','ok']],
+    'Nájemníci':[['08:12','ZPRÁVA','kape baterie · Pekařská 14 / 4','w'],['08:13','ODPOVĚĎ','předáno instalatérovi · termín navržen','ok'],['11:20','PLATBY','16 ze 17 nájmů spárováno','ok']],
+  };
+  const el = document.getElementById('term'), tabs = [...document.querySelectorAll('.term-tabs span')];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const row = l => `<div><span class="k">[${l[0]}]</span> ${l[1]} → <span class="${l[3]}">${l[2]}</span></div>`;
+  let t = 0, timers = [];
+  const show = name => { timers.forEach(clearTimeout); timers = []; el.innerHTML = `<div><span class="k">$</span> aerisq --stream ${name.toLowerCase()}</div>`; tabs.forEach(s=>s.classList.toggle('on', s.textContent===name));
+    sets[name].forEach((l,i)=>{ if(reduce) el.insertAdjacentHTML('beforeend', row(l)); else timers.push(setTimeout(()=>el.insertAdjacentHTML('beforeend', row(l)), 500 + i*650)); }); };
+  const names = Object.keys(sets); show(names[0]);
+  if(!reduce) setInterval(()=>{ t = (t+1) % names.length; show(names[t]); }, 6000);
+})();
+
+const F = {needs:[], size:'', people:'', tools:'', when:'', name:'', email:'', phone:'', ico:'', role:'', consent:false};
+let step = 1;
+const NEEDS = ['Akvizice a výpočty','Řízení staveb','Nájemníci a platby','Financování a banka'];
+const SIZES = ['1–2 projekty','3–5 projektů','6 a více','do 10 jednotek v nájmu','10 a více jednotek'];
+const PEOPLE = ['jen já','2–5 lidí','víc než 5'];
+const TOOLS = ['Excel a e-mail','konkrétní software','nic systematického'];
+const WHEN = ['do 3 měsíců','do roka','zatím se dívám'];
+const ROLES = ['majitel / jednatel','ředitel','projektový manažer','jiná role'];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const opts = (name, list, type, val) => `<div class="opts">${list.map(o=>`<label class="opt"><input type="${type}" name="${name}" value="${esc(o)}" ${type==='checkbox'?(val.includes(o)?'checked':''):(val===o?'checked':'')}><span>${o}</span></label>`).join('')}</div>`;
+const icoValid = v => { if(!/^\d{8}$/.test(v)) return false; const d = v.split('').map(Number); const s = d.slice(0,7).reduce((a,x,i)=>a+x*(8-i),0); return ((11 - s%11) % 10) === d[7]; };
+function score(){
+  let s = 0;
+  if(icoValid(F.ico)) s += 3;
+  if(['majitel / jednatel','ředitel'].includes(F.role)) s += 2;
+  if(['3–5 projektů','6 a více','10 a více jednotek'].includes(F.size)) s += 2;
+  if(F.when==='do 3 měsíců') s += 2;
+  if(F.when==='zatím se dívám') s -= 2;
+  if(F.email && !/@(gmail|seznam|email|centrum|post|volny|outlook|hotmail|icloud)\./i.test(F.email)) s += 1;
+  return s;
+}
+function steps(){ ['st1','st2','st3'].forEach((id,i)=>{ document.getElementById(id).className = i+1===step?'on':i+1<step?'done':''; }); }
+function render(){
+  steps();
+  const p = document.getElementById('pane');
+  if(step===1) p.innerHTML = `<div class="fbody">
+      <div class="q"><span class="ql">Co vás nejvíc pálí? <small>(víc možností)</small></span>${opts('needs',NEEDS,'checkbox',F.needs)}</div>
+      <div class="q"><span class="ql">Jak velký je váš provoz?</span>${opts('size',SIZES,'radio',F.size)}</div>
+      <div class="grid2">
+        <div class="q"><span class="ql">Kolik lidí to dnes dělá ručně?</span>${opts('people',PEOPLE,'radio',F.people)}</div>
+        <div class="q"><span class="ql">Co dnes používáte?</span>${opts('tools',TOOLS,'radio',F.tools)}</div>
+      </div>
+      <div class="q"><span class="ql">Kdy byste chtěli začít?</span>${opts('when',WHEN,'radio',F.when)}</div>
+    </div>
+    <div class="factions"><span class="err-msg" id="err" role="alert"></span><button type="button" class="btn primary" id="next1">Pokračovat →</button></div>`;
+  if(step===2) p.innerHTML = `<div class="fbody">
+      <div class="grid2">
+        <div class="q"><label for="f-name">Jméno a příjmení</label><input id="f-name" class="inp" autocomplete="name" value="${esc(F.name)}"></div>
+        <div class="q"><label for="f-role">Role ve firmě</label><select id="f-role" class="inp"><option value="">Vyberte</option>${ROLES.map(r=>`<option ${F.role===r?'selected':''}>${r}</option>`).join('')}</select></div>
+        <div class="q"><label for="f-email">Pracovní e-mail</label><input id="f-email" class="inp" type="email" autocomplete="email" value="${esc(F.email)}"></div>
+        <div class="q"><label for="f-phone">Telefon <small>(nepovinné)</small></label><input id="f-phone" class="inp" type="tel" autocomplete="tel" value="${esc(F.phone)}"></div>
+        <div class="q"><label for="f-ico">IČO firmy</label><input id="f-ico" class="inp" inputmode="numeric" maxlength="8" value="${esc(F.ico)}"><span class="hint" id="ico-hint">Zadejte 8místné IČO developerské či stavební firmy.</span></div>
+      </div>
+      <input class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" id="f-website" placeholder="web">
+      <label class="consent"><input type="checkbox" id="f-consent" ${F.consent?'checked':''}><span>Souhlasím se zpracováním údajů pro domluvu hovoru. <a href="/privacy">Zásady</a></span></label>
+    </div>
+    <div class="factions"><button type="button" class="btn" id="back2">← Zpět</button><span class="err-msg" id="err" role="alert"></span><button type="button" class="btn primary" id="next2">Odeslat a vybrat termín →</button></div>`;
+  if(step===3){
+    const s = score(), tier = s>=6 ? 'high' : s>=3 ? 'mid' : 'low';
+    const needs = F.needs.length ? F.needs.join(', ').toLowerCase() : 'váš provoz';
+    p.innerHTML = `<div class="fbody result">
+      ${tier==='high'?`<h3>Díky, ${esc(F.name.split(' ')[0]||'')}. Vyberte termín hovoru.</h3><p>Hovor připravíme na ${esc(needs)}. Po výběru termínu vám přijde potvrzení na ${esc(F.email)}.</p>
+        <iframe class="cal-frame" title="Výběr termínu hovoru" src="${calendlyUrl()}" loading="lazy"></iframe>`
+      : tier==='mid'?`<h3>Díky, ozveme se do 24 hodin.</h3><p>Projdeme odpovědi a navrhneme termín, který bude dávat smysl pro ${esc(needs)}. Mezitím si projděte <a href="/case-studies">případovou studii</a>.</p>`
+      :`<h3>Díky za zájem.</h3><p>Na e-mail jsme vám poslali případovou studii a odkaz na ukázku. Až budete řešit konkrétní projekt, stačí odpovědět.</p>`}
+    </div>
+    ${sendError?`<div class="factions"><span class="err-msg">Odeslání se nepovedlo. Napište nám prosím na petr@aerisq.cz, ozveme se.</span></div>`:''}`;
+  }
+  bind();
+}
+function collect1(){ const f = document.getElementById('form');
+  F.needs = [...f.querySelectorAll('input[name=needs]:checked')].map(i=>i.value);
+  ['size','people','tools','when'].forEach(k=>{ const c = f.querySelector(`input[name=${k}]:checked`); F[k] = c ? c.value : ''; }); }
+function collect2(){ const g = id => document.getElementById(id); F.name=g('f-name').value.trim(); F.role=g('f-role').value; F.email=g('f-email').value.trim(); F.phone=g('f-phone').value.trim(); F.ico=g('f-ico').value.replace(/\D/g,''); F.consent=g('f-consent').checked; }
+let sendError = false;
+const UTM = (() => { const q = new URLSearchParams(location.search), k = ['utm_source','utm_medium','utm_campaign'];
+  let saved = {}; try { saved = JSON.parse(sessionStorage.getItem('aq_utm') || '{}'); } catch(e) {}
+  const now = {}; k.forEach(x => { if(q.get(x)) now[x] = q.get(x); });
+  const u = Object.keys(now).length ? now : saved; try { sessionStorage.setItem('aq_utm', JSON.stringify(u)); } catch(e) {}
+  return u; })();
+const calendlyUrl = () => 'https://calendly.com/petr-aerisq/aerisq?embed_domain=' + encodeURIComponent(location.hostname) + '&embed_type=Inline&hide_gdpr_banner=1&name=' + encodeURIComponent(F.name) + '&email=' + encodeURIComponent(F.email);
+async function submitLead(){
+  const btn = document.getElementById('next2'); if(btn){ btn.disabled = true; btn.textContent = 'Odesílám…'; }
+  const s = score(), tier = s>=6 ? 'high' : s>=3 ? 'mid' : 'low';
+  const details = ['Role: '+F.role, 'IČO: '+F.ico, 'Řeší: '+F.needs.join(', '), 'Velikost: '+F.size, 'Lidé: '+F.people, 'Nástroje: '+F.tools, 'Začátek: '+F.when, 'Skóre: '+s+' ('+tier+')'].join(' | ');
+  sendError = false;
+  try {
+    const r = await fetch('/api/submit-demo-lead', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({
+      name: F.name, email: F.email, phone: F.phone, company: 'IČO ' + F.ico, sector: 'developer_case_study', scenario: 'case_study_' + tier,
+      lang: 'cs', utmSource: UTM.utm_source || '', utmMedium: UTM.utm_medium || '', utmCampaign: UTM.utm_campaign || '', details,
+      demoHp: (document.getElementById('f-website') || {}).value || '' }) });
+    if(!r.ok) sendError = true;
+  } catch(e) { sendError = true; }
+  step = 3; render();
+}
+function bind(){
+  const $ = id => document.getElementById(id);
+  if($('next1')) $('next1').onclick = () => { collect1(); if(!F.needs.length || !F.size || !F.when){ $('err').textContent = 'Vyberte prosím, co řešíte, velikost a kdy chcete začít.'; return; } step=2; render(); $('f-name').focus(); };
+  if($('back2')) $('back2').onclick = () => { collect2(); step=1; render(); };
+  if($('f-ico')) $('f-ico').oninput = e => { const v = e.target.value.replace(/\D/g,''), h = $('ico-hint');
+    if(v.length<8){ h.className='hint'; h.textContent='Zadejte 8místné IČO developerské či stavební firmy.'; e.target.classList.remove('bad'); return; }
+    if(icoValid(v)){ h.className='hint ok'; h.textContent='IČO má platný formát.'; e.target.classList.remove('bad'); }
+    else { h.className='hint err'; h.textContent='Tohle IČO neprošlo kontrolním součtem. Zkontrolujte prosím číslice.'; e.target.classList.add('bad'); } };
+  if($('next2')) $('next2').onclick = () => { collect2();
+    if($('f-website').value) return;
+    const errs = [];
+    if(!F.name) errs.push('jméno'); if(!/^\S+@\S+\.\S+$/.test(F.email)) errs.push('e-mail'); if(!icoValid(F.ico)) errs.push('platné IČO'); if(!F.role) errs.push('roli');
+    if(errs.length){ $('err').textContent = 'Doplňte prosím ' + errs.join(', ') + '.'; return; }
+    if(!F.consent){ $('err').textContent = 'Potřebujeme souhlas se zpracováním údajů.'; return; }
+    submitLead(); };
+  if($('restart')) $('restart').onclick = () => { step=1; render(); };
+}
+render();
+</script>
+</body>
+</html>

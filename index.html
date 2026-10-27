@@ -274,7 +274,7 @@ body{margin:0;background:#0a0a0b}
 body{animation:pageFadeIn .35s ease both}
 @keyframes pageFadeIn{from{opacity:0}to{opacity:1}}
 
-/* Tech logo marquee — proof-of-stack wall, inspired by openrokk.com's "Stack" section */
+/* Tech logo marquee — proof-of-stack wall */
 .tech-marquee {
   position: relative;
   display: flex;
@@ -767,6 +767,7 @@ body{animation:pageFadeIn .35s ease both}
         </div>
       </sc-if>
     </div>
+    <a onClick="{{ goCaseStudies }}" style="color:#a1a1aa;text-decoration:none;font-size:13.5px;cursor:pointer;font-family:'Geist',sans-serif;font-weight:500" style-hover="color:#fafafa">{{ t.navCaseStudies }}</a>
     <sc-if value="{{ blogEnabled }}" hint-placeholder-val="{{ false }}">
     <a onClick="{{ goBlog }}" style="color:#a1a1aa;text-decoration:none;font-size:13.5px;cursor:pointer;font-family:'Geist',sans-serif;font-weight:500" style-hover="color:#fafafa">{{ t.navBlog }}</a>
     </sc-if>
@@ -823,6 +824,7 @@ body{animation:pageFadeIn .35s ease both}
         </sc-if>
       </div>
 
+      <a onClick="{{ goCaseStudies }}" style="display:flex;align-items:center;color:#fafafa;text-decoration:none;font-size:16px;font-weight:600;font-family:'Geist',sans-serif;padding:14px 4px;cursor:pointer;border-bottom:1px solid rgba(255,255,255,.08);min-height:44px;box-sizing:border-box">{{ t.navCaseStudies }}</a>
       <sc-if value="{{ blogEnabled }}" hint-placeholder-val="{{ false }}">
       <a onClick="{{ goBlog }}" style="display:flex;align-items:center;color:#fafafa;text-decoration:none;font-size:16px;font-weight:600;font-family:'Geist',sans-serif;padding:14px 4px;cursor:pointer;border-bottom:1px solid rgba(255,255,255,.08);min-height:44px;box-sizing:border-box">{{ t.navBlog }}</a>
       </sc-if>
@@ -1187,7 +1189,8 @@ body{animation:pageFadeIn .35s ease both}
       <p style="color:#71717a;font-family:'Geist Mono',monospace;font-size:13px;line-height:1.6;margin:0;max-width:640px">{{ t.thinkSub }}</p>
     </div>
     <!-- Carousel Controls & Live Auto-Scroll Counter -->
-    <div style="display:flex;align-items:center;gap:12px">
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+      <a onClick="{{ goCaseStudies }}" style="display:inline-flex;align-items:center;gap:6px;font-family:'Geist Mono',monospace;font-size:11.5px;color:{{ accentColor }};text-decoration:none;cursor:pointer;letter-spacing:.04em;margin-right:8px;font-weight:700">{{ t.allCaseStudiesLink }}</a>
       <div style="display:inline-flex;align-items:center;gap:7px;font-family:'Geist Mono',monospace;font-size:11px;color:#a1a1aa;padding:7px 14px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:20px;letter-spacing:.04em">
         <span style="width:6px;height:6px;border-radius:50%;background:{{ accentColor }};display:inline-block;box-shadow:0 0 8px {{ accentColor }}"></span>
         <span id="caseStudiesCounter">01 / 01</span>
@@ -1227,6 +1230,14 @@ body{animation:pageFadeIn .35s ease both}
             </sc-for>
           </div>
         </sc-if>
+        <div style="display:flex;align-items:center;gap:12px;margin-top:18px;flex-wrap:wrap">
+          <sc-if value="{{ cs.hasUrl }}" hint-placeholder-val="{{ false }}">
+            <a href="{{ cs.safeUrl }}" style="display:inline-flex;align-items:center;gap:8px;padding:10px 15px;border-radius:6px;background:{{ accentColor }};color:#04261b;font-weight:600;font-size:13px;text-decoration:none;font-family:'Geist',sans-serif">{{ t.readCaseStudyCta }}</a>
+          </sc-if>
+          <sc-if value="{{ cs.hasDemoUrl }}" hint-placeholder-val="{{ false }}">
+            <a href="{{ cs.demoUrl }}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:8px;padding:10px 15px;border-radius:6px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:#e4e4e7;font-weight:600;font-size:13px;text-decoration:none;font-family:'Geist',sans-serif">{{ t.liveDemoCta }}</a>
+          </sc-if>
+        </div>
       </div>
     </sc-for>
   </div>
@@ -1775,20 +1786,38 @@ body{animation:pageFadeIn .35s ease both}
 </section>
 <section style="max-width:1280px;margin:0 auto;padding:16px clamp(20px,4vw,48px) 80px">
   <sc-if value="{{ hasCaseStudies }}" hint-placeholder-val="{{ false }}">
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:24px">
-      <sc-for list="{{ liveCaseStudies }}" as="cs" hint-placeholder-count="2">
-        <div style="border:1px solid rgba(255,255,255,.1);border-radius:6px;background:#0a0a0a;padding:32px">
-          <h2 style="font-size:20px;font-weight:700;margin:0 0 6px">{{ cs.title }}</h2>
-          <div style="font-size:13px;color:{{ accentColor }};font-family:'JetBrains Mono',monospace;margin-bottom:16px">{{ cs.subhead }}</div>
-          <div style="border-left:2px solid #52525b;padding-left:14px;margin-bottom:12px">
-            <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;margin-bottom:4px">PROBLÉM</div>
-            <div style="font-size:14px;color:#a1a1aa;line-height:1.6">{{ cs.problem }}</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:24px">
+      <sc-for list="{{ homeCaseStudies }}" as="cs" hint-placeholder-count="4">
+        <div style="border:1px solid rgba(255,255,255,.1);border-radius:8px;background:radial-gradient(120% 120% at 50% 0%, rgba(255,255,255,.03) 0%, #080809 100%);padding:32px;display:flex;flex-direction:column;justify-content:space-between">
+          <div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px">
+              <span style="display:inline-flex;align-items:center;font-family:'Geist Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.05em;color:var(--text-secondary);border:1px solid var(--border-strong);border-radius:3px;padding:2px 6px;text-transform:uppercase;white-space:nowrap">{{ cs.kicker }}</span>
+              <span style="font-family:'Geist Mono',monospace;font-size:11px;color:var(--text-muted);letter-spacing:.04em">{{ cs.tag }}</span>
+            </div>
+            <h2 style="font-family:'Unbounded',sans-serif;font-size:19px;font-weight:700;margin:0 0 6px;line-height:1.3">{{ cs.title }}</h2>
+            <div style="font-size:13px;color:{{ accentColor }};font-family:'Geist Mono',monospace;margin-bottom:18px;line-height:1.4">{{ cs.subhead }}</div>
+            <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:18px">
+              <div style="border-left:2px solid #52525b;padding-left:14px">
+                <div style="font-family:'Geist Mono',monospace;font-size:10.5px;color:#71717a;margin-bottom:4px;text-transform:uppercase;letter-spacing:.04em">{{ t.problemLabel }}</div>
+                <div style="font-size:13.5px;color:#a1a1aa;line-height:1.6">{{ cs.problem }}</div>
+              </div>
+              <div style="border-left:2px solid {{ accentColor }};padding-left:14px">
+                <div style="font-family:'Geist Mono',monospace;font-size:10.5px;color:{{ accentColor }};margin-bottom:4px;text-transform:uppercase;letter-spacing:.04em">{{ t.solutionLabel }}</div>
+                <div style="font-size:13.5px;color:#e4e4e7;line-height:1.6">{{ cs.solution }}</div>
+              </div>
+            </div>
           </div>
-          <div style="border-left:2px solid {{ accentColor }};padding-left:14px;margin-bottom:16px">
-            <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:{{ accentColor }};margin-bottom:4px">ŘEŠENÍ</div>
-            <div style="font-size:14px;color:#d4d4d8;line-height:1.6">{{ cs.solution }}</div>
+          <div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a">{{ cs.tags }}</div>
+            <div style="display:flex;align-items:center;gap:12px;margin-top:20px;flex-wrap:wrap">
+              <sc-if value="{{ cs.hasUrl }}" hint-placeholder-val="{{ false }}">
+                <a href="{{ cs.safeUrl }}" style="display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:6px;background:{{ accentColor }};color:#04140d;font-weight:700;font-size:13.5px;text-decoration:none;font-family:'Geist',sans-serif">{{ t.readCaseStudyCta }}</a>
+              </sc-if>
+              <sc-if value="{{ cs.hasDemoUrl }}" hint-placeholder-val="{{ false }}">
+                <a href="{{ cs.demoUrl }}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:6px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:#e4e4e7;font-weight:600;font-size:13.5px;text-decoration:none;font-family:'Geist',sans-serif">{{ t.liveDemoCta }}</a>
+              </sc-if>
+            </div>
           </div>
-          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a">{{ cs.tags }}</div>
         </div>
       </sc-for>
     </div>
@@ -1834,6 +1863,29 @@ body{animation:pageFadeIn .35s ease both}
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
       </a>
       <a href="#hosp-pristup" style="display:inline-flex;align-items:center;padding:15px 26px;border:1px solid rgba(255,255,255,.16);border-radius:6px;font-weight:700;font-size:14px;color:#fafafa;text-decoration:none">{{ t.navHowWeSolve }}</a>
+    </div>
+
+    <div style="margin-top:36px;padding:24px 28px;border:1px solid rgba(52,211,153,.3);border-radius:8px;background:radial-gradient(120% 120% at 50% 0%,rgba(52,211,153,.07) 0%,rgba(10,10,11,.9) 100%);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap">
+      <div>
+        <div style="display:inline-flex;align-items:center;gap:6px;font-family:'Geist Mono',monospace;font-size:10.5px;letter-spacing:.08em;color:{{ accentColor }};text-transform:uppercase;margin-bottom:6px">
+          <span style="width:6px;height:6px;border-radius:50%;background:{{ accentColor }}"></span>
+          {{ hospPage.caseKicker }}
+        </div>
+        <div style="font-family:'Unbounded',sans-serif;font-size:17px;font-weight:700;color:#fafafa;margin-bottom:4px">
+          {{ hospPage.caseTitle }}
+        </div>
+        <div style="font-size:13.5px;color:#a1a1aa">
+          {{ hospPage.caseDesc }}
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+        <a href="/case-studies/resort" style="display:inline-flex;align-items:center;gap:8px;padding:11px 18px;background:{{ accentColor }};color:#04140d;font-weight:700;font-size:13.5px;border-radius:6px;text-decoration:none">
+          {{ hospPage.caseCta }}
+        </a>
+        <a href="/demo/resort" style="display:inline-flex;align-items:center;padding:11px 18px;border:1px solid rgba(255,255,255,.16);color:#fafafa;font-weight:600;font-size:13.5px;border-radius:6px;text-decoration:none">
+          {{ hospPage.caseDemo }}
+        </a>
+      </div>
     </div>
   </div>
 </section>
@@ -2098,6 +2150,29 @@ body{animation:pageFadeIn .35s ease both}
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
       </a>
       <a href="#real-pristup" style="display:inline-flex;align-items:center;padding:15px 26px;border:1px solid rgba(255,255,255,.16);border-radius:6px;font-weight:700;font-size:14px;color:#fafafa;text-decoration:none">{{ t.navHowWeSolve }}</a>
+    </div>
+
+    <div style="margin-top:36px;padding:24px 28px;border:1px solid rgba(52,211,153,.3);border-radius:8px;background:radial-gradient(120% 120% at 50% 0%,rgba(52,211,153,.07) 0%,rgba(10,10,11,.9) 100%);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap">
+      <div>
+        <div style="display:inline-flex;align-items:center;gap:6px;font-family:'Geist Mono',monospace;font-size:10.5px;letter-spacing:.08em;color:{{ accentColor }};text-transform:uppercase;margin-bottom:6px">
+          <span style="width:6px;height:6px;border-radius:50%;background:{{ accentColor }}"></span>
+          {{ realPage.caseKicker }}
+        </div>
+        <div style="font-family:'Unbounded',sans-serif;font-size:17px;font-weight:700;color:#fafafa;margin-bottom:4px">
+          {{ realPage.caseTitle }}
+        </div>
+        <div style="font-size:13.5px;color:#a1a1aa">
+          {{ realPage.caseDesc }}
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+        <a href="/case-studies/developer" style="display:inline-flex;align-items:center;gap:8px;padding:11px 18px;background:{{ accentColor }};color:#04140d;font-weight:700;font-size:13.5px;border-radius:6px;text-decoration:none">
+          {{ realPage.caseCta }}
+        </a>
+        <a href="/demo/developer" style="display:inline-flex;align-items:center;padding:11px 18px;border:1px solid rgba(255,255,255,.16);color:#fafafa;font-weight:600;font-size:13.5px;border-radius:6px;text-decoration:none">
+          {{ realPage.caseDemo }}
+        </a>
+      </div>
     </div>
   </div>
 </section>
@@ -2443,8 +2518,10 @@ body{animation:pageFadeIn .35s ease both}
     <div class="pg-eyebrow" style="color:{{ accentColor }}">{{ ecomPage.sectorEyebrow }}</div>
     <h1>{{ ecomTitle }}</h1>
     <p>{{ ecomPage.heroSub }}</p>
-    <div class="pg-hero-ctas">
+    <div class="pg-hero-ctas" style="display:flex;gap:12px;flex-wrap:wrap">
       <a onClick="{{ goAuditEcom }}" class="cta-lift" style="display:inline-flex;align-items:center;gap:6px;padding:12px 24px;border:1px solid {{ accentColor }};color:#000;background:{{ accentColor }};border-radius:4px;text-decoration:none;font-size:13.5px;font-weight:700;font-family:'Geist',sans-serif;transition:transform .2s;cursor:pointer">{{ t.bookCallBtn }}</a>
+      <a href="/case-studies/ecommerce" class="cta-lift" style="display:inline-flex;align-items:center;gap:6px;padding:12px 24px;border:1px solid rgba(255,255,255,.16);color:#fafafa;background:rgba(255,255,255,.04);border-radius:4px;text-decoration:none;font-size:13.5px;font-weight:600;font-family:'Geist',sans-serif;transition:all .2s">{{ ecomPage.caseCta }}</a>
+      <a href="/demo/ecommerce" class="cta-lift" style="display:inline-flex;align-items:center;gap:6px;padding:12px 20px;border:1px solid rgba(52,211,153,.3);color:#34d399;background:rgba(52,211,153,.08);border-radius:4px;text-decoration:none;font-size:13.5px;font-weight:600;font-family:'Geist',sans-serif;transition:all .2s">{{ ecomPage.caseDemo }} ➔</a>
     </div>
   </section>
 </div>
@@ -2459,6 +2536,30 @@ body{animation:pageFadeIn .35s ease both}
     </sc-for>
   </div>
 </div>
+
+<section style="max-width:1180px;margin:0 auto 32px;padding:0 clamp(20px,4vw,48px)">
+  <div style="border:1px solid rgba(52,211,153,.35);border-radius:10px;padding:clamp(20px,3vw,30px);background:linear-gradient(135deg,rgba(52,211,153,.07) 0%,rgba(17,17,19,.85) 60%);display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center">
+    <div>
+      <div style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.08em;color:#34d399;margin-bottom:8px;font-weight:600">
+        {{ ecomPage.caseKicker }}
+      </div>
+      <h3 style="font-family:'Unbounded',sans-serif;font-size:clamp(18px,2.2vw,22px);font-weight:700;color:#fafafa;margin:0 0 8px;letter-spacing:-.01em">
+        {{ ecomPage.caseTitle }}
+      </h3>
+      <div style="font-size:13.5px;color:#a1a1aa;max-width:68ch">
+        {{ ecomPage.caseDesc }}
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+      <a href="/case-studies/ecommerce" style="display:inline-flex;align-items:center;gap:8px;padding:11px 18px;background:{{ accentColor }};color:#04140d;font-weight:700;font-size:13.5px;border-radius:6px;text-decoration:none">
+        {{ ecomPage.caseCta }}
+      </a>
+      <a href="/demo/ecommerce" style="display:inline-flex;align-items:center;padding:11px 18px;border:1px solid rgba(255,255,255,.16);color:#fafafa;font-weight:600;font-size:13.5px;border-radius:6px;text-decoration:none">
+        {{ ecomPage.caseDemo }}
+      </a>
+    </div>
+  </div>
+</section>
 
 <section id="ecom-pristup" class="ec-story-section" style="--story-accent:{{ accentColor }}">
   <div class="ec-flow-arena">
@@ -2988,6 +3089,610 @@ body{animation:pageFadeIn .35s ease both}
     </div>
   </section>
 
+  <section class="pg-section" style="padding-top:0">
+    <div class="pg-section-head" style="margin-bottom:20px">
+      <div class="pg-eyebrow" style="color:{{ accentColor }}">{{ t.pgRelatedEyebrow }}</div>
+    </div>
+    <div class="pg-related">
+      <sc-for list="{{ relatedSectorLinks }}" as="l" hint-placeholder-count="4">
+        <a onClick="{{ l.onClick }}"><span class="pg-related-eyebrow">{{ t.navSectors }}</span><span class="pg-related-label">{{ l.label }}</span></a>
+      </sc-for>
+    </div>
+  </section>
+</div>
+</sc-if>
+
+<sc-if value="{{ isManufacturing }}" hint-placeholder-val="{{ false }}">
+<div class="pg-wrap">
+  <section class="pg-hero">
+    <div class="pg-eyebrow" style="color:{{ accentColor }}">{{ mfgPage.sectorEyebrow }}</div>
+    <h1>{{ mfgTitle }}</h1>
+    <p>{{ mfgPage.heroSub }}</p>
+    <div class="pg-hero-ctas" style="display:flex;gap:12px;flex-wrap:wrap">
+      <a onClick="{{ goAuditMfg }}" class="cta-lift" style="display:inline-flex;align-items:center;gap:6px;padding:12px 24px;border:1px solid {{ accentColor }};color:#000;background:{{ accentColor }};border-radius:4px;text-decoration:none;font-size:13.5px;font-weight:700;font-family:'Geist',sans-serif;transition:transform .2s;cursor:pointer">{{ t.bookCallBtn }}</a>
+      <a href="/case-studies/strojirenstvi" class="cta-lift" style="display:inline-flex;align-items:center;gap:6px;padding:12px 24px;border:1px solid rgba(255,255,255,.16);color:#fafafa;background:rgba(255,255,255,.04);border-radius:4px;text-decoration:none;font-size:13.5px;font-weight:600;font-family:'Geist',sans-serif;transition:all .2s">{{ mfgPage.caseCta }}</a>
+      <a href="/demo/strojirenstvi" class="cta-lift" style="display:inline-flex;align-items:center;gap:6px;padding:12px 20px;border:1px solid rgba(52,211,153,.3);color:#34d399;background:rgba(52,211,153,.08);border-radius:4px;text-decoration:none;font-size:13.5px;font-weight:600;font-family:'Geist',sans-serif;transition:all .2s">{{ mfgPage.caseDemo }} ➔</a>
+    </div>
+  </section>
+</div>
+
+<div class="pg-strip">
+  <div class="pg-strip-inner">
+    <sc-for list="{{ mfgPage.strip }}" as="item" hint-placeholder-count="3">
+      <div class="pg-strip-item">
+        <div class="k">{{ item.k }}</div>
+        <div class="v">{{ item.pre }}<span class="bold">{{ item.bold }}</span></div>
+      </div>
+    </sc-for>
+  </div>
+</div>
+
+<section style="max-width:1180px;margin:0 auto 32px;padding:0 clamp(20px,4vw,48px)">
+  <div style="border:1px solid rgba(52,211,153,.35);border-radius:10px;padding:clamp(20px,3vw,30px);background:linear-gradient(135deg,rgba(52,211,153,.07) 0%,rgba(17,17,19,.85) 60%);display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center">
+    <div>
+      <div style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.08em;color:#34d399;margin-bottom:8px;font-weight:600">
+        {{ mfgPage.caseKicker }}
+      </div>
+      <h3 style="font-family:'Unbounded',sans-serif;font-size:clamp(18px,2.2vw,22px);font-weight:700;color:#fafafa;margin:0 0 8px;letter-spacing:-.01em">
+        {{ mfgPage.caseTitle }}
+      </h3>
+      <div style="font-size:13.5px;color:#a1a1aa;max-width:68ch">
+        {{ mfgPage.caseDesc }}
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+      <a href="/case-studies/strojirenstvi" style="display:inline-flex;align-items:center;gap:8px;padding:11px 18px;background:{{ accentColor }};color:#04140d;font-weight:700;font-size:13.5px;border-radius:6px;text-decoration:none">
+        {{ mfgPage.caseCta }}
+      </a>
+      <a href="/demo/strojirenstvi" style="display:inline-flex;align-items:center;padding:11px 18px;border:1px solid rgba(255,255,255,.16);color:#fafafa;font-weight:600;font-size:13.5px;border-radius:6px;text-decoration:none">
+        {{ mfgPage.caseDemo }}
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="mfg-pristup" class="ec-story-section" style="--story-accent:{{ accentColor }}">
+  <div class="ec-flow-arena">
+    <!-- Header -->
+    <div style="text-align:center;max-width:860px;margin:0 auto 40px">
+      <div class="pg-eyebrow" style="color:{{ accentColor }};margin-bottom:12px;display:inline-flex;align-items:center;gap:6px">{{ mfgPage.heroEyebrow }}</div>
+      <h2 style="font-family:'Unbounded',sans-serif;font-size:clamp(26px,3.8vw,40px);font-weight:800;letter-spacing:-.03em;margin:0 0 16px;line-height:1.2;color:#fafafa">{{ mfgPage.heroTitle }}</h2>
+      <p style="font-size:16px;color:#a1a1aa;line-height:1.6;margin:0 auto;max-width:740px">{{ mfgPage.heroSub }}</p>
+    </div>
+
+    <!-- Stepper Navigation -->
+    <div class="ec-stepper" id="mfgStepper">
+      <div class="ec-step-btn ec-active" onClick="{{ mfgStep0 }}">
+        <span class="ec-step-num">{{ mfgStep0Time }}</span>
+        <span class="ec-step-title">{{ mfgStep0Title }}</span>
+      </div>
+      <div class="ec-step-btn" onClick="{{ mfgStep1 }}">
+        <span class="ec-step-num">{{ mfgStep1Time }}</span>
+        <span class="ec-step-title">{{ mfgStep1Title }}</span>
+      </div>
+      <div class="ec-step-btn" onClick="{{ mfgStep2 }}">
+        <span class="ec-step-num">{{ mfgStep2Time }}</span>
+        <span class="ec-step-title">{{ mfgStep2Title }}</span>
+      </div>
+      <div class="ec-step-btn" onClick="{{ mfgStep3 }}">
+        <span class="ec-step-num">{{ mfgStep3Time }}</span>
+        <span class="ec-step-title">{{ mfgStep3Title }}</span>
+      </div>
+      <div class="ec-step-btn" onClick="{{ mfgStep4 }}">
+        <span class="ec-step-num">{{ mfgStep4Time }}</span>
+        <span class="ec-step-title">{{ mfgStep4Title }}</span>
+      </div>
+    </div>
+
+    <!-- Stage Panels Container -->
+    <div id="mfgPanelsContainer">
+      <!-- Panel 0: Příjem poptávky -->
+      <div class="ec-stage-panel" id="mfgPanel0" style="display:grid">
+        <div class="ec-stage-info">
+          <div>
+            <div class="ec-stage-badge-row">
+              <span class="ec-stage-badge"><span>●</span> {{ mfgPage.p0.badge }}</span>
+              <span class="ec-stage-ping-badge">{{ mfgPage.p0.pingBadge }}</span>
+              <span style="font-family:'JetBrains Mono',monospace;font-size:9px;color:#a1a1aa;background:rgba(255,255,255,.06);padding:3px 8px;border-radius:4px">{{ mfgPage.p0.statusBadge }}</span>
+            </div>
+            <h3 class="ec-stage-h3">{{ mfgPage.p0.title }}</h3>
+            <p class="ec-stage-p">{{ mfgPage.p0.desc }}</p>
+            
+            <div class="ec-metrics-grid">
+              <div class="ec-metric-card">
+                <div class="ec-metric-lbl">{{ mfgPage.p0.m1Lbl }}</div>
+                <div class="ec-metric-val">{{ mfgPage.p0.m1Val }}</div>
+              </div>
+              <div class="ec-metric-card">
+                <div class="ec-metric-lbl">{{ mfgPage.p0.m2Lbl }}</div>
+                <div class="ec-metric-val">{{ mfgPage.p0.m2Val }}</div>
+              </div>
+              <div class="ec-metric-card">
+                <div class="ec-metric-lbl">{{ mfgPage.p0.m3Lbl }}</div>
+                <div class="ec-metric-val">{{ mfgPage.p0.m3Val }}</div>
+              </div>
+            </div>
+
+            <div class="ec-stage-tags" style="margin-bottom:24px">
+              <sc-for list="{{ mfgPage.p0.tags }}" as="tag" hint-placeholder-count="3">
+                <span class="ec-stage-tag">{{ tag }}</span>
+              </sc-for>
+            </div>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+            <a onClick="{{ goAuditMfg }}" class="cta-lift" style="display:inline-flex;align-items:center;gap:8px;padding:12px 22px;background:{{ accentColor }};color:#000;border-radius:6px;font-weight:700;font-size:13.5px;text-decoration:none;cursor:pointer">
+              {{ mfgPage.p0.cta }}
+            </a>
+            <button type="button" onClick="{{ mfgStep1 }}" style="display:inline-flex;align-items:center;gap:6px;padding:12px 18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#fafafa;border-radius:6px;font-weight:600;font-size:13px;cursor:pointer">
+              {{ mfgPage.p0.next }}
+            </button>
+          </div>
+        </div>
+
+        <div class="ec-screen">
+          <div class="ec-screen-top">
+            <div class="ec-screen-dots"><span class="ec-screen-dot red"></span><span class="ec-screen-dot yellow"></span><span class="ec-screen-dot green"></span></div>
+            <span>{{ mfgPage.p0.screenTitle }}</span>
+            <span style="color:#34d399">{{ mfgPage.p0.screenStatus }}</span>
+          </div>
+          <div class="ec-screen-body">
+            <div class="ec-screen-card">
+              <div class="ec-screen-card-header">
+                <span>{{ mfgPage.p0.whHeader }}</span>
+                <span style="color:#34d399">{{ mfgPage.p0.whStatus }}</span>
+              </div>
+              <div class="ec-screen-card-title">{{ mfgPage.p0.orderTitle }}</div>
+              <div class="ec-screen-card-sub">{{ mfgPage.p0.orderSub }}</div>
+            </div>
+
+            <div style="background:rgba(12,18,28,.9);border:1px solid rgba(52,211,153,.25);border-radius:6px;padding:10px 12px;margin-bottom:10px;font-size:10px">
+              <div style="color:#71717a;margin-bottom:4px">{{ mfgPage.p0.aiLabel }}</div>
+              <div style="color:#a1a1aa;margin-bottom:2px">{{ mfgPage.p0.enteredAddr }}</div>
+              <div style="color:#34d399;font-weight:700">{{ mfgPage.p0.fixedAddr }}</div>
+            </div>
+
+            <div class="ec-laser-scanner"><div class="ec-laser-beam"></div></div>
+
+            <div class="ec-live-stream-log">
+              {{ mfgPage.p0.log1 }}<br>
+              {{ mfgPage.p0.log2 }}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 1: Analýza výkresu -->
+      <div class="ec-stage-panel" id="mfgPanel1" style="display:none">
+        <div class="ec-stage-info">
+          <div>
+            <div class="ec-stage-badge-row">
+              <span class="ec-stage-badge"><span>●</span> {{ mfgPage.p1.badge }}</span>
+              <span class="ec-stage-ping-badge">{{ mfgPage.p1.pingBadge }}</span>
+              <span style="font-family:'JetBrains Mono',monospace;font-size:9px;color:#a1a1aa;background:rgba(255,255,255,.06);padding:3px 8px;border-radius:4px">{{ mfgPage.p1.statusBadge }}</span>
+            </div>
+            <h3 class="ec-stage-h3">{{ mfgPage.p1.title }}</h3>
+            <p class="ec-stage-p">{{ mfgPage.p1.desc }}</p>
+            
+            <div class="ec-metrics-grid">
+              <div class="ec-metric-card">
+                <div class="ec-metric-lbl">{{ mfgPage.p1.m1Lbl }}</div>
+                <div class="ec-metric-val">{{ mfgPage.p1.m1Val }}</div>
+              </div>
+              <div class="ec-metric-card">
+                <div class="ec-metric-lbl">{{ mfgPage.p1.m2Lbl }}</div>
+                <div class="ec-metric-val">{{ mfgPage.p1.m2Val }}</div>
+              </div>
+              <div class="ec-metric-card">
+                <div class="ec-metric-lbl">{{ mfgPage.p1.m3Lbl }}</div>
+                <div class="ec-metric-val">{{ mfgPage.p1.m3Val }}</div>
+              </div>
+            </div>
+
+            <div class="ec-stage-tags" style="margin-bottom:24px">
+              <sc-for list="{{ mfgPage.p1.tags }}" as="tag" hint-placeholder-count="3">
+                <span class="ec-stage-tag">{{ tag }}</span>
+              </sc-for>
+            </div>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+            <a onClick="{{ goAuditMfg }}" class="cta-lift" style="display:inline-flex;align-items:center;gap:8px;padding:12px 22px;background:{{ accentColor }};color:#000;border-radius:6px;font-weight:700;font-size:13.5px;text-decoration:none;cursor:pointer">
+              {{ mfgPage.p1.cta }}
+            </a>
+            <button type="button" onClick="{{ mfgStep2 }}" style="display:inline-flex;align-items:center;gap:6px;padding:12px 18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#fafafa;border-radius:6px;font-weight:600;font-size:13px;cursor:pointer">
+              {{ mfgPage.p1.next }}
+            </button>
+          </div>
+        </div>
+
+        <div class="ec-screen">
+          <div class="ec-screen-top">
+            <div class="ec-screen-dots"><span class="ec-screen-dot red"></span><span class="ec-screen-dot yellow"></span><span class="ec-screen-dot green"></span></div>
+            <span>{{ mfgPage.p1.screenTitle }}</span>
+            <span style="color:#34d399">{{ mfgPage.p1.screenStatus }}</span>
+          </div>
+          <div class="ec-screen-body">
+            <div class="ec-screen-card">
+              <div class="ec-screen-card-header">
+                <span>{{ mfgPage.p1.whHeader }}</span>
+                <span style="color:#34d399">{{ mfgPage.p1.whStatus }}</span>
+              </div>
+              <div class="ec-screen-card-title">{{ mfgPage.p1.orderTitle }}</div>
+              <div class="ec-screen-card-sub">{{ mfgPage.p1.orderSub }}</div>
+            </div>
+
+            <div style="background:rgba(12,18,28,.9);border:1px solid rgba(52,211,153,.25);border-radius:6px;padding:10px 12px;margin-bottom:10px;font-size:10px">
+              <div style="color:#71717a;margin-bottom:4px">{{ mfgPage.p1.aiLabel }}</div>
+              <div style="color:#a1a1aa;margin-bottom:2px">{{ mfgPage.p1.enteredAddr }}</div>
+              <div style="color:#34d399;font-weight:700">{{ mfgPage.p1.fixedAddr }}</div>
+            </div>
+
+            <div class="ec-laser-scanner"><div class="ec-laser-beam"></div></div>
+
+            <div class="ec-live-stream-log">
+              {{ mfgPage.p1.log1 }}<br>
+              {{ mfgPage.p1.log2 }}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 2: AI Předkalkulace -->
+      <div class="ec-stage-panel" id="mfgPanel2" style="display:none">
+        <div class="ec-stage-info">
+          <div>
+            <div class="ec-stage-badge-row">
+              <span class="ec-stage-badge"><span>●</span> {{ mfgPage.p2.badge }}</span>
+              <span class="ec-stage-ping-badge">{{ mfgPage.p2.pingBadge }}</span>
+              <span style="font-family:'JetBrains Mono',monospace;font-size:9px;color:#a1a1aa;background:rgba(255,255,255,.06);padding:3px 8px;border-radius:4px">{{ mfgPage.p2.statusBadge }}</span>
+            </div>
+            <h3 class="ec-stage-h3">{{ mfgPage.p2.title }}</h3>
+            <p class="ec-stage-p">{{ mfgPage.p2.desc }}</p>
+            
+            <div class="ec-metrics-grid">
+              <div class="ec-metric-card">
+                <div class="ec-metric-lbl">{{ mfgPage.p2.m1Lbl }}</div>
+                <div class="ec-metric-val">{{ mfgPage.p2.m1Val }}</div>
+              </div>
+              <div class="ec-metric-card">
+                <div class="ec-metric-lbl">{{ mfgPage.p2.m2Lbl }}</div>
+                <div class="ec-metric-val">{{ mfgPage.p2.m2Val }}</div>
+              </div>
+              <div class="ec-metric-card">
+                <div class="ec-metric-lbl">{{ mfgPage.p2.m3Lbl }}</div>
+                <div class="ec-metric-val">{{ mfgPage.p2.m3Val }}</div>
+              </div>
+            </div>
+
+            <div class="ec-stage-tags" style="margin-bottom:24px">
+              <sc-for list="{{ mfgPage.p2.tags }}" as="tag" hint-placeholder-count="3">
+                <span class="ec-stage-tag">{{ tag }}</span>
+              </sc-for>
+            </div>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+            <a onClick="{{ goAuditMfg }}" class="cta-lift" style="display:inline-flex;align-items:center;gap:8px;padding:12px 22px;background:{{ accentColor }};color:#000;border-radius:6px;font-weight:700;font-size:13.5px;text-decoration:none;cursor:pointer">
+              {{ mfgPage.p2.cta }}
+            </a>
+            <button type="button" onClick="{{ mfgStep3 }}" style="display:inline-flex;align-items:center;gap:6px;padding:12px 18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#fafafa;border-radius:6px;font-weight:600;font-size:13px;cursor:pointer">
+              {{ mfgPage.p2.next }}
+            </button>
+          </div>
+        </div>
+
+        <div class="ec-screen">
+          <div class="ec-screen-top">
+            <div class="ec-screen-dots"><span class="ec-screen-dot red"></span><span class="ec-screen-dot yellow"></span><span class="ec-screen-dot green"></span></div>
+            <span>{{ mfgPage.p2.screenTitle }}</span>
+            <span style="color:#34d399">{{ mfgPage.p2.screenStatus }}</span>
+          </div>
+          <div class="ec-screen-body">
+            <div class="ec-screen-card">
+              <div class="ec-screen-card-header">
+                <span>{{ mfgPage.p2.whHeader }}</span>
+                <span style="color:#34d399">{{ mfgPage.p2.whStatus }}</span>
+              </div>
+              <div class="ec-screen-card-title">{{ mfgPage.p2.orderTitle }}</div>
+              <div class="ec-screen-card-sub">{{ mfgPage.p2.orderSub }}</div>
+            </div>
+
+            <div style="background:rgba(12,18,28,.9);border:1px solid rgba(52,211,153,.25);border-radius:6px;padding:10px 12px;margin-bottom:10px;font-size:10px">
+              <div style="color:#71717a;margin-bottom:4px">{{ mfgPage.p2.aiLabel }}</div>
+              <div style="color:#a1a1aa;margin-bottom:2px">{{ mfgPage.p2.enteredAddr }}</div>
+              <div style="color:#34d399;font-weight:700">{{ mfgPage.p2.fixedAddr }}</div>
+            </div>
+
+            <div class="ec-laser-scanner"><div class="ec-laser-beam"></div></div>
+
+            <div class="ec-live-stream-log">
+              {{ mfgPage.p2.log1 }}<br>
+              {{ mfgPage.p2.log2 }}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 3: Lidský dozor -->
+      <div class="ec-stage-panel" id="mfgPanel3" style="display:none">
+        <div class="ec-stage-info">
+          <div>
+            <div class="ec-stage-badge-row">
+              <span class="ec-stage-badge"><span>●</span> {{ mfgPage.p3.badge }}</span>
+              <span class="ec-stage-ping-badge">{{ mfgPage.p3.pingBadge }}</span>
+              <span style="font-family:'JetBrains Mono',monospace;font-size:9px;color:#a1a1aa;background:rgba(255,255,255,.06);padding:3px 8px;border-radius:4px">{{ mfgPage.p3.statusBadge }}</span>
+            </div>
+            <h3 class="ec-stage-h3">{{ mfgPage.p3.title }}</h3>
+            <p class="ec-stage-p">{{ mfgPage.p3.desc }}</p>
+            
+            <div class="ec-metrics-grid">
+              <div class="ec-metric-card">
+                <div class="ec-metric-lbl">{{ mfgPage.p3.m1Lbl }}</div>
+                <div class="ec-metric-val">{{ mfgPage.p3.m1Val }}</div>
+              </div>
+              <div class="ec-metric-card">
+                <div class="ec-metric-lbl">{{ mfgPage.p3.m2Lbl }}</div>
+                <div class="ec-metric-val">{{ mfgPage.p3.m2Val }}</div>
+              </div>
+              <div class="ec-metric-card">
+                <div class="ec-metric-lbl">{{ mfgPage.p3.m3Lbl }}</div>
+                <div class="ec-metric-val">{{ mfgPage.p3.m3Val }}</div>
+              </div>
+            </div>
+
+            <div class="ec-stage-tags" style="margin-bottom:24px">
+              <sc-for list="{{ mfgPage.p3.tags }}" as="tag" hint-placeholder-count="3">
+                <span class="ec-stage-tag">{{ tag }}</span>
+              </sc-for>
+            </div>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+            <a onClick="{{ goAuditMfg }}" class="cta-lift" style="display:inline-flex;align-items:center;gap:8px;padding:12px 22px;background:{{ accentColor }};color:#000;border-radius:6px;font-weight:700;font-size:13.5px;text-decoration:none;cursor:pointer">
+              {{ mfgPage.p3.cta }}
+            </a>
+            <button type="button" onClick="{{ mfgStep4 }}" style="display:inline-flex;align-items:center;gap:6px;padding:12px 18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#fafafa;border-radius:6px;font-weight:600;font-size:13px;cursor:pointer">
+              {{ mfgPage.p3.next }}
+            </button>
+          </div>
+        </div>
+
+        <div class="ec-screen">
+          <div class="ec-screen-top">
+            <div class="ec-screen-dots"><span class="ec-screen-dot red"></span><span class="ec-screen-dot yellow"></span><span class="ec-screen-dot green"></span></div>
+            <span>{{ mfgPage.p3.screenTitle }}</span>
+            <span style="color:#34d399">{{ mfgPage.p3.screenStatus }}</span>
+          </div>
+          <div class="ec-screen-body">
+            <div class="ec-screen-card">
+              <div class="ec-screen-card-header">
+                <span>{{ mfgPage.p3.whHeader }}</span>
+                <span style="color:#34d399">{{ mfgPage.p3.whStatus }}</span>
+              </div>
+              <div class="ec-screen-card-title">{{ mfgPage.p3.orderTitle }}</div>
+              <div class="ec-screen-card-sub">{{ mfgPage.p3.orderSub }}</div>
+            </div>
+
+            <div style="background:rgba(12,18,28,.9);border:1px solid rgba(52,211,153,.25);border-radius:6px;padding:10px 12px;margin-bottom:10px;font-size:10px">
+              <div style="color:#71717a;margin-bottom:4px">{{ mfgPage.p3.aiLabel }}</div>
+              <div style="color:#a1a1aa;margin-bottom:2px">{{ mfgPage.p3.enteredAddr }}</div>
+              <div style="color:#34d399;font-weight:700">{{ mfgPage.p3.fixedAddr }}</div>
+            </div>
+
+            <div class="ec-laser-scanner"><div class="ec-laser-beam"></div></div>
+
+            <div class="ec-live-stream-log">
+              {{ mfgPage.p3.log1 }}<br>
+              {{ mfgPage.p3.log2 }}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 4: Nabídka & ERP -->
+      <div class="ec-stage-panel" id="mfgPanel4" style="display:none">
+        <div class="ec-stage-info">
+          <div>
+            <div class="ec-stage-badge-row">
+              <span class="ec-stage-badge"><span>●</span> {{ mfgPage.p4.badge }}</span>
+              <span class="ec-stage-ping-badge">{{ mfgPage.p4.pingBadge }}</span>
+              <span style="font-family:'JetBrains Mono',monospace;font-size:9px;color:#a1a1aa;background:rgba(255,255,255,.06);padding:3px 8px;border-radius:4px">{{ mfgPage.p4.statusBadge }}</span>
+            </div>
+            <h3 class="ec-stage-h3">{{ mfgPage.p4.title }}</h3>
+            <p class="ec-stage-p">{{ mfgPage.p4.desc }}</p>
+            
+            <div class="ec-metrics-grid">
+              <div class="ec-metric-card">
+                <div class="ec-metric-lbl">{{ mfgPage.p4.m1Lbl }}</div>
+                <div class="ec-metric-val">{{ mfgPage.p4.m1Val }}</div>
+              </div>
+              <div class="ec-metric-card">
+                <div class="ec-metric-lbl">{{ mfgPage.p4.m2Lbl }}</div>
+                <div class="ec-metric-val">{{ mfgPage.p4.m2Val }}</div>
+              </div>
+              <div class="ec-metric-card">
+                <div class="ec-metric-lbl">{{ mfgPage.p4.m3Lbl }}</div>
+                <div class="ec-metric-val">{{ mfgPage.p4.m3Val }}</div>
+              </div>
+            </div>
+
+            <div class="ec-stage-tags" style="margin-bottom:24px">
+              <sc-for list="{{ mfgPage.p4.tags }}" as="tag" hint-placeholder-count="3">
+                <span class="ec-stage-tag">{{ tag }}</span>
+              </sc-for>
+            </div>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+            <a onClick="{{ goAuditMfg }}" class="cta-lift" style="display:inline-flex;align-items:center;gap:8px;padding:12px 22px;background:{{ accentColor }};color:#000;border-radius:6px;font-weight:700;font-size:13.5px;text-decoration:none;cursor:pointer">
+              {{ mfgPage.p4.cta }}
+            </a>
+            <button type="button" onClick="{{ mfgStep0 }}" style="display:inline-flex;align-items:center;gap:6px;padding:12px 18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#fafafa;border-radius:6px;font-weight:600;font-size:13px;cursor:pointer">
+              {{ mfgPage.p4.restart }}
+            </button>
+          </div>
+        </div>
+
+        <div class="ec-screen">
+          <div class="ec-screen-top">
+            <div class="ec-screen-dots"><span class="ec-screen-dot red"></span><span class="ec-screen-dot yellow"></span><span class="ec-screen-dot green"></span></div>
+            <span>{{ mfgPage.p4.screenTitle }}</span>
+            <span style="color:#34d399">{{ mfgPage.p4.screenStatus }}</span>
+          </div>
+          <div class="ec-screen-body">
+            <div class="ec-screen-card">
+              <div class="ec-screen-card-header">
+                <span>{{ mfgPage.p4.whHeader }}</span>
+                <span style="color:#34d399">{{ mfgPage.p4.whStatus }}</span>
+              </div>
+              <div class="ec-screen-card-title">{{ mfgPage.p4.orderTitle }}</div>
+              <div class="ec-screen-card-sub" style="color:#34d399">{{ mfgPage.p4.orderSub }}</div>
+            </div>
+
+            <div style="background:rgba(12,18,28,.9);border:1px solid rgba(52,211,153,.25);border-radius:6px;padding:10px 12px;margin-bottom:10px;font-size:10px">
+              <div style="color:#71717a;margin-bottom:4px">{{ mfgPage.p4.aiLabel }}</div>
+              <div style="color:#fafafa;font-weight:700">{{ mfgPage.p4.enteredAddr }}</div>
+              <div style="color:#34d399">{{ mfgPage.p4.fixedAddr }}</div>
+            </div>
+
+            <div class="ec-laser-scanner"><div class="ec-laser-beam"></div></div>
+
+            <div class="ec-live-stream-log">
+              {{ mfgPage.p4.log1 }}<br>
+              {{ mfgPage.p4.log2 }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Grand Conversion Driver Card -->
+    <div class="ec-grand-cta" style="margin-top:24px">
+      <div class="ec-grand-cta-text">
+        <h4>{{ mfgPage.bannerTitle }}</h4>
+        <p>{{ mfgPage.bannerSub }}</p>
+      </div>
+      <a onClick="{{ goAuditMfg }}" class="ec-grand-cta-btn">
+        <span>{{ mfgPage.bannerCta }}</span>
+        <span style="font-size:16px">➔</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="pg-wrap">
+  <!-- Capabilities Section -->
+  <section class="pg-section">
+    <div class="pg-section-head">
+      <div class="pg-eyebrow" style="color:{{ accentColor }}">{{ t.pgApproachEyebrow }}</div>
+      <h2>Moduly akvizičního a kalkulačního systému pro strojírenství</h2>
+      <p>Systém stavíme přímo nad vaší stávající praxí — bez nutnosti měnit zaběhnuté ERP nebo kupovat drahé univerzální CAD/CAM licence pro každého kalkulanta.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:8px">
+      <sc-for list="{{ mfgPage.caps }}" as="cap" hint-placeholder-count="6">
+        <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:20px 22px;transition:border-color .2s,background .2s" class="ec-cap-card">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+            <span style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;padding:2px 7px;border-radius:4px;background:rgba(52,211,153,.12);color:{{ accentColor }};border:1px solid rgba(52,211,153,.25)">{{ cap.code }}</span>
+            <span style="font-family:'Unbounded',sans-serif;font-size:10px;font-weight:700;letter-spacing:.08em;color:{{ accentColor }};text-transform:uppercase">{{ cap.tag }}</span>
+          </div>
+          <h3 style="font-family:'Unbounded',sans-serif;font-size:14px;font-weight:700;color:#fafafa;margin:0 0 8px;line-height:1.35">{{ cap.title }}</h3>
+          <p style="font-size:13px;color:#a1a1aa;margin:0 0 14px;line-height:1.55">{{ cap.desc }}</p>
+          <div style="display:flex;flex-wrap:wrap;gap:6px">
+            <sc-for list="{{ cap.chips }}" as="ch" hint-placeholder-count="3">
+              <span style="font-size:10px;font-weight:600;padding:3px 8px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:4px;color:#d4d4d8;font-family:'JetBrains Mono',monospace">{{ ch }}</span>
+            </sc-for>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- Pillars Section -->
+  <section class="pg-section">
+    <div class="pg-section-head">
+      <div class="pg-eyebrow" style="color:{{ accentColor }}">{{ t.pgApproachEyebrow }}</div>
+      <h2>3 pilíře rychlého nacenění zakázek</h2>
+    </div>
+    <div class="pg-pillars">
+      <sc-for list="{{ mfgPage.pillars }}" as="p" hint-placeholder-count="3">
+        <div class="pg-pillar">
+          <div class="pg-pillar-tag">{{ p.tag }}</div>
+          <h3>{{ p.title }}</h3>
+          <p>{{ p.desc }}</p>
+          <ul>
+            <sc-for list="{{ p.items }}" as="it" hint-placeholder-count="3">
+              <li>{{ it }}</li>
+            </sc-for>
+          </ul>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- Process Section -->
+  <section class="pg-section">
+    <div class="pg-section-head">
+      <div class="pg-eyebrow" style="color:{{ accentColor }}">{{ t.pgProcessEyebrow }}</div>
+      <h2>{{ t.pgProcessTitle }}</h2>
+    </div>
+    <div class="pg-process">
+      <sc-for list="{{ mfgPage.process }}" as="step" hint-placeholder-count="3">
+        <div class="pg-pstep">
+          <div><div class="ph">{{ step.phase }}</div><div class="ph" style="color:{{ accentColor }};margin-top:4px">{{ step.time }}</div></div>
+          <div><h3>{{ step.title }}</h3><p>{{ step.desc }}</p></div>
+          <div class="pill">{{ step.pill }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- Deliverables Section -->
+  <section class="pg-section">
+    <div class="pg-section-head">
+      <div class="pg-eyebrow" style="color:{{ accentColor }}">{{ t.pgDelivEyebrow }}</div>
+      <h2>{{ t.pgDelivTitle }}</h2>
+    </div>
+    <div class="pg-deliv">
+      <div class="pg-deliv-grid">
+        <sc-for list="{{ mfgPage.deliverables }}" as="d" hint-placeholder-count="4">
+          <div class="pg-deliv-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <div><b>{{ d.title }}</b><span>{{ d.desc }}</span></div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="pg-section">
+    <div class="pg-section-head">
+      <div class="pg-eyebrow" style="color:{{ accentColor }}">{{ t.pgFaqEyebrow }}</div>
+      <h2>{{ t.pgFaqTitle }}</h2>
+    </div>
+    <div>
+      <sc-for list="{{ mfgPage.faq }}" as="item" hint-placeholder-count="4">
+        <details class="pg-faq-item">
+          <summary>{{ item.q }}<span class="plus">+</span></summary>
+          <p>{{ item.a }}</p>
+        </details>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- Closing Section -->
+  <section class="pg-section">
+    <div class="pg-closing">
+      <div>
+        <h2>{{ t.pgClosingTitle }}</h2>
+        <p>{{ t.pgClosingSub }}</p>
+      </div>
+      <a onClick="{{ goAuditMfg }}" class="cta-lift" style="display:inline-flex;align-items:center;justify-content:center;padding:14px 26px;background:{{ accentColor }};color:#000;border-radius:4px;font-weight:700;font-size:13.5px;text-decoration:none;transition:transform .2s;cursor:pointer;font-family:'Geist',sans-serif">{{ t.bookCallBtn }}</a>
+    </div>
+  </section>
+
+  <!-- Related Sectors -->
   <section class="pg-section" style="padding-top:0">
     <div class="pg-section-head" style="margin-bottom:20px">
       <div class="pg-eyebrow" style="color:{{ accentColor }}">{{ t.pgRelatedEyebrow }}</div>
@@ -3562,6 +4267,7 @@ body{animation:pageFadeIn .35s ease both}
   <div style="display:flex;align-items:center;gap:22px;flex-wrap:wrap">
     <a onClick="{{ goAudit }}" style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:{{ accentColor }};text-decoration:none;cursor:pointer;border:1px solid {{ accentColor }};padding:4px 10px;border-radius:4px" style-hover="background:{{ accentColor }};color:#000">{{ t.navAudit }}</a>
     <a onClick="{{ goHome }}" style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#71717a;text-decoration:none;cursor:pointer" style-hover="color:#fafafa">{{ t.footerHome }}</a>
+    <a onClick="{{ goCaseStudies }}" style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#71717a;text-decoration:none;cursor:pointer" style-hover="color:#fafafa">{{ t.navCaseStudies }}</a>
     <a href="https://www.instagram.com/aerisq.tech/" target="_blank" rel="noopener" style="color:#71717a;text-decoration:none;display:flex" style-hover="color:{{ accentColor }}">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"></rect><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
     </a>
@@ -3656,9 +4362,13 @@ const SUPABASE_URL = 'https://kwgpwbpgpxztcndhvixe.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt3Z3B3YnBncHh6dGNuZGh2aXhlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzA1Mzg3MjksImV4cCI6MjA4NjExNDcyOX0.9zYItaDCfpeKKDFaAZ_VAL4useWNWrsez2EKMwrEm9c';
 // URL slugs for the /obory (sectors) and /nabidka (offering) subpages — keeps the internal page
 // keys (used everywhere else: state.page, CMS field names, sc-if bindings) unchanged while giving
-// nested, human-readable URLs. Add a new key here + a title/text pair in renderVals() to add a page.
-const SECTOR_SLUGS = { hospitality: 'hotelnictvi-restaurace', realestate: 'reality-development', ecommerce: 'ecommerce-logistika' };
-const OFFERING_SLUGS = { ai: 'ai-integrace', mvp: 'mvp-engineering', enterprise: 'enterprise-software', training: 'trenink-a-prednasky' };
+const SECTOR_SLUGS_CS = { hospitality: 'hotelnictvi-restaurace', realestate: 'reality-development', ecommerce: 'ecommerce-logistika', manufacturing: 'strojirenstvi-vyroba' };
+const SECTOR_SLUGS_EN = { hospitality: 'hospitality-restaurants', realestate: 'real-estate-development', ecommerce: 'ecommerce-logistics', manufacturing: 'machining-manufacturing' };
+const SECTOR_SLUGS = SECTOR_SLUGS_CS;
+
+const OFFERING_SLUGS_CS = { ai: 'ai-integrace', mvp: 'mvp-engineering', enterprise: 'enterprise-software', training: 'trenink-a-prednasky' };
+const OFFERING_SLUGS_EN = { ai: 'ai-integration', mvp: 'mvp-engineering', enterprise: 'enterprise-software', training: 'team-training' };
+const OFFERING_SLUGS = OFFERING_SLUGS_CS;
 
 const LOCKED_SECTORS = [];
 
@@ -3769,6 +4479,43 @@ const SECTOR_MODAL_CONFIGS = {
       ],
       successTitle: 'Materials for {name} are ready',
       successSub: 'Select a time for a 20-min strategy call. We will review 24/7 buyer qualification and automated listing workflows.'
+    }
+  },
+  manufacturing: {
+    cs: {
+      badge: 'ANALÝZA STROJÍRENSTVÍ & VÝROBY',
+      title: 'Získejte analýzu vytěžování poptávek pro strojírenství',
+      desc: 'Zadejte název vaší strojírenské firmy či zakázkové výroby. Připravíme pro vás konkrétní model vytěžování technických výkresů, AI předkalkulace a napojení na ERP.',
+      entityLabel: 'Název strojírenské firmy / výroby *',
+      entityPlaceholder: 'např. Kovoobrábění Precision s.r.o.',
+      platformLabel: 'Výrobní systém / ERP',
+      chips: [
+        { id: 'helios', label: 'Helios' },
+        { id: 'sap', label: 'SAP' },
+        { id: 'abra', label: 'ABRA' },
+        { id: 'k2', label: 'K2 ERP' },
+        { id: 'pohoda', label: 'Pohoda' },
+        { id: 'custom_mfg', label: 'Vlastní systém' }
+      ],
+      successTitle: 'Podklady pro {name} jsou připraveny',
+      successSub: 'Vyberte si termín 20min strategického callu. Projdeme nasazení vytěžování výkresů a automatických předkalkulací.'
+    },
+    en: {
+      badge: 'MACHINING & MANUFACTURING AUDIT',
+      title: 'Get an automated RFQ intake audit for machining & manufacturing',
+      desc: 'Enter your manufacturing company name. We will prepare an automated drawing extraction, AI estimation and ERP integration model for our call.',
+      entityLabel: 'Manufacturing company name *',
+      entityPlaceholder: 'e.g. Precision CNC Machining Ltd.',
+      platformLabel: 'ERP / Production system',
+      chips: [
+        { id: 'helios', label: 'Helios' },
+        { id: 'sap', label: 'SAP' },
+        { id: 'abra', label: 'ABRA' },
+        { id: 'k2', label: 'K2 ERP' },
+        { id: 'custom_mfg', label: 'Custom ERP' }
+      ],
+      successTitle: 'Materials for {name} are ready',
+      successSub: 'Select a time for a 20-min strategy call. We will review engineering drawing extraction and automated quote generation.'
     }
   },
   general: {
@@ -3936,25 +4683,48 @@ function ensureCalendlyScript(onReady) {
   if (onReady) s.addEventListener('load', onReady, { once: true });
 }
 
-const SECTOR_SLUGS_REV = Object.fromEntries(Object.entries(SECTOR_SLUGS).map(([k, v]) => [v, k]));
-const OFFERING_SLUGS_REV = Object.fromEntries(Object.entries(OFFERING_SLUGS).map(([k, v]) => [v, k]));
+const SECTOR_SLUGS_REV_CS = Object.fromEntries(Object.entries(SECTOR_SLUGS_CS).map(([k, v]) => [v, k]));
+const SECTOR_SLUGS_REV_EN = Object.fromEntries(Object.entries(SECTOR_SLUGS_EN).map(([k, v]) => [v, k]));
+const SECTOR_SLUGS_REV = SECTOR_SLUGS_REV_CS;
 
-function pageToPath(page, blogSlug) {
-  if (page === 'home') return '/';
+const OFFERING_SLUGS_REV_CS = Object.fromEntries(Object.entries(OFFERING_SLUGS_CS).map(([k, v]) => [v, k]));
+const OFFERING_SLUGS_REV_EN = Object.fromEntries(Object.entries(OFFERING_SLUGS_EN).map(([k, v]) => [v, k]));
+const OFFERING_SLUGS_REV = OFFERING_SLUGS_REV_CS;
+
+function pageToPath(page, blogSlug, lang) {
+  const isEn = lang === 'en';
+  if (page === 'home') return isEn ? '/en' : '/';
   if (page === 'blog' && blogSlug) return `/blog/${blogSlug}`;
-  if (page === 'obory' || page === 'nabidka') return `/${page}`;
-  if (SECTOR_SLUGS[page]) return `/obory/${SECTOR_SLUGS[page]}`;
-  if (OFFERING_SLUGS[page]) return `/nabidka/${OFFERING_SLUGS[page]}`;
+  if (page === 'obory') return isEn ? '/industries' : '/obory';
+  if (page === 'nabidka') return isEn ? '/services' : '/nabidka';
+  if (isEn) {
+    if (SECTOR_SLUGS_EN[page]) return `/industries/${SECTOR_SLUGS_EN[page]}`;
+    if (OFFERING_SLUGS_EN[page]) return `/services/${OFFERING_SLUGS_EN[page]}`;
+  } else {
+    if (SECTOR_SLUGS_CS[page]) return `/obory/${SECTOR_SLUGS_CS[page]}`;
+    if (OFFERING_SLUGS_CS[page]) return `/nabidka/${OFFERING_SLUGS_CS[page]}`;
+  }
   return `/${page}`;
 }
 
 function pathToPage(pathname) {
   const parts = pathname.split('/').filter(Boolean);
   if (parts.length === 0 || parts[0] === 'index.html' || parts[0] === 'index') return 'home';
+  if (parts[0] === 'en' && parts.length === 1) return 'home';
   if (parts[0] === 'blog' && !BLOG_ENABLED) return 'home';
-  if (parts[0] === 'obory') return parts.length === 1 ? 'obory' : (SECTOR_SLUGS_REV[parts[1]] || 'obory');
-  if (parts[0] === 'nabidka') return parts.length === 1 ? 'nabidka' : (OFFERING_SLUGS_REV[parts[1]] || 'nabidka');
+  if (parts[0] === 'obory') return parts.length === 1 ? 'obory' : (SECTOR_SLUGS_REV_CS[parts[1]] || 'obory');
+  if (parts[0] === 'industries' || parts[0] === 'sectors') return parts.length === 1 ? 'obory' : (SECTOR_SLUGS_REV_EN[parts[1]] || 'obory');
+  if (parts[0] === 'nabidka') return parts.length === 1 ? 'nabidka' : (OFFERING_SLUGS_REV_CS[parts[1]] || 'nabidka');
+  if (parts[0] === 'services' || parts[0] === 'offering') return parts.length === 1 ? 'nabidka' : (OFFERING_SLUGS_REV_EN[parts[1]] || 'nabidka');
   return parts[0];
+}
+
+function pathLang(pathname) {
+  const parts = pathname.split('/').filter(Boolean);
+  if (parts.length > 0 && (parts[0] === 'en' || parts[0] === 'industries' || parts[0] === 'sectors' || parts[0] === 'services' || parts[0] === 'offering')) {
+    return 'en';
+  }
+  return null;
 }
 
 function parseBlogSlug(pathname) {
@@ -4282,6 +5052,7 @@ const DICT = {
   en: {
     navSectors: 'Sectors', navSectorsAll: 'All sectors', navOffering: 'Offering', navOfferingAll: 'Full offering', navCaseStudies: 'Case Studies', navBlog: 'Blog', navCareers: 'Careers', navAudit: 'Initiate Audit →',
     navHowWeSolve: 'How we approach it',
+    readCaseStudyCta: 'Read Case Study →', allCaseStudiesLink: 'All case studies →', liveDemoCta: 'Live Demo ↗',
     bookCallBtn: 'Book a call →',
     footerHome: 'Home', footerPrivacy: 'Privacy Policy', footerTerms: 'Terms of Service', footerTagline: 'Your code. From day one.', footerEuBadge: 'Engineered in Prague, European Union 🇪🇺',
     heroEyebrow: 'AI ENGINEERING STUDIO · PRAGUE',
@@ -4470,6 +5241,7 @@ const DICT = {
   cs: {
     navSectors: 'Odvětví', navSectorsAll: 'Všechny obory', navOffering: 'Nabídka', navOfferingAll: 'Celá nabídka', navCaseStudies: 'Případové studie', navBlog: 'Blog', navCareers: 'Kariéra', navAudit: 'Zahájit audit →',
     navHowWeSolve: 'Jak to řešíme',
+    readCaseStudyCta: 'Přečíst případovou studii →', allCaseStudiesLink: 'Všechny případové studie →', liveDemoCta: 'Živá ukázka ↗',
     bookCallBtn: 'Rezervovat hovor →',
     footerHome: 'Domů', footerPrivacy: 'Zásady soukromí', footerTerms: 'Obchodní podmínky', footerTagline: 'Kód je váš. Od prvního dne.', footerEuBadge: 'Vyvíjeno v Praze, Evropská unie 🇪🇺',
     clientPortal: 'Klientský portál',
@@ -4554,8 +5326,8 @@ const DICT = {
     aboutSweTitle: 'ZŮSTÁVÁME MALÍ SCHVÁLNĚ', aboutSweDesc: 'Čím víc lidí je mezi vámi a tím, kdo systém staví, tím víc se cestou ztratí. Držíme se malého seniorního týmu, který zná každý projekt od začátku do konce.',
     stackSub: 'Nenutíme vás měnit zavedené ERP, CRM ani pokladní systémy. AI agenty stavíme přímo nad software, který už používáte.',
     stackErpLabel: 'FIREMNÍ SYSTÉMY & ERP NAŠICH KLIENTŮ',
-    stackAiLabel: 'AI, AUTOMATIZACE & INŽENÝRSKÁ INFRASTRUKTURA',
     thinkEyebrow: 'PŘÍPADOVÉ STUDIE', thinkTitle: 'Projekty, které už běží u klientů.', thinkSub: 'Problém, řešení a použitý stack — zveřejňujeme se svolením klienta.', illustrativeExampleLabel: 'MODELOVÝ SCÉNÁŘ', inProgressLabel: 'PRÁVĚ STAVÍME', liveLabel: 'V PROVOZU', seekingClientsLabel: 'HLEDÁME PRVNÍ KLIENTY',
+    problemLabel: 'PROBLÉM', solutionLabel: 'ŘEŠENÍ',
     auditEyebrow: '11 · PROCESNÍ & TECHNICKÝ AUDIT', auditTitle: 'Zahajte audit provozu & připravte se na technický hovor', auditScarcity: '◆ Osobní konzultace přímo se seniorními inženýry · Omezená měsíční kapacita',
     auditWhatYouGetTitle: 'Co přesně získáte na 20min technickém hovoru s inženýry',
     auditWhatYouGet1Title: '01 · Architektonický blueprint',
@@ -4664,9 +5436,6 @@ const DICT = {
 // generic fallback reply. That's deliberate: a guessed match (or an "we can't script this" bail-out
 // message) can misfire or read as hedging, and one weak-sounding answer undercuts trust in the demo
 // more than a slightly narrower set of options does.
-// Branches the main audit wizard's final free-text field by which service the visitor picked in
-// step 1 — this is now just the "anything else" catch-all after the structured qualifying
-// questions below have already done the real work of collecting concrete, filterable data.
 // Branches the main audit wizard's final free-text field by which service the visitor picked in
 // step 1 — this is now just the "anything else" catch-all after the structured qualifying
 // questions below have already done the real work of collecting concrete, filterable data.
@@ -5103,7 +5872,7 @@ const REAL_DEMO = {
       chip: 'Schedule a viewing', painTag: 'scheduling',
       guestLabel: 'inquiry · phone/web',
       guestMsg: "I'd like to come see the unit I saw listed — when's possible?",
-      termLines: ['calendar_check: agent Novák, open Tue/Thu', 'unit_status: unit still available ✓', 'confirm: slot booked, reminder set'],
+      termLines: ['calendar_check: agent #04, open Tue/Thu', 'unit_status: unit still available ✓', 'confirm: slot booked, reminder set'],
       reply: (biz) => `Happy to show it to you in person — I have Tuesday 4 PM or Thursday 10 AM open, which works better? I'll book it right away and we'll send a reminder the day before. ${biz} Team`,
       valueLabel: 'BOOKED', value: 'under 1 min',
       automation: [{ label: 'Integrations', detail: 'agent calendars + CRM + SMS/email reminders' }, { label: 'Trigger', detail: 'viewing request' }, { label: 'Action', detail: 'finds an open slot, books it, sends a reminder' }],
@@ -5205,7 +5974,7 @@ const REAL_DEMO = {
       chip: 'Naplánovat prohlídku', painTag: 'plánování',
       guestLabel: 'poptávka · telefon/web',
       guestMsg: 'Chtěla bych se přijít podívat na byt, který jsem viděla inzerovaný — kdy to jde?',
-      termLines: ['calendar_check: makléř Novák, volno út/čt', 'unit_status: jednotka stále dostupná ✓', 'confirm: termín rezervován, připomínka nastavena'],
+      termLines: ['calendar_check: makléř #04, volno út/čt', 'unit_status: jednotka stále dostupná ✓', 'confirm: termín rezervován, připomínka nastavena'],
       reply: (biz) => `Ráda vám ukážu byt osobně — mám volno v úterý v 16:00 nebo ve čtvrtek v 10:00, co vám vyhovuje víc? Termín vám hned zarezervuji a den předem pošleme připomínku. ${biz} Team`,
       valueLabel: 'REZERVOVÁNO', value: 'do 1 min',
       automation: [{ label: 'Napojení', detail: 'kalendář makléřů + CRM + SMS/e-mail připomínky' }, { label: 'Spouštěč', detail: 'žádost o prohlídku' }, { label: 'Akce', detail: 'najde volný termín, zarezervuje, pošle připomínku' }],
@@ -5309,7 +6078,7 @@ class Component extends DCLogic {
 
   state = {
     page: pathToPage(window.location.pathname),
-    lang: (new URLSearchParams(window.location.search).get('lang') === 'en') ? 'en' : 'cs',
+    lang: (new URLSearchParams(window.location.search).get('lang') === 'en' || pathLang(window.location.pathname) === 'en') ? 'en' : 'cs',
     step: 1, focus: null, budget: null,
     name: '', email: '', company: '', phone: '', website: '', problem: '',
     submitted: false, submitting: false, submitError: false, auditHp: '', qualAnswers: {},
@@ -5398,6 +6167,17 @@ class Component extends DCLogic {
         if (p) p.style.display = (i === idx) ? 'grid' : 'none';
       }
     };
+    window._setMfgStep = (idx) => {
+      window._mfgManualStep = idx;
+      const stepper = document.getElementById('mfgStepper');
+      if (stepper) {
+        stepper.querySelectorAll('.ec-step-btn').forEach((btn, i) => btn.classList.toggle('ec-active', i === idx));
+      }
+      for (let i = 0; i < 5; i++) {
+        const p = document.getElementById('mfgPanel' + i);
+        if (p) p.style.display = (i === idx) ? 'grid' : 'none';
+      }
+    };
   }
 
   // Closes both nav dropdowns on outside click. Both toggle buttons call e.stopPropagation(), so
@@ -5444,7 +6224,15 @@ class Component extends DCLogic {
       if (!track) return;
 
       const cards = track.querySelectorAll('.case-study-card');
-      const totalCards = cards.length || 4;
+      const totalCards = cards.length || 1;
+
+      if (totalCards <= 1) {
+        if (prevBtn) prevBtn.style.display = 'none';
+        if (nextBtn) nextBtn.style.display = 'none';
+      } else {
+        if (prevBtn) prevBtn.style.display = '';
+        if (nextBtn) nextBtn.style.display = '';
+      }
 
       const updateActiveState = () => {
         const scrollLeft = track.scrollLeft;
@@ -5495,6 +6283,7 @@ class Component extends DCLogic {
 
       let isPaused = false;
       const startTimer = () => {
+        if (totalCards <= 1) return;
         if (this._caseStudiesTimer) clearInterval(this._caseStudiesTimer);
         this._caseStudiesTimer = setInterval(() => {
           if (!isPaused && track.offsetParent !== null) {
@@ -5940,9 +6729,11 @@ class Component extends DCLogic {
   onPopState = () => {
     const page = pathToPage(window.location.pathname);
     const blogSlug = parseBlogSlug(window.location.pathname);
+    const pLang = pathLang(window.location.pathname);
     const params = new URLSearchParams(window.location.search);
     const anchor = params.get('anchor');
-    this.setState({ page, blogSlug, lang: params.get('lang') === 'en' ? 'en' : 'cs' });
+    const lang = pLang || (params.get('lang') === 'en' ? 'en' : 'cs');
+    this.setState({ page, blogSlug, lang });
     if (anchor) this.scrollToId(anchor);
     if (page === 'home') this.initCaseStudiesCarousel();
   };
@@ -5974,10 +6765,9 @@ class Component extends DCLogic {
 
   goTo = (page, anchor, blogSlug) => {
     const qs = new URLSearchParams();
-    if (this.state.lang === 'en') qs.set('lang', 'en');
     if (anchor) qs.set('anchor', anchor);
     
-    const path = pageToPath(page, blogSlug);
+    const path = pageToPath(page, blogSlug, this.state.lang);
 
     const qsString = qs.toString();
     const newUrl = qsString ? `${path}?${qsString}` : path;
@@ -6083,7 +6873,8 @@ class Component extends DCLogic {
     return [
       { idx: '01', key: 'hospitality', label: isCs ? 'Hotelnictví & restaurace' : 'Hotels & Restaurants', onClick: () => this.selectSector('hospitality') },
       { idx: '02', key: 'realestate', label: isCs ? 'Reality & development' : 'Real Estate & Development', onClick: () => this.selectSector('realestate') },
-      { idx: '03', key: 'ecommerce', label: isCs ? 'E-commerce & Logistika' : 'E-commerce & Logistics', onClick: () => this.selectSector('ecommerce') }
+      { idx: '03', key: 'ecommerce', label: isCs ? 'E-commerce & Logistika' : 'E-commerce & Logistics', onClick: () => this.selectSector('ecommerce') },
+      { idx: '04', key: 'manufacturing', label: isCs ? 'Strojírenství & Výroba' : 'Machining & Manufacturing', onClick: () => this.selectSector('manufacturing') }
     ].map(item => ({
       ...item,
       locked: LOCKED_SECTORS.includes(item.key),
@@ -6146,11 +6937,12 @@ class Component extends DCLogic {
   setLangCs = () => { this.setState({ lang: 'cs', budget: null }); this.syncLangUrl('cs'); };
   setLangEn = () => { this.setState({ lang: 'en', budget: null }); this.syncLangUrl('en'); };
   syncLangUrl(lang) {
-    const qs = new URLSearchParams(window.location.search);
-    if (lang === 'en') qs.set('lang', 'en'); else qs.delete('lang');
     document.documentElement.lang = lang;
+    const newPath = pageToPath(this.state.page, this.state.blogSlug, lang);
+    const qs = new URLSearchParams(window.location.search);
+    qs.delete('lang');
     const qsString = qs.toString();
-    window.history.replaceState(null, '', `${window.location.pathname}${qsString ? '?' + qsString : ''}`);
+    window.history.replaceState(null, '', `${newPath}${qsString ? '?' + qsString : ''}`);
   }
   setNewsletterEmail = (e) => this.setState({ newsletterEmail: e.target.value });
   setNewsletterHp = (e) => this.setState({ newsletterHp: e.target.value });
@@ -6608,6 +7400,11 @@ class Component extends DCLogic {
     const hospitalityText = s.lang === 'cs' ? (cms.hospTextCs || 'AI agenti napojení na PMS a pokladní systémy hotelů a restaurací — vícejazyčná komunikace s hosty, plánování směn podle obsazenosti a dodací listy rovnou do skladu.') : (cms.hospTextEn || 'AI agents connected to hotel and restaurant PMS and POS systems — multilingual guest messaging, occupancy-based shift planning, and delivery notes straight into inventory.');
     const hospPage = s.lang === 'cs' ? {
       sectorEyebrow: 'Odvětví · Hotelnictví & restaurace',
+      caseKicker: 'V PROVOZU OD 2026 · RESORT & GASTRO',
+      caseTitle: 'Autonomní provoz resortu: Recepce, hotelová pošta, F&B i pivovar',
+      caseDesc: 'AI agent na hotelovou poštu s kontrolou recepce (HITL), automatická příjemka z fotky dodacího listu a propojení napříč hotelem, restaurací a vlastním pivovarem.',
+      caseCta: 'Přečíst případovou studii →',
+      caseDemo: 'Vyzkoušet veřejné demo resortu →',
       storyEyebrow: 'JEDEN DEN V PROVOZU',
       storyTitle: 'Od ranní výměny pokojů, plánování směn a dodáků až po nočního 24/7 concierge',
       lobbyLabel: 'RECEPCE & REZORT',
@@ -6642,6 +7439,11 @@ class Component extends DCLogic {
       ]
     } : {
       sectorEyebrow: 'Sector · Hotels & Restaurants',
+      caseKicker: 'LIVE IN PRODUCTION (2026) · RESORT & HOSPITALITY',
+      caseTitle: 'Autonomous Resort Operations: Front Desk, Guest Inbox, F&B & Brewery',
+      caseDesc: 'AI guest email assistant with human-in-the-loop reception approval, mobile delivery note OCR into inventory, and unified management across hotel, dining, and craft brewery.',
+      caseCta: 'Read Case Study ➔',
+      caseDemo: 'Try Interactive Resort Demo ➔',
       storyEyebrow: 'ONE DAY IN OPERATIONS',
       storyTitle: 'From morning housekeeping and automated shift rosters to 24/7 AI guest concierge',
       lobbyLabel: 'FRONT DESK & RESORT',
@@ -6721,7 +7523,12 @@ class Component extends DCLogic {
         { q: 'Jak dlouho trvá, než uvidíme první výsledek?', a: 'Audit 2–6 týdnů podle rozsahu, první funkční pilot na reálném provozu podobně. Neděláme roční implementace — pokud pilot v prvních týdnech nefunguje, řekneme vám to na rovinu.' },
         { q: 'Co se stane s citlivými smlouvami a osobními údaji zájemců?', a: 'Zůstávají ve vaší infrastruktuře nebo v izolovaném cloudovém prostředí, které si vybíráte — nepoužíváme je k trénování žádných veřejných modelů.' },
         { q: 'Co se děje po předání budovy?', a: 'Nekončíme předáním klíčů. Sledujeme, kdy komu běží zákonná záruční lhůta na společné části domu, a sbíráme nahlášené závady od vlastníků nebo SVJ na jedno místo — nemusíte to řešit ručně přes e-maily a nástěnku ve vchodu.' }
-      ]
+      ],
+      caseKicker: 'PODROBNÁ PŘÍPADOVÁ STUDIE V PROVOZU',
+      caseTitle: 'Jeden systém pro developera: Akvizice, stavby a nájmy',
+      caseDesc: 'V ostrém provozu od 10/2026. Jak systém počítá marži u každé nabídky, hlídá náklady staveb a obsluhuje nájemníky.',
+      caseCta: 'Přečíst případovou studii →',
+      caseDemo: 'Živá ukázka'
     } : {
       sectorEyebrow: 'SECTOR · REAL ESTATE & DEVELOPMENT',
       storyEyebrow: 'FULL PROJECT LIFECYCLE',
@@ -6766,11 +7573,22 @@ class Component extends DCLogic {
         { q: 'How long until we see a first result?', a: "Audit takes 2–6 weeks depending on scope, a working pilot similarly. We don't run year-long implementations — if a pilot isn't working in the first weeks, we'll tell you directly." },
         { q: 'What happens to sensitive contracts and buyer personal data?', a: 'It stays inside your own infrastructure or an isolated cloud environment you choose — we never use it to train any public model.' },
         { q: 'What happens after the building is handed over?', a: "We don't stop at the handover. We track each unit's statutory warranty deadline on shared building elements and collect owner or HOA defect reports in one place — instead of email threads and a notice board in the lobby." }
-      ]
+      ],
+      caseKicker: 'IN-DEPTH PRODUCTION CASE STUDY',
+      caseTitle: 'One Operating System for Developers: Acquisitions, Construction & Leasing',
+      caseDesc: 'Live in production since Oct 2026. How the system calculates margin on every listing, tracks construction costs and handles tenants.',
+      caseCta: 'Read Case Study →',
+      caseDemo: 'Live Demo'
     };
     const ecommerceTitle = s.lang === 'cs' ? (cms.ecomTitleCs || 'E-commerce & Logistika') : (cms.ecomTitleEn || 'E-commerce & Logistics');
     const ecommerceText = s.lang === 'cs' ? (cms.ecomTextCs || 'AI agenti pro 24/7 zákaznickou podporu, automatické párování vratek a naskladnění i správa produktového feedu pro Shoptet, Shopify a ERP.') : (cms.ecomTextEn || 'AI agents for 24/7 customer support, automated returns processing, and intelligent product catalog feed engine across Shopify, Shoptet, and ERP.');
     const ecomPage = s.lang === 'cs' ? {
+      sectorEyebrow: 'ODVĚTVÍ · E-COMMERCE & LOGISTIKA',
+      caseKicker: 'PŘÍPADOVÁ STUDIE V PROVOZU OD 10/2026',
+      caseTitle: 'Systém pro e-shop: Katalogová AI pipeline, linka sklad ↔ dodavatel ↔ rozvážka a vlastní fakturace',
+      caseDesc: 'Příprava na Black Friday a Vánoce: automatické naskladnění závozů na rampě, zero-touch tisk štítků rozvážky DPD/Zásilkovna, AI tvorba fotek i textů, 0 Kč měsíčně za fakturační SaaS a bleskové vyhodnocení hovorů pro volače do 4 s.',
+      caseCta: 'Přečíst případovou studii e-shopu →',
+      caseDemo: 'Živá ukázka (Demo)',
       heroEyebrow: 'ŽIVÝ PIPELINE · E-COMMERCE & LOGISTICKÁ AUTOMATIZACE',
       heroTitle: 'Od nákupu na webu po automatický ping do ERP, balírny a 24/7 AI vratky',
       heroSub: 'Zmapujeme, jak dnes objednávka protéká celým vaším ekosystémem, a nasadíme AI přímo do toho — žádné ruční přepisování adres, žádné zpožděné faktury, nula manuálních chyb. Začínáme jedním tokem a další přidáváme podle výsledků.',
@@ -6798,7 +7616,7 @@ class Component extends DCLogic {
         whHeader: 'INCOMING WEBHOOK #8429',
         whStatus: '150ms · 200 OK',
         orderTitle: 'Objednávka #AQ-8429 (2 490 CZK)',
-        orderSub: 'Zákazník: Petr Novák · Shoptet Premium',
+        orderSub: 'Zákazník #8429 · Shoptet Premium',
         aiLabel: 'AI KONTROLA A VALIDACE ADRESY',
         enteredAddr: 'Zadáno: "Václavské nám. 832/19, Pha 1"',
         fixedAddr: '✓ AI Opraveno: "Václavské náměstí 832/19, 110 00 Praha 1"',
@@ -6810,11 +7628,11 @@ class Component extends DCLogic {
         pingBadge: 'ERP PUSH COMPLETED',
         statusBadge: '✓ 0 RUČNÍCH PŘEPISŮ',
         title: 'Automatická rezervace zásob a vystavení faktury',
-        desc: 'Signál bleskově propadne do podnikového ERP (Helios, Pohoda, SAP, Money). AI agent odepíše skladové položky, spáruje platbu přes Stripe/Comgate, vystaví fakturu do Fakturoidu a odešle WhatsApp potvrzení zákazníkovi.',
+        desc: 'Signál bleskově propadne do podnikového ERP (Helios, Pohoda, SAP, Money). AI agent odepíše skladové položky, spáruje platbu přes Stripe/Comgate, okamžitě vystaví fakturu a odešle WhatsApp potvrzení zákazníkovi bez poplatků za externí SaaS.',
         m1Lbl: 'Čas vystavení faktury', m1Val: '< 1 sec',
         m2Lbl: 'Odpis ze skladu', m2Val: '100 % Real-time',
         m3Lbl: 'Synchronizace ERP', m3Val: 'Helios / Pohoda',
-        tags: ['Helios / Pohoda / SAP Sync', 'Fakturoid / iDoklad API', 'WhatsApp Business API'],
+        tags: ['Helios / Pohoda / SAP Sync', 'Vlastní fakturace bez SaaS', 'WhatsApp Business API'],
         cta: 'Automatizovat naše ERP ➔',
         next: 'Další krok: Balírna →',
         screenTitle: 'ERP & INVOICE PIPELINE ENGINE',
@@ -6822,7 +7640,7 @@ class Component extends DCLogic {
         whHeader: 'HELIOS / POHODA ERP BRIDGE',
         whStatus: 'MUTATION APPLIED',
         orderTitle: 'Zásoby: 48 ks ➔ 47 ks (Rezervováno)',
-        orderSub: 'Párování platby: Stripe #ch_94819 → Fakturoid #VF-2026-08429',
+        orderSub: 'Párování platby: Stripe #ch_94819 → Faktura #VF-2026-08429',
         aiLabel: 'INTEGROVANÉ DOKLADY A NOTIFIKACE',
         docText: 'Faktura vystavena a odeslána do účetnictví',
         waText: 'WhatsApp zpráva: „Platba přijata, balíme vaši objednávku #8429."',
@@ -6854,26 +7672,26 @@ class Component extends DCLogic {
       },
       p3: {
         badge: 'FÁZE 04 · 15:45:10',
-        pingBadge: 'LIVE GPS RADAR',
-        statusBadge: '✓ PROAKTIVNÍ TRACKING',
-        title: 'Předání svozu a live GPS tracking pro klienta',
-        desc: 'Svozový kurýr naloží balík. Systém propingne stav "Předáno dopravci" a AI agent odesílá zákazníkovi interaktivní sledovací odkaz s předpovědí doručení na hodinu přesně. Při zpoždění dopravce zákazníka proaktivně informuje.',
+        pingBadge: 'API SVOZ & TRACKING',
+        statusBadge: '✓ PROAKTIVNÍ NOTIFIKACE',
+        title: 'Předání svozu a automatické trasování zásilky',
+        desc: 'Svozový kurýr naloží balík. Systém zaznamená stav "Předáno dopravci" a odešle zákazníkovi SMS/WhatsApp s trasovacím číslem a přímým odkazem na sledování dopravce. Při hlášeném zpoždění dopravce systém zákazníka proaktivně informuje.',
         m1Lbl: 'Odeslání trackingu', m1Val: '< 30 sec',
         m2Lbl: 'Dotazy "Kde je balík"', m2Val: '-65 % zátěže',
-        m3Lbl: 'Přesnost předpovědi', m3Val: '± 1 hodina',
-        tags: ['DPD / Packeta / GLS Telemetrie', 'WhatsApp Live Link', 'Proaktivní notifikace zpoždění'],
+        m3Lbl: 'Přesnost stavů', m3Val: 'Real-time API',
+        tags: ['DPD / Zásilkovna / GLS Webhooky', 'Automatický trasovací odkaz', 'Statusové milníky doručení'],
         cta: 'Zlepšit zákaznickou péči ➔',
         next: 'Další krok: 24/7 AI & Vratky →',
-        screenTitle: 'DISPATCH & CARRIER TELEMETRY · DPD EXPRESS',
+        screenTitle: 'DISPATCH & CARRIER STATUS · DPD EXPRESS',
         screenStatus: '● IN TRANSIT',
         whHeader: 'EXPEDICE SVOZU · MANIFEST #9482',
-        whStatus: 'GPS: 50.0875° N, 14.4213° E',
+        whStatus: 'DPD STATUS: V PŘEPRAVĚ',
         orderTitle: 'Kurýr: DPD Praha Hub ➔ Depo Říčany',
         orderSub: 'Předpokládané doručení: Zítra 10:00 – 12:00',
         aiLabel: 'WHATSAPP & SMS NOTIFIKACE PRO KLIENTA',
-        waMessage: '„Dobrý den Petře, váš balíček #8429 z e-shopu byl právě předán kurýrovi. Sledovat na mapě: aerisq.link/tr-8429"',
+        waMessage: '„Dobrý den Petře, váš balíček #8429 byl předán kurýrovi DPD. Sledovat zásilku: dpd.cz/track/CZ948201948“',
         log1: '[15:45:10] CARRIER_PICKUP: Balík 1/1 převzat řidičem.',
-        log2: '[15:45:10] WHATSAPP_DELIVERED: Zákazník otevřel live mapu (15:46).'
+        log2: '[15:45:10] TRACKING_SENT: Zákazníkovi odeslán trasovací odkaz (SMS/WhatsApp).'
       },
       p4: {
         badge: 'FÁZE 05 · 20:00+ NOČNÍ PROVOZ',
@@ -6892,7 +7710,7 @@ class Component extends DCLogic {
         whHeader: 'NOČNÍ ZÁKAZNICKÝ CHAT · 02:14:52',
         whStatus: 'AI Odezva: 1.2s',
         orderTitle: 'Zákazník: „Můžu ještě změnit adresu doručení?"',
-        orderSub: 'AI Agent: „Ano, adresu jsem v objednávce #8429 upravil na Nováková 14 a potvrdil dopravci DPD."',
+        orderSub: 'AI Agent: „Ano, adresu jsem v objednávce #8429 upravil na Průmyslová 14 a potvrdil dopravci DPD."',
         aiLabel: 'OCR ZPRACOVÁNÍ VRATKOVÉHO FORMULÁŘE',
         returnTitle: 'Vratka #1092 spárována s fakturou VF-2026-08429',
         returnSuccess: '✓ Dobropis DB-8429 vystaven & 2 490 CZK vráceno na kartu',
@@ -6924,16 +7742,16 @@ class Component extends DCLogic {
       },
       storyStages: [
         { num: '01 · 08:30 · NÁKUP NA WEBU', title: 'Blesková validace a oprava košíku vteřinu po nákupu', desc: 'Zákazník klikne na "Koupit" v Shoptetu nebo Shopify. AI agent za 150 ms zvaliduje adresu, PSČ a telefonní číslo vůči registru dopravců. Pokud zákazník udělá překlep v adrese, AI ji okamžitě opraví a ověří bez zásahu lidského operátora.', tags: ['PING: Shoptet / Shopify', 'Validace PSČ & Registrů', 'Zero-touch úprava'] },
-        { num: '02 · 08:31 · PING DO ERP & ÚČETNICTVÍ', title: 'Automatická rezervace zásob a vystavení faktury', desc: 'Signál bleskově propadne do podnikového ERP (Helios, Pohoda, SAP, Money). AI agent odepíše skladové položky, spáruje platbu přes Stripe/Comgate, vystaví fakturu do Fakturoidu a odešle WhatsApp potvrzení zákazníkovi.', tags: ['PING: ERP & Pohoda', 'Auto-faktura Fakturoid', 'Real-time sync zásob'] },
+        { num: '02 · 08:31 · PING DO ERP & ÚČETNICTVÍ', title: 'Automatická rezervace zásob a vystavení faktury', desc: 'Signál bleskově propadne do podnikového ERP (Helios, Pohoda, SAP, Money). AI agent odepíše skladové položky, spáruje platbu přes Stripe/Comgate, vystaví daňový doklad přímo v systému bez SaaS poplatků a odešle WhatsApp potvrzení zákazníkovi.', tags: ['PING: ERP & Pohoda', 'Vlastní auto-fakturace', 'Real-time sync zásob'] },
         { num: '03 · 11:30 · PING DO BALÍRNY & SKLADU', title: 'Chytrý wave picking, tisk štítku a balicí linka', desc: 'Příkaz dorazí na PDA terminál skladníka a do balírny. AI seskupí objednávky do optimální pochůzkové trasy (wave picking), automaticky vytiskne štítek dopravce (Zásilkovna, DPD, GLS) a na váze potvrdí zkompletovaný balík.', tags: ['PING: Balírna & PDA', 'Auto-tisk štítků', 'Optimalizace tras'] },
-        { num: '04 · 15:45 · PING DOPRAVCI & EXPEDICE', title: 'Předání svozu a live GPS tracking pro klienta', desc: 'Svozový kurýr naloží balík. Systém propingne stav "Předáno dopravci" a AI agent odesílá zákazníkovi interaktivní sledovací odkaz s předpovědí doručení na hodinu přesně. Při zpoždění dopravce zákazníka proaktivně informuje.', tags: ['PING: Svoz DPD / Zásilkovna', 'Proaktivní GPS tracking', 'Predikce doručení'] },
+        { num: '04 · 15:45 · PING DOPRAVCI & EXPEDICE', title: 'Předání svozu a automatické trasování zásilky', desc: 'Svozový kurýr naloží balík. Systém zaznamená stav "Předáno dopravci" a odešle zákazníkovi trasovací odkaz s milníky doručení. Podpora v CRM vidí reálný stav balíku bez ručního dohledávání.', tags: ['Svoz DPD / Zásilkovna', 'Automatický tracking', 'Stavy doručení'] },
         { num: '05 · 20:00+ · 24/7 AI SMĚNA & VRATKY', title: 'Noční autonomní podpora a OCR vytěžení vratek', desc: 'Večer a v noci AI agent autonomně odpovídá na 70 %+ zákaznických dotazů. Příchozí vratkové balíky skenuje přes OCR, spáruje vratku s bankovním účtem v ERP a automaticky vystaví dobropis s vrácením peněz.', tags: ['PING: 24/7 AI Agent', 'OCR čtení vratkových listů', 'Okamžitý dobropis'] }
       ],
       storyCaptions: [
         { label: 'Koupě & Validace', text: 'AI bleskově ověřuje PSČ a adresu ihned po nákupu na webu.', chipLabel: '08:30 · E-SHOP', chipText: 'Objednávka #8429 validována za 150 ms.' },
-        { label: 'ERP & Účetnictví', text: 'Automatická rezervace v ERP a vystavení dokladu.', chipLabel: '08:31 · ERP CORE', chipText: 'Zásoby odepsány, faktura odeslána do Fakturoidu.' },
+        { label: 'ERP & Účetnictví', text: 'Automatická rezervace v ERP a vystavení dokladu.', chipLabel: '08:31 · ERP CORE', chipText: 'Zásoby odepsány, faktura vystavena v systému.' },
         { label: 'Balírna & Picking', text: 'Wave picking a bleskový tisk přepravních štítků.', chipLabel: '11:30 · BALÍRNA', chipText: '14 SKU sloučeno, štítek DPD vytištěn na lince.' },
-        { label: 'Expedice & Svoz', text: 'Předání kurýrovi a odeslání živého trackingu.', chipLabel: '15:45 · EXPEDICE', chipText: 'Balík předán svozu. WhatsApp tracking odeslán.' },
+        { label: 'Expedice & Svoz', text: 'Předání kurýrovi a odeslání odkazu na sledování.', chipLabel: '15:45 · EXPEDICE', chipText: 'Balík předán svozu. Trasovací odkaz odeslán.' },
         { label: 'Noční AI & Vratky', text: '24/7 autonomní zákaznická podpora a OCR dobropisy.', chipLabel: '20:00+ · NOČNÍ OPS', chipText: 'Vratka #1092 spárována, dobropis automaticky proplacen.' }
       ],
       strip: [
@@ -6947,9 +7765,9 @@ class Component extends DCLogic {
       tailoredText: 'Každý projekt začíná placenou discovery fází a detailním auditem procesů (100 % se odečítá z ceny při podpisu projektu). Teprve pak navrhneme, co dává smysl nasadit — a v jakém pořadí. Žádné předdefinované balíčky, žádný vendor lock-in.',
       caps: [
         { code: '01', tag: 'Checkout & Objednávky', title: 'Validace a automatizace objednávkového toku', desc: 'Webhookové napojení na Shoptet / Shopify / WooCommerce, korekce adres vůči registru, blokování podvodných plateb a real-time notifikace zákazníkům.', chips: ['Shoptet', 'Shopify', 'WooCommerce', 'Magento'] },
-        { code: '02', tag: 'ERP & Účetnictví', title: 'Automatický ping do ERP a vystavení dokladu', desc: 'Bleskový odpis zásoby, párování plateb a vystavení faktury bez ručního přepisování. Napojení na Helios, Pohoda, SAP, Money S4/S5, K2.', chips: ['Helios', 'Pohoda', 'SAP', 'Money', 'K2', 'Fakturoid'] },
+        { code: '02', tag: 'ERP & Účetnictví', title: 'Automatický ping do ERP a vystavení dokladu', desc: 'Bleskový odpis zásoby, párování plateb a vystavení faktury bez ručního přepisování. Napojení na Helios, Pohoda, SAP, Money S4/S5, K2.', chips: ['Helios', 'Pohoda', 'SAP', 'Money', 'K2', 'Vlastní fakturace'] },
         { code: '03', tag: 'Sklad & Balírna', title: 'Wave picking, PDA terminály a tisk štítků', desc: 'AI optimalizace pochůzkových tras, automatický tisk ZPL štítků dopravce a ověření váhy na balicí lince — zero-touch od příkazu po sken.', chips: ['Zebra ZPL', 'PDA Android', 'DPD', 'Zásilkovna', 'GLS'] },
-        { code: '04', tag: 'Expedice & Tracking', title: 'Svozový manifest a live GPS notifikace', desc: 'Proaktivní WhatsApp / SMS tracking s předpovědí doručení na hodinu přesně. Při zpoždění systém zákazníka informuje automaticky.', chips: ['DPD API', 'Packeta', 'GLS', 'WhatsApp API', 'SMS'] },
+        { code: '04', tag: 'Expedice & Tracking', title: 'Svozový manifest a tracking přes API dopravců', desc: 'Automatické předání svozu, generování trasovacích odkazů pro zákazníky a synchronizace stavů doručení přímo do objednávky v e-shopu.', chips: ['DPD API', 'Packeta', 'GLS', 'WhatsApp API', 'SMS'] },
         { code: '05', tag: 'Vratky & Reklamace', title: 'OCR výtěžení vratkového listu a dobropis', desc: 'Automatické skenování, spárování s fakturou v ERP, vystavení dobropisu a vrácení peněz — bez manuálního přepisování, do minut.', chips: ['OCR engine', 'ERP dobropis', 'Stripe refund', 'Comgate'] },
         { code: '06', tag: '24/7 AI podpora', title: 'Omnichannel AI agent pro zákaznický servis', desc: 'RAG agent napojený na stav zásilek, objednávek a FAQ. Vyřeší 70 %+ dotazů bez operátora přes e-mail, chat, WhatsApp nebo hlasový bot.', chips: ['E-mail', 'Live chat', 'WhatsApp', 'Hlasový bot'] },
         { code: '07', tag: 'Katalog & Feed', title: 'Automatická správa produktového katalogu', desc: 'Import dodavatelských XML/PDF feedů, AI generování SEO popisků a parametrů, překlady do 10+ jazyků a automatická kategorizace.', chips: ['XML feed', 'PDF import', 'SEO copy', '10+ jazyků'] },
@@ -6978,6 +7796,12 @@ class Component extends DCLogic {
         { q: 'Jak je to s ochranou osobních údajů zákazníků (GDPR)?', a: 'Veškerá data zákazníků zpracováváme v souladu s GDPR. Žádná osobní data ani adresy nejsou využívány k trénování veřejných modelů.' }
       ]
     } : {
+      sectorEyebrow: 'SECTOR · E-COMMERCE & LOGISTICS',
+      caseKicker: 'PRODUCTION CASE STUDY (10/2026)',
+      caseTitle: 'Operating System for E-Commerce: Catalog AI Pipeline, Warehouse ↔ Supplier ↔ Courier Bridge & Zero SaaS Fees',
+      caseDesc: 'Peak season preparation for Black Friday & Q4: automated ramp intake of supplier deliveries, zero-touch courier label generation (DPD/Zásilkovna), AI copy and lifestyle imagery, zero SaaS fees, and instant voice call debriefs.',
+      caseCta: 'Read E-Commerce Case Study →',
+      caseDemo: 'Interactive Demo',
       heroEyebrow: 'LIVE PIPELINE · E-COMMERCE & LOGISTICS AUTOMATION',
       heroTitle: 'From online checkout to automated ERP ping, warehouse packing, and 24/7 AI returns',
       heroSub: "We map how an order actually flows through your ecosystem today, then deploy AI directly into it — zero address re-typing, zero delayed invoices, zero manual errors. We start with one flow and add the next based on results.",
@@ -7061,26 +7885,26 @@ class Component extends DCLogic {
       },
       p3: {
         badge: 'PHASE 04 · 15:45:10',
-        pingBadge: 'LIVE GPS RADAR',
-        statusBadge: '✓ PROACTIVE TRACKING',
-        title: 'Carrier handover and interactive GPS tracking',
-        desc: 'Carrier collects the parcel. Dispatch event triggers an interactive WhatsApp/SMS live tracking notification with hourly delivery ETA and proactive delay alerts.',
+        pingBadge: 'API DISPATCH & TRACKING',
+        statusBadge: '✓ CARRIER TRACKING API',
+        title: 'Carrier handover and automated parcel tracking',
+        desc: 'Carrier collects the parcel. Dispatch event triggers an automated WhatsApp/SMS tracking notification with carrier tracking link and delivery milestone alerts.',
         m1Lbl: 'Tracking Dispatch', m1Val: '< 30 sec',
         m2Lbl: '"Where is my parcel" calls', m2Val: '-65% volume',
-        m3Lbl: 'ETA Accuracy', m3Val: '± 1 hour',
-        tags: ['DPD / DHL / FedEx Telemetry', 'WhatsApp Live Link', 'Proactive Delay Alerts'],
+        m3Lbl: 'ETA Accuracy', m3Val: 'Carrier Milestones',
+        tags: ['DPD / DHL / FedEx Tracking API', 'Automated Tracking Link', 'Delivery Milestones'],
         cta: 'Upgrade customer support ➔',
         next: 'Next step: 24/7 AI & Returns →',
-        screenTitle: 'DISPATCH & CARRIER TELEMETRY · DPD EXPRESS',
+        screenTitle: 'DISPATCH & CARRIER STATUS · DPD EXPRESS',
         screenStatus: '● IN TRANSIT',
         whHeader: 'DISPATCH PICKUP · MANIFEST #9482',
-        whStatus: 'GPS: 50.0875° N, 14.4213° E',
+        whStatus: 'DPD STATUS: IN TRANSIT',
         orderTitle: 'Courier: DPD Central Hub ➔ Local Depot',
         orderSub: 'Estimated Delivery: Tomorrow 10:00 AM – 12:00 PM',
         aiLabel: 'WHATSAPP & SMS BUYER NOTIFICATION',
-        waMessage: '"Hello Peter, your order #8429 was just picked up by the driver. Track on live map: aerisq.link/tr-8429"',
+        waMessage: '"Hello Peter, your order #8429 was handed to the courier. Track delivery: dpd.cz/track/CZ948201948"',
         log1: '[15:45:10] CARRIER_PICKUP: Parcel 1/1 collected by driver.',
-        log2: '[15:45:10] WHATSAPP_DELIVERED: Buyer opened live map (15:46).'
+        log2: '[15:45:10] WHATSAPP_DELIVERED: Tracking link delivered to customer.'
       },
       p4: {
         badge: 'PHASE 05 · 20:00+ OVERNIGHT OPS',
@@ -7133,14 +7957,14 @@ class Component extends DCLogic {
         { num: '01 · 08:30 · WEB CHECKOUT', title: 'Instant checkout validation within milliseconds', desc: 'A customer clicks "Buy" in Shopify or WooCommerce. In 150ms, AI validates address, postal code, and phone against carrier databases, fixing typos automatically before invoicing.', tags: ['PING: Shopify / Store', 'Address & ZIP Verification', 'Zero-touch cleanup'] },
         { num: '02 · 08:31 · PING TO ERP & INVOICING', title: 'Real-time inventory deduction and automated invoice', desc: 'The event hits your ERP (SAP, Helios, NetSuite). AI reserves inventory, matches Stripe/gateway payment, issues the invoice, and shoots an instant WhatsApp order receipt to the buyer.', tags: ['PING: ERP Core', 'Auto-invoicing & Ledger', 'Multi-channel sync'] },
         { num: '03 · 11:30 · PING TO WAREHOUSE & PACKING', title: 'Intelligent wave picking, label printing and packaging', desc: 'Order reaches warehouse handhelds and packing station. AI clusters items into optimal walking paths, auto-prints carrier shipping labels (Packeta, DHL, DPD), and verifies package weight.', tags: ['PING: Packing Station', 'Instant Label Printing', 'Wave Pick Optimization'] },
-        { num: '04 · 15:45 · PING TO CARRIER & DISPATCH', title: 'Carrier handover and interactive GPS tracking', desc: 'Carrier collects the parcel. Dispatch event triggers an interactive WhatsApp/SMS live tracking notification with hourly delivery ETA and proactive delay alerts.', tags: ['PING: Carrier Pickup', 'Proactive Live Tracking', 'ETA Prediction'] },
+        { num: '04 · 15:45 · PING TO CARRIER & DISPATCH', title: 'Carrier handover and automated parcel tracking', desc: 'Carrier collects the parcel. Dispatch event triggers an automated WhatsApp/SMS tracking notification with carrier tracking link and delivery milestones.', tags: ['PING: Carrier Pickup', 'Automated Tracking API', 'Milestone Alerts'] },
         { num: '05 · 20:00+ · 24/7 AI OPS & RETURNS', title: 'Overnight customer support and OCR return refunds', desc: 'Overnight AI autonomously resolves 70%+ of customer inquiries. Return packages are scanned via OCR, paired with original transactions, and credit notes are issued instantly.', tags: ['PING: 24/7 AI Agent', 'OCR Return Intake', 'Instant Credit Notes'] }
       ],
       storyCaptions: [
         { label: 'Checkout & Validation', text: 'AI validates address and postal code 150ms post-purchase.', chipLabel: '08:30 · STORE', chipText: 'Order #8429 verified in 150ms.' },
         { label: 'ERP & Invoicing', text: 'Automated stock deduction and instant invoice push.', chipLabel: '08:31 · ERP CORE', chipText: 'Stock deducted, invoice synced with accounting.' },
         { label: 'Warehouse & Packing', text: 'Clustered wave picking and robotic label printing.', chipLabel: '11:30 · PACKING', chipText: '14 SKUs clustered, DHL label printed on conveyor.' },
-        { label: 'Dispatch & Transit', text: 'Parcel handed to driver with live WhatsApp GPS link.', chipLabel: '15:45 · DISPATCH', chipText: 'Handed to courier. Live tracking dispatched.' },
+        { label: 'Dispatch & Transit', text: 'Parcel handed to driver with automated carrier tracking link.', chipLabel: '15:45 · DISPATCH', chipText: 'Handed to courier. Tracking link dispatched.' },
         { label: 'Night Shift & Returns', text: '24/7 autonomous support and zero-touch OCR refunds.', chipLabel: '20:00+ · 24/7 OPS', chipText: 'Return #1092 processed, refund issued automatically.' }
       ],
       strip: [
@@ -7156,7 +7980,7 @@ class Component extends DCLogic {
         { code: '01', tag: 'Checkout & Orders', title: 'Checkout validation & order flow automation', desc: 'Webhook integration with Shopify / Shoptet / WooCommerce, address verification against carrier registries, fraud block, and real-time buyer notifications.', chips: ['Shopify', 'Shoptet', 'WooCommerce', 'Magento'] },
         { code: '02', tag: 'ERP & Invoicing', title: 'Automatic ERP ping and invoice issuance', desc: 'Instant inventory deduction, payment matching, and invoice generation without any manual data entry. Supports SAP, NetSuite, Helios, Pohoda, Money, K2.', chips: ['SAP', 'NetSuite', 'Helios', 'Pohoda', 'Money', 'Xero'] },
         { code: '03', tag: 'Warehouse & Packing', title: 'Wave picking, PDA terminals and label printing', desc: 'AI-optimized walking routes, automatic ZPL carrier label printing, and packing line weight verification — zero-touch from pick command to scan.', chips: ['Zebra ZPL', 'PDA Android', 'DPD', 'Packeta', 'GLS'] },
-        { code: '04', tag: 'Dispatch & Tracking', title: 'Carrier manifest and live GPS notifications', desc: 'Proactive WhatsApp / SMS tracking with hourly delivery prediction. Delay events trigger automatic customer alerts without any human intervention.', chips: ['DPD API', 'Packeta', 'GLS', 'WhatsApp API', 'SMS'] },
+        { code: '04', tag: 'Dispatch & Tracking', title: 'Carrier manifest and automated tracking updates', desc: 'Proactive WhatsApp / SMS notifications with carrier tracking link and milestone updates directly from carrier APIs.', chips: ['DPD API', 'Packeta', 'GLS', 'WhatsApp API', 'SMS'] },
         { code: '05', tag: 'Returns & RMA', title: 'OCR return slip intake and automated credit notes', desc: 'Auto-scanning, invoice matching in ERP, credit note issuance, and instant refund — no manual entry, resolved in minutes.', chips: ['OCR engine', 'ERP credit note', 'Stripe refund', 'Comgate'] },
         { code: '06', tag: '24/7 AI Support', title: 'Omnichannel AI customer service agent', desc: 'RAG agent connected to parcel status, orders and FAQ. Resolves 70%+ of inquiries without a human across email, chat, WhatsApp, or voice.', chips: ['Email', 'Live chat', 'WhatsApp', 'Voice bot'] },
         { code: '07', tag: 'Catalog & Feed', title: 'Automated product catalog management', desc: 'Supplier XML/PDF feed ingestion, AI-generated SEO copy and parameters, 10+ language translation, and automated taxonomy classification.', chips: ['XML feed', 'PDF import', 'SEO copy', '10+ languages'] },
@@ -7183,6 +8007,387 @@ class Component extends DCLogic {
         { q: 'What if a customer sends an angry or complex message?', a: 'The AI agent features real-time sentiment analysis and guardrails. Any escalation-worthy issue is immediately transferred to your human team with full context.' },
         { q: 'Can the system handle holiday and seasonal peaks?', a: 'Yes. The cloud architecture auto-scales to high traffic surges effortlessly without needing to hire temporary customer service staff.' },
         { q: 'How do you handle customer data privacy (GDPR)?', a: 'All data is processed strictly in compliance with GDPR. No customer personally identifiable data is ever used to train public language models.' }
+      ]
+    };
+
+    const manufacturingTitle = s.lang === 'cs' ? (cms.mfgTitleCs || 'Strojírenství & Zakázková výroba') : (cms.mfgTitleEn || 'Machining & Custom Manufacturing');
+    const manufacturingText = s.lang === 'cs' ? (cms.mfgTextCs || 'Akviziční poptávkový kanál pro strojírenství: vytěžování technických výkresů, AI předkalkulace normohodin z historie zakázek a schvalovací panel pro technologa.') : (cms.mfgTextEn || 'Automated RFQ intake for machine shops: technical drawing extraction, historical job-based AI estimation, and a technologist approval panel.');
+
+    const mfgPage = s.lang === 'cs' ? {
+      sectorEyebrow: 'ODVĚTVÍ · STROJÍRENSTVÍ & ZAKÁZKOVÁ VÝROBA',
+      heroEyebrow: 'AKVIZIČNÍ POPTÁVKOVÝ KANÁL · STROJÍRENSKÁ AUTOMATIZACE',
+      heroTitle: 'Od nahraného výkresu v PDF po schválenou kalkulaci a nabídku do 15 minut',
+      heroSub: 'Zákazník nahraje poptávku s technickými výkresy. AI systém analyzuje materiál, rozměry a potřebné operace, navrhne předkalkulaci na základě historie realizovaných projektů a předloží ji technologovi ke schválení. Žádné 4 dny čekání na nacenění.',
+      caseKicker: 'PŘÍPADOVÁ STUDIE V PILOTNÍM PROVOZU (10/2026)',
+      caseTitle: 'Akviziční poptávkový kanál: Vytěžování výkresů, AI předkalkulace a nabídky do 15 minut',
+      caseDesc: 'Reálný systém pro zakázkovou strojírenskou firmu: automatické čtení výkresů, návrh normohodin na soustruhu a CNC frézce, schvalovací panel pro technologa a odeslání nabídky zákazníkovi bez prostojů. Aktuálně rozšiřujeme o kapacitní plánování CNC strojů.',
+      caseCta: 'Přečíst případovou studii strojírenství →',
+      caseDemo: 'Živá ukázka (Demo)',
+      strip: [
+        { k: 'Čtení technického výkresu', pre: 'Rozpoznání materiálu, rozměrů a tolerancí → ', bold: 'analýza do 30 vteřin' },
+        { k: 'AI předkalkulace normohodin', pre: 'Párování s historií podobných zakázek v ERP → ', bold: 'návrh času a materiálu' },
+        { k: 'Lidský dozor & expedice nabídky', pre: 'Kontrola technologem jedním klikem → ', bold: 'značková nabídka do 15 minut' }
+      ],
+      steps: [
+        { time: 'KROK 01', title: 'Příjem & Výkres' },
+        { time: 'KROK 02', title: 'AI Extrakce' },
+        { time: 'KROK 03', title: 'Předkalkulace' },
+        { time: 'KROK 04', title: 'Lidský dozor' },
+        { time: 'KROK 05', title: 'Nabídka & ERP' }
+      ],
+      p0: {
+        badge: 'KROK 01 · PŘÍJEM POPTÁVKY',
+        pingBadge: 'PDF / DXF / STEP UPLOAD',
+        statusBadge: '✓ VŠECHNY FORMÁTY',
+        title: 'Jednotný akviziční portál pro příjem poptávek',
+        desc: 'Zákazník nahraje technické výkresy (PDF, DWG, DXF, 3D STEP) přes webový portál nebo je zašle e-mailem. Systém automaticky vytvoří poptávkový záznam a připraví soubory k okamžité analýze.',
+        m1Lbl: 'Doba zpracování přílohy', m1Val: '< 2 sec',
+        m2Lbl: 'Podporované formáty', m2Val: 'PDF, DXF, STEP, ZIP',
+        m3Lbl: 'Ztracené poptávky', m3Val: '0 v e-mailech',
+        tags: ['Poptávkový portál', 'E-mail intake', 'Automatická evidence'],
+        cta: 'Domluvit audit strojírenství ➔',
+        next: 'Další krok: AI Extrakce →',
+        screenTitle: 'RFQ INTAKE PIPELINE · PORTAL & MAIL',
+        screenStatus: '● ACTIVE',
+        whHeader: 'NOVÁ POPTÁVKA #RFQ-2026-0418',
+        whStatus: 'PŘIJATO',
+        orderTitle: 'Poptávka: Hřídel převodovky + Příruba (50 ks / položka)',
+        orderSub: 'Poptávající: Zákazník #842 · Přílohy: 2× PDF výkres, 1× STEP',
+        aiLabel: 'DETEKCE PŘÍLOH A GEOMETRIE',
+        enteredAddr: 'Soubory: Hridel_vykres_revB.pdf (4.2 MB), Priruba_3D.step',
+        fixedAddr: '✓ Výkresy validovány, připraveno pro OCR a extrakci rozměrů',
+        log1: '[10:14:02] RFQ_RECEIVED: Přílohy uloženy a zařazeny do fronty.',
+        log2: '[10:14:03] PING DISPATCHED ➔ AI Vision & CAD parser.'
+      },
+      p1: {
+        badge: 'KROK 02 · ANALÝZA VÝKRESU',
+        pingBadge: 'VISION & OCR PARSER',
+        statusBadge: '✓ ČSN EN ISO PARSER',
+        title: 'AI extrakce geometrie, jakosti oceli a tolerancí',
+        desc: 'Vizuální AI model přečte rohovou tabulku (rozpiska/kusovník), identifikuje požadovaný materiál (např. 42CrMo4, 11 523, dural EN AW-6082, nerez 1.4301), rozměry polotovaru a geometrické tolerance (ISO 2768-m, drsnosti Ra 1.6).',
+        m1Lbl: 'Rychlost vytěžení výkresu', m1Val: '28 sec',
+        m2Lbl: 'Extrakce jakosti materiálu', m2Val: '> 95 % spolehlivost',
+        m3Lbl: 'Detekce tolerancí', m3Val: 'H7, Ra, úhly',
+        tags: ['OCR rozpisky výkresu', 'Detekce jakosti oceli', 'Geometrické tolerance'],
+        cta: 'Zefektivnit naše technology ➔',
+        next: 'Další krok: Předkalkulace →',
+        screenTitle: 'ENGINEERING DRAWING VISION PARSER',
+        screenStatus: '● EXTRACTED',
+        whHeader: 'AI VÝKRESOVÝ ANALYZÁTOR · ČSN EN ISO',
+        whStatus: 'GEOMETRIE DETEKOVÁNA',
+        orderTitle: 'Materiál: 42CrMo4+QT · Tyč kruhová ⌀ 65 mm × 320 mm',
+        orderSub: 'Tolerance: ⌀ 45 h6, drsnost Ra 0.8 pod ložiska, drážka pro pero',
+        aiLabel: 'EXTRAHOVANÉ VÝROBNÍ OPERACE',
+        enteredAddr: 'Operace: Dělení materiálu ➔ CNC soustružení ➔ Broušení ➔ Zušlechtění',
+        fixedAddr: '✓ Polotovar ověřen dle skladového ceníku hutního materiálu',
+        log1: '[10:14:31] DRAWING_PARSED: Rohové razítko a kótování přečteno.',
+        log2: '[10:14:31] PING DISPATCHED ➔ Databáze historických kalkulací.'
+      },
+      p2: {
+        badge: 'KROK 03 · AI PŘEDKALKULACE',
+        pingBadge: 'HISTORICAL JOB MATCHING',
+        statusBadge: '✓ ODHAD DLE REÁLNÝCH DAT',
+        title: 'Párování s historií a návrh normohodin',
+        desc: 'Systém prohledá databázi dříve realizovaných zakázek firmy, najde tvarově a technologicky nejbližší dílce a navrhne předkalkulaci: čas seřízení stroje, řezný čas soustružení/frézování, spotřebu materiálu a kooperace.',
+        m1Lbl: 'Shoda s historickými díly', m1Val: '94 % podobnost',
+        m2Lbl: 'Předběžný řezný čas', m2Val: '18.5 min / ks',
+        m3Lbl: 'Materiálový náklad', m3Val: 'Přímý prolink',
+        tags: ['Vektorová podobnost dílů', 'Historie řezných časů', 'Normohodiny strojů'],
+        cta: 'Vyzkoušet na našich datech ➔',
+        next: 'Další krok: Lidský dozor →',
+        screenTitle: 'HISTORICAL ESTIMATION & COSTING ENGINE',
+        screenStatus: '● MATCH FOUND',
+        whHeader: 'ERP HISTORICKÁ SHODA · ZAKÁZKA #Z-2025-1102',
+        whStatus: 'PODOBNOST 94%',
+        orderTitle: 'Referenční díl: Hřídel náhonu (realizováno 11/2025, 60 ks)',
+        orderSub: 'Skutečný výrobní čas: 19.2 min na CNC soustruhu Okuma LB3000',
+        aiLabel: 'NÁVRH PŘEDKALKULACE (50 KS)',
+        enteredAddr: 'Návrh AI: Polotovar 320 Kč/ks · CNC soustruh 18.5 min (370 Kč) · Broušení 110 Kč',
+        fixedAddr: '✓ Základní výrobní cena: 800 Kč / ks · Doporučená marže: 28 % (1 110 Kč)',
+        log1: '[10:14:45] ESTIMATE_COMPILED: Předkalkulace sestavena z reálné historie.',
+        log2: '[10:14:45] PING DISPATCHED ➔ Schvalovací panel technologa.'
+      },
+      p3: {
+        badge: 'KROK 04 · LIDSKÝ DOZOR (HITL)',
+        pingBadge: 'TECHNOLOG REVIEW CARD',
+        statusBadge: '✓ 1-KLIKOVÁ AUTORIZACE',
+        title: 'Schvalovací panel technologa a kalkulanta',
+        desc: 'Technolog nebo kalkulant otevře přehlednou kartu v počítači. Vidí výkres, extrahované parametry i navržené časy. Jedním klikem potvrdí, případně upraví marži či technologii, a schválí vygenerování nabídky.',
+        m1Lbl: 'Čas kontroly technologem', m1Val: '1–2 minuty',
+        m2Lbl: 'Lidská kontrola', m2Val: '100 % zakázek',
+        m3Lbl: 'Korekce chyb', m3Val: 'Okamžitá editace',
+        tags: ['Human-in-the-loop', 'Rychlá úprava marže', 'Schválení na 1 klik'],
+        cta: 'Nasypat poptávky do systému ➔',
+        next: 'Další krok: Nabídka & ERP →',
+        screenTitle: 'TECHNOLOG APPROVAL DASHBOARD · HITL',
+        screenStatus: '● PENDING APPROVAL',
+        whHeader: 'KARTA SCHVÁLENÍ TECHNOLOGA · RFQ-0418',
+        whStatus: 'ČEKÁ NA POTVRZENÍ',
+        orderTitle: 'Dílec: Hřídel převodovky 42CrMo4 · 50 ks · CNC Okuma',
+        orderSub: 'Kalkulant: Technolog #02 · Kontrola norem a materiálu',
+        aiLabel: 'TECHNICKÁ KONTROLA TOLERANCE',
+        enteredAddr: 'Poznámka technologa: „Přidat 5 min na finální broušení průměru 45 h6."',
+        fixedAddr: '✓ Upraveno technologem: Nabídková cena 1 180 Kč / ks bez DPH · Schváleno [ ✓ ]',
+        log1: '[10:16:10] TECHNOLOG_APPROVED: Technolog autorizoval kalkulaci.',
+        log2: '[10:16:11] PING DISPATCHED ➔ Generátor PDF nabídky a ERP zápis.'
+      },
+      p4: {
+        badge: 'KROK 05 · NABÍDKA & ERP ZÁPIS',
+        pingBadge: '15 MIN TURNAROUND',
+        statusBadge: '✓ EXPEDOVÁNO ZÁKAZNÍKOVI',
+        title: 'Okamžitá PDF nabídka a příprava kapacity v ERP',
+        desc: 'Zákazník obdrží do 15 minut od odeslání poptávky profesionální cenovou nabídku s položkovým rozpočtem, termínem a platností. Zakázka se propíše do ERP (Helios, ABRA, K2, Pohoda) a připraví do fronty výroby. Aktuálně pracujeme na automatickém plánování vytížení strojů a směn.',
+        m1Lbl: 'Rychlost odeslání nabídky', m1Val: '< 15 minut',
+        m2Lbl: 'Konverzní poměr nabídek', m2Val: 'Až 2.4× vyšší',
+        m3Lbl: 'Plánování kapacit', m3Val: 'Ve vývoji (Q4)',
+        tags: ['Značková PDF nabídka', 'Helios / ABRA / Pohoda zápis', 'Kapacitní plánování'],
+        cta: 'Zavést akviziční kanál k nám ➔',
+        restart: '↺ Znovu od začátku',
+        screenTitle: 'DISPATCHED QUOTE & ERP LOG · COMPLETED',
+        screenStatus: '● SENT TO CLIENT',
+        whHeader: 'NABÍDKA #NAB-2026-0891 · PDF ODESLÁNO',
+        whStatus: '15 MIN OD POPTÁVKY',
+        orderTitle: 'Cenová nabídka: 59 000 CZK bez DPH (50 ks à 1 180 CZK)',
+        orderSub: 'Termín dodání: 14 pracovních dní od objednání · Platnost: 30 dní',
+        aiLabel: 'ERP LOG A ROZŠÍŘENÍ PLÁNOVÁNÍ',
+        enteredAddr: 'Zápis ERP: Vytvořena poptávka v Helios/ABRA · Rezervace polotovaru',
+        fixedAddr: '✓ Nabídka doručena zákazníkovi e-mailem v PDF se značkovou hlavičkou',
+        log1: '[10:18:22] PDF_GENERATED: Nabídka odeslána zákazníkovi #842.',
+        log2: '[10:18:22] ERP_REGISTERED: Zapsáno do Helios iNuvio / ABRA Gen.'
+      },
+      bannerTitle: 'Chcete stejný akviziční kanál pro vaši strojírenskou firmu?',
+      bannerSub: 'Během 20 minut zmapujeme váš poptávkový proces a ukážeme konkrétní zkrácení doby nacenění.',
+      bannerCta: 'Domluvit analýzu strojírenství',
+      storyStages: [
+        { num: '01 · PŘÍJEM POPTÁVKY', title: 'Jednotný akviziční portál pro příjem výkresů', desc: 'Zákazník nahraje výkresy v PDF, DXF, DWG nebo STEP přes web nebo pošle e-mailem. Systém založí poptávku a připraví data k analýze.', tags: ['PDF/DXF/STEP upload', 'Poptávkový portál', '0 ztracených poptávek'] },
+        { num: '02 · AI EXTRAKCE VÝKRESU', title: 'AI extrakce geometrie, jakosti oceli a tolerancí', desc: 'AI Vision přečte razítko výkresu, materiál (11 523, 42CrMo4, nerez, dural), polotovar, drsnosti a tolerance bez ručního přepisování.', tags: ['OCR rohového razítka', 'Jakosti materiálu', 'ISO tolerance'] },
+        { num: '03 · AI PŘEDKALKULACE', title: 'Párování s historií a návrh normohodin', desc: 'Vyhledání tvarově podobných dílců v historii zakázek, odhad řezných časů na soustruhu a frézce, kalkulace materiálu a doporučená marže.', tags: ['Vektorová podobnost dílů', 'Historie řezných časů', 'Předkalkulace cen'] },
+        { num: '04 · LIDSKÝ DOZOR (HITL)', title: 'Schvalovací panel technologa a kalkulanta', desc: 'Technolog zkontroluje navržené časy a materiál na přehledné kartě. Jedním klikem upraví marži nebo přidá operaci a schválí nabídku.', tags: ['Human-in-the-loop', '1-klikové schválení', 'Korekce marže'] },
+        { num: '05 · NABÍDKA & ERP', title: 'Okamžitá PDF nabídka a příprava kapacity v ERP', desc: 'Zákazník má značkovou PDF nabídku do 15 minut. Zakázka je zaevidována v Helios/ABRA/Pohoda. Ve vývoji: automatické plánování vytížení strojů.', tags: ['PDF nabídka do 15 min', 'Helios / ABRA zápis', 'Kapacitní plánování'] }
+      ],
+      caps: [
+        { code: '01', tag: 'Příjem výkresů & CAD', title: 'Extrakce technických výkresů z PDF a CAD', desc: 'Automatické zpracování PDF, DWG, DXF i 3D STEP souborů. Extrakce kót, tolerancí, rohových razítek a kusovníků.', chips: ['PDF výkresy', 'AutoCAD DXF', '3D STEP', 'DWG'] },
+        { code: '02', tag: 'Hutní materiál & Sklad', title: 'Párování s materiálovou databází a ceníky', desc: 'Rozpoznání jakosti materiálu (oceli 11 523, 42CrMo4, dural, nerez 1.4301), výpočet hmotnosti polotovaru a kontrola skladu hutního materiálu.', chips: ['Oceli & slitiny', 'Běžné profily', 'Skladová dostupnost', 'Dodavatelé'] },
+        { code: '03', tag: 'Normohodiny & Časy', title: 'AI kalkulační model normohodin a operací', desc: 'Návrh řezných časů pro CNC soustružení, 3/5osé frézování, řezání na pile, svařování, tepelné zpracování a povrchové úpravy.', chips: ['CNC soustružení', '5osé frézování', 'Dělení materiálu', 'Povrchovky'] },
+        { code: '04', tag: 'Lidský dozor (HITL)', title: 'Schvalovací panel pro technologa / kalkulanta', desc: 'Přehledné webové rozhraní pro technologa na počítači. Rychlá kontrola norem, korekce marže a schválení nabídky jedním klikem.', chips: ['Web aplikace', 'Okamžitá editace', '100% lidská kontrola'] },
+        { code: '05', tag: 'Nabídky & Zákazník', title: 'Generátor značkových PDF nabídek', desc: 'Okamžité vystavení přehledné položkové cenové nabídky s výkresovým náhledem, platebními podmínkami a termínem dodání.', chips: ['Značkové PDF', 'Položkový rozpočet', 'Platnost nabídky', 'E-mail odeslání'] },
+        { code: '06', tag: 'Integrace ERP', title: 'Zápis do podnikového systému', desc: 'Automatické založení poptávky, položek a zákazníka v podnikovém ERP bez ručního přepisování dat.', chips: ['Helios iNuvio/Orange', 'ABRA Gen', 'K2 ERP', 'Pohoda', 'SAP'] },
+        { code: '07', tag: 'Ve vývoji: Kapacity', title: 'Kapacitní plánování CNC strojů a směn', desc: 'Aktuálně vyvíjený modul: dynamické plánování vytížení strojního parku podle potvrzených zakázek, dostupnosti materiálu a směn mistrů.', chips: ['Ve vývoji (Q4)', 'Vytížení CNC', 'Plánování směn', 'Expediční milníky'] },
+        { code: '08', tag: 'Historie & Reálná data', title: 'Analýza realizovaných zakázek', desc: 'Zpětná vazba ze skutečně odvedené práce mistrů: porovnání předkalkulovaných normohodin se skutečnými časy z výroby pro neustálé zpřesňování.', chips: ['Skutečné vs plánované', 'Učení z historie', 'Přesnější kalkulace'] }
+      ],
+      pillars: [
+        { tag: 'Akvizice & Poptávky', title: 'Konec 4denního čekání zákazníka na cenovou nabídku', desc: 'Většina zakázek v kovoobrábění vyhraje ten, kdo pošle kvalitní a přesnou nabídku jako první. Náš systém zkracuje dobu přípravy nabídky z dnů na 15 minut.', items: ['Příjem poptávky s výkresy z webu i e-mailu', 'Automatické vytěžení geometrie a materiálu', 'Okamžitá příprava podkladů pro technologa'] },
+        { tag: 'AI Předkalkulace', title: 'Výpočet normohodin z reálné historie vaší dílny', desc: 'Ne teoretické tabulky z učebnic. Systém porovnává poptávaný díl s reálně vyrobenými kusy ve vaší firmě a navrhuje řezné časy i spotřebu polotovarů.', items: ['Párování tvarové podobnosti dílců', 'Zohlednění specifických CNC strojů ve vaší dílně', 'Automatická kalkulace materiálu a kooperací'] },
+        { tag: 'Technolog v centru', title: 'Lidský dozor u každé odeslané nabídky', desc: 'Systém nenahrazuje zkušeného technologa, ale zbavuje ho nudného manuálního počítání. Technolog má vždy konečné slovo a nabídku před odesláním autorizuje.', items: ['Přehledná schvalovací karta pro technologa', 'Rychlá úprava marží nebo výrobního postupu', 'Zápis potvrzené zakázky přímo do podnikového ERP'] }
+      ],
+      process: [
+        { phase: 'FÁZE 01', time: '1–2 týdny', title: 'Discovery & Analýza poptávkového toku', desc: 'Zmapujeme, jak k vám dnes chodí poptávky, jaké výkresy zpracováváte a jak technolog počítá ceny. Vybereme typické portfolio dílců pro první kalibraci.', pill: 'Bez závazku' },
+        { phase: 'FÁZE 02', time: '2–3 týdny', title: 'Pilotní akviziční kanál & extrakce', desc: 'Nasazení čtení výkresů a schvalovací karty pro technologa nad historií vašich zakázek a ceníkem hutního materiálu. Měříme zrychlení nabídkového procesu na ostrých poptávkách.', pill: 'Funkční pilot' },
+        { phase: 'FÁZE 03', time: 'Dle rozsahu', title: 'Plná ERP integrace & Kapacity', desc: 'Propojení s vaším ERP (Helios, ABRA, K2, Pohoda) a postupné nasazení kapacitního plánování strojního parku a směn.', pill: 'Plná podpora' }
+      ],
+      deliverables: [
+        { title: 'Výkresový parser pro PDF, DXF i STEP', desc: 'Schopnost číst rohovou tabulku, jakosti oceli a tolerance bez lidské práce.' },
+        { title: 'AI kalkulační model z historie zakázek', desc: 'Předkalkulace normohodin a spotřeby materiálu kalibrovaná na váš strojní park.' },
+        { title: 'Schvalovací karta pro technologa (HITL)', desc: 'Webové rozhraní pro 1-klikové schválení nebo rychlou úpravu norem a marží.' },
+        { title: 'Značkový generátor PDF nabídek', desc: 'Automaticky sestavená nabídka odesílaná zákazníkovi do 15 minut od poptávky.' },
+        { title: 'ERP můstek (Helios / ABRA / Pohoda / SAP)', desc: 'Obousměrný zápis zakázek a položek do podnikového systému.' },
+        { title: 'Kód a data ve vašem vlastnictví', desc: 'Vše běží ve vaší infrastruktuře bez uzamčení u externího dodavatele.' }
+      ],
+      faq: [
+        { q: 'Dokáže AI spolehlivě přečíst i skenovaný nebo starší výkres?', a: 'Ano. Naše technologie kombinuje moderní OCR s multimodálními vizuálními modely vytrénovanými na technické výkresy ČSN a ISO. Přesto u každé nabídky platí princip Human-in-the-Loop: technolog na kartě vždy vidí originální výkres vedle extrahovaných údajů a může cokoliv jedním klikem upravit.' },
+        { q: 'Jak systém ví, jaké máme stroje a výrobní možnosti?', a: 'Při úvodním nastavení do systému zadáme váš konkrétní strojní park (CNC soustruhy, 3osé a 5osé frézky, pily, svářečky) a propojíme ho s historií zakázek z vašeho ERP. Systém navrhuje operace přímo pro vaše technologie.' },
+        { q: 'Kolik lidí z naší firmy musíme na nasazení a provoz vyčlenit?', a: 'Při pilotním nasazení stačí 1 zkušený technolog nebo kalkulant na 2–3 hodiny týdně pro zpětnou vazbu a kalibraci výpočtů. Z vaší strany není potřeba žádný interní IT vývojář. V běžném provozu technolog stráví nad kontrolou a schválením jedné nabídky 1–2 minuty (místo původních 45–60 minut ručního počítání), což středně velké dílně ušetří 20 až 30 hodin kvalifikované práce týdně.' },
+        { q: 'Jak velký strojní park a jaké materiály systém podporuje?', a: 'Systém je škálovatelný pro dílny od 3 do 50+ strojů. Nativně podporuje 2osé i víceosé CNC soustruhy s poháněnými nástroji a protivřetenem (Okuma, DMG Mori, Haas, Mazak, Doosan), 3osá až 5osá vertikální i horizontální frézovací centra (Hermle, DMU), pásové pily (Bomar, Pegas) i svářečská pracoviště (MIG/MAG, TIG). Z materiálů systém kalkuluje běžné konstrukční oceli (11 523), zušlechtěné a cementační oceli (42CrMo4, 16MnCr5), nerezové oceli (1.4301, 1.4404), slitiny hliníku a dural (EN AW-6082), bronz, mosaz i technické plasty (POM-C, PTFE).' },
+        { q: 'Nenabídne systém zákazníkovi nereálnou nebo ztrátovou cenu?', a: 'Ne. Žádná nabídka neodchází zákazníkovi automaticky bez lidského schválení. Technolog nebo kalkulant má k dispozici schvalovací panel, kde vidí rozpad nákladů na materiál, řezný čas i navrženou marži, a konečné odeslání musí potvrdit.' },
+        { q: 'Jak je to s kapacitním plánováním strojů?', a: 'Tento modul je aktuálně v aktivním vývoji. Navazuje na akviziční kanál: jakmile zákazník nabídku potvrdí a vznikne zakázka, systém připraví optimální rozvrh na konkrétní CNC stroje podle dostupnosti nástrojů, materiálu a směn mistrů.' }
+      ]
+    } : {
+      sectorEyebrow: 'INDUSTRY · MACHINING & CUSTOM MANUFACTURING',
+      heroEyebrow: 'AUTOMATED RFQ INTAKE · MANUFACTURING AUTOMATION',
+      heroTitle: 'From uploaded PDF engineering drawing to approved quote in 15 minutes',
+      heroSub: 'Clients submit technical drawings via a branded portal. AI analyzes material grade, stock dimensions, and required machining operations, generates an accurate cost estimate based on historical jobs, and presents it to your technologist for one-click approval.',
+      caseKicker: 'PRODUCTION PILOT CASE STUDY (10/2026)',
+      caseTitle: 'Automated RFQ Intake: Engineering Drawing Extraction, AI Estimation & Quotes in 15 Minutes',
+      caseDesc: 'A live production pipeline for a custom CNC machining shop: automated technical drawing parsing, machine cycle time estimation, technologist approval dashboard, and instant PDF quote dispatch. Capacity planning currently in development.',
+      caseCta: 'Read machining case study →',
+      caseDemo: 'Live Demo',
+      strip: [
+        { k: 'Technical Drawing Intake', pre: 'Recognition of material, dimensions, and tolerances → ', bold: 'extracted in 30 seconds' },
+        { k: 'AI Cycle Time Estimation', pre: 'Matched against historical jobs in ERP → ', bold: 'machine hours & stock sizing' },
+        { k: 'Human-in-the-Loop Approval', pre: 'One-click verification by engineer → ', bold: 'branded quote in 15 minutes' }
+      ],
+      steps: [
+        { time: 'STEP 01', title: 'Intake & Drawing' },
+        { time: 'STEP 02', title: 'AI Extraction' },
+        { time: 'STEP 03', title: 'Cost Estimation' },
+        { time: 'STEP 04', title: 'Engineer Approval' },
+        { time: 'STEP 05', title: 'Quote & ERP' }
+      ],
+      p0: {
+        badge: 'STEP 01 · INCOMING RFQ',
+        pingBadge: 'PDF / DXF / STEP UPLOAD',
+        statusBadge: '✓ ALL FORMATS',
+        title: 'Unified engineering portal for drawing intake',
+        desc: 'Clients upload technical drawings (PDF, DWG, DXF, 3D STEP) via web or email. The system registers the inquiry and queues files for immediate parsing.',
+        m1Lbl: 'Intake Latency', m1Val: '< 2 sec',
+        m2Lbl: 'Supported Formats', m2Val: 'PDF, DXF, STEP, ZIP',
+        m3Lbl: 'Lost Inquiries', m3Val: '0 lost in inbox',
+        tags: ['Client Intake Portal', 'Email Extraction', 'Automated Registry'],
+        cta: 'Schedule manufacturing audit ➔',
+        next: 'Next step: AI Extraction →',
+        screenTitle: 'RFQ INTAKE PIPELINE · PORTAL & MAIL',
+        screenStatus: '● ACTIVE',
+        whHeader: 'INCOMING INQUIRY #RFQ-2026-0418',
+        whStatus: 'RECEIVED',
+        orderTitle: 'Inquiry: Transmission Shaft + Flange (50 pcs / SKU)',
+        orderSub: 'Client: Customer #842 · Attachments: 2× PDF drawings, 1× STEP',
+        aiLabel: 'ATTACHMENT & GEOMETRY DETECTION',
+        enteredAddr: 'Files: Shaft_drawing_revB.pdf (4.2 MB), Flange_3D.step',
+        fixedAddr: '✓ Drawings validated, ready for OCR & dimension extraction',
+        log1: '[10:14:02] RFQ_RECEIVED: Files stored and queued for parsing.',
+        log2: '[10:14:03] PING DISPATCHED ➔ AI Vision & CAD parser.'
+      },
+      p1: {
+        badge: 'STEP 02 · DRAWING PARSING',
+        pingBadge: 'VISION & OCR PARSER',
+        statusBadge: '✓ ISO & CAD PARSER',
+        title: 'AI extraction of geometry, steel grades, and tolerances',
+        desc: 'Visual AI models parse title blocks, identify steel grades (e.g. 42CrMo4, mild steel, aluminum 6082, stainless 304), stock bar dimensions, and geometric tolerances (ISO 2768-m, Ra 1.6).',
+        m1Lbl: 'Drawing Parsing Speed', m1Val: '28 sec',
+        m2Lbl: 'Material Extraction', m2Val: '> 95% reliability',
+        m3Lbl: 'Tolerance Detection', m3Val: 'H7, Ra, angles',
+        tags: ['Title block OCR', 'Material grade detection', 'Geometric tolerances'],
+        cta: 'Accelerate quoting ➔',
+        next: 'Next step: Estimation →',
+        screenTitle: 'ENGINEERING DRAWING VISION PARSER',
+        screenStatus: '● EXTRACTED',
+        whHeader: 'AI DRAWING ANALYZER · ISO STANDARDS',
+        whStatus: 'GEOMETRY DETECTED',
+        orderTitle: 'Material: 42CrMo4+QT · Round bar ⌀ 65 mm × 320 mm',
+        orderSub: 'Tolerances: ⌀ 45 h6, surface roughness Ra 0.8 for bearings',
+        aiLabel: 'EXTRACTED OPERATIONS',
+        enteredAddr: 'Operations: Saw cutting ➔ CNC turning ➔ Grinding ➔ Heat treatment',
+        fixedAddr: '✓ Raw stock verified against supplier pricing catalogue',
+        log1: '[10:14:31] DRAWING_PARSED: Title block and dimensions extracted.',
+        log2: '[10:14:31] PING DISPATCHED ➔ Historical estimation database.'
+      },
+      p2: {
+        badge: 'STEP 03 · AI COST ESTIMATION',
+        pingBadge: 'HISTORICAL JOB MATCHING',
+        statusBadge: '✓ HISTORICAL BENCHMARKS',
+        title: 'Historical job matching and cycle time estimation',
+        desc: 'The system matches the part against completed historical jobs, finding geometry analogues and calculating cutting times, tooling wear, raw material costs, and subcontractor steps.',
+        m1Lbl: 'Historical Similarity', m1Val: '94% match',
+        m2Lbl: 'Estimated Cycle Time', m2Val: '18.5 min / unit',
+        m3Lbl: 'Material Costing', m3Val: 'Live stock feed',
+        tags: ['Vector similarity', 'Historical cutting times', 'Machine hour rates'],
+        cta: 'Test on our data ➔',
+        next: 'Next step: Human Approval →',
+        screenTitle: 'HISTORICAL ESTIMATION & COSTING ENGINE',
+        screenStatus: '● MATCH FOUND',
+        whHeader: 'ERP HISTORICAL MATCH · ORDER #Z-2025-1102',
+        whStatus: 'SIMILARITY 94%',
+        orderTitle: 'Reference part: Drive Shaft (manufactured 11/2025, 60 pcs)',
+        orderSub: 'Actual production time: 19.2 min on Okuma LB3000 lathe',
+        aiLabel: 'AI COST ESTIMATE (50 PCS)',
+        enteredAddr: 'AI Proposal: Raw bar $14/pc · CNC lathe 18.5 min ($16) · Grinding $5',
+        fixedAddr: '✓ Base cost: $35 / pc · Recommended margin: 28% ($48.60 / pc)',
+        log1: '[10:14:45] ESTIMATE_COMPILED: Estimate drafted from real production history.',
+        log2: '[10:14:45] PING DISPATCHED ➔ Technologist review dashboard.'
+      },
+      p3: {
+        badge: 'STEP 04 · HUMAN-IN-THE-LOOP (HITL)',
+        pingBadge: 'TECHNOLOG REVIEW CARD',
+        statusBadge: '✓ 1-CLICK AUTHORIZATION',
+        title: 'Technologist & estimation engineer review panel',
+        desc: 'The engineer reviews a clean summary card on desktop. With full visibility of the original blueprint, detected tolerances, and machine cycle times, they can adjust margins and approve with a single click.',
+        m1Lbl: 'Engineer Review Time', m1Val: '1–2 minutes',
+        m2Lbl: 'Human Verification', m2Val: '100% of quotes',
+        m3Lbl: 'Error Prevention', m3Val: 'Immediate override',
+        tags: ['Human-in-the-loop', 'Rapid margin adjustment', '1-click approval'],
+        cta: 'Automate RFQ processing ➔',
+        next: 'Next step: Quote & ERP →',
+        screenTitle: 'TECHNOLOG APPROVAL DASHBOARD · HITL',
+        screenStatus: '● PENDING APPROVAL',
+        whHeader: 'APPROVAL CARD · RFQ-0418',
+        whStatus: 'PENDING CONFIRMATION',
+        orderTitle: 'Part: Gear Shaft 42CrMo4 · 50 pcs · CNC Lathe',
+        orderSub: 'Engineer: Technologist #02 · Reviewing tolerances & tooling',
+        aiLabel: 'ENGINEERING TOLERANCE REVIEW',
+        enteredAddr: 'Engineer note: "Add 5 min for precision grinding on ⌀ 45 h6."',
+        fixedAddr: '✓ Adjusted by technologist: Quote price $51.50 / pc excl. VAT · Approved [ ✓ ]',
+        log1: '[10:16:10] TECHNOLOG_APPROVED: Technologist authorized the estimate.',
+        log2: '[10:16:11] PING DISPATCHED ➔ PDF quote generator & ERP sync.'
+      },
+      p4: {
+        badge: 'STEP 05 · QUOTE & ERP LOG',
+        pingBadge: '15 MIN TURNAROUND',
+        statusBadge: '✓ SENT TO CLIENT',
+        title: 'Instant PDF quote generation & ERP queue synchronization',
+        desc: 'Within 15 minutes of RFQ submission, the client receives a branded PDF quote with drawing thumbnails, itemized terms, and delivery timeline. The order is pre-registered in your ERP (Helios, SAP, ABRA, K2). Automated machine capacity scheduling is currently in active development.',
+        m1Lbl: 'Quote Turnaround Time', m1Val: '< 15 minutes',
+        m2Lbl: 'Quote Win Rate', m2Val: 'Up to 2.4× higher',
+        m3Lbl: 'Capacity Scheduling', m3Val: 'In progress (Q4)',
+        tags: ['Branded PDF quote', 'ERP integration', 'Capacity planning'],
+        cta: 'Deploy RFQ intake engine ➔',
+        restart: '↺ Start from beginning',
+        screenTitle: 'DISPATCHED QUOTE & ERP LOG · COMPLETED',
+        screenStatus: '● SENT TO CLIENT',
+        whHeader: 'QUOTE #Q-2026-0891 · PDF DISPATCHED',
+        whStatus: '15 MIN TURNAROUND',
+        orderTitle: 'Quotation: $2,575 excl. VAT (50 pcs @ $51.50)',
+        orderSub: 'Lead Time: 14 business days from order · Validity: 30 days',
+        aiLabel: 'ERP LOG & SCHEDULING ROADMAP',
+        enteredAddr: 'ERP Status: Order recorded in ERP · Stock reserved',
+        fixedAddr: '✓ Branded PDF quote delivered to client via email',
+        log1: '[10:18:22] PDF_GENERATED: Quote emailed to Customer #842.',
+        log2: '[10:18:22] ERP_REGISTERED: Order synced to ERP system.'
+      },
+      bannerTitle: 'Want the same RFQ intake engine for your machine shop?',
+      bannerSub: 'In 20 minutes we\'ll analyze your quoting bottleneck and show concrete turnaround time reduction.',
+      bannerCta: 'Schedule manufacturing audit',
+      storyStages: [
+        { num: '01 · INCOMING RFQ', title: 'Unified engineering portal for drawing intake', desc: 'Clients upload PDF, DXF, DWG, or STEP drawings. The system registers the RFQ and queues files for automated parsing.', tags: ['PDF/DXF/STEP upload', 'Client intake portal', '0 lost inquiries'] },
+        { num: '02 · DRAWING PARSING', title: 'AI extraction of geometry, steel grades, and tolerances', desc: 'AI Vision reads title blocks, material grades (42CrMo4, aluminum, stainless), stock bar dimensions, and ISO tolerances.', tags: ['Title block OCR', 'Material grade', 'ISO tolerances'] },
+        { num: '03 · AI COST ESTIMATION', title: 'Historical job matching and cycle time estimation', desc: 'Vector search matches geometry to past orders, estimating lathe and mill cutting hours and raw stock consumption.', tags: ['Vector similarity', 'Historical cutting times', 'Cost estimation'] },
+        { num: '04 · HUMAN-IN-THE-LOOP', title: 'Technologist & estimation engineer review panel', desc: 'Engineer reviews cycle times and tooling in a clean card. They can adjust margin or add operations in 1 click.', tags: ['Human-in-the-loop', '1-click approval', 'Margin override'] },
+        { num: '05 · QUOTE & ERP', title: 'Instant PDF quote generation & ERP queue synchronization', desc: 'Client receives branded PDF quote in 15 minutes. Pre-logged into ERP. Machine capacity planning in active development.', tags: ['15-min PDF quote', 'ERP synchronization', 'Capacity planning'] }
+      ],
+      caps: [
+        { code: '01', tag: 'Drawing & CAD Intake', title: 'Technical drawing extraction from PDF & CAD', desc: 'Automated processing of PDF, DWG, DXF, and 3D STEP files. Dimension, tolerance, title block, and BOM extraction.', chips: ['PDF Drawings', 'AutoCAD DXF', '3D STEP', 'DWG'] },
+        { code: '02', tag: 'Raw Stock & Metals', title: 'Integration with metals catalog and supplier pricing', desc: 'Identification of steel grades (mild steel, 42CrMo4, aluminum, stainless 304), weight calculation, and inventory lookup.', chips: ['Steels & Alloys', 'Standard Profiles', 'Inventory Feeds', 'Suppliers'] },
+        { code: '03', tag: 'Cycle Times & Operations', title: 'AI cycle time & machine hour estimation model', desc: 'Estimation of cutting times for CNC lathes, 3/5-axis milling machines, sawing, welding, and heat/surface treatments.', chips: ['CNC Turning', '5-Axis Milling', 'Saw Cutting', 'Surface Finishes'] },
+        { code: '04', tag: 'Human-in-the-Loop', title: 'Approval dashboard for technologist / estimator', desc: 'Clean web UI on desktop for engineers. Fast norm verification, margin adjustment, and 1-click quote approval.', chips: ['Web App', 'Instant Override', '100% Human Control'] },
+        { code: '05', tag: 'Quotes & Customers', title: 'Branded engineering PDF quote generator', desc: 'Instant dispatch of itemized engineering quotes with drawing thumbnails, payment terms, and lead time.', chips: ['Branded PDF', 'Itemized Costing', 'Quote Validity', 'Email Dispatch'] },
+        { code: '06', tag: 'ERP Integration', title: 'Direct sync into enterprise production ERP', desc: 'Automatic creation of inquiry records, line items, and client accounts in ERP without manual transcription.', chips: ['Helios', 'ABRA Gen', 'K2 ERP', 'Pohoda', 'SAP'] },
+        { code: '07', tag: 'Roadmap: Scheduling', title: 'CNC machine capacity & shift scheduling', desc: 'Module in active development: dynamic machine load scheduling based on confirmed orders, tooling, and shifts.', chips: ['In Progress (Q4)', 'CNC Utilization', 'Shift Scheduling', 'Dispatch Milestones'] },
+        { code: '08', tag: 'Production Telemetry', title: 'Historical production telemetry & actuals analysis', desc: 'Feedback loop comparing estimated hours with actual floor times to continuously calibrate future estimations.', chips: ['Actuals vs Estimated', 'Historical Learning', 'Precision Costing'] }
+      ],
+      pillars: [
+        { tag: 'Acquisition & Intake', title: 'Eliminate the 4-day wait for an engineering quote', desc: 'In custom machining, the first vendor to deliver a reliable, professional quote wins the job. Our system shrinks response time from days to 15 minutes.', items: ['Multi-channel RFQ intake via web portal & email', 'Automated extraction of geometry and material', 'Instant preparation of estimation cards for engineers'] },
+        { tag: 'AI Estimation', title: 'Machine cycle times grounded in your shop\'s real history', desc: 'Not generic textbook formulas. The system compares parts against completed jobs in your own shop and suggests realistic cutting times and stock needs.', items: ['Geometric vector matching of parts', 'Calibrated for your specific CNC lathes and mills', 'Automatic material sizing and subcontractor cost calculation'] },
+        { tag: 'Engineer at the Center', title: 'Human oversight on every single outgoing quote', desc: 'The system does not replace seasoned technologists; it eliminates manual transcription. Engineers maintain full control and authorize every quote.', items: ['Intuitive approval dashboard for technologists', 'Fast margin and machining operation overrides', 'Approved jobs automatically synced to your ERP'] }
+      ],
+      process: [
+        { phase: 'PHASE 01', time: '1–2 weeks', title: 'Discovery & Quoting Bottleneck Audit', desc: 'We review incoming RFQs, typical drawing formats, and how your team currently calculates cycle times. We select a representative part portfolio for initial calibration.', pill: 'No obligation' },
+        { phase: 'PHASE 02', time: '2–3 weeks', title: 'Pilot RFQ Intake & Drawing Parser', desc: 'Deploy drawing parsing and technologist approval cards calibrated on your historical jobs and raw material lists. We measure quoting turnaround on live inquiries.', pill: 'Working pilot' },
+        { phase: 'PHASE 03', time: 'Per scope', title: 'Full ERP Sync & Capacity Scheduling', desc: 'Bi-directional integration with your ERP (Helios, SAP, ABRA, K2) and incremental rollout of CNC capacity and shift scheduling.', pill: 'Full support' }
+      ],
+      deliverables: [
+        { title: 'Drawing parser for PDF, DXF & STEP', desc: 'Extracts title blocks, material grades, and tolerances without manual data entry.' },
+        { title: 'AI estimation model calibrated to your machines', desc: 'Calculates cycle times and stock sizes grounded in your shop\'s historical jobs.' },
+        { title: 'Technologist approval dashboard (HITL)', desc: 'Desktop UI for 1-click quote authorization or rapid margin edits.' },
+        { title: 'Branded engineering PDF quote generator', desc: 'Professional quotes dispatched to clients in under 15 minutes.' },
+        { title: 'ERP sync bridge (Helios / ABRA / Pohoda / SAP)', desc: 'Direct order ingestion into your production software.' },
+        { title: 'Complete client code & data ownership', desc: 'Runs in your private infrastructure with zero vendor lock-in.' }
+      ],
+      faq: [
+        { q: 'Can AI reliably read scanned or legacy blueprints?', a: 'Yes. We combine high-resolution OCR with multimodal vision models specialized in engineering drawings (ISO and ČSN). The Human-in-the-Loop workflow ensures engineers always see the original blueprint alongside extracted values and can override any parameter with one click.' },
+        { q: 'How does the system understand our specific CNC machines?', a: 'During discovery, we configure your shop\'s machinery (lathes, 3/5-axis mills, saws, welders) and connect the engine to your historical ERP records. Estimations are calibrated specifically to your cutting parameters.' },
+        { q: 'How much internal staff time do we need to allocate for deployment and daily operations?', a: 'During the pilot phase, you only need 1 senior technologist or estimation engineer for 2–3 hours per week to review initial calibration outputs. Zero IT development or DevOps staff is required from your side. In live production, reviewing and approving an estimate takes just 1–2 minutes per inquiry instead of 45–60 minutes, saving your shop 20 to 30 hours of skilled engineering time each week.' },
+        { q: 'What machine shop sizes and materials does the engine support?', a: 'The engine is tailored for custom manufacturing shops with 3 to 50+ machines. It natively supports 2-axis and multi-axis CNC lathes with driven tooling and sub-spindles (Okuma, DMG Mori, Haas, Mazak, Doosan), 3-axis to 5-axis vertical and horizontal milling centers (Hermle, DMU), band saws (Bomar, Pegas), and welding cells (MIG/MAG, TIG). Supported materials include carbon steels (11 523 / S355), alloy and heat-treatable steels (42CrMo4, 16MnCr5), stainless grades (304 / 1.4301, 316L / 1.4404), aerospace/machining aluminum (6082-T6), brass, bronze, and engineering plastics (POM-C, PTFE).' },
+        { q: 'Is there any risk of sending an unprofitable quote to a client?', a: 'No. No quote is ever dispatched automatically without engineer sign-off. Technologists inspect the cost breakdown (material, cycle time, margin) and must approve the quote before delivery.' },
+        { q: 'What is the status of the capacity scheduling module?', a: 'Capacity scheduling is currently in active development. It connects directly with the intake channel: once an order is confirmed, the system calculates optimal machine allocation based on tooling and shift availability.' }
       ]
     };
 
@@ -7651,14 +8856,147 @@ class Component extends DCLogic {
       };
     });
 
-    const liveCaseStudies = s.liveCaseStudies || [];
-    const hasCaseStudies = liveCaseStudies.length > 0;
-    const noCaseStudies = !hasCaseStudies;
+    // Optional link to a case study detail page (admin field "Odkaz na detail"). Only same-site paths
+    // or https URLs are rendered, so a stray value in the table can't become a javascript: link.
+    const safeCaseUrl = u => { const v = String(u || '').trim(); return (/^\/(?!\/)[\w\-\/#?=&.]*$/.test(v) || /^https:\/\/[\w.-]+(\/|$)/.test(v)) ? v : ''; };
+    const liveCaseStudies = (s.liveCaseStudies || []).map(cs => ({ ...cs, safeUrl: safeCaseUrl(cs.url), hasUrl: !!safeCaseUrl(cs.url) }));
+
+    const defaultHomeCases = isCs ? [
+      {
+        idx: 1,
+        kicker: 'V PROVOZU OD 10/2026',
+        tag: 'REALITY & DEVELOPMENT',
+        title: 'Jeden systém pro developera: Akvizice, stavby a nájmy',
+        subhead: 'Nasazený systém pro developera: hledá nemovitosti a počítá marži, hlídá náklady staveb a obsluhuje nájemníky.',
+        problem: 'Nabídky se procházely ručně portál po portálu a počítaly v Excelu. Náklady staveb ležely v e-mailech a fotkách v chatu a nájemníci psali přes několik různých nástrojů.',
+        solution: 'Systém hledá nabídky podle zadání a u každé spočítá tržní cenu, nájem, náklady rekonstrukce a marži. Účtenku stačí vyfotit a výdaj se zařadí ke stavbě. Nájemníci píšou e-mailem, SMS i přes WhatsApp do jedné schránky a platby se párují samy.',
+        tagList: ['Výpočet marže a nájmu', 'Účtenky z fotky', 'Stavby v mobilu', 'Nájemníci v jednom kanálu'],
+        tags: 'Výpočet marže a nájmu · Účtenky z fotky · Stavby v mobilu · Nájemníci v jednom kanálu',
+        hasTags: true,
+        safeUrl: '/case-studies/developer',
+        hasUrl: true,
+        demoUrl: '/demo/developer',
+        hasDemoUrl: true
+      },
+      {
+        idx: 2,
+        kicker: 'V PROVOZU OD 10/2026',
+        tag: 'E-COMMERCE & LOGISTIKA',
+        title: 'Systém pro e-shop: Katalogová AI pipeline, linka sklad ↔ dodavatel ↔ rozvážka a konec SaaS poplatků',
+        subhead: 'Příprava na Black Friday a Vánoce — automatická tvorba produktů i obrázků, přímé propojení skladu se závozy dodavatelů a kurýrní rozvážkou, vlastní fakturace a AI call centrum.',
+        problem: 'Před hlavní sezónou trvalo ruční zalistování produktů hodiny. Vázl příjem na rampě skladu, ručně se vypisovaly štítky rozvážky, rostly poplatky za fakturační SaaS a operátoři byli zahlceni dotazy na balíky.',
+        solution: 'Automatická AI pipeline tvoří texty i vizuály z feedů dodavatelů. Propojili jsme sklad se závozy dodavatelů (příjemka na rampě) i rozvážkou (DPD/Zásilkovna), nasadili vlastní fakturaci s nulovými poplatky a AI podporu s okamžitým vyhodnocením hovorů.',
+        tagList: ['AI tvorba popisků & fotek', 'Propojení skladu, dodavatele i rozvážky', 'Vlastní fakturace (0 Kč SaaS)', 'AI okamžité vyhodnocení hovorů'],
+        tags: 'AI tvorba popisků & fotek · Propojení skladu, dodavatele i rozvážky · Vlastní fakturace (0 Kč SaaS) · AI okamžité vyhodnocení hovorů',
+        hasTags: true,
+        safeUrl: '/case-studies/ecommerce',
+        hasUrl: true,
+        demoUrl: '/demo/ecommerce',
+        hasDemoUrl: true
+      },
+      {
+        idx: 3,
+        kicker: 'VÝVOJ & PILOT OD 10/2026',
+        tag: 'STROJÍRENSTVÍ & VÝROBA',
+        title: 'Akviziční poptávkový kanál: Vytěžování výkresů, AI předkalkulace a nabídky do 15 minut',
+        subhead: 'Systém pro zakázkovou strojírenskou a kovoobráběcí firmu — automatické čtení technických výkresů v PDF, návrh normohodin a cen z historie zakázek a schvalovací panel pro technologa.',
+        problem: 'Poptávky s desítkami výkresů ležely ve frontě e-mailů. Technologové trávili desítky minut ručním počítáním polotovarů, řezných časů a norem, zatímco zákazník mezitím zadal zakázku rychlejší konkurenci.',
+        solution: 'Zákazník nahraje výkres do poptávkového portálu. AI analyzuje materiál, rozměry i operace (soustružení, frézování), porovná zadání s historií podobných zakázek a navrhne předkalkulaci. Technolog má k dispozici schvalovací panel, kde jedním klikem upraví marži a odešle nabídku.',
+        tagList: ['Extrakce PDF & CAD výkresů', 'AI předkalkulace z historie', 'Lidský dozor (schvalovací panel)', 'Generování nabídek do 15 minut'],
+        tags: 'Extrakce PDF & CAD výkresů · AI předkalkulace z historie · Lidský dozor (schvalovací panel) · Generování nabídek do 15 minut',
+        hasTags: true,
+        safeUrl: '/case-studies/strojirenstvi',
+        hasUrl: true,
+        demoUrl: '/demo/strojirenstvi',
+        hasDemoUrl: true
+      },
+      {
+        idx: 4,
+        kicker: 'V PROVOZU OD 10/2026',
+        tag: 'HOTELNICTVÍ & RESORT',
+        title: 'Autonomní provoz resortu: Recepce, hotelová pošta, F&B i pivovar',
+        subhead: 'AI agent na hotelovou poštu s kontrolou recepce (HITL), automatická příjemka z fotky dodacího listu a propojení napříč hotelem, restaurací a vlastním pivovarem.',
+        problem: 'Recepční trávili hodiny ručním překládáním a odpovídáním na dotazy z Bookingu. Kuchyně po večerech přepisovala papírové dodáky do skladu a chyběl přehled o obsazenosti a směnách.',
+        solution: 'AI concierge odpovídá ve 30+ jazycích do 30 vteřin s 1-klik schválením recepční. Kuchaři stačí vyfotit dodací list mobilem a příjemka se zapíše do pokladního skladu za 4 vteřiny. Systém navíc predikuje směny dle obsazenosti a počasí.',
+        tagList: ['AI 24/7 vícejazyčný concierge', 'Dodací listy z fotky do skladu', 'Prediktivní plánování směn', 'Propojení hotelu a restaurace'],
+        tags: 'AI 24/7 vícejazyčný concierge · Dodací listy z fotky do skladu · Prediktivní plánování směn · Propojení hotelu a restaurace',
+        hasTags: true,
+        safeUrl: '/case-studies/resort',
+        hasUrl: true,
+        demoUrl: '/demo/resort',
+        hasDemoUrl: true
+      }
+    ] : [
+      {
+        idx: 1,
+        kicker: 'LIVE SINCE OCT 2026',
+        tag: 'REAL ESTATE & DEVELOPMENT',
+        title: 'One Operating System for Developers: Acquisitions, Construction & Leasing',
+        subhead: 'A live system for a property developer: finds properties and calculates margin, tracks construction costs and handles tenants.',
+        problem: 'Listings were checked by hand portal by portal and calculated in Excel. Construction costs sat in emails and chat photos, and tenants wrote through several different tools.',
+        solution: 'The system finds listings that match the brief and calculates market price, rent, renovation cost and margin for each. A photo of a receipt is enough to file the expense to the right project. Tenants write by email, SMS or WhatsApp into one inbox and payments are matched automatically.',
+        tagList: ['Margin & rent calculation', 'Receipts from a photo', 'Projects on mobile', 'One tenant inbox'],
+        tags: 'Margin & rent calculation · Receipts from a photo · Projects on mobile · One tenant inbox',
+        hasTags: true,
+        safeUrl: '/case-studies/developer',
+        hasUrl: true,
+        demoUrl: '/demo/developer',
+        hasDemoUrl: true
+      },
+      {
+        idx: 2,
+        kicker: 'LIVE IN PRODUCTION (10/2026)',
+        tag: 'E-COMMERCE & LOGISTICS',
+        title: 'One Operating System for E-Commerce: Catalog AI Pipeline, Warehouse ↔ Supplier ↔ Courier Bridge & Zero SaaS Fees',
+        subhead: 'Peak season preparation for Black Friday & Q4 — automated product & AI image generation, seamless warehouse link to supplier deliveries and courier dispatch, custom billing, and AI call debrief.',
+        problem: 'Manual product onboarding and image editing took hours per SKU. Ramp intake was delayed, carrier labels were handwritten, SaaS billing fees were escalating, and support agents were overwhelmed with delivery queries.',
+        solution: 'Automated AI pipeline generates localized copy and lifestyle visuals from feeds. Integrated the warehouse directly with supplier ramp deliveries and courier dispatch (DPD/Zásilkovna), replaced SaaS billing with zero-fee custom invoicing, and deployed AI voice debriefing.',
+        tagList: ['AI Copy & Image Generation', 'Warehouse, Supplier & Courier Bridge', 'Zero-Fee Custom Invoicing', 'Instant Call AI Debrief'],
+        tags: 'AI Copy & Image Generation · Warehouse, Supplier & Courier Bridge · Zero-Fee Custom Invoicing · Instant Call AI Debrief',
+        hasTags: true,
+        safeUrl: '/case-studies/ecommerce',
+        hasUrl: true,
+        demoUrl: '/demo/ecommerce',
+        hasDemoUrl: true
+      },
+      {
+        idx: 3,
+        kicker: 'DEVELOPMENT & PILOT (10/2026)',
+        tag: 'MACHINING & MANUFACTURING',
+        title: 'Automated RFQ Intake: Engineering Drawing Extraction, AI Estimation & Quotes in 15 Minutes',
+        subhead: 'Intake and quoting operating system for custom machining & manufacturing — automated PDF drawing parsing, cycle time estimation based on historical jobs, and human-in-the-loop technologist approval.',
+        problem: 'RFQs with technical drawings piled up in inbox queues. Technologists spent 40+ minutes per drawing manually calculating stock dimensions, cutting times, and machine hours while competitors responded faster.',
+        solution: 'Clients submit technical drawings via a branded portal. AI extracts material grades, geometric tolerances, and machining steps, matches them against historical jobs, and drafts an accurate cost estimate. Technologists review in a one-click dashboard before instant PDF quote dispatch.',
+        tagList: ['PDF & CAD Drawing Extraction', 'Historical Job Matching', 'Human-in-the-Loop Oversight', '15-Minute Quote Generation'],
+        tags: 'PDF & CAD Drawing Extraction · Historical Job Matching · Human-in-the-Loop Oversight · 15-Minute Quote Generation',
+        hasTags: true,
+        safeUrl: '/case-studies/strojirenstvi',
+        hasUrl: true,
+        demoUrl: '/demo/strojirenstvi',
+        hasDemoUrl: true
+      },
+      {
+        idx: 4,
+        kicker: 'LIVE IN PRODUCTION (10/2026)',
+        tag: 'HOSPITALITY & RESORT',
+        title: 'Autonomous Resort Operations: Front Desk, Guest Inbox, F&B & Brewery',
+        subhead: 'AI guest email assistant with human-in-the-loop reception approval, mobile delivery note OCR into inventory, and unified management across hotel, dining, and craft brewery.',
+        problem: 'Front desk staff spent hours manually translating and answering booking inquiries. Kitchen staff spent evenings typing paper delivery notes into POS inventory, and shift scheduling lacked real-time occupancy data.',
+        solution: 'AI concierge responds in 30+ languages within 30 seconds with 1-click staff confirmation. Kitchen staff snap a photo of paper delivery notes parsed into inventory in 4 seconds. Shifts are predicted based on occupancy curves and weather.',
+        tagList: ['24/7 Multilingual AI Concierge', 'Mobile Delivery Note OCR to Stock', 'Predictive Shift Rostering', 'Unified Hotel & F&B Hub'],
+        tags: '24/7 Multilingual AI Concierge · Mobile Delivery Note OCR to Stock · Predictive Shift Rostering · Unified Hotel & F&B Hub',
+        hasTags: true,
+        safeUrl: '/case-studies/resort',
+        hasUrl: true,
+        demoUrl: '/demo/resort',
+        hasDemoUrl: true
+      }
+    ];
 
     const customHomeCases = liveCaseStudies
       .filter(cs => cs.show_on_home)
       .map((cs, i) => ({
-        idx: i + 1,
+        idx: defaultHomeCases.length + i + 1,
         kicker: `CASE #0${i + 1}`,
         tag: cs.title ? cs.title.toUpperCase() : 'CASE STUDY',
         title: cs.title,
@@ -7666,17 +9004,21 @@ class Component extends DCLogic {
         problem: cs.problem,
         solution: cs.solution,
         tagList: cs.tags ? cs.tags.split(',').map(x => x.trim()) : [],
-        hasTags: cs.tags && cs.tags.trim().length > 0
+        hasTags: cs.tags && cs.tags.trim().length > 0,
+        safeUrl: cs.safeUrl, hasUrl: cs.hasUrl
       }));
-    const homeCaseStudies = customHomeCases;
+    const homeCaseStudies = defaultHomeCases.concat(customHomeCases);
+    const hasCaseStudies = homeCaseStudies.length > 0;
+    const noCaseStudies = !hasCaseStudies;
 
     const isHiringActive = !!cms.openWorkHiring;
 
     const siteBase = 'https://aerisq.cz';
-    const pagePath = pageToPath(s.page, s.blogSlug);
-    const metaCanonical = `${siteBase}${pagePath}${isCs ? '?lang=cs' : ''}`;
-    const metaAltEn = `${siteBase}${pagePath}`;
-    const metaAltCs = `${siteBase}${pagePath}?lang=cs`;
+    const pagePathCs = pageToPath(s.page, s.blogSlug, 'cs');
+    const pagePathEn = pageToPath(s.page, s.blogSlug, 'en');
+    const metaCanonical = `${siteBase}${isCs ? pagePathCs : pagePathEn}`;
+    const metaAltEn = `${siteBase}${pagePathEn}`;
+    const metaAltCs = `${siteBase}${pagePathCs}`;
     const pageMetaCopy = {
       home: {
         title: isCs ? 'AerisQ — AI inženýrské studio: AI agenti a software na míru' : 'AerisQ — AI Engineering Studio: AI Agents & Custom Software',
@@ -7705,9 +9047,10 @@ class Component extends DCLogic {
       hospitality: { title: `${hospitalityTitle} — AerisQ`, description: hospitalityText },
       realestate: { title: `${realestateTitle} — AerisQ`, description: realestateText },
       ecommerce: { title: `${ecommerceTitle} — AerisQ`, description: ecommerceText },
+      manufacturing: { title: `${manufacturingTitle} — AerisQ`, description: manufacturingText },
       obory: {
         title: isCs ? 'Odvětví & Řešení v provozu — AerisQ' : 'Sectors & Live Production — AerisQ',
-        description: isCs ? 'AI a softwarová řešení AerisQ podle odvětví: e-commerce a logistika, hotelnictví a restaurace, reality a development.' : 'AerisQ AI and software systems by sector: e-commerce and logistics, hotels and restaurants, real estate and development.'
+        description: isCs ? 'AI a softwarová řešení AerisQ podle odvětví: strojírenství a výroba, e-commerce a logistika, hotelnictví a restaurace, reality a development.' : 'AerisQ AI and software systems by sector: machining and manufacturing, e-commerce and logistics, hotels and restaurants, real estate and development.'
       },
       nabidka: {
         title: isCs ? 'Kompletní nabídka služeb — AerisQ' : 'Full Service Offering — AerisQ',
@@ -7723,7 +9066,7 @@ class Component extends DCLogic {
     const metaDescription = activeMeta.description;
     const htmlLangValue = isCs ? 'cs' : 'en';
     const ogImageUrl = `${siteBase}/favicon.png`;
-    const robotsContent = LOCKED_SECTORS.includes(s.page) || s.page === 'case-studies' ? 'noindex, follow' : 'index, follow';
+    const robotsContent = LOCKED_SECTORS.includes(s.page) ? 'noindex, follow' : 'index, follow';
     if (typeof document !== 'undefined') {
       document.documentElement.lang = htmlLangValue;
       if (document.title !== metaTitle) document.title = metaTitle;
@@ -7806,6 +9149,13 @@ class Component extends DCLogic {
         text: isCs ? 'Akvizice pozemků z katastru, kvalifikace poptávek kupujících, přehled rozestavěnosti a správa po předání.' : 'Cadastre-based land acquisition, buyer inquiry qualification, construction progress tracking, and post-handover management.',
         systems: 'Realman · Poski Real · Urbium · Salesforce · Katastr API',
         onClick: () => this.selectSector('realestate')
+      },
+      {
+        badge: isCs ? 'Strojírenství & Výroba' : 'Machining & Manufacturing',
+        title: manufacturingTitle,
+        text: isCs ? 'Akviziční poptávkový kanál: Vytěžování technických výkresů, AI předkalkulace z historie a schvalovací panel pro technologa.' : 'Automated RFQ intake: Technical drawing extraction, historical job-based AI estimation, and technologist approval dashboard.',
+        systems: 'Helios · SAP · ABRA · K2 ERP · Pohoda',
+        onClick: () => this.selectSector('manufacturing')
       }
     ];
 
@@ -7919,14 +9269,14 @@ class Component extends DCLogic {
       isHome: s.page === 'home', isCareers: s.page === 'careers', isBlog: BLOG_ENABLED && s.page === 'blog', blogEnabled: BLOG_ENABLED,
       isCaseStudies: s.page === 'case-studies', isPrivacy: s.page === 'privacy', isTerms: s.page === 'terms',
       isHospitality: s.page === 'hospitality', isRealestate: s.page === 'realestate',
-      isEcommerce: s.page === 'ecommerce',
+      isEcommerce: s.page === 'ecommerce', isManufacturing: s.page === 'manufacturing',
       isObory: s.page === 'obory', isNabidka: s.page === 'nabidka',
       sectorsMenuOpen: s.sectorsMenuOpen, offeringsMenuOpen: s.offeringsMenuOpen,
       isOfferingAi: s.page === 'ai', isOfferingMvp: s.page === 'mvp', isOfferingEnterprise: s.page === 'enterprise',
       isOfferingTraining: s.page === 'training',
       offeringAiTitle, offeringAiText, offeringMvpTitle, offeringMvpText, offeringEnterpriseTitle, offeringEnterpriseText,
       offeringTrainingTitle, offeringTrainingText,
-      ecomPage, realPage, hospPage, offAiPage, offMvpPage, offEnterprisePage, offTrainingPage,
+      ecomPage, mfgPage, realPage, hospPage, offAiPage, offMvpPage, offEnterprisePage, offTrainingPage,
       relatedSectorLinks: this.sectorMenuItems.filter(i => i.key !== s.page),
       relatedOfferingLinks: this.offeringMenuItems.filter(i => i.key !== s.page),
       oboryCards, homeFaqItems,
@@ -7938,10 +9288,13 @@ class Component extends DCLogic {
       realText: realestateText,
       ecomTitle: ecommerceTitle,
       ecomText: ecommerceText,
+      mfgTitle: manufacturingTitle,
+      mfgText: manufacturingText,
       goHome: this.goHome, goServices: this.goServices, goStack: this.goStack, goAudit: this.goAudit,
       goAuditHosp: () => this.openAuditModal('hospitality'),
       goAuditReal: () => this.openAuditModal('realestate'),
       goAuditEcom: () => this.openAuditModal('ecommerce'),
+      goAuditMfg: () => this.openAuditModal('manufacturing'),
       goAuditOffAi: () => this.openAuditModal('offering_ai'),
       goAuditOffMvp: () => this.openAuditModal('offering_mvp'),
       goAuditOffEnterprise: () => this.openAuditModal('offering_enterprise'),
@@ -8017,6 +9370,16 @@ class Component extends DCLogic {
       ecStep2: () => window._setEcStep && window._setEcStep(2),
       ecStep3: () => window._setEcStep && window._setEcStep(3),
       ecStep4: () => window._setEcStep && window._setEcStep(4),
+      mfgStep0Time: mfgPage.steps[0].time, mfgStep0Title: mfgPage.steps[0].title,
+      mfgStep1Time: mfgPage.steps[1].time, mfgStep1Title: mfgPage.steps[1].title,
+      mfgStep2Time: mfgPage.steps[2].time, mfgStep2Title: mfgPage.steps[2].title,
+      mfgStep3Time: mfgPage.steps[3].time, mfgStep3Title: mfgPage.steps[3].title,
+      mfgStep4Time: mfgPage.steps[4].time, mfgStep4Title: mfgPage.steps[4].title,
+      mfgStep0: () => window._setMfgStep && window._setMfgStep(0),
+      mfgStep1: () => window._setMfgStep && window._setMfgStep(1),
+      mfgStep2: () => window._setMfgStep && window._setMfgStep(2),
+      mfgStep3: () => window._setMfgStep && window._setMfgStep(3),
+      mfgStep4: () => window._setMfgStep && window._setMfgStep(4),
       goCareers: this.goCareers, goBlog: this.goBlog, goCaseStudies: this.goCaseStudies, goPrivacy: this.goPrivacy, goTerms: this.goTerms,
       toggleSectorsMenu: this.toggleSectorsMenu, sectorsChevronTransform: this.sectorsChevronTransform,
       sectorMenuItems: this.sectorMenuItems, sectorsMenuOpenAria: this.sectorsMenuOpenAria, goObory: this.goObory,

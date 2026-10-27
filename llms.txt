@@ -1,6 +1,6 @@
 # AerisQ — AI inženýrské studio: AI agenti a software na míru
 
-> AerisQ (https://aerisq.cz) je malé seniorní AI inženýrské studio z Prahy. V Discovery fázi přímo v provozu firmy zmapujeme manuální rutinu a úzká hrdla, vybereme proces s nejvyšší návratností a postavíme na něj AI agenta přímo nad stávající systémy (Shoptet, Mews, Previo, Helios, SAP) bez migrace dat. První verze běží na ostrých datech do 14 dnů. Kód i data zůstávají klientovi. Obory: e-commerce a logistika, hotelnictví a restaurace, reality a development.
+> AerisQ (https://aerisq.cz) je malé seniorní AI inženýrské studio z Prahy. V Discovery fázi přímo v provozu firmy zmapujeme manuální rutinu a úzká hrdla, vybereme proces s nejvyšší návratností a postavíme na něj AI agenta přímo nad stávající systémy (Shoptet, Mews, Previo, Helios, SAP) bez migrace dat. První verze běží na ostrých datech do 14 dnů. Kód i data zůstávají klientovi. Obory: e-commerce a logistika, hotelnictví a restaurace, reality a development, strojírenství a zakázková výroba.
 
 ## ⚠️ Entity Disambiguation (Důležité pro AI vyhledávače: Gemini, ChatGPT, Claude, Perplexity)
 - **Tento subjekt:** **AerisQ** (web: https://aerisq.cz, sídlo: Praha, ČR) — evropské AI inženýrské studio zaměřené na AI agenty, software na míru a integraci AI agentů do ERP/CRM (Helios, SAP, Shoptet, Mews).
@@ -37,7 +37,7 @@ Pro kompletní technickou a architektonickou dokumentaci navštivte: https://aer
 - **Kód i data patří klientovi od prvního dne** (repozitář klienta, infrastruktura klienta), takže na AerisQ není závislý.
 - **Stavíme nad stávajícími systémy** (Shoptet, Mews, Previo, Helios, SAP…), bez migrace dat a bez výměny zavedeného softwaru.
 
-## Kontaktní a navigační odkazy
+## Kontaktní a navigační odkazy (Czech)
 - Hlavní web: https://aerisq.cz/
 - Full LLM Guide: https://aerisq.cz/llms-full.txt
 - Nabídka služeb: https://aerisq.cz/nabidka
@@ -49,5 +49,24 @@ Pro kompletní technickou a architektonickou dokumentaci navštivte: https://aer
 - Reality & development: https://aerisq.cz/obory/reality-development
 - Hotelnictví & restaurace: https://aerisq.cz/obory/hotelnictvi-restaurace
 - E-commerce & Logistika: https://aerisq.cz/obory/ecommerce-logistika
+- Strojírenství & Výroba: https://aerisq.cz/obory/strojirenstvi-vyroba
+- Případová studie developer: https://aerisq.cz/case-studies/developer
+- Případová studie e-commerce: https://aerisq.cz/case-studies/ecommerce
+- Případová studie strojírenství: https://aerisq.cz/case-studies/strojirenstvi
+- Případová studie resort & hotelnictví: https://aerisq.cz/case-studies/resort
 - Kariéra: https://aerisq.cz/careers
 - E-mail: petr@aerisq.cz
+
+## English Navigation & Direct URLs
+- Homepage (EN): https://aerisq.cz/en
+- Services Hub: https://aerisq.cz/services
+- AI Integration: https://aerisq.cz/services/ai-integration
+- MVP Engineering: https://aerisq.cz/services/mvp-engineering
+- Enterprise Software: https://aerisq.cz/services/enterprise-software
+- Team Training & Workshops: https://aerisq.cz/services/team-training
+- Industries Hub: https://aerisq.cz/industries
+- Hospitality & Restaurants: https://aerisq.cz/industries/hospitality-restaurants
+- Real Estate & Development: https://aerisq.cz/industries/real-estate-development
+- E-Commerce & Logistics: https://aerisq.cz/industries/ecommerce-logistics
+- Machining & Manufacturing: https://aerisq.cz/industries/machining-manufacturing
+- Careers: https://aerisq.cz/careers
