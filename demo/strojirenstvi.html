@@ -108,11 +108,25 @@ svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .card-h h2{margin:0;font-size:16px;font-weight:700;letter-spacing:-.015em}
 
 /* Technical Drawing Canvas Card */
-.cad-box{position:relative;background:#0d1117;color:#c9d1d9;border-radius:var(--r);padding:20px;overflow:hidden;border:1px solid #30363d;font-family:var(--f-num);font-size:12px}
-.cad-grid{position:absolute;inset:0;background-size:24px 24px;background-image:linear-gradient(to right,rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.05) 1px,transparent 1px);pointer-events:none}
-.cad-svg{width:100%;height:220px;display:block;margin:0 auto}
-.laser-line{position:absolute;left:0;right:0;height:2px;background:#34d399;box-shadow:0 0 12px #34d399;animation:scanMove 3s ease-in-out infinite alternate}
-@keyframes scanMove{0%{top:15%}100%{top:85%}}
+.cad-box{position:relative;background:#090d14;color:#c9d1d9;border-radius:var(--r);padding:20px;overflow:hidden;border:1px solid #1f293d;font-family:var(--f-num);font-size:12px}
+.cad-grid{position:absolute;inset:0;background-size:20px 20px;background-image:linear-gradient(to right,rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.04) 1px,transparent 1px);pointer-events:none}
+.cad-svg{width:100%;height:230px;display:block;margin:0 auto}
+
+/* Computer Vision OCR Bounding Boxes */
+.ocr-box{position:absolute;border-radius:4px;pointer-events:none;font-family:var(--f-num);font-size:10px;line-height:1;transition:all .25s ease}
+.ocr-box-green{border:1.5px solid rgba(52,211,153,.85);background:rgba(52,211,153,.07);box-shadow:0 0 10px rgba(52,211,153,.15)}
+.ocr-box-blue{border:1.5px solid rgba(96,165,250,.85);background:rgba(96,165,250,.07);box-shadow:0 0 10px rgba(96,165,250,.15)}
+.ocr-box-amber{border:1.5px solid rgba(245,158,11,.85);background:rgba(245,158,11,.07);box-shadow:0 0 10px rgba(245,158,11,.15)}
+.ocr-tag{position:absolute;top:-8px;left:6px;padding:2px 6px;border-radius:3px;font-size:8.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.ocr-box-green .ocr-tag{background:#10b981;color:#04140d}
+.ocr-box-blue .ocr-tag{background:#3b82f6;color:#fff}
+.ocr-box-amber .ocr-tag{background:#f59e0b;color:#04140d}
+
+/* Batch pills */
+.batch-pills{display:flex;gap:6px;flex-wrap:wrap}
+.batch-pill{padding:4px 9px;border-radius:4px;border:1px solid var(--line-2);background:var(--panel);font-family:var(--f-num);font-size:11.5px;font-weight:600;color:var(--muted);cursor:pointer;transition:all .15s}
+.batch-pill:hover{border-color:var(--accent-line);color:var(--ink)}
+.batch-pill.active{background:#34d399;color:#04140d;border-color:#34d399;font-weight:700}
 
 .param-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .param-box{background:var(--panel);border:1px solid var(--line-2);border-radius:6px;padding:10px 12px;display:flex;flex-direction:column;gap:3px}
@@ -124,8 +138,8 @@ svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-widt
 input[type=range]{width:100%;accent-color:#10b981;cursor:pointer}
 
 /* Quotes list */
-.q-row{display:flex;justify-content:space-between;align-items:center;padding:12px;border:1px solid var(--line-2);border-radius:6px;background:var(--panel);font-size:13px}
-.q-row b{font-size:14px}
+.q-row{display:flex;justify-content:space-between;align-items:center;padding:11px 13px;border:1px solid var(--line-2);border-radius:6px;background:var(--panel);font-size:13px}
+.q-row b{font-size:13.5px}
 
 @media(max-width:860px){
   .app{grid-template-columns:1fr}
@@ -240,19 +254,8 @@ input[type=range]{width:100%;accent-color:#10b981;cursor:pointer}
 
           <div class="cad-box">
             <div class="cad-grid"></div>
-            <div class="laser-line"></div>
-            <svg class="cad-svg" viewBox="0 0 400 180" id="cad-preview">
-              <!-- Technical Drawing Blueprint Vector -->
-              <rect x="40" y="60" width="320" height="60" fill="none" stroke="#60a5fa" stroke-width="2"/>
-              <rect x="70" y="45" width="70" height="90" fill="none" stroke="#60a5fa" stroke-width="2"/>
-              <rect x="250" y="50" width="80" height="80" fill="none" stroke="#60a5fa" stroke-width="2"/>
-              <!-- Axis line -->
-              <line x1="20" y1="90" x2="380" y2="90" stroke="#f59e0b" stroke-dasharray="8,4" stroke-width="1.2"/>
-              <!-- Dimensions text -->
-              <text x="180" y="35" fill="#34d399" font-size="11" text-anchor="middle">⌀ 65 h6 [Ra 0.8]</text>
-              <line x1="40" y1="40" x2="360" y2="40" stroke="#34d399" stroke-width="1"/>
-              <text x="290" y="150" fill="#a1a1aa" font-size="10" text-anchor="middle">Drážka pro pero 12 P9</text>
-            </svg>
+            <div id="cad-ocr-boxes" style="position:absolute;inset:0;pointer-events:none"></div>
+            <svg class="cad-svg" viewBox="0 0 400 180" id="cad-preview"></svg>
             <div style="display:flex;justify-content:space-between;margin-top:10px;font-size:11px;color:#8b949e">
               <span id="draw-file">Soubor: Hridel_prevodovky_revB.pdf (4.2 MB)</span>
               <span id="draw-stamp">Rohové razítko: ČKD / Zakázka #RFQ-0418</span>
@@ -345,26 +348,83 @@ input[type=range]{width:100%;accent-color:#10b981;cursor:pointer}
           </div>
 
           <div class="aq-blur-target" style="display:flex;flex-direction:column;gap:16px">
-            <div style="display:flex;flex-direction:column;gap:12px;font-size:13.5px">
-              <div class="q-row">
-                <span id="lbl-mat">Hutní materiál (Polotovar 8.3 kg):</span>
-                <span class="num" id="cost-mat">320 Kč / ks</span>
+            <!-- Dynamic Batch Size Selector -->
+            <div style="background:var(--panel);padding:12px 14px;border-radius:6px;border:1px solid var(--line-2);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+              <div>
+                <span style="font-family:var(--f-num);font-size:10.5px;color:var(--muted);text-transform:uppercase;display:block">Kalkulovaná série (n):</span>
+                <strong style="font-size:13.5px;color:var(--ink)" id="batch-size-display">50 kusů v dávce</strong>
               </div>
-              <div class="q-row">
-                <span id="lbl-cnc">CNC Soustružení (18.5 min @ 1 200 Kč/h):</span>
-                <span class="num" id="cost-cnc">370 Kč / ks</span>
+              <div class="batch-pills" id="batch-pills">
+                <button type="button" class="batch-pill" onclick="setBatchQty(10)">10 ks</button>
+                <button type="button" class="batch-pill" onclick="setBatchQty(25)">25 ks</button>
+                <button type="button" class="batch-pill active" onclick="setBatchQty(50)">50 ks</button>
+                <button type="button" class="batch-pill" onclick="setBatchQty(100)">100 ks</button>
+                <button type="button" class="batch-pill" onclick="setBatchQty(250)">250 ks</button>
               </div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:9px;font-size:13px">
+              <!-- Material -->
               <div class="q-row">
-                <span id="lbl-grind">Přesné broušení průměru ⌀ 45 h6:</span>
-                <span class="num" id="cost-grind">110 Kč / ks</span>
+                <div style="min-width:0">
+                  <b id="lbl-mat">Hutní polotovar (tyčovina ⌀ 70 × 330 mm):</b>
+                  <div style="font-size:11px;color:var(--muted);margin-top:2px" id="sub-mat">Hrubá váha 8.3 kg · Čistá váha 6.8 kg (prořez 18.1 %) @ 38.5 Kč/kg</div>
+                </div>
+                <span class="num" id="cost-mat" style="font-weight:700;white-space:nowrap;margin-left:8px">320 Kč / ks</span>
               </div>
+
+              <!-- Setup time t_bc -->
+              <div class="q-row" style="background:rgba(245,158,11,.05);border-color:rgba(245,158,11,.28)">
+                <div style="min-width:0">
+                  <div style="display:flex;align-items:center;gap:6px">
+                    <span style="background:#f59e0b;color:#04140d;font-family:var(--f-num);font-size:9.5px;font-weight:700;padding:1px 5px;border-radius:3px">t_bc</span>
+                    <b id="lbl-setup">Přípravný čas &amp; seřízení dávky:</b>
+                  </div>
+                  <div style="font-size:11px;color:var(--muted);margin-top:2px" id="sub-setup">Seřízení 45 min @ 1 000 Kč/h seřizovač (= 750 Kč na dávku / 50 ks)</div>
+                </div>
+                <div style="text-align:right;white-space:nowrap;margin-left:8px">
+                  <span class="num" id="cost-setup" style="font-weight:700;color:#f59e0b">15 Kč / ks</span>
+                  <div style="font-size:10px;color:var(--muted)" id="cost-setup-batch">750 Kč celkem</div>
+                </div>
+              </div>
+
+              <!-- Cycle time t_as -->
               <div class="q-row">
-                <span id="lbl-extra">Kooperace (Zušlechtění):</span>
-                <span class="num" id="cost-extra">95 Kč / ks</span>
+                <div style="min-width:0">
+                  <div style="display:flex;align-items:center;gap:6px">
+                    <span style="background:#3b82f6;color:#fff;font-family:var(--f-num);font-size:9.5px;font-weight:700;padding:1px 5px;border-radius:3px">t_as</span>
+                    <b id="lbl-cnc">Kusový řezný čas CNC:</b>
+                  </div>
+                  <div style="font-size:11px;color:var(--muted);margin-top:2px" id="sub-cnc">CNC soustruh Okuma LB3000 (18.5 min @ 1 200 Kč/h strojní sazba)</div>
+                </div>
+                <span class="num" id="cost-cnc" style="font-weight:700;white-space:nowrap;margin-left:8px">370 Kč / ks</span>
               </div>
-              <div style="display:flex;justify-content:space-between;padding:10px 12px;background:var(--panel);border-radius:6px;font-weight:700">
-                <span>Základní výrobní náklad:</span>
-                <span class="num" id="calc-base">895 Kč / ks</span>
+
+              <!-- Grinding / Finishing -->
+              <div class="q-row">
+                <div style="min-width:0">
+                  <b id="lbl-grind">Přesné broušení čepů ⌀ 45 h6 (Ra 0.8):</b>
+                  <div style="font-size:11px;color:var(--muted);margin-top:2px" id="sub-grind">Hrotová bruska (6.0 min @ 1 100 Kč/h broušení pod ložiska)</div>
+                </div>
+                <span class="num" id="cost-grind" style="font-weight:700;white-space:nowrap;margin-left:8px">110 Kč / ks</span>
+              </div>
+
+              <!-- Kooperace -->
+              <div class="q-row">
+                <div style="min-width:0">
+                  <b id="lbl-extra">Kooperace (Tepelné / Povrchové úpravy):</b>
+                  <div style="font-size:11px;color:var(--muted);margin-top:2px" id="sub-extra">Zušlechtění 42CrMo4+QT v kalírně s atestem (11.5 Kč/kg)</div>
+                </div>
+                <span class="num" id="cost-extra" style="font-weight:700;white-space:nowrap;margin-left:8px">95 Kč / ks</span>
+              </div>
+
+              <!-- Manufacturing Base Cost N_vyr -->
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:var(--panel-2);border-radius:6px;border:1px solid var(--line);margin-top:2px">
+                <div>
+                  <span style="font-family:var(--f-num);font-size:10.5px;color:var(--muted);text-transform:uppercase;font-weight:600">Přímý výrobní náklad (N_výr):</span>
+                  <div style="font-size:11px;color:var(--faint)">Materiál + seřízení dávky + řezný čas + dokončení + kooperace</div>
+                </div>
+                <span class="num" id="calc-base" style="font-size:16px;font-weight:800;color:var(--ink)">910 Kč / ks</span>
               </div>
             </div>
 
@@ -382,11 +442,11 @@ input[type=range]{width:100%;accent-color:#10b981;cursor:pointer}
               </div>
             </div>
 
-            <div style="padding:16px;background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.3);border-radius:var(--r);display:flex;justify-content:space-between;align-items:center">
+            <div style="padding:16px;background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.3);border-radius:var(--r);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
               <div>
                 <div class="mono" style="color:#10b981">NABÍDKOVÁ CENA (BEZ DPH)</div>
-                <div style="font-family:'Unbounded',sans-serif;font-size:20px;font-weight:700" id="total-unit-price">1 243 CZK / ks</div>
-                <div class="muted" style="font-size:12px" id="total-batch-price">Celkem: 62 150 CZK (50 ks) · Dodání: 14 dní</div>
+                <div style="font-family:'Unbounded',sans-serif;font-size:20px;font-weight:700" id="total-unit-price">1 264 CZK / ks</div>
+                <div class="muted" style="font-size:12px" id="total-batch-price">Celkem za sérii: 63 200 CZK (50 ks) · Dodání: 14 dní</div>
               </div>
               <button type="button" class="btn primary" id="btn-approve" style="padding:12px 20px;font-size:14px">
                 Schválit nabídku ➔
@@ -442,41 +502,189 @@ input[type=range]{width:100%;accent-color:#10b981;cursor:pointer}
 <script>
 const CAD_SVGS = {
   shaft: `
-    <rect x="40" y="60" width="320" height="60" fill="none" stroke="#60a5fa" stroke-width="2"/>
-    <rect x="70" y="45" width="70" height="90" fill="none" stroke="#60a5fa" stroke-width="2"/>
-    <rect x="250" y="50" width="80" height="80" fill="none" stroke="#60a5fa" stroke-width="2"/>
-    <line x1="20" y1="90" x2="380" y2="90" stroke="#f59e0b" stroke-dasharray="8,4" stroke-width="1.2"/>
-    <text x="180" y="35" fill="#34d399" font-size="11" text-anchor="middle">⌀ 65 h6 [Ra 0.8]</text>
-    <line x1="40" y1="40" x2="360" y2="40" stroke="#34d399" stroke-width="1"/>
-    <text x="290" y="150" fill="#a1a1aa" font-size="10" text-anchor="middle">Drážka pro pero 12 P9</text>
+    <defs>
+      <marker id="arr-g" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 2 L 10 5 L 0 8 z" fill="#34d399"/>
+      </marker>
+      <marker id="arr-b" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 2 L 10 5 L 0 8 z" fill="#60a5fa"/>
+      </marker>
+      <pattern id="hatch-45" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+        <line x1="0" y1="0" x2="0" y2="8" stroke="rgba(96,165,250,0.18)" stroke-width="1"/>
+      </pattern>
+    </defs>
+
+    <!-- Centerline / Osa souměrnosti (ČSN ISO 128) -->
+    <line x1="15" y1="90" x2="385" y2="90" stroke="#f59e0b" stroke-dasharray="12,3,2,3" stroke-width="1.2"/>
+
+    <!-- Stepped Shaft Body (Contour & Cross-section) -->
+    <!-- Left Journal: D35 x 55 mm -->
+    <rect x="35" y="70" width="55" height="40" fill="url(#hatch-45)" stroke="#60a5fa" stroke-width="1.8"/>
+    <!-- Chamfer 2x45° -->
+    <line x1="35" y1="74" x2="39" y2="70" stroke="#60a5fa" stroke-width="1.8"/>
+    <line x1="35" y1="106" x2="39" y2="110" stroke="#60a5fa" stroke-width="1.8"/>
+
+    <!-- Bearing Seat 1: D45 h6 x 80 mm -->
+    <rect x="90" y="60" width="80" height="60" fill="none" stroke="#60a5fa" stroke-width="2"/>
+    <line x1="90" y1="60" x2="90" y2="120" stroke="#60a5fa" stroke-width="1.5"/>
+
+    <!-- Main Gear Collar: D65 x 90 mm -->
+    <rect x="170" y="45" width="90" height="90" fill="url(#hatch-45)" stroke="#60a5fa" stroke-width="2"/>
+    <line x1="170" y1="45" x2="170" y2="135" stroke="#60a5fa" stroke-width="1.5"/>
+    <!-- Keyway Slot 12 P9 (DIN 6885) -->
+    <rect x="195" y="45" width="45" height="12" fill="#090d14" stroke="#f59e0b" stroke-dasharray="3,2" stroke-width="1.3"/>
+    <text x="217" y="54" fill="#f59e0b" font-size="8" text-anchor="middle" font-family="'JetBrains Mono',monospace">12 P9</text>
+
+    <!-- Bearing Seat 2: D45 h6 x 75 mm -->
+    <rect x="260" y="60" width="75" height="60" fill="none" stroke="#60a5fa" stroke-width="2"/>
+    <line x1="260" y1="60" x2="260" y2="120" stroke="#60a5fa" stroke-width="1.5"/>
+
+    <!-- Thread Pin: M30x1.5 x 30 mm -->
+    <rect x="335" y="72" width="30" height="36" fill="none" stroke="#60a5fa" stroke-width="1.6"/>
+    <line x1="335" y1="75" x2="365" y2="75" stroke="#a1a1aa" stroke-dasharray="2,2" stroke-width="1"/>
+    <line x1="335" y1="105" x2="365" y2="105" stroke="#a1a1aa" stroke-dasharray="2,2" stroke-width="1"/>
+
+    <!-- Dimension Witness & Dimension Lines: Bearing Seat D45 h6 -->
+    <line x1="90" y1="56" x2="90" y2="22" stroke="rgba(52,211,153,0.5)" stroke-width="0.8"/>
+    <line x1="170" y1="56" x2="170" y2="22" stroke="rgba(52,211,153,0.5)" stroke-width="0.8"/>
+    <line x1="94" y1="26" x2="166" y2="26" stroke="#34d399" stroke-width="1" marker-start="url(#arr-g)" marker-end="url(#arr-g)"/>
+    <text x="130" y="21" fill="#34d399" font-size="9.5" font-weight="700" text-anchor="middle" font-family="'JetBrains Mono',monospace">⌀ 45 h6 [Ra 0.8]</text>
+
+    <!-- Total Length Dimension: 330 mm -->
+    <line x1="35" y1="114" x2="35" y2="162" stroke="rgba(96,165,250,0.4)" stroke-width="0.8"/>
+    <line x1="365" y1="110" x2="365" y2="162" stroke="rgba(96,165,250,0.4)" stroke-width="0.8"/>
+    <line x1="39" y1="156" x2="361" y2="156" stroke="#60a5fa" stroke-width="1" marker-start="url(#arr-b)" marker-end="url(#arr-b)"/>
+    <text x="200" y="152" fill="#60a5fa" font-size="9.5" font-weight="700" text-anchor="middle" font-family="'JetBrains Mono',monospace">L = 330 mm (Polotovar ⌀ 70 × 330)</text>
+
+    <!-- GD&T Circular Runout Callout Box -->
+    <g transform="translate(268, 126)">
+      <rect x="0" y="0" width="68" height="16" fill="#090d14" stroke="#f59e0b" stroke-width="1"/>
+      <line x1="18" y1="0" x2="18" y2="16" stroke="#f59e0b" stroke-width="1"/>
+      <line x1="48" y1="0" x2="48" y2="16" stroke="#f59e0b" stroke-width="1"/>
+      <text x="9" y="12" fill="#f59e0b" font-size="10" text-anchor="middle">↗</text>
+      <text x="33" y="12" fill="#fafafa" font-size="9" text-anchor="middle" font-family="'JetBrains Mono',monospace">0.015</text>
+      <text x="58" y="12" fill="#f59e0b" font-size="9" font-weight="700" text-anchor="middle">A</text>
+      <!-- Leader Line to Datum Journal -->
+      <line x1="34" y1="0" x2="34" y2="-6" stroke="#f59e0b" stroke-width="1"/>
+    </g>
+
+    <!-- Datum A Indicator on Left Bearing Journal -->
+    <g transform="translate(130, 120)">
+      <polygon points="0,0 -5,8 5,8" fill="#f59e0b"/>
+      <line x1="0" y1="8" x2="0" y2="18" stroke="#f59e0b" stroke-width="1.2"/>
+      <rect x="-8" y="18" width="16" height="14" fill="#090d14" stroke="#f59e0b" stroke-width="1.2"/>
+      <text x="0" y="29" fill="#f59e0b" font-size="9" font-weight="700" text-anchor="middle">A</text>
+    </g>
   `,
+
   flange: `
-    <circle cx="200" cy="90" r="70" fill="none" stroke="#60a5fa" stroke-width="2"/>
-    <circle cx="200" cy="90" r="30" fill="none" stroke="#60a5fa" stroke-width="2"/>
-    <circle cx="200" cy="90" r="50" fill="none" stroke="#f59e0b" stroke-dasharray="6,4" stroke-width="1"/>
-    <circle cx="200" cy="40" r="5" fill="#34d399"/>
-    <circle cx="200" cy="140" r="5" fill="#34d399"/>
-    <circle cx="150" cy="90" r="5" fill="#34d399"/>
-    <circle cx="250" cy="90" r="5" fill="#34d399"/>
-    <circle cx="165" cy="55" r="5" fill="#34d399"/>
-    <circle cx="235" cy="55" r="5" fill="#34d399"/>
-    <circle cx="165" cy="125" r="5" fill="#34d399"/>
-    <circle cx="235" cy="125" r="5" fill="#34d399"/>
-    <line x1="120" y1="90" x2="280" y2="90" stroke="#f59e0b" stroke-dasharray="6,4" stroke-width="1"/>
-    <line x1="200" y1="15" x2="200" y2="165" stroke="#f59e0b" stroke-dasharray="6,4" stroke-width="1"/>
-    <text x="200" y="172" fill="#34d399" font-size="11" text-anchor="middle">Roztečná kružnice 8× ⌀ 14 H11</text>
+    <defs>
+      <marker id="arr-gf" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 2 L 10 5 L 0 8 z" fill="#34d399"/>
+      </marker>
+      <marker id="arr-bf" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 2 L 10 5 L 0 8 z" fill="#60a5fa"/>
+      </marker>
+    </defs>
+
+    <!-- Technical Drawing Centerlines (ČSN ISO 128) -->
+    <line x1="90" y1="90" x2="310" y2="90" stroke="#f59e0b" stroke-dasharray="10,3,2,3" stroke-width="1.2"/>
+    <line x1="200" y1="10" x2="200" y2="170" stroke="#f59e0b" stroke-dasharray="10,3,2,3" stroke-width="1.2"/>
+
+    <!-- Outer Diameter D160 mm -->
+    <circle cx="200" cy="90" r="74" fill="none" stroke="#60a5fa" stroke-width="2"/>
+    <!-- Pitch Circle Diameter D130 mm (Roztečná kružnice) -->
+    <circle cx="200" cy="90" r="56" fill="none" stroke="#f59e0b" stroke-dasharray="5,4" stroke-width="1"/>
+
+    <!-- O-ring Sealing Groove (Ra 1.6) -->
+    <circle cx="200" cy="90" r="40" fill="none" stroke="#60a5fa" stroke-dasharray="2,2" stroke-width="1.2"/>
+
+    <!-- Center Bore D60 H7 -->
+    <circle cx="200" cy="90" r="26" fill="#090d14" stroke="#34d399" stroke-width="2"/>
+
+    <!-- 8x Bolt Holes: D14 H11 on Pitch Circle R=56 -->
+    <!-- Angles: 0, 45, 90, 135, 180, 225, 270, 315 deg -->
+    <circle cx="256" cy="90" r="5.5" fill="#10b981" stroke="#04140d" stroke-width="1.5"/>
+    <circle cx="240" cy="130" r="5.5" fill="#10b981" stroke="#04140d" stroke-width="1.5"/>
+    <circle cx="200" cy="146" r="5.5" fill="#10b981" stroke="#04140d" stroke-width="1.5"/>
+    <circle cx="160" cy="130" r="5.5" fill="#10b981" stroke="#04140d" stroke-width="1.5"/>
+    <circle cx="144" cy="90" r="5.5" fill="#10b981" stroke="#04140d" stroke-width="1.5"/>
+    <circle cx="160" cy="50" r="5.5" fill="#10b981" stroke="#04140d" stroke-width="1.5"/>
+    <circle cx="200" cy="34" r="5.5" fill="#10b981" stroke="#04140d" stroke-width="1.5"/>
+    <circle cx="240" cy="50" r="5.5" fill="#10b981" stroke="#04140d" stroke-width="1.5"/>
+
+    <!-- Dimension Callouts -->
+    <!-- Pitch Circle Callout -->
+    <line x1="240" y1="50" x2="320" y2="28" stroke="#34d399" stroke-width="1"/>
+    <circle cx="240" cy="50" r="2" fill="#34d399"/>
+    <text x="325" y="26" fill="#34d399" font-size="9" font-weight="700" font-family="'JetBrains Mono',monospace">8× ⌀ 14 H11 (⌀ 130)</text>
+
+    <!-- Center Bore Callout -->
+    <line x1="200" y1="90" x2="105" y2="40" stroke="#60a5fa" stroke-width="1"/>
+    <circle cx="200" cy="90" r="2" fill="#60a5fa"/>
+    <text x="100" y="36" fill="#60a5fa" font-size="9" font-weight="700" text-anchor="end" font-family="'JetBrains Mono',monospace">⌀ 60 H7 [Ra 1.6]</text>
+
+    <!-- Outer Flange Dimension -->
+    <line x1="200" y1="164" x2="200" y2="174" stroke="rgba(96,165,250,0.5)" stroke-width="0.8"/>
+    <text x="200" y="174" fill="#a1a1aa" font-size="8.5" text-anchor="middle" font-family="'JetBrains Mono',monospace">⌀ 160 × 45 mm · Nerez 1.4301 (Atest 3.1)</text>
   `,
+
   frame: `
-    <rect x="60" y="30" width="280" height="120" fill="none" stroke="#60a5fa" stroke-width="2.5"/>
-    <line x1="150" y1="30" x2="150" y2="150" stroke="#60a5fa" stroke-width="2"/>
-    <line x1="250" y1="30" x2="250" y2="150" stroke="#60a5fa" stroke-width="2"/>
-    <polygon points="60,30 80,30 60,50" fill="#f59e0b"/>
-    <polygon points="340,30 320,30 340,50" fill="#f59e0b"/>
-    <polygon points="60,150 80,150 60,130" fill="#f59e0b"/>
-    <polygon points="340,150 320,150 340,130" fill="#f59e0b"/>
-    <text x="200" y="22" fill="#34d399" font-size="11" text-anchor="middle">Jäckl 80×80×5 · Svařenec dle ČSN EN ISO 5817-B</text>
-    <text x="200" y="95" fill="#a1a1aa" font-size="10" text-anchor="middle">Koutové svary a = 5 mm</text>
+    <defs>
+      <marker id="arr-frm" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 2 L 10 5 L 0 8 z" fill="#34d399"/>
+      </marker>
+    </defs>
+
+    <!-- Welded Beam Frame (Outer Rectangle 80x80x5 Profile) -->
+    <rect x="50" y="25" width="300" height="120" fill="none" stroke="#60a5fa" stroke-width="2.5"/>
+    <rect x="62" y="37" width="276" height="96" fill="none" stroke="rgba(96,165,250,0.4)" stroke-width="1" stroke-dasharray="3,3"/>
+
+    <!-- Central Vertical Stiffener Post -->
+    <line x1="200" y1="25" x2="200" y2="145" stroke="#60a5fa" stroke-width="2.5"/>
+    <line x1="188" y1="37" x2="188" y2="133" stroke="rgba(96,165,250,0.4)" stroke-width="1" stroke-dasharray="3,3"/>
+    <line x1="212" y1="37" x2="212" y2="133" stroke="rgba(96,165,250,0.4)" stroke-width="1" stroke-dasharray="3,3"/>
+
+    <!-- Gusset Plates (Zesilující trojúhelníkové výztuhy v rozích) -->
+    <polygon points="50,25 78,25 50,53" fill="rgba(245,158,11,0.25)" stroke="#f59e0b" stroke-width="1.2"/>
+    <polygon points="350,25 322,25 350,53" fill="rgba(245,158,11,0.25)" stroke="#f59e0b" stroke-width="1.2"/>
+    <polygon points="50,145 78,145 50,117" fill="rgba(245,158,11,0.25)" stroke="#f59e0b" stroke-width="1.2"/>
+    <polygon points="350,145 322,145 350,117" fill="rgba(245,158,11,0.25)" stroke="#f59e0b" stroke-width="1.2"/>
+
+    <!-- ISO 5817-B Fillet Weld Callouts (Koutové svary a=5 mm) -->
+    <g transform="translate(75, 48)">
+      <line x1="0" y1="0" x2="22" y2="-18" stroke="#f59e0b" stroke-width="1"/>
+      <line x1="22" y1="-18" x2="68" y2="-18" stroke="#f59e0b" stroke-width="1"/>
+      <polygon points="30,-18 36,-13 42,-18" fill="#f59e0b"/>
+      <text x="48" y="-21" fill="#f59e0b" font-size="8.5" font-weight="700" font-family="'JetBrains Mono',monospace">a5</text>
+    </g>
+
+    <!-- Dimension Lines: 1200 x 800 mm Frame -->
+    <line x1="50" y1="152" x2="350" y2="152" stroke="#34d399" stroke-width="1" marker-start="url(#arr-frm)" marker-end="url(#arr-frm)"/>
+    <text x="200" y="165" fill="#34d399" font-size="9" font-weight="700" text-anchor="middle" font-family="'JetBrains Mono',monospace">1 200 mm · Jäckl 80×80×5 mm (S355J2)</text>
+    <text x="200" y="16" fill="#a1a1aa" font-size="8.5" text-anchor="middle" font-family="'JetBrains Mono',monospace">Svařenec dle ČSN EN ISO 5817-B · Svářeč EN ISO 9606</text>
   `
+};
+
+const OCR_BOXES = {
+  shaft: [
+    { top: '10%', left: '22%', width: '22%', height: '36%', cls: 'ocr-box-green', tag: 'Lícování: ⌀ 45 h6 (Broušení)' },
+    { top: '22%', left: '48%', width: '16%', height: '34%', cls: 'ocr-box-blue', tag: 'Drážka: 12 P9 (DIN 6885)' },
+    { top: '64%', left: '66%', width: '21%', height: '28%', cls: 'ocr-box-amber', tag: 'GD&T: ↗ 0.015 A (Házivost)' },
+    { top: '78%', left: '5%', width: '36%', height: '18%', cls: 'ocr-box-blue', tag: 'Razítko: 42CrMo4+QT / ČKD' }
+  ],
+  flange: [
+    { top: '10%', left: '38%', width: '28%', height: '34%', cls: 'ocr-box-green', tag: 'Rozteč: 8× ⌀ 14 H11 na ⌀ 130' },
+    { top: '38%', left: '42%', width: '16%', height: '28%', cls: 'ocr-box-blue', tag: 'Díra: ⌀ 60 H7 (Lícování Ra 1.6)' },
+    { top: '28%', left: '34%', width: '32%', height: '46%', cls: 'ocr-box-amber', tag: 'Drážka O-kroužek (Ra 1.6)' },
+    { top: '78%', left: '5%', width: '36%', height: '18%', cls: 'ocr-box-blue', tag: 'Materiál: Nerez 1.4301 (Atest 3.1)' }
+  ],
+  frame: [
+    { top: '10%', left: '8%', width: '24%', height: '32%', cls: 'ocr-box-amber', tag: 'Svar: Koutový a=5 (ISO 5817-B)' },
+    { top: '16%', left: '44%', width: '15%', height: '64%', cls: 'ocr-box-blue', tag: 'Profil: Jäckl 80×80×5 (S355J2)' },
+    { top: '10%', left: '10%', width: '80%', height: '74%', cls: 'ocr-box-green', tag: 'Geometrie: Úhlovost ±0.5° (1200×800)' },
+    { top: '78%', left: '5%', width: '36%', height: '18%', cls: 'ocr-box-blue', tag: 'Povrch: Žárový zinek EN ISO 1461' }
+  ]
 };
 
 const SCENARIOS = {
@@ -486,19 +694,35 @@ const SCENARIOS = {
     mat: '42CrMo4+QT (Zušlechtěná ocel)',
     stock: 'Kruhová tyč ⌀ 70 × 330 mm',
     tol: '⌀ 45 h6 (Broušení pod ložiska)',
-    qty: 50,
+    defaultQty: 50,
     machine: '1× CNC soustruh Okuma LB3000 + Hrotová bruska',
     staff: '1× Technolog (1.5 min HITL) · 1× Operátor CNC',
-    materialUsage: 'Tyčovina ⌀ 70 mm celkem 16.5 m (415 kg 42CrMo4, prořez 4.2 %)',
-    baseCost: 895,
-    matLbl: 'Hutní materiál (Polotovar 8.3 kg):',
-    matCost: 320,
-    cncLbl: 'CNC Soustružení (18.5 min @ 1 200 Kč/h):',
-    cncCost: 370,
-    grindLbl: 'Přesné broušení průměru ⌀ 45 h6:',
-    grindCost: 110,
-    extraLbl: 'Kooperace (Zušlechtění):',
-    extraCost: 95,
+    materialUsage: 'Tyčovina ⌀ 70 mm celkem 16.5 m (415 kg 42CrMo4, prořez 18.1 %)',
+
+    // Manufacturing Cost Model (ČSN normování: T_norma = t_bc/n + t_as)
+    t_bc_min: 45,
+    setup_rate: 1000,
+    setup_cost_batch: 750, // 45 min @ 1 000 Kč/h
+
+    t_as_min: 18.5,
+    machining_rate: 1200,
+    cnc_cost: 370, // 18.5 min @ 1 200 Kč/h
+
+    grind_cost: 110, // Hrotová bruska 6 min @ 1 100 Kč/h
+    mat_cost: 320,   // Tyč 8.3 kg @ 38.5 Kč/kg
+    extra_cost: 95,  // Zušlechtění 42CrMo4+QT v kalírně s atestem
+
+    matLbl: 'Hutní polotovar (tyčovina ⌀ 70 × 330 mm):',
+    matSub: 'Hrubá váha 8.3 kg · Čistá váha 6.8 kg (prořez 18.1 %) @ 38.5 Kč/kg',
+    setupLbl: 'Přípravný čas & seřízení dávky (t_bc):',
+    setupSub: 'Seřízení 45 min @ 1 000 Kč/h seřizovač (= 750 Kč na dávku / {qty} ks)',
+    cncLbl: 'Kusový řezný čas CNC (t_as):',
+    cncSub: 'CNC soustruh Okuma LB3000 (18.5 min @ 1 200 Kč/h strojní sazba)',
+    grindLbl: 'Přesné broušení čepů ⌀ 45 h6 (Ra 0.8):',
+    grindSub: 'Hrotová bruska (6.0 min @ 1 100 Kč/h broušení pod ložiska)',
+    extraLbl: 'Kooperace (Tepelné úpravy):',
+    extraSub: 'Zušlechtění 42CrMo4+QT v kalírně s atestem (11.5 Kč/kg)',
+
     matchName: 'Referenční zakázka: #Z-2025-1102 (Hřídel náhonu)',
     matchMeta: 'Listopad 2025 · 60 ks',
     matchMachine: 'Stroj: CNC soustruh Okuma LB3000 · Skutečný čas: 19.2 min / ks',
@@ -507,25 +731,41 @@ const SCENARIOS = {
     stamp: 'Rohové razítko: ČKD / Zakázka #RFQ-0418',
     itemText: 'Hřídel převodovky 42CrMo4'
   },
+
   flange: {
     key: 'flange',
     title: 'Příruba ventilu — Výkres #F-2940-C',
     mat: 'Nerez 1.4301 (AISI 304)',
     stock: 'Kruhová příruba ⌀ 160 × 45 mm',
     tol: 'Roztečná kružnice 8× ⌀ 14 H11',
-    qty: 30,
+    defaultQty: 25,
     machine: '1× 5osé CNC centrum Hermle C400 (chlazení středem)',
     staff: '1× Technolog (2 min HITL) · 1× Seřizovač 5 os',
-    materialUsage: 'Kruhové přířezy ⌀ 160 × 45 mm (30 ks, 210 kg nerezu 1.4301)',
-    baseCost: 1420,
-    matLbl: 'Nerezový kruhový přířez 1.4301:',
-    matCost: 580,
-    cncLbl: '5osé frézování Hermle C400 (24.2 min):',
-    cncCost: 610,
+    materialUsage: 'Kruhové přířezy ⌀ 160 × 45 mm (25 ks, 175 kg nerezu 1.4301)',
+
+    t_bc_min: 60,
+    setup_rate: 1200,
+    setup_cost_batch: 1200, // 60 min @ 1 200 Kč/h
+
+    t_as_min: 24.2,
+    machining_rate: 1500,
+    cnc_cost: 605, // 24.2 min @ 1 500 Kč/h
+
+    grind_cost: 110, // NC vrtání a zahloubení 8x otvorů H11
+    mat_cost: 580,   // Nerezový přířez 1.4301
+    extra_cost: 120,  // Moření a pasivace nerezu s atestem
+
+    matLbl: 'Nerezový kruhový přířez ⌀ 160 × 45 mm:',
+    matSub: 'Jakost 1.4301 (AISI 304) · Atest 3.1 dle EN 10204 @ 138 Kč/kg',
+    setupLbl: 'Přípravný čas & seřízení dávky (t_bc):',
+    setupSub: 'Seřízení a upnutí 60 min @ 1 200 Kč/h seřizovač 5 os (= 1 200 Kč na dávku / {qty} ks)',
+    cncLbl: '5osé frézování Hermle C400 (t_as):',
+    cncSub: 'Strojní řezný čas (24.2 min @ 1 500 Kč/h, chlazení středem vřetena)',
     grindLbl: 'Vrtání a srážení 8× otvorů H11:',
-    grindCost: 110,
-    extraLbl: 'Moření a pasivace nerezu:',
-    extraCost: 120,
+    grindSub: 'NC vrtání na dělicí hlavě (4.4 min @ 1 500 Kč/h na rozteči ⌀ 130)',
+    extraLbl: 'Kooperace (Povrchová úprava):',
+    extraSub: 'Moření a pasivace nerezu v lázni s protokolem o čistotě',
+
     matchName: 'Referenční zakázka: #Z-2025-0988 (Příruba potrubí)',
     matchMeta: 'Září 2025 · 40 ks',
     matchMachine: 'Stroj: 5osé CNC centrum Hermle C400 · Skutečný čas: 25.0 min / ks',
@@ -534,25 +774,41 @@ const SCENARIOS = {
     stamp: 'Rohové razítko: Armatury Servis / Zakázka #RFQ-0422',
     itemText: 'Příruba ventilu nerez 1.4301'
   },
+
   frame: {
     key: 'frame',
     title: 'Svařenec rámu nosníku — Výkres #R-1022',
     mat: 'Konstrukční ocel S355J2',
     stock: 'Profil Jäckl 80×80×5 mm (12 m)',
     tol: 'Úhlovost svařence ±0.5°',
-    qty: 15,
+    defaultQty: 10,
     machine: '1× Pásová pila Bomar + 1× Svařovací box Fronius MIG/MAG',
     staff: '1× Technolog (1 min HITL) · 1× Pilař + 1× Svářeč EN ISO 9606',
-    materialUsage: 'Profily Jäckl 80×80×5 mm (180 m, 1 850 kg oceli S355J2)',
-    baseCost: 2850,
+    materialUsage: 'Profily Jäckl 80×80×5 mm (120 m, 1 230 kg oceli S355J2)',
+
+    t_bc_min: 90,
+    setup_rate: 900,
+    setup_cost_batch: 1350, // 90 min @ 900 Kč/h (příprava šablony)
+
+    t_as_min: 30.0,
+    machining_rate: 900,
+    cnc_cost: 450, // Bomar dělení a úkosy
+
+    grind_cost: 380, // Sestavení ve svařovacím přípravku Demmeler
+    mat_cost: 1150,  // Profily Jäckl 80x80x5
+    extra_cost: 870,  // MIG/MAG svařování ISO 5817-B + žárové zinkování EN ISO 1461
+
     matLbl: 'Hutní profily Jäckl 80×80×5 mm:',
-    matCost: 1150,
-    cncLbl: 'Dělení na pásové pile Bomar + úkosy:',
-    cncCost: 450,
-    grindLbl: 'Sestavení ve svařovacím přípravku:',
-    grindCost: 380,
-    extraLbl: 'MIG/MAG svařování + Žárové zinkování:',
-    extraCost: 870,
+    matSub: 'Ocel S355J2 · Atest EN 10204 3.1 · 12 m na kus s prořezem 5 %',
+    setupLbl: 'Příprava svařovacího stolu & seřízení (t_bc):',
+    setupSub: 'Nastavení dorazů Demmeler a přípravků (90 min @ 900 Kč/h = 1 350 Kč na dávku / {qty} ks)',
+    cncLbl: 'Dělení na pásové pile Bomar + úkosy (t_as):',
+    cncSub: 'Přesné řezání pod úhly 45° a odjehlení hran (30 min @ 900 Kč/h)',
+    grindLbl: 'Sestavení a stehování ve stole:',
+    grindSub: 'Fixace geometrie, kontrola pravoúhlosti křížem (25 min @ 900 Kč/h)',
+    extraLbl: 'MIG/MAG sváření & Žárové zinkování:',
+    extraSub: 'Sváření EN ISO 9606 (a=5) + Žárové zinkování dle EN ISO 1461',
+
     matchName: 'Referenční zakázka: #Z-2025-0614 (Rám stolu)',
     matchMeta: 'Červen 2025 · 10 ks',
     matchMachine: 'Pracoviště: Zámečnická dílna + Pila Bomar · Skutečný čas: 47.5 min / ks',
@@ -564,29 +820,75 @@ const SCENARIOS = {
 };
 
 let currentSc = SCENARIOS.shaft;
+let currentQty = 50;
 let marginPct = 28;
 
+function renderOcrBoxes(scKey) {
+  const container = document.getElementById('cad-ocr-boxes');
+  if (!container) return;
+  const boxes = OCR_BOXES[scKey] || [];
+  container.innerHTML = boxes.map(b => `
+    <div class="ocr-box ${b.cls}" style="top:${b.top};left:${b.left};width:${b.width};height:${b.height}">
+      <span class="ocr-tag">${b.tag}</span>
+    </div>
+  `).join('');
+}
+
+function setBatchQty(qty) {
+  currentQty = qty;
+  // Update batch pills UI
+  const pills = document.querySelectorAll('#batch-pills .batch-pill');
+  pills.forEach(p => {
+    const pQty = parseInt(p.textContent, 10);
+    p.classList.toggle('active', pQty === qty);
+  });
+  updateCalculation();
+}
+
 function updateCalculation() {
-  const price = Math.round(currentSc.baseCost / (1 - marginPct / 100));
-  const batchTotal = price * currentSc.qty;
+  // Industrial Machining Formula: T_norma = t_bc / n + t_as
+  const unitSetup = Math.round(currentSc.setup_cost_batch / currentQty);
+  const baseCost = currentSc.mat_cost + unitSetup + currentSc.cnc_cost + currentSc.grind_cost + currentSc.extra_cost;
+  const price = Math.round(baseCost / (1 - marginPct / 100));
+  const batchTotal = price * currentQty;
 
+  // Batch Selector Display
+  const batchDisp = document.getElementById('batch-size-display');
+  if (batchDisp) batchDisp.textContent = `${currentQty} kusů v dávce`;
+
+  // Dynamic Setup Time Cost Row
+  const costSetup = document.getElementById('cost-setup');
+  if (costSetup) costSetup.textContent = unitSetup.toLocaleString('cs-CZ') + ' Kč / ks';
+  const costSetupBatch = document.getElementById('cost-setup-batch');
+  if (costSetupBatch) {
+    costSetupBatch.textContent = `${currentSc.setup_cost_batch.toLocaleString('cs-CZ')} Kč celkem (${currentSc.t_bc_min} min @ ${currentSc.setup_rate.toLocaleString('cs-CZ')} Kč/h)`;
+  }
+  const subSetup = document.getElementById('sub-setup');
+  if (subSetup) {
+    subSetup.textContent = currentSc.setupSub.replace('{qty}', currentQty);
+  }
+
+  // Margin & Unit Price
   document.getElementById('margin-val').textContent = marginPct + ' %';
-  document.getElementById('calc-base').textContent = currentSc.baseCost.toLocaleString('cs-CZ') + ' Kč / ks';
+  document.getElementById('calc-base').textContent = baseCost.toLocaleString('cs-CZ') + ' Kč / ks';
   document.getElementById('total-unit-price').textContent = price.toLocaleString('cs-CZ') + ' CZK / ks';
-  document.getElementById('total-batch-price').textContent = `Celkem: ${batchTotal.toLocaleString('cs-CZ')} CZK (${currentSc.qty} ks) · Dodání: 14 dní`;
+  document.getElementById('total-batch-price').textContent = `Celkem za sérii: ${batchTotal.toLocaleString('cs-CZ')} CZK (${currentQty} ks) · Dodání: 14 dní`;
 
+  // PDF Quote Preview
   document.getElementById('pdf-item').textContent = currentSc.itemText;
   document.getElementById('pdf-unit').textContent = price.toLocaleString('cs-CZ') + ' CZK bez DPH';
   document.getElementById('pdf-total').textContent = batchTotal.toLocaleString('cs-CZ') + ' CZK';
+  document.getElementById('val-qty').textContent = `${currentQty} kusů (kalkulovaná série)`;
 }
 
 function loadScenario(scKey) {
   currentSc = SCENARIOS[scKey] || SCENARIOS.shaft;
+  currentQty = currentSc.defaultQty;
+
   document.getElementById('draw-title').textContent = currentSc.title;
   document.getElementById('val-mat').textContent = currentSc.mat;
   document.getElementById('val-stock').textContent = currentSc.stock;
   document.getElementById('val-tol').textContent = currentSc.tol;
-  document.getElementById('val-qty').textContent = currentSc.qty + ' kusů';
   document.getElementById('draw-file').textContent = currentSc.fileName;
   document.getElementById('draw-stamp').textContent = currentSc.stamp;
 
@@ -604,21 +906,44 @@ function loadScenario(scKey) {
     cadSvg.innerHTML = CAD_SVGS[scKey];
   }
 
+  // Render CV OCR Bounding Boxes
+  renderOcrBoxes(scKey);
+
   // Update Historical Reference Card
   document.getElementById('match-ref-title').textContent = currentSc.matchName;
   document.getElementById('match-ref-meta').textContent = currentSc.matchMeta;
   document.getElementById('match-ref-machine').textContent = currentSc.matchMachine;
   document.getElementById('match-ref-ai').textContent = `✓ AI navržený řezný čas: ${currentSc.matchTime} (ověřeno z telemetrie)`;
 
-  // Update Breakdown Rows
+  // Update Cost Breakdown Labels & Subtitles
   document.getElementById('lbl-mat').textContent = currentSc.matLbl;
-  document.getElementById('cost-mat').textContent = currentSc.matCost.toLocaleString('cs-CZ') + ' Kč / ks';
+  const subMat = document.getElementById('sub-mat');
+  if (subMat) subMat.textContent = currentSc.matSub;
+  document.getElementById('cost-mat').textContent = currentSc.mat_cost.toLocaleString('cs-CZ') + ' Kč / ks';
+
+  document.getElementById('lbl-setup').textContent = currentSc.setupLbl;
+
   document.getElementById('lbl-cnc').textContent = currentSc.cncLbl;
-  document.getElementById('cost-cnc').textContent = currentSc.cncCost.toLocaleString('cs-CZ') + ' Kč / ks';
+  const subCnc = document.getElementById('sub-cnc');
+  if (subCnc) subCnc.textContent = currentSc.cncSub;
+  document.getElementById('cost-cnc').textContent = currentSc.cnc_cost.toLocaleString('cs-CZ') + ' Kč / ks';
+
   document.getElementById('lbl-grind').textContent = currentSc.grindLbl;
-  document.getElementById('cost-grind').textContent = currentSc.grindCost.toLocaleString('cs-CZ') + ' Kč / ks';
+  const subGrind = document.getElementById('sub-grind');
+  if (subGrind) subGrind.textContent = currentSc.grindSub;
+  document.getElementById('cost-grind').textContent = currentSc.grind_cost.toLocaleString('cs-CZ') + ' Kč / ks';
+
   document.getElementById('lbl-extra').textContent = currentSc.extraLbl;
-  document.getElementById('cost-extra').textContent = currentSc.extraCost.toLocaleString('cs-CZ') + ' Kč / ks';
+  const subExtra = document.getElementById('sub-extra');
+  if (subExtra) subExtra.textContent = currentSc.extraSub;
+  document.getElementById('cost-extra').textContent = currentSc.extra_cost.toLocaleString('cs-CZ') + ' Kč / ks';
+
+  // Sync batch pills UI to currentQty
+  const pills = document.querySelectorAll('#batch-pills .batch-pill');
+  pills.forEach(p => {
+    const pQty = parseInt(p.textContent, 10);
+    p.classList.toggle('active', pQty === currentQty);
+  });
 
   // Reset Approval state
   const appBtn = document.getElementById('btn-approve');
@@ -652,8 +977,10 @@ document.getElementById('btn-approve').onclick = () => {
   }
   const s = document.getElementById('approve-success');
   s.style.display = 'block';
-  const price = Math.round(currentSc.baseCost / (1 - marginPct / 100));
-  const batchTotal = price * currentSc.qty;
+  const unitSetup = Math.round(currentSc.setup_cost_batch / currentQty);
+  const baseCost = currentSc.mat_cost + unitSetup + currentSc.cnc_cost + currentSc.grind_cost + currentSc.extra_cost;
+  const price = Math.round(baseCost / (1 - marginPct / 100));
+  const batchTotal = price * currentQty;
   s.textContent = `✓ Nabídka #NAB-2026-0891 (${batchTotal.toLocaleString('cs-CZ')} CZK) odeslána zákazníkovi #842. Zakázka zapsána do Helios iNuvio.`;
 
   const btn = document.getElementById('btn-approve');
@@ -704,7 +1031,7 @@ function handleNavClick(idx) {
 }
 
 // Initial render
-updateCalculation();
+loadScenario('shaft');
 </script>
 </body>
 </html>
