@@ -158,23 +158,120 @@ footer{padding:48px 0;border-top:1px solid var(--line);color:var(--muted);font-s
   .checks span{white-space:normal}
 }
 </style>
-</head>
+<!-- aq-site-css:start -->
+<style>
+/* Shared top nav + footer for static pages (case studies). Mirrors the top nav and footer in
+   index.html, which is a templated SPA and can't be included directly. Edit here, then run
+   node scripts/sync-site-chrome.js. Prefixed aqn-/aqf- so page styles for nav/footer don't apply. */
+.aqn,.aqn-drawer,.aqf{line-height:normal;letter-spacing:normal}
+.aqn{position:sticky;top:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px clamp(20px,4vw,48px);background:rgba(10,10,11,.8);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.07);font-family:'Geist',system-ui,sans-serif}
+.aqn a{text-decoration:none}
+.aqn-logo{display:flex;align-items:center;gap:8px}
+.aqn-dots{display:flex;align-items:center;gap:4px}
+.aqn-dots i{display:block;background:#52525b}
+.aqn-dots i:nth-child(1),.aqn-dots i:nth-child(5){width:5px;height:5px;border-radius:50%}
+.aqn-dots i:nth-child(2),.aqn-dots i:nth-child(4){width:12px;height:1px}
+.aqn-dots i:nth-child(3){width:7px;height:7px;border-radius:50%;background:#34d399}
+.aqn-word{font-family:'Unbounded',sans-serif;font-weight:700;font-size:18px;letter-spacing:-.03em;color:#fafafa}
+.aqn-word span{color:#34d399}
+.aqn-links{display:flex;align-items:center;gap:clamp(10px,2vw,20px);justify-content:flex-end}
+.aqn-menu{position:relative}
+.aqn-trigger{background:transparent;border:0;color:#a1a1aa;font-size:13.5px;cursor:pointer;font-family:'Geist',sans-serif;font-weight:500;padding:4px 8px;display:flex;align-items:center;gap:4px}
+.aqn-trigger:hover,.aqn-trigger[aria-expanded="true"],.aqn-link:hover{color:#fafafa}
+.aqn-trigger svg{transition:transform .2s}
+.aqn-trigger[aria-expanded="true"] svg{transform:rotate(180deg)}
+.aqn-panel{display:none;position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:10px;background:#111113;border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:8px;width:300px;box-shadow:0 20px 50px rgba(0,0,0,.55);z-index:99}
+.aqn-menu.open .aqn-panel{display:block}
+.aqn-row{border-radius:6px;padding:11px 10px;color:#fafafa;font-size:13.5px;font-weight:600;display:grid;grid-template-columns:22px 1fr 14px;align-items:center;gap:10px}
+.aqn-row:hover{background:rgba(255,255,255,.04)}
+.aqn-row em{font-style:normal;font-family:'Geist Mono',monospace;font-size:10.5px;color:#34d399}
+.aqn-row svg{color:#52525b}
+.aqn-row:hover svg{color:#34d399}
+.aqn-all{display:block;border-top:1px solid rgba(255,255,255,.08);margin-top:6px;padding:12px 10px 6px;color:#34d399;font-family:'Geist Mono',monospace;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.aqn-link{color:#a1a1aa;font-size:13.5px;font-weight:500}
+.aqn-link[aria-current="page"]{color:#fafafa}
+.aqn-lang{display:flex;align-items:center;border:1px solid rgba(255,255,255,.1);border-radius:4px;overflow:hidden}
+.aqn-lang a{padding:6px 9px;font-family:'Geist Mono',monospace;font-size:11.5px;font-weight:700;color:#71717a}
+.aqn-lang a.on{background:#34d399;color:#04140d}
+.aqn-cta{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border:1px solid #34d399;color:#000;background:#34d399;border-radius:4px;font-size:12.5px;font-weight:700;transition:transform .2s,box-shadow .2s;box-shadow:0 4px 12px rgba(52,211,153,.15)}
+.aqn-cta:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(52,211,153,.3)}
+.aqn-burger{display:none;background:transparent;border:1px solid rgba(255,255,255,.14);border-radius:6px;color:#fafafa;width:40px;height:40px;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
+.aqn-drawer{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.7);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);font-family:'Geist',system-ui,sans-serif}
+.aqn-drawer[hidden]{display:none}
+.aqn-sheet{position:absolute;top:0;right:0;bottom:0;width:min(88vw,360px);background:#0a0a0b;border-left:1px solid rgba(255,255,255,.1);box-shadow:-20px 0 60px rgba(0,0,0,.5);overflow-y:auto;padding:16px 20px 28px;box-sizing:border-box;display:flex;flex-direction:column}
+.aqn-sheet a{text-decoration:none}
+.aqn-close{align-self:flex-end;background:transparent;border:1px solid rgba(255,255,255,.14);border-radius:6px;color:#fafafa;width:40px;height:40px;font-size:16px;cursor:pointer;margin-bottom:8px}
+.aqn-sec{border-bottom:1px solid rgba(255,255,255,.08);padding:6px 0}
+.aqn-sec summary{list-style:none;display:flex;align-items:center;justify-content:space-between;color:#fafafa;font-size:16px;font-weight:600;padding:12px 4px;cursor:pointer;min-height:44px;box-sizing:border-box}
+.aqn-sec summary::-webkit-details-marker{display:none}
+.aqn-sec[open] summary svg{transform:rotate(180deg)}
+.aqn-sec .aqn-row{padding:10px 4px}
+.aqn-sheet > .aqn-mlink{display:block;color:#fafafa;font-size:16px;font-weight:600;padding:14px 4px;border-bottom:1px solid rgba(255,255,255,.08)}
+.aqn-sheet .aqn-lang{align-self:flex-start;margin:18px 4px 0}
+.aqn-sheet .aqn-cta{justify-content:center;margin-top:18px;padding:12px 16px;font-size:14px}
+@media (max-width:860px){.aqn-links{display:none}.aqn-burger{display:inline-flex}}
+
+.aqf{max-width:1280px;margin:0 auto;padding:32px clamp(20px,4vw,48px);border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;text-align:center;font-family:'JetBrains Mono',monospace;box-sizing:border-box}
+.aqf a{text-decoration:none;color:#71717a;font-size:12px}
+.aqf a:hover{color:#fafafa}
+.aqf-id{display:flex;flex-direction:column;gap:2px}
+.aqf-id span{font-size:12px;color:#71717a}
+.aqf-id span + span,.aqf-id a{font-size:11px;color:#52525b}
+.aqf-links{display:flex;align-items:center;gap:22px;flex-wrap:wrap;justify-content:center}
+.aqf a.aqf-cta{font-weight:700;color:#34d399;border:1px solid #34d399;padding:4px 10px;border-radius:4px}
+.aqf a.aqf-cta:hover{background:#34d399;color:#000}
+.aqf a.aqf-icon{display:flex}
+.aqf a.aqf-icon:hover{color:#34d399}
+.aqf a.aqf-portal{font-size:11px;border:1px solid rgba(255,255,255,.1);padding:4px 8px;border-radius:4px}
+.aqf a.aqf-portal:hover{color:#34d399;border-color:#34d399}
+.aqf-tag{font-size:12px;color:#52525b;letter-spacing:.03em}
+@media (max-width:640px){.aqf{justify-content:center}}
+</style>
+<!-- aq-site-css:end --></head>
 <body>
 
-<nav>
-  <div class="wrap">
-    <a href="/" class="logo" aria-label="AERISQ Domů">
-      <div class="dots"><span class="d"></span><span class="b"></span><span class="c"></span></div>
-      <b>AERIS<em>Q</em></b>
-    </a>
-    <div class="nav-r">
-      <a href="/case-studies" class="nav-back">← Případové studie</a>
-      <a href="/obory/strojirenstvi-vyroba">Obor Strojírenství</a>
-      <a href="/demo/strojirenstvi" class="btn">Živá ukázka (Demo)</a>
-      <a href="#audit" class="btn primary">Domluvit audit</a>
+<!-- aq-site-nav:start -->
+<header class="aqn">
+  <a class="aqn-logo" href="/" aria-label="AerisQ, domů">
+    <span class="aqn-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+    <span class="aqn-word">Aeris<span>Q</span></span>
+  </a>
+  <div class="aqn-links" role="navigation" aria-label="Hlavní navigace">
+    <div class="aqn-menu">
+      <button type="button" class="aqn-trigger" aria-expanded="false" aria-haspopup="true">Nabídka <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+      <div class="aqn-panel" role="menu">
+        <a class="aqn-row" role="menuitem" href="/nabidka/ai-integrace"><em>01</em><span>Integrace AI</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a><a class="aqn-row" role="menuitem" href="/nabidka/mvp-engineering"><em>02</em><span>Rychlé prototypování</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a><a class="aqn-row" role="menuitem" href="/nabidka/enterprise-software"><em>03</em><span>Enterprise škálovatelnost</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a><a class="aqn-row" role="menuitem" href="/nabidka/trenink-a-prednasky"><em>04</em><span>Trénink týmů & přednášky</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
+        <a class="aqn-all" href="/nabidka">Celá nabídka →</a>
+      </div>
     </div>
+    <div class="aqn-menu">
+      <button type="button" class="aqn-trigger" aria-expanded="false" aria-haspopup="true">Odvětví <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+      <div class="aqn-panel" role="menu">
+        <a class="aqn-row" role="menuitem" href="/obory/hotelnictvi-restaurace"><em>01</em><span>Hotelnictví & restaurace</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a><a class="aqn-row" role="menuitem" href="/obory/reality-development"><em>02</em><span>Reality & development</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a><a class="aqn-row" role="menuitem" href="/obory/ecommerce-logistika"><em>03</em><span>E-commerce & Logistika</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a><a class="aqn-row" role="menuitem" href="/obory/strojirenstvi-vyroba"><em>04</em><span>Strojírenství & Výroba</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
+        <a class="aqn-all" href="/obory">Všechny obory →</a>
+      </div>
+    </div>
+    <a class="aqn-link" href="/case-studies" aria-current="page">Případové studie</a>
+    <a class="aqn-link" href="/careers">Kariéra</a>
+    <div class="aqn-lang" role="group" aria-label="Jazyk"><a class="on" href="/case-studies/strojirenstvi" aria-current="true">CS</a><a href="/en">EN</a></div>
+    <a class="aqn-cta" href="#audit">Zahájit audit →</a>
   </div>
-</nav>
+  <button type="button" class="aqn-burger" aria-label="Menu" aria-expanded="false" aria-controls="aqn-drawer">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+  </button>
+</header>
+<div class="aqn-drawer" id="aqn-drawer" hidden>
+  <div class="aqn-sheet" role="dialog" aria-modal="true" aria-label="Menu">
+    <button type="button" class="aqn-close" aria-label="Zavřít menu">✕</button>
+    <details class="aqn-sec"><summary>Nabídka <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></summary><a class="aqn-row" role="menuitem" href="/nabidka/ai-integrace"><em>01</em><span>Integrace AI</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a><a class="aqn-row" role="menuitem" href="/nabidka/mvp-engineering"><em>02</em><span>Rychlé prototypování</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a><a class="aqn-row" role="menuitem" href="/nabidka/enterprise-software"><em>03</em><span>Enterprise škálovatelnost</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a><a class="aqn-row" role="menuitem" href="/nabidka/trenink-a-prednasky"><em>04</em><span>Trénink týmů & přednášky</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a><a class="aqn-all" href="/nabidka">Celá nabídka →</a></details>
+    <details class="aqn-sec"><summary>Odvětví <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></summary><a class="aqn-row" role="menuitem" href="/obory/hotelnictvi-restaurace"><em>01</em><span>Hotelnictví & restaurace</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a><a class="aqn-row" role="menuitem" href="/obory/reality-development"><em>02</em><span>Reality & development</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a><a class="aqn-row" role="menuitem" href="/obory/ecommerce-logistika"><em>03</em><span>E-commerce & Logistika</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a><a class="aqn-row" role="menuitem" href="/obory/strojirenstvi-vyroba"><em>04</em><span>Strojírenství & Výroba</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a><a class="aqn-all" href="/obory">Všechny obory →</a></details>
+    <a class="aqn-mlink" href="/case-studies">Případové studie</a>
+    <a class="aqn-mlink" href="/careers">Kariéra</a>
+    <div class="aqn-lang" role="group" aria-label="Jazyk"><a class="on" href="/case-studies/strojirenstvi" aria-current="true">CS</a><a href="/en">EN</a></div>
+    <a class="aqn-cta" href="#audit">Zahájit audit →</a>
+  </div>
+</div>
+<!-- aq-site-nav:end -->
 
 <main class="wrap">
   <div class="hero">
@@ -573,17 +670,30 @@ footer{padding:48px 0;border-top:1px solid var(--line);color:var(--muted);font-s
   </section>
 </main>
 
-<footer>
-  <div class="wrap foot-r">
-    <div>© 2026 AERISQ s.r.o. · AI inženýrské studio pro reálný provoz</div>
-    <div style="display:flex;gap:18px">
-      <a href="/obory/strojirenstvi-vyroba">Strojírenství & Výroba</a>
-      <a href="/demo/strojirenstvi">Živá ukázka</a>
-      <a href="/case-studies">Všechny studie</a>
-      <a href="/privacy">Ochrana soukromí</a>
-    </div>
+<!-- aq-site-footer:start -->
+<div class="aqf" role="contentinfo">
+  <div class="aqf-id">
+    <span>AerisQ © 2026</span>
+    <span>Vyvíjeno v Praze, Evropská unie 🇪🇺</span>
+    <a href="mailto:petr@aerisq.cz">petr@aerisq.cz</a>
   </div>
-</footer>
+  <div class="aqf-links">
+    <a class="aqf-cta" href="#audit">Zahájit audit →</a>
+    <a href="/">Domů</a>
+    <a href="/case-studies">Případové studie</a>
+    <a class="aqf-icon" href="https://www.instagram.com/aerisq.tech/" target="_blank" rel="noopener" aria-label="Instagram">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"></rect><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+    </a>
+    <a class="aqf-icon" href="https://www.linkedin.com/company/aerisqtech/" target="_blank" rel="noopener" aria-label="LinkedIn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+    </a>
+    <a href="/privacy">Zásady soukromí</a>
+    <a href="/terms">Obchodní podmínky</a>
+    <a class="aqf-portal" href="/clients">Klientský portál</a>
+  </div>
+  <span class="aqf-tag">Kód je váš. Od prvního dne.</span>
+</div>
+<!-- aq-site-footer:end -->
 
 <script>
 (() => {
@@ -785,5 +895,24 @@ function bind() {
 }
 render();
 </script>
-</body>
+<!-- aq-site-js:start -->
+<script>
+(function(){
+  var menus = [].slice.call(document.querySelectorAll('.aqn-menu'));
+  function closeAll(except){ menus.forEach(function(m){ if(m!==except){ m.classList.remove('open'); m.querySelector('.aqn-trigger').setAttribute('aria-expanded','false'); } }); }
+  menus.forEach(function(m){
+    var b = m.querySelector('.aqn-trigger');
+    b.addEventListener('click', function(e){ e.stopPropagation(); var open = !m.classList.contains('open'); closeAll(m); m.classList.toggle('open', open); b.setAttribute('aria-expanded', open ? 'true' : 'false'); });
+  });
+  document.addEventListener('click', function(e){ if(!e.target.closest('.aqn-menu')) closeAll(); });
+  var drawer = document.getElementById('aqn-drawer'), burger = document.querySelector('.aqn-burger');
+  function setDrawer(open){ if(!drawer) return; drawer.hidden = !open; burger.setAttribute('aria-expanded', open ? 'true' : 'false'); document.body.style.overflow = open ? 'hidden' : ''; }
+  if(burger) burger.addEventListener('click', function(){ setDrawer(true); });
+  if(drawer){
+    drawer.addEventListener('click', function(e){ if(e.target===drawer || e.target.closest('.aqn-close') || e.target.closest('a')) setDrawer(false); });
+  }
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape'){ closeAll(); setDrawer(false); } });
+})();
+</script>
+<!-- aq-site-js:end --></body>
 </html>

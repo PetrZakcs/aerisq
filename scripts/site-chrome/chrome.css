@@ -1,0 +1,66 @@
+/* Shared top nav + footer for static pages (case studies). Mirrors the top nav and footer in
+   index.html, which is a templated SPA and can't be included directly. Edit here, then run
+   node scripts/sync-site-chrome.js. Prefixed aqn-/aqf- so page styles for nav/footer don't apply. */
+.aqn,.aqn-drawer,.aqf{line-height:normal;letter-spacing:normal}
+.aqn{position:sticky;top:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px clamp(20px,4vw,48px);background:rgba(10,10,11,.8);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.07);font-family:'Geist',system-ui,sans-serif}
+.aqn a{text-decoration:none}
+.aqn-logo{display:flex;align-items:center;gap:8px}
+.aqn-dots{display:flex;align-items:center;gap:4px}
+.aqn-dots i{display:block;background:#52525b}
+.aqn-dots i:nth-child(1),.aqn-dots i:nth-child(5){width:5px;height:5px;border-radius:50%}
+.aqn-dots i:nth-child(2),.aqn-dots i:nth-child(4){width:12px;height:1px}
+.aqn-dots i:nth-child(3){width:7px;height:7px;border-radius:50%;background:#34d399}
+.aqn-word{font-family:'Unbounded',sans-serif;font-weight:700;font-size:18px;letter-spacing:-.03em;color:#fafafa}
+.aqn-word span{color:#34d399}
+.aqn-links{display:flex;align-items:center;gap:clamp(10px,2vw,20px);justify-content:flex-end}
+.aqn-menu{position:relative}
+.aqn-trigger{background:transparent;border:0;color:#a1a1aa;font-size:13.5px;cursor:pointer;font-family:'Geist',sans-serif;font-weight:500;padding:4px 8px;display:flex;align-items:center;gap:4px}
+.aqn-trigger:hover,.aqn-trigger[aria-expanded="true"],.aqn-link:hover{color:#fafafa}
+.aqn-trigger svg{transition:transform .2s}
+.aqn-trigger[aria-expanded="true"] svg{transform:rotate(180deg)}
+.aqn-panel{display:none;position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:10px;background:#111113;border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:8px;width:300px;box-shadow:0 20px 50px rgba(0,0,0,.55);z-index:99}
+.aqn-menu.open .aqn-panel{display:block}
+.aqn-row{border-radius:6px;padding:11px 10px;color:#fafafa;font-size:13.5px;font-weight:600;display:grid;grid-template-columns:22px 1fr 14px;align-items:center;gap:10px}
+.aqn-row:hover{background:rgba(255,255,255,.04)}
+.aqn-row em{font-style:normal;font-family:'Geist Mono',monospace;font-size:10.5px;color:#34d399}
+.aqn-row svg{color:#52525b}
+.aqn-row:hover svg{color:#34d399}
+.aqn-all{display:block;border-top:1px solid rgba(255,255,255,.08);margin-top:6px;padding:12px 10px 6px;color:#34d399;font-family:'Geist Mono',monospace;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.aqn-link{color:#a1a1aa;font-size:13.5px;font-weight:500}
+.aqn-link[aria-current="page"]{color:#fafafa}
+.aqn-lang{display:flex;align-items:center;border:1px solid rgba(255,255,255,.1);border-radius:4px;overflow:hidden}
+.aqn-lang a{padding:6px 9px;font-family:'Geist Mono',monospace;font-size:11.5px;font-weight:700;color:#71717a}
+.aqn-lang a.on{background:#34d399;color:#04140d}
+.aqn-cta{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border:1px solid #34d399;color:#000;background:#34d399;border-radius:4px;font-size:12.5px;font-weight:700;transition:transform .2s,box-shadow .2s;box-shadow:0 4px 12px rgba(52,211,153,.15)}
+.aqn-cta:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(52,211,153,.3)}
+.aqn-burger{display:none;background:transparent;border:1px solid rgba(255,255,255,.14);border-radius:6px;color:#fafafa;width:40px;height:40px;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
+.aqn-drawer{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.7);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);font-family:'Geist',system-ui,sans-serif}
+.aqn-drawer[hidden]{display:none}
+.aqn-sheet{position:absolute;top:0;right:0;bottom:0;width:min(88vw,360px);background:#0a0a0b;border-left:1px solid rgba(255,255,255,.1);box-shadow:-20px 0 60px rgba(0,0,0,.5);overflow-y:auto;padding:16px 20px 28px;box-sizing:border-box;display:flex;flex-direction:column}
+.aqn-sheet a{text-decoration:none}
+.aqn-close{align-self:flex-end;background:transparent;border:1px solid rgba(255,255,255,.14);border-radius:6px;color:#fafafa;width:40px;height:40px;font-size:16px;cursor:pointer;margin-bottom:8px}
+.aqn-sec{border-bottom:1px solid rgba(255,255,255,.08);padding:6px 0}
+.aqn-sec summary{list-style:none;display:flex;align-items:center;justify-content:space-between;color:#fafafa;font-size:16px;font-weight:600;padding:12px 4px;cursor:pointer;min-height:44px;box-sizing:border-box}
+.aqn-sec summary::-webkit-details-marker{display:none}
+.aqn-sec[open] summary svg{transform:rotate(180deg)}
+.aqn-sec .aqn-row{padding:10px 4px}
+.aqn-sheet > .aqn-mlink{display:block;color:#fafafa;font-size:16px;font-weight:600;padding:14px 4px;border-bottom:1px solid rgba(255,255,255,.08)}
+.aqn-sheet .aqn-lang{align-self:flex-start;margin:18px 4px 0}
+.aqn-sheet .aqn-cta{justify-content:center;margin-top:18px;padding:12px 16px;font-size:14px}
+@media (max-width:860px){.aqn-links{display:none}.aqn-burger{display:inline-flex}}
+
+.aqf{max-width:1280px;margin:0 auto;padding:32px clamp(20px,4vw,48px);border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;text-align:center;font-family:'JetBrains Mono',monospace;box-sizing:border-box}
+.aqf a{text-decoration:none;color:#71717a;font-size:12px}
+.aqf a:hover{color:#fafafa}
+.aqf-id{display:flex;flex-direction:column;gap:2px}
+.aqf-id span{font-size:12px;color:#71717a}
+.aqf-id span + span,.aqf-id a{font-size:11px;color:#52525b}
+.aqf-links{display:flex;align-items:center;gap:22px;flex-wrap:wrap;justify-content:center}
+.aqf a.aqf-cta{font-weight:700;color:#34d399;border:1px solid #34d399;padding:4px 10px;border-radius:4px}
+.aqf a.aqf-cta:hover{background:#34d399;color:#000}
+.aqf a.aqf-icon{display:flex}
+.aqf a.aqf-icon:hover{color:#34d399}
+.aqf a.aqf-portal{font-size:11px;border:1px solid rgba(255,255,255,.1);padding:4px 8px;border-radius:4px}
+.aqf a.aqf-portal:hover{color:#34d399;border-color:#34d399}
+.aqf-tag{font-size:12px;color:#52525b;letter-spacing:.03em}
+@media (max-width:640px){.aqf{justify-content:center}}

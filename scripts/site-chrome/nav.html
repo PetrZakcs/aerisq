@@ -1,0 +1,40 @@
+<header class="aqn">
+  <a class="aqn-logo" href="/" aria-label="AerisQ, domů">
+    <span class="aqn-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+    <span class="aqn-word">Aeris<span>Q</span></span>
+  </a>
+  <div class="aqn-links" role="navigation" aria-label="Hlavní navigace">
+    <div class="aqn-menu">
+      <button type="button" class="aqn-trigger" aria-expanded="false" aria-haspopup="true">Nabídka {{CHEV12}}</button>
+      <div class="aqn-panel" role="menu">
+        {{OFFERING_ROWS}}
+        <a class="aqn-all" href="/nabidka">Celá nabídka →</a>
+      </div>
+    </div>
+    <div class="aqn-menu">
+      <button type="button" class="aqn-trigger" aria-expanded="false" aria-haspopup="true">Odvětví {{CHEV12}}</button>
+      <div class="aqn-panel" role="menu">
+        {{SECTOR_ROWS}}
+        <a class="aqn-all" href="/obory">Všechny obory →</a>
+      </div>
+    </div>
+    <a class="aqn-link" href="/case-studies" aria-current="page">Případové studie</a>
+    <a class="aqn-link" href="/careers">Kariéra</a>
+    <div class="aqn-lang" role="group" aria-label="Jazyk"><a class="on" href="{{SELF}}" aria-current="true">CS</a><a href="/en">EN</a></div>
+    <a class="aqn-cta" href="{{CTA}}">Zahájit audit →</a>
+  </div>
+  <button type="button" class="aqn-burger" aria-label="Menu" aria-expanded="false" aria-controls="aqn-drawer">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+  </button>
+</header>
+<div class="aqn-drawer" id="aqn-drawer" hidden>
+  <div class="aqn-sheet" role="dialog" aria-modal="true" aria-label="Menu">
+    <button type="button" class="aqn-close" aria-label="Zavřít menu">✕</button>
+    <details class="aqn-sec"><summary>Nabídka {{CHEV16}}</summary>{{OFFERING_ROWS}}<a class="aqn-all" href="/nabidka">Celá nabídka →</a></details>
+    <details class="aqn-sec"><summary>Odvětví {{CHEV16}}</summary>{{SECTOR_ROWS}}<a class="aqn-all" href="/obory">Všechny obory →</a></details>
+    <a class="aqn-mlink" href="/case-studies">Případové studie</a>
+    <a class="aqn-mlink" href="/careers">Kariéra</a>
+    <div class="aqn-lang" role="group" aria-label="Jazyk"><a class="on" href="{{SELF}}" aria-current="true">CS</a><a href="/en">EN</a></div>
+    <a class="aqn-cta" href="{{CTA}}">Zahájit audit →</a>
+  </div>
+</div>
