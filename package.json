@@ -1,11 +1,11 @@
 {
   "name": "aerisq-studio",
   "version": "1.0.0",
-  "description": "AerisQ — AI Integration & Startup MVP Engineering Studio",
+  "description": "AerisQ — AI Operations Transformation & Autonomous Engineering Studio",
   "main": "index.html",
   "scripts": {
-    "dev": "npx -y serve -s . -p 3000",
-    "serve": "npx -y serve -s ."
+    "dev": "npx -y serve . -p 3000",
+    "serve": "npx -y serve ."
   },
   "keywords": [
     "aerisq",

@@ -1,90 +1,241 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <!-- Homepage -->
   <url>
-    <loc>https://aerisq.tech/</loc>
-    <xhtml:link rel="alternate" hreflang="cs" href="https://aerisq.tech/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://aerisq.tech/?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://aerisq.tech/"/>
+    <loc>https://aerisq.cz/</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://aerisq.cz/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aerisq.cz/en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aerisq.cz/"/>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://aerisq.tech/blog</loc>
-    <xhtml:link rel="alternate" hreflang="cs" href="https://aerisq.tech/blog"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://aerisq.tech/blog?lang=en"/>
+    <loc>https://aerisq.cz/en</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://aerisq.cz/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aerisq.cz/en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aerisq.cz/"/>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <!-- Careers -->
+  <url>
+    <loc>https://aerisq.cz/careers</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://aerisq.cz/careers"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aerisq.cz/careers"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aerisq.cz/careers"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Services (Hub) -->
+  <url>
+    <loc>https://aerisq.cz/nabidka</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://aerisq.cz/nabidka"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aerisq.cz/services"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aerisq.cz/services"/>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://aerisq.tech/careers</loc>
-    <xhtml:link rel="alternate" hreflang="cs" href="https://aerisq.tech/careers"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://aerisq.tech/careers?lang=en"/>
+    <loc>https://aerisq.cz/services</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://aerisq.cz/nabidka"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aerisq.cz/services"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aerisq.cz/services"/>
     <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Service: AI Integration -->
+  <url>
+    <loc>https://aerisq.cz/nabidka/ai-integrace</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://aerisq.cz/nabidka/ai-integrace"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aerisq.cz/services/ai-integration"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aerisq.cz/services/ai-integration"/>
+    <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://aerisq.tech/nabidka</loc>
-    <xhtml:link rel="alternate" hreflang="cs" href="https://aerisq.tech/nabidka"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://aerisq.tech/nabidka?lang=en"/>
+    <loc>https://aerisq.cz/services/ai-integration</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://aerisq.cz/nabidka/ai-integrace"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aerisq.cz/services/ai-integration"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aerisq.cz/services/ai-integration"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Service: MVP Engineering -->
+  <url>
+    <loc>https://aerisq.cz/nabidka/mvp-engineering</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://aerisq.cz/nabidka/mvp-engineering"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aerisq.cz/services/mvp-engineering"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aerisq.cz/services/mvp-engineering"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://aerisq.cz/services/mvp-engineering</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://aerisq.cz/nabidka/mvp-engineering"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aerisq.cz/services/mvp-engineering"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aerisq.cz/services/mvp-engineering"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Service: Enterprise Software -->
+  <url>
+    <loc>https://aerisq.cz/nabidka/enterprise-software</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://aerisq.cz/nabidka/enterprise-software"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aerisq.cz/services/enterprise-software"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aerisq.cz/services/enterprise-software"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://aerisq.cz/services/enterprise-software</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://aerisq.cz/nabidka/enterprise-software"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aerisq.cz/services/enterprise-software"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aerisq.cz/services/enterprise-software"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Service: Team Training -->
+  <url>
+    <loc>https://aerisq.cz/nabidka/trenink-a-prednasky</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://aerisq.cz/nabidka/trenink-a-prednasky"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aerisq.cz/services/team-training"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aerisq.cz/services/team-training"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://aerisq.cz/services/team-training</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://aerisq.cz/nabidka/trenink-a-prednasky"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aerisq.cz/services/team-training"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aerisq.cz/services/team-training"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Industries (Hub) -->
+  <url>
+    <loc>https://aerisq.cz/obory</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://aerisq.cz/obory"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aerisq.cz/industries"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aerisq.cz/industries"/>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://aerisq.tech/nabidka/ai-integrace</loc>
-    <xhtml:link rel="alternate" hreflang="cs" href="https://aerisq.tech/nabidka/ai-integrace"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://aerisq.tech/nabidka/ai-integrace?lang=en"/>
+    <loc>https://aerisq.cz/industries</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://aerisq.cz/obory"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aerisq.cz/industries"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aerisq.cz/industries"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Industry: Real Estate & Development -->
+  <url>
+    <loc>https://aerisq.cz/obory/reality-development</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://aerisq.cz/obory/reality-development"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aerisq.cz/industries/real-estate-development"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aerisq.cz/industries/real-estate-development"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://aerisq.tech/nabidka/mvp-engineering</loc>
-    <xhtml:link rel="alternate" hreflang="cs" href="https://aerisq.tech/nabidka/mvp-engineering"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://aerisq.tech/nabidka/mvp-engineering?lang=en"/>
+    <loc>https://aerisq.cz/industries/real-estate-development</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://aerisq.cz/obory/reality-development"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aerisq.cz/industries/real-estate-development"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aerisq.cz/industries/real-estate-development"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Industry: Hospitality & Restaurants -->
+  <url>
+    <loc>https://aerisq.cz/obory/hotelnictvi-restaurace</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://aerisq.cz/obory/hotelnictvi-restaurace"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aerisq.cz/industries/hospitality-restaurants"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aerisq.cz/industries/hospitality-restaurants"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://aerisq.tech/nabidka/enterprise-software</loc>
-    <xhtml:link rel="alternate" hreflang="cs" href="https://aerisq.tech/nabidka/enterprise-software"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://aerisq.tech/nabidka/enterprise-software?lang=en"/>
+    <loc>https://aerisq.cz/industries/hospitality-restaurants</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://aerisq.cz/obory/hotelnictvi-restaurace"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aerisq.cz/industries/hospitality-restaurants"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aerisq.cz/industries/hospitality-restaurants"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Industry: E-Commerce & Logistics -->
+  <url>
+    <loc>https://aerisq.cz/obory/ecommerce-logistika</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://aerisq.cz/obory/ecommerce-logistika"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aerisq.cz/industries/ecommerce-logistics"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aerisq.cz/industries/ecommerce-logistics"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://aerisq.tech/nabidka/trenink-tymu</loc>
-    <xhtml:link rel="alternate" hreflang="cs" href="https://aerisq.tech/nabidka/trenink-tymu"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://aerisq.tech/nabidka/trenink-tymu?lang=en"/>
+    <loc>https://aerisq.cz/industries/ecommerce-logistics</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://aerisq.cz/obory/ecommerce-logistika"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aerisq.cz/industries/ecommerce-logistics"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aerisq.cz/industries/ecommerce-logistics"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Industry: Machining & Manufacturing -->
+  <url>
+    <loc>https://aerisq.cz/obory/strojirenstvi-vyroba</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://aerisq.cz/obory/strojirenstvi-vyroba"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aerisq.cz/industries/machining-manufacturing"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aerisq.cz/industries/machining-manufacturing"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://aerisq.tech/obory</loc>
-    <xhtml:link rel="alternate" hreflang="cs" href="https://aerisq.tech/obory"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://aerisq.tech/obory?lang=en"/>
+    <loc>https://aerisq.cz/industries/machining-manufacturing</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://aerisq.cz/obory/strojirenstvi-vyroba"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aerisq.cz/industries/machining-manufacturing"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aerisq.cz/industries/machining-manufacturing"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Case Studies -->
+  <url>
+    <loc>https://aerisq.cz/case-studies</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://aerisq.cz/case-studies"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aerisq.cz/case-studies?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aerisq.cz/case-studies"/>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://aerisq.tech/obory/reality</loc>
-    <xhtml:link rel="alternate" hreflang="cs" href="https://aerisq.tech/obory/reality"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://aerisq.tech/obory/reality?lang=en"/>
+    <loc>https://aerisq.cz/case-studies/developer</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://aerisq.tech/obory/hotelnictvi-gastro</loc>
-    <xhtml:link rel="alternate" hreflang="cs" href="https://aerisq.tech/obory/hotelnictvi-gastro"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://aerisq.tech/obory/hotelnictvi-gastro?lang=en"/>
+    <loc>https://aerisq.cz/case-studies/ecommerce</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://aerisq.tech/obory/ecommerce-logistika</loc>
-    <xhtml:link rel="alternate" hreflang="cs" href="https://aerisq.tech/obory/ecommerce-logistika"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://aerisq.tech/obory/ecommerce-logistika?lang=en"/>
+    <loc>https://aerisq.cz/case-studies/strojirenstvi</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <priority>0.7</priority>
   </url>
-  <!-- Locked for now (thin/coming-soon content, noindex on the live page): vyroba, stavebnictvi. Add back here once each has real page content. -->
+  <url>
+    <loc>https://aerisq.cz/case-studies/resort</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
 </urlset>

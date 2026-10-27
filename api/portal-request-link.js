@@ -6,7 +6,7 @@ const { sendMagicLink } = require('./_lib/supabaseAdmin');
 const { checkRateLimit, checkRateLimitByEmail } = require('./_lib/rateLimit');
 
 const EMAIL_RE = /^\S+@\S+\.\S+$/;
-const PORTAL_URL = process.env.PORTAL_URL || 'https://aerisq.tech/clients';
+const PORTAL_URL = process.env.PORTAL_URL || 'https://aerisq.cz/clients';
 
 module.exports = async (req, res) => {
   if (req.method !== 'POST') {

@@ -1,5 +1,6 @@
 const crypto = require('crypto');
 const { insertRow, updateRow } = require('./_lib/supabaseAdmin');
+const { checkRateLimit } = require('./_lib/rateLimit');
 
 // Handles two different callers that both end up recording a row in `bookings` — kept in one
 // function (rather than a separate api/log-booking.js) to stay under Vercel Hobby's serverless
@@ -16,7 +17,7 @@ module.exports.config = { api: { bodyParser: false } };
 
 const ALLOWED_SERVICES = new Set([
   'hospitality', 'realestate', 'construction', 'manufacturing', 'offering_ai', 'offering_mvp', 'offering_enterprise',
-  'offering_training', 'audit_wizard', 'ecommerce', 'unknown'
+  'offering_training', 'audit_wizard', 'ecommerce', 'roi_calculator', 'unknown'
 ]);
 
 async function readRawBody(req) {
@@ -91,14 +92,30 @@ module.exports = async (req, res) => {
     }
 
     // Path 2: our own frontend logging a completed booking, free-tier path — no signature to
-    // check, just an allow-listed service tag.
+    // check (there's nothing to verify it against), so unlike Path 1 this is reachable by anyone
+    // who can POST here directly, not just our own frontend. Rate-limit it the same way every other
+    // public write endpoint in this project is (see api/_lib/rateLimit.js) — otherwise it's an open
+    // door to flood `bookings` or forge `demo_leads.calendly_booked` for an arbitrary email.
+    if (!(await checkRateLimit(req, 'calendly-webhook'))) {
+      res.status(429).json({ error: 'rate_limited' });
+      return;
+    }
     const body = JSON.parse(rawBody || '{}');
+    if (body.bookingHp) {
+      res.status(200).json({ ok: true });
+      return;
+    }
     const service = ALLOWED_SERVICES.has(body.service) ? body.service : 'unknown';
     const email = body.email ? String(body.email).trim().toLowerCase() : null;
+    // Snapshot of the ROI calculator's sliders at the moment the visitor clicked through to
+    // Calendly (see openRoiCalendly/computeRoiContext in index.html) -- only ever set for the
+    // roi_calculator service, null for every other caller.
+    const roiContext = body.roiContext ? String(body.roiContext).slice(0, 300) : null;
     await insertRow('bookings', {
       service,
       invitee_name: body.name ? String(body.name).slice(0, 300) : null,
-      invitee_email: email ? email.slice(0, 300) : null
+      invitee_email: email ? email.slice(0, 300) : null,
+      roi_context: roiContext
     });
     if (email) {
       try {

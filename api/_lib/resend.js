@@ -6,7 +6,7 @@
 // used for Supabase's custom SMTP, but that's configured *inside Supabase's own dashboard* and is
 // invisible to this project's env, so it has to be added here separately too.
 const RESEND_API_URL = 'https://api.resend.com/emails';
-const FROM = 'AerisQ <portal@aerisq.tech>';
+const FROM = 'AerisQ <portal@aerisq.cz>';
 
 // Sends best-effort: returns false on any failure (missing key, network error, non-2xx) instead of
 // throwing, so a broken/missing email config never breaks the admin action that triggered it.

@@ -34,7 +34,7 @@ async function assertOwnsProject(client, projectId) {
 // team_members.role is one of `allowedRoles` — null otherwise.
 // Supports single roles, multi-role comma-separated strings (e.g. 'super_admin,product_manager'),
 // and defaults to all privileged staff roles.
-async function getCallerStaff(req, allowedRoles = ['super_admin', 'admin', 'editor', 'product_manager', 'sales', 'viewer']) {
+async function getCallerStaff(req, allowedRoles = ['super_admin', 'admin', 'developer', 'editor', 'product_manager', 'sales', 'viewer']) {
   const authHeader = req.headers.authorization || '';
   const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7) : '';
   const user = await getUserFromToken(token);

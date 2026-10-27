@@ -55,6 +55,6 @@ module.exports = async (req, res) => {
   } catch (e) {
     console.error('[admin-create-user] failed', e);
     logServerError('admin-create-user', e);
-    res.status(500).json({ error: 'server_error', message: String(e.message || e) });
+    res.status(500).json({ error: 'server_error' });
   }
 };

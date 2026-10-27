@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Případová studie: systém pro strojírenství & zakázkovou výrobu — AerisQ</title>
+<meta name="description" content="Akviziční poptávkový kanál pro zakázkovou strojírenskou firmu: automatické vytěžování PDF výkresů, AI předkalkulace z historie zakázek a schvalovací panel pro technologa. V pilotním provozu od října 2026.">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&amp;family=Geist+Mono:wght@400;500;600;700&amp;family=Unbounded:wght@500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a0b; --bg-2:#0a0a0a; --deep:#050505; --panel:#111113; --ink:#fafafa; --ink-2:#d4d4d8; --muted:#a1a1aa; --faint:#71717a; --dim:#52525b;
+  --line:rgba(255,255,255,.08); --line-2:rgba(255,255,255,.1); --line-3:rgba(255,255,255,.14);
+  --acc:#34d399; --acc-btn:#34d399; --acc-ink:#04140d; --err:#f87171; --warn:#fbbf24;
+  --display:'Unbounded',ui-sans-serif,system-ui,sans-serif; --sans:'Geist',ui-sans-serif,system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(60% 40% at 0% 0%,rgba(52,211,153,.07),transparent 70%),linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);background-size:auto,64px 64px,64px 64px}
+a{color:inherit}
+.wrap{max-width:1280px;margin:0 auto;padding-left:clamp(20px,4vw,48px);padding-right:clamp(20px,4vw,48px)}
+.lbl{display:inline-flex;align-items:center;gap:8px;padding:5px 10px;border:1px solid rgba(52,211,153,.28);border-radius:4px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);background:rgba(52,211,153,.04)}
+.lbl i{width:6px;height:6px;background:var(--acc)}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+.idx{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--faint)}
+h1,h2,h3{font-family:var(--display);letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(32px,4.8vw,54px);line-height:1.08;font-weight:700;margin:22px 0 22px}
+h2{font-size:clamp(24px,3.2vw,36px);line-height:1.15;font-weight:700;margin:14px 0 16px}
+h3{font-size:18px;line-height:1.3;font-weight:600;margin:0}
+.lead{color:var(--muted);font-size:16.5px;max-width:580px;margin:0 0 30px}
+.sub{color:var(--muted);max-width:64ch;margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:6px;font-weight:600;font-size:14px;text-decoration:none;cursor:pointer;border:1px solid var(--line-3);background:transparent;color:var(--ink);font-family:var(--sans);transition:all .2s ease}
+.btn:hover{border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.04);transform:translateY(-1px)}
+.btn.primary{background:var(--acc);border-color:var(--acc);color:var(--acc-ink);box-shadow:0 4px 14px rgba(52,211,153,.2);font-weight:700}
+.btn.primary:hover{filter:brightness(1.08);box-shadow:0 6px 20px rgba(52,211,153,.35)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+
+nav{position:sticky;top:0;z-index:40;background:rgba(10,10,11,.8);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.07)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none}
+.logo .dots{display:flex;align-items:center;gap:4px}
+.logo .dots .d{width:5px;height:5px;border-radius:50%;background:#52525b;display:block}
+.logo .dots .b{width:12px;height:1px;background:#52525b;display:block}
+.logo .dots .c{width:7px;height:7px;border-radius:50%;background:var(--acc);display:block}
+.logo b{font-family:var(--display);font-weight:700;font-size:18px;letter-spacing:-.03em;color:#fafafa}
+.logo b em{font-style:normal;color:var(--acc)}
+.nav-r{display:flex;align-items:center;gap:20px;font-size:13.5px;color:var(--muted);font-weight:500}
+.nav-r a{text-decoration:none;transition:color .15s}
+.nav-r a:hover{color:var(--ink)}
+.nav-r .nav-back{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.nav-r .nav-back:hover{color:var(--acc)}
+.nav-r .btn{padding:8px 16px;font-size:13px}
+
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:center;padding-block:clamp(56px,8vw,110px) clamp(48px,6vw,80px)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.checks{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.checks span{font-family:var(--mono);font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:5px 10px;background:rgba(17,17,19,.7)}
+
+.term{border:1px solid var(--line-2);border-radius:8px;background:var(--deep);overflow:hidden;box-shadow:0 20px 40px -15px rgba(0,0,0,.7);font-family:var(--mono);font-size:12px}
+.term-h{display:flex;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.02);color:var(--faint);font-size:11px}
+.term-h i{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+.term-tabs{display:flex;border-bottom:1px solid var(--line);background:rgba(0,0,0,.3);overflow-x:auto}
+.term-tabs span{padding:8px 14px;font-size:11px;color:var(--faint);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
+.term-tabs span.on{color:var(--acc);border-bottom-color:var(--acc);background:rgba(52,211,153,.04)}
+.term-b{padding:16px 18px;min-height:200px;color:var(--ink-2);line-height:1.75;display:flex;flex-direction:column;gap:6px}
+.term-b .k{color:var(--faint)} .term-b .ok{color:var(--acc)} .term-b .w{color:var(--warn)}
+.term-f{padding:8px 14px;border-top:1px solid var(--line);font-size:10.5px;color:var(--faint);display:flex;align-items:center;gap:6px}
+.term-f .dot{width:6px;height:6px;border-radius:50%;background:var(--acc);display:inline-block;box-shadow:0 0 6px var(--acc)}
+
+section{padding-block:clamp(64px,8vw,96px);border-top:1px solid var(--line)}
+.sec-h{margin-bottom:44px}
+
+.situ{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.situ > div{border:1px solid var(--line-2);border-radius:8px;background:rgba(17,17,19,.6);padding:26px;display:flex;flex-direction:column;gap:12px}
+.situ ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--ink-2)}
+.situ li::before{content:"▸";color:var(--acc);margin-right:10px;font-size:11px}
+.situ p{margin:0;color:var(--muted);font-size:14.5px}
+
+.mods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.mod{border:1px solid var(--line-2);border-radius:8px;background:rgba(17,17,19,.6);padding:28px;display:flex;flex-direction:column;gap:14px}
+.mod .viz{margin-block:6px;padding:14px;border:1px solid var(--line);border-radius:6px;background:rgba(0,0,0,.4);font-family:var(--mono);font-size:12px;display:flex;flex-direction:column;gap:8px}
+.mod .r{display:flex;justify-content:space-between;align-items:center}
+.mod .m{color:var(--acc);font-weight:600}
+.mod .bar{height:4px;background:rgba(255,255,255,.08);border-radius:2px;overflow:hidden}
+.mod .bar i{display:block;height:100%;background:var(--acc)}
+.mod ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;font-size:13.5px;color:var(--ink-2)}
+.mod li::before{content:"✓";color:var(--acc);margin-right:8px;font-weight:700}
+
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--line-2);border-radius:8px;overflow:hidden;background:rgba(8,8,9,.85);margin-bottom:40px}
+.flow > div{padding:22px 20px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:8px;position:relative}
+.flow > div:last-child{border-right:0}
+.flow > div:not(:last-child)::after{content:"→";position:absolute;right:-9px;top:22px;width:18px;height:18px;display:grid;place-items:center;background:var(--bg);color:var(--acc);font-family:var(--mono);font-size:12px;z-index:1}
+.flow b{font-family:var(--display);font-size:15px;font-weight:600;letter-spacing:-.02em}
+.flow p{margin:0;color:var(--muted);font-size:13px}
+.flow .t{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--acc);text-transform:uppercase}
+
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--line-2);border-radius:8px;overflow:hidden;background:rgba(8,8,9,.85);margin-bottom:30px}
+.fact{padding:26px 22px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.fact:last-child{border-right:0}
+.fact b{font-family:var(--display);font-size:clamp(22px,3vw,30px);font-weight:700;color:var(--acc);line-height:1}
+.fact span{color:var(--muted);font-size:13px}
+
+.band{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.fcard{border:1px solid var(--line-2);border-radius:8px;background:rgba(17,17,19,.7);overflow:hidden;box-shadow:0 20px 40px -15px rgba(0,0,0,.7)}
+.fsteps{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
+.fsteps span{padding:12px;text-align:center;font-family:var(--mono);font-size:11px;color:var(--faint);border-right:1px solid var(--line)}
+.fsteps span:last-child{border-right:0}
+.fsteps span.on{color:var(--acc);background:rgba(52,211,153,.05);font-weight:600}
+.fsteps span.done{color:var(--ink-2)}
+.fbody{padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:18px}
+.q{display:flex;flex-direction:column;gap:10px}
+.q > label,.q > .ql{font-weight:600;font-size:14px}
+.q small{color:var(--faint);font-weight:400}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt span{display:inline-block;padding:9px 13px;border:1px solid var(--line-3);border-radius:6px;font-size:13.5px;color:var(--ink-2);cursor:pointer;background:rgba(0,0,0,.25)}
+.opt input:checked + span{border-color:var(--acc);color:var(--ink);background:rgba(52,211,153,.1)}
+.opt input:focus-visible + span{outline:2px solid var(--acc);outline-offset:2px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.inp{width:100%;font:inherit;font-size:14px;color:var(--ink);background:#0a0a0b;border:1px solid var(--line-3);border-radius:6px;padding:11px 12px}
+.inp:focus{border-color:var(--acc);outline:none}
+.inp.bad{border-color:var(--err)}
+.hint{font-size:12px;color:var(--faint)}
+.hint.ok{color:var(--acc)} .hint.err{color:var(--err)}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;color:var(--muted)}
+.consent input{margin-top:3px;accent-color:#34d399}
+.factions{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);padding:16px clamp(20px,3vw,32px)}
+.err-msg{color:var(--err);font-size:13px}
+.cal-frame{width:100%;height:640px;border:0;border-radius:8px;background:#0a0a0b}
+.hp{position:absolute;left:-9999px;opacity:0}
+
+.tri-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+footer{padding:48px 0;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+.foot-r{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+
+@media(max-width:960px){
+  .hero{grid-template-columns:1fr;gap:40px}
+  .situ,.mods,.flow,.facts,.tri-grid{grid-template-columns:1fr}
+  .flow > div{border-right:0;border-bottom:1px solid var(--line)}
+  .flow > div:last-child{border-bottom:0}
+  .flow > div:not(:last-child)::after{display:none}
+  .fact{border-right:0;border-bottom:1px solid var(--line)}
+  .fact:last-child{border-bottom:0}
+  .band{grid-template-columns:1fr}
+  .grid2{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="/" class="logo" aria-label="AERISQ Domů">
+      <div class="dots"><span class="d"></span><span class="b"></span><span class="c"></span></div>
+      <b>AERIS<em>Q</em></b>
+    </a>
+    <div class="nav-r">
+      <a href="/case-studies" class="nav-back">← Případové studie</a>
+      <a href="/obory/strojirenstvi-vyroba">Obor Strojírenství</a>
+      <a href="/demo/strojirenstvi" class="btn">Živá ukázka (Demo)</a>
+      <a href="#audit" class="btn primary">Domluvit audit</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <div class="lbl"><i></i> VÝVOJ & PILOT OD 10/2026 · STROJÍRENSTVÍ & VÝROBA</div>
+      <h1>Akviziční poptávkový kanál: Vytěžování výkresů, AI předkalkulace a nabídky do 15 minut</h1>
+      <p class="lead">Aktivní pilotní systém pro zakázkovou strojírenskou firmu: automatické vytěžování technických výkresů v PDF, návrh normohodin na soustruhu a frézce z historie zakázek a schvalovací panel pro technologa. Cíl pilotu: zkrátit 4denní čekání zákazníka na nabídku na jednotky minut.</p>
+      <div class="ctas">
+        <a href="/demo/strojirenstvi" class="btn primary">Vyzkoušet živou ukázku (Demo) ➔</a>
+        <a href="#audit" class="btn">Domluvit procesní audit</a>
+      </div>
+      <div class="checks">
+        <span>✓ Bez ručního přepisování výkresů</span>
+        <span>✓ 100% lidská kontrola (HITL)</span>
+        <span>✓ Zápis do ERP (ve vývoji)</span>
+        <span>✓ Kód i data v infrastruktuře firmy</span>
+      </div>
+    </div>
+
+    <div>
+      <div class="term">
+        <div class="term-h">
+          <i style="background:#ef4444"></i><i style="background:#f59e0b"></i><i style="background:#10b981"></i>
+          <span>aerisq-mfg-engine · rfq intake live pipeline</span>
+        </div>
+        <div class="term-tabs">
+          <span class="on">VÝKRES (PDF)</span>
+          <span>PŘEDKALKULACE</span>
+          <span>SCHVÁLENÍ (HITL)</span>
+          <span>ERP ZÁPIS</span>
+        </div>
+        <div class="term-b" id="term"></div>
+        <div class="term-f">
+          <span class="dot"></span>
+          <span>CAD & ERP PARSER ONLINE · PILOTNÍ FÁZE</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="facts">
+    <div class="fact">
+      <b>&lt; 15 min</b>
+      <span>Cílový čas expedice nabídky (oproti 3–4 dnům bez automatizace)</span>
+    </div>
+    <div class="fact">
+      <b>100 %</b>
+      <span>Lidský dozor technologa před odesláním (Human-in-the-Loop)</span>
+    </div>
+    <div class="fact">
+      <b>~28 sec</b>
+      <span>Průměrný čas extrakce razítka a rozměrů z testovacích PDF výkresů</span>
+    </div>
+    <div class="fact">
+      <b>0 Kč</b>
+      <span>Nulové náklady na nové CAD/CAM licence pro kalkulanty</span>
+    </div>
+  </div>
+
+  <!-- Section 1: The Bottleneck -->
+  <section>
+    <div class="sec-h">
+      <div class="eyebrow">01 · KDE VZNIKÁ ZPOŽDĚNÍ</div>
+      <h2>Problém zakázkové strojírenské výroby</h2>
+      <p class="sub">V zakázkovém kovoobrábění (soustružení, frézování, zámečnictví) vyhrává zakázku ten, kdo pošle přesnou a profesionální nabídku jako první. Většina firem ale naráží na stejné úzké hrdlo.</p>
+    </div>
+
+    <div class="situ">
+      <div>
+        <span class="idx">SITUACE 01</span>
+        <h3>Poptávky ležící ve frontě e-mailů</h3>
+        <p>Zákazník pošle e-mailem poptávku s desítkami PDF výkresů, kusovníkem a CAD modely. V kanceláři technologů se poptávky hromadí ve frontě — než se k nim někdo dostane, uběhnou 2 až 3 dny.</p>
+        <ul>
+          <li>Desítky e-mailů s velkými přílohami</li>
+          <li>Žádný centrální přehled o stavu rozpracovanosti</li>
+          <li>Riziko přehlédnutí revize výkresu (Rev A vs Rev B)</li>
+        </ul>
+      </div>
+
+      <div>
+        <span class="idx">SITUACE 02</span>
+        <h3>Rutinní počítání polotovarů a norem</h3>
+        <p>Technolog tráví 30–45 minut u každého výkresu: ručně odečítá rozměry polotovaru, počítá hmotnost tyčoviny, dohledává aktuální cenu oceli a z hlavy či tabulek odhaduje řezné časy.</p>
+        <ul>
+          <li>Opakující se rutinní matematika místo inženýrské práce</li>
+          <li>Zbytečné zdržení zkušeného technologa</li>
+          <li>Riziko lidské početní chyby v materiálových nákladech</li>
+        </ul>
+      </div>
+
+      <div>
+        <span class="idx">SITUACE 03</span>
+        <h3>Zákazník poptá 3 firmy a koupí u první</h3>
+        <p>Když zákazník potřebuje 50 hřídelí nebo 20 přírub, poptá 3 strojírenské firmy najednou. Pokud nabídka dorazí za 4 dny, zakázka už je dávno zadána konkurentovi, který odpověděl tentýž den.</p>
+        <ul>
+          <li>Ztráta zakázek kvůli pomalé reakční době</li>
+          <li>Desítky hodin práce kalkulanta přijdou vniveč</li>
+          <li>Nemožnost škálovat objem přijatých poptávek</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: System Architecture -->
+  <section>
+    <div class="sec-h">
+      <div class="eyebrow">02 · ŘEŠENÍ V PRAXI</div>
+      <h2>Architektura 4 modulů akvizičního systému</h2>
+      <p class="sub">Systém nestavíme jako teoretický software z katalogu. Běží přímo nad konkrétními výkresovými formáty, ceníky hutního materiálu a historií zakázek dané strojírenské firmy.</p>
+    </div>
+
+    <div class="mods">
+      <div class="mod">
+        <span class="idx">MODUL 01</span>
+        <h3>Výkresový parser & CAD extrakce</h3>
+        <p>Multimodální AI model specializovaný na technické výkresy ČSN a ISO. Během sekund přečte rohovou tabulku (razítko), rozpozná materiál, rozměry polotovaru a geometrické tolerance.</p>
+        <div class="viz">
+          <div class="r"><span>Přečtení razítka & materiálu</span><span class="m">42CrMo4+QT</span></div>
+          <div class="bar"><i style="width:100%"></i></div>
+          <div class="r"><span>Detekce polotovaru</span><span class="m">Tyč ⌀ 65 × 320 mm</span></div>
+          <div class="r"><span>Kritické tolerance & drsnosti</span><span class="m">⌀ 45 h6 · Ra 0.8</span></div>
+        </div>
+        <ul>
+          <li>V ostrém pilotu: PDF výkresy (ČSN EN ISO); v testování: CAD formáty DXF / DWG a 3D STEP</li>
+          <li>Rozpoznává oceli (11 523, 42CrMo4), nerez (1.4301), dural i slitiny</li>
+          <li>Upozorní technologa na úzké tolerance vyžadující broušení</li>
+        </ul>
+      </div>
+
+      <div class="mod">
+        <span class="idx">MODUL 02</span>
+        <h3>AI Předkalkulace z historie zakázek</h3>
+        <p>Ne tabulkové vzorečky. Vektorové párování vyhledá v databázi dříve realizovaných zakázek firmy tvarově a technologicky nejbližší díly a navrhne přesné normohodiny na konkrétních CNC strojích.</p>
+        <div class="viz">
+          <div class="r"><span>Shoda s historií firmy</span><span class="m">94 % (Zakázka #Z-2025-1102)</span></div>
+          <div class="bar"><i style="width:94%"></i></div>
+          <div class="r"><span>Návrh řezného času (CNC Okuma)</span><span class="m">18.5 min / kus</span></div>
+          <div class="r"><span>Kalkulovaný polotovar z ceníku</span><span class="m">320 Kč / kus</span></div>
+        </div>
+        <ul>
+          <li>Zohledňuje konkrétní strojní park (CNC soustruhy, 3/5osé frézky)</li>
+          <li>Automatický výpočet hmotnosti a prořezu materiálu</li>
+          <li>Kalkulace kooperací (kalení, zušlechtění, zinkování)</li>
+        </ul>
+      </div>
+
+      <div class="mod">
+        <span class="idx">MODUL 03</span>
+        <h3>Schvalovací panel technologa (HITL)</h3>
+        <p>Principiální pravidlo: Žádná nabídka neodchází zákazníkovi bez lidského posouzení. Technolog má k dispozici přehlednou schvalovací kartu na obrazovce počítače. Zkontroluje časy, upraví marži a jedním klikem schválí.</p>
+        <div class="viz">
+          <div class="r"><span>Náhled originálního výkresu</span><span class="m">Souběžně s parametry</span></div>
+          <div class="bar"><i style="width:100%"></i></div>
+          <div class="r"><span>Rychlá korekce marže</span><span class="m">Slider 20 % – 40 %</span></div>
+          <div class="r"><span>1-kliková autorizace</span><span class="m">[ Schválit a odeslat ]</span></div>
+        </div>
+        <ul>
+          <li>Kontrola zabere technologovi 1 až 2 minuty</li>
+          <li>Možnost okamžitě připsat technologickou poznámku</li>
+          <li>Prevence odeslání ztrátové kalkulace díky povinné kontrole technologem</li>
+        </ul>
+      </div>
+
+      <div class="mod">
+        <span class="idx">MODUL 04</span>
+        <h3>Generátor PDF nabídek & Příprava pro ERP</h3>
+        <p>Po schválení technologem systém do 3 sekund sestaví značkovou PDF cenovou nabídku s položkovým rozpočtem, termínem dodání a platností. Zároveň připraví data pro zápis do podnikového ERP.</p>
+        <div class="viz">
+          <div class="r"><span>Cílový čas odeslání nabídky</span><span class="m">&lt; 15 min od poptávky</span></div>
+          <div class="bar"><i style="width:100%"></i></div>
+          <div class="r"><span>ERP zápis (ve fázi napojení)</span><span class="m">Staging API / Helios / ABRA</span></div>
+          <div class="r"><span>Rozšíření ve vývoji</span><span class="m">Kapacitní plánování CNC</span></div>
+        </div>
+        <ul>
+          <li>Profesionální vzhled nabídky s technickým náhledem dílu</li>
+          <li>Můstek do podnikového ERP přes API/staging tabulky (ve fázi napojení)</li>
+          <li>Připraveno na automatické plánování vytížení strojů a směn</li>
+        </ul>
+      </div>
+    </div>
+    <div style="margin-top:28px;text-align:center">
+      <a href="/demo/strojirenstvi" class="btn primary" style="display:inline-flex;align-items:center;gap:8px">
+        Vyzkoušet tyto 4 moduly v interaktivním simulátoru ➔
+      </a>
+    </div>
+  </section>
+
+  <!-- Section 3: Step-by-Step Flow -->
+  <section>
+    <div class="sec-h">
+      <div class="eyebrow">03 · JAK TO FUNGUJE</div>
+      <h2>Průchod poptávky systémem</h2>
+      <p class="sub">Od nahrání souborů zákazníkem až po odeslanou cenovou nabídku a zápis do výroby.</p>
+    </div>
+
+    <div class="flow">
+      <div>
+        <span class="t">KROK 01 · PŘÍJEM</span>
+        <b>Poptávka & výkresy</b>
+        <p>Zákazník nahraje výkresy (PDF/DXF/STEP) přes klientský portál nebo je zašle e-mailem. Systém založí poptávku a zařadí soubory do fronty.</p>
+      </div>
+
+      <div>
+        <span class="t">KROK 02 · EXTRAKCE</span>
+        <b>AI geometrie & normy</b>
+        <p>Vision model přečte rohovou tabulku, jakost materiálu a tolerance. Porovná geometrii s historií zakázek a navrhne normohodiny.</p>
+      </div>
+
+      <div>
+        <span class="t">KROK 03 · KONTROLA</span>
+        <b>Lidský dozor (HITL)</b>
+        <p>Technolog na přehledné kartě zkontroluje navržené výrobní časy, ověří náročné kóty, nastaví marži a jedním klikem schválí.</p>
+      </div>
+
+      <div>
+        <span class="t">KROK 04 · EXPEDICE</span>
+        <b>Nabídka & ERP zápis</b>
+        <p>Zákazník obdrží značkovou PDF nabídku do 15 minut. Zakázka se propíše do ERP a čeká na potvrzení zákazníkem.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Human vs AI Responsibility -->
+  <section>
+    <div class="sec-h">
+      <div class="eyebrow">04 · ROZDĚLENÍ ROLÍ</div>
+      <h2>Co dělá AI a co zůstává člověku</h2>
+      <p class="sub">Cílem není nahradit zkušeného technologa, ale zbavit ho rutinního přepisování a počítání, které ho brzdí v inženýrské práci.</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+      <div style="border:1px solid var(--line-2);border-radius:8px;background:rgba(17,17,19,.6);padding:28px">
+        <div style="font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--acc);margin-bottom:12px">AUTONOMNÍ PRÁCE AI AGENTA</div>
+        <h3 style="margin-bottom:16px">Rutinní čtení, přepočty a párování</h3>
+        <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;font-size:14px;color:var(--ink-2)">
+          <li><b style="color:var(--ink)">Přečtení razítka výkresu:</b> Název dílu, číslo výkresu, norma, měřítko.</li>
+          <li><b style="color:var(--ink)">Extrakce materiálu:</b> Detekce jakosti oceli, duralu či nerezu a ověření v ceníku.</li>
+          <li><b style="color:var(--ink)">Výpočet polotovaru:</b> Odhad potřebného rozměru tyče/bloku včetně přídavků na obrábění.</li>
+          <li><b style="color:var(--ink)">Párování s historií zakázek:</b> Nalezení tvarově podobných dílců v databázi realizací.</li>
+          <li><b style="color:var(--ink)">Sestavení návrhu kalkulace:</b> Předběžný součet řezných časů, materiálu a kooperací.</li>
+          <li><b style="color:var(--ink)">Generování PDF dokladu:</b> Automatické vysázení značkové nabídky pro zákazníka.</li>
+        </ul>
+      </div>
+
+      <div style="border:1px solid var(--line-2);border-radius:8px;background:rgba(17,17,19,.6);padding:28px">
+        <div style="font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:#60a5fa;margin-bottom:12px">ODPOVĚDNOST LIDSKÉHO TECHNOLOGA</div>
+        <h3 style="margin-bottom:16px">Inženýrské posouzení a finální schválení</h3>
+        <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;font-size:14px;color:var(--ink-2)">
+          <li><b style="color:var(--ink)">Posouzení kritických tolerancí:</b> Vyhodnocení úzkých lícování (H7, h6) a geometrických úchylek.</li>
+          <li><b style="color:var(--ink)">Volba výrobní technologie:</b> Potvrzení pořadí operací (např. zda soustružit na jedno upnutí nebo dělit).</li>
+          <li><b style="color:var(--ink)">Korekce normohodin:</b> Možnost přidat čas na seřízení speciálních přípravků nebo měření.</li>
+          <li><b style="color:var(--ink)">Nastavení marže:</b> Rozhodnutí o konečné cenové politice pro daného zákazníka.</li>
+          <li><b style="color:var(--ink)">Autorizace odeslání:</b> Žádná nabídka neodejde zákazníkovi bez kliknutí na „Schválit“.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Resource Requirements - People, Material, Machines -->
+  <section id="naroky">
+    <div class="sec-h">
+      <div class="eyebrow">05 · CO MUSÍTE VYČLENIT</div>
+      <h2>Požadavky na nasazení: Lidská síla, materiál a strojní park</h2>
+      <p class="sub">Žádné zbytečné IT projekty ani nákupy drahého hardware. Podívejte se přesně na to, kolik lidí ze své firmy musíte zapojit, jaké materiálové vstupy potřebujeme a jaké typy CNC i konvenčních strojů systém zvládá obsloužit.</p>
+    </div>
+
+    <div class="tri-grid">
+      <!-- 01: Lidská síla -->
+      <div style="border:1px solid var(--line-2);border-radius:8px;background:rgba(17,17,19,.6);padding:28px;display:flex;flex-direction:column;gap:16px">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span style="font-family:var(--mono);font-size:11px;color:var(--acc);letter-spacing:.08em">01 · LIDSKÁ SÍLA</span>
+          <span style="font-family:var(--mono);font-size:10.5px;padding:2px 8px;border-radius:4px;background:rgba(52,211,153,.1);color:var(--acc)">1 TECHNOLOG</span>
+        </div>
+        <h3 style="margin:0">Personální kapacita & role</h3>
+        <p style="margin:0;color:var(--muted);font-size:14px;line-height:1.6">Systém nevyžaduje žádné interní programátory ani IT specialisty. Veškerou integraci a napojení řeší inženýři AerisQ.</p>
+        <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;font-size:13.5px;color:var(--ink-2)">
+          <li><b style="color:var(--ink)">Zavedení (pilot 2–4 týdny):</b> 1 hlavní technolog nebo kalkulant věnuje <b>2 až 3 hodiny týdně</b> na předání vzorků výkresů, definici strojních sazeb a kalibraci prvních 20 nabídek.</li>
+          <li><b style="color:var(--ink)">Ostrý provoz:</b> 1 technolog věnuje <b>1–2 minuty na zakázku</b> (vizuální kontrola razítka, potvrzení řezného času a marže na kartě HITL).</li>
+          <li><b style="color:var(--ink)">Úspora času týmu:</b> Kalkulant ušetří <b>20–30 hodin týdně</b> rutinního odměřování a datlování do ERP.</li>
+          <li><b style="color:var(--ink)">Obsluha ve výrobě:</b> Mistři a operátoři CNC přistupují k hotovým datům zakázky v ERP/terminálu bez ručních papírových průvodek.</li>
+        </ul>
+      </div>
+
+      <!-- 02: Materiál a vstupy -->
+      <div style="border:1px solid var(--line-2);border-radius:8px;background:rgba(17,17,19,.6);padding:28px;display:flex;flex-direction:column;gap:16px">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span style="font-family:var(--mono);font-size:11px;color:#60a5fa;letter-spacing:.08em">02 · MATERIÁL & DATA</span>
+          <span style="font-family:var(--mono);font-size:10.5px;padding:2px 8px;border-radius:4px;background:rgba(96,165,250,.1);color:#60a5fa">CENÍKY & HISTORIE</span>
+        </div>
+        <h3 style="margin:0">Materiálové vstupy & data</h3>
+        <p style="margin:0;color:var(--muted);font-size:14px;line-height:1.6">Systém nepočítá z teoretických tabulek, ale z reálných nákupních cen a materiálové historie vaší dílny.</p>
+        <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;font-size:13.5px;color:var(--ink-2)">
+          <li><b style="color:var(--ink)">Ceníky hutního materiálu:</b> Napojení na aktuální nákupní ceníky tyčoviny, profilů i plechů (oceli 11 523, 42CrMo4, 16MnCr5, nerez 1.4301, dural EN AW-6060/7075, bronz, plasty POM-C).</li>
+          <li><b style="color:var(--ink)">Výpočet polotovaru:</b> AI parser automaticky připočítává technologický prořez a přídavky na čelní i obvodové zarovnání.</li>
+          <li><b style="color:var(--ink)">Historická data pro start:</b> Stačí poskytnout <b>50 až 150 vzorových zakázek</b> z minulosti (PDF výkres + výrobní časy), aby se model naučil specifika vaší dílny.</li>
+          <li><b style="color:var(--ink)">0 Kč za nový hardware:</b> Běží v privátním cloudu nebo na stávajícím serveru — netřeba kupovat drahé grafické karty ani univerzální CAD licence pro kalkulanty.</li>
+        </ul>
+      </div>
+
+      <!-- 03: Stroje a kapacity -->
+      <div style="border:1px solid var(--line-2);border-radius:8px;background:rgba(17,17,19,.6);padding:28px;display:flex;flex-direction:column;gap:16px">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span style="font-family:var(--mono);font-size:11px;color:#fbbf24;letter-spacing:.08em">03 · STROJNÍ PARK</span>
+          <span style="font-family:var(--mono);font-size:10.5px;padding:2px 8px;border-radius:4px;background:rgba(251,191,36,.1);color:#fbbf24">3 AŽ 50+ STROJŮ</span>
+        </div>
+        <h3 style="margin:0">Typy a počet strojů</h3>
+        <p style="margin:0;color:var(--muted);font-size:14px;line-height:1.6">Architektura je odladěna pro zakázkové dílny a provozy disponující od 3 až po desítky obráběcích strojů.</p>
+        <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;font-size:13.5px;color:var(--ink-2)">
+          <li><b style="color:var(--ink)">CNC soustruhy:</b> 2osé soustruhy, soustruhy s poháněnými nástroji a osou Y, dvouvřetenová centra (Okuma, DMG Mori, Haas, Mazak, Doosan).</li>
+          <li><b style="color:var(--ink)">Frézovací centra:</b> 3osé vertikální frézky, 4osá a 5osá plynulá obráběcí centra (Hermle, DMG Mori DMU, Haas VF/UMC).</li>
+          <li><b style="color:var(--ink)">Dělící technika:</b> Pásové pily na tyče a profily (Bomar, Pegas), laserové / plazmové pálení plechů.</li>
+          <li><b style="color:var(--ink)">Zámečnictví & svařování:</b> Pracoviště ručního i poloautomatického svařování MIG/MAG a TIG dle ČSN EN ISO 5817.</li>
+          <li><b style="color:var(--ink)">Kooperace:</b> Automatická kalkulace nákladů na tepelné zpracování (zušlechtění, kalení) a povrchové úpravy (zinkování, elox, černění).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 6: Roadmap - Capacity Planning -->
+  <section>
+    <div class="sec-h">
+      <div class="eyebrow">06 · AKTUÁLNĚ VE VÝVOJI</div>
+      <h2>Rozšíření: Kapacitní plánování CNC strojů a směn</h2>
+      <p class="sub">Na akviziční kanál přirozeně navazuje další úzké hrdlo zakázkových dílen — plánování vytížení strojního parku a kapacit mistrů.</p>
+    </div>
+
+    <div style="border:1px solid rgba(52,211,153,.3);border-radius:8px;background:radial-gradient(120% 120% at 50% 0%,rgba(52,211,153,.06) 0%,rgba(17,17,19,.85) 100%);padding:clamp(24px,4vw,36px)">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px">
+        <div>
+          <div style="font-family:var(--mono);font-size:11px;color:var(--acc);margin-bottom:8px">MILNÍK 01 · DYNAMICKÉ CNC ROZVRHY</div>
+          <h3 style="margin-bottom:8px">Vytížení strojního parku v reálném čase</h3>
+          <p style="font-size:14px;color:var(--muted);line-height:1.6">Jakmile zákazník potvrdí cenovou nabídku, zakázka se automaticky zařadí do fronty konkrétního CNC soustruhu nebo obráběcího centra podle parametrů dílu a dostupnosti nástrojů.</p>
+        </div>
+
+        <div>
+          <div style="font-family:var(--mono);font-size:11px;color:var(--acc);margin-bottom:8px">MILNÍK 02 · ZOHLEDNĚNÍ SMĚN A DOCHÁZKY</div>
+          <h3 style="margin-bottom:8px">Plánování směn a kapacit obsluhy</h3>
+          <p style="font-size:14px;color:var(--muted);line-height:1.6">Systém propojí výrobní příkazy s docházkovým systémem. Zohledňuje plánované dovolené mistrů, seřizovačů i operátorů a navrhuje realistické expediční termíny bez přesčasů.</p>
+        </div>
+
+        <div>
+          <div style="font-family:var(--mono);font-size:11px;color:var(--acc);margin-bottom:8px">MILNÍK 03 · ZPĚTNÁ VAZBA Z DÍLNY</div>
+          <h3 style="margin-bottom:8px">Učení se ze skutečných výrobních časů</h3>
+          <p style="font-size:14px;color:var(--muted);line-height:1.6">Zpětná vazba z odvedených operací mistrů se propisuje zpět do AI kalkulačního modelu. Pokud operace na stroji trvala déle než předkalkulace, systém automaticky zpřesní budoucí nabídky.</p>
+        </div>
+      </div>
+      <div style="margin-top:24px;display:flex;justify-content:center">
+        <a href="#audit" class="btn primary" style="font-size:13.5px">
+          Konzultovat nasazení u vaší výroby ➔
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 7: Interactive Audit / Lead generation -->
+  <section id="audit">
+    <div class="sec-h">
+      <div class="eyebrow">07 · PROCESNÍ AUDIT STROJÍRENSTVÍ</div>
+      <h2>Zjistěte, jak zkrátit dobu nacenění u vašich zakázek</h2>
+      <p class="sub">Během 20minutového strategického callu projdeme vaše stávající toky poptávek, používané ERP a ukážeme konkrétní model nasazení výkresového parseru a schvalovacího panelu.</p>
+    </div>
+
+    <div class="band">
+      <div>
+        <h3 style="margin-bottom:12px">Jak probíhá úvodní spolupráce</h3>
+        <p style="color:var(--muted);margin-bottom:20px;font-size:14.5px">Nezačínáme univerzálním ročním IT projektem. Vždy postupujeme po konkrétních krocích:</p>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div style="display:flex;gap:12px;font-size:14px">
+            <span style="font-family:var(--mono);color:var(--acc);font-weight:700">01</span>
+            <div><b style="color:var(--ink)">Discovery přímo u vašich technologů (1–2 týdny):</b> Podíváme se na reálné vzorky výkresů, které k vám chodí, a projdeme, jak technolog dnes počítá ceny.</div>
+          </div>
+          <div style="display:flex;gap:12px;font-size:14px">
+            <span style="font-family:var(--mono);color:var(--acc);font-weight:700">02</span>
+            <div><b style="color:var(--ink)">Pilotní nasazení na reálných datech (2–3 týdny):</b> Nasadíme parser výkresů a schvalovací kartu nad vaším strojním parkem a historií zakázek. Měříme čas expedice nabídek.</div>
+          </div>
+          <div style="display:flex;gap:12px;font-size:14px">
+            <span style="font-family:var(--mono);color:var(--acc);font-weight:700">03</span>
+            <div><b style="color:var(--ink)">Plná ERP integrace & Kapacity:</b> Obousměrný můstek do vašeho ERP (Helios, ABRA, K2, Pohoda) a postupné zapojení kapacitního plánování strojů.</div>
+          </div>
+        </div>
+
+        <div style="margin-top:28px;padding:16px 20px;border:1px solid var(--line-2);border-radius:6px;background:rgba(255,255,255,.02);font-size:13px;color:var(--muted)">
+          <b style="color:var(--ink)">Kód i data patří vám od 1. dne:</b> Systém nasazujeme do vaší firemní infrastruktury nebo privátního cloudu. Nemáme přístup k vašim výkresům ani cenovým kalkulacím.
+        </div>
+      </div>
+
+      <div class="fcard" id="form">
+        <div class="fsteps">
+          <span id="st1" class="on">1. Výrobní profil</span>
+          <span id="st2">2. Kontakt & IČO</span>
+          <span id="st3">3. Termín callu</span>
+        </div>
+        <div id="pane"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-r">
+    <div>© 2026 AERISQ s.r.o. · AI inženýrské studio pro reálný provoz</div>
+    <div style="display:flex;gap:18px">
+      <a href="/obory/strojirenstvi-vyroba">Strojírenství & Výroba</a>
+      <a href="/demo/strojirenstvi">Živá ukázka</a>
+      <a href="/case-studies">Všechny studie</a>
+      <a href="/privacy">Ochrana soukromí</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const sets = {
+    'VÝKRES (PDF)': [
+      ['10:14:02', 'PŘÍJEM POPTÁVKY', 'přijat e-mail s přílohami: Hridel_prevodovky_42CrMo4.pdf (4.2 MB)', 'w'],
+      ['10:14:05', 'VISION PARSER', 'detekována rohová tabulka ČSN EN ISO · materiál: 42CrMo4+QT', 'ok'],
+      ['10:14:12', 'GEOMETRIE', 'extrahován polotovar: tyč kruhová ⌀ 65 mm × 320 mm · tolerance ⌀ 45 h6', 'ok'],
+      ['10:14:28', 'DOKONČENO', 'výkres kompletně vytěžen za 26 s bez lidského zásahu', 'ok']
+    ],
+    'PŘEDKALKULACE': [
+      ['10:14:29', 'HISTORIE ERP', 'vyhledávání podobných zakázek v databázi realizací...', 'w'],
+      ['10:14:31', 'ERP MATCH', 'nalezena shoda 94 %: Zakázka #Z-2025-1102 (Hřídel náhonu, 60 ks)', 'ok'],
+      ['10:14:35', 'NORMA ČASU', 'navržen řezný čas 18.5 min na CNC soustruhu Okuma LB3000', 'ok'],
+      ['10:14:40', 'CENOVÝ NÁVRH', 'materiál 320 Kč/ks · obrábění 370 Kč · kooperace zušlechtění 110 Kč', 'ok']
+    ],
+    'SCHVÁLENÍ (HITL)': [
+      ['10:14:42', 'HITL PUSH', 'schvalovací karta odeslána na panel technologa #02', 'w'],
+      ['10:15:30', 'TECHNOLOG', 'technolog ověřil toleranci ⌀ 45 h6 · přidal 5 min na finální broušení', 'ok'],
+      ['10:15:45', 'MARŽE', 'potvrzena nabídková cena 1 180 Kč / ks bez DPH (dávka 50 ks)', 'ok'],
+      ['10:15:48', 'SCHVÁLENO', 'kalkulace autorizována 1 klikem · spuštěno generování PDF', 'ok']
+    ],
+    'ERP ZÁPIS': [
+      ['10:15:50', 'GENEROVÁNÍ PDF', 'sestavena značková nabídka #NAB-2026-0891 s výkresovým náhledem', 'ok'],
+      ['10:15:52', 'EXPEDICE', 'PDF nabídka připravena k expedici zákazníkovi #842 (cíl < 15 min)', 'ok'],
+      ['10:15:55', 'ERP SYNC', 'odesláno do integrační fronty Helios / ABRA: poptávka připravena', 'ok'],
+      ['10:16:00', 'KAPACITY', 'připraveno pro kapacitní modul plánování CNC strojů a směn', 'ok']
+    ]
+  };
+  const el = document.getElementById('term'), tabs = [...document.querySelectorAll('.term-tabs span')];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const row = l => `<div><span class="k">[${l[0]}]</span> ${l[1]} → <span class="${l[3]}">${l[2]}</span></div>`;
+  let t = 0, timers = [];
+  const show = name => {
+    timers.forEach(clearTimeout);
+    timers = [];
+    el.innerHTML = `<div><span class="k">$</span> aerisq-mfg --stream ${name.toLowerCase().replace(/[\s\(\)]+/g,'-')}</div>`;
+    tabs.forEach(s => s.classList.toggle('on', s.textContent === name));
+    sets[name].forEach((l, i) => {
+      if (reduce) el.insertAdjacentHTML('beforeend', row(l));
+      else timers.push(setTimeout(() => el.insertAdjacentHTML('beforeend', row(l)), 350 + i * 550));
+    });
+  };
+  const names = Object.keys(sets);
+  show(names[0]);
+  tabs.forEach(tab => {
+    tab.onclick = () => {
+      t = names.indexOf(tab.textContent);
+      if (t !== -1) show(names[t]);
+    };
+  });
+  if (!reduce) setInterval(() => { t = (t + 1) % names.length; show(names[t]); }, 6500);
+})();
+
+const F = { needs: [], volume: '', platform: '', formats: '', when: '', name: '', email: '', phone: '', ico: '', role: '', consent: false };
+let step = 1;
+const NEEDS = ['Pomalá příprava cenových nabídek', 'Ruční odečítání výkresů a norem', 'Dohledávání historie realizovaných zakázek', 'Kapacitní plánování strojů a směn'];
+const VOLUMES = ['Do 20 poptávek / měsíc', '20–60 poptávek / měsíc', '60–150 poptávek / měsíc', '150+ poptávek / měsíc'];
+const FORMATS = ['Převážně PDF výkresy', 'AutoCAD DXF / DWG', '3D CAD modely (STEP / IGES)', 'Kombinace všech formátů'];
+const PLATFORMS = ['Helios (Orange / Nephrite / iNuvio)', 'ABRA Gen', 'K2 ERP', 'Pohoda / Money', 'SAP / Vlastní systém'];
+const WHEN = ['Ihned (aktuální priorita)', 'Do 2 měsíců', 'Příští kvartál'];
+const ROLES = ['majitel / jednatel', 'vedoucí výroby', 'hlavní technolog', 'kalkulant zakázek', 'jiná role'];
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const opts = (name, list, type, val) => `<div class="opts">${list.map(o => `<label class="opt"><input type="${type}" name="${name}" value="${esc(o)}" ${type === 'checkbox' ? (val.includes(o) ? 'checked' : '') : (val === o ? 'checked' : '')}><span>${o}</span></label>`).join('')}</div>`;
+const icoValid = v => { if (!/^\d{8}$/.test(v)) return false; const d = v.split('').map(Number); const s = d.slice(0, 7).reduce((a, x, i) => a + x * (8 - i), 0); return ((11 - s % 11) % 10) === d[7]; };
+
+function score() {
+  let s = 0;
+  if (icoValid(F.ico)) s += 3;
+  if (['majitel / jednatel', 'vedoucí výroby', 'hlavní technolog'].includes(F.role)) s += 2;
+  if (['60–150 poptávek / měsíc', '150+ poptávek / měsíc'].includes(F.volume)) s += 3;
+  if (F.when === 'Ihned (aktuální priorita)') s += 3;
+  if (F.email && !/@(gmail|seznam|email|centrum|post|volny|outlook|hotmail|icloud)\./i.test(F.email)) s += 1;
+  return s;
+}
+
+function steps() { ['st1', 'st2', 'st3'].forEach((id, i) => { document.getElementById(id).className = i + 1 === step ? 'on' : i + 1 < step ? 'done' : ''; }); }
+
+function render() {
+  steps();
+  const p = document.getElementById('pane');
+  if (step === 1) p.innerHTML = `<div class="fbody">
+      <div class="q"><span class="ql">Co vás při zpracování poptávek nejvíc pálí? <small>(víc možností)</small></span>${opts('needs', NEEDS, 'checkbox', F.needs)}</div>
+      <div class="q"><span class="ql">Měsíční objem poptávek:</span>${opts('volume', VOLUMES, 'radio', F.volume)}</div>
+      <div class="grid2">
+        <div class="q"><span class="ql">Nejčastější formáty výkresů:</span>${opts('formats', FORMATS, 'radio', F.formats)}</div>
+        <div class="q"><span class="ql">Výrobní systém / ERP:</span>${opts('platform', PLATFORMS, 'radio', F.platform)}</div>
+      </div>
+      <div class="q"><span class="ql">Kdy chcete zrychlit nacenění?</span>${opts('when', WHEN, 'radio', F.when)}</div>
+    </div>
+    <div class="factions"><span class="err-msg" id="err" role="alert"></span><button type="button" class="btn primary" id="next1">Pokračovat →</button></div>`;
+  
+  if (step === 2) p.innerHTML = `<div class="fbody">
+      <div class="grid2">
+        <div class="q"><label for="f-name">Jméno a příjmení</label><input id="f-name" class="inp" autocomplete="name" value="${esc(F.name)}"></div>
+        <div class="q"><label for="f-role">Role ve firmě</label><select id="f-role" class="inp"><option value="">Vyberte</option>${ROLES.map(r => `<option ${F.role === r ? 'selected' : ''}>${r}</option>`).join('')}</select></div>
+        <div class="q"><label for="f-email">Pracovní e-mail</label><input id="f-email" class="inp" type="email" autocomplete="email" value="${esc(F.email)}"></div>
+        <div class="q"><label for="f-phone">Telefon <small>(nepovinné)</small></label><input id="f-phone" class="inp" type="tel" autocomplete="tel" value="${esc(F.phone)}"></div>
+        <div class="q"><label for="f-ico">IČO strojírenské firmy</label><input id="f-ico" class="inp" inputmode="numeric" maxlength="8" value="${esc(F.ico)}"><span class="hint" id="ico-hint">Zadejte 8místné IČO strojírenské firmy.</span></div>
+      </div>
+      <input class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" id="f-website" placeholder="web">
+      <label class="consent"><input type="checkbox" id="f-consent" ${F.consent ? 'checked' : ''}><span>Souhlasím se zpracováním údajů pro sjednání termínu auditu. <a href="/privacy">Zásady soukromí</a></span></label>
+    </div>
+    <div class="factions"><button type="button" class="btn" id="back2">← Zpět</button><span class="err-msg" id="err" role="alert"></span><button type="button" class="btn primary" id="next2">Odeslat a vybrat termín →</button></div>`;
+  
+  if (step === 3) {
+    const s = score(), tier = s >= 6 ? 'high' : s >= 3 ? 'mid' : 'low';
+    const needs = F.needs.length ? F.needs.join(', ').toLowerCase() : 'vaši zakázkovou výrobu';
+    p.innerHTML = `<div class="fbody result">
+      ${tier === 'high' ? `<h3>Díky, ${esc(F.name.split(' ')[0] || '')}. Vyberte termín auditu.</h3><p>Hovor připravíme přímo na míru pro ${esc(needs)}. Potvrzení termínu vám obratem dorazí na ${esc(F.email)}.</p>
+        <iframe class="cal-frame" title="Výběr termínu hovoru" src="${calendlyUrl()}" loading="lazy"></iframe>`
+      : tier === 'mid' ? `<h3>Díky, ozveme se do 24 hodin.</h3><p>Projdeme vaše zadání a navrhneme termín, který bude dávat smysl pro ${esc(needs)}. Mezitím si můžete vyzkoušet <a href="/demo/strojirenstvi">živou ukázku systému</a>.</p>`
+      : `<h3>Díky za váš zájem.</h3><p>Na e-mail jsme vám odeslali souhrn případové studie a podklady k automatizaci poptávkového toku ve strojírenství.</p>`}
+    </div>
+    ${sendError ? `<div class="factions"><span class="err-msg">Odeslání se nepovedlo. Napište nám prosím na petr@aerisq.cz, ozveme se.</span></div>` : ''}`;
+  }
+  bind();
+}
+
+function collect1() {
+  const f = document.getElementById('form');
+  F.needs = [...f.querySelectorAll('input[name=needs]:checked')].map(i => i.value);
+  ['volume', 'platform', 'formats', 'when'].forEach(k => { const c = f.querySelector(`input[name=${k}]:checked`); F[k] = c ? c.value : ''; });
+}
+
+function collect2() {
+  const g = id => document.getElementById(id);
+  F.name = g('f-name').value.trim();
+  F.role = g('f-role').value;
+  F.email = g('f-email').value.trim();
+  F.phone = g('f-phone').value.trim();
+  F.ico = g('f-ico').value.replace(/\D/g, '');
+  F.consent = g('f-consent').checked;
+}
+
+let sendError = false;
+const UTM = (() => {
+  const q = new URLSearchParams(location.search), k = ['utm_source', 'utm_medium', 'utm_campaign'];
+  let saved = {}; try { saved = JSON.parse(sessionStorage.getItem('aq_utm') || '{}'); } catch (e) {}
+  const now = {}; k.forEach(x => { if (q.get(x)) now[x] = q.get(x); });
+  const u = Object.keys(now).length ? now : saved; try { sessionStorage.setItem('aq_utm', JSON.stringify(u)); } catch (e) {}
+  return u;
+})();
+
+const calendlyUrl = () => 'https://calendly.com/petr-aerisq/aerisq?embed_domain=' + encodeURIComponent(location.hostname) + '&embed_type=Inline&hide_gdpr_banner=1&name=' + encodeURIComponent(F.name) + '&email=' + encodeURIComponent(F.email);
+
+async function submitLead() {
+  const btn = document.getElementById('next2');
+  if (btn) { btn.disabled = true; btn.textContent = 'Odesílám…'; }
+  const s = score(), tier = s >= 6 ? 'high' : s >= 3 ? 'mid' : 'low';
+  const details = ['Role: ' + F.role, 'IČO: ' + F.ico, 'Řeší: ' + F.needs.join(', '), 'Objem: ' + F.volume, 'Formáty: ' + F.formats, 'ERP: ' + F.platform, 'Kdy: ' + F.when, 'Skóre: ' + s + ' (' + tier + ')'].join(' | ');
+  sendError = false;
+  try {
+    const r = await fetch('/api/submit-demo-lead', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: F.name, email: F.email, phone: F.phone, company: 'IČO ' + F.ico, sector: 'manufacturing_case_study', scenario: 'mfg_case_study_' + tier,
+        platform: F.platform, lang: 'cs', utmSource: UTM.utm_source || '', utmMedium: UTM.utm_medium || '', utmCampaign: UTM.utm_campaign || '',
+        details, demoHp: (document.getElementById('f-website') || {}).value || ''
+      })
+    });
+    if (!r.ok) sendError = true;
+  } catch (e) { sendError = true; }
+  step = 3;
+  render();
+}
+
+function bind() {
+  const $ = id => document.getElementById(id);
+  if ($('next1')) $('next1').onclick = () => {
+    collect1();
+    if (!F.needs.length || !F.volume || !F.when) {
+      $('err').textContent = 'Vyberte prosím, co řešíte, objem poptávek a kdy chcete začít.';
+      return;
+    }
+    step = 2; render(); $('f-name').focus();
+  };
+  if ($('back2')) $('back2').onclick = () => { collect2(); step = 1; render(); };
+  if ($('f-ico')) $('f-ico').oninput = e => {
+    const v = e.target.value.replace(/\D/g, ''), h = $('ico-hint');
+    if (v.length < 8) { h.className = 'hint'; h.textContent = 'Zadejte 8místné IČO strojírenské firmy.'; e.target.classList.remove('bad'); return; }
+    if (icoValid(v)) { h.className = 'hint ok'; h.textContent = 'IČO má platný formát.'; e.target.classList.remove('bad'); }
+    else { h.className = 'hint err'; h.textContent = 'Tohle IČO neprošlo kontrolním součtem.'; e.target.classList.add('bad'); }
+  };
+  if ($('next2')) $('next2').onclick = () => {
+    collect2();
+    if ($('f-website').value) return;
+    const errs = [];
+    if (!F.name) errs.push('jméno');
+    if (!/^\S+@\S+\.\S+$/.test(F.email)) errs.push('e-mail');
+    if (!icoValid(F.ico)) errs.push('platné IČO');
+    if (!F.role) errs.push('roli');
+    if (errs.length) { $('err').textContent = 'Doplňte prosím ' + errs.join(', ') + '.'; return; }
+    if (!F.consent) { $('err').textContent = 'Potřebujeme souhlas se zpracováním údajů.'; return; }
+    submitLead();
+  };
+}
+render();
+</script>
+</body>
+</html>

@@ -27,7 +27,7 @@
    required here because inline style="" attributes otherwise always win over a stylesheet rule. */
 @media (max-width: 680px) {
   [style*="display:flex"] { flex-wrap: wrap !important; }
-  button, input, select, textarea { min-height: 40px; }
+  button, input, select, textarea { min-height: 44px; }
   input[type="checkbox"] { min-height: 0; }
 }
 /* Viewer role: RLS already blocks every write (see SETUP.md's staff_read_only_* policies), this
@@ -224,6 +224,26 @@
             <button onClick="{{ onPrintExecutiveReport }}" style="background:transparent;border:1px solid rgba(255,255,255,.14);color:#a1a1aa;border-radius:4px;padding:9px 12px;font-family:'JetBrains Mono',monospace;font-size:12px;cursor:pointer" title="Vytisknout souhrn">🖨️ Tisk</button>
           </div>
         </div>
+
+        <!-- Super Admin Live Demos Presenter Hub -->
+        <sc-if value="{{ isSuperAdminRole }}" hint-placeholder-val="{{ true }}">
+          <div style="background:linear-gradient(135deg,rgba(52,211,153,.1) 0%,rgba(10,10,12,.8) 100%);border:1px solid rgba(52,211,153,.4);border-radius:8px;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;box-shadow:0 8px 30px rgba(0,0,0,.6)">
+            <div>
+              <div style="display:flex;align-items:center;gap:8px">
+                <span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#34d399;box-shadow:0 0 10px #34d399"></span>
+                <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#34d399;font-weight:700;letter-spacing:.04em">// SUPER ADMIN · VIP DEMO PRESENTER HUB</span>
+              </div>
+              <h3 style="font-size:16px;font-weight:800;margin:4px 0 2px;color:#fafafa">Živá odemčená dema pro online hovory s klienty</h3>
+              <div style="font-size:12.5px;color:#a1a1aa">Veřejnost vidí citlivé ERP/bankovní toky rozmazané se zámkem. Vy jako Super Admin zde otevíráte 100% odemčenou produkční verzi pro prezentaci na Google Meet / Teams.</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+              <a href="/demo/ecommerce.html?superadmin=1" target="_blank" style="text-decoration:none;background:#34d399;color:#04140d;font-weight:700;font-size:12px;font-family:'JetBrains Mono',monospace;padding:9px 15px;border-radius:4px;display:inline-flex;align-items:center;gap:6px;box-shadow:0 4px 15px rgba(52,211,153,.25)">📱 E-commerce (Full VIP) ↗</a>
+              <a href="/demo/strojirenstvi.html?superadmin=1" target="_blank" style="text-decoration:none;background:#18181b;color:#fafafa;border:1px solid rgba(52,211,153,.5);font-weight:600;font-size:12px;font-family:'JetBrains Mono',monospace;padding:9px 15px;border-radius:4px;display:inline-flex;align-items:center;gap:6px">⚙️ Strojírenství (Full VIP) ↗</a>
+              <a href="/demo/developer.html?superadmin=1" target="_blank" style="text-decoration:none;background:#18181b;color:#fafafa;border:1px solid rgba(255,255,255,.16);font-weight:600;font-size:12px;font-family:'JetBrains Mono',monospace;padding:9px 15px;border-radius:4px;display:inline-flex;align-items:center;gap:6px">🏢 Developer (Full VIP) ↗</a>
+              <a href="/demo/resort.html?superadmin=1" target="_blank" style="text-decoration:none;background:#18181b;color:#fafafa;border:1px solid rgba(255,255,255,.16);font-weight:600;font-size:12px;font-family:'JetBrains Mono',monospace;padding:9px 15px;border-radius:4px;display:inline-flex;align-items:center;gap:6px">🏨 Resort (Full VIP) ↗</a>
+            </div>
+          </div>
+        </sc-if>
 
         <!-- Target vs. Actual Teploměr (Měsíční cíl obratu) -->
         <div style="background:#0a0a0a;border:1px solid rgba(52,211,153,.3);border-radius:8px;padding:20px;display:flex;flex-direction:column;gap:14px">
@@ -728,16 +748,16 @@
               <!-- Dodatečné Příjmy -->
               <div style="background:#0a0a0a;border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:20px;display:flex;flex-direction:column;gap:14px">
                 <div style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:#34d399">➕ Dodatečné měsíční příjmy</div>
-                <div style="display:flex;gap:8px">
-                  <input id="new-cf-inc-name" type="text" placeholder="Název příjmu (např. licence, hosting)" style="{{ inputStyle }};flex:2">
-                  <input id="new-cf-inc-amount" type="number" placeholder="Částka (Kč)" style="{{ inputStyle }};flex:1">
+                <div style="display:flex;gap:8px;flex-wrap:wrap">
+                  <input type="text" placeholder="Název příjmu (např. licence, hosting)" value="{{ newIncomeTitle }}" onChange="{{ setNewIncomeTitle }}" style="{{ inputStyle }};flex:2;min-width:160px">
+                  <input type="number" placeholder="Částka (Kč)" value="{{ newIncomeAmount }}" onChange="{{ setNewIncomeAmount }}" style="{{ inputStyle }};flex:1;min-width:100px">
                   <button onClick="{{ addCashflowIncome }}" style="background:#34d399;color:#000;border:none;border-radius:4px;padding:0 14px;font-weight:700;font-size:12px;cursor:pointer">Přidat</button>
                 </div>
                 <div style="display:flex;flex-direction:column;gap:6px;max-height:220px;overflow-y:auto">
                   <sc-for list="{{ cashflowIncomesList }}" as="inc" hint-placeholder-count="2">
                     <div style="display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);padding:8px 12px;border-radius:4px">
                       <div>
-                        <div style="font-size:13px;color:#fafafa">{{ inc.name }}</div>
+                        <div style="font-size:13px;color:#fafafa">{{ inc.title }}</div>
                         <div style="font-size:11px;color:#34d399;font-family:'JetBrains Mono',monospace">{{ inc.amountFormatted }} / měsíc</div>
                       </div>
                       <button onClick="{{ inc.onRemove }}" style="background:transparent;border:none;color:#ef4444;cursor:pointer;font-size:13px">✕</button>
@@ -749,22 +769,60 @@
               <!-- Provozní Výdaje -->
               <div style="background:#0a0a0a;border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:20px;display:flex;flex-direction:column;gap:14px">
                 <div style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:#ef4444">➖ Fixní provozní výdaje (SaaS, LLM, Cloud)</div>
-                <div style="display:flex;gap:8px">
-                  <input id="new-cf-exp-name" type="text" placeholder="Název výdaje (např. OpenAI API, AWS)" style="{{ inputStyle }};flex:2">
-                  <input id="new-cf-exp-amount" type="number" placeholder="Částka (Kč)" style="{{ inputStyle }};flex:1">
+                <div style="display:flex;gap:8px;flex-wrap:wrap">
+                  <input type="text" placeholder="Název výdaje (např. OpenAI API, AWS)" value="{{ newExpenseTitle }}" onChange="{{ setNewExpenseTitle }}" style="{{ inputStyle }};flex:2;min-width:160px">
+                  <input type="number" placeholder="Částka (Kč)" value="{{ newExpenseAmount }}" onChange="{{ setNewExpenseAmount }}" style="{{ inputStyle }};flex:1;min-width:100px">
+                  <select value="{{ newExpenseCategory }}" onChange="{{ setNewExpenseCategory }}" style="{{ inputStyle }}">
+                    <option value="ai_tokens">AI / LLM tokeny</option>
+                    <option value="servers">Servery & Cloud</option>
+                    <option value="salaries">Mzdy & Fixní paušály</option>
+                    <option value="rent">Nájem & Hardware</option>
+                    <option value="tools">Nástroje / SaaS</option>
+                    <option value="legal">Právní & Účetní</option>
+                    <option value="ads">Reklama / Marketing</option>
+                  </select>
                   <button onClick="{{ addCashflowExpense }}" style="background:#ef4444;color:#fff;border:none;border-radius:4px;padding:0 14px;font-weight:700;font-size:12px;cursor:pointer">Přidat</button>
                 </div>
                 <div style="display:flex;flex-direction:column;gap:6px;max-height:220px;overflow-y:auto">
                   <sc-for list="{{ cashflowExpensesList }}" as="exp" hint-placeholder-count="3">
                     <div style="display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);padding:8px 12px;border-radius:4px">
                       <div>
-                        <div style="font-size:13px;color:#fafafa">{{ exp.name }}</div>
+                        <div style="font-size:13px;color:#fafafa">{{ exp.title }}</div>
                         <div style="font-size:11px;color:#ef4444;font-family:'JetBrains Mono',monospace">{{ exp.amountFormatted }} / měsíc</div>
                       </div>
                       <button onClick="{{ exp.onRemove }}" style="background:transparent;border:none;color:#ef4444;cursor:pointer;font-size:13px">✕</button>
                     </div>
                   </sc-for>
                 </div>
+              </div>
+
+              <!-- Reklamní výdaje (Ads) — vlastní karta, ale zapisuje do stejného
+                   cashflowCustomExpenses seznamu (category: 'ads'), takže se automaticky počítá do
+                   celkových měsíčních výdajů. Prostor pro budoucí napojení na Meta Ads API. -->
+              <div style="background:#0a0a0a;border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:20px;display:flex;flex-direction:column;gap:14px">
+                <div style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:#f472b6">📢 Reklamní výdaje (Ads)</div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap">
+                  <input type="text" placeholder="Kampaň (např. Meta Ads, Google Ads)" value="{{ newAdSpendTitle }}" onChange="{{ setNewAdSpendTitle }}" style="{{ inputStyle }};flex:2;min-width:160px">
+                  <input type="number" placeholder="Částka (Kč)" value="{{ newAdSpendAmount }}" onChange="{{ setNewAdSpendAmount }}" style="{{ inputStyle }};flex:1;min-width:100px">
+                  <button onClick="{{ addAdSpend }}" style="background:#f472b6;color:#000;border:none;border-radius:4px;padding:0 14px;font-weight:700;font-size:12px;cursor:pointer">Přidat</button>
+                </div>
+                <sc-if value="{{ hasAdSpend }}" hint-placeholder-val="{{ false }}">
+                  <div style="display:flex;flex-direction:column;gap:6px;max-height:220px;overflow-y:auto">
+                    <sc-for list="{{ adSpendList }}" as="ad" hint-placeholder-count="2">
+                      <div style="display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);padding:8px 12px;border-radius:4px">
+                        <div>
+                          <div style="font-size:13px;color:#fafafa">{{ ad.title }}</div>
+                          <div style="font-size:11px;color:#f472b6;font-family:'JetBrains Mono',monospace">{{ ad.amountFormatted }} / měsíc</div>
+                        </div>
+                        <button onClick="{{ ad.onRemove }}" style="background:transparent;border:none;color:#ef4444;cursor:pointer;font-size:13px">✕</button>
+                      </div>
+                    </sc-for>
+                  </div>
+                </sc-if>
+                <sc-if value="{{ hasNoAdSpend }}" hint-placeholder-val="{{ true }}">
+                  <div style="font-size:12px;color:#71717a;text-align:center;padding:8px">Zatím žádné reklamní výdaje — zadejte manuálně výše, nebo počkejte na napojení Meta Ads API.</div>
+                </sc-if>
+                <div style="font-size:11px;color:#71717a">Celkem: <span style="color:#f472b6;font-weight:700">{{ adSpendMonthlyTotalFormatted }} / měsíc</span></div>
               </div>
             </div>
           </div>
@@ -801,11 +859,6 @@
                 </div>
 
                 <div>
-                  <label style="font-size:11px;color:#a1a1aa;font-family:'JetBrains Mono',monospace;display:block;margin-bottom:6px">Noví lidé na fixní paušál (+85k/měs)</label>
-                  <input type="number" min="0" max="20" value="{{ runwaySimHires }}" onChange="{{ setRunwaySimHires }}" onInput="{{ setRunwaySimHires }}" style="{{ inputStyle }};width:100%">
-                </div>
-
-                <div>
                   <label style="font-size:11px;color:#a1a1aa;font-family:'JetBrains Mono',monospace;display:block;margin-bottom:6px">Změna stávajících retainerů (±%)</label>
                   <input type="number" min="-100" max="200" value="{{ runwaySimRetainerDeltaPct }}" onChange="{{ setRunwaySimRetainerDeltaPct }}" onInput="{{ setRunwaySimRetainerDeltaPct }}" style="{{ inputStyle }};width:100%">
                 </div>
@@ -819,6 +872,35 @@
                   <label style="font-size:11px;color:#a1a1aa;font-family:'JetBrains Mono',monospace;display:block;margin-bottom:6px">Marketing / Ads rozpočet (+kKč/měs)</label>
                   <input type="number" min="0" value="{{ runwaySimMarketingKczk }}" onChange="{{ setRunwaySimMarketingKczk }}" onInput="{{ setRunwaySimMarketingKczk }}" style="{{ inputStyle }};width:100%">
                 </div>
+              </div>
+
+              <!-- Plánované nové pozice -- nahrazuje starý flat "N hires x 85k/měs" vstup. IČO/
+                   junior/per-projekt pozice se nedají vyjádřit jedním číslem, tak si Petr vede
+                   vlastní seznam, každá pozice s vlastním Kč/měs ekvivalentem. -->
+              <div style="background:#0a0a0a;border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:20px;display:flex;flex-direction:column;gap:14px">
+                <div style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:#60a5fa">👥 Plánované nové pozice (IČO / per-projekt — Kč/měs ekvivalent)</div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap">
+                  <input type="text" placeholder="Pozice (např. Junior Developer, IČO)" value="{{ newPositionTitle }}" onChange="{{ setNewPositionTitle }}" style="{{ inputStyle }};flex:2;min-width:180px">
+                  <input type="number" placeholder="Kč/měsíc ekvivalent" value="{{ newPositionCost }}" onChange="{{ setNewPositionCost }}" style="{{ inputStyle }};flex:1;min-width:120px">
+                  <button onClick="{{ addHiringPosition }}" style="background:#60a5fa;color:#000;border:none;border-radius:4px;padding:0 14px;font-weight:700;font-size:12px;cursor:pointer">Přidat</button>
+                </div>
+                <sc-if value="{{ hasHiringPositions }}" hint-placeholder-val="{{ false }}">
+                  <div style="display:flex;flex-direction:column;gap:6px;max-height:220px;overflow-y:auto">
+                    <sc-for list="{{ hiringPositionsList }}" as="pos" hint-placeholder-count="2">
+                      <div style="display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);padding:8px 12px;border-radius:4px">
+                        <div>
+                          <div style="font-size:13px;color:#fafafa">{{ pos.title }}</div>
+                          <div style="font-size:11px;color:#60a5fa;font-family:'JetBrains Mono',monospace">{{ pos.monthlyCostFormatted }} / měsíc</div>
+                        </div>
+                        <button onClick="{{ pos.onRemove }}" style="background:transparent;border:none;color:#ef4444;cursor:pointer;font-size:13px">✕</button>
+                      </div>
+                    </sc-for>
+                  </div>
+                </sc-if>
+                <sc-if value="{{ hasNoHiringPositions }}" hint-placeholder-val="{{ true }}">
+                  <div style="font-size:12px;color:#71717a;text-align:center;padding:8px">Zatím žádné plánované pozice — přidejte první výše.</div>
+                </sc-if>
+                <div style="font-size:11px;color:#71717a">Celkem: <span style="color:#60a5fa;font-weight:700">{{ hiringPositionsMonthlyTotalFormatted }} / měsíc</span></div>
               </div>
 
               <!-- Simulation Output breakdown -->
@@ -1288,19 +1370,25 @@
                 <div style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:#34d399">🎯 Klíčové CEO priority týdne</div>
                 
                 <div style="display:flex;gap:8px">
-                  <input id="new-ceo-prio-title" type="text" placeholder="Zadejte prioritu týdne..." style="{{ inputStyle }};flex:2">
-                  <input id="new-ceo-prio-owner" type="text" placeholder="Kdo (např. CEO, Petr)" style="{{ inputStyle }};flex:1">
+                  <input type="text" placeholder="Zadejte prioritu týdne..." value="{{ newPriorityText }}" onChange="{{ setNewPriorityText }}" style="{{ inputStyle }};flex:2">
+                  <input type="text" placeholder="Kdo (např. CEO, Petr)" value="{{ newPriorityOwner }}" onChange="{{ setNewPriorityOwner }}" style="{{ inputStyle }};flex:1">
                   <button onClick="{{ addCeoPriority }}" style="background:#34d399;color:#000;border:none;border-radius:4px;padding:0 14px;font-weight:700;font-size:12px;cursor:pointer">Přidat</button>
+                </div>
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+                  <span style="font-size:10.5px;color:#71717a;font-family:'JetBrains Mono',monospace">👁 Viditelné pro (prázdné = jen pro vás):</span>
+                  <sc-for list="{{ priorityVisibleRoleChips }}" as="chip" hint-placeholder-count="5">
+                    <button onClick="{{ chip.onClick }}" style="{{ chip.style }}">{{ chip.label }}</button>
+                  </sc-for>
                 </div>
 
                 <div style="display:flex;flex-direction:column;gap:8px;margin-top:6px">
                   <sc-for list="{{ ceoPrioritiesList }}" as="prio" hint-placeholder-count="3">
                     <div style="display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);padding:10px 14px;border-radius:6px">
                       <div style="display:flex;align-items:center;gap:10px">
-                        <button onClick="{{ prio.onToggle }}" style="background:transparent;border:none;cursor:pointer;font-size:16px">{{ prio.isDone ? '✅' : '⬜' }}</button>
+                        <button onClick="{{ prio.onToggle }}" style="background:transparent;border:none;cursor:pointer;font-size:16px">{{ prio.toggleIcon }}</button>
                         <div>
-                          <div style="font-size:13px;color:{{ prio.isDone ? '#71717a' : '#fafafa' }};text-decoration:{{ prio.isDone ? 'line-through' : 'none' }}">{{ prio.title }}</div>
-                          <div style="font-size:11px;color:#71717a;font-family:'JetBrains Mono',monospace">Odpovídá: {{ prio.owner }} · Termín: {{ prio.deadline }}</div>
+                          <div style="{{ prio.titleStyle }}">{{ prio.title }}</div>
+                          <div style="font-size:11px;color:#71717a;font-family:'JetBrains Mono',monospace">{{ prio.metaLine }}</div>
                         </div>
                       </div>
                       <button onClick="{{ prio.onRemove }}" style="background:transparent;border:none;color:#71717a;cursor:pointer;font-size:12px">✕</button>
@@ -1314,19 +1402,35 @@
                 <div style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:#ef4444">🚨 Kritické blokátory a eskalace</div>
 
                 <div style="display:flex;gap:8px">
-                  <input id="new-ceo-blk-proj" type="text" placeholder="Projekt / Klient" style="{{ inputStyle }};flex:1">
-                  <input id="new-ceo-blk-issue" type="text" placeholder="Popis problému..." style="{{ inputStyle }};flex:2">
+                  <input type="text" placeholder="Projekt / Klient" value="{{ newBlockerProject }}" onChange="{{ setNewBlockerProject }}" style="{{ inputStyle }};flex:1">
+                  <input type="text" placeholder="Popis problému..." value="{{ newBlockerText }}" onChange="{{ setNewBlockerText }}" style="{{ inputStyle }};flex:2">
                   <button onClick="{{ addCeoBlocker }}" style="background:#ef4444;color:#fff;border:none;border-radius:4px;padding:0 14px;font-weight:700;font-size:12px;cursor:pointer">Eskalovat</button>
+                </div>
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+                  <span style="font-size:10.5px;color:#71717a;font-family:'JetBrains Mono',monospace">👁 Viditelné pro (prázdné = jen pro vás):</span>
+                  <sc-for list="{{ blockerVisibleRoleChips }}" as="chip" hint-placeholder-count="5">
+                    <button onClick="{{ chip.onClick }}" style="{{ chip.style }}">{{ chip.label }}</button>
+                  </sc-for>
                 </div>
 
                 <div style="display:flex;flex-direction:column;gap:8px;margin-top:6px">
                   <sc-for list="{{ ceoBlockersList }}" as="blk" hint-placeholder-count="2">
-                    <div style="display:flex;align-items:center;justify-content:space-between;background:rgba(239,68,68,.05);border:1px solid rgba(239,68,68,.2);padding:10px 14px;border-radius:6px">
-                      <div>
-                        <div style="font-size:13px;font-weight:700;color:#fafafa">{{ blk.project }}: <span style="font-weight:400;color:#fca5a5">{{ blk.issue }}</span></div>
-                        <div style="font-size:11px;color:#a1a1aa;font-family:'JetBrains Mono',monospace;margin-top:2px">Řeší: {{ blk.owner }} · Dopad: {{ blk.impact }}</div>
+                    <div style="{{ blk.cardStyle }}">
+                      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+                        <div style="display:flex;align-items:center;gap:10px">
+                          <button onClick="{{ blk.onToggleResolved }}" style="background:transparent;border:none;cursor:pointer;font-size:16px">{{ blk.toggleIcon }}</button>
+                          <div>
+                            <div style="{{ blk.projectLineStyle }}">{{ blk.project }}: <span style="{{ blk.issueSpanStyle }}">{{ blk.issue }}</span></div>
+                            <sc-if value="{{ blk.hasMeta }}" hint-placeholder-val="{{ false }}">
+                            <div style="font-size:11px;color:#a1a1aa;font-family:'JetBrains Mono',monospace;margin-top:2px">{{ blk.metaLine }}</div>
+                            </sc-if>
+                          </div>
+                        </div>
+                        <button onClick="{{ blk.onRemove }}" style="background:transparent;border:none;color:#71717a;cursor:pointer;font-size:12px">✕</button>
                       </div>
-                      <button onClick="{{ blk.onRemove }}" style="background:transparent;border:1px solid rgba(255,255,255,.15);border-radius:4px;color:#34d399;cursor:pointer;padding:4px 8px;font-size:11px;font-family:'JetBrains Mono',monospace">Vyřešeno</button>
+                      <sc-if value="{{ blk.isResolved }}" hint-placeholder-val="{{ false }}">
+                      <input type="text" placeholder="Poznámka k vyřešení (volitelné)..." value="{{ blk.resolvedNote }}" onChange="{{ blk.onNoteChange }}" style="{{ inputStyle }};font-size:12px;padding:8px 10px">
+                      </sc-if>
                     </div>
                   </sc-for>
                 </div>
@@ -1487,6 +1591,12 @@
                         <sc-if value="{{ dl.hasSector }}" hint-placeholder-val="{{ true }}"><span>🏷 Sektor: {{ dl.sector }}</span></sc-if>
                         <span style="color:#71717a">{{ dl.created_at }}</span>
                       </div>
+                      <sc-if value="{{ dl.hasRoiContext }}" hint-placeholder-val="{{ false }}">
+                        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#fbbf24;margin-top:6px">📊 {{ dl.roi_context }}</div>
+                      </sc-if>
+                      <sc-if value="{{ dl.hasDetails }}" hint-placeholder-val="{{ false }}">
+                        <div style="font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#38bdf8;margin-top:6px;line-height:1.5;background:rgba(56,189,248,.08);padding:6px 10px;border-radius:4px;border:1px solid rgba(56,189,248,.2)">📋 {{ dl.details }}</div>
+                      </sc-if>
                     </div>
                     <div style="display:flex;align-items:center;gap:8px">
                       <button onClick="{{ dl.onDelete }}" style="background:transparent;border:1px solid rgba(248,113,113,.3);color:#f87171;border-radius:4px;padding:4px 10px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer">Smazat</button>
@@ -1585,6 +1695,9 @@
                   <div>
                     <h3 style="margin:0 0 4px;font-size:15px;color:#fafafa">{{ bk.displayName }}</h3>
                     <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#71717a">{{ bk.displayContact }}</div>
+                    <sc-if value="{{ bk.hasRoiContext }}" hint-placeholder-val="{{ false }}">
+                      <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#fbbf24;margin-top:4px">📊 {{ bk.roi_context }}</div>
+                    </sc-if>
                   </div>
                   <span style="padding:5px 10px;background:rgba(52,211,153,.1);color:#34d399;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;white-space:nowrap">{{ bk.serviceLabel }}</span>
                 </div>
@@ -2148,7 +2261,7 @@
             <div>
               <input placeholder="URL adresa (slug) — vyplní se sama z názvu, klidně uprav" value="{{ newBlogSlug }}" onChange="{{ setNewBlogSlug }}" style="{{ inputStyle }};width:100%;box-sizing:border-box" />
               <sc-if value="{{ newBlogSlug }}" hint-placeholder-val="{{ false }}">
-                <div style="color:#52525b;font-size:11px;font-family:'JetBrains Mono',monospace;margin-top:4px">aerisq.tech/blog/{{ newBlogSlug }}</div>
+                <div style="color:#52525b;font-size:11px;font-family:'JetBrains Mono',monospace;margin-top:4px">aerisq.cz/blog/{{ newBlogSlug }}</div>
               </sc-if>
             </div>
             <textarea placeholder="Perex / Krátký popis článku" value="{{ newBlogExcerpt }}" onChange="{{ setNewBlogExcerpt }}" rows="2" style="{{ inputStyle }};resize:vertical"></textarea>
@@ -2162,7 +2275,7 @@
                   <strong style="color:#fafafa;font-size:14px">{{ post.title }}</strong>
                   <div style="color:#71717a;font-size:12px">{{ post.excerpt }}</div>
                   <sc-if value="{{ post.hasSlug }}" hint-placeholder-val="{{ true }}">
-                    <div style="color:#52525b;font-size:11px;font-family:'JetBrains Mono',monospace;margin-top:2px">aerisq.tech/blog/{{ post.slug }}</div>
+                    <div style="color:#52525b;font-size:11px;font-family:'JetBrains Mono',monospace;margin-top:2px">aerisq.cz/blog/{{ post.slug }}</div>
                   </sc-if>
                   <sc-if value="{{ post.noSlug }}" hint-placeholder-val="{{ false }}">
                     <div style="color:#fbbf24;font-size:11px;font-family:'JetBrains Mono',monospace;margin-top:2px">⚠ bez URL adresy — na webu zatím nejde otevřít samostatně</div>
@@ -2185,6 +2298,7 @@
             <textarea placeholder="Problém klienta" value="{{ newCaseProblem }}" onChange="{{ setNewCaseProblem }}" rows="2" style="{{ inputStyle }};resize:vertical"></textarea>
             <textarea placeholder="Naše řešení" value="{{ newCaseSolution }}" onChange="{{ setNewCaseSolution }}" rows="2" style="{{ inputStyle }};resize:vertical"></textarea>
             <input placeholder="Tagy a technologie (např. Llama 3, Vector DB, Python)" value="{{ newCaseTags }}" onChange="{{ setNewCaseTags }}" style="{{ inputStyle }}" />
+            <input placeholder="Odkaz na detail case study (nepovinné, např. /case-studies/developer)" value="{{ newCaseUrl }}" onChange="{{ setNewCaseUrl }}" style="{{ inputStyle }}" />
             <label style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#fafafa;cursor:pointer;display:flex;align-items:center;gap:8px">
               <input type="checkbox" checked="{{ newCaseShowOnHome }}" onChange="{{ toggleNewCaseShowOnHome }}" style="accent-color:#34d399" />
               Zobrazit v sekci "How We Think / Jak přemýšlíme" na hlavní stránce
@@ -2465,6 +2579,37 @@
           </table>
         </div>
       </div>
+    </sc-if>
+
+    <sc-if value="{{ isAbTestingTab }}" hint-placeholder-val="{{ false }}">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;letter-spacing:.04em;margin-bottom:16px">// SPLIT TESTY NA WEBU</div>
+      <sc-if value="{{ hasAbTestRows }}" hint-placeholder-val="{{ false }}">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
+          <sc-for list="{{ abTestRows }}" as="ab" hint-placeholder-count="2">
+            <div style="border:1px solid rgba(255,255,255,.1);border-radius:6px;background:#0a0a0a;padding:20px">
+              <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#71717a;letter-spacing:.04em;margin-bottom:4px">{{ ab.testName }}</div>
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px">
+                <span style="background:rgba(52,211,153,.15);color:#34d399;padding:2px 8px;border-radius:10px;font-size:11px;font-family:'JetBrains Mono',monospace;font-weight:700">VARIANTA {{ ab.variantLabel }}</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:13px">
+                <span style="color:#d4d4d8">Zobrazení</span>
+                <span style="color:#71717a;font-family:'JetBrains Mono',monospace">{{ ab.exposures }}</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:13px">
+                <span style="color:#d4d4d8">Odemčení</span>
+                <span style="color:#71717a;font-family:'JetBrains Mono',monospace">{{ ab.conversions }}</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;padding:10px 0 0;font-size:14px">
+                <span style="color:#fafafa;font-weight:600">Conversion rate</span>
+                <span style="color:#34d399;font-family:'JetBrains Mono',monospace;font-weight:700">{{ ab.conversionRatePct }}%</span>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+      <sc-if value="{{ noAbTestRows }}" hint-placeholder-val="{{ true }}">
+        <div style="border:1px solid rgba(255,255,255,.1);border-radius:6px;background:#0a0a0a;padding:40px;text-align:center;color:#71717a;font-size:13px">Zatím žádná data — objeví se, jak lidé projdou demem na hotelnictví/reality.</div>
+      </sc-if>
     </sc-if>
 
     <sc-if value="{{ isSalesTeamTab }}" hint-placeholder-val="{{ false }}">
@@ -2798,13 +2943,20 @@ const LEAD_KANBAN_STATUSES = [
   { key: 'resolved', label: '🏁 Vyřešeno' },
   { key: 'not_interested', label: '❌ Nezájem' }
 ];
+// Roles that can see the CEO Desk tab in the first place (see isStaffRole) -- 'sales' is excluded
+// on purpose since that role never reaches this UI at all.
+// Admin/super_admin are deliberately left out here -- they always see every CEO Desk item
+// regardless of visibleTo (see canSeeCeoItem), so offering them as restriction targets would just
+// look like a working toggle that quietly does nothing.
+const CEO_DESK_ROLES = ['developer', 'editor', 'viewer'];
+const CEO_DESK_ROLE_LABELS = { developer: 'Programátor', editor: 'Editor', viewer: 'Viewer' };
 const BOOKING_SERVICE_LABELS = {
   hospitality: 'Hotelnictví a gastro', realestate: 'Developeři & Reality',
   construction: 'Stavebnictví', manufacturing: 'Výroba & Průmysl',
   ecommerce: 'E-commerce & Logistika',
   offering_ai: 'AI integrace', offering_mvp: 'MVP engineering',
   offering_enterprise: 'Enterprise škálovatelnost', offering_training: 'Trénink týmu',
-  audit_wizard: 'Audit (hlavní formulář)'
+  audit_wizard: 'Audit (hlavní formulář)', roi_calculator: 'ROI kalkulačka'
 };
 // Formats a lead's ROI figure with the right currency symbol/suffix -- see the "audit request
 // leads" section (roiSummary) for why this exists (roi_saved_yearly used to always render as
@@ -2814,7 +2966,7 @@ const ROI_CURRENCY_FORMAT = {
   EUR: (n) => `€${n}`,
   GBP: (n) => `£${n}`
 };
-// Turns a blog post title into a URL-safe slug (aerisq.tech/blog/<slug>) -- strips Czech
+// Turns a blog post title into a URL-safe slug (aerisq.cz/blog/<slug>) -- strips Czech
 // diacritics rather than leaving them in the URL (browsers handle unicode URLs fine, but plain
 // ascii is the safer default for links shared outside a browser, e.g. in Slack/email).
 const CZECH_DIACRITICS = { á: 'a', č: 'c', ď: 'd', é: 'e', ě: 'e', í: 'i', ň: 'n', ó: 'o', ř: 'r', š: 's', ť: 't', ú: 'u', ů: 'u', ý: 'y', ž: 'z' };
@@ -2848,14 +3000,14 @@ class Component extends DCLogic {
     newProjectDraftsByClient: {},
     newDocProjectId: '', newDocTitle: '', newDocCategory: 'general', newDocFile: null,
     projectDrafts: {},
-    heroTitleEn: 'We replace your manual workflows with AI agents that run in production.',
-    heroSubEn: 'Not a chatbot demo. We map your actual bottleneck — invoices, tickets, back-office data entry — build the pipeline that replaces it, deploy it into your existing stack, and stay until your team runs it without us.',
-    heroTitleCs: 'Nahrazujeme vaše manuální procesy AI agenty, kteří běží v produkci.',
-    heroSubCs: 'Žádné demo chatbota. Zmapujeme váš skutečný problém — faktury, tickety, ruční přepis dat — postavíme pipeline, která ho nahradí, nasadíme ji do vaší infrastruktury a zůstaneme, dokud ji váš tým neumí provozovat sám.',
+    heroTitleEn: "We don't just ship an AI tool. We transform how your operation actually runs.",
+    heroSubEn: 'We are not an agency that builds a tool and disappears. We map your internal processes, build tailored infrastructure directly for you, and stay on-site with your team until they run the new way of working 100% independently.',
+    heroTitleCs: 'Nestavíme jen AI nástroj. Transformujeme, jak váš provoz reálně funguje.',
+    heroSubCs: 'Nejsme agentura, která vyvine nástroj a zmizí. Zmapujeme vaše interní procesy, postavíme infrastrukturu přímo Vám na míru a zůstáváme v provozu s vašimi lidmi, dokud nový způsob práce neřídí váš tým 100% samostatně.',
     auditScarcity: '◆ Only 3 audit slots open this quarter',
-    openWorkHiring: false,
-    openWorkTitle: "We're not hiring right now — but we're always looking.",
-    openWorkDesc: "No open roles at the moment. If you're a strong Python, TypeScript, or AI-systems engineer, send us your work — we keep good people on file for when a seat opens.",
+    openWorkHiring: true,
+    openWorkTitle: "We're hiring.",
+    openWorkDesc: "We're actively growing the team. If you're a strong Python, TypeScript, or AI-systems engineer, check the open tracks below and apply.",
     hospTitleCs: 'Hotelnictví a gastro',
     hospTextCs: 'Zde se nachází popis řešení pro Hotelnictví a gastro.',
     hospTitleEn: 'Hotels & Hospitality',
@@ -2879,7 +3031,7 @@ class Component extends DCLogic {
     cmsSaved: false,
 
     blogPosts: [], newBlogTitle: '', newBlogSlug: '', newBlogSlugTouched: false, newBlogExcerpt: '', newBlogContent: '',
-    caseStudiesList: [], newCaseTitle: '', newCaseSubhead: '', newCaseProblem: '', newCaseSolution: '', newCaseTags: '',
+    caseStudiesList: [], newCaseTitle: '', newCaseSubhead: '', newCaseProblem: '', newCaseSolution: '', newCaseTags: '', newCaseUrl: '',
     jobRoles: [
       { id: 'default-1', title: 'AI / ML Engineer', stack: 'Python · LangChain · RAG', description: 'Autonomous agent pipelines & vector search' },
       { id: 'default-2', title: 'Full-Stack Engineer', stack: 'TypeScript · Next.js · Supabase', description: 'High performance edge applications' },
@@ -2896,7 +3048,7 @@ class Component extends DCLogic {
     // row matches this session's email is "me", regardless of how many rows came back.
     myRole: null, myTeamMemberId: null,
     repRewards: [],
-    auditLog: [], serverErrors: [],
+    auditLog: [], serverErrors: [], abTestEvents: [],
     accountNameDraft: undefined, accountPhoneDraft: undefined, newPasswordDraft: '',
     accountSaveBusy: false, accountError: '', accountSaved: false,
     mfaFactors: [], mfaEnrollStep: 'idle', mfaFactorId: '', mfaChallengeId: '',
@@ -2939,9 +3091,15 @@ class Component extends DCLogic {
     ])),
     newIncomeTitle: '', newIncomeAmount: '', newIncomeType: 'retainer', newIncomeClient: '',
     newExpenseTitle: '', newExpenseAmount: '', newExpenseCategory: 'ai_tokens',
+    newAdSpendTitle: '', newAdSpendAmount: '',
 
     runwayCashBalance: localStorage.getItem('aerisq_runway_cash') !== null ? Number(localStorage.getItem('aerisq_runway_cash')) : 2450000,
-    runwaySimHires: 0,
+    // Replaces the old flat "N new hires x 85k/měs" assumption -- new hires are mostly IČO
+    // contractors on project-rate billing now, not salaried employees on one fixed retainer, so a
+    // single flat rate no longer fits. Petr manages his own list of planned positions here instead,
+    // each with its own monthly cash-outflow-equivalent estimate; the runway simulator sums them.
+    hiringPositions: JSON.parse(localStorage.getItem('aerisq_hiring_positions') || '[]'),
+    newPositionTitle: '', newPositionCost: '',
     runwaySimRetainerDeltaPct: 0,
     runwaySimNewClientsKczk: 0,
     runwaySimMarketingKczk: 0,
@@ -2991,15 +3149,15 @@ class Component extends DCLogic {
     isConvertingPricing: false,
 
     ceoPriorities: JSON.parse(localStorage.getItem('aerisq_ceo_priorities') || JSON.stringify([
-      { id: 'prio-1', text: 'Uzavřít kontrakt s novým hotelovým řetězcem (MRR 65k)', done: false, owner: 'Petr' },
-      { id: 'prio-2', text: 'Spustit v2.4 ArchLight insolations pro Penta Real Estate', done: true, owner: 'Tech Tým' },
-      { id: 'prio-3', text: 'Finalizovat hiring senior AI architekta', done: false, owner: 'CEO' }
+      { id: 'prio-1', title: 'Uzavřít kontrakt s novým hotelovým řetězcem (MRR 65k)', completed: false, owner: 'Petr', deadline: '', visibleTo: [] },
+      { id: 'prio-2', title: 'Spustit v2.4 ArchLight insolations pro Penta Real Estate', completed: true, owner: 'Tech Tým', deadline: '', visibleTo: [] },
+      { id: 'prio-3', title: 'Finalizovat hiring senior AI architekta', completed: false, owner: 'CEO', deadline: '', visibleTo: [] }
     ])),
-    newPriorityText: '', newPriorityOwner: 'CEO',
+    newPriorityText: '', newPriorityOwner: 'CEO', newPriorityVisibleTo: [],
     ceoBlockers: JSON.parse(localStorage.getItem('aerisq_ceo_blockers') || JSON.stringify([
-      { id: 'block-1', text: 'Čeká se na dodání datových schémat od klienta B', severity: 'high' }
+      { id: 'block-1', project: 'Klient B', issue: 'Čeká se na dodání datových schémat', owner: '', impact: '', resolved: false, resolvedNote: '', visibleTo: [] }
     ])),
-    newBlockerText: '', newBlockerSeverity: 'high'
+    newBlockerProject: '', newBlockerText: '', newBlockerVisibleTo: []
   };
 
   componentDidMount() {
@@ -3062,7 +3220,7 @@ ${doneMilestones.length > 0 ? doneMilestones.map(m => `  ✓ ${m.title}`).join('
 ${upcomingMilestones.length > 0 ? upcomingMilestones.slice(0, 3).map(m => `  → ${m.title} (termín: ${m.due_date || 'brzy'})`).join('\n') : '  → Testování na produkčních datech a finální deploy'}
 
 🔗 STAGING & SANDBOX PŘÍSTUP:
-  Portál projektu: https://www.aerisq.tech/portal
+  Portál projektu: https://www.aerisq.cz/portal
 
 Případné dotazy vyřešíme přímo v klientském portálu nebo na callu.
 Děkujeme za spolupráci!
@@ -3296,7 +3454,6 @@ Tým AerisQ`;
     localStorage.setItem('aerisq_runway_cash', String(num));
     this.setState({ runwayCashBalance: num });
   };
-  setRunwaySimHires = (e) => this.setState({ runwaySimHires: Number(e.target.value) || 0 });
   setRunwaySimRetainerDeltaPct = (e) => this.setState({ runwaySimRetainerDeltaPct: Number(e.target.value) || 0 });
   setRunwaySimNewClientsKczk = (e) => this.setState({ runwaySimNewClientsKczk: Number(e.target.value) || 0 });
   setRunwaySimMarketingKczk = (e) => this.setState({ runwaySimMarketingKczk: Number(e.target.value) || 0 });
@@ -3353,22 +3510,63 @@ Tým AerisQ`;
     this.setState({ cashflowCustomExpenses: updated });
   };
 
+  // Ad spend (Meta/Google Ads etc.) -- deliberately its own quick-add form that writes into the
+  // SAME cashflowCustomExpenses list as the generic expense tracker above (just with category
+  // hardcoded to 'ads'), rather than a separate list: that way it automatically counts toward
+  // totalCashOutflowMonthly and persists via the existing saveCeoToolsSettings path with no new
+  // wiring needed. The dedicated card below is just a category-filtered view of that same list.
+  setNewAdSpendTitle = (e) => this.setState({ newAdSpendTitle: e.target.value });
+  setNewAdSpendAmount = (e) => this.setState({ newAdSpendAmount: e.target.value });
+  addAdSpend = () => {
+    const s = this.state;
+    const title = s.newAdSpendTitle.trim();
+    const amount = Number(String(s.newAdSpendAmount).replace(/[^0-9]/g, '')) || 0;
+    if (!title || !amount) return;
+    const item = { id: 'exp-' + Date.now(), title, amount, category: 'ads', recurring: true, date: new Date().toISOString().slice(0, 10) };
+    const updated = [item, ...s.cashflowCustomExpenses];
+    localStorage.setItem('aerisq_cf_expenses', JSON.stringify(updated));
+    this.setState({ cashflowCustomExpenses: updated, newAdSpendTitle: '', newAdSpendAmount: '' });
+  };
+
+  setNewPositionTitle = (e) => this.setState({ newPositionTitle: e.target.value });
+  setNewPositionCost = (e) => this.setState({ newPositionCost: e.target.value });
+  addHiringPosition = () => {
+    const s = this.state;
+    const title = s.newPositionTitle.trim();
+    const cost = Number(String(s.newPositionCost).replace(/[^0-9]/g, '')) || 0;
+    if (!title || !cost) return;
+    const item = { id: 'pos-' + Date.now(), title, monthlyCost: cost };
+    const updated = [...s.hiringPositions, item];
+    localStorage.setItem('aerisq_hiring_positions', JSON.stringify(updated));
+    this.setState({ hiringPositions: updated, newPositionTitle: '', newPositionCost: '' });
+  };
+  removeHiringPosition = (id) => {
+    const updated = this.state.hiringPositions.filter(p => p.id !== id);
+    localStorage.setItem('aerisq_hiring_positions', JSON.stringify(updated));
+    this.setState({ hiringPositions: updated });
+  };
+
   saveCeoToolsSettings = async () => {
     const s = this.state;
     this.setState({ ceoSaveBusy: true });
     const ceoData = {
       runwayCashBalance: s.runwayCashBalance,
-      runwaySimHires: s.runwaySimHires,
       runwaySimRetainerDeltaPct: s.runwaySimRetainerDeltaPct,
       runwaySimNewClientsKczk: s.runwaySimNewClientsKczk,
       runwaySimMarketingKczk: s.runwaySimMarketingKczk,
       cashflowCustomIncomes: s.cashflowCustomIncomes,
-      cashflowCustomExpenses: s.cashflowCustomExpenses
+      cashflowCustomExpenses: s.cashflowCustomExpenses,
+      hiringPositions: s.hiringPositions,
+      ceoPriorities: s.ceoPriorities,
+      ceoBlockers: s.ceoBlockers
     };
     try {
       localStorage.setItem('aerisq_runway_cash', String(s.runwayCashBalance));
       localStorage.setItem('aerisq_cf_incomes', JSON.stringify(s.cashflowCustomIncomes));
       localStorage.setItem('aerisq_cf_expenses', JSON.stringify(s.cashflowCustomExpenses));
+      localStorage.setItem('aerisq_hiring_positions', JSON.stringify(s.hiringPositions));
+      localStorage.setItem('aerisq_ceo_priorities', JSON.stringify(s.ceoPriorities));
+      localStorage.setItem('aerisq_ceo_blockers', JSON.stringify(s.ceoBlockers));
     } catch (e) {}
 
     const currentSettings = s.cmsSettingsRaw || {};
@@ -3633,16 +3831,21 @@ Tým AerisQ`;
 
   setNewPriorityText = (e) => this.setState({ newPriorityText: e.target.value });
   setNewPriorityOwner = (e) => this.setState({ newPriorityOwner: e.target.value });
+  togglePriorityVisibleRole = (role) => {
+    const current = this.state.newPriorityVisibleTo || [];
+    const updated = current.includes(role) ? current.filter(r => r !== role) : [...current, role];
+    this.setState({ newPriorityVisibleTo: updated });
+  };
   addCeoPriority = () => {
     const s = this.state;
     if (!s.newPriorityText) return;
-    const item = { id: 'prio-' + Date.now(), text: s.newPriorityText.trim(), done: false, owner: s.newPriorityOwner };
+    const item = { id: 'prio-' + Date.now(), title: s.newPriorityText.trim(), owner: s.newPriorityOwner || 'CEO', completed: false, deadline: '', visibleTo: s.newPriorityVisibleTo || [], createdById: s.myTeamMemberId || null };
     const updated = [...s.ceoPriorities, item];
     localStorage.setItem('aerisq_ceo_priorities', JSON.stringify(updated));
-    this.setState({ ceoPriorities: updated, newPriorityText: '' });
+    this.setState({ ceoPriorities: updated, newPriorityText: '', newPriorityVisibleTo: [] });
   };
   toggleCeoPriority = (id) => {
-    const updated = this.state.ceoPriorities.map(p => p.id === id ? { ...p, done: !p.done } : p);
+    const updated = this.state.ceoPriorities.map(p => p.id === id ? { ...p, completed: !p.completed } : p);
     localStorage.setItem('aerisq_ceo_priorities', JSON.stringify(updated));
     this.setState({ ceoPriorities: updated });
   };
@@ -3652,15 +3855,30 @@ Tým AerisQ`;
     this.setState({ ceoPriorities: updated });
   };
 
+  setNewBlockerProject = (e) => this.setState({ newBlockerProject: e.target.value });
   setNewBlockerText = (e) => this.setState({ newBlockerText: e.target.value });
-  setNewBlockerSeverity = (e) => this.setState({ newBlockerSeverity: e.target.value });
+  toggleBlockerVisibleRole = (role) => {
+    const current = this.state.newBlockerVisibleTo || [];
+    const updated = current.includes(role) ? current.filter(r => r !== role) : [...current, role];
+    this.setState({ newBlockerVisibleTo: updated });
+  };
   addCeoBlocker = () => {
     const s = this.state;
     if (!s.newBlockerText) return;
-    const item = { id: 'block-' + Date.now(), text: s.newBlockerText.trim(), severity: s.newBlockerSeverity };
+    const item = { id: 'block-' + Date.now(), project: s.newBlockerProject.trim(), issue: s.newBlockerText.trim(), owner: '', impact: '', resolved: false, resolvedNote: '', visibleTo: s.newBlockerVisibleTo || [], createdById: s.myTeamMemberId || null };
     const updated = [...s.ceoBlockers, item];
     localStorage.setItem('aerisq_ceo_blockers', JSON.stringify(updated));
-    this.setState({ ceoBlockers: updated, newBlockerText: '' });
+    this.setState({ ceoBlockers: updated, newBlockerProject: '', newBlockerText: '', newBlockerVisibleTo: [] });
+  };
+  toggleCeoBlockerResolved = (id) => {
+    const updated = this.state.ceoBlockers.map(b => b.id === id ? { ...b, resolved: !b.resolved } : b);
+    localStorage.setItem('aerisq_ceo_blockers', JSON.stringify(updated));
+    this.setState({ ceoBlockers: updated });
+  };
+  setCeoBlockerNote = (id, e) => {
+    const updated = this.state.ceoBlockers.map(b => b.id === id ? { ...b, resolvedNote: e.target.value } : b);
+    localStorage.setItem('aerisq_ceo_blockers', JSON.stringify(updated));
+    this.setState({ ceoBlockers: updated });
   };
   removeCeoBlocker = (id) => {
     const updated = this.state.ceoBlockers.filter(b => b.id !== id);
@@ -3817,6 +4035,7 @@ Tým AerisQ`;
 
   logout = () => {
     localStorage.removeItem('aerisq_admin_session');
+    localStorage.removeItem('aerisq_superadmin_auth');
     this.setState({ session: null });
   };
 
@@ -3911,7 +4130,7 @@ Tým AerisQ`;
     const company = lead.company || lead.name || 'Klient';
     const problem = lead.problem || 'Automatizace kritických procesů a nasazení AI agenta';
 
-    const proposal = `✨ NÁVRH SPOLUPRÁCE & PHASE 0 SCOPE PRO: ${company}\n\n1. CÍL PROJEKTU:\nEliminace manuální rutiny (${problem.slice(0, 120)}...) a nasazení autonomní AI pipeline na EU infrastruktuře.\n\n2. ARCHITEKTURA ŘEŠENÍ:\n• Fáze 1 (Discovery & Architektura, 1–2 týdny): Mapování datových toků, specifikace webhooků, napojení na CRM/ERP.\n• Fáze 2 (Engineering & RAG Agents, 3–4 týdny): Vývoj integrační vrstvy, zero-retention guardrails, testovací sandbox.\n• Fáze 3 (Deployment & SLA, 1 týden): Produkční nasazení, školení týmu, předání zdrojových kódů a SLA monitoring.\n\n3. GARANCE & BEZPEČNOST:\n• Zero Data Retention (žádná klientská data pro veřejný trénink)\n• SLA odezva < 4 hodiny\n• 100% vlastnictví zdrojového kódu klientem`;
+    const proposal = `✨ NÁVRH SPOLUPRÁCE & PHASE 0 SCOPE PRO: ${company}\n\n1. CÍL PROJEKTU:\nEliminace manuální rutiny (${problem.slice(0, 120)}...) a nasazení autonomní AI pipeline na EU infrastruktuře.\n\n2. ARCHITEKTURA ŘEŠENÍ:\n• Fáze 1 (Discovery & Architektura, 2–6 týdnů): Mapování datových toků, specifikace webhooků, napojení na CRM/ERP.\n• Fáze 2 (Engineering & RAG Agents, 3–4 týdny): Vývoj integrační vrstvy, zero-retention guardrails, testovací sandbox.\n• Fáze 3 (Deployment & SLA, 1 týden): Produkční nasazení, školení týmu, předání zdrojových kódů a SLA monitoring.\n\n3. GARANCE & BEZPEČNOST:\n• Zero Data Retention (žádná klientská data pro veřejný trénink)\n• SLA odezva < 4 hodiny\n• 100% vlastnictví zdrojového kódu klientem`;
 
     const existingNotes = (s.leadNotesDrafts[leadId] !== undefined) ? s.leadNotesDrafts[leadId] : (lead.notes || '');
     const updatedNotes = existingNotes ? `${existingNotes}\n\n${proposal}` : proposal;
@@ -4106,7 +4325,7 @@ Tým AerisQ`;
   };
 
   loadAll = async (session) => {
-    const [audit, newsletter, apps, bookings, demoLeadsRows, clients, projects, milestones, invoices, docs, msgs, blog, cases, roles, team, settingsRows, rewards, auditLogRows, projectTeam, weeklyUpdates, projectReports, serverErrors] = await Promise.all([
+    const [audit, newsletter, apps, bookings, demoLeadsRows, clients, projects, milestones, invoices, docs, msgs, blog, cases, roles, team, settingsRows, rewards, auditLogRows, projectTeam, weeklyUpdates, projectReports, serverErrors, abTestEventRows] = await Promise.all([
       this.fetchTable('audit_requests', session, '&order=created_at.desc'),
       this.fetchTable('newsletter_subscribers', session, '&order=created_at.desc'),
       this.fetchTable('applications', session, '&order=created_at.desc'),
@@ -4130,12 +4349,16 @@ Tým AerisQ`;
       this.fetchTable('project_team', session, '&order=sort_order.asc'),
       this.fetchTable('weekly_updates', session, '&order=week_start.desc'),
       this.fetchTable('project_reports', session, '&order=created_at.desc'),
-      this.fetchTable('server_errors', session, '&order=created_at.desc&limit=50')
+      this.fetchTable('server_errors', session, '&order=created_at.desc&limit=50'),
+      this.fetchTable('ab_test_events', session, '&order=created_at.desc&limit=5000')
     ]);
     // RLS restricts a 'sales' row to selecting only its own team_members row (self_read_team_members
     // policy — see SETUP.md), so whichever row's email matches this session is "me", regardless of
     // how many rows came back (one for sales, all of them for admin/editor).
-    const me = team.find(t => t.email === session.email);
+    const userEmail = (session?.email || '').toLowerCase().trim();
+    const isSuperAdminEmail = ['petr@aerisq.tech', 'petr@aerisq.cz', 'info@aerisq.cz', 'info@aerisq.tech'].includes(userEmail);
+    const me = team.find(t => (t.email || '').toLowerCase().trim() === userEmail);
+    const derivedRole = me?.role || (isSuperAdminEmail ? 'super_admin' : (this.state.myRole || 'admin'));
     const milestonesByProject = {};
     milestones.forEach(m => { (milestonesByProject[m.project_id] = milestonesByProject[m.project_id] || []).push(m); });
     const invoicesByProject = {};
@@ -4159,15 +4382,17 @@ Tým AerisQ`;
       auditRequests: audit, newsletterSubs: newsletter, applications: apps, bookings, demoLeads: demoLeadsRows || [],
       clients, projects, milestonesByProject, invoicesByProject, documents: docs, messagesByProject, projectTeamByProject, weeklyUpdatesByProject, projectReportsByProject,
       blogPosts: blog, caseStudiesList: cases, jobRoles: roles.length > 0 ? roles : this.state.jobRoles, teamMembers: team,
-      repRewards: rewards, myRole: me?.role || null, myTeamMemberId: me?.id || null,
-      auditLog: auditLogRows, serverErrors,
+      repRewards: rewards, myRole: derivedRole, myTeamMemberId: me?.id || null,
+      auditLog: auditLogRows, serverErrors, abTestEvents: abTestEventRows || [],
       runwayCashBalance: (ceo.runwayCashBalance !== undefined && ceo.runwayCashBalance !== null && ceo.runwayCashBalance !== '') ? Number(ceo.runwayCashBalance) : (localStorage.getItem('aerisq_runway_cash') !== null ? Number(localStorage.getItem('aerisq_runway_cash')) : 2450000),
-      runwaySimHires: (ceo.runwaySimHires !== undefined && ceo.runwaySimHires !== null) ? Number(ceo.runwaySimHires) : 0,
       runwaySimRetainerDeltaPct: (ceo.runwaySimRetainerDeltaPct !== undefined && ceo.runwaySimRetainerDeltaPct !== null) ? Number(ceo.runwaySimRetainerDeltaPct) : 0,
       runwaySimNewClientsKczk: (ceo.runwaySimNewClientsKczk !== undefined && ceo.runwaySimNewClientsKczk !== null) ? Number(ceo.runwaySimNewClientsKczk) : 0,
       runwaySimMarketingKczk: (ceo.runwaySimMarketingKczk !== undefined && ceo.runwaySimMarketingKczk !== null) ? Number(ceo.runwaySimMarketingKczk) : 0,
       cashflowCustomIncomes: Array.isArray(ceo.cashflowCustomIncomes) && ceo.cashflowCustomIncomes.length > 0 ? ceo.cashflowCustomIncomes : (JSON.parse(localStorage.getItem('aerisq_cf_incomes') || '[]')),
       cashflowCustomExpenses: Array.isArray(ceo.cashflowCustomExpenses) && ceo.cashflowCustomExpenses.length > 0 ? ceo.cashflowCustomExpenses : (JSON.parse(localStorage.getItem('aerisq_cf_expenses') || '[]')),
+      hiringPositions: Array.isArray(ceo.hiringPositions) && ceo.hiringPositions.length > 0 ? ceo.hiringPositions : (JSON.parse(localStorage.getItem('aerisq_hiring_positions') || '[]')),
+      ceoPriorities: Array.isArray(ceo.ceoPriorities) && ceo.ceoPriorities.length > 0 ? ceo.ceoPriorities : (JSON.parse(localStorage.getItem('aerisq_ceo_priorities') || '[]')),
+      ceoBlockers: Array.isArray(ceo.ceoBlockers) && ceo.ceoBlockers.length > 0 ? ceo.ceoBlockers : (JSON.parse(localStorage.getItem('aerisq_ceo_blockers') || '[]')),
       cmsSettingsRaw: cmsData,
       heroTitleEn: cmsData.heroTitleEn || this.state.heroTitleEn,
       heroSubEn: cmsData.heroSubEn || this.state.heroSubEn,
@@ -4203,6 +4428,19 @@ Tým AerisQ`;
     // actually have a Trello board configured, so we're not spamming their API for nothing.
     projects.forEach(p => { if (p.trello_board_id) this.loadAdminLiveProgress(p.id); });
     this.loadMfaStatus();
+
+    // Sync Super Admin presenter credential for client presentation calls
+    if (derivedRole === 'super_admin' || isSuperAdminEmail) {
+      try {
+        localStorage.setItem('aerisq_superadmin_auth', JSON.stringify({
+          isSuperAdmin: true,
+          email: session?.email || 'petr@aerisq.tech',
+          name: me?.full_name || 'Petr Žák (Super Admin)',
+          role: 'super_admin',
+          unlockedAt: Date.now()
+        }));
+      } catch (e) {}
+    }
   };
 
   setNewUserFullName = (e) => this.setState({ newUserFullName: e.target.value });
@@ -4239,7 +4477,7 @@ Tým AerisQ`;
 
   updateUserRole = async (id, role) => {
     const s = this.state;
-    const isSuperAdmin = s.myRole === 'super_admin' || s.session?.email === 'info@aerisq.tech';
+    const isSuperAdmin = s.myRole === 'super_admin' || s.session?.email === 'info@aerisq.cz' || s.session?.email === 'info@aerisq.tech';
     if (role === 'super_admin' && !isSuperAdmin) {
       this.showToast('⚠️ Pouze Super Admin může povýšit uživatele na roli Super Admin.');
       return;
@@ -4284,6 +4522,7 @@ Tým AerisQ`;
   setNewCaseProblem = (e) => this.setState({ newCaseProblem: e.target.value });
   setNewCaseSolution = (e) => this.setState({ newCaseSolution: e.target.value });
   setNewCaseTags = (e) => this.setState({ newCaseTags: e.target.value });
+  setNewCaseUrl = (e) => this.setState({ newCaseUrl: e.target.value });
   toggleNewCaseShowOnHome = (e) => this.setState({ newCaseShowOnHome: e.target.checked });
 
   createCaseStudy = async () => {
@@ -4291,9 +4530,10 @@ Tým AerisQ`;
     if (!s.newCaseTitle.trim()) return;
     const ok = await this.mutate('POST', '/rest/v1/case_studies', {
       title: s.newCaseTitle, subhead: s.newCaseSubhead, problem: s.newCaseProblem,
-      solution: s.newCaseSolution, tags: s.newCaseTags, show_on_home: !!s.newCaseShowOnHome
+      solution: s.newCaseSolution, tags: s.newCaseTags, show_on_home: !!s.newCaseShowOnHome,
+      url: s.newCaseUrl.trim() || null
     });
-    if (ok) this.setState({ newCaseTitle: '', newCaseSubhead: '', newCaseProblem: '', newCaseSolution: '', newCaseTags: '', newCaseShowOnHome: false });
+    if (ok) this.setState({ newCaseTitle: '', newCaseSubhead: '', newCaseProblem: '', newCaseSolution: '', newCaseTags: '', newCaseUrl: '', newCaseShowOnHome: false });
     this.loadAll(s.session);
   };
 
@@ -4935,6 +5175,7 @@ Tým AerisQ`;
       { key: 'documents', label: 'Documents' },
       { key: 'sales_team', label: '👥 Tým & Payouts' },
       { key: 'stats', label: 'Statistiky' },
+      { key: 'ab_testing', label: '🧪 A/B Testy' },
       { key: 'site_content', label: 'Website CMS' },
       { key: 'users', label: 'Team & Permissions' },
       { key: 'audit_log', label: 'Audit log' },
@@ -5064,7 +5305,7 @@ Tým AerisQ`;
         projectProfitFormatted: `${pProfitVal.toLocaleString('cs-CZ')} CZK`,
         projectMarginPct: pMarginPct,
         onOpenWeeklyDigestModal: () => this.openProjectWeeklyDigest(p.id),
-        onCopyOfferLink: () => this.copyDigestToClipboard(`https://aerisq.tech/offer?id=${p.id}`),
+        onCopyOfferLink: () => this.copyDigestToClipboard(`https://aerisq.cz/offer?id=${p.id}`),
         teamMembers, hasNoTeamMembers: teamMembers.length === 0,
         newTeamMemberName: draft.teamMemberName,
         newTeamMemberRole: draft.teamMemberRole,
@@ -5324,6 +5565,29 @@ Tým AerisQ`;
         retentionPct: retPct
       };
     });
+
+    // A/B test results — grouped by test_name + variant, counting the two event kinds each demo
+    // flow logs (see api/demo-stat.js's exposure insert and api/submit-demo-lead.js's conversion
+    // insert). Computed fresh from s.abTestEvents on every render rather than re-fetched, same
+    // pattern as statTiles/cohortRows above.
+    const abGroups = {};
+    s.abTestEvents.forEach(ev => {
+      const key = `${ev.test_name}::${ev.variant}`;
+      if (!abGroups[key]) abGroups[key] = { testName: ev.test_name, variant: ev.variant, exposures: 0, conversions: 0 };
+      if (ev.event === 'exposure') abGroups[key].exposures++;
+      else if (ev.event === 'conversion') abGroups[key].conversions++;
+    });
+    const abTestRows = Object.values(abGroups)
+      .sort((a, b) => a.testName === b.testName ? a.variant.localeCompare(b.variant) : a.testName.localeCompare(b.testName))
+      .map(g => ({
+        testName: g.testName,
+        variantLabel: g.variant.toUpperCase(),
+        exposures: g.exposures,
+        conversions: g.conversions,
+        conversionRatePct: g.exposures > 0 ? Math.round((g.conversions / g.exposures) * 1000) / 10 : 0
+      }));
+    const hasAbTestRows = abTestRows.length > 0;
+    const noAbTestRows = !hasAbTestRows;
 
     // Executive Dashboard & Financial Results (Týdenní / Měsíční / Kvartální / Roční / Celkově)
     const activeDashboardPeriod = s.dashboardPeriod || 'month';
@@ -5670,7 +5934,7 @@ Tým AerisQ`;
 🎯 Celkový lead pool: ${totalLeadsCount} poptávek (${enterpriseLeadsCount} Tier 1 Enterprise)
 🛡️ Zdraví klientů: ${healthyClientsCount} 🟢 v pořádku, ${warningClientsCount} 🟡 vyžaduje péči, ${criticalClientsCount} 🔴 v riziku
 ==================================================
-Vygenerováno z AerisQ Enterprise OS · https://www.aerisq.tech/admin`;
+Vygenerováno z AerisQ Enterprise OS · https://www.aerisq.cz/admin`;
 
     const urgentMatterItems = [
       ...urgentRepliesProjects.map(p => {
@@ -6041,16 +6305,39 @@ Vygenerováno z AerisQ Enterprise OS · https://www.aerisq.tech/admin`;
       amountFormatted: (Number(e.amount) || 0).toLocaleString('cs-CZ') + ' Kč',
       onRemove: () => this.removeCashflowExpense(e.id)
     }));
+    // Ads card is a category-filtered view of the same cashflowCustomExpenses list, not a separate
+    // data source -- see addAdSpend's comment above.
+    const adSpendEntries = (s.cashflowCustomExpenses || []).filter(e => e.category === 'ads');
+    const adSpendList = adSpendEntries.map(e => ({
+      ...e,
+      amountFormatted: (Number(e.amount) || 0).toLocaleString('cs-CZ') + ' Kč',
+      onRemove: () => this.removeCashflowExpense(e.id)
+    }));
+    const hasAdSpend = adSpendList.length > 0;
+    const hasNoAdSpend = !hasAdSpend;
+    const adSpendMonthlyTotal = adSpendEntries.reduce((sum, e) => sum + (Number(e.amount) || 0), 0);
+    const adSpendMonthlyTotalFormatted = adSpendMonthlyTotal.toLocaleString('cs-CZ') + ' Kč';
+    const hiringPositionsList = (s.hiringPositions || []).map(p => ({
+      ...p,
+      monthlyCostFormatted: (Number(p.monthlyCost) || 0).toLocaleString('cs-CZ') + ' Kč',
+      onRemove: () => this.removeHiringPosition(p.id)
+    }));
+    const hasHiringPositions = (s.hiringPositions || []).length > 0;
+    const hasNoHiringPositions = !hasHiringPositions;
+    // Sum of Petr's own planned-positions list (each row its own Kč/měs equivalent) -- replaces the
+    // old flat "N hires x 85k/měs" assumption, which no longer fit once new hires became IČO
+    // contractors on project-rate billing rather than salaried staff on one fixed retainer.
+    const hiringPositionsMonthlyTotal = (s.hiringPositions || []).reduce((sum, p) => sum + (Number(p.monthlyCost) || 0), 0);
+    const hiringPositionsMonthlyTotalFormatted = hiringPositionsMonthlyTotal.toLocaleString('cs-CZ') + ' Kč';
 
     // 2. Runway & Simulator computations
     const runwayCashBalance = (s.runwayCashBalance !== undefined && s.runwayCashBalance !== null && s.runwayCashBalance !== '') ? Number(s.runwayCashBalance) : 0;
-    const simHires = Number(s.runwaySimHires) || 0;
     const simRetainerDeltaPct = Number(s.runwaySimRetainerDeltaPct) || 0;
     const simNewClientsKczk = Number(s.runwaySimNewClientsKczk) || 0;
     const simMarketingKczk = Number(s.runwaySimMarketingKczk) || 0;
 
     const simInflowMonthly = Math.round(totalCashInflowMonthly * (1 + simRetainerDeltaPct / 100) + (simNewClientsKczk * 1000));
-    const simOutflowMonthly = Math.round(totalCashOutflowMonthly + (simHires * 85000) + (simMarketingKczk * 1000));
+    const simOutflowMonthly = Math.round(totalCashOutflowMonthly + hiringPositionsMonthlyTotal + (simMarketingKczk * 1000));
     const simNetBurn = simOutflowMonthly - simInflowMonthly;
 
     let runwayMonthsText = '';
@@ -6221,20 +6508,60 @@ Vygenerováno z AerisQ Enterprise OS · https://www.aerisq.tech/admin`;
     this._lastProjectPriceTarget = projectPriceTarget;
 
     // 6. Weekly CEO Dashboard computations
-    const ceoPrioritiesList = (s.ceoPriorities || []).map(p => ({
+    // A blank/missing visibleTo means "visible to everyone who reaches this tab" (backwards
+    // Private by default: a blank visibleTo means only the creator (and admin/super_admin, who
+    // always see everything since this tool exists for them to curate what OTHER roles see) can
+    // see the item. Picking specific roles shares it with them too. This is UI-level filtering, not
+    // an RLS boundary: anyone with staff access to site_settings can still read the raw row, same
+    // trust model as the rest of this CEO Tools tab (visible to every non-sales role already).
+    const canSeeCeoItem = (item) =>
+      s.myRole === 'super_admin' || s.myRole === 'admin' ||
+      (!!item.createdById && item.createdById === s.myTeamMemberId) ||
+      (Array.isArray(item.visibleTo) && item.visibleTo.length > 0 && item.visibleTo.includes(s.myRole));
+    // Every dynamic value here is fully precomputed in JS, never a ternary written inline inside a
+    // {{ }} template binding -- this template compiler only evaluates a plain property-path lookup
+    // inside {{ }}, not arbitrary expressions, so `{{ cond ? 'a' : 'b' }}` silently fails (this bit
+    // us twice already: the visibility chips' style, and the toggle icons showing the wrong glyph).
+    const ceoVisibilityLabel = (item) => (Array.isArray(item.visibleTo) && item.visibleTo.length > 0)
+      ? '👁 Vidí: ' + item.visibleTo.map(r => CEO_DESK_ROLE_LABELS[r] || r).join(', ')
+      : '👁 Jen pro vás';
+    const ceoPrioritiesList = (s.ceoPriorities || []).filter(canSeeCeoItem).map(p => ({
       ...p,
       isDone: !!p.completed,
+      toggleIcon: p.completed ? '✅' : '⬜',
+      titleStyle: `font-size:13px;color:${p.completed ? '#71717a' : '#fafafa'};text-decoration:${p.completed ? 'line-through' : 'none'}`,
+      metaLine: 'Odpovídá: ' + (p.owner || 'CEO') + (p.deadline ? ' · Termín: ' + p.deadline : '') + ' · ' + ceoVisibilityLabel(p),
       onToggle: () => this.toggleCeoPriority(p.id),
       onRemove: () => this.removeCeoPriority(p.id)
     }));
-    const ceoBlockersList = (s.ceoBlockers || []).map(b => ({
+    const ceoBlockersList = (s.ceoBlockers || []).filter(canSeeCeoItem).map(b => ({
       ...b,
+      isResolved: !!b.resolved,
+      toggleIcon: b.resolved ? '✅' : '⬜',
+      cardStyle: `display:flex;flex-direction:column;gap:8px;background:${b.resolved ? 'rgba(255,255,255,.03)' : 'rgba(239,68,68,.05)'};border:1px solid ${b.resolved ? 'rgba(255,255,255,.06)' : 'rgba(239,68,68,.2)'};padding:10px 14px;border-radius:6px`,
+      projectLineStyle: `font-size:13px;font-weight:700;color:${b.resolved ? '#71717a' : '#fafafa'};text-decoration:${b.resolved ? 'line-through' : 'none'}`,
+      issueSpanStyle: `font-weight:400;color:${b.resolved ? '#71717a' : '#fca5a5'}`,
+      hasMeta: true,
+      metaLine: [b.owner ? 'Řeší: ' + b.owner : '', b.impact ? 'Dopad: ' + b.impact : '', ceoVisibilityLabel(b)].filter(Boolean).join(' · '),
+      onToggleResolved: () => this.toggleCeoBlockerResolved(b.id),
+      onNoteChange: (e) => this.setCeoBlockerNote(b.id, e),
       onRemove: () => this.removeCeoBlocker(b.id)
     }));
     const completedPrioritiesCount = ceoPrioritiesList.filter(p => p.isDone).length;
     const totalPrioritiesCount = ceoPrioritiesList.length;
+    const visibleRoleChipStyle = (active, accentHex) => `padding:3px 9px;border-radius:10px;font-size:10.5px;font-family:'JetBrains Mono',monospace;cursor:pointer;background:${active ? accentHex + '26' : 'transparent'};border:1px solid ${active ? accentHex + '66' : 'rgba(255,255,255,.14)'};color:${active ? accentHex : '#71717a'}`;
+    const priorityVisibleRoleChips = CEO_DESK_ROLES.map(role => {
+      const active = (s.newPriorityVisibleTo || []).includes(role);
+      return { role, label: CEO_DESK_ROLE_LABELS[role], active, style: visibleRoleChipStyle(active, '#34d399'), onClick: () => this.togglePriorityVisibleRole(role) };
+    });
+    const blockerVisibleRoleChips = CEO_DESK_ROLES.map(role => {
+      const active = (s.newBlockerVisibleTo || []).includes(role);
+      return { role, label: CEO_DESK_ROLE_LABELS[role], active, style: visibleRoleChipStyle(active, '#ef4444'), onClick: () => this.toggleBlockerVisibleRole(role) };
+    });
 
-    const weeklyCeoReportText = `📋 AERISQ WEEKLY CEO EXECUTIVE SUMMARY\nTýden končící: ${new Date().toLocaleDateString('cs-CZ')}\n\n1. Finanční puls:\n- MRR: ${totalCashInflowMonthly.toLocaleString('cs-CZ')} Kč\n- Runway: ${runwayMonthsText}\n- Aktivních klientů: ${activeClientsList.length}\n\n2. Klíčové priority týdne (${completedPrioritiesCount}/${totalPrioritiesCount} splněno):\n${ceoPrioritiesList.map(p => `${p.isDone ? '✅' : '⏳'} [${p.owner || 'CEO'}] ${p.title} (do ${p.deadline || 'tento týden'})`).join('\n')}\n\n3. Blokátory & Rizika (${ceoBlockersList.length}):\n${ceoBlockersList.length > 0 ? ceoBlockersList.map(b => `⚠️ [${b.project}] ${b.issue} -> Řeší: ${b.owner} (Dopad: ${b.impact})`).join('\n') : '✅ Žádné kritické blokátory'}\n\nGenerováno automaticky z AERISQ HQ.`;
+    const activeCeoBlockers = ceoBlockersList.filter(b => !b.isResolved);
+    const resolvedCeoBlockers = ceoBlockersList.filter(b => b.isResolved);
+    const weeklyCeoReportText = `📋 AERISQ WEEKLY CEO EXECUTIVE SUMMARY\nTýden končící: ${new Date().toLocaleDateString('cs-CZ')}\n\n1. Finanční puls:\n- MRR: ${totalCashInflowMonthly.toLocaleString('cs-CZ')} Kč\n- Runway: ${runwayMonthsText}\n- Aktivních klientů: ${activeClientsList.length}\n\n2. Klíčové priority týdne (${completedPrioritiesCount}/${totalPrioritiesCount} splněno):\n${ceoPrioritiesList.map(p => `${p.isDone ? '✅' : '⏳'} [${p.owner || 'CEO'}] ${p.title} (do ${p.deadline || 'tento týden'})`).join('\n')}\n\n3. Aktivní blokátory & Rizika (${activeCeoBlockers.length}):\n${activeCeoBlockers.length > 0 ? activeCeoBlockers.map(b => `⚠️ [${b.project}] ${b.issue}${b.owner ? ' -> Řeší: ' + b.owner : ''}${b.impact ? ' (Dopad: ' + b.impact + ')' : ''}`).join('\n') : '✅ Žádné kritické blokátory'}${resolvedCeoBlockers.length > 0 ? `\n\nVyřešeno tento týden (${resolvedCeoBlockers.length}):\n${resolvedCeoBlockers.map(b => `✅ [${b.project}] ${b.issue}${b.resolvedNote ? ' -> ' + b.resolvedNote : ''}`).join('\n')}` : ''}\n\nGenerováno automaticky z AERISQ HQ.`;
 
     return {
       isLoggedOut: !s.session,
@@ -6248,8 +6575,9 @@ Vygenerováno z AerisQ Enterprise OS · https://www.aerisq.tech/admin`;
       loginError: s.loginError,
       logout: this.logout,
       mutationError: s.mutationError, dismissMutationError: this.dismissMutationError,
-      isSalesRole: s.myRole === 'sales', isStaffRole: !!s.session && !!s.myRole && s.myRole !== 'sales',
-      isSuperAdminRole: s.myRole === 'super_admin' || s.session?.email === 'info@aerisq.tech',
+      isSalesRole: s.myRole === 'sales',
+      isStaffRole: !!s.session && s.myRole !== 'sales',
+      isSuperAdminRole: s.myRole === 'super_admin' || ['petr@aerisq.tech', 'petr@aerisq.cz', 'info@aerisq.cz', 'info@aerisq.tech'].includes((s.session?.email || '').toLowerCase().trim()),
       isViewerRole: s.myRole === 'viewer',
       viewerReadonlyClass: s.myRole === 'viewer' ? 'readonly-mode' : '',
       tabs,
@@ -6284,15 +6612,38 @@ Vygenerováno z AerisQ Enterprise OS · https://www.aerisq.tech/admin`;
       cashflowExpensesList,
       addCashflowIncome: this.addCashflowIncome,
       addCashflowExpense: this.addCashflowExpense,
+      // Previously defined but never actually bound to the add-forms below -- the inputs had no
+      // value/onChange, so typing into them never touched this state and "Přidat" silently no-op'd.
+      newIncomeTitle: s.newIncomeTitle, setNewIncomeTitle: this.setNewIncomeTitle,
+      newIncomeAmount: s.newIncomeAmount, setNewIncomeAmount: this.setNewIncomeAmount,
+      newExpenseTitle: s.newExpenseTitle, setNewExpenseTitle: this.setNewExpenseTitle,
+      newExpenseAmount: s.newExpenseAmount, setNewExpenseAmount: this.setNewExpenseAmount,
+      newExpenseCategory: s.newExpenseCategory, setNewExpenseCategory: this.setNewExpenseCategory,
+
+      // Ad spend (Meta/Google Ads) -- category-filtered view of cashflowCustomExpenses
+      adSpendList, hasAdSpend, hasNoAdSpend, adSpendMonthlyTotalFormatted,
+      newAdSpendTitle: s.newAdSpendTitle, setNewAdSpendTitle: this.setNewAdSpendTitle,
+      newAdSpendAmount: s.newAdSpendAmount, setNewAdSpendAmount: this.setNewAdSpendAmount,
+      addAdSpend: this.addAdSpend,
+
       saveCeoToolsSettings: this.saveCeoToolsSettings,
       ceoSaveBusy: !!s.ceoSaveBusy,
+
+      // Hiring positions (replaces the old flat "N hires x 85k/měs" input)
+      hiringPositionsList,
+      hasHiringPositions,
+      hasNoHiringPositions,
+      hiringPositionsMonthlyTotalFormatted,
+      newPositionTitle: s.newPositionTitle,
+      setNewPositionTitle: this.setNewPositionTitle,
+      newPositionCost: s.newPositionCost,
+      setNewPositionCost: this.setNewPositionCost,
+      addHiringPosition: this.addHiringPosition,
 
       // Runway exports
       runwayCashBalance,
       runwayCashBalanceFormatted: runwayCashBalance.toLocaleString('cs-CZ') + ' Kč',
       setRunwayCashBalance: this.setRunwayCashBalance,
-      runwaySimHires: s.runwaySimHires,
-      setRunwaySimHires: this.setRunwaySimHires,
       runwaySimRetainerDeltaPct: s.runwaySimRetainerDeltaPct,
       setRunwaySimRetainerDeltaPct: this.setRunwaySimRetainerDeltaPct,
       runwaySimNewClientsKczk: s.runwaySimNewClientsKczk,
@@ -6413,6 +6764,11 @@ Vygenerováno z AerisQ Enterprise OS · https://www.aerisq.tech/admin`;
       ceoBlockersList,
       completedPrioritiesCount,
       totalPrioritiesCount,
+      newPriorityText: s.newPriorityText, setNewPriorityText: this.setNewPriorityText,
+      newPriorityOwner: s.newPriorityOwner, setNewPriorityOwner: this.setNewPriorityOwner,
+      newBlockerProject: s.newBlockerProject, setNewBlockerProject: this.setNewBlockerProject,
+      newBlockerText: s.newBlockerText, setNewBlockerText: this.setNewBlockerText,
+      priorityVisibleRoleChips, blockerVisibleRoleChips,
       addCeoPriority: this.addCeoPriority,
       addCeoBlocker: this.addCeoBlocker,
       weeklyCeoReportText,
@@ -6464,6 +6820,7 @@ Vygenerováno z AerisQ Enterprise OS · https://www.aerisq.tech/admin`;
       isLeadsTab: s.activeTab === 'leads', isClientsTab: s.activeTab === 'clients',
       isDocumentsTab: s.activeTab === 'documents',
       isStatsTab: s.activeTab === 'stats',
+      isAbTestingTab: s.activeTab === 'ab_testing',
       isSalesTeamTab: s.activeTab === 'sales_team',
       isCmsTab: s.activeTab === 'site_content',
       isUsersTab: s.activeTab === 'users',
@@ -6485,6 +6842,7 @@ Vygenerováno z AerisQ Enterprise OS · https://www.aerisq.tech/admin`;
       onDisableMfa: mfaVerifiedFactor ? () => this.disableMfaFactor(mfaVerifiedFactor.id) : null,
       mfaBusy: s.mfaBusy, mfaError: s.mfaError,
       statTiles, phaseBreakdown, invoiceBreakdown, cohortRows, averageLtvFormatted,
+      abTestRows, hasAbTestRows, noAbTestRows,
       leadSearchQuery: s.leadSearchQuery, setLeadSearchQuery: this.setLeadSearchQuery, clearLeadSearchQuery: this.clearLeadSearchQuery,
       clientSearchQuery: s.clientSearchQuery, setClientSearchQuery: this.setClientSearchQuery, clearClientSearchQuery: this.clearClientSearchQuery,
       exportLeadsToCsv: this.exportLeadsToCsv, exportClientsToCsv: this.exportClientsToCsv,
@@ -6524,8 +6882,8 @@ Vygenerováno z AerisQ Enterprise OS · https://www.aerisq.tech/admin`;
       createBlogPost: this.createBlogPost, newBlogCannotSubmit: !s.newBlogTitle.trim(),
 
       caseStudiesList: s.caseStudiesList.map(c => ({ ...c, onDelete: () => this.deleteCaseStudy(c.id) })),
-      newCaseTitle: s.newCaseTitle, newCaseSubhead: s.newCaseSubhead, newCaseProblem: s.newCaseProblem, newCaseSolution: s.newCaseSolution, newCaseTags: s.newCaseTags,
-      setNewCaseTitle: this.setNewCaseTitle, setNewCaseSubhead: this.setNewCaseSubhead, setNewCaseProblem: this.setNewCaseProblem, setNewCaseSolution: this.setNewCaseSolution, setNewCaseTags: this.setNewCaseTags,
+      newCaseTitle: s.newCaseTitle, newCaseSubhead: s.newCaseSubhead, newCaseProblem: s.newCaseProblem, newCaseSolution: s.newCaseSolution, newCaseTags: s.newCaseTags, newCaseUrl: s.newCaseUrl,
+      setNewCaseTitle: this.setNewCaseTitle, setNewCaseSubhead: this.setNewCaseSubhead, setNewCaseProblem: this.setNewCaseProblem, setNewCaseSolution: this.setNewCaseSolution, setNewCaseTags: this.setNewCaseTags, setNewCaseUrl: this.setNewCaseUrl,
       createCaseStudy: this.createCaseStudy, newCaseCannotSubmit: !s.newCaseTitle.trim(),
 
       jobRoles: s.jobRoles.map(r => ({ ...r, onDelete: () => this.deleteJobRole(r.id) })),
@@ -6611,6 +6969,8 @@ Vygenerováno z AerisQ Enterprise OS · https://www.aerisq.tech/admin`;
         hasPhone: !!dl.phone,
         hasSector: !!dl.sector,
         calendly_booked: !!dl.calendly_booked,
+        hasRoiContext: !!dl.roi_context,
+        hasDetails: !!dl.details,
         onDelete: () => this.deleteDemoLead(dl.id)
       })),
       newsletterSubs: s.newsletterSubs,
@@ -6646,6 +7006,7 @@ Vygenerováno z AerisQ Enterprise OS · https://www.aerisq.tech/admin`;
           // instead of a blank name/line.
           displayName: b.invitee_name || 'Dokončeno na Calendly (bez detailu)',
           displayContact: b.invitee_email || '—',
+          hasRoiContext: !!b.roi_context,
           notes: notesValue,
           onNotesChange: (e) => {
             const val = e.target.value;

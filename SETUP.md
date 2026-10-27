@@ -1,5 +1,33 @@
 # Setup checklist — po dnešních změnách
 
+## 🆕 27. 10. 2026 — kompletní 4 případové studie + 4 veřejná dema + VIP Demo Presenter
+
+Kompletní sada 4 vertikál (všechny mají detailové case studies i interaktivní dema s ochranou know-how a VIP presenter modem pro hovory s klienty):
+
+- **1. Reality & Developer:**
+  - `/case-studies/developer` (`case-studies/developer.html`) — detail studie + akviziční kalkulace + dotazník (Calendly).
+  - `/demo/developer` (`demo/developer.html`) — interaktivní demo systému s mobilní aplikací `#app`.
+- **2. E-commerce & Logistika:**
+  - `/case-studies/ecommerce` (`case-studies/ecommerce.html`) — detail studie katalogové AI pipeline, rampy skladu a nulových poplatků.
+  - `/demo/ecommerce` (`demo/ecommerce.html`) — interaktivní e-shop panel s mobilním simulátorem kurýra `#mobile`.
+- **3. Strojírenství & Zakázková výroba:**
+  - `/case-studies/strojirenstvi` (`case-studies/strojirenstvi.html`) — detail studie vytěžování výkresů a cenotvorby do 15 min.
+  - `/demo/strojirenstvi` (`demo/strojirenstvi.html`) — interaktivní schvalovací panel technologa a kalkulace řezných časů.
+- **4. Hotelnictví & Resorty:**
+  - `/case-studies/resort` (`case-studies/resort.html`) — detail studie autonomního resortu (hotelová pošta, dodáky, směny, gastro & pivovar).
+  - `/demo/resort` (`demo/resort.html`) — interaktivní recepční a dispečerský pult resortu.
+
+### 🛡️ Ochrana know-how & VIP Presenter mód (`demo/demo-auth.js`)
+- Pro veřejné návštěvníky z webu je citlivé jádro (zápisy do ERP Helios, bankovní refundace v Shoptetu, schvalování faktur na stavbě a hotelové kampaně) zamčeno frosted-glass sklem s CTA na nezávazný audit.
+- Na hovorech s klienty stačí stisknout zkratku `Shift+A` nebo se přihlásit do `admin.html`, kde je v horním panelu nová záložka **VIP Demo Presenter** s přímými odkazy do plně odemčené produkce.
+
+### Supabase SQL Editor — spustit jednorázově
+
+```sql
+alter table case_studies add column if not exists url text;
+alter table demo_leads add column if not exists details text;
+```
+
 ## 🆕 15. 9. 2026 (2) — blog: vlastní URL pro každý článek, Markdown, SEO tagy per článek
 
 Oprava strukturální díry v blogu (viz dnešní "co bys dovedl k dokonalosti" nález):

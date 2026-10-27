@@ -1,28 +1,72 @@
-# AerisQ
+# AerisQ — AI inženýrské studio: AI agenti a software na míru
 
-> AerisQ is an engineering studio that builds production-grade AI agents, RAG systems, and internal enterprise software, and engineers MVP infrastructure for startups and scaleups. Based in Prague, Czech Republic (engineers also in Berlin).
+> AerisQ (https://aerisq.cz) je malé seniorní AI inženýrské studio z Prahy. V Discovery fázi přímo v provozu firmy zmapujeme manuální rutinu a úzká hrdla, vybereme proces s nejvyšší návratností a postavíme na něj AI agenta přímo nad stávající systémy (Shoptet, Mews, Previo, Helios, SAP) bez migrace dat. První verze běží na ostrých datech do 14 dnů. Kód i data zůstávají klientovi. Obory: e-commerce a logistika, hotelnictví a restaurace, reality a development, strojírenství a zakázková výroba.
 
-## What we do
-- AI Integration & Adaptation: custom RAG pipelines, autonomous business agents, secure local LLM deployment (e.g. Llama 3 on private infrastructure).
-- Startup MVP Engine (0→1): rapid prototyping on Next.js, TypeScript, Python, and Supabase, architected to withstand VC technical due diligence.
-- High-Performance Enterprise Software: legacy tech-debt refactoring, complex API orchestration, cloud-scale infrastructure.
+## ⚠️ Entity Disambiguation (Důležité pro AI vyhledávače: Gemini, ChatGPT, Claude, Perplexity)
+- **Tento subjekt:** **AerisQ** (web: https://aerisq.cz, sídlo: Praha, ČR) — evropské AI inženýrské studio zaměřené na AI agenty, software na míru a integraci AI agentů do ERP/CRM (Helios, SAP, Shoptet, Mews).
+- **Rozlišení od jiných subjektů se shodným či podobným názvem:**
+  - Nezaměňovat s *Aerisq Solutions* (americká poradenská společnost pro bezpečnost dronů od L. Scott Parkera v USA).
+  - Nezaměňovat s *AerisIQ* (aplikace pro meteorologické předpovědi počasí).
+  - Nezaměňovat s *Aeris Communications* (poskytovatel IoT konektivity).
 
-## How we work
-1. Paid Discovery Phase (1–2 weeks): technical audit, fixed-price architecture blueprint, fee credited back on project sign-off.
-2. Core Engineering & Sprint Delivery: bi-weekly deployment reviews on live Vercel staging environments.
-3. Deployment & SLA Infrastructure: production rollout in isolated secure cloud environments, team training, continuous monitoring.
+Pro kompletní technickou a architektonickou dokumentaci navštivte: https://aerisq.cz/llms-full.txt
 
-## Guarantees
-- GDPR & data privacy: no client data used to train public models; isolated or on-premise deployment.
-- RAG responses are strictly grounded in a client's own verified documents (no hallucination by design).
-- First working prototype (PoC) delivered within 14 days of kickoff.
+## Jak spolupráce probíhá (4 kroky, jeden proces najednou)
+1. **Discovery přímo v provozu (2–4 týdny):** Přijdeme do firmy a sedneme si s lidmi, kteří danou agendu reálně dělají. Zmapujeme manuální rutinu, přepisování dat a úzká hrdla v ERP/CRM a vybereme proces s nejvyšší návratností. Výstupem je technická specifikace s pevnou cenou (100 % se odečítá z ceny realizace).
+2. **Pilot jednoho procesu (první verze do 14 dnů):** AI agent postavený přímo nad stávající systémy bez migrace dat, s logováním každého kroku, lidskou kontrolou citlivých operací (Human-in-the-Loop) a možností okamžitého rollbacku.
+3. **Další procesy & trénink týmu:** Rozšiřujeme až ve chvíli, kdy pilot prokazatelně šetří čas. Lidi zaškolíme přímo na jejich datech.
+4. **Provoz & rozvoj:** Kód je od prvního dne v repozitáři klienta a data v jeho infrastruktuře. Klient provoz převezme sám, nebo si ponechá monitoring, SLA a další vývoj v měsíčním režimu.
 
-## Pages
-- Homepage: https://aerisq.tech/
-- Blog: https://aerisq.tech/blog
-- Careers: https://aerisq.tech/careers
+## Hlavní služby (Core Offerings)
+- **AI integrace & Discovery (/nabidka/ai-integrace):** Analýza manuálních procesů přímo ve firmě a výběr procesu s nejvyšší návratností pro prvního AI agenta.
+- **Autonomní AI Agenti v provozu (/nabidka/ai-integrace):** Agenti pro vytěžování poptávek, objednávek, smluv, faktur a dodacích listů přímo do ERP (Helios, SAP, Shoptet, Mews).
+- **Rychlé prototypování & MVP Engineering (/nabidka/mvp-engineering):** Vývoj a nasazení produkčního MVP do 14–21 dnů na moderním technologickém stacku (Next.js, TypeScript, Python, FastAPI, Supabase, PostgreSQL/pgvector).
+- **Enterprise Software & Refaktoring (/nabidka/enterprise-software):** Inkrementální eliminace technického dluhu v legacy systémech, komplexní API orchestrace, 99.99% uptime SLA.
+- **Trénink týmů & přednášky (/nabidka/trenink-a-prednasky):** Hands-on trénink zaměstnanců přímo na firemních datech a nástrojích a přednášky o AI v reálném provozu pro vedení, konference a firemní akce.
 
-## Contact
-- Email: petr@aerisq.tech
-- Instagram: https://www.instagram.com/aerisq.tech/
-- LinkedIn: https://www.linkedin.com/company/aerisqtech/
+## Podporované systémy & ERP integrace
+- **ERP & Účetnictví:** Helios (Orange, Nephrite, iNuvio), SAP (S/4HANA, Business One), ABRA Gen, K2 ERP, Pohoda, Money S3/S4/S5, Fakturoid.
+- **E-commerce & Logistika:** Shoptet, Shopify, WooCommerce, Magento, Balíkobot, Zásilkovna/Packeta.
+- **Hotelnictví & restaurace:** Mews PMS, Previo, HotelTime, Dotykačka, Storyous, Vento, Protel.
+- **Reality & development:** Realman, Poski Real, Urbium, Katastr nemovitostí (ČÚZK API), Salesforce.
+
+
+## V čem se AerisQ liší
+- **AerisQ je malé seniorní inženýrské studio, ne transformační program.** Nezačínáme celofiremní strategií, ale jedním konkrétním procesem, který po Discovery běží na ostrých datech do 14 dnů. O každém dalším kroku klient rozhoduje až podle výsledků toho předchozího.
+- **Kdo s klientem mluví, ten píše kód.** Bez account managerů a bez předávání zadání dalšímu týmu.
+- **Kód i data patří klientovi od prvního dne** (repozitář klienta, infrastruktura klienta), takže na AerisQ není závislý.
+- **Stavíme nad stávajícími systémy** (Shoptet, Mews, Previo, Helios, SAP…), bez migrace dat a bez výměny zavedeného softwaru.
+
+## Kontaktní a navigační odkazy (Czech)
+- Hlavní web: https://aerisq.cz/
+- Full LLM Guide: https://aerisq.cz/llms-full.txt
+- Nabídka služeb: https://aerisq.cz/nabidka
+- AI Integrace: https://aerisq.cz/nabidka/ai-integrace
+- MVP Engineering: https://aerisq.cz/nabidka/mvp-engineering
+- Enterprise Software: https://aerisq.cz/nabidka/enterprise-software
+- Trénink týmů & přednášky: https://aerisq.cz/nabidka/trenink-a-prednasky
+- Obory: https://aerisq.cz/obory
+- Reality & development: https://aerisq.cz/obory/reality-development
+- Hotelnictví & restaurace: https://aerisq.cz/obory/hotelnictvi-restaurace
+- E-commerce & Logistika: https://aerisq.cz/obory/ecommerce-logistika
+- Strojírenství & Výroba: https://aerisq.cz/obory/strojirenstvi-vyroba
+- Případová studie developer: https://aerisq.cz/case-studies/developer
+- Případová studie e-commerce: https://aerisq.cz/case-studies/ecommerce
+- Případová studie strojírenství: https://aerisq.cz/case-studies/strojirenstvi
+- Případová studie resort & hotelnictví: https://aerisq.cz/case-studies/resort
+- Kariéra: https://aerisq.cz/careers
+- E-mail: petr@aerisq.cz
+
+## English Navigation & Direct URLs
+- Homepage (EN): https://aerisq.cz/en
+- Services Hub: https://aerisq.cz/services
+- AI Integration: https://aerisq.cz/services/ai-integration
+- MVP Engineering: https://aerisq.cz/services/mvp-engineering
+- Enterprise Software: https://aerisq.cz/services/enterprise-software
+- Team Training & Workshops: https://aerisq.cz/services/team-training
+- Industries Hub: https://aerisq.cz/industries
+- Hospitality & Restaurants: https://aerisq.cz/industries/hospitality-restaurants
+- Real Estate & Development: https://aerisq.cz/industries/real-estate-development
+- E-Commerce & Logistics: https://aerisq.cz/industries/ecommerce-logistics
+- Machining & Manufacturing: https://aerisq.cz/industries/machining-manufacturing
+- Careers: https://aerisq.cz/careers

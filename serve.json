@@ -1,0 +1,19 @@
+{
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/admin", "destination": "/admin.html" },
+    { "source": "/portal", "destination": "/portal.html" },
+    { "source": "/portal/:path*", "destination": "/portal.html" },
+    { "source": "/clients", "destination": "/portal.html" },
+    { "source": "/offer", "destination": "/offer.html" },
+    { "source": "/offer/:path*", "destination": "/offer.html" },
+    { "source": "/case-studies/:slug", "destination": "/case-studies/:slug.html" },
+    { "source": "/demo/:slug", "destination": "/demo/:slug.html" },
+    { "source": "/obory/**", "destination": "/index.html" },
+    { "source": "/industries/**", "destination": "/index.html" },
+    { "source": "/nabidka/**", "destination": "/index.html" },
+    { "source": "/services/**", "destination": "/index.html" },
+    { "source": "/blog/**", "destination": "/index.html" },
+    { "source": "/:page(blog|careers|case-studies|privacy|terms|en|obory|industries|nabidka|services)", "destination": "/index.html" }
+  ]
+}

@@ -8,7 +8,7 @@ const { adminCreateUser, getUserByEmail, updateRow, selectRows, sendMagicLink } 
 const { getCallerStaff } = require('./_lib/portalAuth');
 const { logServerError } = require('./_lib/errorLog');
 
-const PORTAL_URL = process.env.PORTAL_URL || 'https://aerisq.tech/clients';
+const PORTAL_URL = process.env.PORTAL_URL || 'https://aerisq.cz/clients';
 
 module.exports = async (req, res) => {
   if (req.method !== 'POST') {
@@ -16,7 +16,10 @@ module.exports = async (req, res) => {
     return;
   }
   try {
-    const caller = await getCallerStaff(req);
+    // admin/editor only -- matches staff_full_access_clients' RLS scope (see portal-document-url.js's
+    // requireStaffFull for the same reasoning: sales/viewer must not get this via the service role
+    // when RLS wouldn't grant it to them directly).
+    const caller = await getCallerStaff(req, ['super_admin', 'admin', 'editor']);
     if (!caller) {
       res.status(401).json({ error: 'not_authenticated' });
       return;
@@ -73,6 +76,6 @@ module.exports = async (req, res) => {
   } catch (e) {
     console.error('[invite-client] failed', e);
     logServerError('invite-client', e);
-    res.status(500).json({ error: 'server_error', message: String(e.message || e) });
+    res.status(500).json({ error: 'server_error' });
   }
 };

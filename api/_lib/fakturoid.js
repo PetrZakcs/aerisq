@@ -25,7 +25,7 @@ async function getAccessToken() {
     headers: {
       Authorization: `Basic ${basic}`,
       'Content-Type': 'application/json',
-      'User-Agent': 'AerisQ client portal (petr@aerisq.tech)'
+      'User-Agent': 'AerisQ client portal (petr@aerisq.cz)'
     },
     body: JSON.stringify({ grant_type: 'client_credentials' })
   });
@@ -47,7 +47,7 @@ async function listInvoicesForSubject(subjectId) {
     const res = await fetch(`${BASE}/accounts/${slug}/invoices.json?subject_id=${encodeURIComponent(subjectId)}`, {
       headers: {
         Authorization: `Bearer ${token}`,
-        'User-Agent': 'AerisQ client portal (petr@aerisq.tech)'
+        'User-Agent': 'AerisQ client portal (petr@aerisq.cz)'
       }
     });
     if (!res.ok) return [];

@@ -11,7 +11,8 @@
         { "key": "X-Frame-Options", "value": "DENY" },
         { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
         { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" },
-        { "key": "Strict-Transport-Security", "value": "max-age=63072000; includeSubDomains" }
+        { "key": "Strict-Transport-Security", "value": "max-age=63072000; includeSubDomains" },
+        { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://unpkg.com https://assets.calendly.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://kwgpwbpgpxztcndhvixe.supabase.co https://calendly.com https://api.calendly.com; frame-src https://calendly.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'" }
       ]
     }
   ],
@@ -20,6 +21,21 @@
       "path": "/api/portal-document-url?kind=daily-digest",
       "schedule": "0 7 * * *"
     }
+  ],
+  "redirects": [
+    { "source": "/obory/reality", "destination": "/obory/reality-development", "permanent": true },
+    { "source": "/obory/stavebnictvi", "destination": "/obory/reality-development", "permanent": true },
+    { "source": "/obory/hotelnictvi-gastro", "destination": "/obory/hotelnictvi-restaurace", "permanent": true },
+    { "source": "/obory/vyroba", "destination": "/obory/strojirenstvi-vyroba", "permanent": true },
+    { "source": "/industries/manufacturing", "destination": "/industries/machining-manufacturing", "permanent": true },
+    { "source": "/nabidka/trenink-tymu", "destination": "/nabidka/trenink-a-prednasky", "permanent": true },
+    { "source": "/nabidka/on-premise-ai", "destination": "/nabidka", "permanent": true },
+    { "source": "/sectors", "destination": "/industries", "permanent": true },
+    { "source": "/sectors/:slug", "destination": "/industries/:slug", "permanent": true },
+    { "source": "/offering", "destination": "/services", "permanent": true },
+    { "source": "/offering/:slug", "destination": "/services/:slug", "permanent": true },
+    { "source": "/blog", "destination": "/", "permanent": false },
+    { "source": "/blog/:path*", "destination": "/", "permanent": false }
   ],
   "rewrites": [
     {
@@ -36,7 +52,7 @@
     },
     {
       "source": "/clients",
-      "destination": "/clients.html"
+      "destination": "/portal.html"
     },
     {
       "source": "/offer",
@@ -47,7 +63,15 @@
       "destination": "/offer.html"
     },
     {
-      "source": "/((?!api/|admin|portal|clients|offer).*)",
+      "source": "/case-studies/:slug",
+      "destination": "/case-studies/:slug.html"
+    },
+    {
+      "source": "/demo/:slug",
+      "destination": "/demo/:slug.html"
+    },
+    {
+      "source": "/((?!api/|admin|portal|clients|offer|case-studies|demo).*)",
       "destination": "/"
     }
   ]
