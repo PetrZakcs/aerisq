@@ -147,7 +147,15 @@ footer{padding:60px 0 40px;border-top:1px solid var(--line);font-size:13px;color
   .fact:nth-child(2){border-right:0}
   .faq-grid{grid-template-columns:1fr}
 }
+@media(max-width:960px){
+  .hero,.situ,.mods,.flow,.faq-grid{grid-template-columns:minmax(0,1fr)}
+  .hero > *,.situ > *,.mods > *,.flow > *,.faq-grid > *{min-width:0}
+}
 @media(max-width:600px){
+  .nav-r .nav-back{display:none}
+  .nav-r{gap:8px}
+  .nav-r .btn{padding:7px 10px;font-size:12px}
+  .lbl{white-space:normal;line-height:1.4}
   .facts{grid-template-columns:1fr}
   .fact{border-right:0;border-bottom:1px solid var(--line)}
   .fact:last-child{border-bottom:0}
@@ -164,7 +172,7 @@ footer{padding:60px 0 40px;border-top:1px solid var(--line);font-size:13px;color
     </a>
     <div class="nav-r">
       <a href="/case-studies" class="nav-back">← Všechny případové studie</a>
-      <a href="/demo/resort" class="btn">Živé demo resortu ↗</a>
+      <a href="/demo/resort" class="btn">Živé demo resortu →</a>
       <a href="#audit" class="btn primary">Audit provozu</a>
     </div>
   </div>
@@ -446,7 +454,7 @@ footer{padding:60px 0 40px;border-top:1px solid var(--line);font-size:13px;color
       <a href="/case-studies/developer">Případovka: Developer</a>
       <a href="/case-studies/ecommerce">Případovka: E-commerce</a>
       <a href="/case-studies/strojirenstvi">Případovka: Strojírenství</a>
-      <a href="/demo/resort">Živé demo resortu ↗</a>
+      <a href="/demo/resort">Živé demo resortu →</a>
     </div>
   </div>
 </footer>

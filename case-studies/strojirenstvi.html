@@ -147,6 +147,15 @@ footer{padding:48px 0;border-top:1px solid var(--line);color:var(--muted);font-s
   .fact:last-child{border-bottom:0}
   .band{grid-template-columns:1fr}
   .grid2{grid-template-columns:1fr}
+  .hero,.situ,.mods,.flow,.facts,.tri-grid,.band,.grid2{grid-template-columns:minmax(0,1fr)}
+  .hero > *,.situ > *,.mods > *,.flow > *,.facts > *,.tri-grid > *,.band > *,.grid2 > *{min-width:0}
+}
+@media(max-width:600px){
+  .nav-r{gap:8px}
+  .nav-r .nav-back,.nav-r > a:not(.btn){display:none}
+  .nav-r .btn{padding:7px 10px;font-size:12px}
+  .lbl{white-space:normal;line-height:1.4;max-width:100%}
+  .checks span{white-space:normal}
 }
 </style>
 </head>

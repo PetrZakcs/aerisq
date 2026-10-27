@@ -2,10 +2,13 @@
  * AerisQ Demo Super Admin Gate & Presenter Engine
  * 
  * Provides:
- * 1. Automatic Super Admin verification via localStorage (synced with admin.html session).
- * 2. Visual locking & frosted glass blur for the most lucrative ERP/financial cores.
- * 3. Live Presenter Toggle for client sales calls (switch between Public Locked and Super Admin Unlocked).
- * 4. Fast Super Admin unlock modal (via clicking the lock badge or pressing Shift + A).
+ * 1. Presenter mode for AerisQ staff, enabled only by logging into /admin as a super admin
+ *    (admin.html writes aerisq_superadmin_auth after a real Supabase login, logout removes it).
+ * 2. Visual locking of a few demo steps that we walk through on a call instead.
+ * 3. Live Presenter Toggle for client sales calls (switch between Public Locked and Unlocked).
+ *
+ * This is a presentation convenience, not access control: all demo data is fictional and ships
+ * in the page source either way. There is deliberately no password or URL key in this file.
  */
 
 (function() {
@@ -15,22 +18,11 @@
 
   function getStoredAuth() {
     try {
-      // 1. Direct superadmin auth flag
+      // Both are written by admin.html after a real login and removed on logout.
       const sa = JSON.parse(localStorage.getItem(STORAGE_KEY_AUTH) || 'null');
-      if (sa && (sa.isSuperAdmin || sa.role === 'super_admin' || sa.email === 'info@aerisq.cz' || sa.email === 'info@aerisq.tech')) {
-        return { isSuperAdmin: true, email: sa.email || 'info@aerisq.cz', name: sa.name || 'Petr Žák' };
-      }
-      // 2. Admin session
       const s = JSON.parse(localStorage.getItem(STORAGE_KEY_SESSION) || 'null');
-      if (s && (s.email === 'info@aerisq.cz' || s.email === 'info@aerisq.tech' || s.role === 'super_admin')) {
-        return { isSuperAdmin: true, email: s.email, name: 'Super Admin' };
-      }
-      // 3. URL param override for direct links from admin panel with token
-      const params = new URLSearchParams(window.location.search);
-      if (params.get('superadmin') === '1' || params.get('presenter') === '1' || params.get('key') === 'aerisq2026') {
-        const authData = { isSuperAdmin: true, email: 'info@aerisq.cz', name: 'Petr Žák (CEO)' };
-        localStorage.setItem(STORAGE_KEY_AUTH, JSON.stringify(authData));
-        return authData;
+      if (sa && sa.role === 'super_admin' && s && s.access_token) {
+        return { isSuperAdmin: true, email: sa.email, name: sa.name || 'AerisQ' };
       }
     } catch (e) {}
     return null;
@@ -53,16 +45,6 @@
 
     toggleViewMode: function() {
       this.setViewMode(viewMode === 'superadmin' ? 'public' : 'superadmin');
-    },
-
-    unlockWithPassword: function(pwd) {
-      if (pwd === 'aerisq2026' || pwd === 'admin' || pwd === 'superadmin') {
-        const authData = { isSuperAdmin: true, email: 'info@aerisq.cz', name: 'Petr Žák (Super Admin)' };
-        localStorage.setItem(STORAGE_KEY_AUTH, JSON.stringify(authData));
-        window.location.reload();
-        return true;
-      }
-      return false;
     },
 
     showLockModal: function(featureName, details) {
@@ -276,16 +258,16 @@
       bar.innerHTML = `
         <div class="sa-badge">
           <span class="sa-dot"></span>
-          <span>SUPER ADMIN HQ</span>
-          <span style="opacity:0.6;font-weight:400">· ${auth.name || 'Petr Žák'}</span>
+          <span>PREZENTAČNÍ REŽIM</span>
+          <span style="opacity:0.6;font-weight:400">· ${auth.name || 'AerisQ'}</span>
         </div>
         <div class="sa-actions">
           <span style="font-size:10.5px;color:#a1a1aa;margin-right:4px">Mód zobrazení pro hovor:</span>
           <button type="button" class="sa-toggle-btn ${viewMode === 'superadmin' ? 'active' : ''}" onclick="window.AerisQDemoAuth.setViewMode('superadmin')">
-            🟢 Odemčeno (VIP Produkce)
+            Odemčeno
           </button>
           <button type="button" class="sa-toggle-btn ${viewMode === 'public' ? 'active' : ''}" onclick="window.AerisQDemoAuth.setViewMode('public')">
-            🔒 Veřejný náhled (Zamčeno)
+            Veřejný náhled
           </button>
           <a href="/admin.html" style="color:#71717a;text-decoration:none;font-size:11px;margin-left:8px">← Zpět do Adminu</a>
         </div>
@@ -306,7 +288,7 @@
     // 3. Update top public bar note if present
     const noteEl = document.querySelector('.pub-bar .muted-s');
     if (noteEl && isUnlocked) {
-      noteEl.innerHTML = `<b style="color:#34d399">Super Admin přístup aktivní</b> · Plná produkční integrace`;
+      noteEl.innerHTML = `<b style="color:#34d399">Prezentační režim</b> · smyšlená data`;
     }
   }
 
@@ -323,20 +305,20 @@
         <div style="display:flex;align-items:center;justify-content:space-between">
           <div style="display:flex;align-items:center;gap:8px">
             <span style="font-size:18px">🔒</span>
-            <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399;font-weight:700">UZAMČENÁ OPERACE · ERP / FINANCE</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399;font-weight:700">UKÁŽEME NA HOVORU</span>
           </div>
           <button style="background:none;border:none;color:#71717a;font-size:18px;cursor:pointer" onclick="document.getElementById('aq-demo-modal').remove()">✕</button>
         </div>
-        <h3 style="margin:0;font-size:18px;font-weight:700">${title || 'Autonomní zápis a bankovní transakce'}</h3>
-        <p style="margin:0;font-size:13px;color:#a1a1aa;line-height:1.5">${desc || 'Tato operace provádí reálný zápis do ERP a bankovní refundaci. Ve veřejné ukázce je zablokována z bezpečnostních důvodů. Ostré napojení na vaše systémy předvádíme na 20min online auditu.'}</p>
+        <h3 style="margin:0;font-size:18px;font-weight:700">${title || 'Tenhle krok ukážeme na hovoru'}</h3>
+        <p style="margin:0;font-size:13px;color:#a1a1aa;line-height:1.5">${desc || 'Ve veřejné ukázce tenhle krok nespouštíme. Projdeme ho na online hovoru, nad daty podobnými vašim.'}</p>
         
         <div style="display:flex;flex-direction:column;gap:10px;margin-top:8px">
           <a href="/#audit" class="aq-locked-cta" style="justify-content:center;padding:11px 18px;font-size:13px">
             Domluvit 20min online technický hovor ➔
           </a>
-          <button type="button" style="background:none;border:none;color:#71717a;font-size:11px;cursor:pointer;text-decoration:underline" onclick="promptSuperAdminLogin()">
-            Jste administrátor AerisQ? Přihlásit se jako Super Admin
-          </button>
+          <a href="/admin" style="color:#71717a;font-size:11px;text-align:center;text-decoration:underline">
+            Jste z AerisQ? Přihlaste se v administraci
+          </a>
         </div>
       </div>
     `;
@@ -344,25 +326,13 @@
     document.body.appendChild(m);
   }
 
-  window.promptSuperAdminLogin = function() {
-    const pwd = prompt('Zadejte Super Admin klíč (pro odemčení na hovoru):');
-    if (pwd) {
-      if (window.AerisQDemoAuth.unlockWithPassword(pwd)) {
-        alert('Super Admin úspěšně odemčen.');
-      } else {
-        alert('Neplatné heslo.');
-      }
-    }
-  };
+  // Kept for older markup that still calls it: there is no password any more, staff log in via /admin.
+  window.promptSuperAdminLogin = function() { window.location.href = '/admin'; };
 
-  // Keyboard shortcut: Shift + A or 'P' to toggle Presenter Mode
+  // Keyboard shortcut: Shift + A toggles the presenter view for logged-in staff
   window.addEventListener('keydown', (e) => {
-    if (e.shiftKey && e.key === 'A') {
-      if (window.AerisQDemoAuth.isSuperAdmin()) {
-        window.AerisQDemoAuth.toggleViewMode();
-      } else {
-        window.promptSuperAdminLogin();
-      }
+    if (e.shiftKey && e.key === 'A' && window.AerisQDemoAuth.isSuperAdmin()) {
+      window.AerisQDemoAuth.toggleViewMode();
     }
   });
 

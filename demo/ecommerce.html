@@ -938,8 +938,8 @@ function mScanSupplier(id) {
 function mConfirmReturn(id) {
   if (window.AerisQDemoAuth && !window.AerisQDemoAuth.isUnlocked()) {
     window.AerisQDemoAuth.showLockModal(
-      'Autonomní bankovní refundace a dobropis',
-      'Vystavení dobropisu a vrácení 2 490 Kč přes platební bránu na kartu zákazníka je ve veřejném demu uzamčeno z bezpečnostních důvodů. Odemčeno pouze pro Super Adminy AerisQ nebo na online hovoru.'
+      'Vratka a dobropis',
+      'Ve veřejné ukázce tenhle krok nespouštíme. Jak se vratka uzavře, vystaví dobropis a vrátí peníze zákazníkovi, projdeme na online hovoru, nad daty podobnými vašim.'
     );
     return;
   }
@@ -1958,8 +1958,8 @@ function sendChat() {
 function approveProduct(id) {
   if (window.AerisQDemoAuth && !window.AerisQDemoAuth.isUnlocked()) {
     window.AerisQDemoAuth.showLockModal(
-      'Publikace do produkčního e-shopu',
-      'Přímý zápis vygenerovaného SKU a fotografií do Shoptetu / Shopify je ve veřejném demu uzamčen. Odemčeno pouze pro Super Adminy AerisQ nebo na online hovoru.'
+      'Publikace produktu na e-shop',
+      'Ve veřejné ukázce tenhle krok nespouštíme. Jak se schválený produkt i s fotkami dostane na e-shop, projdeme na online hovoru, nad daty podobnými vašim.'
     );
     return;
   }
@@ -1974,8 +1974,8 @@ function approveProduct(id) {
 function approveAll() {
   if (window.AerisQDemoAuth && !window.AerisQDemoAuth.isUnlocked()) {
     window.AerisQDemoAuth.showLockModal(
-      'Hromadná synchronizace katalogu',
-      'Hromadný zápis produktů do e-shopu je ve veřejném demu uzamčen. Odemčeno pouze pro Super Adminy AerisQ nebo na online hovoru.'
+      'Hromadná publikace katalogu',
+      'Ve veřejné ukázce tenhle krok nespouštíme. Jak se schvaluje a publikuje celá série produktů, projdeme na online hovoru, nad daty podobnými vašim.'
     );
     return;
   }

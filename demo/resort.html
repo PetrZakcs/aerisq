@@ -1674,7 +1674,7 @@ const A = {
   mkGo:v=>{ S.view='marketing'; S.mode='web'; S.mkTab=v; routeBar(); render(); window.scrollTo(0,0); },
   camp:v=>{
     if(window.AerisQDemoAuth && !window.AerisQDemoAuth.isUnlocked()){
-      window.AerisQDemoAuth.showLockModal('Schválení hromadné marketingové kampaně', 'Hromadné odeslání a závoz do e-mailingové brány je ve veřejném demu uzamčen. Odemčeno pouze pro Super Adminy AerisQ nebo na online hovoru.');
+      window.AerisQDemoAuth.showLockModal('Schválení kampaně', 'Ve veřejné ukázce tenhle krok nespouštíme. Jak se kampaň schvaluje a komu odejde, projdeme na online hovoru, nad daty podobnými vašim.');
       return;
     }
     CAMPS[v].st='Schváleno'; render(); toast(`${CAMPS[v].n} · schváleno, odejde v nejbližším termínu`); },

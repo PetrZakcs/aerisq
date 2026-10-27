@@ -1920,14 +1920,14 @@ const A = {
   openProj:v=>{ const [id,tab]=v.split('|'); S.view='rekonstrukce'; S.mode='web'; S.project=id; S.pMode='detail'; S.pTab=tab||'prehled'; routeBar(); render(); window.scrollTo(0,0); },
   approveCo:v=>{
     if(window.AerisQDemoAuth && !window.AerisQDemoAuth.isUnlocked()){
-      window.AerisQDemoAuth.showLockModal('Schválení změnového listu & rozpočtová alokace', 'Schválení víceprací stavby a finanční čerpání rezervy projektu je ve veřejném demu uzamčeno. Odemčeno pouze pro Super Adminy AerisQ nebo na online hovoru.');
+      window.AerisQDemoAuth.showLockModal('Schválení změnového listu', 'Ve veřejné ukázce tenhle krok nespouštíme. Jak se schvalují vícepráce a čerpá rezerva stavby, projdeme na online hovoru, nad daty podobnými vašim.');
       return;
     }
     const [pid,no]=v.split('|'); const c=PROJECTS.find(x=>x.id===pid).co.find(c=>c.no===no); if(c){ c.st='Schváleno'; }
     toast(`${no} schválen · dodavatel informován, hrazeno z rezervy`); S.mode==='mobil'?renderPhone():render(); },
   approveInv:v=>{
     if(window.AerisQDemoAuth && !window.AerisQDemoAuth.isUnlocked()){
-      window.AerisQDemoAuth.showLockModal('Schválení faktury subdodavatele k úhradě', 'Přímý bankovní příkaz a zápis schválené faktury do účetnictví je ve veřejném demu uzamčen. Odemčeno pouze pro Super Adminy AerisQ nebo na online hovoru.');
+      window.AerisQDemoAuth.showLockModal('Schválení faktury subdodavatele', 'Ve veřejné ukázce tenhle krok nespouštíme. Jak se faktura kontroluje a schvaluje k úhradě, projdeme na online hovoru, nad daty podobnými vašim.');
       return;
     }
     APPROVED.add(v); toast(`Faktura ${v.replace('FV-2026-','')} schválena k úhradě`); S.mode==='mobil'?renderPhone():render(); },

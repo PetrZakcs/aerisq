@@ -131,6 +131,13 @@ input[type=range]{width:100%;accent-color:#10b981;cursor:pointer}
   .app{grid-template-columns:1fr}
   .side{display:none}
   .grid-main{grid-template-columns:1fr}
+  .app,.grid-main{grid-template-columns:minmax(0,1fr)}
+  .main,.grid-main > *{min-width:0}
+  .top{position:static;flex-direction:column;align-items:stretch;gap:10px;padding:16px}
+  .top h1{font-size:22px;line-height:1.15}
+  .top-r{margin-left:0;flex-direction:column;align-items:stretch;gap:6px;width:100%}
+  .top-r select{width:100%;max-width:100%;white-space:normal;text-overflow:ellipsis}
+  .pub-fab{left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));text-align:center;font-size:13px;padding:11px 14px}
 }
 </style>
 </head>
@@ -329,12 +336,12 @@ input[type=range]{width:100%;accent-color:#10b981;cursor:pointer}
           <!-- Locked Overlay for Public Visitors (Unlocked for Super Admin) -->
           <div class="aq-locked-overlay">
             <div class="aq-locked-icon">🔒</div>
-            <div class="aq-locked-title">Citlivé výpočetní jádro (BOM & Strojní normohodiny)</div>
-            <p class="aq-locked-desc">Algoritmus normování CNC řezných časů a přímý zápis výrobní zakázky do Helios iNuvio je ve veřejné ukázce uzamčen. Odemčeno pouze pro Super Adminy AerisQ nebo na 20min online auditu.</p>
-            <button type="button" class="aq-locked-cta" onclick="window.AerisQDemoAuth.showLockModal('Strojírenská kalkulace & ERP zápis')">
+            <div class="aq-locked-title">Výpočet normohodin a ceny nabídky</div>
+            <p class="aq-locked-desc">Tuhle část ve veřejné ukázce neukazujeme. Projdeme ji na online hovoru, nad výkresy podobnými vašim.</p>
+            <button type="button" class="aq-locked-cta" onclick="window.AerisQDemoAuth.showLockModal('Výpočet normohodin a ceny nabídky')">
               Domluvit 20min technický hovor ➔
             </button>
-            <span class="aq-admin-unlock-hint" onclick="window.promptSuperAdminLogin()">Super Admin AerisQ? Odemknout prezentaci zde</span>
+            <a class="aq-admin-unlock-hint" href="/admin">Jste z AerisQ? Přihlaste se v administraci</a>
           </div>
 
           <div class="aq-blur-target" style="display:flex;flex-direction:column;gap:16px">
@@ -638,8 +645,8 @@ document.getElementById('margin-slider').oninput = (e) => {
 document.getElementById('btn-approve').onclick = () => {
   if (window.AerisQDemoAuth && !window.AerisQDemoAuth.isUnlocked()) {
     window.AerisQDemoAuth.showLockModal(
-      'Schválení nabídky a zápis do Helios iNuvio',
-      'Přímý zápis výrobního příkazu do Helios iNuvio je ve veřejném demu uzamčen. Odemčeno pouze pro Super Adminy AerisQ nebo na 20min online technickém auditu pro váš systém.'
+      'Schválení nabídky',
+      'Ve veřejné ukázce tenhle krok nespouštíme. Jak ze schválené kalkulace vznikne nabídka v PDF, projdeme na online hovoru, nad daty podobnými vašim.'
     );
     return;
   }
