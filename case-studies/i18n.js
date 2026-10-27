@@ -119,7 +119,7 @@
         heroTitle: 'Jak developer vede víc projektů se stejným týmem.',
         heroLead: 'Místo analytika, pěti aplikací a Excelu jeden systém: hledá nemovitosti a počítá marži, hlídá náklady všech staveb a obsluhuje nájemníky. Klient je pod NDA, data v ukázce jsou smyšlená.',
         heroCtaCall: 'Rezervovat hovor →',
-        heroCtaDemo: 'Proklikat ukázku',
+        heroCtaDemo: 'Prohlédnout živou ukázku rozhraní →',
         check1: '✓ Klient pod NDA',
         check2: '✓ Web i mobilní aplikace',
         check3: '✓ Data v EU',
@@ -196,7 +196,7 @@
         heroTitle: 'How a developer manages more projects with the same team.',
         heroLead: 'Instead of an analyst, five disconnected tools, and endless spreadsheets: one unified system that sources properties, underwrites net margins, monitors active construction budgets, and handles tenants. Client is under NDA, mock demonstration data.',
         heroCtaCall: 'Book Strategy Call →',
-        heroCtaDemo: 'Explore Interactive Demo',
+        heroCtaDemo: 'Explore Live Solution Preview →',
         check1: '✓ Client under strict NDA',
         check2: '✓ Web & mobile site app',
         check3: '✓ Hosted securely in the EU',
@@ -276,7 +276,7 @@
         heroTitle: 'Jak e-shop připravit na vánoční nápor bez brigádníků a drahých licencí.',
         heroLead: 'V říjnu 2026 jsme u e-shopu nasadili 4 klíčové procesy před hlavní sezónou: automatizovanou pipeline pro produkty i AI tvorbu obrázků, přímou obousměrnou linku na dodavatele, sklad a rozvážku (rychlé naskladnění závozů na rampě, zero-touch tisk štítků DPD/Zásilkovna i foto-audit vratek), vlastní fakturaci (zrušena externí předplatná) a AI call centrum s okamžitým vyhodnocením hovorů.',
         heroCtaCall: 'Rezervovat audit →',
-        heroCtaDemo: 'Proklikat ukázku',
+        heroCtaDemo: 'Prohlédnout živou ukázku rozhraní →',
         check1: '✓ Klient pod NDA',
         check2: '✓ Nasazeno v říjnu 2026',
         check3: '✓ Sklad ↔ Dodavatel ↔ Rozvážka',
@@ -417,7 +417,7 @@
         heroTitle: 'How to prepare an e-commerce brand for peak season without temp hires or software fees.',
         heroLead: 'In October 2026, we deployed four mission-critical operational pipelines for an e-commerce merchant ahead of peak volume: automated product onboarding with AI lifestyle photography, a direct two-way link to suppliers, the warehouse ramp, and courier dispatch (rapid dock intake, zero-touch DPD/Packeta label printing, and photo-audit of returns), zero-fee custom invoicing (eliminating recurring SaaS subscriptions), and an AI call center with instant post-call debriefs.',
         heroCtaCall: 'Book Discovery Audit →',
-        heroCtaDemo: 'Explore Interactive Demo',
+        heroCtaDemo: 'Explore Live Solution Preview →',
         check1: '✓ Client under strict NDA',
         check2: '✓ Deployed in October 2026',
         check3: '✓ Warehouse ↔ Supplier ↔ Dispatch',
@@ -560,8 +560,8 @@
         heroBadge: 'PŘÍPADOVÁ STUDIE · STROJÍRENSTVÍ & VÝROBA · VÝVOJ & PILOT OD 10/2026',
         heroTitle: 'Akviziční poptávkový kanál: Nabídky do 15 minut.',
         heroLead: 'Zákazník nahraje technický výkres v PDF nebo CAD. AI z něj vytěží rozměry, materiál i tolerance, najde podobné realizované zakázky v ERP a navrhne předkalkulaci normohodin. Technolog zkontroluje návrh v 1-klik panelu a expeduje nabídku dřív než konkurence otevře e-mail.',
-        heroCtaCall: 'Rezervovat hovor →',
-        heroCtaDemo: 'Vyzkoušet veřejné demo →',
+        heroCtaCall: 'Domluvit procesní audit',
+        heroCtaDemo: 'Prohlédnout živou ukázku rozhraní ➔',
         check1: '✓ Bez ručního přepisování výkresů',
         check2: '✓ 100% lidská kontrola (HITL)',
         check3: '✓ Zápis do ERP (Helios, ABRA)',
@@ -631,7 +631,7 @@
         heroTitle: 'Automated RFQ Intake: Engineering quotes dispatched in 15 minutes.',
         heroLead: 'Clients upload technical drawings in PDF or CAD. AI parses material grades, dimensions, and tolerances, benchmarks against historical job orders in your ERP, and drafts a norm-hour cost estimate. Technologists review in a 1-click dashboard and dispatch quotes before competitors even open the email.',
         heroCtaCall: 'Book Strategy Call →',
-        heroCtaDemo: 'Try Interactive Demo →',
+        heroCtaDemo: 'Explore Live Solution Preview ➔',
         check1: '✓ Zero manual drawing transcription',
         check2: '✓ 100% human-in-the-loop oversight',
         check3: '✓ ERP integration (Helios, SAP, ABRA)',
@@ -704,7 +704,7 @@
         heroTitle: 'Autonomní provoz resortu, hotelu a restaurace.',
         heroLead: 'Propojili jsme hotelovou recepci v PMS, objednávky z Bookingu a e-mailu, dodací listy v restauraci a sklad vlastního pivovaru. Recepce schvaluje odpovědi jedním klikem, dodáky se načítají z fotky za 4 vteřiny a personál se věnuje hostům, ne rutinní administrativě.',
         heroCtaCall: 'Spočítat úsporu vašeho hotelu ↓',
-        heroCtaDemo: 'Vyzkoušet veřejné demo resortu →',
+        heroCtaDemo: 'Prohlédnout živou ukázku resortu →',
         check1: '✓ 24/7 vícejazyčný concierge (30+ jazyků)',
         check2: '✓ 100% lidská kontrola recepce (HITL)',
         check3: '✓ Příjemky z fotky rovnou do pokladny (OCR)',
@@ -770,7 +770,7 @@
         heroTitle: 'Autonomous resort operations: Front desk, guest inbox, F&B and craft brewery.',
         heroLead: 'We unified front desk PMS workflows, guest inquiries from OTAs and email, restaurant supplier delivery note ingestion, and brewery stock control. Front desk staff approve multilingual replies in 1 click, delivery notes parse into inventory in 4 seconds, and staff focus on guests, not paperwork.',
         heroCtaCall: 'Calculate Hotel ROI ↓',
-        heroCtaDemo: 'Try Interactive Resort Demo →',
+        heroCtaDemo: 'Explore Live Resort Preview →',
         check1: '✓ 24/7 multilingual guest concierge (30+ languages)',
         check2: '✓ 100% front desk staff confirmation (HITL)',
         check3: '✓ Delivery notes from photo into POS inventory (OCR)',
@@ -984,9 +984,9 @@
     const lead = document.querySelector('.hero .lead');
     if (lead && d.heroLead) lead.innerHTML = d.heroLead;
 
-    const callBtn = document.querySelector('.hero .ctas a.primary');
+    const callBtn = document.querySelector('.hero .ctas a[href*="#"]');
     if (callBtn && d.heroCtaCall) callBtn.textContent = d.heroCtaCall;
-    const demoBtn = document.querySelector('.hero .ctas a:not(.primary)');
+    const demoBtn = document.querySelector('.hero .ctas a[href*="/demo/"]');
     if (demoBtn && d.heroCtaDemo) demoBtn.textContent = d.heroCtaDemo;
 
     const checkSpans = document.querySelectorAll('.hero .checks span');
@@ -1291,16 +1291,16 @@
       if (h2 && d.finalTitle) h2.textContent = d.finalTitle;
       const sub = finalSec.querySelector('.sub');
       if (sub && d.finalSub) sub.textContent = d.finalSub;
-      const cta1 = finalSec.querySelector('.ctas a.primary, a.btn.primary');
-      if (cta1 && (d.finalCta || d.heroCtaCall)) cta1.textContent = d.finalCta || d.heroCtaCall;
-      const cta2 = finalSec.querySelector('.ctas a:not(.primary)');
-      if (cta2 && d.heroCtaDemo) cta2.textContent = d.heroCtaDemo;
+      const ctaCall = finalSec.querySelector('.ctas a[href*="#"], a.btn[href*="#"]');
+      if (ctaCall && (d.finalCta || d.heroCtaCall)) ctaCall.textContent = d.finalCta || d.heroCtaCall;
+      const ctaDemo = finalSec.querySelector('.ctas a[href*="/demo/"], a.btn[href*="/demo/"]');
+      if (ctaDemo && d.heroCtaDemo) ctaDemo.textContent = d.heroCtaDemo;
     }
 
     // 13. Sticky Mobile CTA
-    const stickyDemo = document.querySelector('.sticky-cta a:not(.primary)');
+    const stickyDemo = document.querySelector('.sticky-cta a[href*="/demo/"]');
     if (stickyDemo) stickyDemo.textContent = c.stickyDemo;
-    const stickyCall = document.querySelector('.sticky-cta a.primary');
+    const stickyCall = document.querySelector('.sticky-cta a[href*="#"]');
     if (stickyCall) stickyCall.textContent = c.stickyCall;
 
     // 14. Footer

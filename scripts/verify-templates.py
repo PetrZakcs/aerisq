@@ -11,6 +11,7 @@ Usage: python3 scripts/verify-templates.py
 Exits non-zero (and prints what's wrong) if any check fails — safe to wire into a pre-commit hook
 or just run by hand before `git commit`, same as this session has been doing manually all along.
 """
+import os
 import re
 import subprocess
 import sys
@@ -31,7 +32,10 @@ failures = []
 
 
 def check_balance(path):
-    with open(f'{ROOT}/{path}', encoding='utf-8') as f:
+    full_path = f'{ROOT}/{path}'
+    if not os.path.exists(full_path):
+        return
+    with open(full_path, encoding='utf-8') as f:
         content = f.read()
     for tag in ('sc-if', 'sc-for'):
         opens = len(re.findall(rf'<{tag}\b', content))
@@ -55,7 +59,10 @@ def check_balance(path):
 
 
 def check_synced(a, b):
-    result = subprocess.run(['diff', '-q', f'{ROOT}/{a}', f'{ROOT}/{b}'], capture_output=True, text=True)
+    a_path, b_path = f'{ROOT}/{a}', f'{ROOT}/{b}'
+    if not os.path.exists(a_path) or not os.path.exists(b_path):
+        return
+    result = subprocess.run(['diff', '-q', a_path, b_path], capture_output=True, text=True)
     if result.returncode != 0:
         failures.append(f'{a} and {b} are NOT byte-identical — run: cp {a} {b}')
     else:

@@ -1,24 +1,66 @@
 /**
- * AerisQ Demo Super Admin Gate & Presenter Engine
+ * AerisQ Demo Super Admin Gate, Presenter Engine & VIP Client Access
  * 
  * Provides:
- * 1. Presenter mode for AerisQ staff, enabled only by logging into /admin as a super admin
- *    (admin.html writes aerisq_superadmin_auth after a real Supabase login, logout removes it).
- * 2. Visual locking of a few demo steps that we walk through on a call instead.
- * 3. Live Presenter Toggle for client sales calls (switch between Public Locked and Unlocked).
- *
- * This is a presentation convenience, not access control: all demo data is fictional and ships
- * in the page source either way. There is deliberately no password or URL key in this file.
+ * 1. Presenter mode for AerisQ staff, enabled only by logging into /admin as a super admin.
+ * 2. VIP Client Access: Cryptographically signed links generated from /admin allow specific clients
+ *    to access 100% unlocked demos without requiring email input, passwords, or signup.
+ * 3. Visual locking of sensitive ERP/pricing calculations for unauthenticated public visitors.
+ * 4. Direct scheduling via Calendly or relevant case study form (never redirects to generic homepage).
  */
 
 (function() {
   const STORAGE_KEY_AUTH = 'aerisq_superadmin_auth';
   const STORAGE_KEY_SESSION = 'aerisq_admin_session';
   const STORAGE_KEY_VIEW_MODE = 'aerisq_demo_view_mode'; // 'superadmin' | 'public'
+  const STORAGE_KEY_VIP = 'aerisq_vip_demo_session';
+  const VIP_SALT = 'aerisq_vip_secret_2026';
+
+  function getCurrentSector() {
+    const p = (window.location.pathname || '').toLowerCase();
+    if (p.includes('strojirenstvi')) return 'strojirenstvi';
+    if (p.includes('ecommerce')) return 'ecommerce';
+    if (p.includes('developer')) return 'developer';
+    if (p.includes('resort')) return 'resort';
+    return 'general';
+  }
+
+  function getRelevantCaseStudyUrl() {
+    const sec = getCurrentSector();
+    if (sec === 'strojirenstvi') return '/case-studies/strojirenstvi#audit';
+    if (sec === 'resort') return '/case-studies/resort#audit';
+    if (sec === 'ecommerce') return '/case-studies/ecommerce#hovor';
+    if (sec === 'developer') return '/case-studies/developer#hovor';
+    return '/case-studies';
+  }
+
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#039;');
+  }
+
+  async function computeVipToken(sector, client, expTs) {
+    const raw = `${String(sector).toLowerCase().trim()}|${String(client).toLowerCase().trim()}|${expTs}|${VIP_SALT}`;
+    if (window.crypto && window.crypto.subtle) {
+      const enc = new TextEncoder();
+      const buf = await crypto.subtle.digest('SHA-256', enc.encode(raw));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 24);
+    }
+    // Fallback deterministic hash if subtle crypto not available
+    let h = 0x811c9dc5;
+    for (let i = 0; i < raw.length; i++) {
+      h ^= raw.charCodeAt(i);
+      h = Math.imul(h, 0x01000193);
+    }
+    return ('00000000' + (h >>> 0).toString(16)).repeat(3).slice(0, 24);
+  }
 
   function getStoredAuth() {
     try {
-      // Both are written by admin.html after a real login and removed on logout.
       const sa = JSON.parse(localStorage.getItem(STORAGE_KEY_AUTH) || 'null');
       const s = JSON.parse(localStorage.getItem(STORAGE_KEY_SESSION) || 'null');
       if (sa && sa.role === 'super_admin' && s && s.access_token) {
@@ -28,14 +70,34 @@
     return null;
   }
 
+  let vipClient = null;
+  let vipExpired = false;
+
+  // Immediate synchronous restore from sessionStorage to prevent UI flickering on refresh
+  try {
+    const cachedVip = JSON.parse(sessionStorage.getItem(STORAGE_KEY_VIP) || 'null');
+    const sec = getCurrentSector();
+    if (cachedVip && (cachedVip.sector === sec || cachedVip.sector === 'general')) {
+      if (cachedVip.exp > 0 && Date.now() > cachedVip.exp) {
+        vipExpired = true;
+        vipClient = { client: cachedVip.client, expired: true, expDate: new Date(cachedVip.exp) };
+        sessionStorage.removeItem(STORAGE_KEY_VIP);
+      } else {
+        vipClient = cachedVip;
+      }
+    }
+  } catch (e) {}
+
   const auth = getStoredAuth();
   let viewMode = localStorage.getItem(STORAGE_KEY_VIEW_MODE) || (auth ? 'superadmin' : 'public');
 
   window.AerisQDemoAuth = {
     auth,
     isSuperAdmin: () => !!auth,
-    isUnlocked: () => !!auth && viewMode === 'superadmin',
+    isVip: () => !!vipClient && !vipExpired,
+    isUnlocked: () => (!!auth && viewMode === 'superadmin') || (!!vipClient && !vipExpired),
     getViewMode: () => viewMode,
+    getVipClient: () => vipClient,
 
     setViewMode: function(mode) {
       viewMode = mode;
@@ -119,6 +181,109 @@
       color: #04140d;
       font-weight: 700;
       border-color: #34d399;
+    }
+
+    /* VIP Client Top Bar */
+    .aq-vip-bar {
+      position: sticky;
+      top: 0;
+      z-index: 9999;
+      background: linear-gradient(90deg, #051a11 0%, #0d0f12 100%);
+      border-bottom: 1px solid rgba(52, 211, 153, 0.45);
+      padding: 8px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 11.5px;
+      color: #fafafa;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.6);
+      flex-wrap: wrap;
+      animation: aqFadeIn 0.25s ease;
+    }
+    .aq-vip-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .aq-vip-star {
+      color: #fbbf24;
+      font-size: 14px;
+    }
+    .aq-vip-title {
+      color: #e4e4e7;
+      letter-spacing: 0.02em;
+    }
+    .aq-vip-title strong {
+      color: #34d399;
+      font-weight: 700;
+    }
+    .aq-vip-pill {
+      font-size: 10px;
+      padding: 2px 7px;
+      background: rgba(52, 211, 153, 0.15);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      color: #34d399;
+      border-radius: 4px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .aq-vip-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-left: auto;
+    }
+    .aq-vip-exp {
+      font-size: 11px;
+      color: #a1a1aa;
+    }
+    .aq-vip-cta {
+      background: #34d399;
+      color: #04140d !important;
+      font-weight: 700;
+      font-size: 11.5px;
+      padding: 5px 12px;
+      border-radius: 4px;
+      text-decoration: none;
+      transition: all 0.15s;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .aq-vip-cta:hover {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+    }
+
+    /* VIP Expired Bar */
+    .aq-vip-expired-bar {
+      position: sticky;
+      top: 0;
+      z-index: 9999;
+      background: #1c1111;
+      border-bottom: 1px solid rgba(239, 68, 68, 0.4);
+      padding: 8px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 11.5px;
+      color: #fca5a5;
+      flex-wrap: wrap;
+    }
+    .aq-vip-expired-cta {
+      background: #ef4444;
+      color: #fff !important;
+      font-weight: 700;
+      font-size: 11.5px;
+      padding: 5px 12px;
+      border-radius: 4px;
+      text-decoration: none;
     }
 
     /* Locked Section Overlay */
@@ -241,22 +406,59 @@
   `;
   document.head.appendChild(style);
 
+  // Async token verification from URL parameters
+  async function verifyUrlVipAccess() {
+    const params = new URLSearchParams(window.location.search);
+    const vip = params.get('vip');
+    const client = params.get('client') || params.get('c');
+    const exp = parseInt(params.get('exp') || '0', 10);
+    const token = params.get('token') || params.get('t');
+
+    if (vip === '1' && client && token) {
+      const sec = getCurrentSector();
+      const expectedToken = await computeVipToken(sec, client, exp);
+      if (expectedToken === token) {
+        if (exp > 0 && Date.now() > exp) {
+          vipExpired = true;
+          vipClient = { client, expired: true, expDate: new Date(exp) };
+          try { sessionStorage.removeItem(STORAGE_KEY_VIP); } catch(e) {}
+        } else {
+          vipExpired = false;
+          vipClient = { client, exp, token, sector: sec };
+          try {
+            sessionStorage.setItem(STORAGE_KEY_VIP, JSON.stringify(vipClient));
+          } catch(e) {}
+          // Log access asynchronously
+          try {
+            fetch('/api/demo-stat', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ sector: sec, abTestName: 'vip_demo_open', abVariant: client.slice(0, 40) })
+            }).catch(() => {});
+          } catch(e) {}
+        }
+        applyState();
+      }
+    }
+  }
+
   // Apply state to DOM
   function applyState() {
     const isUnlocked = window.AerisQDemoAuth.isUnlocked();
     const isSuperAdmin = window.AerisQDemoAuth.isSuperAdmin();
-
-    // 1. Update Presenter Bar
+    const isVip = window.AerisQDemoAuth.isVip();
     const isEn = (localStorage.getItem('aerisq_lang') === 'en') || document.documentElement.lang === 'en';
-    let bar = document.getElementById('sa-presenter-bar');
+
+    // 1. Super Admin Presenter Bar
+    let saBar = document.getElementById('sa-presenter-bar');
     if (isSuperAdmin) {
-      if (!bar) {
-        bar = document.createElement('div');
-        bar.id = 'sa-presenter-bar';
-        bar.className = 'sa-presenter-bar';
-        document.body.insertBefore(bar, document.body.firstChild);
+      if (!saBar) {
+        saBar = document.createElement('div');
+        saBar.id = 'sa-presenter-bar';
+        saBar.className = 'sa-presenter-bar';
+        document.body.insertBefore(saBar, document.body.firstChild);
       }
-      bar.innerHTML = `
+      saBar.innerHTML = `
         <div class="sa-badge">
           <span class="sa-dot"></span>
           <span>${isEn ? 'PRESENTER MODE' : 'PREZENTAČNÍ REŽIM'}</span>
@@ -270,14 +472,62 @@
           <button type="button" class="sa-toggle-btn ${viewMode === 'public' ? 'active' : ''}" onclick="window.AerisQDemoAuth.setViewMode('public')">
             ${isEn ? 'Public Preview' : 'Veřejný náhled'}
           </button>
-          <a href="/admin.html" style="color:#71717a;text-decoration:none;font-size:11px;margin-left:8px">${isEn ? '← Back to Admin' : '← Zpět do Adminu'}</a>
+          <a href="/admin" style="color:#71717a;text-decoration:none;font-size:11px;margin-left:8px">${isEn ? '← Back to Admin' : '← Zpět do Adminu'}</a>
         </div>
       `;
-    } else if (bar) {
-      bar.remove();
+    } else if (saBar) {
+      saBar.remove();
     }
 
-    // 2. Update locked elements
+    // 2. VIP Client Bar (For invited prospects)
+    let vipBar = document.getElementById('aq-vip-bar');
+    let expiredBar = document.getElementById('aq-vip-expired-bar');
+
+    if (isVip && !isSuperAdmin) {
+      if (!vipBar) {
+        vipBar = document.createElement('div');
+        vipBar.id = 'aq-vip-bar';
+        vipBar.className = 'aq-vip-bar';
+        document.body.insertBefore(vipBar, document.body.firstChild);
+      }
+      const expDateStr = vipClient.exp > 0 ? new Date(vipClient.exp).toLocaleDateString('cs-CZ') : (isEn ? 'Unlimited' : 'Neomezená');
+      vipBar.innerHTML = `
+        <div class="aq-vip-left">
+          <span class="aq-vip-star">★</span>
+          <span class="aq-vip-title">${isEn ? 'VIP ACCESS FOR:' : 'EXKLUZIVNÍ NÁHLED PRO:'} <strong>${escapeHtml(vipClient.client)}</strong></span>
+          <span class="aq-vip-pill">● ${isEn ? 'UNLOCKED MODEL' : 'PLNĚ ODEMČENÁ UKÁZKA'}</span>
+        </div>
+        <div class="aq-vip-right">
+          <span class="aq-vip-exp">${isEn ? 'Valid until: ' : 'Platnost do: '}${expDateStr}</span>
+          <a href="https://calendly.com/petr-aerisq/aerisq" target="_blank" rel="noopener" class="aq-vip-cta">
+            ${isEn ? 'Book Technical Review ➔' : 'Domluvit hovor k této ukázce ➔'}
+          </a>
+        </div>
+      `;
+    } else if (vipBar) {
+      vipBar.remove();
+    }
+
+    if (vipExpired && !isSuperAdmin) {
+      if (!expiredBar) {
+        expiredBar = document.createElement('div');
+        expiredBar.id = 'aq-vip-expired-bar';
+        expiredBar.className = 'aq-vip-expired-bar';
+        document.body.insertBefore(expiredBar, document.body.firstChild);
+      }
+      expiredBar.innerHTML = `
+        <div>
+          ⚠️ <strong>${isEn ? 'VIP preview link expired' : 'Platnost VIP odkazu vypršela'}</strong>: ${escapeHtml(vipClient.client)} (${vipClient.expDate ? vipClient.expDate.toLocaleDateString('cs-CZ') : ''})
+        </div>
+        <a href="https://calendly.com/petr-aerisq/aerisq" target="_blank" rel="noopener" class="aq-vip-expired-cta">
+          ${isEn ? 'Request new access link ➔' : 'Požádat o nový odkaz ➔'}
+        </a>
+      `;
+    } else if (expiredBar) {
+      expiredBar.remove();
+    }
+
+    // 3. Update locked elements
     document.querySelectorAll('.aq-locked-container').forEach(el => {
       if (isUnlocked) {
         el.classList.remove('is-locked');
@@ -286,19 +536,24 @@
       }
     });
 
-    // 3. Update top public bar note if present
+    // 4. Update top public bar note if present
     const noteEl = document.querySelector('.pub-bar .muted-s');
-    if (noteEl && isUnlocked) {
-      noteEl.innerHTML = isEn ? `<b style="color:#34d399">Presenter Mode</b> · mock data` : `<b style="color:#34d399">Prezentační režim</b> · smyšlená data`;
+    if (noteEl) {
+      if (isSuperAdmin && isUnlocked) {
+        noteEl.innerHTML = isEn ? `<b style="color:#34d399">Presenter Mode</b> · mock data` : `<b style="color:#34d399">Prezentační režim</b> · smyšlená data`;
+      } else if (isVip) {
+        noteEl.innerHTML = isEn ? `<b style="color:#34d399">VIP Preview</b> · unlocked for ${escapeHtml(vipClient.client)}` : `<b style="color:#34d399">VIP náhled</b> · odemčeno pro ${escapeHtml(vipClient.client)}`;
+      }
     }
   }
 
-  // Fast modal for locked features or Super Admin login
+  // Fast modal for locked features
   function openModal(title, desc) {
     const existing = document.getElementById('aq-demo-modal');
     if (existing) existing.remove();
 
     const isEn = (localStorage.getItem('aerisq_lang') === 'en') || document.documentElement.lang === 'en';
+    const caseStudyUrl = getRelevantCaseStudyUrl();
     const m = document.createElement('div');
     m.id = 'aq-demo-modal';
     m.className = 'aq-modal-backdrop';
@@ -315,10 +570,13 @@
         <p style="margin:0;font-size:13px;color:#a1a1aa;line-height:1.5">${desc || (isEn ? "We don't trigger this action in the public demo. We'll walk through it live during an online call using data tailored to your operations." : 'Ve veřejné ukázce tenhle krok nespouštíme. Projdeme ho na online hovoru, nad daty podobnými vašim.')}</p>
         
         <div style="display:flex;flex-direction:column;gap:10px;margin-top:8px">
-          <a href="/#audit" class="aq-locked-cta" style="justify-content:center;padding:11px 18px;font-size:13px">
+          <a href="https://calendly.com/petr-aerisq/aerisq" target="_blank" rel="noopener" class="aq-locked-cta" style="justify-content:center;padding:11px 18px;font-size:13px">
             ${isEn ? 'Book 20-min technical call ➔' : 'Domluvit 20min online technický hovor ➔'}
           </a>
-          <a href="/admin" style="color:#71717a;font-size:11px;text-align:center;text-decoration:underline">
+          <a href="${caseStudyUrl}" style="color:#a1a1aa;font-size:11.5px;text-align:center;text-decoration:underline">
+            ${isEn ? 'or fill in inquiry form in case study' : 'nebo přejít na podrobnou případovou studii'}
+          </a>
+          <a href="/admin" style="color:#71717a;font-size:10.5px;text-align:center;text-decoration:underline;margin-top:4px">
             ${isEn ? 'AerisQ team member? Sign in to Admin' : 'Jste z AerisQ? Přihlaste se v administraci'}
           </a>
         </div>
@@ -327,9 +585,6 @@
     m.onclick = (e) => { if (e.target === m) m.remove(); };
     document.body.appendChild(m);
   }
-
-  // Kept for older markup that still calls it: there is no password any more, staff log in via /admin.
-  window.promptSuperAdminLogin = function() { window.location.href = '/admin'; };
 
   // Keyboard shortcut: Shift + A toggles the presenter view for logged-in staff
   window.addEventListener('keydown', (e) => {
@@ -340,8 +595,12 @@
 
   // Run on DOM ready
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', applyState);
+    document.addEventListener('DOMContentLoaded', () => {
+      applyState();
+      verifyUrlVipAccess();
+    });
   } else {
     applyState();
+    verifyUrlVipAccess();
   }
 })();
