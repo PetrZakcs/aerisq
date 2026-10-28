@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Případová studie: systém pro e-shop — AerisQ</title>
-<meta name="description" content="Příprava na Black Friday a Vánoce: automatická tvorba produktů i obrázků, přímá linka na dodavatele a sklad, konec plateb za externí SaaS fakturaci a AI podpora s přepisem hovorů. V ostrém provozu od října 2026.">
+<title>Případová studie: systém pro e-shop & logistiku — AerisQ</title>
+<meta name="description" content="Příprava na Black Friday a Vánoce: automatická katalogová pipeline z dodavatelských feedů, expedice bez přepisování (Balíkobot, DPD, Zásilkovna), automatizace fakturace přes API a AI zákaznická podpora s přepisem hovorů. V ostrém provozu od října 2026.">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -359,17 +359,17 @@ footer a:hover{color:var(--ink)}
   <div class="wrap hero">
     <div>
       <span class="lbl"><i></i>Případová studie · E-commerce & Retail · v provozu od 10/2026</span>
-      <h1>Jak e-shop připravit na vánoční nápor bez brigádníků a drahých licencí.</h1>
-      <p class="lead">V říjnu 2026 jsme u e-shopu nasadili 4 klíčové procesy před hlavní sezónou: automatizovanou pipeline pro produkty i AI tvorbu obrázků, <strong>přímou obousměrnou linku na dodavatele, sklad a rozvážku</strong> (rychlé naskladnění závozů na rampě, zero-touch tisk štítků DPD/Zásilkovna i foto-audit vratek), vlastní fakturaci (zrušena externí předplatná) a AI call centrum s okamžitým vyhodnocením hovorů.</p>
+      <h1>Jak e-shop připravit na vánoční nápor bez brigádníků a zbytečných chyb.</h1>
+      <p class="lead">V říjnu 2026 jsme u e-shopu nasadili 4 klíčové procesy před hlavní sezónou: automatizovanou pipeline pro produkty i studiové čištění fotek, <strong>automatizaci expedice a proaktivní sledování zásilek</strong> (propojení Shoptetu na Balíkobot, DPD a Zásilkovnu bez ručního přepisování adres), automatické vystavování dokladů a párování plateb přes API (konec ručního klikání faktur a dohledávání plateb) a AI zákaznickou podporu s okamžitým vyhodnocením hovorů.</p>
       <div class="ctas">
         <a class="btn primary" href="#hovor">Rezervovat audit →</a>
         <a class="btn" href="/demo/ecommerce">Proklikat ukázku</a>
       </div>
-      <div class="checks"><span>✓ Klient pod NDA</span><span>✓ Nasazeno v říjnu 2026</span><span>✓ Sklad ↔ Dodavatel ↔ Rozvážka</span><span>✓ 0 Kč měsíčně za SaaS</span></div>
+      <div class="checks"><span>✓ Klient pod NDA</span><span>✓ Nasazeno v říjnu 2026</span><span>✓ Shoptet ↔ Balíkobot ↔ Dopravci</span><span>✓ Konec ruční rutiny &amp; chyb</span></div>
     </div>
     <div class="term" aria-label="Ukázka reálných provozních logů systému e-shopu">
       <div class="term-h"><i style="background:#f87171"></i><i style="background:#fbbf24"></i><i style="background:#34d399"></i><span style="margin-left:8px">aerisq@eshop-engine · ostrý provoz</span></div>
-      <div class="term-tabs"><span class="on">Katalog & AI obrázky</span><span>Sklad, Dodavatel & Rozvážka</span><span>Call centrum & AI</span></div>
+      <div class="term-tabs"><span class="on">Katalog &amp; AI Studio</span><span>Expedice &amp; Balíkobot</span><span>Call centrum &amp; AI</span></div>
       <div class="term-b" id="term"></div>
       <div class="term-f"><span class="dot"></span>Běžící produkční kód · ostrý test přichází s Black Friday</div>
     </div>
@@ -377,57 +377,57 @@ footer a:hover{color:var(--ink)}
 
   <section id="situace">
     <div class="wrap">
-      <div class="sec-h"><span class="eyebrow">Klient a výchozí situace</span><h2>Rostoucí katalog, blížící se Black Friday a desítky hodin ztracených v manuální rutině.</h2><p class="sub">Český e-shop s tisíci položkami. Před příchodem hlavní sezóny řešil hrozbu kolapsu zákaznické podpory, zdlouhavé přejímky zboží na skladě, chaos v rozvážce a narůstající měsíční poplatky za externí nástroje.</p></div>
+      <div class="sec-h"><span class="eyebrow">Klient a výchozí situace</span><h2>Rostoucí katalog, blížící se Black Friday a desítky hodin ztracených v manuální rutině.</h2><p class="sub">Český e-shop s tisíci položkami. Před příchodem hlavní sezóny řešil hrozbu kolapsu zákaznické podpory, zdlouhavé zalistování zboží z dodavatelských feedů, zpoždění při předávání balíků dopravcům a hodiny ručního klikání faktur a plateb.</p></div>
       <div class="situ">
-        <div><span class="idx">Před</span><h3>Jak to fungovalo</h3><ul><li>zdlouhavé přejímky: závoz od dodavatele ležel na rampě dny, než se ručně napároval papírový dodák</li><li>chaos v rozvážce: ruční vypisování expedičních štítků a zpoždění při předávání kurýrům DPD a Zásilkovně</li><li>spory o poškozené balíky: sklad tvrdil, že dodavatel poslal vadný kus, dodavatel vinil sklad či dopravce</li><li>manuální psaní popisků a zdlouhavé ořezávání fotek ke každému produktu</li><li>rostoucí měsíční poplatky za externí fakturační SaaS</li><li>operátoři na lince zahlcení stejnými dotazy na stav rozvážky a dostupnost</li></ul></div>
-        <div><span class="idx">Zadání</span><h3>Co klient chtěl</h3><ul><li>být 100% připraven na Black Friday a Vánoce se stávajícím týmem</li><li>propojit dodavatele (závozy na rampu), sklad (okamžité naskladnění) a rozvážku (DPD/Zásilkovna) bez ručních mezikroků</li><li>jeden auditovatelný kanál pro sklad a dodavatele s foto-evidencí vratek a automatickými zápočty</li><li>pipeline, která z dodavatelských dat vygeneruje texty i produktové vizuály</li><li>zrušit měsíční předplatná a mít fakturaci i administrativu přímo u sebe</li><li>AI podporu na webu a bleskové vyhodnocení hovorů z call centra pro volače i vedení</li></ul></div>
-        <div><span class="idx">Výsledek</span><h3>Co jsme nasadili</h3><p>Jeden integrovaný systém napojený přímo na e-shop, skladovou rampu, rozvážkové kurýry (DPD/Zásilkovna/GLS) a bankovní API. V ostrém provozu od října 2026. Připraveno pro špičkový nápor v listopadu a prosinci bez nutnosti narychlo nabírat dočasné brigádníky.</p></div>
+        <div><span class="idx">Před</span><h3>Jak to fungovalo</h3><ul><li>zdlouhavé zalistování: dodavatelská data se ručně přepisovala do Shoptetu a fotky se hodiny ořezávaly</li><li>chyby v expedici: ruční přepisování adres do systémů dopravců a zpoždění při předávání svozům DPD a Zásilkovně</li><li>nevyzvednuté balíky: nikdo proaktivně nehlídal zásilky zaseknuté na depu dopravce, dokud se nevrátily zpět</li><li>manuální fakturace: operátoři denně hodiny ručně vystavovali faktury a dohledávali nespárované platby na účtu</li><li>spory o stav vratek: chyběla fotodokumentace vráceného zboží, dohady o poškození při přepravě</li><li>přetížená zákaznická linka: operátoři zahlcení stejnými dotazy na stav doručení a výměnu velikostí</li></ul></div>
+        <div><span class="idx">Zadání</span><h3>Co klient chtěl</h3><ul><li>být 100% připraven na Black Friday a Vánoce se stávajícím týmem bez dočasných brigádníků</li><li>propojit e-shop na expediční nástroje (Balíkobot, DPD, Zásilkovna) bez ručního přepisování údajů</li><li>proaktivní hlídání záseků v doručení a online portál pro rychlou evidenci vratek</li><li>pipeline, která z dodavatelských feedů automaticky připraví texty, parametry i čisté studiové fotky</li><li>automatické vystavování dokladů a párování plateb přes fakturační API a banku v reálném čase</li><li>AI zákaznickou podporu na webu a bleskové vyhodnocení hovorů z call centra přímo do CRM/Shoptetu</li></ul></div>
+        <div><span class="idx">Výsledek</span><h3>Co jsme nasadili</h3><p>Automatizační a AI vrstva napojená přímo na e-shop (Shoptet), Balíkobot / dopravce (DPD, Zásilkovna, GLS), fakturační API a banku. V ostrém provozu od října 2026. Připraveno pro špičkový nápor v listopadu a prosinci bez nutnosti narychlo nabírat dočasné brigádníky a bez rizika manuálních chyb.</p></div>
       </div>
     </div>
   </section>
 
   <section id="jak">
     <div class="wrap">
-      <div class="sec-h"><span class="eyebrow">Jak to řešíme</span><h2>Čtyři moduly, jedna databáze. Od dodavatele po rozvážku k zákazníkovi.</h2><p class="sub">Místo pěti různých platforem a neustálého přeposílání tabulek běží celý e-shopový tok v jedné propojené infrastruktuře.</p></div>
+      <div class="sec-h"><span class="eyebrow">Jak to řešíme</span><h2>Čtyři moduly, čistý tok. Od importu produktů po spokojeného zákazníka.</h2><p class="sub">Místo desítek hodin ručního klikání a neustálého přeposílání tabulek běží celá provozní rutina v automatizované pipeline.</p></div>
       <div class="mods">
-        <div class="mod"><span class="eyebrow">01 · Katalog & AI Vizuály</span><h3>Produkty i grafika z dodavatelských podkladů</h3><p>Automatizovaná pipeline vezme feed nebo data od dodavatele, podle zadání vygeneruje prodejní texty, SEO parametry a pomocí AI vytvoří nebo vyčistí produktové obrázky i lifestylové scény.</p>
+        <div class="mod"><span class="eyebrow">01 · Katalog & AI Studio</span><h3>Produkty i čisté studiové vizuály z dodavatelských podkladů</h3><p>Automatizovaná pipeline vezme feed nebo data od dodavatele, podle zadání vygeneruje čtivé prodejní texty, SEO strukturovaná data a pomocí AI automaticky vyčistí produktové fotografie na čisté studiové pozadí se stíny a parametry.</p>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0;border-radius:var(--r);overflow:hidden;border:1px solid var(--line)">
             <div style="position:relative;background:#000;aspect-ratio:4/3;overflow:hidden">
               <img src="/assets/ecommerce/jacket-studio.jpg" alt="AI Studio produktové foto" style="width:100%;height:100%;object-fit:cover" loading="lazy">
-              <span style="position:absolute;bottom:6px;left:6px;background:rgba(0,0,0,.75);color:#fff;font-family:var(--mono);font-size:9.5px;padding:2px 6px;border-radius:3px">AI Studio (0 Kč fotograf)</span>
+              <span style="position:absolute;bottom:6px;left:6px;background:rgba(0,0,0,.75);color:#fff;font-family:var(--mono);font-size:9.5px;padding:2px 6px;border-radius:3px">AI Studio (Čisté pozadí & stíny)</span>
             </div>
             <div style="position:relative;background:#000;aspect-ratio:4/3;overflow:hidden">
-              <img src="/assets/ecommerce/jacket-lifestyle.jpg" alt="AI Lifestyle scéna v terénu" style="width:100%;height:100%;object-fit:cover" loading="lazy">
-              <span style="position:absolute;bottom:6px;left:6px;background:rgba(0,0,0,.75);color:#34d399;font-family:var(--mono);font-size:9.5px;padding:2px 6px;border-radius:3px">AI Lifestyle (0 Kč lokace)</span>
+              <img src="/assets/ecommerce/jacket-lifestyle.jpg" alt="Grafický banner pro sítě" style="width:100%;height:100%;object-fit:cover" loading="lazy">
+              <span style="position:absolute;bottom:6px;left:6px;background:rgba(0,0,0,.75);color:#34d399;font-family:var(--mono);font-size:9.5px;padding:2px 6px;border-radius:3px">Grafický kontext pro sítě</span>
             </div>
           </div>
-          <div class="viz" aria-hidden="true"><div class="r"><span>Import 48 položek od dodavatele</span><span class="m">OK</span></div><div class="r"><span>AI texty & parametry dle promptu</span><span class="m">HOTOVO</span></div><div class="r"><span>AI čištění pozadí + studio mockupy</span><span class="m">48 fotek</span></div><div class="r" style="color:var(--faint);font-size:11px;font-family:var(--mono)"><span>1-click schválení</span><span>ihned na e-shopu</span></div></div>
-          <ul><li>generování popisků v tone-of-voice klienta</li><li>AI tvorba obrázků, úprava pozadí a lifestyle scény</li><li>jednotná 1-click schvalovací fronta</li><li>přímý export do e-shopu bez ručního vkládání</li></ul>
-          <div style="margin-top:14px"><a href="/demo/ecommerce#catalog" class="btn" style="padding:7px 14px;font-size:12px;background:rgba(255,255,255,.03)">Vyzkoušet AI Studio v demu ➔</a></div>
+          <div class="viz" aria-hidden="true"><div class="r"><span>Import 48 položek od dodavatele</span><span class="m">OK</span></div><div class="r"><span>AI texty & parametry dle promptu</span><span class="m">HOTOVO</span></div><div class="r"><span>Čištění pozadí na studiové plátno</span><span class="m">48 fotek</span></div><div class="r" style="color:var(--faint);font-size:11px;font-family:var(--mono)"><span>1-click schválení</span><span>ihned na e-shopu</span></div></div>
+          <ul><li>generování unikátních popisků v tone-of-voice klienta (žádná duplicita)</li><li>automatické odstranění rušivého pozadí a studiový look s přirozeným stínem</li><li>doplnění strukturovaných parametrů a SEO meta tagů pro vyhledávače</li><li>jednotná 1-click schvalovací fronta s exportem do Shoptetu / Shopify</li></ul>
+          <div style="margin-top:14px"><a href="/demo/ecommerce#katalog" class="btn" style="padding:7px 14px;font-size:12px;background:rgba(255,255,255,.03)">Vyzkoušet AI Studio v demu ➔</a></div>
         </div>
         
-        <div class="mod"><span class="eyebrow">02 · Propojení skladu, dodavatelů & rozvážky</span><h3>Přímá linka: od závozu na rampu přes rozvážku až po reklamace</h3><p>Kompletní obousměrné propojení toku zboží — <strong>pro vlastní sklad, 3PL fulfillment (externí sklady) i dodavatelský dropshipping</strong>. Elektronická avíza závozů (ASN), bleskové naskladnění skenem čárového kódu na rampě nebo přes API fulfillmentu, automatická kontrola dodacích listů, integrace rozvážkových služeb (DPD, Zásilkovna, GLS) se zero-touch tiskem štítků a oboustranný vratkový kanál s fotodokumentací stavu bez dohadů.</p>
+        <div class="mod"><span class="eyebrow">02 · Expedice, Dopravci & Sledování zásilek</span><h3>Propojení Shoptet ↔ Balíkobot ↔ Dopravci s proaktivním Watchdogem</h3><p>Automatické předávání objednávek do expedice bez ručního přepisování adres. Okamžitý tisk přepravních štítků (DPD, Zásilkovna, GLS), automatické sledování stavu doručení a proaktivní notifikace zákazníkům při zdržení na depu. Součástí je online vratkový hub s fotodokumentací pro rychlé vystavení dobropisu.</p>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0;border-radius:var(--r);overflow:hidden;border:1px solid var(--line)">
             <div style="position:relative;background:#000;aspect-ratio:4/3;overflow:hidden">
-              <img src="/assets/ecommerce/return-audit.jpg" alt="Foto-audit vratky na PDA" style="width:100%;height:100%;object-fit:cover" loading="lazy">
-              <span style="position:absolute;bottom:6px;left:6px;background:rgba(0,0,0,.75);color:#34d399;font-family:var(--mono);font-size:9.5px;padding:2px 6px;border-radius:3px">PDA Foto-audit vratky</span>
+              <img src="/assets/ecommerce/return-audit.jpg" alt="Foto-evidence stavu vratky" style="width:100%;height:100%;object-fit:cover" loading="lazy">
+              <span style="position:absolute;bottom:6px;left:6px;background:rgba(0,0,0,.75);color:#34d399;font-family:var(--mono);font-size:9.5px;padding:2px 6px;border-radius:3px">Foto-evidence stavu vratky</span>
             </div>
             <div style="background:#0d0d0f;padding:12px;display:flex;flex-direction:column;justify-content:center;gap:6px;font-family:var(--mono);font-size:11px;border-left:1px solid var(--line)">
-              <div style="color:var(--faint)">ASN #ASN-2026-9041</div>
-              <div style="color:var(--acc);font-weight:600">✓ 120 ks naskladněno</div>
-              <div style="color:var(--ink-2);font-size:10px">ZPL tisk: DPD / Zásilkovna</div>
-              <div style="color:var(--muted);font-size:10px">Bez neshod v dodacím listu</div>
+              <div style="color:var(--faint)">Balíkobot #EXP-2026-9041</div>
+              <div style="color:var(--acc);font-weight:600">✓ Tisk štítku: DPD / Zásilkovna</div>
+              <div style="color:var(--ink-2);font-size:10px">Watchdog: Zásilka v doručování</div>
+              <div style="color:var(--muted);font-size:10px">Bez chyb v doručovací adrese</div>
             </div>
           </div>
-          <div class="viz" aria-hidden="true"><div class="r"><span>Závoz dodavatele / 3PL API příjem</span><span class="m">NASKLADNĚNO (bez neshod ASN)</span></div><div class="r"><span>Skladová zásoba ihned live na webu</span><span class="m">UDÁLOSTNÍ SYNC SKLADU</span></div><div class="r"><span>Expedice & rozvážka DPD/Zásilkovna</span><span class="m">AUTOMATICKÝ TISK ŠTÍTKŮ</span></div><div class="r" style="color:var(--faint);font-size:11px;font-family:var(--mono)"><span>Vratky s foto-auditem na skladě</span><span>okamžitý zápočet u dodavatele</span></div></div>
-          <ul><li>rychlé naskladnění závozů přes skener na rampě nebo přes REST API 3PL fulfillment partnera</li><li>synchronizace stavu skladu na e-shop po vykládce (konec prodeje vyprodaného zboží)</li><li>přímé napojení na rozvážkové služby (DPD, Zásilkovna, GLS) a tisk ZPL štítků na balicí stůl</li><li>stavové tracking API dopravců a automatické notifikace zákazníkům o fázích doručení</li><li>fotodokumentace vratek na skladě s okamžitým zápočtem a reklamací u dodavatele</li></ul>
-          <div style="margin-top:14px"><a href="/demo/ecommerce#logistics" class="btn" style="padding:7px 14px;font-size:12px;background:rgba(255,255,255,.03)">Vyzkoušet Sklad & Přejímku v demu ➔</a></div>
+          <div class="viz" aria-hidden="true"><div class="r"><span>Objednávka ze Shoptetu</span><span class="m">PŘEDÁNO DO EXPEDICE</span></div><div class="r"><span>Balíkobot / DPD / Zásilkovna</span><span class="m">AUTOMATICKÝ TISK ŠTÍTKU</span></div><div class="r"><span>Watchdog trasování zásilky</span><span class="m">PROAKTIVNÍ MONITORING</span></div><div class="r" style="color:var(--faint);font-size:11px;font-family:var(--mono)"><span>Zákaznická vratka s foto-auditem</span><span>okamžitý pokyn k dobropisu</span></div></div>
+          <ul><li>propojení Shoptetu na Balíkobot a kurýrní služby bez ručního kopírování adres</li><li>automatické generování přepravních štítků a objednání svozu na balicí stůl</li><li>proaktivní Watchdog: včasné odhalení balíků zaseknutých na depu a SMS/e-mail avízo</li><li>online vratkový portál pro zákazníky s vygenerováním kódu pro Zásilkovnu</li><li>fotodokumentace vráceného zboží při rozbalení a automatický pokyn k naskladnění</li></ul>
+          <div style="margin-top:14px"><a href="/demo/ecommerce#sklad" class="btn" style="padding:7px 14px;font-size:12px;background:rgba(255,255,255,.03)">Vyzkoušet Expedici v demu ➔</a></div>
         </div>
 
-        <div class="mod"><span class="eyebrow">03 · Vlastní fakturace & finance</span><h3>Konec placení za externí fakturační SaaS</h3><p>Zrušili jsme drahá měsíční předplatná za externí fakturační nástroje. Postavili jsme zakázkový fakturační a administrativní modul přímo nad databází e-shopu s přímým napojením na banku.</p>
-          <div class="viz" aria-hidden="true"><div class="r"><span>Faktura #2026-8941 vystavena</span><span class="m">OKAMŽITĚ (WEBHOOK)</span></div><div class="r"><span>Platba spárována s bankou</span><span class="m">AUTOMATICKY</span></div><div class="r"><span>Měsíční poplatky za fakturační SaaS</span><span class="m" style="color:var(--acc)">0 Kč</span></div></div>
-          <ul><li>automatické vystavování daňových dokladů a dobropisů</li><li>přímé párování plateb přes bankovní API</li><li>exporty pro účetní systém jedním klikem</li><li>žádné měsíční licenční poplatky ani limity na počet faktur</li></ul>
-          <div style="margin-top:14px"><a href="/demo/ecommerce#invoicing" class="btn" style="padding:7px 14px;font-size:12px;background:rgba(255,255,255,.03)">Vyzkoušet Fakturaci v demu ➔</a></div>
+        <div class="mod"><span class="eyebrow">03 · Automatizace fakturace & plateb</span><h3>Konec ručního klikání dokladů a dohledávání plateb na účtu</h3><p>Automatizační pipeline napojená na stávající fakturační API (Fakturoid / iDoklad / Shoptet Fakturace / Pohoda) a bankovní API (Fio, KB, ČSOB). Daňové doklady se vystavují automaticky v momentě expedice a platby se párují v reálném čase i při překlepu ve variabilním symbolu.</p>
+          <div class="viz" aria-hidden="true"><div class="r"><span>Faktura #VF-2026-08429 vystavena</span><span class="m">OKAMŽITĚ PŘI EXPEDICI</span></div><div class="r"><span>Párování s bankovním API</span><span class="m">100 % AUTOMATICKY (I PŘI CHYBNÉM VS)</span></div><div class="r"><span>Čas týmu strávený ruční fakturací</span><span class="m" style="color:var(--acc)">0 MINUT / DEN</span></div></div>
+          <ul><li>automatické vystavování daňových dokladů přes stávající fakturační API v momentě expedice</li><li>inteligentní párování plateb z banky v reálném čase (párování i podle jména či e-mailu)</li><li>automatické vystavení dobropisu a spuštění vratky peněz při schválené reklamaci</li><li>žádné ruční přepisování dokladů mezi e-shopem, bankou a účetnictvím</li></ul>
+          <div style="margin-top:14px"><a href="/demo/ecommerce#fakturace" class="btn" style="padding:7px 14px;font-size:12px;background:rgba(255,255,255,.03)">Vyzkoušet Fakturaci v demu ➔</a></div>
         </div>
 
         <div class="mod"><span class="eyebrow">04 · Podpora & Call centrum</span><h3>AI asistent a okamžité vyhodnocení hovoru</h3><p>AI agent na e-shopu odbavuje 24/7 rutinní dotazy na stav rozvážky a zboží. Na call centru se hovory nahrávají a operátor má do 3 vteřin po položení (typicky 2,4 s v benchmarku) na obrazovce kompletní vyhodnocení: shrnutí, detekované téma, sentiment a automatický zápis do CRM.</p>
@@ -457,7 +457,7 @@ footer a:hover{color:var(--ink)}
             <div class="msg out">✓ Zápis do CRM: Adresa změněna · Vyřešeno</div>
           </div>
           <ul><li>okamžité vyhodnocení hovoru pro volače do 3 vteřin (benchmark ~2,4 s)</li><li>automatický zápis do CRM bez ručního datlování po hovoru</li><li>detekce sentimentu, témat a koučovací doporučení pro tým</li><li>24/7 webová zákaznická podpora s napojením na dopravce a sklad</li></ul>
-          <div style="margin-top:14px"><a href="/demo/ecommerce#support" class="btn" style="padding:7px 14px;font-size:12px;background:rgba(255,255,255,.03)">Vyzkoušet Call centrum v demu ➔</a></div>
+          <div style="margin-top:14px"><a href="/demo/ecommerce#hovory" class="btn" style="padding:7px 14px;font-size:12px;background:rgba(255,255,255,.03)">Vyzkoušet Call centrum v demu ➔</a></div>
         </div>
       </div>
     </div>
@@ -465,37 +465,37 @@ footer a:hover{color:var(--ink)}
 
   <section id="vse">
     <div class="wrap">
-      <div class="sec-h"><span class="eyebrow">Cesta zboží a dokladů</span><h2>Od závozu z výroby přes sklad po expedici a rozvážku k zákazníkovi.</h2><p class="sub">Žádné prodlevy mezi rampou a webem, žádné ruční vypisování štítků a žádné ztracené balíky.</p></div>
+      <div class="sec-h"><span class="eyebrow">Cesta zboží a dokladů</span><h2>Od importu z feedu přes expedici po doručení k zákazníkovi.</h2><p class="sub">Žádné ruční přepisování adres, žádné dohadování o platbách a žádné ztracené balíky.</p></div>
 
       <div class="flow" aria-label="Cesta zboží od dodavatele na e-shop a do rozvážky">
-        <div><span class="t">01 · Dodavatel & Rampa</span><b>Příjem závozu & ASN</b><p>Skener na rampě spáruje dodací list, zásoby jsou vteřinu po vykládce live na webu.</p></div>
-        <div><span class="t">02 · AI Katalog & Studio</span><b>Texty i vizuály</b><p>AI napíše copy, vyčistí studiové pozadí i fotorealistické lifestyle scény.</p></div>
-        <div><span class="t">03 · Sklad & Balírna</span><b>Zero-touch expedice</b><p>Automatický pick-list na balicí stůl a tisk štítku rozvážky DPD / Zásilkovna.</p></div>
-        <div><span class="t">04 · Rozvážka & Vratky</span><b>Expedice & Trasování přes API dopravce</b><p>Předání svozu kurýrovi, automatický přenos tracking čísla zákazníkovi; případná vratka má foto-audit a zápočet.</p></div>
+        <div><span class="t">01 · Feed & Data</span><b>Import & Parametry</b><p>AI vytěží data z XML/CSV feedu dodavatele a připraví strukturované parametry.</p></div>
+        <div><span class="t">02 · AI Katalog & Studio</span><b>Texty i čisté fotky</b><p>AI napíše prodejní copy, odstraní rušivé pozadí na čisté bílé plátno a přidá stíny.</p></div>
+        <div><span class="t">03 · Expedice & Balíkobot</span><b>Zero-touch tisk štítků</b><p>Automatické předání do Balíkobotu a bleskový tisk přepravních štítků DPD/Zásilkovna.</p></div>
+        <div><span class="t">04 · Watchdog & Vratky</span><b>Sledování & Rychlé vratky</b><p>Proaktivní monitoring záseků na depu, zákaznické notifikace a online vratkový hub.</p></div>
       </div>
 
       <div class="feat-grid">
-        <div class="feat-col"><span>01 · Katalog & AI Vizuály</span>
+        <div class="feat-col"><span>01 · Katalog & AI Studio</span>
           <div class="feat"><b>AI generování popisků dle promptu</b><span>Texty psané přesně podle firemního tone-of-voice a prodejních argumentů.</span></div>
-          <div class="feat"><b>AI tvorba a čištění obrázků</b><span>Automatické odstranění rušivého pozadí dodavatelských fotek a studiový look.</span></div>
-          <div class="feat"><b>Lifestyle produktové scény</b><span>Generování kontextových fotografií pro vyšší konverzi bez focení v ateliéru.</span></div>
+          <div class="feat"><b>Studiové čištění fotografií</b><span>Automatické odstranění rušivého šedého pozadí a čisté bílé plátno se stíny.</span></div>
+          <div class="feat"><b>Grafické kontextové vizuály</b><span>Příprava produktových karet a bannerů pro sociální sítě s klíčovými parametry.</span></div>
           <div class="feat"><b>SEO parametry a strukturovaná data</b><span>Meta tagy, klíčová slova a kategorie připravené pro vyhledávače.</span></div>
-          <div class="feat"><b>1-Click schvalovací rozhraní</b><span>Tým schvaluje celé série produktů v řádu vteřin, ne hodin.</span></div>
+          <div class="feat"><b>1-Click schvalovací rozhraní</b><span>Správce schvaluje celé série produktů v řádu vteřin před exportem do e-shopu.</span></div>
         </div>
-        <div class="feat-col"><span>02 · Sklad, Dodavatelé & Rozvážka</span>
-          <div class="feat"><b>Párování závozů od dodavatelů (ASN)</b><span>Automatická kontrola dodacího listu proti objednávce při vykládce na rampě skladu.</span></div>
-          <div class="feat"><b>Bleskové naskladnění do prodeje</b><span>Zboží je na e-shopu dostupné vteřinu po naskenování čárového kódu na rampě.</span></div>
-          <div class="feat"><b>Přímé napojení na rozvážku (DPD/Zásilkovna)</b><span>Automatické generování ZPL štítků a objednání kurýrního svozu bez ručního klikání.</span></div>
-          <div class="feat"><b>Stavové tracking API dopravců (DPD, Zásilkovna, GLS)</b><span>Automatické párování milníků doručení (v depu, v doručování, v boxu) přímo k objednávce bez ručního dohledávání.</span></div>
-          <div class="feat"><b>Vratkový hub s fotodokumentací</b><span>Každá vrácená zásilka je na skladě vyfocena přímo na terminálu a uložena k objednávce.</span></div>
-          <div class="feat"><b>Automatické zápočty u dodavatelů</b><span>Systém po potvrzení skladu ihned připraví dobropis i uplatnění reklamace u dodavatele.</span></div>
+        <div class="feat-col"><span>02 · Expedice & Sledování</span>
+          <div class="feat"><b>Přímé napojení na Balíkobot / dopravce</b><span>Automatické předání údajů o zásilkách bez ručního kopírování adres.</span></div>
+          <div class="feat"><b>Zero-touch tisk přepravních štítků</b><span>Štítky DPD, Zásilkovny a GLS se generují automaticky na balicí stůl.</span></div>
+          <div class="feat"><b>Proaktivní Watchdog doručení</b><span>Automatické zachycení balíků zaseknutých na depu dopravce déle než 24 h.</span></div>
+          <div class="feat"><b>Automatické stavové SMS/e-maily</b><span>Zákazník má včasné informace o doručení dřív, než začne psát na podporu.</span></div>
+          <div class="feat"><b>Vratkový hub s fotodokumentací</b><span>Každá vrácená zásilka je zaevidována se snímkem stavu pro rychlé posouzení.</span></div>
+          <div class="feat"><b>Okamžitý pokyn k naskladnění</b><span>Systém po potvrzení vratky ihned vrátí položku do prodeje a vygeneruje dobropis.</span></div>
         </div>
-        <div class="feat-col"><span>03 · Vlastní fakturace</span>
-          <div class="feat"><b>Konec předplatných za fakturaci</b><span>Vlastní řešení integrované do e-shopu bez měsíčních licenčních poplatků.</span></div>
-          <div class="feat"><b>Automatické vystavování dokladů</b><span>Faktury se generují okamžitě po přijetí objednávky bez prodlev.</span></div>
-          <div class="feat"><b>Párování plateb v reálném čase</b><span>Přímé napojení na banku přes API okamžitě označí uhrazené objednávky.</span></div>
-          <div class="feat"><b>Podklady pro účetní bez práce</b><span>Automatický měsíční export dokladů a DPH pro účetnictví.</span></div>
-          <div class="feat"><b>Kód i data jsou klienta</b><span>Žádný vendor lock-in a žádná závislost na výpadcích cizích SaaS služeb.</span></div>
+        <div class="feat-col"><span>03 · Automatizace fakturace</span>
+          <div class="feat"><b>Vystavování dokladů přes API</b><span>Faktury se generují automaticky v momentě expedice přes stávající fakturační software.</span></div>
+          <div class="feat"><b>Párování plateb v reálném čase</b><span>Přímé napojení na banku přes API okamžitě označí objednávky jako uhrazené.</span></div>
+          <div class="feat"><b>Tolerantní párování i bez VS</b><span>AI algoritmus spáruje platbu podle jména, částky či e-mailu i při překlepu zákazníka.</span></div>
+          <div class="feat"><b>Automatické dobropisy u vratek</b><span>Při schválené vratce se automaticky vystaví dobropis a odešle platba zpět na kartu.</span></div>
+          <div class="feat"><b>Žádné ruční datlování dokladů</b><span>Podklady pro účetní se generují samy bez chyb a zpoždění.</span></div>
         </div>
         <div class="feat-col"><span>04 · Podpora & Call centrum</span>
           <div class="feat"><b>Okamžité vyhodnocení pro volače</b><span>Do 3 vteřin po položení (typicky 2,4 s) má operátor na obrazovce shrnutí a další kroky.</span></div>
@@ -505,7 +505,7 @@ footer a:hover{color:var(--ink)}
           <div class="feat"><b>24/7 AI asistent na webu</b><span>Odbaví rutinní dotazy na stav objednávky, dopravu a výběr velikosti.</span></div>
         </div>
       </div>
-      <div class="also"><span>✓ Automatická katalogová pipeline</span><span>✓ AI tvorba produktových obrázků</span><span>✓ Propojení skladu, dodavatelů i rozvážky</span><span>✓ 0 Kč měsíčně za fakturační SaaS</span><span>✓ AI podpora a okamžité vyhodnocení hovorů</span><span>✓ Data v EU, kód je váš</span></div>
+      <div class="also"><span>✓ Automatická katalogová pipeline</span><span>✓ Čištění produktových fotografií</span><span>✓ Propojení expedice (Balíkobot, DPD, Zásilkovna)</span><span>✓ Automatická fakturace a párování plateb</span><span>✓ AI podpora a okamžité vyhodnocení hovorů</span><span>✓ Data v EU, kód je váš</span></div>
     </div>
   </section>
 
@@ -513,15 +513,15 @@ footer a:hover{color:var(--ink)}
     <div class="wrap">
       <div class="sec-h"><span class="eyebrow">Co už běží · stav k 26. 10. 2026</span><h2>Žádné vzdušné zámky. Běžící provoz e-shopu před sezónou.</h2><p class="sub">Klienta chráníme NDA smlouvou a data nezkreslujeme. Takhle vypadá reálný stav systému nasazeného v říjnu 2026 před příchodem Black Friday.</p></div>
       <div class="facts">
-        <div class="fact"><b>0 Kč</b><span>měsíčně za externí fakturační SaaS licence</span></div>
-        <div class="fact"><b>2 min</b><span>čas zalistování produktu včetně textů a AI fotek</span></div>
-        <div class="fact"><b>1 kanál</b><span>propojující sklad, dodavatele, rozvážku i foto-audit vratek</span></div>
+        <div class="fact"><b>0 min</b><span>ručního klikání faktur a dohledávání plateb denně</span></div>
+        <div class="fact"><b>2 min</b><span>čas zalistování produktu včetně textů a studiové fotky</span></div>
+        <div class="fact"><b>1 kanál</b><span>propojující e-shop, expedici, Balíkobot i evidenci vratek</span></div>
         <div class="fact"><b>100 %</b><span>hovorů na lince automaticky přepsáno a vyhodnoceno AI</span></div>
       </div>
       <div class="procs">
-        <div class="proc"><b>AI katalog & generování obrázků</b><span>z feedu dodavatele tvoří popisky, parametry i lifestyle vizuály</span><em class="tag">BĚŽÍ</em></div>
-        <div class="proc"><b>Propojení skladu, dodavatele a rozvážky</b><span>závozy na rampu, tisk štítků DPD/Zásilkovna a foto-vratky</span><em class="tag">BĚŽÍ</em></div>
-        <div class="proc"><b>Vlastní fakturace na míru</b><span>vystavování faktur a automatické párování plateb s bankou</span><em class="tag">BĚŽÍ</em></div>
+        <div class="proc"><b>AI katalog & studiové čištění fotek</b><span>z feedu dodavatele tvoří popisky, parametry i čisté vizuály</span><em class="tag">BĚŽÍ</em></div>
+        <div class="proc"><b>Expediční automatizace & Balíkobot</b><span>napojení na dopravce DPD/Zásilkovnu, Watchdog doručení a vratky</span><em class="tag">BĚŽÍ</em></div>
+        <div class="proc"><b>Automatizace fakturace & plateb</b><span>vystavování dokladů přes API a párování plateb s bankou</span><em class="tag">BĚŽÍ</em></div>
         <div class="proc"><b>AI podpora & okamžité vyhodnocení hovorů</b><span>webový asistent 24/7 a bleskový AI rozbor pro volače do 3 s</span><em class="tag">BĚŽÍ</em></div>
       </div>
     </div>
@@ -531,11 +531,11 @@ footer a:hover{color:var(--ink)}
     <div class="wrap band">
       <div>
         <span class="eyebrow">Příprava na Black Friday & Vánoce</span>
-        <h2>Chcete před sezónou odbourat manuální rutinu a licence?</h2>
+        <h2>Chcete před sezónou odbourat manuální rutinu a chyby?</h2>
         <p class="sub">Tři klepnutí a kontakt, hned potom si vyberete termín hovoru. Na něm projdeme, kde v provozu ztrácíte nejvíc času.</p>
         <div class="side-card" style="margin-top:28px">
           <b>Jak audit probíhá:</b>
-          <span>1. Projdeme vaše současné toky (produkty, sklad, faktury, podpora).</span>
+          <span>1. Projdeme vaše současné toky (produkty, expedice, faktury, podpora).</span>
           <span>2. Ukážeme architekturu a přesná místa, kde se automatizace vyplatí.</span>
           <span>3. Řekneme na rovinu, co dává smysl nasadit ještě před sezónou a co počká.</span>
           <span>Cena auditu se při zahájení realizace 100% odečítá z ceny projektu.</span>
@@ -545,7 +545,7 @@ footer a:hover{color:var(--ink)}
 <div class="aqx" data-sector="ecommerce_case_study" data-later="Zatím se rozhlížím">
 <form class="aqx-form" novalidate>
 <span class="aqx-time">Zabere asi 30 vteřin</span>
-<fieldset class="aqx-q"><legend>Co chcete vyřešit jako první? <small>(můžete víc)</small></legend><div class="aqx-opts"><label class="aqx-opt"><input type="checkbox" name="need" value="Produkty a fotky do e-shopu"><span>Produkty a fotky do e-shopu</span></label><label class="aqx-opt"><input type="checkbox" name="need" value="Sklad, dodavatelé a rozvážka"><span>Sklad, dodavatelé a rozvážka</span></label><label class="aqx-opt"><input type="checkbox" name="need" value="Fakturace bez měsíčních licencí"><span>Fakturace bez měsíčních licencí</span></label><label class="aqx-opt"><input type="checkbox" name="need" value="Zákaznická podpora a hovory"><span>Zákaznická podpora a hovory</span></label></div></fieldset>
+<fieldset class="aqx-q"><legend>Co chcete vyřešit jako první? <small>(můžete víc)</small></legend><div class="aqx-opts"><label class="aqx-opt"><input type="checkbox" name="need" value="Produkty a fotky do e-shopu"><span>Produkty a fotky do e-shopu</span></label><label class="aqx-opt"><input type="checkbox" name="need" value="Expedice, Balíkobot a sledování"><span>Expedice, Balíkobot a sledování</span></label><label class="aqx-opt"><input type="checkbox" name="need" value="Automatizace fakturace a plateb"><span>Automatizace fakturace a plateb</span></label><label class="aqx-opt"><input type="checkbox" name="need" value="Zákaznická podpora a hovory"><span>Zákaznická podpora a hovory</span></label></div></fieldset>
 <fieldset class="aqx-q"><legend>Kolik máte objednávek měsíčně?</legend><div class="aqx-opts"><label class="aqx-opt"><input type="radio" name="size" value="Do 500"><span>Do 500</span></label><label class="aqx-opt"><input type="radio" name="size" value="500–2 500"><span>500–2 500</span></label><label class="aqx-opt"><input type="radio" name="size" value="Víc než 2 500"><span>Víc než 2 500</span></label></div></fieldset>
 <fieldset class="aqx-q"><legend>Kdy byste chtěli začít?</legend><div class="aqx-opts"><label class="aqx-opt"><input type="radio" name="when" value="Hned"><span>Hned</span></label><label class="aqx-opt"><input type="radio" name="when" value="Do 3 měsíců"><span>Do 3 měsíců</span></label><label class="aqx-opt"><input type="radio" name="when" value="Zatím se rozhlížím"><span>Zatím se rozhlížím</span></label></div></fieldset>
 <div class="aqx-grid">
@@ -568,23 +568,23 @@ footer a:hover{color:var(--ink)}
     <div class="faq">
       <details>
         <summary>Stihne se systém nasadit ještě před Black Friday a vánoční špičkou?</summary>
-        <p>Ano, proto stavíme modulárně. Nemusíte nasazovat vše najednou — nejčastěji před sezónou prioritně spouštíme katalogovou pipeline s AI obrázky a AI podporu pro odlehčení zákaznického servisu, což jsou úzká hrdla, která pálí nejvíce.</p>
+        <p>Ano, proto stavíme modulárně. Nemusíte nasazovat vše najednou — nejčastěji před sezónou prioritně spouštíme katalogovou pipeline se studiovým čištěním fotek a expediční můstek (Balíkobot / dopravci) s AI podporou, což jsou úzká hrdla, která pálí nejvíce.</p>
       </details>
       <details>
         <summary>Musíme mít vlastní fyzický sklad, nebo systém funguje i bez něj?</summary>
-        <p>Vlastní sklad mít <strong>nemusíte</strong>. AerisQ je od základu připraven na všechny 3 modely e-commerce logistiky: <strong>1) 3PL Fulfillment</strong> (externí fulfillment partner) — systém se na jejich WMS napojí přímo přes REST API / Webhooky a veškeré závozy i expedice probíhají bez vašeho fyzického zásahu; <strong>2) Dropshipping a cross-docking</strong> — zboží se expeduje přímo ze skladů dodavatelů na základě synchronizovaného API feedu; <strong>3) Vlastní sklad</strong> — pokud fyzickou halu máte, systém poskytne skladníkům přímé rozhraní pro mobilní PDA čtečky (příjem na rampě, pick-and-pack na balicím stole a foto-audit vratek).</p>
+        <p>Vlastní sklad mít <strong>nemusíte</strong>. AerisQ je od základu připraven na všechny 3 modely e-commerce logistiky: <strong>1) 3PL Fulfillment</strong> (externí fulfillment partner) — systém se na jejich API napojí přímo přes REST/Webhooky a veškeré závozy i expedice probíhají bez vašeho fyzického zásahu; <strong>2) Dropshipping a cross-docking</strong> — zboží se expeduje přímo ze skladů dodavatelů na základě synchronizovaného API feedu; <strong>3) Vlastní sklad či balicí stůl</strong> — systém se napojí na expediční nástroje (Balíkobot, DPD, Zásilkovna, GLS) pro tisk štítků na jedno pípnutí čárového kódu objednávky a online evidenci vratek s fotodokumentací.</p>
       </details>
       <details>
         <summary>Na jaké e-shopové platformy a ERP dokážete systém napojit?</summary>
-        <p>Napojujeme se na běžné e-shopové platformy, české účetní a ERP systémy a bankovní API. Konkrétní napojení u vás ověříme na prvním hovoru.</p>
+        <p>Napojujeme se na běžné e-shopové platformy (Shoptet, WooCommerce, Shopify, custom řešení), expediční můstky (Balíkobot, přímá API dopravců), české účetní a ERP systémy (Fakturoid, iDoklad, Pohoda, Money S3) i bankovní API. Konkrétní napojení u vás ověříme na úvodním hovoru.</p>
       </details>
       <details>
-        <summary>Jak funguje AI tvorba a úprava produktových obrázků?</summary>
-        <p>Pipeline dokáže vzít základní fotku od dodavatele na bílém či neupraveném pozadí, automaticky odstranit nedokonalosti, zasadit produkt do realistické lifestylové scény odpovídající vaší značce a vygenerovat potřebné formáty pro web i sociální sítě.</p>
+        <summary>Jak funguje AI čištění a úprava produktových fotografií?</summary>
+        <p>Pipeline vezme fotku z dodavatelského feedu nebo skladu, automaticky vyčistí rušivé či nekvalitní pozadí na čisté bílé nebo neutrální studiové pozadí, dopočítá realistický měkký stín a připraví webové formáty (WebP/AVIF) pro e-shop i promo šablony s parametry produktu pro sociální sítě.</p>
       </details>
       <details>
-        <summary>Opravdu nepotřebujeme platit žádné měsíční licence za fakturaci?</summary>
-        <p>Přesně tak. Vlastní fakturační modul běží na vaší infrastruktuře. Neplatíte žádné poplatky za počet vystavených faktur ani měsíční SaaS tarify. Kód i databáze jsou od začátku ve vašem vlastnictví.</p>
+        <summary>Nahrazujete stávající fakturační a účetní software (Fakturoid, iDoklad, Pohoda)?</summary>
+        <p>Nenahrazujeme a ani to nedoporučujeme — daňovou a legislativní stránku je nejbezpečnější nechat prověřenému účetnímu softwaru. My nad něj stavíme <strong>100% automatizační vrstvu přes API</strong>: okamžité vystavení faktury při expedici, zaslání zákazníkovi a inteligentní párování plateb s bankou i při chybějícím nebo překlepnutém variabilním symbolu. Žádné ruční klikání faktur ani dohledávání výpisů.</p>
       </details>
       <details>
         <summary>Jak je zajištěno soukromí a bezpečnost u přepisu hovorů na call centru?</summary>
@@ -630,18 +630,18 @@ footer a:hover{color:var(--ink)}
 <script>
 (function(){
   const sets = {
-    'Katalog & AI obrázky': [
+    'Katalog & AI Studio': [
       ['09:15', 'FEED', 'import 48 položek od dodavatele NordSport', 'ok'],
       ['09:16', 'AI COPY', 'vygenerovány prodejní texty a parametry dle zadání', 'w'],
-      ['09:17', 'AI VIZUÁL', 'vyčištěná pozadí fotek + 3 lifestylové scény', 'ok'],
-      ['09:18', 'PUBLIKOVÁNO', '48 produktů odesláno na e-shop (1-click schváleno)', 'ok']
+      ['09:17', 'AI STUDIO', 'vyčištěná pozadí fotek + studiové stíny a promo formáty', 'ok'],
+      ['09:18', 'PUBLIKOVÁNO', '48 produktů odesláno do e-shopu (1-click schváleno)', 'ok']
     ],
-    'Sklad, Dodavatel & Rozvážka': [
-      ['08:15', 'ZÁVOZ', 'dodavatel NordSport na rampě skladu · 120 ks naskladněno', 'ok'],
-      ['08:16', 'SYNC', 'skladová zásoba okamžitě aktivní k prodeji na e-shopu', 'ok'],
-      ['11:30', 'EXPEDICE', 'vygenerován ZPL štítek rozvážky (DPD kurýr / Zásilkovna)', 'w'],
-      ['11:35', 'SVOZ & TRACKING', 'balíky předány kurýrovi · odeslán tracking odkaz a webhooky dopravce', 'ok'],
-      ['14:20', 'VRATKA', 'skladový foto-audit balíku · automatický zápočet u dodavatele', 'ok']
+    'Expedice & Balíkobot': [
+      ['08:15', 'OBJEDNÁVKY', 'převzato 64 nových objednávek z e-shopu', 'ok'],
+      ['08:16', 'BALÍKOBOT', 'vygenerovány štítky DPD, Zásilkovna a GLS bez ručního přepisu', 'ok'],
+      ['11:35', 'SVOZ & TRACKING', 'balíky předány kurýrům · odeslán tracking zákazníkům', 'ok'],
+      ['14:20', 'WATCHDOG', 'zjištěn zásek zásilky ZAS-8942 na depu · odeslána notifikace', 'w'],
+      ['15:10', 'VRATKA HUB', 'přijata vratka s fotodokumentací · automatický dobropis', 'ok']
     ],
     'Call centrum & AI': [
       ['11:05', 'HOVOR', 'délka 01:42 · nahrávka uložena do EU cloudu', 'w'],

@@ -19,7 +19,7 @@ const PAGES = [
     needs: ['Hledání nabídek a výpočet marže', 'Náklady a průběh staveb', 'Nájemníci a platby', 'Financování a banka'],
     sizeQ: 'Kolik projektů vedete najednou?', sizes: ['1–2 projekty', '3–5 projektů', '6 a více'] } },
   { file: 'case-studies/ecommerce.html', self: '/case-studies/ecommerce', cta: '#hovor', form: { sector: 'ecommerce_case_study',
-    needs: ['Produkty a fotky do e-shopu', 'Sklad, dodavatelé a rozvážka', 'Fakturace bez měsíčních licencí', 'Zákaznická podpora a hovory'],
+    needs: ['Produkty a fotky do e-shopu', 'Expedice, Balíkobot a sledování', 'Automatizace fakturace a plateb', 'Zákaznická podpora a hovory'],
     sizeQ: 'Kolik máte objednávek měsíčně?', sizes: ['Do 500', '500–2 500', 'Víc než 2 500'] } },
   { file: 'case-studies/resort.html', self: '/case-studies/resort', cta: '#audit', form: { sector: 'hospitality_case_study',
     needs: ['Pošta a dotazy hostů', 'Stoly, plac a kuchyň', 'Sklad a zásoby', 'Směny a brigádníci na sezonu'],

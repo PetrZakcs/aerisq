@@ -672,9 +672,9 @@ const STATE = {
 const NAV_ITEMS = [
   { key: 'prehled', label: 'Přehled', short: 'Přehled', icon: '<path d="M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z"/>', count: '' },
   { key: 'katalog', label: 'Katalog & AI Studio', short: 'Katalog', icon: '<path d="M4 16l4.586-4.586a2 2 0 0 1 2.828 0L16 16m-2-2l1.586-1.586a2 2 0 0 1 2.828 0L20 14m-6-6h.01M6 20h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2z"/>', count: '1 čeká' },
-  { key: 'sklad', label: 'Sklad, Dodavatel & Rozvážka', short: 'Sklad', icon: '<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16zM3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"/>', count: 'Live linka' },
+  { key: 'sklad', label: 'Expedice & Balíkobot', short: 'Expedice', icon: '<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16zM3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"/>', count: 'Balíkobot' },
   { key: 'hovory', label: 'Call centrum & Voice AI', short: 'Hovory', icon: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>', count: '3 nahrávky' },
-  { key: 'fakturace', label: 'Vlastní fakturace', short: 'Faktury', icon: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M16 13H8M16 17H8M10 9H8"/>', count: '0 Kč SaaS' },
+  { key: 'fakturace', label: 'Automatizace fakturace', short: 'Faktury', icon: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M16 13H8M16 17H8M10 9H8"/>', count: '100% Auto' },
   { key: 'podpora', label: '24/7 AI Asistent', short: 'Chat', icon: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>', count: 'Online' }
 ];
 
@@ -1283,9 +1283,9 @@ function renderView() {
           <span class="diff good">✓ 1,8 min průměr zalistování</span>
         </div>
         <div class="kpi-card">
-          <span class="eyebrow">Sklad & Rozvážka</span>
+          <span class="eyebrow">Expedice & Balíkobot</span>
           <div class="val">100 % propojeno</div>
-          <span class="diff good">3PL API + rampy + DPD/Zásilkovna</span>
+          <span class="diff good">Shoptet ↔ Balíkobot ↔ DPD/Zásilkovna</span>
         </div>
         <div class="kpi-card">
           <span class="eyebrow">Vratky s foto-auditem</span>
@@ -1298,9 +1298,9 @@ function renderView() {
           <span class="diff good">2,4 s odezva AI debriefu</span>
         </div>
         <div class="kpi-card">
-          <span class="eyebrow">Vlastní fakturace</span>
-          <div class="val">0 Kč SaaS</div>
-          <span class="diff good">Bez externího SaaS · 100% v klientské DB</span>
+          <span class="eyebrow">Automatizace fakturace</span>
+          <div class="val">100 % Auto</div>
+          <span class="diff good">Fakturoid / iDoklad API + bankovní párování</span>
         </div>
       </div>
 
@@ -1309,15 +1309,15 @@ function renderView() {
           <h2>Rychlé provozní akce</h2>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
             <button class="btn primary" onclick="setTab('hovory')"><svg class="i" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Spustit Audio Intelligence rozbor</button>
-            <button class="btn" onclick="setTab('sklad')"><svg class="i" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16zM3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"/></svg>Sklad, Dodavatel & Rozvážka</button>
+            <button class="btn" onclick="setTab('sklad')"><svg class="i" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16zM3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"/></svg>Expedice & Balíkobot</button>
             <button class="btn" onclick="setTab('katalog')">Katalog & Schvalování</button>
           </div>
         </div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px">
           <div style="padding:16px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel)">
-            <span class="eyebrow" style="color:var(--good)">Sklad, Dodavatel & Rozvážka</span>
-            <div style="font-weight:700;margin:6px 0;font-size:15px">Obousměrný tok: 3PL i vlastní sklad</div>
-            <p style="font-size:12.5px;color:var(--muted);margin:0;line-height:1.4">Závozy se skenují na rampě (nebo přijímají přes API fulfillmentu) a jsou vteřinu poté live na e-shopu. Zero-touch expedice tiskne štítky DPD a Zásilkovny.</p>
+            <span class="eyebrow" style="color:var(--good)">Expedice & Balíkobot</span>
+            <div style="font-weight:700;margin:6px 0;font-size:15px">Tisk štítků na 1 klik & Watchdog</div>
+            <p style="font-size:12.5px;color:var(--muted);margin:0;line-height:1.4">Zákaznické objednávky se okamžitě odbavují přes Balíkobot (DPD, Zásilkovna, GLS). Systém proaktivně hlídá záseky na depech a řeší vratky s fotodokumentací.</p>
           </div>
           <div style="padding:16px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel)">
             <span class="eyebrow" style="color:var(--good)">Hlasová inteligence</span>
@@ -1327,7 +1327,7 @@ function renderView() {
           <div style="padding:16px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel)">
             <span class="eyebrow" style="color:var(--good)">Katalog & AI Studio</span>
             <div style="font-weight:700;margin:6px 0;font-size:15px">1 produkt čeká na schválení</div>
-            <p style="font-size:12.5px;color:var(--muted);margin:0;line-height:1.4">AI vygenerovala popisky, vyčistila studiovou fotku a vytvořila fotorealistický lifestyle náhled v terénu.</p>
+            <p style="font-size:12.5px;color:var(--muted);margin:0;line-height:1.4">AI vygenerovala popisky, vyčistila studiovou fotku na čisté pozadí s měkkým stínem a připravila formáty pro sítě.</p>
           </div>
         </div>
       </div>
@@ -1506,10 +1506,10 @@ function renderView() {
       </div>
     `;
   } else if (STATE.tab === 'sklad') {
-    tTitle.textContent = 'Sklad, Dodavatel & Kurýrní rozvážka';
-    tSub.textContent = 'Fulfillment Hub: Závozy na rampě ↔ Synchronizace zásob (< 1 s) ↔ Expedice DPD/Zásilkovna ↔ Foto-audit vratek';
+    tTitle.textContent = 'Expedice, Dopravci & Sledování (Balíkobot)';
+    tSub.textContent = 'Expediční můstek: Objednávky z e-shopu ↔ Tisk štítků (Balíkobot / DPD / Zásilkovna / GLS) ↔ Watchdog zpoždění ↔ Vratkový hub';
     v.innerHTML = `
-      <!-- ARCHITECTURE SWITCHER BANNER (ADDRESSES USER POINT 5) -->
+      <!-- ARCHITECTURE SWITCHER BANNER -->
       <div class="panel-card arch-banner">
         <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px">
           <div>
@@ -1517,19 +1517,19 @@ function renderView() {
               <span class="eyebrow" style="color:var(--good)">Architektura logistiky</span>
               <span class="status-pill ok">Musím mít vlastní sklad? ➔ NEMUSÍTE</span>
             </div>
-            <h2 style="margin:4px 0 2px">Připojení skladu & fulfillmentu k systému</h2>
+            <h2 style="margin:4px 0 2px">Připojení expedice a logistiky k systému</h2>
           </div>
           <div class="arch-seg">
-            <button class="${STATE.archMode === '3pl' ? 'on' : ''}" onclick="setArchMode('3pl')">● 3PL Fulfillment API (externí sklad)</button>
-            <button class="${STATE.archMode === 'own' ? 'on' : ''}" onclick="setArchMode('own')">Vlastní sklad (PDA terminály)</button>
+            <button class="${STATE.archMode === '3pl' ? 'on' : ''}" onclick="setArchMode('3pl')">● Balíkobot & Dopravci (vlastní expedice)</button>
+            <button class="${STATE.archMode === 'own' ? 'on' : ''}" onclick="setArchMode('own')">3PL Fulfillment API (externí sklad)</button>
             <button class="${STATE.archMode === 'drop' ? 'on' : ''}" onclick="setArchMode('drop')">Dodavatelský Dropshipping</button>
           </div>
         </div>
         <div style="background:var(--panel);padding:12px 14px;border-radius:var(--r);font-size:12.5px;color:var(--ink);border:1px solid var(--line);line-height:1.4">
           ${STATE.archMode === '3pl' ? `
-            <b>Jak se napojíme, když nemáte vlastní sklad?</b> Využíváte externího fulfillment partnera. AerisQ se na jejich skladový systém (WMS) napojí přímo přes <b>obousměrné REST API</b>. Závozy od vašich dodavatelů jdou rovnou do haly fulfillmentu, ten je naskenuje a do e-shopu naskočí reálné zásoby do vteřiny. Vy fyzický sklad nepotřebujete.
+            <b>Režim vlastní expedice (Balíkobot):</b> Máte vlastní balicí stůl nebo sklad. Systém čte objednávky ze Shoptetu a na pípnutí čárového kódu objednávky okamžitě vygeneruje a vytiskne správný štítek pro DPD, Zásilkovnu či GLS přes Balíkobot. Zákazník ihned dostává sledovací odkaz.
           ` : STATE.archMode === 'own' ? `
-            <b>Režim vlastního skladu:</b> Pokud fyzickou halu a regály máte, naši aplikaci otevřou skladníci přímo na mobilních PDA terminálech nebo firemních telefonech. Skenují čárové kódy při vykládce na rampě, kompletují objednávky na balicím stole a fotí vratky.
+            <b>Režim 3PL fulfillmentu:</b> Využíváte externího fulfillment partnera. Systém se na jejich WMS napojí přímo přes obousměrné REST API. Objednávky se předávají automaticky a stahují se čísla zásilek bez nutnosti jakéhokoliv vašeho fyzického zásahu.
           ` : `
             <b>Režim Dropshippingu:</b> Zboží leží ve skladech dodavatelů. Systém čte skladové XML/API feedy v reálném čase. Při nákupu se objednávka automaticky pošle dodavateli a ten balík odesílá vaším jménem přímo zákazníkovi.
           `}
@@ -1757,7 +1757,7 @@ function renderView() {
                 <th>Dopravce & Trasování</th>
                 <th>Položky</th>
                 <th>Foto stav skladu</th>
-                <th>Dobropis (0 Kč SaaS)</th>
+                <th>Dobropis (Automaticky)</th>
                 <th>Zápočet u dodavatele</th>
               </tr>
             </thead>
@@ -1811,24 +1811,24 @@ function renderView() {
       </div>
     `;
   } else if (STATE.tab === 'fakturace') {
-    tTitle.textContent = 'Vlastní fakturace (0 Kč za externí SaaS)';
-    tSub.textContent = 'Zrušena předplatná externí fakturace — vystavování dokladů a párování plateb přímo v databázi e-shopu';
+    tTitle.textContent = 'Automatizace fakturace & plateb (Zero-touch finance)';
+    tSub.textContent = 'Okamžité vystavení dokladů přes API účetního systému (Fakturoid / iDoklad / Pohoda) při zabalení balíku + 100% automatické párování s bankou';
     v.innerHTML = `
       <div class="cards-row">
         <div class="kpi-card">
-          <span class="eyebrow">Měsíční poplatky za fakturaci</span>
-          <div class="val" style="color:var(--good)">0 Kč</div>
-          <span class="diff good">Modelová úspora ~18 500 Kč/rok na SaaS</span>
+          <span class="eyebrow">Ruční čas na fakturaci</span>
+          <div class="val" style="color:var(--good)">0 minut</div>
+          <span class="diff good">100% automatizováno bez ručního klikání</span>
         </div>
         <div class="kpi-card">
           <span class="eyebrow">Dnes vystaveno dokladů</span>
           <div class="val">1 482 faktur</div>
-          <span class="diff good">Okamžité vystavení přes webhook</span>
+          <span class="diff good">Okamžité vystavení přes API při zabalení</span>
         </div>
         <div class="kpi-card">
           <span class="eyebrow">Párování plateb s bankou</span>
           <div class="val">100 % Auto</div>
-          <span class="diff good">Napojeno na bankovní API</span>
+          <span class="diff good">Tolerantní shoda i při chybějícím VS</span>
         </div>
       </div>
       <div class="panel-card">
@@ -1997,17 +1997,17 @@ function viewProduct(id) {
             <img src="${p.imgStudio}" alt="AI Studio foto" style="width:100%;height:100%;object-fit:cover">
           </div>
           <div style="padding:8px 10px;background:var(--panel);font-size:11px">
-            <b>1. AI Studio (0 Kč fotograf)</b>
-            <div class="muted">Čisté bílé pozadí se stínem</div>
+            <b>1. AI Studio (Čisté pozadí)</b>
+            <div class="muted">Studiová bílá se stínem</div>
           </div>
         </div>
         <div style="border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#000">
           <div style="aspect-ratio:4/3;overflow:hidden">
-            <img src="${p.imgLife}" alt="AI Lifestyle foto" style="width:100%;height:100%;object-fit:cover">
+            <img src="${p.imgLife}" alt="AI Promo / Lifestyle foto" style="width:100%;height:100%;object-fit:cover">
           </div>
           <div style="padding:8px 10px;background:var(--panel);font-size:11px">
-            <b>2. AI Lifestyle (0 Kč model)</b>
-            <div class="good">Realistická scéna v terénu</div>
+            <b>2. Promo šablona pro sítě</b>
+            <div class="good">Optimalizováno pro sociální sítě</div>
           </div>
         </div>
       </div>

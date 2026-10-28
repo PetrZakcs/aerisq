@@ -258,7 +258,6 @@
         faqItems: [
           { q: 'Is this an off-the-shelf product or custom engineering?', a: 'The core system is already in full production at an active development firm. We adapt it to your specific workflows and integrate only what you need. You never buy blind.' },
           { q: 'Do we need an internal IT team?', a: 'No. We handle architecture, API integrations, maintenance, and enhancements. All we need from your side is data access and one operations lead who knows your processes.' },
-          { q: 'What if we already rely on Excel or existing accounting tools?', a: 'We migrate your clean data and integrate directly with software that makes sense to keep. The goal is fewer fragmented tools, not another system to log into.' },
           { q: 'Where is our data stored?', a: 'Within the European Union in encrypted private infrastructure. Both source code and business data belong to you from day one.' },
           { q: 'How much does it cost?', a: 'Investment depends on scope and integration depth. We provide an exact transparent estimate by the end of our initial 30-minute discovery call.' }
         ],
@@ -269,34 +268,34 @@
 
     ecommerce: {
       cs: {
-        metaTitle: 'Případová studie: systém pro e-shop — AerisQ',
-        metaDesc: 'Příprava na sezónu — automatická tvorba produktů i obrázků, linka sklad ↔ dodavatel ↔ rozvážka a konec SaaS poplatků za fakturaci.',
+        metaTitle: 'Případová studie: systém pro e-shop & logistiku — AerisQ',
+        metaDesc: 'Příprava na sezónu — automatická tvorba produktů i studiových fotek, expedice přes Balíkobot, bezobslužná fakturace přes API a AI zákaznická podpora.',
         crumbCurrent: 'Systém pro e-shop & logistiku',
-        heroBadge: 'PŘÍPADOVÁ STUDIE · E-COMMERCE & LOGISTIKA · V PROVOZU OD 10/2026',
-        heroTitle: 'Jak e-shop připravit na vánoční nápor bez brigádníků a drahých licencí.',
-        heroLead: 'V říjnu 2026 jsme u e-shopu nasadili 4 klíčové procesy před hlavní sezónou: automatizovanou pipeline pro produkty i AI tvorbu obrázků, přímou obousměrnou linku na dodavatele, sklad a rozvážku (rychlé naskladnění závozů na rampě, zero-touch tisk štítků DPD/Zásilkovna i foto-audit vratek), vlastní fakturaci (zrušena externí předplatná) a AI call centrum s okamžitým vyhodnocením hovorů.',
+        heroBadge: 'PŘÍPADOVÁ STUDIE · E-COMMERCE & RETAIL · V PROVOZU OD 10/2026',
+        heroTitle: 'Jak e-shop připravit na vánoční nápor bez brigádníků a zbytečných chyb.',
+        heroLead: 'V říjnu 2026 jsme u e-shopu nasadili 4 klíčové procesy před hlavní sezónou: automatizovanou pipeline pro produkty i studiové čištění fotek, automatizaci expedice a proaktivní sledování zásilek (propojení Shoptetu na Balíkobot, DPD a Zásilkovnu bez ručního přepisování adres), automatické vystavování dokladů a párování plateb přes API (konec ručního klikání faktur a dohledávání plateb) a AI zákaznickou podporu s okamžitým vyhodnocením hovorů.',
         heroCtaCall: 'Rezervovat audit →',
         heroCtaDemo: 'Prohlédnout živou ukázku rozhraní →',
         check1: '✓ Klient pod NDA',
         check2: '✓ Nasazeno v říjnu 2026',
-        check3: '✓ Sklad ↔ Dodavatel ↔ Rozvážka',
-        check4: '✓ 0 Kč měsíčně za SaaS',
+        check3: '✓ Shoptet ↔ Balíkobot ↔ Dopravci',
+        check4: '✓ Konec ruční rutiny & chyb',
         termTitle: 'aerisq@eshop-engine · ostrý provoz',
         termFoot: 'Běžící produkční kód · ostrý test přichází s Black Friday',
-        termTabs: ['Katalog & AI obrázky', 'Sklad, Dodavatel & Rozvážka', 'Call centrum & AI'],
+        termTabs: ['Katalog & AI Studio', 'Expedice & Balíkobot', 'Call centrum & AI'],
         termLogs: {
-          'Katalog & AI obrázky': [
+          'Katalog & AI Studio': [
             ['09:15', 'FEED', 'import 48 položek od dodavatele NordSport', 'ok'],
             ['09:16', 'AI COPY', 'vygenerovány prodejní texty a parametry dle zadání', 'w'],
-            ['09:17', 'AI VIZUÁL', 'vyčištěná pozadí fotek + 3 lifestylové scény', 'ok'],
-            ['09:18', 'PUBLIKOVÁNO', '48 produktů odesláno na e-shop (1-click schváleno)', 'ok']
+            ['09:17', 'AI STUDIO', 'vyčištěná pozadí fotek + studiové stíny a promo formáty', 'ok'],
+            ['09:18', 'PUBLIKOVÁNO', '48 produktů odesláno do e-shopu (1-click schváleno)', 'ok']
           ],
-          'Sklad, Dodavatel & Rozvážka': [
-            ['08:15', 'ZÁVOZ', 'dodavatel NordSport na rampě skladu · 120 ks naskladněno', 'ok'],
-            ['08:16', 'SYNC', 'skladová zásoba okamžitě aktivní k prodeji na e-shopu', 'ok'],
-            ['11:30', 'EXPEDICE', 'vygenerován ZPL štítek rozvážky (DPD kurýr / Zásilkovna)', 'w'],
-            ['11:35', 'SVOZ & TRACKING', 'balíky předány kurýrovi · odeslán tracking odkaz a webhooky dopravce', 'ok'],
-            ['14:20', 'VRATKA', 'skladový foto-audit balíku · automatický zápočet u dodavatele', 'ok']
+          'Expedice & Balíkobot': [
+            ['08:15', 'OBJEDNÁVKY', 'převzato 64 nových objednávek z e-shopu', 'ok'],
+            ['08:16', 'BALÍKOBOT', 'vygenerovány štítky DPD, Zásilkovna a GLS bez ručního přepisu', 'ok'],
+            ['11:35', 'SVOZ & TRACKING', 'balíky předány kurýrům · odeslán tracking zákazníkům', 'ok'],
+            ['14:20', 'WATCHDOG', 'zjištěn zásek zásilky ZAS-8942 na depu · odeslána notifikace', 'w'],
+            ['15:10', 'VRATKA HUB', 'přijata vratka s fotodokumentací · automatický dobropis', 'ok']
           ],
           'Call centrum & AI': [
             ['11:05', 'HOVOR', 'délka 01:42 · nahrávka uložena do EU cloudu', 'w'],
@@ -307,101 +306,111 @@
         },
         sec1Eye: 'Klient a výchozí situace',
         sec1Title: 'Rostoucí katalog, blížící se Black Friday a desítky hodin ztracených v manuální rutině.',
-        sec1Sub: 'Český e-shop s tisíci položkami. Před příchodem hlavní sezóny řešil hrozbu kolapsu zákaznické podpory, zdlouhavé přejímky zboží na skladě, chaos v rozvážce a narůstající měsíční poplatky za externí nástroje.',
+        sec1Sub: 'Český e-shop s tisíci položkami. Před příchodem hlavní sezóny řešil hrozbu kolapsu zákaznické podpory, zdlouhavé zalistování zboží z dodavatelských feedů, zpoždění při předávání balíků dopravcům a hodiny ručního klikání faktur a plateb.',
         sec1BeforeT: 'Jak to fungovalo',
         sec1BeforeList: [
-          'zdlouhavé přejímky: závoz od dodavatele ležel na rampě dny, než se ručně napároval papírový dodák',
-          'chaos v rozvážce: ruční vypisování expedičních štítků a zpoždění při předávání kurýrům DPD a Zásilkovně',
-          'spory o poškozené balíky: sklad tvrdil, že dodavatel poslal vadný kus, dodavatel vinil sklad či dopravce',
-          'manuální psaní popisků a zdlouhavé ořezávání fotek ke každému produktu',
-          'rostoucí měsíční poplatky za externí fakturační SaaS',
-          'operátoři na lince zahlcení stejnými dotazy na stav rozvážky a dostupnost'
+          'zdlouhavé zalistování: dodavatelská data se ručně přepisovala do Shoptetu a fotky se hodiny ořezávaly',
+          'chyby v expedici: ruční přepisování adres do systémů dopravců a zpoždění při předávání svozům DPD a Zásilkovně',
+          'nevyzvednuté balíky: nikdo proaktivně nehlídal zásilky zaseknuté na depu dopravce, dokud se nevrátily zpět',
+          'manuální fakturace: operátoři denně hodiny ručně vystavovali faktury a dohledávali nespárované platby na účtu',
+          'spory o stav vratek: chyběla fotodokumentace vráceného zboží, dohady o poškození při přepravě',
+          'přetížená zákaznická linka: operátoři zahlcení stejnými dotazy na stav doručení a výměnu velikostí'
         ],
         sec1GoalT: 'Co klient chtěl',
         sec1GoalList: [
-          'být 100% připraven na Black Friday a Vánoce se stávajícím týmem',
-          'propojit dodavatele (závozy na rampu), sklad (okamžité naskladnění) a rozvážku (DPD/Zásilkovna) bez ručních mezikroků',
-          'jeden auditovatelný kanál pro sklad a dodavatele s foto-evidencí vratek a automatickými zápočty',
-          'pipeline, která z dodavatelských dat vygeneruje texty i produktové vizuály',
-          'zrušit měsíční předplatná a mít fakturaci i administrativu přímo u sebe',
-          'AI podporu na webu a bleskové vyhodnocení hovorů z call centra pro volače i vedení'
+          'být 100% připraven na Black Friday a Vánoce se stávajícím týmem bez dočasných brigádníků',
+          'propojit e-shop na expediční nástroje (Balíkobot, DPD, Zásilkovna) bez ručního přepisování údajů',
+          'proaktivní hlídání záseků v doručení a online portál pro rychlou evidenci vratek',
+          'pipeline, která z dodavatelských feedů automaticky připraví texty, parametry i čisté studiové fotky',
+          'automatické vystavování dokladů a párování plateb přes fakturační API a banku v reálném čase',
+          'AI zákaznickou podporu na webu a bleskové vyhodnocení hovorů z call centra přímo do CRM/Shoptetu'
         ],
         sec1ResultT: 'Co jsme nasadili',
-        sec1ResultDesc: 'Jeden integrovaný systém napojený přímo na e-shop, skladovou rampu, rozvážkové kurýry (DPD/Zásilkovna/GLS) a bankovní API. V ostrém provozu od října 2026. Připraveno pro špičkový nápor v listopadu a prosinci bez nutnosti narychlo nabírat dočasné brigádníky.',
+        sec1ResultDesc: 'Automatizační a AI vrstva napojená přímo na e-shop (Shoptet), Balíkobot / dopravce (DPD, Zásilkovna, GLS), fakturační API a banku. V ostrém provozu od října 2026. Připraveno pro špičkový nápor v listopadu a prosinci bez nutnosti narychlo nabírat dočasné brigádníky a bez rizika manuálních chyb.',
         sec2Eye: 'Jak to řešíme',
-        sec2Title: 'Čtyři moduly, jedna databáze. Od dodavatele po rozvážku k zákazníkovi.',
-        sec2Sub: 'Místo pěti různých platforem a neustálého přeposílání tabulek běží celý e-shopový tok v jedné propojené infrastruktuře.',
-        mod1Eye: '01 · Katalog & AI Vizuály',
-        mod1Title: 'Produkty i grafika z dodavatelských podkladů',
-        mod1Desc: 'Automatizovaná pipeline vezme feed nebo data od dodavatele, podle zadání vygeneruje prodejní texty, SEO parametry a pomocí AI vytvoří nebo vyčistí produktové obrázky i lifestylové scény.',
-        mod1List: ['generování popisků v tone-of-voice klienta', 'AI tvorba obrázků, úprava pozadí a lifestyle scény', 'jednotná 1-click schvalovací fronta', 'přímý export do e-shopu bez ručního vkládání'],
-        mod2Eye: '02 · Propojení skladu, dodavatelů & rozvážky',
-        mod2Title: 'Přímá linka: od závozu na rampu přes rozvážku až po reklamace',
-        mod2Desc: 'Kompletní obousměrné propojení toku zboží — pro vlastní sklad, 3PL fulfillment (externí sklady) i dodavatelský dropshipping. Elektronická avíza závozů (ASN), bleskové naskladnění skenem čárového kódu na rampě nebo přes API fulfillmentu, automatická kontrola dodacích listů, integrace rozvážkových služeb (DPD, Zásilkovna, GLS) se zero-touch tiskem štítků a oboustranný vratkový kanál s fotodokumentací stavu bez dohadů.',
-        mod2List: [
-          'rychlé naskladnění závozů přes skener na rampě nebo přes REST API 3PL fulfillment partnera',
-          'synchronizace stavu skladu na e-shop po vykládce (konec prodeje vyprodaného zboží)',
-          'přímé napojení na rozvážkové služby (DPD, Zásilkovna, GLS) a tisk ZPL štítků na balicí stůl',
-          'stavové tracking API dopravců a automatické notifikace zákazníkům o fázích doručení',
-          'fotodokumentace vratek na skladě s okamžitým zápočtem a reklamací u dodavatele'
+        sec2Title: 'Čtyři moduly, čistý tok. Od importu produktů po spokojeného zákazníka.',
+        sec2Sub: 'Místo desítek hodin ručního klikání a neustálého přeposílání tabulek běží celá provozní rutina v automatizované pipeline.',
+        mod1Eye: '01 · Katalog & AI Studio',
+        mod1Title: 'Produkty i čisté studiové vizuály z dodavatelských podkladů',
+        mod1Desc: 'Automatizovaná pipeline vezme feed nebo data od dodavatele, podle zadání vygeneruje čtivé prodejní texty, SEO strukturovaná data a pomocí AI automaticky vyčistí produktové fotografie na čisté studiové pozadí se stíny a parametry.',
+        mod1List: [
+          'generování popisků a parametrů v jednotném tónu e-shopu',
+          'AI čištění pozadí na studiovou bílou s realistickými stíny',
+          'automatická tvorba promo formátů s parametry pro sociální sítě',
+          'hromadné 1-click schválení a okamžitý export do Shoptetu / e-shopu'
         ],
-        mod3Eye: '03 · Vlastní fakturace & finance',
-        mod3Title: 'Konec placení za externí fakturační SaaS',
-        mod3Desc: 'Zrušili jsme drahá měsíční předplatná za externí fakturační nástroje. Postavili jsme zakázkový fakturační a administrativní modul přímo nad databází e-shopu s přímým napojením na banku.',
-        mod3List: ['automatické vystavování daňových dokladů a dobropisů', 'přímé párování plateb přes bankovní API', 'exporty pro účetní systém jedním klikem', 'žádné měsíční licenční poplatky ani limity na počet faktur'],
-        mod4Eye: '04 · Podpora & Call centrum',
-        mod4Title: 'AI asistent a okamžité vyhodnocení hovoru',
-        mod4Desc: 'AI agent na e-shopu odbavuje 24/7 rutinní dotazy na stav rozvážky a zboží. Na call centru se hovory nahrávají a operátor má do 3 vteřin po položení (typicky 2,4 s v benchmarku) na obrazovce kompletní vyhodnocení: shrnutí, detekované téma, sentiment a automatický zápis do CRM.',
+        mod2Eye: '02 · Expedice, Dopravci & Sledování (Balíkobot)',
+        mod2Title: 'Blesková expedice bez chyb v adresách a hlídání doručení',
+        mod2Desc: 'Kompletní automatizace předávání balíků dopravcům. Propojení objednávek ze Shoptetu přes Balíkobot nebo přímá API dopravců (DPD, Zásilkovna, GLS). Tisk štítků na jedno pípnutí čtečky, watchdog hlídající zpožděné balíky na depech a online vratkový hub s fotodokumentací poškození.',
+        mod2List: [
+          'tisk přepravních štítků DPD, Zásilkovna i GLS na jedno pípnutí bez ručního přepisování',
+          'automatické předání sledovacího čísla do e-shopu a okamžitá SMS/e-mail notifikace zákazníkovi',
+          'Delivery Watchdog: proaktivní detekce balíků zaseknutých na depu před naštváním zákazníka',
+          'online vratkový hub s fotodokumentací rozbalení balíku a okamžitým zápočtem',
+          'podpora pro vlastní balicí stoly, dropshipping i externí 3PL fulfillment přes API'
+        ],
+        mod3Eye: '03 · Automatizace fakturace & plateb (Zero-touch finance)',
+        mod3Title: 'Okamžité vystavení dokladů a 100% automatické párování plateb',
+        mod3Desc: 'Nenahrazujeme váš osvědčený účetní software (Fakturoid, iDoklad, Pohoda), ale propojujeme ho přes API se skladem a bankou. Faktury se vystavují automaticky vteřinu po expedici balíku a bankovní platby se párují v reálném čase i při překlepu ve variabilním symbolu.',
+        mod3List: [
+          'automatické vystavení daňového dokladu ve Fakturoidu / iDokladu při zabalení balíku',
+          'inteligentní párování plateb s bankovním API (i při chybějícím variabilním symbolu dle shody částky a jména)',
+          'automatické vystavování dobropisů při schválení vratky bez nutnosti zásahu účetní',
+          'konec ručního přepisování a dohledávání plateb v bankovním výpisu'
+        ],
+        mod4Eye: '04 · Zákaznická podpora & Voice AI debrief',
+        mod4Title: 'AI asistent na webu a okamžité shrnutí hovorů do CRM',
+        mod4Desc: 'AI asistent na webu řeší 24/7 nejčastější dotazy na trasování balíků, dostupnost a doporučení velikostí. Na zákaznické lince proběhne po každém hovoru do 3 vteřin automatický přepis a strukturovaný debrief přes Whisper, který uloží 3 klíčové body přímo do poznámky v CRM / Shoptetu.',
         mod4List: [
-          'okamžité vyhodnocení hovoru pro volače do 3 vteřin (benchmark ~2,4 s)',
-          'automatický zápis do CRM bez ručního datlování po hovoru',
-          'detekce sentimentu, témat a koučovací doporučení pro tým',
-          '24/7 webová zákaznická podpora s napojením na dopravce a sklad'
+          '24/7 webový asistent s živým napojením na stav objednávek a dopravce',
+          'automatický přepis hovorů a strukturované 3-bodové shrnutí do 3 vteřin',
+          'zápis do poznámky v Shoptetu / CRM bez nutnosti ručního datlování operátora',
+          'detekce nespokojenosti a eskalace problematických zásilek vedoucímu podpory'
         ],
         sec3Eye: 'Cesta zboží a dokladů',
-        sec3Title: 'Od závozu z výroby přes sklad po expedici a rozvážku k zákazníkovi.',
-        sec3Sub: 'Žádné prodlevy mezi rampou a webem, žádné ruční vypisování štítků a žádné ztracené balíky.',
+        sec3Title: 'Od naskladnění z feedu přes Balíkobot po bezstarostné doručení zákazníkovi.',
+        sec3Sub: 'Žádné prodlevy při zalistování, žádné ruční vypisování štítků a žádné ztracené zásilky.',
         flowSteps: [
-          { t: '01 · Dodavatel & Rampa', b: 'Příjem závozu & ASN', p: 'Skener na rampě spáruje dodací list, zásoby jsou vteřinu po vykládce live na webu.' },
-          { t: '02 · AI Katalog & Studio', b: 'Texty i vizuály', p: 'AI napíše copy, vyčistí studiové pozadí i fotorealistické lifestyle scény.' },
-          { t: '03 · Sklad & Balírna', b: 'Zero-touch expedice', p: 'Automatický pick-list na balicí stůl a tisk štítku rozvážky DPD / Zásilkovna.' },
-          { t: '04 · Rozvážka & Vratky', b: 'Expedice & Trasování přes API dopravce', p: 'Předání svozu kurýrovi, automatický přenos tracking čísla zákazníkovi; případná vratka má foto-audit a zápočet.' }
+          { t: '01 · Import & AI Copy', b: 'Zalistování z feedu', p: 'Z dodavatelských dat vzniknou během minuty prodejní texty, strukturované parametry i SEO data.' },
+          { t: '02 · AI Studio Vizuál', b: 'Čisté fotky & stíny', p: 'Automatické vyčištění pozadí na studiovou bílou, měkký stín a promo šablony pro sítě.' },
+          { t: '03 · Expedice & Balíkobot', b: 'Štítky na 1 klik', p: 'Pípnutí čárového kódu objednávky okamžitě vytiskne správný štítek DPD / Zásilkovny.' },
+          { t: '04 · Faktura & Hlídání', b: 'Watchdog & Auto-účetnictví', p: 'Okamžitá faktura přes API, párování plateb a watchdog proaktivně hlídající záseky na depech.' }
         ],
         sec4Eye: 'Co už běží · stav k 26. 10. 2026',
         sec4Title: 'Žádné vzdušné zámky. Běžící provoz e-shopu před sezónou.',
         sec4Sub: 'Klienta chráníme NDA smlouvou a data nezkreslujeme. Takhle vypadá reálný stav systému nasazeného v říjnu 2026 před příchodem Black Friday.',
         facts: [
-          { b: '0 Kč', s: 'měsíčně za externí fakturační SaaS licence' },
-          { b: '2 min', s: 'čas zalistování produktu včetně textů a AI fotek' },
-          { b: '1 kanál', s: 'propojující sklad, dodavatele, rozvážku i foto-audit vratek' },
-          { b: '100 %', s: 'hovorů na lince automaticky přepsáno a vyhodnoceno AI' }
+          { b: '0 min', s: 'ručního klikání při vystavování faktur a párování plateb' },
+          { b: '2 min', s: 'čas zalistování produktu včetně textů a studiových fotek' },
+          { b: '100 %', s: 'zásilek proaktivně monitorováno watchdogem pro záchranu před vrácením' },
+          { b: '3 s', s: 'doba zápisu AI shrnutí hovoru přímo do CRM / Shoptetu' }
         ],
         procs: [
-          { b: 'AI katalog & generování obrázků', s: 'z feedu dodavatele tvoří popisky, parametry i lifestyle vizuály', tag: 'BĚŽÍ' },
-          { b: 'Propojení skladu, dodavatele a rozvážky', s: 'závozy na rampu, tisk štítků DPD/Zásilkovna a foto-vratky', tag: 'BĚŽÍ' },
-          { b: 'Vlastní fakturace na míru', s: 'vystavování faktur a automatické párování plateb s bankou', tag: 'BĚŽÍ' },
-          { b: 'AI podpora & okamžité vyhodnocení hovorů', s: 'webový asistent 24/7 a bleskový AI rozbor pro volače do 3 s', tag: 'BĚŽÍ' }
+          { b: 'AI katalog & studiové čištění fotek', s: 'z feedu dodavatele tvoří prodejní texty, parametry i studiové fotky', tag: 'BĚŽÍ' },
+          { b: 'Expedice & Balíkobot integrace', s: 'tisk štítků DPD/Zásilkovna, sledování zásilek a vratkový hub', tag: 'BĚŽÍ' },
+          { b: 'Automatizace fakturace a banky', s: 'okamžité doklady přes API a automatické tolerantní párování plateb', tag: 'BĚŽÍ' },
+          { b: 'AI podpora & debrief hovorů', s: 'webový asistent 24/7 a bleskový rozbor hovorů do Shoptetu do 3 s', tag: 'BĚŽÍ' }
         ],
         formSecEye: 'Příprava na Black Friday & Vánoce',
-        formSecTitle: 'Chcete před sezónou odbourat manuální rutinu a licence?',
+        formSecTitle: 'Chcete před sezónou odbourat manuální rutinu a chyby v expedici?',
         formSecSub: 'Tři klepnutí a kontakt, hned potom si vyberete termín hovoru. Na něm projdeme, kde v provozu ztrácíte nejvíc času.',
         sideCardTitle: 'Jak audit probíhá:',
         sideCardSteps: [
-          '1. Projdeme vaše současné toky (produkty, sklad, faktury, podpora).',
+          '1. Projdeme vaše současné toky (produkty, expedice, faktury, podpora).',
           '2. Ukážeme architekturu a přesná místa, kde se automatizace vyplatí.',
           '3. Řekneme na rovinu, co dává smysl nasadit ještě před sezónou a co počká.',
           'Cena auditu se při zahájení realizace 100% odečítá z ceny projektu.'
         ],
         formNeedQ: 'Co chcete vyřešit jako první? (můžete víc)',
-        formNeeds: ['Produkty a fotky do e-shopu', 'Sklad, dodavatelé a rozvážka', 'Fakturace bez měsíčních licencí', 'Zákaznická podpora a hovory'],
+        formNeeds: ['Produkty a fotky do e-shopu', 'Expedice, Balíkobot a sledování', 'Automatizace fakturace a plateb', 'Zákaznická podpora a hovory'],
         formSizeQ: 'Kolik máte objednávek měsíčně?',
         formSizes: ['Do 500', '500–2 500', 'Víc než 2 500'],
         faqItems: [
-          { q: 'Stihne se systém nasadit ještě před Black Friday a vánoční špičkou?', a: 'Ano, proto stavíme modulárně. Nemusíte nasazovat vše najednou — nejčastěji před sezónou prioritně spouštíme katalogovou pipeline s AI obrázky a AI podporu pro odlehčení zákaznického servisu, což jsou úzká hrdla, která pálí nejvíce.' },
-          { q: 'Musíme mít vlastní fyzický sklad, nebo systém funguje i bez něj?', a: 'Vlastní sklad mít nemusíte. AerisQ je od základu připraven na všechny 3 modely e-commerce logistiky: 3PL Fulfillment (externí partner), dropshipping ze skladů dodavatelů i vlastní sklad s PDA čtečkami na rampě.' },
-          { q: 'Na jaké e-shopové platformy a ERP dokážete systém napojit?', a: 'Napojujeme se na běžné e-shopové platformy (Shoptet, Shopify, WooCommerce), české účetní a ERP systémy (Pohoda, Helios, ABRA) i bankovní API.' },
-          { q: 'Jak funguje AI tvorba a úprava produktových obrázků?', a: 'Pipeline vezme základní fotku od dodavatele na bílém pozadí, odstraní nedokonalosti, zasadí produkt do fotorealistické lifestyle scény dle vaší značky a vygeneruje formáty pro web i sociální sítě.' },
-          { q: 'Opravdu nepotřebujeme platit žádné měsíční licence za fakturaci?', a: 'Přesně tak. Vlastní fakturační modul běží na vaší infrastruktuře. Neplatíte žádné poplatky za počet vystavených faktur ani měsíční SaaS tarify. Kód i databáze jsou od začátku ve vašem vlastnictví.' },
+          { q: 'Stihne se systém nasadit ještě před Black Friday a vánoční špičkou?', a: 'Ano, proto stavíme modulárně. Nemusíte nasazovat vše najednou — nejčastěji před sezónou prioritně spouštíme katalogovou pipeline se studiovým čištěním fotek a expediční můstek (Balíkobot / dopravci) s AI podporou, což jsou úzká hrdla, která pálí nejvíce.' },
+          { q: 'Musíme mít vlastní fyzický sklad, nebo systém funguje i bez něj?', a: 'Vlastní sklad mít nemusíte. AerisQ je od základu připraven na všechny 3 modely e-commerce logistiky: 3PL Fulfillment (externí partner přes REST API), dropshipping ze skladů dodavatelů i vlastní sklad či balicí stůl s Balíkobotem.' },
+          { q: 'Na jaké e-shopové platformy a ERP dokážete systém napojit?', a: 'Napojujeme se na běžné e-shopové platformy (Shoptet, WooCommerce, Shopify, custom řešení), expediční nástroje (Balíkobot, DPD, Zásilkovna, GLS), české účetní systémy (Fakturoid, iDoklad, Pohoda, Money S3) i bankovní API.' },
+          { q: 'Jak funguje AI čištění a úprava produktových fotografií?', a: 'Pipeline vezme fotku z dodavatelského feedu nebo skladu, automaticky vyčistí rušivé či nekvalitní pozadí na čisté bílé nebo neutrální studiové pozadí, dopočítá realistický měkký stín a připraví webové formáty (WebP/AVIF) pro e-shop i promo šablony pro sítě.' },
+          { q: 'Nahrazujete stávající fakturační a účetní software (Fakturoid, iDoklad, Pohoda)?', a: 'Nenahrazujeme a ani to nedoporučujeme — daňovou a legislativní stránku je nejbezpečnější nechat prověřenému účetnímu softwaru. My nad něj stavíme 100% automatizační vrstvu přes API: okamžité vystavení faktury při expedici a inteligentní párování plateb s bankou bez ručního klikání.' },
           { q: 'Jak je zajištěno soukromí a bezpečnost u přepisu hovorů na call centru?', a: 'Všechny hovory jsou zpracovávány v zabezpečeném evropském cloudu v souladu s GDPR. Přepis řeší privátní modely bez sdílení dat třetím stranám a nahrávky jsou archivovány dle vámi nastavených retenčních pravidel.' }
         ],
         finalEye: 'Začněte včas',
@@ -410,34 +419,34 @@
         finalCta: 'Rezervovat úvodní hovor →'
       },
       en: {
-        metaTitle: 'Case Study: Operating System for E-Commerce & Logistics — AerisQ',
-        metaDesc: 'Peak season preparation — automated product onboarding, AI lifestyle imagery, warehouse ramp sync, courier dispatch, and zero SaaS billing fees.',
+        metaTitle: 'Case Study: Automation System for E-Commerce & Logistics — AerisQ',
+        metaDesc: 'Peak season preparation — AI catalog onboarding and studio photo cleanup, Balíkobot courier dispatch, zero-touch invoicing via API, and AI support.',
         crumbCurrent: 'E-Commerce & Logistics System',
-        heroBadge: 'CASE STUDY · E-COMMERCE & LOGISTICS · IN PRODUCTION SINCE 10/2026',
-        heroTitle: 'How to prepare an e-commerce brand for peak season without temp hires or software fees.',
-        heroLead: 'In October 2026, we deployed four mission-critical operational pipelines for an e-commerce merchant ahead of peak volume: automated product onboarding with AI lifestyle photography, a direct two-way link to suppliers, the warehouse ramp, and courier dispatch (rapid dock intake, zero-touch DPD/Packeta label printing, and photo-audit of returns), zero-fee custom invoicing (eliminating recurring SaaS subscriptions), and an AI call center with instant post-call debriefs.',
+        heroBadge: 'CASE STUDY · E-COMMERCE & RETAIL · IN PRODUCTION SINCE 10/2026',
+        heroTitle: 'How to prepare an e-commerce store for peak holiday rush without temp hires or errors.',
+        heroLead: 'In October 2026, we deployed four mission-critical operational automations for an e-commerce merchant ahead of peak volume: automated product onboarding with AI studio photo cleanup, automated courier dispatch and proactive tracking (connecting Shoptet to Balíkobot, DPD, and Packeta without manual address typing), zero-touch invoicing and payment reconciliation via APIs (eliminating manual clicking), and 24/7 AI customer support with 3-second call debriefs.',
         heroCtaCall: 'Book Discovery Audit →',
         heroCtaDemo: 'Explore Live Solution Preview →',
         check1: '✓ Client under strict NDA',
         check2: '✓ Deployed in October 2026',
-        check3: '✓ Warehouse ↔ Supplier ↔ Dispatch',
-        check4: '✓ €0/month in billing SaaS fees',
+        check3: '✓ Shoptet ↔ Balíkobot ↔ Couriers',
+        check4: '✓ Zero manual routine & errors',
         termTitle: 'aerisq@eshop-engine · production engine',
         termFoot: 'Running production code · peak load verified during Black Friday',
-        termTabs: ['Catalog & AI Visuals', 'Warehouse, Supplier & Dispatch', 'Call Center & AI'],
+        termTabs: ['Catalog & AI Studio', 'Dispatch & Balíkobot', 'Call Center & AI'],
         termLogs: {
-          'Catalog & AI Visuals': [
+          'Catalog & AI Studio': [
             ['09:15', 'FEED', 'supplier feed ingested · 48 new items from NordSport', 'ok'],
             ['09:16', 'AI COPY', 'sales copy, SEO attributes & technical specifications generated', 'w'],
-            ['09:17', 'AI VISUAL', 'studio backdrops cleaned · 3 lifestyle contextual scenes rendered', 'ok'],
+            ['09:17', 'AI STUDIO', 'studio backdrops cleaned · realistic drop shadows rendered', 'ok'],
             ['09:18', 'PUBLISHED', '48 SKUs pushed live to store (1-click batch approval)', 'ok']
           ],
-          'Warehouse, Supplier & Dispatch': [
-            ['08:15', 'RAMP', 'supplier delivery at loading dock · 120 units received & verified', 'ok'],
-            ['08:16', 'SYNC', 'stock levels synchronized live across storefront', 'ok'],
-            ['11:30', 'DISPATCH', 'ZPL shipping labels generated (DPD courier / Packeta locker)', 'w'],
-            ['11:35', 'CARRIER', 'packages transferred to driver · tracking webhooks dispatched', 'ok'],
-            ['14:20', 'RETURN', 'package photo-audit at returns desk · supplier debit memo issued', 'ok']
+          'Dispatch & Balíkobot': [
+            ['08:15', 'ORDERS', '64 new orders ingested from storefront', 'ok'],
+            ['08:16', 'BALÍKOBOT', 'DPD, Packeta & GLS shipping labels generated with zero typing', 'ok'],
+            ['11:35', 'DISPATCH', 'packages transferred to courier · tracking links sent to customers', 'ok'],
+            ['14:20', 'WATCHDOG', 'carrier delay detected on parcel ZAS-8942 · proactive alert fired', 'w'],
+            ['15:10', 'RETURNS HUB', 'returned parcel photo-inspected · automated credit memo issued', 'ok']
           ],
           'Call Center & AI': [
             ['11:05', 'CALL', 'inbound call 01:42 duration · recorded & encrypted in EU cloud', 'w'],
@@ -448,101 +457,111 @@
         },
         sec1Eye: 'Client & Baseline Challenge',
         sec1Title: 'Expanding catalog, approaching Black Friday, and dozens of hours lost to manual routine.',
-        sec1Sub: 'A fast-growing multi-category e-commerce merchant with thousands of SKUs. Heading into peak Q4 season, they faced operational overload in customer support, receiving bottlenecks at the loading dock, courier dispatch delays, and compounding monthly SaaS fees.',
+        sec1Sub: 'A fast-growing multi-category e-commerce merchant with thousands of SKUs. Heading into peak Q4 season, they faced operational overload in customer support, manual product onboarding, courier handoff delays, and endless hours spent clicking invoices and matching bank payments.',
         sec1BeforeT: 'Previous Workflow',
         sec1BeforeList: [
-          'prolonged receiving: supplier pallets sat on the dock for days before paper delivery notes were reconciled',
-          'shipping friction: manual parcel label printing and handoff delays to DPD and parcel lockers',
-          'supplier disputes: warehouse claimed received goods were damaged, suppliers blamed carriers',
-          'manual copy creation and tedious image retouching for every incoming product SKU',
-          'mounting monthly recurring subscription fees for third-party billing and invoicing software',
-          'support phone lines flooded with repetitive order tracking and stock availability questions'
+          'prolonged catalog listing: supplier spreadsheets were typed into Shoptet manually and photos retouched for hours',
+          'shipping errors: manual copying of delivery addresses into courier portals and delays during daily carrier pickups',
+          'unclaimed packages: nobody proactively tracked stuck parcels on transit depots until they bounced back',
+          'manual invoicing: operators spent hours daily generating invoices and searching for unmatched bank transfers',
+          'disputes over returns: lack of unboxing photo evidence caused friction over in-transit damage claims',
+          'overloaded support lines: phone agents overwhelmed with identical parcel tracking and sizing questions'
         ],
         sec1GoalT: 'Client Objectives',
         sec1GoalList: [
-          'scale through Black Friday and Christmas peak volume with the existing core team',
-          'connect suppliers (dock deliveries), warehouse (instant intake), and dispatch (DPD/couriers) with zero manual handoffs',
-          'establish a single auditable channel for suppliers with photo-documented returns and automated chargebacks',
-          'automated pipeline that generates high-converting copy and studio lifestyle visuals from supplier feeds',
-          'eliminate monthly recurring SaaS billing fees with an owned in-house invoicing engine',
-          'deploy 24/7 web AI support and instant 3-second call center audio debriefs for agents and leadership'
+          'scale through Black Friday and Christmas peak volume with the existing core team without temp staff',
+          'connect store directly to shipping hubs (Balíkobot, DPD, Packeta) without manual data re-entry',
+          'proactively monitor transit delays and establish a streamlined return hub with photo audit',
+          'automated pipeline that drafts copy, specs, and clean white studio product photos from feeds',
+          'zero-touch invoice generation and bank payment matching via APIs in real time',
+          'deploy 24/7 web AI support and instant 3-second call center audio debriefs directly into CRM'
         ],
         sec1ResultT: 'What We Deployed',
-        sec1ResultDesc: 'A single unified operating architecture connected directly to the e-commerce storefront, warehouse loading dock, courier networks (DPD/Packeta/GLS), and bank APIs. Live in full production since October 2026. Fully prepared for peak Q4 volume without emergency seasonal temp hiring.',
+        sec1ResultDesc: 'An automation and AI layer connected directly to the storefront (Shoptet), courier networks via Balíkobot (DPD, Packeta, GLS), billing APIs, and bank statements. Live in full production since October 2026. Fully prepared for peak Q4 volume without emergency seasonal hiring and without manual error risks.',
         sec2Eye: 'Our Approach',
-        sec2Title: 'Four modules, one database. From supplier dock to customer doorstep.',
-        sec2Sub: 'Instead of five disconnected platforms and endless spreadsheet handoffs, the entire retail operational flow runs on unified infrastructure.',
-        mod1Eye: '01 · Catalog & AI Visuals',
-        mod1Title: 'Publish-ready products and photography from supplier feeds',
-        mod1Desc: 'Automated pipeline ingests supplier feeds, drafts brand-aligned copywriting and technical specifications, and generates or retouches studio-grade product photos and lifestyle scenes.',
-        mod1List: ['copywriting generated in your brand tone-of-voice', 'AI product photography, background cleanup & lifestyle scenes', 'unified 1-click batch approval interface', 'direct publishing to storefront without manual data entry'],
-        mod2Eye: '02 · Warehouse, Supplier & Dispatch Bridge',
-        mod2Title: 'Direct pipeline: from dock receiving to courier dispatch and returns',
-        mod2Desc: 'Complete two-way fulfillment flow — supporting in-house warehouses, 3PL fulfillment partners, and supplier dropshipping. Advanced shipping notices (ASN), mobile barcode receiving at the ramp, automated invoice reconciliation, courier label printing (DPD, Packeta, GLS), and photo-audited returns.',
-        mod2List: [
-          'rapid receiving via barcode terminal at the dock or via 3PL fulfillment REST API',
-          'instant storefront stock synchronization upon unloading (no selling out-of-stock items)',
-          'direct courier integration with automated ZPL shipping label printing on the pack bench',
-          'real-time carrier tracking webhooks and proactive delivery updates to customers',
-          'mobile photo documentation for damaged returns with instant supplier debit memo generation'
+        sec2Title: 'Four modules, seamless flow. From supplier feed to customer doorstep.',
+        sec2Sub: 'Instead of dozens of hours spent clicking and forwarding spreadsheets, the entire operational flow runs inside an automated pipeline.',
+        mod1Eye: '01 · Catalog & AI Studio',
+        mod1Title: 'Publish-ready products and studio photography from supplier feeds',
+        mod1Desc: 'Automated pipeline ingests supplier feeds, drafts brand-aligned copywriting and structured SEO attributes, and automatically cleans product photos to studio white backgrounds with soft shadows.',
+        mod1List: [
+          'copywriting and structured specs generated in brand tone-of-voice',
+          'AI studio photo cleanup on pure white backgrounds with realistic shadows',
+          'automated generation of social promo formats with key specifications',
+          'unified 1-click batch approval interface with instant Shoptet export'
         ],
-        mod3Eye: '03 · Custom Invoicing & Finance',
-        mod3Title: 'Eliminate monthly recurring SaaS billing fees',
-        mod3Desc: 'We replaced expensive third-party invoicing subscriptions with a custom billing and administrative module running directly on the merchant database with native bank API reconciliation.',
-        mod3List: ['automated generation of tax invoices and credit memos', 'real-time payment reconciliation via direct bank APIs', 'one-click accounting export packages for financial audits', 'zero monthly license fees or per-invoice volume penalties'],
+        mod2Eye: '02 · Shipping, Couriers & Tracking Bridge (Balíkobot)',
+        mod2Title: 'Rapid error-free dispatch and proactive delivery watchdog',
+        mod2Desc: 'Complete courier dispatch automation. Direct integration of storefront orders via Balíkobot or carrier APIs (DPD, Packeta, GLS). Single-scan label printing, delivery watchdog alerting on stuck packages at courier depots, and an online return portal with photo audit.',
+        mod2List: [
+          'instant label printing for DPD, Packeta, and GLS on single barcode scan',
+          'automatic tracking number handoff to storefront and instant customer SMS/email notifications',
+          'Delivery Watchdog: proactive alerts on packages stuck at transit depots before customer complaints',
+          'online return hub with unboxing photo audit and automated credit notes',
+          'supports in-house packing benches, dropshipping, and 3PL fulfillment via API'
+        ],
+        mod3Eye: '03 · Invoice & Payment Automation (Zero-touch finance)',
+        mod3Title: 'Instant document generation and 100% automated payment matching',
+        mod3Desc: 'We do not replace your trusted accounting software (Fakturoid, iDoklad, Pohoda); we connect it via API to fulfillment and banking. Invoices are issued the moment a package is packed, and payments match automatically even with typoed variable symbols.',
+        mod3List: [
+          'automated tax invoice creation via billing API upon package completion',
+          'tolerant payment reconciliation via bank APIs (matching by amount and customer name if reference code is missing)',
+          'automated credit memo generation upon verified returns without bookkeeping overhead',
+          'zero manual invoice clicking or manual reconciliation of bank statements'
+        ],
         mod4Eye: '04 · Support & Call Center AI',
-        mod4Title: 'AI customer assistant and instant call debriefing',
-        mod4Desc: 'An on-site AI concierge resolves routine parcel tracking and sizing inquiries 24/7. In the call center, audio calls are transcribed and summarized within 3 seconds of hanging up (2.4s benchmark), automatically posting sentiment and tickets to CRM.',
+        mod4Title: 'AI web assistant and instant post-call debrief into CRM',
+        mod4Desc: 'An on-site AI concierge answers routine parcel tracking, stock, and sizing inquiries 24/7. In the call center, phone calls are transcribed and summarized within 3 seconds of hanging up via Whisper, saving 3 bullet points directly into Shoptet/CRM notes.',
         mod4List: [
-          'instant caller debrief delivered within 3 seconds (benchmark ~2.4s)',
-          'automated CRM ticket filing without post-call manual notes',
-          'sentiment analysis, trend clustering, and automated team coaching alerts',
-          '24/7 web customer support connected live to courier tracking and inventory'
+          '24/7 web customer concierge with live integration into order status and carrier tracking',
+          'automatic call transcription and 3-bullet structured summary generated in 3 seconds',
+          'automatic ticket note saved in Shoptet/CRM without manual agent note-taking',
+          'sentiment analysis and automated escalation of problematic shipments to support leads'
         ],
         sec3Eye: 'Merchandise & Document Lifecycle',
-        sec3Title: 'From factory dispatch to warehouse fulfillment and customer delivery.',
-        sec3Sub: 'Zero lag between receiving dock and storefront, zero handwritten shipping labels, zero lost packages.',
+        sec3Title: 'From catalog feed to Balíkobot dispatch and seamless customer delivery.',
+        sec3Sub: 'Zero listing delays, zero handwritten shipping labels, zero lost or forgotten packages.',
         flowSteps: [
-          { t: '01 · Supplier & Ramp', b: 'Receiving & ASN Matching', p: 'Dock barcode scanner reconciles delivery notes; items go live on the storefront seconds after unloading.' },
-          { t: '02 · AI Catalog & Studio', b: 'Copy & Visual Rendering', p: 'AI drafts sales copy and renders studio-grade white-background and lifestyle contextual images.' },
-          { t: '03 · Warehouse & Pack', b: 'Zero-Touch Dispatch', p: 'Automated pick-and-pack routing with instant ZPL shipping label generation for DPD & Packeta.' },
-          { t: '04 · Delivery & Returns', b: 'Carrier Tracking & Audit', p: 'Parcels transferred to drivers with live tracking links; damaged returns backed by photo audit and supplier credit.' }
+          { t: '01 · Import & AI Copy', b: 'Catalog Onboarding', p: 'Supplier feeds turn into SEO copy, specifications, and structured catalog data within minutes.' },
+          { t: '02 · AI Studio Visuals', b: 'Clean Photos & Shadows', p: 'Automated background cleanup to studio white, realistic drop shadows, and promo cards.' },
+          { t: '03 · Dispatch & Balíkobot', b: '1-Click Label Printing', p: 'Scanning an order barcode prints the carrier label (DPD / Packeta) immediately on the bench.' },
+          { t: '04 · Invoicing & Delivery', b: 'Watchdog & Auto-Finance', p: 'Instant invoice via API, automated payment reconciliation, and transit watchdog tracking depot delays.' }
         ],
         sec4Eye: 'Operational Status · As of October 2026',
         sec4Title: 'No theoretical prototypes. Running e-commerce operations ahead of peak volume.',
         sec4Sub: 'We protect our clients under strict NDA and present only verified production metrics. This is the live status of the system deployed in October 2026 ahead of Black Friday.',
         facts: [
-          { b: '€0', s: 'in recurring monthly fees for third-party billing SaaS licenses' },
-          { b: '2 min', s: 'average time to publish a new SKU including copy & AI photography' },
-          { b: '1 hub', s: 'unifying warehouse ramp, suppliers, couriers, and return audits' },
-          { b: '100%', s: 'of customer phone calls transcribed and analyzed by AI' }
+          { b: '0 min', s: 'manual clicking spent on issuing invoices and matching payments' },
+          { b: '2 min', s: 'average time to publish a new SKU including copy & studio photos' },
+          { b: '100%', s: 'of shipments proactively monitored by delivery watchdog to prevent returns' },
+          { b: '3 s', s: 'time to generate and file AI call summaries directly into CRM / Shoptet' }
         ],
         procs: [
-          { b: 'AI Catalog & Image Generation', s: 'generates sales copy, specs, and lifestyle scenes from supplier feeds', tag: 'ACTIVE' },
-          { b: 'Warehouse, Supplier & Dispatch Bridge', s: 'ramp receiving, DPD/Packeta label printing, and returns audit', tag: 'ACTIVE' },
-          { b: 'Custom In-House Invoicing', s: 'instant invoice generation & automated real-time bank reconciliation', tag: 'ACTIVE' },
-          { b: 'AI Support & Instant Call Debrief', s: '24/7 web concierge & instant 3-second audio debriefs for agents', tag: 'ACTIVE' }
+          { b: 'AI Catalog & Studio Photography', s: 'drafts copy, specs, and clean studio photos from supplier feeds', tag: 'ACTIVE' },
+          { b: 'Dispatch & Balíkobot Bridge', s: 'DPD/Packeta label printing, proactive tracking, and return hub', tag: 'ACTIVE' },
+          { b: 'Invoice & Bank Automation', s: 'instant documents via API and automated tolerant payment matching', tag: 'ACTIVE' },
+          { b: 'AI Support & Call Debrief', s: '24/7 web concierge & instant 3-second audio debriefs into CRM', tag: 'ACTIVE' }
         ],
         formSecEye: 'Black Friday & Peak Q4 Strategy',
-        formSecTitle: 'Ready to eliminate manual bottlenecks and SaaS fees before the holiday rush?',
+        formSecTitle: 'Ready to eliminate manual bottlenecks and shipping errors before holiday rush?',
         formSecSub: 'Answer three quick questions, leave your contact, and select a time slot. We review exactly where your fulfillment flow leaks margin today.',
         sideCardTitle: 'How the discovery audit works:',
         sideCardSteps: [
-          '1. We analyze your existing workflows (product onboarding, warehouse, billing, support).',
+          '1. We analyze your existing workflows (product onboarding, dispatch, billing, support).',
           '2. We map the exact high-impact automation points with guaranteed ROI.',
           '3. We deliver an honest timeline of what can be deployed before peak season vs next quarter.',
           'The full audit investment is 100% credited toward implementation upon kickoff.'
         ],
         formNeedQ: 'What is your primary operational bottleneck? (select all that apply)',
-        formNeeds: ['Product onboarding & studio photography', 'Warehouse, supplier receiving & dispatch', 'Invoicing without recurring SaaS fees', 'Customer support overload & call triage'],
+        formNeeds: ['Product onboarding & studio photography', 'Dispatch, Balíkobot & parcel tracking', 'Invoice & payment automation via API', 'Customer support overload & call triage'],
         formSizeQ: 'What is your monthly order volume?',
         formSizes: ['Up to 500 orders', '500–2,500 orders', 'Over 2,500 orders'],
         faqItems: [
-          { q: 'Can this architecture be deployed in time for Black Friday and Christmas peak?', a: 'Yes, because our architecture is strictly modular. You do not need to deploy everything at once — before peak season, clients typically prioritize the catalog pipeline with AI imaging and AI customer service to alleviate their two biggest operational bottlenecks.' },
-          { q: 'Do we need our own physical warehouse, or does this work with 3PL fulfillment?', a: 'You do not need a physical warehouse. AerisQ supports all three logistics models: 3PL Fulfillment (integrates with partner WMS via REST API / Webhooks), dropshipping from supplier warehouses, and in-house warehouses with mobile barcode terminals.' },
-          { q: 'Which e-commerce platforms and ERP systems can you connect to?', a: 'We connect directly with major platforms (Shopify, Shoptet, WooCommerce), regional ERP systems (Helios, ABRA, Pohoda, K2), and commercial bank APIs.' },
-          { q: 'How does AI product photography work in practice?', a: 'The pipeline takes a basic supplier photo on an unedited background, removes artifacts, places the product into a photorealistic lifestyle scene matching your brand identity, and formats outputs for web and social channels.' },
-          { q: 'Do we truly eliminate monthly recurring SaaS fees for billing?', a: 'Yes. The custom invoicing module runs on your owned infrastructure. You pay zero transaction fees, zero per-invoice costs, and zero monthly SaaS tiers. Source code and database are yours from day one.' },
+          { q: 'Can this architecture be deployed in time for Black Friday and Christmas peak?', a: 'Yes, because our architecture is strictly modular. You do not need to deploy everything at once — before peak season, clients typically prioritize the catalog pipeline with studio photo cleanup and shipping automation (Balíkobot / couriers) with AI support, which relieves the biggest bottlenecks.' },
+          { q: 'Do we need our own physical warehouse, or does this work with 3PL fulfillment?', a: 'You do not need a physical warehouse. AerisQ supports all three logistics models: 3PL Fulfillment (integrating via REST API / webhooks), dropshipping from supplier warehouses, and in-house packing benches using Balíkobot.' },
+          { q: 'Which e-commerce platforms and ERP systems can you connect to?', a: 'We connect directly with major platforms (Shoptet, WooCommerce, Shopify, custom stores), shipping hubs (Balíkobot, DPD, Packeta, GLS), accounting software (Fakturoid, iDoklad, Pohoda, Money S3), and bank APIs.' },
+          { q: 'How does AI studio photo retouching work in practice?', a: 'The pipeline takes a basic supplier photo or warehouse snapshot, automatically removes distracting backgrounds onto clean studio white or neutral gray, renders a natural soft shadow, and prepares web formats (WebP/AVIF) and social promo templates.' },
+          { q: 'Do you replace our existing billing software (Fakturoid, iDoklad, Pohoda)?', a: 'No, and we advise against it — tax and accounting compliance is best left to dedicated, compliant accounting platforms. We build a 100% automated API layer on top: issuing invoices instantly upon package dispatch and matching bank payments automatically without manual clicks.' },
           { q: 'How is customer privacy and GDPR compliance handled for call recordings?', a: 'All audio processing occurs within encrypted European private cloud infrastructure in strict compliance with GDPR. Audio is transcribed using private models with zero third-party training, and recordings follow your data retention policies.' }
         ],
         finalEye: 'Act Ahead of Peak',
