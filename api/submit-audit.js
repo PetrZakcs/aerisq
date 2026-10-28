@@ -1,5 +1,6 @@
 const { insertRow } = require('./_lib/supabaseAdmin');
 const { checkRateLimit } = require('./_lib/rateLimit');
+const { sendEmail } = require('./_lib/resend');
 
 const EMAIL_RE = /^\S+@\S+\.\S+$/;
 
@@ -76,6 +77,38 @@ module.exports = async (req, res) => {
       roi_saved_yearly: safeInt(body.roiSavedYearly, 1000000000),
       roi_currency: safeRoiCurrency(body.roiCurrency)
     });
+
+    // Instant notification to Petr via Resend
+    try {
+      const companyStr = String(body.company || '').trim();
+      const subject = `🔥 Nová žádost o audit: ${name} ${companyStr ? `(${companyStr})` : ''}`;
+      const savedYearly = safeInt(body.roiSavedYearly, 1000000000);
+      const curr = safeRoiCurrency(body.roiCurrency);
+      const qual = safeQualification(body.qualification);
+      const qualStr = qual ? Object.entries(qual).map(([k, v]) => `<div><strong>${k}:</strong> ${v}</div>`).join('') : '–';
+
+      const html = `
+        <div style="font-family:sans-serif;max-width:600px;margin:0 auto;color:#18181b">
+          <h2 style="color:#059669;margin-bottom:12px">Nová žádost o audit procesů na webu AerisQ</h2>
+          <table style="width:100%;border-collapse:collapse;font-size:14px">
+            <tr><td style="padding:8px 0;color:#71717a;width:140px"><strong>Jméno / Firma:</strong></td><td style="padding:8px 0"><strong>${name}</strong> ${companyStr ? `(${companyStr})` : ''}</td></tr>
+            <tr><td style="padding:8px 0;color:#71717a"><strong>E-mail:</strong></td><td style="padding:8px 0"><a href="mailto:${email}">${email}</a></td></tr>
+            <tr><td style="padding:8px 0;color:#71717a"><strong>Telefon:</strong></td><td style="padding:8px 0">${body.phone ? `<a href="tel:${body.phone}">${body.phone}</a>` : '–'}</td></tr>
+            <tr><td style="padding:8px 0;color:#71717a"><strong>Web:</strong></td><td style="padding:8px 0">${body.website ? `<a href="${body.website}">${body.website}</a>` : '–'}</td></tr>
+            <tr><td style="padding:8px 0;color:#71717a"><strong>Zaměření / Segment:</strong></td><td style="padding:8px 0"><strong>${body.focus || '–'}</strong></td></tr>
+            <tr><td style="padding:8px 0;color:#71717a"><strong>Popis problému:</strong></td><td style="padding:8px 0">${body.problem || '–'}</td></tr>
+            ${savedYearly ? `<tr><td style="padding:8px 0;color:#71717a"><strong>Odhad úspory:</strong></td><td style="padding:8px 0"><strong>${savedYearly.toLocaleString('cs-CZ')} ${curr}/rok</strong> (${body.roiEmployees || '–'} lidé, ~${body.roiSavedHoursMonthly || '–'} h/měsíc)</td></tr>` : ''}
+            <tr><td style="padding:8px 0;color:#71717a"><strong>Kvalifikace:</strong></td><td style="padding:8px 0">${qualStr}</td></tr>
+            <tr><td style="padding:8px 0;color:#71717a"><strong>Rozpočet:</strong></td><td style="padding:8px 0">${body.budget || '–'}</td></tr>
+          </table>
+          <hr style="margin:20px 0;border:0;border-top:1px solid #e4e4e7">
+          <p style="font-size:12px;color:#a1a1aa">Tato notifikace byla odeslána automaticky ze serveru AerisQ po odeslání audit formuláře.</p>
+        </div>
+      `;
+      sendEmail({ to: 'petr@aerisq.cz', subject, html }).catch(err => console.error('[submit-audit] email alert error', err));
+    } catch (mailErr) {
+      console.error('[submit-audit] notification preparation failed', mailErr);
+    }
 
     res.status(200).json({ ok: true });
   } catch (e) {

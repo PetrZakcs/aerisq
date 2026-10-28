@@ -25,6 +25,7 @@
 .aqx-btn:hover{filter:brightness(1.06)}
 .aqx-btn[disabled]{opacity:.6;cursor:wait}
 .aqx-err{margin:0;color:#f87171;font-size:13px}
+.aqx-guarantee{margin:-8px 0 0;color:#34d399;font-size:12.5px;font-weight:500;line-height:1.5}
 .aqx-note{margin:-6px 0 0;color:#71717a;font-size:12px}
 .aqx-note a{color:#a1a1aa}
 .aqx-done{padding:clamp(18px,3vw,28px);display:flex;flex-direction:column;gap:12px}
