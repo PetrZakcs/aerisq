@@ -9,8 +9,12 @@
 const { insertRow } = require('./_lib/supabaseAdmin');
 const { checkRateLimit } = require('./_lib/rateLimit');
 const { sendEmail } = require('./_lib/resend');
+const { escapeHtml } = require('./_lib/text');
 
 const EMAIL_RE = /^\S+@\S+\.\S+$/;
+
+// One label/value row of the notification email; value must already be escaped HTML.
+const tr = (label, value) => `<tr><td style="padding:8px 0;color:#71717a;width:140px;vertical-align:top"><strong>${label}:</strong></td><td style="padding:8px 0">${value}</td></tr>`;
 
 module.exports = async (req, res) => {
   if (req.method !== 'POST') {
@@ -86,30 +90,32 @@ module.exports = async (req, res) => {
       }
     }
 
-    // Instant notification to Petr via Resend
-    try {
-      const subject = `🔥 Nový lead z webu: ${name || company || 'Neznámý'} [${sector}]`;
-      const html = `
-        <div style="font-family:sans-serif;max-width:600px;margin:0 auto;color:#18181b">
-          <h2 style="color:#059669;margin-bottom:12px">Nový kontakt z webu AerisQ</h2>
-          <table style="width:100%;border-collapse:collapse;font-size:14px">
-            <tr><td style="padding:8px 0;color:#71717a;width:140px"><strong>Jméno / Firma:</strong></td><td style="padding:8px 0"><strong>${name || '–'}</strong> ${company ? `(${company})` : ''}</td></tr>
-            <tr><td style="padding:8px 0;color:#71717a"><strong>E-mail:</strong></td><td style="padding:8px 0"><a href="mailto:${email}">${email || '–'}</a></td></tr>
-            <tr><td style="padding:8px 0;color:#71717a"><strong>Telefon:</strong></td><td style="padding:8px 0">${body.phone ? `<a href="tel:${body.phone}">${body.phone}</a>` : '–'}</td></tr>
-            <tr><td style="padding:8px 0;color:#71717a"><strong>Segment:</strong></td><td style="padding:8px 0"><strong>${sector}</strong></td></tr>
-            <tr><td style="padding:8px 0;color:#71717a"><strong>Detaily / Potřeby:</strong></td><td style="padding:8px 0">${details || roiContext || '–'}</td></tr>
-            ${platform ? `<tr><td style="padding:8px 0;color:#71717a"><strong>Platforma:</strong></td><td style="padding:8px 0">${platform}</td></tr>` : ''}
-            <tr><td style="padding:8px 0;color:#71717a"><strong>Scénář:</strong></td><td style="padding:8px 0">${body.scenario || '–'}</td></tr>
-            <tr><td style="padding:8px 0;color:#71717a"><strong>Zdroj (UTM):</strong></td><td style="padding:8px 0">${[body.utmSource, body.utmMedium, body.utmCampaign].filter(Boolean).join(' / ') || 'Přímá návštěva'}</td></tr>
-          </table>
-          <hr style="margin:20px 0;border:0;border-top:1px solid #e4e4e7">
-          <p style="font-size:12px;color:#a1a1aa">Tato notifikace byla odeslána automaticky ze serveru AerisQ po odeslání formuláře.</p>
-        </div>
-      `;
-      sendEmail({ to: 'petr@aerisq.cz', subject, html }).catch(err => console.error('[submit-demo-lead] email alert error', err));
-    } catch (mailErr) {
-      console.error('[submit-demo-lead] alert failed', mailErr);
-    }
+    // Notification to Petr via Resend. Awaited so Vercel doesn't freeze the function before the
+    // email goes out; sendEmail never throws, so a mail problem can't fail the lead itself.
+    // Every value comes from a public form, so it's escaped before going into the HTML.
+    const e = escapeHtml;
+    const phone = String(body.phone || '').replace(/[^\d+ ]/g, '').slice(0, 30);
+    const utm = [body.utmSource, body.utmMedium, body.utmCampaign].filter(Boolean).map(String).join(' / ');
+    const rows = [
+      tr('Jméno / Firma', `<strong>${e(name || '–')}</strong>${company ? ` (${e(company)})` : ''}`),
+      tr('E-mail', row.email ? `<a href="mailto:${e(row.email)}">${e(row.email)}</a>` : '–'),
+      tr('Telefon', phone ? `<a href="tel:${e(phone)}">${e(phone)}</a>` : '–'),
+      tr('Segment', `<strong>${e(sector)}</strong>`),
+      tr('Detaily / Potřeby', e(details || roiContext || '–')),
+      platform ? tr('Platforma', e(platform)) : '',
+      tr('Scénář', e(body.scenario || '–')),
+      tr('Zdroj (UTM)', e(utm.slice(0, 300) || 'Přímá návštěva'))
+    ].join('');
+    await sendEmail({
+      to: 'petr@aerisq.cz',
+      subject: `Nový lead z webu: ${(name || company || 'Neznámý').slice(0, 80)} [${sector}]`,
+      html: `<div style="font-family:sans-serif;max-width:600px;margin:0 auto;color:#18181b">
+        <h2 style="color:#059669;margin-bottom:12px">Nový kontakt z webu AerisQ</h2>
+        <table style="width:100%;border-collapse:collapse;font-size:14px">${rows}</table>
+        <hr style="margin:20px 0;border:0;border-top:1px solid #e4e4e7">
+        <p style="font-size:12px;color:#a1a1aa">Odesláno automaticky po odeslání formuláře na webu.</p>
+      </div>`
+    });
 
     res.status(200).json({ ok: true });
   } catch (e) {

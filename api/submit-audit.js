@@ -1,8 +1,12 @@
 const { insertRow } = require('./_lib/supabaseAdmin');
 const { checkRateLimit } = require('./_lib/rateLimit');
 const { sendEmail } = require('./_lib/resend');
+const { escapeHtml } = require('./_lib/text');
 
 const EMAIL_RE = /^\S+@\S+\.\S+$/;
+
+// One label/value row of the notification email; value must already be escaped HTML.
+const tr = (label, value) => `<tr><td style="padding:8px 0;color:#71717a;width:140px;vertical-align:top"><strong>${label}:</strong></td><td style="padding:8px 0">${value}</td></tr>`;
 
 // Caps a ROI number to a sane range instead of trusting whatever the client sent — these are
 // display/sort data in admin, not used in any calculation server-side, but a client can send
@@ -78,37 +82,37 @@ module.exports = async (req, res) => {
       roi_currency: safeRoiCurrency(body.roiCurrency)
     });
 
-    // Instant notification to Petr via Resend
-    try {
-      const companyStr = String(body.company || '').trim();
-      const subject = `🔥 Nová žádost o audit: ${name} ${companyStr ? `(${companyStr})` : ''}`;
-      const savedYearly = safeInt(body.roiSavedYearly, 1000000000);
-      const curr = safeRoiCurrency(body.roiCurrency);
-      const qual = safeQualification(body.qualification);
-      const qualStr = qual ? Object.entries(qual).map(([k, v]) => `<div><strong>${k}:</strong> ${v}</div>`).join('') : '–';
-
-      const html = `
-        <div style="font-family:sans-serif;max-width:600px;margin:0 auto;color:#18181b">
-          <h2 style="color:#059669;margin-bottom:12px">Nová žádost o audit procesů na webu AerisQ</h2>
-          <table style="width:100%;border-collapse:collapse;font-size:14px">
-            <tr><td style="padding:8px 0;color:#71717a;width:140px"><strong>Jméno / Firma:</strong></td><td style="padding:8px 0"><strong>${name}</strong> ${companyStr ? `(${companyStr})` : ''}</td></tr>
-            <tr><td style="padding:8px 0;color:#71717a"><strong>E-mail:</strong></td><td style="padding:8px 0"><a href="mailto:${email}">${email}</a></td></tr>
-            <tr><td style="padding:8px 0;color:#71717a"><strong>Telefon:</strong></td><td style="padding:8px 0">${body.phone ? `<a href="tel:${body.phone}">${body.phone}</a>` : '–'}</td></tr>
-            <tr><td style="padding:8px 0;color:#71717a"><strong>Web:</strong></td><td style="padding:8px 0">${body.website ? `<a href="${body.website}">${body.website}</a>` : '–'}</td></tr>
-            <tr><td style="padding:8px 0;color:#71717a"><strong>Zaměření / Segment:</strong></td><td style="padding:8px 0"><strong>${body.focus || '–'}</strong></td></tr>
-            <tr><td style="padding:8px 0;color:#71717a"><strong>Popis problému:</strong></td><td style="padding:8px 0">${body.problem || '–'}</td></tr>
-            ${savedYearly ? `<tr><td style="padding:8px 0;color:#71717a"><strong>Odhad úspory:</strong></td><td style="padding:8px 0"><strong>${savedYearly.toLocaleString('cs-CZ')} ${curr}/rok</strong> (${body.roiEmployees || '–'} lidé, ~${body.roiSavedHoursMonthly || '–'} h/měsíc)</td></tr>` : ''}
-            <tr><td style="padding:8px 0;color:#71717a"><strong>Kvalifikace:</strong></td><td style="padding:8px 0">${qualStr}</td></tr>
-            <tr><td style="padding:8px 0;color:#71717a"><strong>Rozpočet:</strong></td><td style="padding:8px 0">${body.budget || '–'}</td></tr>
-          </table>
-          <hr style="margin:20px 0;border:0;border-top:1px solid #e4e4e7">
-          <p style="font-size:12px;color:#a1a1aa">Tato notifikace byla odeslána automaticky ze serveru AerisQ po odeslání audit formuláře.</p>
-        </div>
-      `;
-      sendEmail({ to: 'petr@aerisq.cz', subject, html }).catch(err => console.error('[submit-audit] email alert error', err));
-    } catch (mailErr) {
-      console.error('[submit-audit] notification preparation failed', mailErr);
-    }
+    // Notification to Petr via Resend. Awaited so Vercel doesn't freeze the function before the
+    // email goes out; sendEmail never throws, so a mail problem can't fail the request itself.
+    // Every value comes from a public form, so it's escaped before going into the HTML.
+    const e = escapeHtml;
+    const company = String(body.company || '').trim().slice(0, 300);
+    const phone = String(body.phone || '').replace(/[^\d+ ]/g, '').slice(0, 30);
+    const website = String(body.website || '').trim().slice(0, 300);
+    const savedYearly = safeInt(body.roiSavedYearly, 1000000000);
+    const qual = safeQualification(body.qualification);
+    const rows = [
+      tr('Jméno / Firma', `<strong>${e(name)}</strong>${company ? ` (${e(company)})` : ''}`),
+      tr('E-mail', `<a href="mailto:${e(email)}">${e(email)}</a>`),
+      tr('Telefon', phone ? `<a href="tel:${e(phone)}">${e(phone)}</a>` : '–'),
+      // only http(s) links become clickable, anything else is shown as plain text
+      tr('Web', !website ? '–' : /^https?:\/\//i.test(website) ? `<a href="${e(website)}">${e(website)}</a>` : e(website)),
+      tr('Zaměření', `<strong>${e(String(body.focus || '–').slice(0, 100))}</strong>`),
+      tr('Popis problému', e(String(body.problem || '–').slice(0, 4000)).replace(/\n/g, '<br>')),
+      savedYearly ? tr('Odhad úspory', `<strong>${savedYearly.toLocaleString('cs-CZ')} ${safeRoiCurrency(body.roiCurrency)}/rok</strong> (${safeInt(body.roiEmployees, 100000) ?? '–'} lidí, ~${safeInt(body.roiSavedHoursMonthly, 1000000) ?? '–'} h/měsíc)`) : '',
+      tr('Kvalifikace', qual ? Object.entries(qual).map(([k, v]) => `<div><strong>${e(k)}:</strong> ${e(v)}</div>`).join('') : '–'),
+      tr('Rozpočet', e(String(body.budget || '–').slice(0, 100)))
+    ].join('');
+    await sendEmail({
+      to: 'petr@aerisq.cz',
+      subject: `Nová žádost o audit: ${name.slice(0, 80)}${company ? ` (${company.slice(0, 80)})` : ''}`,
+      html: `<div style="font-family:sans-serif;max-width:600px;margin:0 auto;color:#18181b">
+        <h2 style="color:#059669;margin-bottom:12px">Nová žádost o audit procesů na webu AerisQ</h2>
+        <table style="width:100%;border-collapse:collapse;font-size:14px">${rows}</table>
+        <hr style="margin:20px 0;border:0;border-top:1px solid #e4e4e7">
+        <p style="font-size:12px;color:#a1a1aa">Odesláno automaticky po odeslání audit formuláře na webu.</p>
+      </div>`
+    });
 
     res.status(200).json({ ok: true });
   } catch (e) {

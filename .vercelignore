@@ -1,0 +1,3 @@
+# Design-tool twins of index/admin/clients/portal.html (kept in sync by scripts/verify-templates.py).
+# Source only, never served.
+*.dc.html

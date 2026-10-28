@@ -415,7 +415,7 @@
         ],
         finalEye: 'Začněte včas',
         finalTitle: 'Neztrácejte v hlavní sezóně čas ručním přepisem a dohady se skladem.',
-        finalSub: 'Domluvte si 20minutový úvodní hovor. Projdeme váš provoz a ukážeme konkrétní čísla pro váš e-shop.',
+        finalSub: 'Domluvte si 30minutový úvodní hovor. Projdeme váš provoz a ukážeme konkrétní čísla pro váš e-shop.',
         finalCta: 'Rezervovat úvodní hovor →'
       },
       en: {
@@ -566,7 +566,7 @@
         ],
         finalEye: 'Act Ahead of Peak',
         finalTitle: 'Do not lose peak season revenue to manual data entry and warehouse friction.',
-        finalSub: 'Book a 20-minute strategic consultation. We review your workflow and calculate concrete savings for your store.',
+        finalSub: 'Book a 30-minute strategic consultation. We review your workflow and calculate concrete savings for your store.',
         finalCta: 'Book Introductory Call →'
       }
     },
@@ -636,7 +636,7 @@
         sec6Sub: 'Na akviziční kanál přirozeně navazuje další úzké hrdlo zakázkových dílen — plánování vytížení strojního parku a kapacit mistrů.',
         sec7Eye: '07 · PROCESNÍ AUDIT STROJÍRENSTVÍ',
         sec7Title: 'Zjistěte, jak zkrátit dobu nacenění u vašich zakázek',
-        sec7Sub: 'Během 20minutového strategického callu projdeme vaše stávající toky poptávek, používané ERP a ukážeme konkrétní model nasazení výkresového parseru a schvalovacího panelu.',
+        sec7Sub: 'Během 30minutového strategického callu projdeme vaše stávající toky poptávek, používané ERP a ukážeme konkrétní model nasazení výkresového parseru a schvalovacího panelu.',
         formNeedQ: 'Co chcete vyřešit jako první? (můžete víc)',
         formNeeds: ['Rychlejší cenové nabídky', 'Čtení výkresů a materiálu', 'Předkalkulace z historie zakázek', 'Přehled poptávek na jednom místě'],
         formSizeQ: 'Kolik poptávek měsíčně naceňujete?',
@@ -706,7 +706,7 @@
         sec6Sub: 'Connecting the RFQ front-end directly to shop-floor CNC scheduling and operator availability.',
         sec7Eye: '07 · PROCESS AUDIT FOR MANUFACTURING',
         sec7Title: 'Discover how to cut quotation turnaround for your machining RFQs',
-        sec7Sub: 'During a 20-minute engineering discovery call, we review your current drawing intake, ERP setup, and show live parsing on your sample drawings.',
+        sec7Sub: 'During a 30-minute engineering discovery call, we review your current drawing intake, ERP setup, and show live parsing on your sample drawings.',
         formNeedQ: 'What is your primary estimation bottleneck? (select all that apply)',
         formNeeds: ['Faster turnaround on RFQ quotes', 'Automated drawing & material parsing', 'Cycle time estimates from past orders', 'Unified RFQ pipeline visibility'],
         formSizeQ: 'How many RFQs do you estimate per month?',

@@ -72,7 +72,7 @@ const formHtml = f => `<div class="aqx" data-sector="${f.sector}" data-later="${
 </div>
 <input class="aqx-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 <div class="aqx-foot"><button class="aqx-btn" type="submit">Vybrat termín hovoru →</button><p class="aqx-err" role="alert"></p></div>
-<p class="aqx-guarantee">✓ 20 minut, nezávazně · Podíváme se na 1 váš konkrétní proces a řekneme na rovinu, zda má smysl ho automatizovat a za kolik.</p>
+<p class="aqx-guarantee">✓ 30 minut, nezávazně · Podíváme se na 1 váš konkrétní proces a řekneme na rovinu, zda má smysl ho automatizovat a za kolik.</p>
 <p class="aqx-note">Odesláním souhlasíte se zpracováním údajů kvůli domluvě hovoru. <a href="/privacy">Zásady</a></p>
 </form>
 <div class="aqx-done" hidden aria-live="polite"></div>
