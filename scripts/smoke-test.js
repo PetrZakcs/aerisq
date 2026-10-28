@@ -42,15 +42,15 @@ async function main() {
   });
   await check('GET /case-studies/ecommerce serves the case study, not the homepage', async () => {
     const res = await fetch(`${BASE}/case-studies/ecommerce`);
-    return res.status === 200 && (await res.text()).includes('Případová studie: systém pro e-shop');
+    return res.status === 200 && (await res.text()).includes('Ukázkové řešení: systém pro e-shop');
   });
   await check('GET /case-studies/strojirenstvi serves the case study, not the homepage', async () => {
     const res = await fetch(`${BASE}/case-studies/strojirenstvi`);
-    return res.status === 200 && (await res.text()).includes('Případová studie: systém pro strojírenství');
+    return res.status === 200 && (await res.text()).includes('Ukázkové řešení: systém pro strojírenství');
   });
   await check('GET /case-studies/resort serves the case study, not the homepage', async () => {
     const res = await fetch(`${BASE}/case-studies/resort`);
-    return res.status === 200 && (await res.text()).includes('Případová studie: Autonomní provoz resortu');
+    return res.status === 200 && (await res.text()).includes('Ukázkové řešení: Autonomní provoz resortu');
   });
   await check('GET /demo/developer serves the public demo with noindex', async () => {
     const res = await fetch(`${BASE}/demo/developer`);
