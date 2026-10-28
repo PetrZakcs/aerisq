@@ -65,10 +65,6 @@
       "destination": "/"
     },
     {
-      "source": "/en/case-studies/:slug",
-      "destination": "/case-studies/:slug.html"
-    },
-    {
       "source": "/case-studies/:slug",
       "destination": "/case-studies/:slug.html"
     },

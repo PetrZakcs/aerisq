@@ -12,11 +12,11 @@
 <meta property="og:description" content="Interaktivní prototyp pro strojírenství: vytěžování výkresů, AI kalkulace z historie zakázek a schvalovací panel pro technologa.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://aerisq.cz/demo/strojirenstvi">
-<meta property="og:image" content="https://aerisq.cz/favicon.png">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://aerisq.cz/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Ukázka systému pro strojírenství & zakázkovou výrobu — AerisQ">
 <meta name="twitter:description" content="Interaktivní prototyp pro strojírenství: vytěžování výkresů, AI kalkulace z historie zakázek a schvalovací panel pro technologa.">
-<meta name="twitter:image" content="https://aerisq.cz/favicon.png">
+<meta name="twitter:image" content="https://aerisq.cz/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Unbounded:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -169,7 +169,7 @@ input[type=range]{width:100%;accent-color:#10b981;cursor:pointer}
 <body>
 
 <div class="pub-bar">
-  <span><b>Veřejná ukázka</b> · smyšlená data · plnou verzi stavíme na míru nad vaším ERP (Helios, SAP, ABRA, Pohoda)</span>
+  <span><b>Veřejná ukázka</b> · smyšlená data · plnou verzi stavíme na míru nad vaším ERP</span>
   <span class="sp">
     <a href="/case-studies/strojirenstvi">Přečíst případovou studii</a>
     <a href="/case-studies/strojirenstvi#audit" class="cta">Domluvit call pro vaši výrobu</a>
@@ -193,7 +193,7 @@ input[type=range]{width:100%;accent-color:#10b981;cursor:pointer}
       <span>CNC Machining Hub</span>
     </div>
     <div class="sync">
-      <i></i> Helios iNuvio & CAD Sync
+      <i></i> ERP & CAD (ukázka)
     </div>
 
     <div class="nav">
@@ -466,7 +466,7 @@ input[type=range]{width:100%;accent-color:#10b981;cursor:pointer}
           </div>
 
           <div id="approve-success" style="display:none;padding:12px;background:rgba(52,211,153,.15);border:1px solid #10b981;border-radius:6px;font-size:13px;color:#10b981;font-weight:600">
-            ✓ Nabídka #NAB-2026-0891 vygenerována v PDF a odeslána zákazníkovi #842. Zakázka zapsána do Helios iNuvio.
+            ✓ Nabídka #NAB-2026-0891 vygenerována v PDF a odeslána zákazníkovi #842. Data zakázky připravena pro zápis do ERP.
           </div>
         </div>
 
@@ -992,7 +992,7 @@ document.getElementById('btn-approve').onclick = () => {
   const baseCost = currentSc.mat_cost + unitSetup + currentSc.cnc_cost + currentSc.grind_cost + currentSc.extra_cost;
   const price = Math.round(baseCost / (1 - marginPct / 100));
   const batchTotal = price * currentQty;
-  s.textContent = `✓ Nabídka #NAB-2026-0891 (${batchTotal.toLocaleString('cs-CZ')} CZK) odeslána zákazníkovi #842. Zakázka zapsána do Helios iNuvio.`;
+  s.textContent = `✓ Nabídka #NAB-2026-0891 (${batchTotal.toLocaleString('cs-CZ')} CZK) odeslána zákazníkovi #842. Data zakázky připravena pro zápis do ERP.`;
 
   const btn = document.getElementById('btn-approve');
   btn.innerHTML = '✓ Schváleno technologem';

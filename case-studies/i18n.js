@@ -268,20 +268,20 @@
 
     ecommerce: {
       cs: {
-        metaTitle: 'Případová studie: systém pro e-shop & logistiku — AerisQ',
+        metaTitle: 'Ukázkové řešení: systém pro e-shop & logistiku — AerisQ',
         metaDesc: 'Příprava na sezónu — automatická tvorba produktů i studiových fotek, expedice přes Balíkobot, bezobslužná fakturace přes API a AI zákaznická podpora.',
         crumbCurrent: 'Systém pro e-shop & logistiku',
-        heroBadge: 'PŘÍPADOVÁ STUDIE · E-COMMERCE & RETAIL · V PROVOZU OD 10/2026',
+        heroBadge: 'UKÁZKOVÉ ŘEŠENÍ · E-COMMERCE & RETAIL · HLEDÁME PILOTNÍ E-SHOP',
         heroTitle: 'Jak e-shop připravit na vánoční nápor bez brigádníků a zbytečných chyb.',
-        heroLead: 'V říjnu 2026 jsme u e-shopu nasadili 4 klíčové procesy před hlavní sezónou: automatizovanou pipeline pro produkty i studiové čištění fotek, automatizaci expedice a proaktivní sledování zásilek (propojení Shoptetu na Balíkobot, DPD a Zásilkovnu bez ručního přepisování adres), automatické vystavování dokladů a párování plateb přes API (konec ručního klikání faktur a dohledávání plateb) a AI zákaznickou podporu s okamžitým vyhodnocením hovorů.',
+        heroLead: 'Ukázka 4 procesů, které umíme e-shopu nasadit před hlavní sezónou: pipeline pro produkty i studiové čištění fotek, automatizace expedice a sledování zásilek (napojení e-shopu na Balíkobot a dopravce bez ručního přepisování adres), automatické doklady a párování plateb přes API a AI zákaznická podpora s vyhodnocením hovorů. Data v ukázce jsou smyšlená. Hledáme první e-shop, se kterým to nasadíme naostro.',
         heroCtaCall: 'Rezervovat audit →',
         heroCtaDemo: 'Prohlédnout živou ukázku rozhraní →',
-        check1: '✓ Klient pod NDA',
-        check2: '✓ Nasazeno v říjnu 2026',
+        check1: '✓ Ukázka na smyšlených datech',
+        check2: '✓ Nasazení po modulech',
         check3: '✓ Shoptet ↔ Balíkobot ↔ Dopravci',
-        check4: '✓ Konec ruční rutiny & chyb',
-        termTitle: 'aerisq@eshop-engine · ostrý provoz',
-        termFoot: 'Běžící produkční kód · ostrý test přichází s Black Friday',
+        check4: '✓ Méně ruční rutiny a chyb',
+        termTitle: 'aerisq@eshop-engine · ukázka',
+        termFoot: 'Ukázková data · simulace provozu',
         termTabs: ['Katalog & AI Studio', 'Expedice & Balíkobot', 'Call centrum & AI'],
         termLogs: {
           'Katalog & AI Studio': [
@@ -304,29 +304,29 @@
             ['11:07', 'DASHBOARD', 'agregováno do manažerského reportu pro vedení', 'ok']
           ]
         },
-        sec1Eye: 'Klient a výchozí situace',
+        sec1Eye: 'Typická výchozí situace',
         sec1Title: 'Rostoucí katalog, blížící se Black Friday a desítky hodin ztracených v manuální rutině.',
-        sec1Sub: 'Český e-shop s tisíci položkami. Před příchodem hlavní sezóny řešil hrozbu kolapsu zákaznické podpory, zdlouhavé zalistování zboží z dodavatelských feedů, zpoždění při předávání balíků dopravcům a hodiny ručního klikání faktur a plateb.',
-        sec1BeforeT: 'Jak to fungovalo',
+        sec1Sub: 'Typický český e-shop s tisíci položkami před hlavní sezónou: hrozí kolaps zákaznické podpory, zalistování zboží z dodavatelských feedů trvá dlouho, balíky se dopravcům předávají se zpožděním a faktury i platby se klikají ručně.',
+        sec1BeforeT: 'Jak to dnes často funguje',
         sec1BeforeList: [
-          'zdlouhavé zalistování: dodavatelská data se ručně přepisovala do Shoptetu a fotky se hodiny ořezávaly',
-          'chyby v expedici: ruční přepisování adres do systémů dopravců a zpoždění při předávání svozům DPD a Zásilkovně',
-          'nevyzvednuté balíky: nikdo proaktivně nehlídal zásilky zaseknuté na depu dopravce, dokud se nevrátily zpět',
-          'manuální fakturace: operátoři denně hodiny ručně vystavovali faktury a dohledávali nespárované platby na účtu',
-          'spory o stav vratek: chyběla fotodokumentace vráceného zboží, dohady o poškození při přepravě',
+          'zdlouhavé zalistování: dodavatelská data se ručně přepisují do e-shopu a fotky se hodiny ořezávají',
+          'chyby v expedici: ruční přepisování adres do systémů dopravců a zpoždění při předávání svozům',
+          'nevyzvednuté balíky: nikdo nehlídá zásilky zaseknuté na depu dopravce, dokud se nevrátí zpět',
+          'manuální fakturace: operátoři denně hodiny ručně vystavují faktury a dohledávají nespárované platby',
+          'spory o stav vratek: chybí fotodokumentace vráceného zboží, dohady o poškození při přepravě',
           'přetížená zákaznická linka: operátoři zahlcení stejnými dotazy na stav doručení a výměnu velikostí'
         ],
-        sec1GoalT: 'Co klient chtěl',
+        sec1GoalT: 'Co e-shopy obvykle chtějí',
         sec1GoalList: [
-          'být 100% připraven na Black Friday a Vánoce se stávajícím týmem bez dočasných brigádníků',
+          'zvládnout Black Friday a Vánoce se stávajícím týmem bez dočasných brigádníků',
           'propojit e-shop na expediční nástroje (Balíkobot, DPD, Zásilkovna) bez ručního přepisování údajů',
           'proaktivní hlídání záseků v doručení a online portál pro rychlou evidenci vratek',
           'pipeline, která z dodavatelských feedů automaticky připraví texty, parametry i čisté studiové fotky',
           'automatické vystavování dokladů a párování plateb přes fakturační API a banku v reálném čase',
-          'AI zákaznickou podporu na webu a bleskové vyhodnocení hovorů z call centra přímo do CRM/Shoptetu'
+          'AI zákaznickou podporu na webu a rychlé vyhodnocení hovorů z call centra přímo do CRM'
         ],
-        sec1ResultT: 'Co jsme nasadili',
-        sec1ResultDesc: 'Automatizační a AI vrstva napojená přímo na e-shop (Shoptet), Balíkobot / dopravce (DPD, Zásilkovna, GLS), fakturační API a banku. V ostrém provozu od října 2026. Připraveno pro špičkový nápor v listopadu a prosinci bez nutnosti narychlo nabírat dočasné brigádníky a bez rizika manuálních chyb.',
+        sec1ResultT: 'Co navrhujeme',
+        sec1ResultDesc: 'Automatizační a AI vrstva napojená na e-shop, Balíkobot / dopravce (DPD, Zásilkovna, GLS), fakturační API a banku. Nasazuje se po modulech, nejdřív to, co vás před sezónou pálí nejvíc. Konkrétní napojení na vaše systémy ověříme na prvním hovoru.',
         sec2Eye: 'Jak to řešíme',
         sec2Title: 'Čtyři moduly, čistý tok. Od importu produktů po spokojeného zákazníka.',
         sec2Sub: 'Místo desítek hodin ručního klikání a neustálého přeposílání tabulek běží celá provozní rutina v automatizované pipeline.',
@@ -350,7 +350,7 @@
           'podpora pro vlastní balicí stoly, dropshipping i externí 3PL fulfillment přes API'
         ],
         mod3Eye: '03 · Automatizace fakturace & plateb (Zero-touch finance)',
-        mod3Title: 'Okamžité vystavení dokladů a 100% automatické párování plateb',
+        mod3Title: 'Okamžité vystavení dokladů a automatické párování plateb',
         mod3Desc: 'Nenahrazujeme váš osvědčený účetní software (Fakturoid, iDoklad, Pohoda), ale propojujeme ho přes API se skladem a bankou. Faktury se vystavují automaticky vteřinu po expedici balíku a bankovní platby se párují v reálném čase i při překlepu ve variabilním symbolu.',
         mod3List: [
           'automatické vystavení daňového dokladu ve Fakturoidu / iDokladu při zabalení balíku',
@@ -376,20 +376,20 @@
           { t: '03 · Expedice & Balíkobot', b: 'Štítky na 1 klik', p: 'Pípnutí čárového kódu objednávky okamžitě vytiskne správný štítek DPD / Zásilkovny.' },
           { t: '04 · Faktura & Hlídání', b: 'Watchdog & Auto-účetnictví', p: 'Okamžitá faktura přes API, párování plateb a watchdog proaktivně hlídající záseky na depech.' }
         ],
-        sec4Eye: 'Co už běží · stav k 26. 10. 2026',
-        sec4Title: 'Žádné vzdušné zámky. Běžící provoz e-shopu před sezónou.',
-        sec4Sub: 'Klienta chráníme NDA smlouvou a data nezkreslujeme. Takhle vypadá reálný stav systému nasazeného v říjnu 2026 před příchodem Black Friday.',
+        sec4Eye: 'Co ukázka obsahuje',
+        sec4Title: 'Čtyři procesy, které si můžete proklikat v ukázce.',
+        sec4Sub: 'Hodnoty níže jsou cíle, se kterými do nasazení jdeme, ne naměřené výsledky. Skutečná čísla zveřejníme po prvním pilotu.',
         facts: [
-          { b: '0 min', s: 'ručního klikání při vystavování faktur a párování plateb' },
-          { b: '2 min', s: 'čas zalistování produktu včetně textů a studiových fotek' },
-          { b: '100 %', s: 'zásilek proaktivně monitorováno watchdogem pro záchranu před vrácením' },
-          { b: '3 s', s: 'doba zápisu AI shrnutí hovoru přímo do CRM / Shoptetu' }
+          { b: '≈ 0 min', s: 'cíl: ruční klikání faktur a párování plateb' },
+          { b: '2 min', s: 'cíl: zalistování produktu včetně textů a fotek' },
+          { b: '1 kanál', s: 'e-shop, expedice, Balíkobot i vratky na jednom místě' },
+          { b: '3 s', s: 'cíl: shrnutí hovoru zapsané do CRM' }
         ],
         procs: [
-          { b: 'AI katalog & studiové čištění fotek', s: 'z feedu dodavatele tvoří prodejní texty, parametry i studiové fotky', tag: 'BĚŽÍ' },
-          { b: 'Expedice & Balíkobot integrace', s: 'tisk štítků DPD/Zásilkovna, sledování zásilek a vratkový hub', tag: 'BĚŽÍ' },
-          { b: 'Automatizace fakturace a banky', s: 'okamžité doklady přes API a automatické tolerantní párování plateb', tag: 'BĚŽÍ' },
-          { b: 'AI podpora & debrief hovorů', s: 'webový asistent 24/7 a bleskový rozbor hovorů do Shoptetu do 3 s', tag: 'BĚŽÍ' }
+          { b: 'AI katalog & studiové čištění fotek', s: 'z feedu dodavatele tvoří prodejní texty, parametry i studiové fotky', tag: 'V UKÁZCE' },
+          { b: 'Expedice & Balíkobot integrace', s: 'tisk štítků DPD/Zásilkovna, sledování zásilek a vratkový hub', tag: 'V UKÁZCE' },
+          { b: 'Automatizace fakturace a banky', s: 'okamžité doklady přes API a automatické tolerantní párování plateb', tag: 'V UKÁZCE' },
+          { b: 'AI podpora & debrief hovorů', s: 'webový asistent 24/7 a rychlý rozbor hovorů do CRM', tag: 'V UKÁZCE' }
         ],
         formSecEye: 'Příprava na Black Friday & Vánoce',
         formSecTitle: 'Chcete před sezónou odbourat manuální rutinu a chyby v expedici?',
@@ -408,9 +408,9 @@
         faqItems: [
           { q: 'Stihne se systém nasadit ještě před Black Friday a vánoční špičkou?', a: 'Ano, proto stavíme modulárně. Nemusíte nasazovat vše najednou — nejčastěji před sezónou prioritně spouštíme katalogovou pipeline se studiovým čištěním fotek a expediční můstek (Balíkobot / dopravci) s AI podporou, což jsou úzká hrdla, která pálí nejvíce.' },
           { q: 'Musíme mít vlastní fyzický sklad, nebo systém funguje i bez něj?', a: 'Vlastní sklad mít nemusíte. AerisQ je od základu připraven na všechny 3 modely e-commerce logistiky: 3PL Fulfillment (externí partner přes REST API), dropshipping ze skladů dodavatelů i vlastní sklad či balicí stůl s Balíkobotem.' },
-          { q: 'Na jaké e-shopové platformy a ERP dokážete systém napojit?', a: 'Napojujeme se na běžné e-shopové platformy (Shoptet, WooCommerce, Shopify, custom řešení), expediční nástroje (Balíkobot, DPD, Zásilkovna, GLS), české účetní systémy (Fakturoid, iDoklad, Pohoda, Money S3) i bankovní API.' },
+          { q: 'Na jaké e-shopové platformy a ERP dokážete systém napojit?', a: 'Napojujeme se na běžné e-shopové platformy (Shoptet, WooCommerce, Shopify, custom řešení), expediční nástroje (Balíkobot, DPD, Zásilkovna, GLS), české účetní systémy (Fakturoid, iDoklad, Pohoda, Money S3) i bankovní API. Konkrétní napojení u vás ověříme na úvodním hovoru.' },
           { q: 'Jak funguje AI čištění a úprava produktových fotografií?', a: 'Pipeline vezme fotku z dodavatelského feedu nebo skladu, automaticky vyčistí rušivé či nekvalitní pozadí na čisté bílé nebo neutrální studiové pozadí, dopočítá realistický měkký stín a připraví webové formáty (WebP/AVIF) pro e-shop i promo šablony pro sítě.' },
-          { q: 'Nahrazujete stávající fakturační a účetní software (Fakturoid, iDoklad, Pohoda)?', a: 'Nenahrazujeme a ani to nedoporučujeme — daňovou a legislativní stránku je nejbezpečnější nechat prověřenému účetnímu softwaru. My nad něj stavíme 100% automatizační vrstvu přes API: okamžité vystavení faktury při expedici a inteligentní párování plateb s bankou bez ručního klikání.' },
+          { q: 'Nahrazujete stávající fakturační a účetní software (Fakturoid, iDoklad, Pohoda)?', a: 'Nenahrazujeme a ani to nedoporučujeme — daňovou a legislativní stránku je nejbezpečnější nechat prověřenému účetnímu softwaru. My nad něj stavíme automatizační vrstvu přes API: okamžité vystavení faktury při expedici a inteligentní párování plateb s bankou bez ručního klikání.' },
           { q: 'Jak je zajištěno soukromí a bezpečnost u přepisu hovorů na call centru?', a: 'Všechny hovory jsou zpracovávány v zabezpečeném evropském cloudu v souladu s GDPR. Přepis řeší privátní modely bez sdílení dat třetím stranám a nahrávky jsou archivovány dle vámi nastavených retenčních pravidel.' }
         ],
         finalEye: 'Začněte včas',
@@ -419,20 +419,20 @@
         finalCta: 'Rezervovat úvodní hovor →'
       },
       en: {
-        metaTitle: 'Case Study: Automation System for E-Commerce & Logistics — AerisQ',
+        metaTitle: 'Solution Blueprint: Automation System for E-Commerce & Logistics — AerisQ',
         metaDesc: 'Peak season preparation — AI catalog onboarding and studio photo cleanup, Balíkobot courier dispatch, zero-touch invoicing via API, and AI support.',
         crumbCurrent: 'E-Commerce & Logistics System',
-        heroBadge: 'CASE STUDY · E-COMMERCE & RETAIL · IN PRODUCTION SINCE 10/2026',
+        heroBadge: 'E-COMMERCE & RETAIL · SOLUTION BLUEPRINT · LOOKING FOR A PILOT STORE',
         heroTitle: 'How to prepare an e-commerce store for peak holiday rush without temp hires or errors.',
-        heroLead: 'In October 2026, we deployed four mission-critical operational automations for an e-commerce merchant ahead of peak volume: automated product onboarding with AI studio photo cleanup, automated courier dispatch and proactive tracking (connecting Shoptet to Balíkobot, DPD, and Packeta without manual address typing), zero-touch invoicing and payment reconciliation via APIs (eliminating manual clicking), and 24/7 AI customer support with 3-second call debriefs.',
+        heroLead: 'A blueprint of four automations we can deploy for an online store ahead of peak season: product onboarding with AI studio photo cleanup, courier dispatch and proactive tracking (connecting the store to Balíkobot and couriers without manual address typing), automated invoicing and payment matching via APIs, and AI customer support with call summaries. The demo runs on fictional data. We are looking for the first store to run it in production.',
         heroCtaCall: 'Book Discovery Audit →',
         heroCtaDemo: 'Explore Live Solution Preview →',
-        check1: '✓ Client under strict NDA',
-        check2: '✓ Deployed in October 2026',
+        check1: '✓ Demo on fictional data',
+        check2: '✓ Rolled out module by module',
         check3: '✓ Shoptet ↔ Balíkobot ↔ Couriers',
-        check4: '✓ Zero manual routine & errors',
-        termTitle: 'aerisq@eshop-engine · production engine',
-        termFoot: 'Running production code · peak load verified during Black Friday',
+        check4: '✓ Less manual routine & errors',
+        termTitle: 'aerisq@eshop-engine · demo',
+        termFoot: 'Sample data · simulated operations',
         termTabs: ['Catalog & AI Studio', 'Dispatch & Balíkobot', 'Call Center & AI'],
         termLogs: {
           'Catalog & AI Studio': [
@@ -455,10 +455,10 @@
             ['11:07', 'DASHBOARD', 'aggregated to executive trend report for operations team', 'ok']
           ]
         },
-        sec1Eye: 'Client & Baseline Challenge',
+        sec1Eye: 'Typical Starting Point',
         sec1Title: 'Expanding catalog, approaching Black Friday, and dozens of hours lost to manual routine.',
-        sec1Sub: 'A fast-growing multi-category e-commerce merchant with thousands of SKUs. Heading into peak Q4 season, they faced operational overload in customer support, manual product onboarding, courier handoff delays, and endless hours spent clicking invoices and matching bank payments.',
-        sec1BeforeT: 'Previous Workflow',
+        sec1Sub: 'A typical merchant with thousands of SKUs heading into peak Q4: support overload, slow manual product onboarding, courier handoff delays, and hours spent clicking invoices and matching bank payments.',
+        sec1BeforeT: 'How It Often Works Today',
         sec1BeforeList: [
           'prolonged catalog listing: supplier spreadsheets were typed into Shoptet manually and photos retouched for hours',
           'shipping errors: manual copying of delivery addresses into courier portals and delays during daily carrier pickups',
@@ -467,17 +467,17 @@
           'disputes over returns: lack of unboxing photo evidence caused friction over in-transit damage claims',
           'overloaded support lines: phone agents overwhelmed with identical parcel tracking and sizing questions'
         ],
-        sec1GoalT: 'Client Objectives',
+        sec1GoalT: 'What Merchants Usually Want',
         sec1GoalList: [
           'scale through Black Friday and Christmas peak volume with the existing core team without temp staff',
           'connect store directly to shipping hubs (Balíkobot, DPD, Packeta) without manual data re-entry',
           'proactively monitor transit delays and establish a streamlined return hub with photo audit',
           'automated pipeline that drafts copy, specs, and clean white studio product photos from feeds',
           'zero-touch invoice generation and bank payment matching via APIs in real time',
-          'deploy 24/7 web AI support and instant 3-second call center audio debriefs directly into CRM'
+          '24/7 web AI support and fast call center summaries directly into CRM'
         ],
-        sec1ResultT: 'What We Deployed',
-        sec1ResultDesc: 'An automation and AI layer connected directly to the storefront (Shoptet), courier networks via Balíkobot (DPD, Packeta, GLS), billing APIs, and bank statements. Live in full production since October 2026. Fully prepared for peak Q4 volume without emergency seasonal hiring and without manual error risks.',
+        sec1ResultT: 'What We Propose',
+        sec1ResultDesc: 'An automation and AI layer connected to the storefront, courier networks via Balíkobot (DPD, Packeta, GLS), billing APIs, and bank statements. Rolled out module by module, starting with what hurts most before peak season. We confirm the integrations for your systems on the first call.',
         sec2Eye: 'Our Approach',
         sec2Title: 'Four modules, seamless flow. From supplier feed to customer doorstep.',
         sec2Sub: 'Instead of dozens of hours spent clicking and forwarding spreadsheets, the entire operational flow runs inside an automated pipeline.',
@@ -501,7 +501,7 @@
           'supports in-house packing benches, dropshipping, and 3PL fulfillment via API'
         ],
         mod3Eye: '03 · Invoice & Payment Automation (Zero-touch finance)',
-        mod3Title: 'Instant document generation and 100% automated payment matching',
+        mod3Title: 'Instant document generation and automated payment matching',
         mod3Desc: 'We do not replace your trusted accounting software (Fakturoid, iDoklad, Pohoda); we connect it via API to fulfillment and banking. Invoices are issued the moment a package is packed, and payments match automatically even with typoed variable symbols.',
         mod3List: [
           'automated tax invoice creation via billing API upon package completion',
@@ -527,20 +527,20 @@
           { t: '03 · Dispatch & Balíkobot', b: '1-Click Label Printing', p: 'Scanning an order barcode prints the carrier label (DPD / Packeta) immediately on the bench.' },
           { t: '04 · Invoicing & Delivery', b: 'Watchdog & Auto-Finance', p: 'Instant invoice via API, automated payment reconciliation, and transit watchdog tracking depot delays.' }
         ],
-        sec4Eye: 'Operational Status · As of October 2026',
-        sec4Title: 'No theoretical prototypes. Running e-commerce operations ahead of peak volume.',
-        sec4Sub: 'We protect our clients under strict NDA and present only verified production metrics. This is the live status of the system deployed in October 2026 ahead of Black Friday.',
+        sec4Eye: 'What the Demo Covers',
+        sec4Title: 'Four processes you can click through in the demo.',
+        sec4Sub: 'The figures below are the targets we design for, not measured results. Real numbers will be published after the first pilot.',
         facts: [
-          { b: '0 min', s: 'manual clicking spent on issuing invoices and matching payments' },
-          { b: '2 min', s: 'average time to publish a new SKU including copy & studio photos' },
-          { b: '100%', s: 'of shipments proactively monitored by delivery watchdog to prevent returns' },
-          { b: '3 s', s: 'time to generate and file AI call summaries directly into CRM / Shoptet' }
+          { b: '≈ 0 min', s: 'target: manual invoice clicking and payment matching' },
+          { b: '2 min', s: 'target: publishing a new SKU incl. copy & photos' },
+          { b: '1 channel', s: 'store, dispatch, Balíkobot and returns in one place' },
+          { b: '3 s', s: 'target: call summary filed into CRM' }
         ],
         procs: [
-          { b: 'AI Catalog & Studio Photography', s: 'drafts copy, specs, and clean studio photos from supplier feeds', tag: 'ACTIVE' },
-          { b: 'Dispatch & Balíkobot Bridge', s: 'DPD/Packeta label printing, proactive tracking, and return hub', tag: 'ACTIVE' },
-          { b: 'Invoice & Bank Automation', s: 'instant documents via API and automated tolerant payment matching', tag: 'ACTIVE' },
-          { b: 'AI Support & Call Debrief', s: '24/7 web concierge & instant 3-second audio debriefs into CRM', tag: 'ACTIVE' }
+          { b: 'AI Catalog & Studio Photography', s: 'drafts copy, specs, and clean studio photos from supplier feeds', tag: 'IN DEMO' },
+          { b: 'Dispatch & Balíkobot Bridge', s: 'DPD/Packeta label printing, proactive tracking, and return hub', tag: 'IN DEMO' },
+          { b: 'Invoice & Bank Automation', s: 'instant documents via API and automated tolerant payment matching', tag: 'IN DEMO' },
+          { b: 'AI Support & Call Debrief', s: '24/7 web concierge & instant 3-second audio debriefs into CRM', tag: 'IN DEMO' }
         ],
         formSecEye: 'Black Friday & Peak Q4 Strategy',
         formSecTitle: 'Ready to eliminate manual bottlenecks and shipping errors before holiday rush?',
@@ -548,7 +548,7 @@
         sideCardTitle: 'How the discovery audit works:',
         sideCardSteps: [
           '1. We analyze your existing workflows (product onboarding, dispatch, billing, support).',
-          '2. We map the exact high-impact automation points with guaranteed ROI.',
+          '2. We map the exact points where automation pays off.',
           '3. We deliver an honest timeline of what can be deployed before peak season vs next quarter.',
           'The full audit investment is 100% credited toward implementation upon kickoff.'
         ],
@@ -559,9 +559,9 @@
         faqItems: [
           { q: 'Can this architecture be deployed in time for Black Friday and Christmas peak?', a: 'Yes, because our architecture is strictly modular. You do not need to deploy everything at once — before peak season, clients typically prioritize the catalog pipeline with studio photo cleanup and shipping automation (Balíkobot / couriers) with AI support, which relieves the biggest bottlenecks.' },
           { q: 'Do we need our own physical warehouse, or does this work with 3PL fulfillment?', a: 'You do not need a physical warehouse. AerisQ supports all three logistics models: 3PL Fulfillment (integrating via REST API / webhooks), dropshipping from supplier warehouses, and in-house packing benches using Balíkobot.' },
-          { q: 'Which e-commerce platforms and ERP systems can you connect to?', a: 'We connect directly with major platforms (Shoptet, WooCommerce, Shopify, custom stores), shipping hubs (Balíkobot, DPD, Packeta, GLS), accounting software (Fakturoid, iDoklad, Pohoda, Money S3), and bank APIs.' },
+          { q: 'Which e-commerce platforms and ERP systems can you connect to?', a: 'We connect directly with major platforms (Shoptet, WooCommerce, Shopify, custom stores), shipping hubs (Balíkobot, DPD, Packeta, GLS), accounting software (Fakturoid, iDoklad, Pohoda, Money S3), and bank APIs. We confirm the specific integrations for your setup on the first call.' },
           { q: 'How does AI studio photo retouching work in practice?', a: 'The pipeline takes a basic supplier photo or warehouse snapshot, automatically removes distracting backgrounds onto clean studio white or neutral gray, renders a natural soft shadow, and prepares web formats (WebP/AVIF) and social promo templates.' },
-          { q: 'Do you replace our existing billing software (Fakturoid, iDoklad, Pohoda)?', a: 'No, and we advise against it — tax and accounting compliance is best left to dedicated, compliant accounting platforms. We build a 100% automated API layer on top: issuing invoices instantly upon package dispatch and matching bank payments automatically without manual clicks.' },
+          { q: 'Do you replace our existing billing software (Fakturoid, iDoklad, Pohoda)?', a: 'No, and we advise against it — tax and accounting compliance is best left to dedicated, compliant accounting platforms. We build an automation layer on top via API: issuing invoices instantly upon package dispatch and matching bank payments automatically without manual clicks.' },
           { q: 'How is customer privacy and GDPR compliance handled for call recordings?', a: 'All audio processing occurs within encrypted European private cloud infrastructure in strict compliance with GDPR. Audio is transcribed using private models with zero third-party training, and recordings follow your data retention policies.' }
         ],
         finalEye: 'Act Ahead of Peak',
@@ -573,20 +573,20 @@
 
     strojirenstvi: {
       cs: {
-        metaTitle: 'Případová studie: systém pro strojírenství & zakázkovou výrobu — AerisQ',
-        metaDesc: 'Akviziční poptávkový kanál pro zakázkovou strojírenskou firmu: automatické vytěžování PDF výkresů, AI předkalkulace z historie zakázek a schvalovací panel pro technologa.',
+        metaTitle: 'Ukázkové řešení: systém pro strojírenství & zakázkovou výrobu — AerisQ',
+        metaDesc: 'Ukázkové řešení akvizičního poptávkového kanálu pro zakázkovou strojírenskou výrobu: automatické vytěžování PDF výkresů, AI předkalkulace z historie zakázek a schvalovací panel pro technologa.',
         crumbCurrent: 'Systém pro strojírenství & výrobu',
-        heroBadge: 'PŘÍPADOVÁ STUDIE · STROJÍRENSTVÍ & VÝROBA · VÝVOJ & PILOT OD 10/2026',
+        heroBadge: 'UKÁZKOVÉ ŘEŠENÍ · STROJÍRENSTVÍ & VÝROBA · HLEDÁME PILOTNÍHO KLIENTA',
         heroTitle: 'Akviziční poptávkový kanál: Nabídky do 15 minut.',
         heroLead: 'Zákazník nahraje technický výkres v PDF nebo CAD. AI z něj vytěží rozměry, materiál i tolerance, najde podobné realizované zakázky v ERP a navrhne předkalkulaci normohodin. Technolog zkontroluje návrh v 1-klik panelu a expeduje nabídku dřív než konkurence otevře e-mail.',
         heroCtaCall: 'Domluvit procesní audit',
         heroCtaDemo: 'Prohlédnout živou ukázku rozhraní ➔',
         check1: '✓ Bez ručního přepisování výkresů',
         check2: '✓ 100% lidská kontrola (HITL)',
-        check3: '✓ Zápis do ERP (Helios, ABRA)',
+        check3: '✓ Data připravená pro vaše ERP',
         check4: '✓ Kód i data v infrastruktuře firmy',
-        termTitle: 'aerisq-mfg-engine · rfq intake live pipeline',
-        termFoot: 'CAD & ERP PARSER ONLINE · PILOTNÍ FÁZE',
+        termTitle: 'aerisq-mfg-engine · ukázka',
+        termFoot: 'UKÁZKOVÁ DATA · SIMULACE',
         termTabs: ['VÝKRES (PDF)', 'PŘEDKALKULACE', 'SCHVÁLENÍ (HITL)', 'ERP ZÁPIS'],
         termLogs: {
           'VÝKRES (PDF)': [
@@ -609,19 +609,19 @@
           'ERP ZÁPIS': [
             ['08:32:00', 'PDF NABÍDKA', 'značková cenová nabídka #NAB-2026-441 vygenerována za 2.1 s', 'ok'],
             ['08:32:02', 'EXPEDICE', 'nabídka odeslána zákazníkovi e-mailem (celkový čas 11 minut)', 'ok'],
-            ['08:32:04', 'ERP STAGING', 'založena zakázka v ERP systému · čeká na potvrzení zákazníkem', 'ok']
+            ['08:32:04', 'ERP STAGING', 'data zakázky připravena pro ERP · čeká na potvrzení zákazníkem', 'ok']
           ]
         },
         fact1Val: '< 15 min', fact1Desc: 'Cílový čas expedice nabídky (oproti 3–4 dnům bez automatizace)',
         fact2Val: '100 %', fact2Desc: 'Lidský dozor technologa před odesláním (Human-in-the-Loop)',
-        fact3Val: '30–45 min', fact3Desc: 'Průměrná úspora času technologa na položku (odstranění ručního přepisování a počítání)',
+        fact3Val: '30–45 min', fact3Desc: 'Odhad času technologa na položku, který dnes padne na ruční přepis a počítání',
         fact4Val: '0 Kč', fact4Desc: 'Nulové náklady na nové CAD/CAM licence pro kalkulanty',
         sec1Eye: '01 · KDE VZNIKÁ ZPOŽDĚNÍ',
         sec1Title: 'Problém zakázkové strojírenské výroby',
         sec1Sub: 'V zakázkovém kovoobrábění (soustružení, frézování, zámečnictví) vyhrává zakázku ten, kdo pošle přesnou a profesionální nabídku jako první. Většina firem ale naráží na stejné úzké hrdlo.',
         sec2Eye: '02 · ŘEŠENÍ V PRAXI',
         sec2Title: 'Architektura 4 modulů akvizičního systému',
-        sec2Sub: 'Systém nestavíme jako teoretický software z katalogu. Běží přímo nad konkrétními výkresovými formáty, ceníky hutního materiálu a historií zakázek dané strojírenské firmy.',
+        sec2Sub: 'Nejde o software z katalogu. Systém se staví přímo nad výkresovými formáty, ceníky hutního materiálu a historií zakázek konkrétní firmy.',
         sec3Eye: '03 · JAK TO FUNGUJE',
         sec3Title: 'Průchod poptávky systémem',
         sec3Sub: 'Od nahrání souborů zákazníkem až po odeslanou cenovou nabídku a zápis do výroby.',
@@ -631,7 +631,7 @@
         sec5Eye: '05 · CO MUSÍTE VYČLENIT',
         sec5Title: 'Požadavky na nasazení: Lidská síla, materiál a strojní park',
         sec5Sub: 'Žádné zbytečné IT projekty ani nákupy drahého hardware. Podívejte se přesně na to, kolik lidí ze své firmy musíte zapojit, jaké materiálové vstupy potřebujeme a jaké typy CNC i konvenčních strojů systém zvládá obsloužit.',
-        sec6Eye: '06 · AKTUÁLNĚ VE VÝVOJI',
+        sec6Eye: '06 · NAVAZUJÍCÍ KROK',
         sec6Title: 'Rozšíření: Kapacitní plánování CNC strojů a směn',
         sec6Sub: 'Na akviziční kanál přirozeně navazuje další úzké hrdlo zakázkových dílen — plánování vytížení strojního parku a kapacit mistrů.',
         sec7Eye: '07 · PROCESNÍ AUDIT STROJÍRENSTVÍ',
@@ -643,20 +643,20 @@
         formSizes: ['Do 20', '20–60', 'Víc než 60']
       },
       en: {
-        metaTitle: 'Case Study: Quoting & RFQ Intake for Machining & Manufacturing — AerisQ',
-        metaDesc: 'Automated engineering drawing extraction, machine hour estimation from historical orders, and human-in-the-loop technologist oversight. Quotes dispatched in 15 minutes.',
+        metaTitle: 'Solution Blueprint: Quoting & RFQ Intake for Machining & Manufacturing — AerisQ',
+        metaDesc: 'Automated engineering drawing extraction, machine hour estimation from historical orders, and human-in-the-loop technologist oversight. Target: quotes in 15 minutes.',
         crumbCurrent: 'Machining & Manufacturing System',
-        heroBadge: 'CASE STUDY · MACHINING & MANUFACTURING · PILOT & DEVELOPMENT SINCE 10/2026',
+        heroBadge: 'MACHINING & MANUFACTURING · SOLUTION BLUEPRINT · LOOKING FOR A PILOT CLIENT',
         heroTitle: 'Automated RFQ Intake: Engineering quotes dispatched in 15 minutes.',
         heroLead: 'Clients upload technical drawings in PDF or CAD. AI parses material grades, dimensions, and tolerances, benchmarks against historical job orders in your ERP, and drafts a norm-hour cost estimate. Technologists review in a 1-click dashboard and dispatch quotes before competitors even open the email.',
         heroCtaCall: 'Book Strategy Call →',
         heroCtaDemo: 'Explore Live Solution Preview ➔',
         check1: '✓ Zero manual drawing transcription',
         check2: '✓ 100% human-in-the-loop oversight',
-        check3: '✓ ERP integration (Helios, SAP, ABRA)',
+        check3: '✓ Data prepared for your ERP',
         check4: '✓ Code & data stay in your infrastructure',
-        termTitle: 'aerisq-mfg-engine · rfq intake live pipeline',
-        termFoot: 'CAD & ERP PARSER ONLINE · PILOT PHASE',
+        termTitle: 'aerisq-mfg-engine · demo',
+        termFoot: 'SAMPLE DATA · SIMULATION',
         termTabs: ['DRAWING (PDF)', 'ESTIMATION', 'APPROVAL (HITL)', 'ERP SYNC'],
         termLogs: {
           'DRAWING (PDF)': [
@@ -679,12 +679,12 @@
           'ERP SYNC': [
             ['08:32:00', 'PDF QUOTE', 'branded quotation PDF #Q-2026-441 generated in 2.1s', 'ok'],
             ['08:32:02', 'DISPATCH', 'quote emailed to customer (turnaround: 11 minutes total)', 'ok'],
-            ['08:32:04', 'ERP STAGING', 'staging job created in ERP · awaiting client PO confirmation', 'ok']
+            ['08:32:04', 'ERP STAGING', 'job data prepared for ERP · awaiting client PO confirmation', 'ok']
           ]
         },
         fact1Val: '< 15 min', fact1Desc: 'Target quote turnaround time (compared to 3–4 days with manual workflows)',
         fact2Val: '100%', fact2Desc: 'Senior technologist oversight before client quote dispatch (Human-in-the-Loop)',
-        fact3Val: '30–45 min', fact3Desc: 'Average technologist time saved per drawing item (eliminating manual drafting and spreadsheet math)',
+        fact3Val: '30–45 min', fact3Desc: 'Estimated technologist time per drawing spent today on manual transcription and spreadsheet math',
         fact4Val: '€0', fact4Desc: 'Zero recurring CAD/CAM seat licenses required for commercial estimators',
         sec1Eye: '01 · WHERE DELAYS OCCUR',
         sec1Title: 'The operational bottleneck in custom machining',
@@ -701,7 +701,7 @@
         sec5Eye: '05 · OPERATIONAL REQUIREMENTS',
         sec5Title: 'Deployment requirements: People, materials, and machinery',
         sec5Sub: 'No expensive IT overhauls or costly CAD seats. Here is exactly what is needed from your shop.',
-        sec6Eye: '06 · IN ACTIVE DEVELOPMENT',
+        sec6Eye: '06 · NEXT STEP',
         sec6Title: 'Roadmap: Real-time machine & shift capacity planning',
         sec6Sub: 'Connecting the RFQ front-end directly to shop-floor CNC scheduling and operator availability.',
         sec7Eye: '07 · PROCESS AUDIT FOR MANUFACTURING',
@@ -716,20 +716,20 @@
 
     resort: {
       cs: {
-        metaTitle: 'Případová studie: Autonomní provoz resortu, hotelu a restaurace — AerisQ',
-        metaDesc: 'AI agent na hotelovou poštu s kontrolou recepce (HITL), automatická příjemka z fotky dodacího listu a propojení hotelu, restaurace a pivovaru. V provozu od října 2026.',
+        metaTitle: 'Ukázkové řešení: Autonomní provoz resortu, hotelu a restaurace — AerisQ',
+        metaDesc: 'AI agent na hotelovou poštu s kontrolou recepce (HITL), automatická příjemka z fotky dodacího listu a propojení hotelu, restaurace a pivovaru. Ukázka na smyšlených datech.',
         crumbCurrent: 'Autonomní provoz resortu & hotelu',
-        heroBadge: 'V PROVOZU OD ŘÍJNA 2026 · HOTELNICTVÍ & RESORT',
+        heroBadge: 'UKÁZKOVÉ ŘEŠENÍ · HOTELNICTVÍ & RESORT · HLEDÁME PILOTNÍ PROVOZ',
         heroTitle: 'Autonomní provoz resortu, hotelu a restaurace.',
-        heroLead: 'Propojili jsme hotelovou recepci v PMS, objednávky z Bookingu a e-mailu, dodací listy v restauraci a sklad vlastního pivovaru. Recepce schvaluje odpovědi jedním klikem, dodáky se načítají z fotky za 4 vteřiny a personál se věnuje hostům, ne rutinní administrativě.',
+        heroLead: 'Jak může vypadat resort, kde jsou hotelová recepce v PMS, dotazy z Bookingu a e-mailu, dodací listy v restauraci i sklad vlastního pivovaru v jednom systému. Recepce schvaluje odpovědi jedním klikem, dodáky se načítají z fotky a personál se věnuje hostům, ne administrativě. Data v ukázce jsou smyšlená.',
         heroCtaCall: 'Spočítat úsporu vašeho hotelu ↓',
         heroCtaDemo: 'Prohlédnout živou ukázku resortu →',
-        check1: '✓ 24/7 vícejazyčný concierge (30+ jazyků)',
-        check2: '✓ 100% lidská kontrola recepce (HITL)',
+        check1: '✓ Vícejazyčný concierge 24/7',
+        check2: '✓ Recepce schvaluje každou odpověď (HITL)',
         check3: '✓ Příjemky z fotky rovnou do pokladny (OCR)',
-        check4: '✓ Propojeno na Mews / Previo / Storyous',
-        termTitle: 'aerisq-hospitality-engine · resort dispatch live pipeline',
-        termFoot: 'PMS & POS INTEGRATION BUS · ONLINE VÝMĚNA DAT',
+        check4: '✓ Napojení na vaše PMS a pokladnu',
+        termTitle: 'aerisq-hospitality-engine · ukázka',
+        termFoot: 'UKÁZKOVÁ DATA · SIMULACE PROVOZU',
         termTabs: ['HOTELOVÁ POŠTA', 'DODÁKY & SKLAD', 'SMĚNY & OBSAZENOST', 'HOTEL ↔ RESTAURACE'],
         termLogs: {
           'HOTELOVÁ POŠTA': [
@@ -758,17 +758,17 @@
             ['19:42:07', 'SKLAD PIVOVARU', 'odpis 2x ležák 12° zaznamenán v centrálním skladu pivovaru', 'ok']
           ]
         },
-        fact1Val: '< 30 sec', fact1Desc: 'Průměrná doba přípravy vícejazyčné odpovědi hostovi (Booking / e-mail)',
+        fact1Val: '< 30 s', fact1Desc: 'Cíl: příprava vícejazyčné odpovědi hostovi (Booking / e-mail)',
         fact2Val: '100 %', fact2Desc: 'Lidský dohled personálu recepce před odesláním (Human-in-the-Loop)',
-        fact3Val: '~4 sec', fact3Desc: 'Vytěžení papírového dodacího listu z fotky mobilem rovnou do skladu',
-        fact4Val: '+18 %', fact4Desc: 'Nárůst doplňkových tržeb (wellness, degustace, parkování) přes včasný upsell',
+        fact3Val: 'foto', fact3Desc: 'Dodací list stačí vyfotit mobilem, příjemka se připraví do skladu',
+        fact4Val: '1 fronta', fact4Desc: 'Booking, web i e-mail hostů v jedné schránce',
         sec1Eye: '01 · ÚZKÁ HRDLA HOTELŮ A RESORTŮ',
         sec1Title: 'Kde vzniká chaos, zpoždění a vyčerpání personálu',
         sec1Sub: 'Typický resort s 30–80 pokoji, restaurací a wellness čelí roztříštěným datům napříč několika nesouvisejícími systémy. Personál tráví hodiny denně zbytečným přeposíláním informací a papírováním.',
         sec2Eye: '02 · ARCHITEKTURA SYSTÉMU AERISQ',
         sec2Title: 'Čtyři pilíře autonomního provozu',
-        sec2Sub: 'Nestavíme další uzavřenou aplikaci, kterou byste se museli učit. Nasazujeme inteligentní vrstvu přímo nad vaše stávající PMS (Mews, Previo, HotelTime) a pokladní systémy (Storyous, Dotykačka, Vento).',
-        sec3Eye: '03 · JEDEN DEN V PROVOZU',
+        sec2Sub: 'Nestavíme další uzavřenou aplikaci, kterou byste se museli učit. Inteligentní vrstva jde nad vaše stávající PMS (např. Mews, Previo, HotelTime) a pokladnu (např. Storyous, Dotykačka). Konkrétní napojení ověříme v discovery.',
+        sec3Eye: '03 · MODELOVÝ DEN',
         sec3Title: 'Jak vypadá provoz resortu s asistencí AI',
         sec3Sub: 'Od ranního check-outu po noční samoobslužný příjezd. Podívejte se, jak se jednotlivé moduly synchronizují v průběhu celého dne.',
         sec4Eye: '04 · NEZÁVAZNÁ KONZULTACE',
@@ -782,20 +782,20 @@
         sec5Title: 'Vše, co potřebujete vědět před nasazením'
       },
       en: {
-        metaTitle: 'Case Study: Autonomous Operations for Resorts, Hotels & Dining — AerisQ',
-        metaDesc: 'AI guest messaging assistant with human-in-the-loop reception approval, mobile delivery note OCR into POS inventory, and unified management across hotel, dining, and craft brewery. Live since October 2026.',
+        metaTitle: 'Solution Blueprint: Autonomous Operations for Resorts, Hotels & Dining — AerisQ',
+        metaDesc: 'AI guest messaging assistant with human-in-the-loop reception approval, mobile delivery note OCR into POS inventory, and unified management across hotel, dining, and craft brewery. Demo on fictional data.',
         crumbCurrent: 'Autonomous Resort Operations',
-        heroBadge: 'LIVE IN PRODUCTION SINCE OCT 2026 · HOSPITALITY & RESORT',
+        heroBadge: 'HOSPITALITY & RESORT · SOLUTION BLUEPRINT · LOOKING FOR A PILOT PROPERTY',
         heroTitle: 'Autonomous resort operations: Front desk, guest inbox, F&B and craft brewery.',
-        heroLead: 'We unified front desk PMS workflows, guest inquiries from OTAs and email, restaurant supplier delivery note ingestion, and brewery stock control. Front desk staff approve multilingual replies in 1 click, delivery notes parse into inventory in 4 seconds, and staff focus on guests, not paperwork.',
+        heroLead: 'What a resort looks like when front desk PMS workflows, guest inquiries from OTAs and email, restaurant delivery notes, and brewery stock live in one system. Front desk staff approve multilingual replies in 1 click, delivery notes are read from a photo, and staff focus on guests, not paperwork. The demo runs on fictional data.',
         heroCtaCall: 'Calculate Hotel ROI ↓',
         heroCtaDemo: 'Explore Live Resort Preview →',
-        check1: '✓ 24/7 multilingual guest concierge (30+ languages)',
-        check2: '✓ 100% front desk staff confirmation (HITL)',
+        check1: '✓ 24/7 multilingual guest concierge',
+        check2: '✓ Front desk approves every reply (HITL)',
         check3: '✓ Delivery notes from photo into POS inventory (OCR)',
-        check4: '✓ Native sync with Mews, Previo & Storyous',
-        termTitle: 'aerisq-hospitality-engine · resort dispatch live pipeline',
-        termFoot: 'PMS & POS INTEGRATION BUS · REAL-TIME SYNC',
+        check4: '✓ Connects to your PMS and POS',
+        termTitle: 'aerisq-hospitality-engine · demo',
+        termFoot: 'SAMPLE DATA · SIMULATED OPERATIONS',
         termTabs: ['GUEST INBOX', 'DELIVERY NOTES', 'SHIFTS & OCCUPANCY', 'HOTEL ↔ RESTAURANT'],
         termLogs: {
           'GUEST INBOX': [
@@ -824,17 +824,17 @@
             ['19:42:07', 'STOCK', 'craft beer keg depletion logged in brewery inventory bus', 'ok']
           ]
         },
-        fact1Val: '< 30 sec', fact1Desc: 'Average time to draft contextual multilingual replies to incoming guest queries',
+        fact1Val: '< 30 s', fact1Desc: 'Target: drafting a multilingual reply to a guest query',
         fact2Val: '100%', fact2Desc: 'Front desk staff oversight before guest dispatch (Human-in-the-Loop)',
-        fact3Val: '~4 sec', fact3Desc: 'Mobile photo OCR ingestion of paper delivery notes directly into POS stock',
-        fact4Val: '+18%', fact4Desc: 'Growth in ancillary revenues (wellness, tastings, parking) via automated pre-arrival upsell',
+        fact3Val: 'photo', fact3Desc: 'Snap the paper delivery note, the stock intake is prepared',
+        fact4Val: '1 queue', fact4Desc: 'Booking, web and email guest messages in one inbox',
         sec1Eye: '01 · HOSPITALITY & RESORT BOTTLENECKS',
         sec1Title: 'Where operational chaos, friction, and staff exhaustion occur',
         sec1Sub: 'A typical resort property with 30–80 rooms, dining, and wellness deals with fragmented data across disconnected legacy systems. Teams spend hours every day re-typing information between screens.',
         sec2Eye: '02 · THE AERISQ SYSTEM ARCHITECTURE',
         sec2Title: 'Four pillars of autonomous resort operations',
-        sec2Sub: 'We do not introduce another rigid software portal to learn. We deploy an intelligent automation layer on top of your existing PMS (Mews, Previo, HotelTime) and POS systems (Storyous, Dotykačka, Vento).',
-        sec3Eye: '03 · A DAY IN OPERATIONS',
+        sec2Sub: 'We do not introduce another rigid software portal to learn. The automation layer sits on top of your existing PMS (e.g. Mews, Previo, HotelTime) and POS (e.g. Storyous, Dotykačka). We confirm the integrations in discovery.',
+        sec3Eye: '03 · A MODEL DAY',
         sec3Title: 'How resort operations run with AI assistance',
         sec3Sub: 'From morning departures to self-service midnight arrivals. See how each module synchronizes throughout the day.',
         sec4Eye: '04 · EXPLORATORY CONSULTATION',
