@@ -101,6 +101,23 @@ export default function AuditCta({ t, lang }: { t: ReturnType<typeof getDictiona
   void savedMonthly;
   const currencySymbol = roi.roiCurrency === "GBP" ? "£" : "€";
 
+  const isNameValid = name.trim().length > 0;
+  const isEmailValid = /\S+@\S+\.\S+/.test(email);
+
+  const stepNames = isCs
+    ? [
+        "01 · Zaměření & Sektor",
+        "02 · Rozpočet & Rozsah",
+        "03 · Architektura & Kontext",
+        "04 · Kontaktní údaje",
+      ]
+    : [
+        "01 · Focus & Sector",
+        "02 · Budget & Scale",
+        "03 · Architecture & Context",
+        "04 · Contact Details",
+      ];
+
   const userSys = qualValues[0] || (isCs ? "vaše stávající systémy" : "your existing systems");
   const userBottleneck = qualValues[1] || (isCs ? "identifikovanou manuální rutinu" : "identified manual bottlenecks");
   const userVolume = qualValues[2] || (isCs ? "váš provozní rozsah" : "your operational volume");
@@ -204,12 +221,15 @@ export default function AuditCta({ t, lang }: { t: ReturnType<typeof getDictiona
         {!submitted && (
           <>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 28 }}>
-              <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11.5, color: "#71717a" }}>
-                {t.stepLabel} 0{step} / 04
+              <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 12, color: "#a1a1aa", letterSpacing: ".02em" }}>
+                {stepNames[step - 1]}
               </span>
               <div style={{ flex: 1, height: 2, background: "rgba(255,255,255,.08)", margin: "0 16px", position: "relative" }}>
                 <div style={{ height: "100%", background: accent, width: progressPct, transition: "width .3s" }} />
               </div>
+              <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11.5, color: accent, fontWeight: 700 }}>
+                0{step} / 04
+              </span>
             </div>
 
             {step === 1 && (
@@ -283,11 +303,56 @@ export default function AuditCta({ t, lang }: { t: ReturnType<typeof getDictiona
 
             {step === 4 && (
               <>
-                <h3 style={{ fontFamily: "'Unbounded', sans-serif", fontSize: 18, fontWeight: 700, margin: "0 0 20px" }}>{t.step4Title}</h3>
+                <h3 style={{ fontFamily: "'Unbounded', sans-serif", fontSize: 18, fontWeight: 700, margin: "0 0 16px" }}>{t.step4Title}</h3>
+                {savedYearly > 0 && (
+                  <div
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 10,
+                      padding: "10px 14px",
+                      background: "rgba(52,211,153,0.06)",
+                      border: "1px solid rgba(52,211,153,0.25)",
+                      borderRadius: 6,
+                      marginBottom: 18,
+                      fontSize: 12.5,
+                      fontFamily: "'Geist Mono', monospace",
+                      color: "#fafafa",
+                    }}
+                  >
+                    <span style={{ width: 6, height: 6, borderRadius: "50%", background: accent, boxShadow: `0 0 8px ${accent}`, display: "inline-block", flexShrink: 0 }} />
+                    <span>
+                      {isCs
+                        ? `Kalkulace úspory propojena: ~${fteSaved} FTE (~${savedCzkYearlyFormatted} Kč/rok)`
+                        : `ROI model linked: ~${fteSaved} FTE (~${currencySymbol}${savedCzkYearlyFormatted}/yr)`}
+                    </span>
+                  </div>
+                )}
                 <div style={{ display: "flex", flexDirection: "column", gap: 14, marginBottom: 28 }}>
                   <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(140px,1fr))", gap: 12 }}>
-                    <input placeholder={t.namePlaceholder} value={name} onChange={(e) => setName(e.target.value)} style={inputStyle} />
-                    <input placeholder={t.emailPlaceholder} value={email} onChange={(e) => setEmail(e.target.value)} style={inputStyle} />
+                    <input
+                      placeholder={t.namePlaceholder}
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      style={{
+                        ...inputStyle,
+                        borderColor: isNameValid ? "rgba(52,211,153,0.4)" : "rgba(255,255,255,.14)",
+                        boxShadow: isNameValid ? "0 0 10px rgba(52,211,153,0.08)" : "none",
+                        transition: "border-color 0.2s ease, box-shadow 0.2s ease",
+                      }}
+                    />
+                    <input
+                      placeholder={t.emailPlaceholder}
+                      type="email"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      style={{
+                        ...inputStyle,
+                        borderColor: isEmailValid ? "rgba(52,211,153,0.4)" : "rgba(255,255,255,.14)",
+                        boxShadow: isEmailValid ? "0 0 10px rgba(52,211,153,0.08)" : "none",
+                        transition: "border-color 0.2s ease, box-shadow 0.2s ease",
+                      }}
+                    />
                   </div>
                   <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(140px,1fr))", gap: 12 }}>
                     <input placeholder={t.companyPlaceholder} value={company} onChange={(e) => setCompany(e.target.value)} style={inputStyle} />
@@ -308,7 +373,29 @@ export default function AuditCta({ t, lang }: { t: ReturnType<typeof getDictiona
                   <button onClick={goBack} style={backBtnStyle}>
                     {t.backBtn}
                   </button>
-                  <button onClick={handleSubmit} disabled={cannotSubmit} style={submitBtnStyle}>
+                  <button
+                    onClick={handleSubmit}
+                    disabled={cannotSubmit}
+                    style={{
+                      ...submitBtnStyle,
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: 8,
+                    }}
+                  >
+                    {submitting && (
+                      <span
+                        style={{
+                          width: 13,
+                          height: 13,
+                          border: "2px solid #000",
+                          borderTopColor: "transparent",
+                          borderRadius: "50%",
+                          animation: "spin 0.6s linear infinite",
+                          display: "inline-block",
+                        }}
+                      />
+                    )}
                     {submitting ? t.submitBtnLoading : t.submitBtn}
                   </button>
                 </div>

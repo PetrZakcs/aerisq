@@ -2,6 +2,7 @@
 
 import type { getDictionary, Lang } from "@/lib/i18n";
 import { useRoiState } from "@/lib/RoiContext";
+import { useAnimatedNumber } from "@/components/ui/AnimatedNumber";
 
 const accent = "#34d399";
 const HOURLY_RATE_CZK = 280;
@@ -25,8 +26,12 @@ export default function RoiCalculator({ t, lang }: { t: ReturnType<typeof getDic
   const fteSaved = (savedHoursMonthly / 160).toFixed(1);
   const currencySymbol = currency === "GBP" ? "£" : "€";
   const locale = lang === "cs" ? "cs-CZ" : "en-US";
-  const savedMonthlyFormatted = savedMonthly.toLocaleString(locale);
-  const savedYearlyFormatted = savedYearly.toLocaleString(locale);
+
+  const animatedMonthly = useAnimatedNumber(savedMonthly);
+  const animatedYearly = useAnimatedNumber(savedYearly);
+
+  const savedMonthlyFormatted = animatedMonthly.toLocaleString(locale);
+  const savedYearlyFormatted = animatedYearly.toLocaleString(locale);
 
   const roiMonthlyDisplay = lang === "cs" ? `${savedMonthlyFormatted} Kč ${t.roiPerMonth}` : `${currencySymbol}${savedMonthlyFormatted} ${t.roiPerMonth}`;
   const roiYearlyDisplay = lang === "cs" ? `${savedYearlyFormatted} Kč ${t.roiPerYear}` : `${currencySymbol}${savedYearlyFormatted} ${t.roiPerYear}`;
