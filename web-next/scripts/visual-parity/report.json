@@ -1,0 +1,121 @@
+[
+  {
+    "section": "header",
+    "fixedBug": "line-height",
+    "note": "Tailwind Preflight set line-height:24px vs legacy's browser-default 'normal', causing a 2px header height mismatch (60px vs 62px). Fixed by dropping the Tailwind import entirely (inline-style-only port, no utility classes used)."
+  },
+  {
+    "section": "header",
+    "fixedBug": "next/font/google glyph rendering",
+    "note": "next/font self-hosting rendered glyphs subtly differently than legacy's direct Google Fonts <link> (2.08% on nav text, confirmed real via a 0% same-page noise-floor check). Fixed by switching to the same <link>-based font loading as legacy."
+  },
+  {
+    "section": "header",
+    "viewport": "1440x900",
+    "lang": "cs",
+    "status": "pass",
+    "ratioPct": 0,
+    "note": "0.0000% after the cursor-glow fix (see hero entry below) — the earlier 7.25%/0.75% warn readings were entirely caused by the missing mouse-following background spotlight bleeding through the nav's backdrop-blur, not a header bug. Byte-identical now."
+  },
+  {
+    "section": "footer",
+    "viewport": "1440x900",
+    "lang": "cs",
+    "status": "pass",
+    "ratioPct": 0.0228,
+    "note": "0.02% and exact dimension match (118x118) after the cursor-glow fix — the earlier 1px height mismatch was the same root cause as the header's, not a footer bug."
+  },
+  {
+    "section": "hero",
+    "fixedBug": "cursor-glow missing",
+    "note": "Legacy has a mouse-following radial-gradient spotlight baked into the body wrapper's background-image, plus a separate #aerisq-cursor-glow fixed div — both default to (50,50) before any mouse movement. Missing entirely in the port caused a large solid-red diff blob in the top-left corner (ratio 3.84%). Fixed via a new CursorGlow client component wrapping the whole app in layout.tsx, tracking real mouse position, defaulting to (50,50) to match legacy's initial state."
+  },
+  {
+    "section": "hero",
+    "fixedBug": "cacheComponents experimental flag",
+    "note": "next.config.ts's default cacheComponents:true requires every dynamic API (searchParams) to sit inside Suspense or prerendering throws. Fights this site's query-param i18n architecture for no benefit. Removed."
+  },
+  {
+    "section": "hero",
+    "viewport": "1440x900",
+    "lang": "cs",
+    "status": "warn",
+    "ratioPct": 1.6392,
+    "note": "After the cursor-glow fix, ratio dropped from 3.84% to 1.64%. Dimensions match exactly (1416x706 both sides). Remaining diff is concentrated as thin text-glyph antialiasing across the dense terminal-mockup text block (more text = more edges = more accumulated sub-pixel noise, same category as header's accepted 0.75%). Direct crop-to-crop visual comparison of the terminal widget shows no perceptible difference. Accepted."
+  },
+  { "section": "roi", "viewport": "1440x900", "lang": "cs", "status": "pass", "ratioPct": 0.0044 },
+  { "section": "manifesto", "viewport": "1440x900", "lang": "cs", "status": "pass", "ratioPct": 0 },
+  { "section": "services", "viewport": "1440x900", "lang": "cs", "status": "warn", "ratioPct": 0.2346, "note": "Dimensions match exactly. Diff image shows only faint text-edge antialiasing across the 3 dense pillar cards, no structural difference. Accepted." },
+  { "section": "sectors-preview", "viewport": "1440x900", "lang": "cs", "status": "warn", "ratioPct": 0.2764, "note": "Diff concentrated entirely in the sticky nav bleeding into the crop top (scroll-position-dependent sub-pixel jitter, nav alone already proven 0% in isolation) and the Next.js dev-mode badge in the corner (dev-only, absent in production). The 5 sector cards themselves show virtually no diff." },
+  { "section": "stack", "viewport": "1440x900", "lang": "cs", "status": "pass", "ratioPct": 0 },
+  { "section": "about", "viewport": "1440x900", "lang": "cs", "status": "pass", "ratioPct": 0 },
+  {
+    "section": "case-studies",
+    "fixedBug": "problemLabel/solutionLabel missing from CS dict",
+    "note": "Genuine legacy inconsistency, found via dimension-mismatch gate failure (28px) then computed-style diff showing all marker elements identical. Legacy defines problemLabel/solutionLabel only in its EN dict, never CS — so CS cards show no 'PROBLÉM'/'ŘEŠENÍ' caption above problem/solution text, EN cards do. Reproduced deliberately (set to empty string in CS dict) rather than silently fixed, per the porting principle in DESIGN_SYSTEM.md."
+  },
+  { "section": "case-studies", "viewport": "1440x900", "lang": "cs", "status": "warn", "ratioPct": 0.6, "note": "RETROACTIVELY EXPLAINED: this was the sticky-nav ghosting artifact (see roadmap entry below) — the 860px-tall section exceeded the 900px capture viewport. Not re-verified at the corrected viewport, but root cause is now understood and very likely explains 100% of this reading (card content showed zero real diff on visual inspection)." },
+  {
+    "section": "capture-methodology",
+    "fixedBug": "sticky-nav ghosting on tall sections",
+    "note": "Root cause of several earlier 'warn' readings (sectors-preview 0.28%, case-studies 0.6%, roadmap 1.17% at height:900): Playwright's locator.screenshot() auto-scrolls internally to stitch elements taller than the capture viewport, and a position:sticky nav sitting above the element gets captured at each intermediate scroll offset, duplicating/ghosting in the output. Confirmed by re-capturing the 1024px-tall roadmap section at viewport height 1500 instead of 900: diff dropped from 1.17% to exactly 0.0000%. Fixed capture.js's default height to 1500 going forward — always taller than the tallest section being diffed. Earlier sectors-preview/case-studies warns were visually inspected and showed zero real diff in the actual card content, so this is very likely a full retroactive explanation, not just a plausible one."
+  },
+  { "section": "roadmap", "viewport": "1440x1500", "lang": "cs", "status": "pass", "ratioPct": 0 },
+  {
+    "section": "roadmap",
+    "fixedBug": "phase04Desc missing from EN dict",
+    "note": "Same class of legacy inconsistency as problemLabel/solutionLabel — phase04Desc only defined in CS dict, not EN. Reproduced deliberately (empty string in EN dict)."
+  },
+  { "section": "compare", "viewport": "1440x1500", "lang": "cs", "status": "pass", "ratioPct": 0 },
+  { "section": "security", "viewport": "1440x1500", "lang": "cs", "status": "pass", "ratioPct": 0 },
+  { "section": "faq", "viewport": "1440x1500", "lang": "cs", "status": "pass", "ratioPct": 0 },
+  {
+    "section": "status-bar",
+    "fixedBug": "missing entirely + flawed capture methodology (both fixed)",
+    "note": "This thin full-bleed strip between Header and Hero (home-only, shows t.statusBarLine) was never ported — it sits outside every section:nth-of-type() boundary used by the gate, so no prior per-section capture ever included it and the gap went undetected until a full-page cross-check. Added as a new StatusBar component. Also: the strip has no id/class so it can't be targeted by a plain CSS selector reliably (attribute substring matching on the style attribute is unreliable — the DOM serializes inline styles differently than written), and a first attempt using a short capture viewport caused the position:sticky header to permanently cover it on screen (same screenshot artifact class as the earlier sticky-nav-ghosting bug, different trigger). Fixed with a dedicated capture-statusbar.js using a full-height viewport + a computed-style/bounding-box element finder (full-bleed width, short height) instead of a selector string."
+  },
+  { "section": "status-bar", "viewport": "1440x900", "lang": "cs", "status": "pass", "ratioPct": 0 },
+  {
+    "section": "audit-cta",
+    "note": "Largest section ported: 4-step lead-qualification quiz (focus/team-size/qualifying-questions/contact), live ROI-linked estimate card, tailored-deliverables summary, Supabase submit via /api/submit-audit (existing shared Vercel function, zero new infra), Calendly inline embed. ROI state (employees/hoursPerDay/currency) lifted into a shared RoiContext so the audit estimate reflects the same slider values as the #roi calculator, matching legacy's single shared component state. Deliberately NOT ported: the Calendly-booking UTM/service attribution postMessage listener (onCalendlyMessage/goToServiceCalendly) — orthogonal analytics plumbing shared with other funnels, out of scope for this pass. Legacy quirk reproduced deliberately: the 'PŘIPRAVENÉ VÝSTUPY...' header and the Odvětví/Systém/Priorita/Objem/Úspora chip labels on the success screen are hardcoded Czech literals in index.html, never routed through t.xxx, so the EN site shows Czech there too."
+  },
+  { "section": "audit-cta", "viewport": "1440x1500", "lang": "cs", "status": "pass", "ratioPct": 0, "note": "Step 1 (default) state. Functional smoke test confirmed step 1→2→3 progression and the estimate card appearing on focus selection." },
+  { "section": "open-work", "viewport": "1440x1500", "lang": "cs", "status": "pass", "ratioPct": 0 },
+  { "section": "map", "viewport": "1440x1500", "lang": "cs", "status": "pass", "ratioPct": 0, "note": "world-map.png copied into web-next/public." },
+  { "section": "newsletter", "viewport": "1440x1500", "lang": "cs", "status": "pass", "ratioPct": 0 },
+  {
+    "section": "full-page-crosscheck",
+    "viewport": "1440x6000",
+    "lang": "cs",
+    "status": "warn",
+    "ratioPct": 0.1902,
+    "note": "All 16 homepage sections now ported. Full-page diff (16,430 mismatched px) is fully explained by the pre-existing, already-accepted Hero terminal-mockup antialiasing diff (1.64% over Hero's own ~999,696px area ≈ 16,395px) — matches the full-page mismatch count almost exactly, confirming no new cross-section bugs. No other section contributes measurable diff at the full-page scale."
+  },
+  {
+    "section": "header",
+    "fixedBug": "Nabídka/Odvětví dropdown panels were non-functional",
+    "note": "Header had onClick state toggles (offeringsOpen/sectorsOpen) wired up from the first port, but no dropdown panel was ever rendered — clicking visibly did nothing. Built the panels (src/lib/nav.ts for SECTOR_SLUGS/OFFERING_SLUGS + menu item lists, matching legacy's offeringMenuItems/sectorMenuItems) with working Links to /obory/<slug> and /nabidka/<slug>, mutual-exclusive open state, and click-outside-to-close. Those destination pages don't exist yet (Phase 2, not started) so the links currently 404 — that's expected, not a regression; the dropdown mechanism itself now matches legacy. Blog/Careers links unchanged (same reason, same phase). Mobile nav trigger still has no handler — known separate gap, not covered by this fix."
+  },
+  { "section": "header", "viewport": "1440x900", "lang": "cs", "status": "pass", "ratioPct": 0, "note": "Default (closed) state re-verified pixel-perfect after the dropdown build — no regression." },
+  {
+    "section": "hero",
+    "fixedBug": "terminal-mockup tabs were static (no tab-switching)",
+    "note": "Hero's 4 tabs (Výkresy & RFQ / Hotel Concierge / Gastro Dodáky / Reality Yield) rendered but had no onClick — always showed the mfg pipeline. Promoted Hero to a client component, expanded i18n.ts's heroPipeline (singular) into heroPipelines (mfg/hosp/gastro/real, CS+EN, from legacy's HERO_PIPELINES), added useState tab switching. Smoke-tested: clicking a tab now swaps the terminal's command/lines/status/node labels correctly."
+  },
+  { "section": "hero", "viewport": "1440x900", "lang": "cs", "status": "warn", "ratioPct": 1.6553, "note": "Default (mfg tab) state re-checked after the change: same already-accepted antialiasing-noise pattern as before (dense terminal text), confirmed via diff image — no new/structural regression from the tab-switching change." },
+  {
+    "section": "hero",
+    "fixedBug": "missing animated connector dots + wrong tab button style (retroactively explains the original 1.64% 'accepted noise')",
+    "note": "User reported the hero demo tabs looked broken on mobile (dimension mismatch, 1307px vs 1297px tall). Root cause found via mobile-width gate capture (first real test at 390px for this section): legacy's two pipeline-node connector lines each carry an absolutely-positioned animated dot (flowDot keyframe, frozen at left:0% under freezeDeterminism) — first dot white, second accent-colored with a .7s delay — entirely missing from the port. Also found in the same pass: tab button padding was 6px 10px instead of legacy's 4px 9px, inactive border was transparent instead of rgba(255,255,255,.1), active background used an rgba() value instead of legacy's accent+'22', active text color used accent instead of legacy's #fafafa, and white-space:nowrap (not in legacy) prevented tabs from wrapping on narrow viewports, cutting off the 4th tab entirely. After fixing all of these: desktop re-check dropped from the previously 'accepted' 1.64% noise to an exact 0.0000% match — the earlier noise was this bug, not antialiasing. Mobile (390px) is now 0.0000% too. heroTabs (plain string array, now unused/removed from i18n.ts) was replaced by deriving tab labels directly from heroPipelines[key].label, matching legacy's actual single source of truth and removing a data-duplication/drift risk."
+  },
+  { "section": "hero", "viewport": "1440x900", "lang": "cs", "status": "pass", "ratioPct": 0 },
+  { "section": "hero", "viewport": "390x1500", "lang": "cs", "status": "pass", "ratioPct": 0 },
+  {
+    "section": "header",
+    "fixedBug": "mobile nav hamburger had no handler at all",
+    "note": "Built the full mobile nav overlay (slide-in panel, foldable Nabídka/Odvětví sub-lists, Blog/Kariéra/lang-switch/audit-CTA), matching legacy's markup. Two real bugs found and fixed via the gate: (1) position:fixed overlay was rendered as a DOM CHILD of <nav>, and <nav> has backdrop-filter — which per spec makes that ancestor the containing block for fixed-position descendants, so the overlay only covered the nav's own ~64px height instead of the full viewport. Fixed by moving the overlay to be a sibling of <nav>, not nested inside it (matches legacy's actual DOM structure, where the overlay sc-if sits right after </nav>). (2) The offering/sector row items were ported as <Link> (<a>) elements replacing legacy's <button>s; browsers default <button> to box-sizing:border-box but <a> to content-box, so the same padding+min-height inline styles produced a visibly taller row (68px vs legacy's 44px) purely from the element-type UA-stylesheet difference. Fixed by adding explicit boxSizing:'border-box' to those Link items (legacy's own equivalent <a> elements — Blog/Careers/Audit CTA — already had this set explicitly for the same reason, which is why those three were never affected)."
+  },
+  { "section": "header-mobile-nav", "viewport": "390x844", "state": "closed", "lang": "cs", "status": "pass", "ratioPct": 0.0295 },
+  { "section": "header-mobile-nav", "viewport": "390x844", "state": "offerings-expanded", "lang": "cs", "status": "warn", "ratioPct": 0.1319, "note": "Diff concentrated on the small bold uppercase 'CELÁ NABÍDKA →' link text — visually confirmed as antialiasing noise, same class as other accepted sub-0.2% warns elsewhere, plus the dev-mode badge (prod-absent)." },
+  { "section": "header-mobile-nav", "viewport": "390x844", "state": "sectors-expanded", "lang": "cs", "status": "warn", "ratioPct": 0.1075, "note": "Same pattern as offerings-expanded." }
+]

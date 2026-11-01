@@ -1,0 +1,44 @@
+import type { NextConfig } from "next";
+
+const nextConfig: NextConfig = {
+  turbopack: {
+    root: __dirname,
+  },
+  async redirects() {
+    return [
+      { source: "/obory/reality", destination: "/obory/reality-development", permanent: true },
+      { source: "/obory/stavebnictvi", destination: "/obory/reality-development", permanent: true },
+      { source: "/obory/hotelnictvi-gastro", destination: "/obory/hotelnictvi-restaurace", permanent: true },
+      { source: "/obory/vyroba", destination: "/obory/strojirenstvi-vyroba", permanent: true },
+      { source: "/industries/manufacturing", destination: "/industries/machining-manufacturing", permanent: true },
+      { source: "/nabidka/trenink-tymu", destination: "/nabidka/trenink-a-prednasky", permanent: true },
+      { source: "/nabidka/on-premise-ai", destination: "/nabidka", permanent: true },
+      { source: "/sectors", destination: "/industries", permanent: true },
+      { source: "/sectors/:slug", destination: "/industries/:slug", permanent: true },
+      { source: "/offering", destination: "/services", permanent: true },
+      { source: "/offering/:slug", destination: "/services/:slug", permanent: true },
+      { source: "/blog", destination: "/", permanent: false },
+      { source: "/blog/:path*", destination: "/", permanent: false },
+      { source: "/clients", destination: "/portal", permanent: true },
+      { source: "/clients/:path*", destination: "/portal/:path*", permanent: true },
+    ];
+  },
+  async rewrites() {
+    return [
+      { source: "/en", destination: "/?lang=en" },
+      { source: "/admin", destination: "/admin.html" },
+      { source: "/portal", destination: "/portal.html" },
+      { source: "/portal/:path*", destination: "/portal.html" },
+      { source: "/case-studies", destination: "/" },
+      { source: "/case-studies/:slug", destination: "/case-studies/:slug.html" },
+      { source: "/demo/:slug", destination: "/demo/:slug.html" },
+      { source: "/careers", destination: "/" },
+      { source: "/industries", destination: "/obory?lang=en" },
+      { source: "/services", destination: "/nabidka?lang=en" },
+      { source: "/services/:slug", destination: "/nabidka/:slug?lang=en" },
+      { source: "/industries/:slug", destination: "/obory/:slug?lang=en" },
+    ];
+  },
+};
+
+export default nextConfig;
