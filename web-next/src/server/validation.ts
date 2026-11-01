@@ -1,0 +1,78 @@
+import { z } from 'zod';
+
+export const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+export const auditSchema = z.object({
+  name: z.string().trim().min(1, 'Jméno je povinné').max(120),
+  email: z.string().trim().regex(EMAIL_REGEX, 'Neplatný formát e-mailu').max(200),
+  company: z.string().trim().max(300).optional().default(''),
+  phone: z.string().trim().max(100).optional().default(''),
+  website: z.string().trim().max(300).optional().default(''),
+  problem: z.string().trim().max(4000).optional().default(''),
+  focus: z.string().trim().max(100).optional().default(''),
+  budget: z.string().trim().max(100).optional().default(''),
+  lang: z.enum(['cs', 'en']).optional().default('cs'),
+  qualification: z.record(z.string().max(100), z.string().max(200)).optional().nullable(),
+  roiEmployees: z.coerce.number().int().min(0).max(100000).optional().nullable(),
+  roiHoursPerWeek: z.coerce.number().int().min(0).max(168).optional().nullable(),
+  roiSavedHoursMonthly: z.coerce.number().int().min(0).max(1000000).optional().nullable(),
+  roiSavedYearly: z.coerce.number().int().min(0).max(1000000000).optional().nullable(),
+  roiCurrency: z.enum(['CZK', 'EUR', 'GBP']).optional().default('CZK'),
+  // Honeypot field
+  website_hp: z.string().optional(),
+});
+
+export type AuditInput = z.infer<typeof auditSchema>;
+
+export const demoLeadSchema = z
+  .object({
+    name: z.string().trim().max(120).optional().default(''),
+    email: z
+      .string()
+      .trim()
+      .max(200)
+      .optional()
+      .nullable()
+      .transform((val) => (val && EMAIL_REGEX.test(val) ? val : null)),
+    company: z.string().trim().max(300).optional().default(''),
+    phone: z.string().trim().max(100).optional().default(''),
+    sector: z.string().trim().max(60).optional().default('general'),
+    scenario: z.string().trim().max(60).optional().default('sector_audit'),
+    ecomPlatform: z.string().trim().max(60).optional().default(''),
+    platform: z.string().trim().max(60).optional().default(''),
+    roiContext: z.string().trim().max(300).optional().nullable(),
+    details: z.string().trim().max(1000).optional().nullable(),
+    utmSource: z.string().trim().max(200).optional().default(''),
+    utmMedium: z.string().trim().max(200).optional().default(''),
+    utmCampaign: z.string().trim().max(200).optional().default(''),
+    lang: z.enum(['cs', 'en']).optional().default('cs'),
+    abTestName: z.string().max(100).optional(),
+    abVariant: z.string().max(20).optional(),
+    // Honeypot field
+    demoHp: z.string().optional(),
+  })
+  .refine(
+    (data) => {
+      // Must have either company or name with valid email
+      return (
+        data.company.length > 0 ||
+        (data.name.length > 0 && data.email !== null) ||
+        data.email !== null
+      );
+    },
+    {
+      message: 'Uveďte prosím firmu nebo kontaktní jméno s platným e-mailem.',
+      path: ['email'],
+    }
+  );
+
+export type DemoLeadInput = z.infer<typeof demoLeadSchema>;
+
+export const newsletterSchema = z.object({
+  email: z.string().trim().regex(EMAIL_REGEX, 'Neplatný formát e-mailu').max(200),
+  lang: z.enum(['cs', 'en']).optional().default('cs'),
+  // Honeypot field
+  website_hp: z.string().optional(),
+});
+
+export type NewsletterInput = z.infer<typeof newsletterSchema>;
