@@ -46,3 +46,4 @@ export async function sendEmail({ to, subject, html, from = DEFAULT_FROM }: Send
     return false;
   }
 }
+

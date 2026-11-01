@@ -56,3 +56,4 @@ export async function selectRows<T = Record<string, unknown>>(table: string, que
 
   return (await res.json()) as T[];
 }
+

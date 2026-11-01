@@ -240,6 +240,9 @@ export default function Header() {
             </div>
           )}
         </div>
+        <Link href="/case-studies" style={{ color: "#a1a1aa", textDecoration: "none", fontSize: 13.5, cursor: "pointer", fontFamily: "'Geist', sans-serif", fontWeight: 500 }}>
+          {t.navCaseStudies}
+        </Link>
         <Link href="/blog" style={{ color: "#a1a1aa", textDecoration: "none", fontSize: 13.5, cursor: "pointer", fontFamily: "'Geist', sans-serif", fontWeight: 500 }}>
           {t.navBlog}
         </Link>
@@ -389,6 +392,9 @@ export default function Header() {
               )}
             </div>
 
+            <Link href="/case-studies" onClick={closeMobileNav} style={{ display: "flex", alignItems: "center", color: "#fafafa", textDecoration: "none", fontSize: 16, fontWeight: 600, fontFamily: "'Geist', sans-serif", padding: "14px 4px", cursor: "pointer", borderBottom: "1px solid rgba(255,255,255,.08)", minHeight: 44, boxSizing: "border-box" }}>
+              {t.navCaseStudies}
+            </Link>
             <Link href="/blog" onClick={closeMobileNav} style={{ display: "flex", alignItems: "center", color: "#fafafa", textDecoration: "none", fontSize: 16, fontWeight: 600, fontFamily: "'Geist', sans-serif", padding: "14px 4px", cursor: "pointer", borderBottom: "1px solid rgba(255,255,255,.08)", minHeight: 44, boxSizing: "border-box" }}>
               {t.navBlog}
             </Link>

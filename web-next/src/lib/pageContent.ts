@@ -26,10 +26,20 @@ export interface PgFaqItem {
   q: string;
   a: string;
 }
+export interface PgCaseStudy {
+  kicker: string;
+  title: string;
+  desc: string;
+  ctaText: string;
+  ctaUrl: string;
+  demoText?: string;
+  demoUrl?: string;
+}
 export interface PgDetailContent {
   eyebrow: string;
   title: string;
   heroSub: string;
+  caseStudy?: PgCaseStudy;
   strip: PgStripItem[];
   pillars: PgPillar[];
   process: PgProcessStep[];
@@ -45,6 +55,15 @@ export const constructionContent: ByLang<PgDetailContent> = {
     title: "Realizace & Stavby",
     heroSub:
       "Zmapujeme, jak dnes běží rozpočty, harmonogramy i stavební deníky, a nasadíme AI přímo do toho provozu — vytěžení výkazů výměr, hlídání víceprací, rychlejší koordinace mezi stavbyvedoucím, investorem a subdodavateli. Podporu předáváme až ve chvíli, kdy si to tým osvojí jako svůj běžný způsob práce.",
+    caseStudy: {
+      kicker: "V PROVOZU OD 10/2026 · REALITY & INVESTIČNÍ DEVELOPMENT",
+      title: "Jeden systém pro developera: Akvizice, stavby a nájmy",
+      desc: "Nasazený systém pro developera: hledá nemovitosti a počítá marži, hlídá náklady staveb a obsluhuje nájemníky.",
+      ctaText: "Přečíst případovou studii developera →",
+      ctaUrl: "/case-studies/developer",
+      demoText: "Živá ukázka (Demo)",
+      demoUrl: "/demo/developer",
+    },
     strip: [
       { k: "Výkazy výměr & Rozpočty", pre: "Srovnání nabídkového a kontrolního rozpočtu → ", bold: "úspora 80 % času kalkulanta" },
       { k: "Stavební deník & Foto", pre: "Hlasový zápis ze stavby a automatické třídění fotodokumentace → ", bold: "deník hotový za 3 minuty" },
@@ -78,6 +97,15 @@ export const constructionContent: ByLang<PgDetailContent> = {
     title: "Construction & Delivery",
     heroSub:
       "We map how budgets, schedules, and site logs actually run today, then deploy AI directly into that workflow — bill-of-quantities extraction, change-order tracking, faster coordination between site managers, investors, and subcontractors. Our involvement continues until your team owns it as their everyday way of working.",
+    caseStudy: {
+      kicker: "LIVE SINCE 10/2026 · REAL ESTATE & DEVELOPMENT",
+      title: "Single System for a Developer: Acquisitions, Construction & Leasing",
+      desc: "Production system for a real estate developer: screens acquisitions, tracks build costs, and manages tenant requests.",
+      ctaText: "Read Developer Case Study ➔",
+      ctaUrl: "/case-studies/developer?lang=en",
+      demoText: "Live Demo ➔",
+      demoUrl: "/demo/developer",
+    },
     strip: [
       { k: "Bills of Quantities & Budgets", pre: "Cross-checking bid vs control estimates → ", bold: "80% time saved for estimators" },
       { k: "Daily Site Logs & Photos", pre: "Voice notes and automatic photo sorting on site → ", bold: "daily log done in 3 mins" },
@@ -114,6 +142,15 @@ export const manufacturingContent: ByLang<PgDetailContent> = {
     title: "Strojírenství & Výroba",
     heroSub:
       "Zmapujeme, jak dnes technologové zpracovávají poptávky, výkresy a kusovníky (BOM), a nasadíme AI přímo do toho provozu s napojením na váš ERP (Helios, Abra, SAP). Podporu neukončujeme dřív, než nový způsob práce nahradí ruční přepisování a chyby v objednávkách materiálu.",
+    caseStudy: {
+      kicker: "UKÁZKOVÉ ŘEŠENÍ · HLEDÁME PILOTNÍHO KLIENTA",
+      title: "Akviziční poptávkový kanál: Vytěžování výkresů, AI předkalkulace a nabídky do 15 minut",
+      desc: "Ukázkové řešení pro zakázkovou strojírenskou výrobu: automatické čtení výkresů, návrh normohodin na soustruhu a CNC frézce, schvalovací panel pro technologa a odeslání nabídky zákazníkovi bez prostojů. Navazující krok: kapacitní plánování CNC strojů.",
+      ctaText: "Přečíst případovou studii strojírenství →",
+      ctaUrl: "/case-studies/strojirenstvi",
+      demoText: "Živá ukázka (Demo)",
+      demoUrl: "/demo/strojirenstvi",
+    },
     strip: [
       { k: "Poptávky a výkresy", pre: "Ruční přepis kusovníků a rozměrů do ERP → ", bold: "30–60 minut na poptávku" },
       { k: "Objednávky materiálu", pre: "Překlepy v kódech hutního materiálu → ", bold: "zbytečné ztráty a zdržení" },
@@ -147,6 +184,15 @@ export const manufacturingContent: ByLang<PgDetailContent> = {
     title: "Mechanical & Manufacturing",
     heroSub:
       "We map how your engineers actually process RFQs, drawings, and BOMs today, then deploy AI directly into that workflow, wired into your ERP (SAP, Helios). Our support doesn't end until the new way of working replaces manual data entry and ordering errors for good.",
+    caseStudy: {
+      kicker: "SOLUTION BLUEPRINT · LOOKING FOR A PILOT CLIENT",
+      title: "Automated RFQ Intake: Engineering Drawing Extraction, AI Estimation & Quotes in 15 Minutes",
+      desc: "A solution blueprint for custom CNC machining: automated technical drawing parsing, machine cycle time estimation, technologist approval dashboard, and instant PDF quote dispatch. Next step: capacity planning.",
+      ctaText: "Read Machining Case Study ➔",
+      ctaUrl: "/case-studies/strojirenstvi?lang=en",
+      demoText: "Live Demo ➔",
+      demoUrl: "/demo/strojirenstvi",
+    },
     strip: [
       { k: "RFQs & Drawings", pre: "Manual typing of BOMs and dimensions into ERP → ", bold: "30–60 min per RFQ" },
       { k: "Material Orders", pre: "Typos in part codes and specifications → ", bold: "costly delays & scrap" },
@@ -528,6 +574,15 @@ export const hospitalityContent: ByLang<PgDetailContent> = {
     title: "Hotelnictví & Restaurace",
     heroSub:
       "Zmapujeme provoz recepce, housekeepingu, kuchyně i obsluhy a nasadíme AI agenty přímo do vašich systémů (Mews, Previo, Storyous, Dotykačka) — od 24/7 vícejazyčného concierge a automatického plánování směn po vytěžování dodacích listů do skladu a predikci zaplněnosti stolů.",
+    caseStudy: {
+      kicker: "UKÁZKOVÉ ŘEŠENÍ · RESORT & GASTRO",
+      title: "Autonomní provoz resortu: Recepce, hotelová pošta, F&B i pivovar",
+      desc: "AI agent na hotelovou poštu s kontrolou recepce (HITL), automatická příjemka z fotky dodacího listu a propojení napříč hotelem, restaurací a vlastním pivovarem.",
+      ctaText: "Přečíst případovou studii resortu →",
+      ctaUrl: "/case-studies/resort",
+      demoText: "Prohlédnout živou ukázku resortu →",
+      demoUrl: "/demo/resort",
+    },
     strip: [
       { k: "24/7 AI Concierge", pre: "Odpovědi hostům ve 30+ jazycích do 30 vteřin → ", bold: "nulové zpoždění na recepci" },
       { k: "Sklad & Dodací listy", pre: "Vytěžení papírového dodáku z fotky mobilem → ", bold: "příjemka v pokladně za 4 s" },
@@ -561,6 +616,15 @@ export const hospitalityContent: ByLang<PgDetailContent> = {
     title: "Hotels & Restaurants",
     heroSub:
       "We map front-desk, housekeeping, and kitchen workflows, then deploy AI directly into your systems (Mews, Previo, Storyous, Dotykačka) — from a 24/7 multilingual guest concierge and automated shift scheduling to mobile delivery-note OCR into inventory and table-turn prediction.",
+    caseStudy: {
+      kicker: "SOLUTION BLUEPRINT · RESORT & HOSPITALITY",
+      title: "Autonomous Resort Operations: Front Desk, Guest Inbox, F&B & Brewery",
+      desc: "AI guest email assistant with human-in-the-loop reception approval, mobile delivery note OCR into inventory, and unified management across hotel, dining, and craft brewery.",
+      ctaText: "Read Resort Case Study ➔",
+      ctaUrl: "/case-studies/resort?lang=en",
+      demoText: "Explore Live Resort Preview ➔",
+      demoUrl: "/demo/resort",
+    },
     strip: [
       { k: "24/7 AI Concierge", pre: "Guest answers in 30+ languages in under 30 seconds → ", bold: "zero front-desk lag" },
       { k: "Inventory & OCR", pre: "Paper delivery note photographed via mobile → ", bold: "logged into POS in 4s" },
@@ -597,6 +661,15 @@ export const realestateContent: ByLang<PgDetailContent> = {
     title: "Reality & Development",
     heroSub:
       "Zmapujeme, jak dnes probíhá předávání práce mezi prodejem, projektem a právem, a nasadíme AI agenty přímo do tohoto toku — okamžité odbavení poptávek zájemců, přehled rozestavěnosti napříč projekty a vyhledávání ve smluvní a technické dokumentaci.",
+    caseStudy: {
+      kicker: "V PROVOZU OD 10/2026 · REALITY & INVESTIČNÍ DEVELOPMENT",
+      title: "Jeden systém pro developera: Akvizice, stavby a nájmy",
+      desc: "Nasazený systém pro developera: hledá nemovitosti a počítá marži, hlídá náklady staveb a obsluhuje nájemníky.",
+      ctaText: "Přečíst případovou studii developera →",
+      ctaUrl: "/case-studies/developer",
+      demoText: "Živá ukázka (Demo)",
+      demoUrl: "/demo/developer",
+    },
     strip: [
       { k: "Poptávky & Ceníky", pre: "Odpověď na dostupnost a cenu jednotky do minuty → ", bold: "makléř řeší jen vážné zájemce" },
       { k: "Přehled staveb", pre: "Centrální dashboard rozestavěnosti a milníků → ", bold: "report pro investory na 1 klik" },
@@ -630,6 +703,15 @@ export const realestateContent: ByLang<PgDetailContent> = {
     title: "Real Estate & Development",
     heroSub:
       "We map how sales, project management, and legal teams hand off work today, then deploy AI directly into that workflow — buyer inquiry qualification, cross-project construction status tracking, and semantic search across project legal documents.",
+    caseStudy: {
+      kicker: "LIVE SINCE 10/2026 · REAL ESTATE & DEVELOPMENT",
+      title: "Single System for a Developer: Acquisitions, Construction & Leasing",
+      desc: "Production system for a real estate developer: screens acquisitions, tracks build costs, and manages tenant requests.",
+      ctaText: "Read Developer Case Study ➔",
+      ctaUrl: "/case-studies/developer?lang=en",
+      demoText: "Live Demo ➔",
+      demoUrl: "/demo/developer",
+    },
     strip: [
       { k: "Inquiries & Pricing", pre: "Instant answers on price and availability in under a minute → ", bold: "sales only talks to qualified buyers" },
       { k: "Project Dashboards", pre: "Cross-project milestones and sales velocity in real time → ", bold: "one-click investor reports" },
@@ -666,6 +748,15 @@ export const ecommerceContent: ByLang<PgDetailContent> = {
     title: "E-commerce & Logistika",
     heroSub:
       "Zmapujeme tok objednávky od košíku po expedici a nasadíme AI agenty přímo nad váš e-shop (Shoptet, Shopify, WooCommerce) a ERP — automatická validace adres, bezobslužný odpis ze skladu, wave picking v balírně a automatizované vratky.",
+    caseStudy: {
+      kicker: "UKÁZKOVÉ ŘEŠENÍ · NA SMYŠLENÝCH DATECH",
+      title: "Systém pro e-shop: Katalogová AI pipeline, expedice přes Balíkobot, bezobslužná fakturace a podpora",
+      desc: "Příprava na Black Friday a Vánoce: blesková expedice přes Balíkobot (DPD/Zásilkovna/GLS), studiové čištění fotek i texty z feedu, automatické faktury a párování plateb přes API a AI vyhodnocení hovorů do 3 s.",
+      ctaText: "Přečíst případovou studii e-shopu →",
+      ctaUrl: "/case-studies/ecommerce",
+      demoText: "Živá ukázka (Demo)",
+      demoUrl: "/demo/ecommerce",
+    },
     strip: [
       { k: "Validace košíku", pre: "Kontrola adresy a telefonu vůči registrům do 1 s → ", bold: "0 chyb na štítcích dopravců" },
       { k: "Sklad & Expedice", pre: "Wave picking a přímý tisk štítků na Zebra terminály → ", bold: "-45 % nachozených tras" },
@@ -699,6 +790,15 @@ export const ecommerceContent: ByLang<PgDetailContent> = {
     title: "E-Commerce & Logistics",
     heroSub:
       "We map the entire order journey from checkout to courier dispatch, deploying AI agents directly over your store (Shoptet, Shopify, WooCommerce) and ERP — automated address cleansing, zero-touch inventory deduction, warehouse wave picking, and automated returns.",
+    caseStudy: {
+      kicker: "SOLUTION BLUEPRINT · FICTIONAL DATA",
+      title: "Operating System for E-Commerce: Catalog AI Pipeline, Balíkobot Courier Bridge & Zero-Touch Invoicing",
+      desc: "Peak season preparation for Black Friday & Q4: automated courier dispatch via Balíkobot (DPD/Packeta/GLS), studio photo cleanup, zero-touch invoice and payment automation via API, and 3-second call debriefs.",
+      ctaText: "Read E-Commerce Case Study ➔",
+      ctaUrl: "/case-studies/ecommerce?lang=en",
+      demoText: "Interactive Demo ➔",
+      demoUrl: "/demo/ecommerce",
+    },
     strip: [
       { k: "Address Cleansing", pre: "Instant address verification against postal registries → ", bold: "0 carrier label delivery errors" },
       { k: "Wave Picking", pre: "Optimized warehouse pick paths and instant Zebra ZPL print → ", bold: "-45% walking distance" },

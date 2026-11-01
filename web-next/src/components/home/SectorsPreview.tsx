@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { getDictionary } from "@/lib/i18n";
 
 const accent = "#34d399";
@@ -16,10 +17,12 @@ export default function SectorsPreview({ t }: { t: ReturnType<typeof getDictiona
       </h2>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(280px,100%),1fr))", gap: 20, marginBottom: 32 }}>
         {t.oboryCards.map((card) => (
-          <div
+          <Link
             key={card.badge}
+            href={card.href || "/obory"}
             className="interactive-card"
             style={{
+              textDecoration: "none",
               cursor: "pointer",
               padding: 28,
               border: "1px solid rgba(255,255,255,.08)",
@@ -55,7 +58,7 @@ export default function SectorsPreview({ t }: { t: ReturnType<typeof getDictiona
             <div style={{ paddingTop: 14, borderTop: "1px solid rgba(255,255,255,.06)", fontFamily: "'JetBrains Mono', monospace", fontSize: 10.5, color: "#71717a" }}>
               {card.systems}
             </div>
-          </div>
+          </Link>
         ))}
       </div>
       <a

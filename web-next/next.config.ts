@@ -29,7 +29,6 @@ const nextConfig: NextConfig = {
       { source: "/admin", destination: "/admin.html" },
       { source: "/portal", destination: "/portal.html" },
       { source: "/portal/:path*", destination: "/portal.html" },
-      { source: "/case-studies", destination: "/" },
       { source: "/case-studies/:slug", destination: "/case-studies/:slug.html" },
       { source: "/demo/:slug", destination: "/demo/:slug.html" },
       { source: "/careers", destination: "/" },

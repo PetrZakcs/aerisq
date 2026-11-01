@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import type { getDictionary } from "@/lib/i18n";
 
 const accent = "#34d399";
@@ -130,7 +131,25 @@ export default function CaseStudiesCarousel({ t }: { t: ReturnType<typeof getDic
           </h2>
           <p style={{ color: "#71717a", fontFamily: "'Geist Mono', monospace", fontSize: 13, lineHeight: 1.6, margin: 0, maxWidth: 640 }}>{t.thinkSub}</p>
         </div>
-        <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
+          <Link
+            href="/case-studies"
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 6,
+              fontFamily: "'Geist Mono', monospace",
+              fontSize: 11.5,
+              color: accent,
+              textDecoration: "none",
+              cursor: "pointer",
+              letterSpacing: ".04em",
+              marginRight: 8,
+              fontWeight: 700,
+            }}
+          >
+            {t.allCaseStudiesLink || "Všechny případové studie →"}
+          </Link>
           <div
             style={{
               display: "inline-flex",
@@ -235,6 +254,49 @@ export default function CaseStudiesCarousel({ t }: { t: ReturnType<typeof getDic
                 ))}
               </div>
             )}
+            <div style={{ display: "flex", alignItems: "center", gap: 12, marginTop: 20, flexWrap: "wrap" }}>
+              {"safeUrl" in cs && cs.safeUrl && (
+                <Link
+                  href={cs.safeUrl as string}
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 8,
+                    padding: "10px 16px",
+                    borderRadius: 6,
+                    background: accent,
+                    color: "#04261b",
+                    fontWeight: 700,
+                    fontSize: 13,
+                    textDecoration: "none",
+                    fontFamily: "'Geist', sans-serif",
+                  }}
+                >
+                  {t.readCaseStudyCta || "Přečíst případovou studii →"}
+                </Link>
+              )}
+              {"demoUrl" in cs && cs.demoUrl && (
+                <Link
+                  href={cs.demoUrl as string}
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 8,
+                    padding: "10px 16px",
+                    borderRadius: 6,
+                    background: "rgba(255,255,255,.05)",
+                    border: "1px solid rgba(255,255,255,.12)",
+                    color: "#e4e4e7",
+                    fontWeight: 600,
+                    fontSize: 13,
+                    textDecoration: "none",
+                    fontFamily: "'Geist', sans-serif",
+                  }}
+                >
+                  {t.liveDemoCta || "Živá ukázka (Demo)"}
+                </Link>
+              )}
+            </div>
           </div>
         ))}
       </div>

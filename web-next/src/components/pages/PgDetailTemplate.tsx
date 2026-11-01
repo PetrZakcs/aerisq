@@ -52,6 +52,77 @@ export default function PgDetailTemplate({
       </div>
 
       <div className="pg-wrap">
+        {content.caseStudy && (
+          <div
+            style={{
+              marginTop: 32,
+              marginBottom: 16,
+              border: "1px solid rgba(52,211,153,.25)",
+              borderRadius: 8,
+              background: "radial-gradient(120% 120% at 50% 0%, rgba(52,211,153,.07) 0%, #0a0a0c 100%)",
+              padding: "clamp(24px, 3.5vw, 36px)",
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              flexWrap: "wrap",
+              gap: 20,
+            }}
+          >
+            <div style={{ maxWidth: 740 }}>
+              <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: accent, letterSpacing: ".06em", textTransform: "uppercase", marginBottom: 6 }}>
+                {content.caseStudy.kicker}
+              </div>
+              <div style={{ fontFamily: "'Unbounded', sans-serif", fontSize: 18, fontWeight: 700, color: "#fafafa", marginBottom: 8, lineHeight: 1.3 }}>
+                {content.caseStudy.title}
+              </div>
+              <div style={{ fontSize: 13.5, color: "#a1a1aa", lineHeight: 1.6 }}>
+                {content.caseStudy.desc}
+              </div>
+            </div>
+            <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
+              <Link
+                href={content.caseStudy.ctaUrl}
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 8,
+                  padding: "11px 18px",
+                  background: accent,
+                  color: "#04140d",
+                  fontWeight: 700,
+                  fontSize: 13.5,
+                  borderRadius: 6,
+                  textDecoration: "none",
+                  fontFamily: "'Geist', sans-serif",
+                }}
+              >
+                {content.caseStudy.ctaText}
+              </Link>
+              {content.caseStudy.demoUrl && (
+                <Link
+                  href={content.caseStudy.demoUrl}
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 8,
+                    padding: "11px 18px",
+                    border: "1px solid rgba(255,255,255,.16)",
+                    color: "#fafafa",
+                    fontWeight: 600,
+                    fontSize: 13.5,
+                    borderRadius: 6,
+                    textDecoration: "none",
+                    background: "rgba(255,255,255,.04)",
+                    fontFamily: "'Geist', sans-serif",
+                  }}
+                >
+                  {content.caseStudy.demoText || "Živá ukázka (Demo)"}
+                </Link>
+              )}
+            </div>
+          </div>
+        )}
+
         <section className="pg-section">
           <div className="pg-section-head">
             <div className="pg-eyebrow" style={{ color: accent }}>
