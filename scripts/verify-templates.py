@@ -18,14 +18,11 @@ import sys
 
 ROOT = subprocess.run(['git', 'rev-parse', '--show-toplevel'], capture_output=True, text=True, check=True).stdout.strip()
 
-TEMPLATE_FILES = ['admin.html', 'clients.html', 'portal.html', 'index.html']
+TEMPLATE_FILES = ['public/admin.html', 'public/portal.html']
 # (path, path) pairs that must be byte-identical.
 SYNCED_PAIRS = [
-    ('index.html', 'AerisQ.dc.html'),
-    ('admin.html', 'Admin.dc.html'),
-    ('clients.html', 'Clients.dc.html'),
-    ('portal.html', 'Portal.dc.html'),
-    ('clients.html', 'portal.html'),  # portal.html is a full duplicate of clients.html, not just a twin
+    ('public/admin.html', 'public/Admin.dc.html'),
+    ('legacy/index.html', 'legacy/AerisQ.dc.html'),
 ]
 
 failures = []

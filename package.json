@@ -1,28 +1,30 @@
 {
   "name": "aerisq-studio",
   "version": "1.0.0",
-  "description": "AerisQ — AI Operations Transformation & Autonomous Engineering Studio",
-  "main": "index.html",
+  "private": true,
   "scripts": {
-    "dev": "npm --prefix web-next run dev",
-    "dev:next": "npm --prefix web-next run dev",
-    "dev:legacy": "npx -y serve . -p 3100",
-    "serve": "npx -y serve .",
-    "verify": "python3 scripts/verify-templates.py",
-    "build": "node -e \"console.log('AerisQ production build ready')\"",
-    "build:next": "npm --prefix web-next run build",
-    "test:smoke": "node scripts/smoke-test.js"
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "verify": "python3 scripts/verify-templates.py"
   },
-  "keywords": [
-    "aerisq",
-    "ai",
-    "rag",
-    "studio"
-  ],
-  "author": "AerisQ",
-  "license": "ISC",
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
-    "@vercel/functions": "^3.9.5"
+    "@vercel/functions": "^3.9.5",
+    "next": "16.4.2",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.2",
+    "tailwindcss": "^4",
+    "typescript": "^5"
   }
 }
