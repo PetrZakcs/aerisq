@@ -758,8 +758,6 @@ export const ecommerceContent: ByLang<PgDetailContent> = {
       ctaUrl: "/case-studies/ecommerce",
       demoText: "Živá ukázka (Demo)",
       demoUrl: "/demo/ecommerce",
-      demo3dText: "3D Simulátor skladu →",
-      demo3dUrl: "/demo/ecommerce-3d.html",
     },
     strip: [
       { k: "Validace košíku", pre: "Kontrola adresy a telefonu vůči registrům do 1 s → ", bold: "0 chyb na štítcích dopravců" },
@@ -802,8 +800,6 @@ export const ecommerceContent: ByLang<PgDetailContent> = {
       ctaUrl: "/case-studies/ecommerce?lang=en",
       demoText: "Interactive Demo →",
       demoUrl: "/demo/ecommerce",
-      demo3dText: "3D Warehouse Simulator →",
-      demo3dUrl: "/demo/ecommerce-3d.html",
     },
     strip: [
       { k: "Address Cleansing", pre: "Instant address verification against postal registries → ", bold: "0 carrier label delivery errors" },

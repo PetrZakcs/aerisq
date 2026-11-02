@@ -4,9 +4,9 @@
 // don't have to separately request one. Staff-only (admin/editor, same as staff_full_access_clients'
 // RLS scope) -- this creates real login accounts and emails arbitrary addresses on the caller's
 // behalf, so "any authenticated user" (the old check here) is not a strict enough gate.
-const { adminCreateUser, getUserByEmail, updateRow, selectRows, sendMagicLink } = require('./_lib/supabaseAdmin');
-const { getCallerStaff } = require('./_lib/portalAuth');
-const { logServerError } = require('./_lib/errorLog');
+const { adminCreateUser, getUserByEmail, updateRow, selectRows, sendMagicLink } = require('../../server/legacyLib/supabaseAdmin');
+const { getCallerStaff } = require('../../server/legacyLib/portalAuth');
+const { logServerError } = require('../../server/legacyLib/errorLog');
 
 const PORTAL_URL = process.env.PORTAL_URL || 'https://aerisq.cz/clients';
 

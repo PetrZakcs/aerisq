@@ -1,6 +1,6 @@
-const { adminCreateUser, insertRow } = require('./_lib/supabaseAdmin');
-const { getCallerStaff } = require('./_lib/portalAuth');
-const { logServerError } = require('./_lib/errorLog');
+const { adminCreateUser, insertRow } = require('../../server/legacyLib/supabaseAdmin');
+const { getCallerStaff } = require('../../server/legacyLib/portalAuth');
+const { logServerError } = require('../../server/legacyLib/errorLog');
 
 // Creates a real Supabase Auth user (so the new team member can actually log in) and mirrors
 // them into team_members. This creates staff accounts (including other admins), so it is
@@ -21,7 +21,7 @@ module.exports = async (req, res) => {
       return;
     }
 
-    const { getStaffRole } = require('./_lib/supabaseAdmin');
+    const { getStaffRole } = require('../../server/legacyLib/supabaseAdmin');
     const callerRole = await getStaffRole(caller.id);
 
     const body = req.body || {};

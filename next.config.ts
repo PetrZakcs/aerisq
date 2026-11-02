@@ -26,6 +26,11 @@ const nextConfig: NextConfig = {
   },
   async rewrites() {
     return [
+      {
+        source: "/",
+        has: [{ type: "host", value: "(?<subdomain>portal)\\.aerisq\\.(?:cz|tech)" }],
+        destination: "/portal.html",
+      },
       { source: "/en", destination: "/?lang=en" },
       { source: "/admin", destination: "/admin.html" },
       { source: "/portal", destination: "/portal.html" },

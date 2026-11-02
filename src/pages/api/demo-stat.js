@@ -6,7 +6,7 @@
 // Increment goes through a Postgres function (rpc/increment_demo_stat) instead of a
 // read-then-write from this function, specifically so concurrent demo completions under ad
 // traffic can't silently lose an increment to a race condition.
-const { selectRows, rpc, insertRow } = require('./_lib/supabaseAdmin');
+const { selectRows, rpc, insertRow } = require('../../server/legacyLib/supabaseAdmin');
 
 module.exports = async (req, res) => {
   try {

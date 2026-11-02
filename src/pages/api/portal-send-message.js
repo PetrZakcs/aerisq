@@ -1,9 +1,9 @@
 // Records a message a logged-in client sends from the portal, and mirrors it into Slack
 // one-way (portal -> Slack) so the team notices without living in the portal. Replies happen
 // back in the portal (admin.html "Messages" section), never from Slack — see SETUP.md.
-const { insertRow } = require('./_lib/supabaseAdmin');
-const { getCallerClient, assertOwnsProject } = require('./_lib/portalAuth');
-const { escapeHtml } = require('./_lib/text');
+const { insertRow } = require('../../server/legacyLib/supabaseAdmin');
+const { getCallerClient, assertOwnsProject } = require('../../server/legacyLib/portalAuth');
+const { escapeHtml } = require('../../server/legacyLib/text');
 
 module.exports = async (req, res) => {
   if (req.method !== 'POST') {

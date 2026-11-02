@@ -1405,54 +1405,6 @@ export default function Hero({ t }: { t: ReturnType<typeof getDictionary> }) {
             </div>
 
             <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
-              {activeTab === "gastro" && (
-                <Link
-                  href="/demo/ecommerce-3d.html"
-                  style={{
-                    fontFamily: "'Geist Mono', monospace",
-                    fontSize: 12,
-                    color: accent,
-                    textDecoration: "none",
-                    fontWeight: 700,
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: 6,
-                    padding: "7px 14px",
-                    borderRadius: 5,
-                    background: `${accent}18`,
-                    border: `1px solid ${accent}55`,
-                    boxShadow: `0 0 16px ${accent}25`,
-                    transition: "all 0.15s ease",
-                  }}
-                >
-                  <span style={{ width: 6, height: 6, borderRadius: "50%", background: accent }} />
-                  {isEn ? "Launch 3D Warehouse →" : "Spustit 3D Sklad →"}
-                </Link>
-              )}
-              {activeTab === "mfg" && (
-                <Link
-                  href="/demo/strojirenstvi-3d.html"
-                  style={{
-                    fontFamily: "'Geist Mono', monospace",
-                    fontSize: 12,
-                    color: accent,
-                    textDecoration: "none",
-                    fontWeight: 700,
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: 6,
-                    padding: "7px 14px",
-                    borderRadius: 5,
-                    background: `${accent}18`,
-                    border: `1px solid ${accent}55`,
-                    boxShadow: `0 0 16px ${accent}25`,
-                    transition: "all 0.15s ease",
-                  }}
-                >
-                  <span style={{ width: 6, height: 6, borderRadius: "50%", background: accent }} />
-                  {isEn ? "Launch 3D Workshop →" : "Spustit 3D CNC Dílnu →"}
-                </Link>
-              )}
               <Link
                 href={current.demoUrl}
                 style={{

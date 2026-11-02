@@ -1,6 +1,6 @@
 const crypto = require('crypto');
-const { insertRow, updateRow } = require('./_lib/supabaseAdmin');
-const { checkRateLimit } = require('./_lib/rateLimit');
+const { insertRow, updateRow } = require('../../server/legacyLib/supabaseAdmin');
+const { checkRateLimit } = require('../../server/legacyLib/rateLimit');
 
 // Handles two different callers that both end up recording a row in `bookings` — kept in one
 // function (rather than a separate api/log-booking.js) to stay under Vercel Hobby's serverless

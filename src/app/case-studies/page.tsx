@@ -203,29 +203,6 @@ export default async function CaseStudiesPage({
                         {t.liveDemoCta || "Živá ukázka (Demo)"}
                       </Link>
                     )}
-                    {"demo3dUrl" in cs && Boolean((cs as Record<string, unknown>).demo3dUrl) && (
-                      <Link
-                        href={(cs as Record<string, unknown>).demo3dUrl as string}
-                        style={{
-                          display: "inline-flex",
-                          alignItems: "center",
-                          gap: 7,
-                          padding: "11px 18px",
-                          borderRadius: 6,
-                          background: "rgba(52,211,153,.08)",
-                          border: "1px solid rgba(52,211,153,.35)",
-                          color: "#34d399",
-                          fontWeight: 700,
-                          fontSize: 13.5,
-                          textDecoration: "none",
-                          fontFamily: "'Geist', sans-serif",
-                          boxShadow: "0 0 18px rgba(52,211,153,.15)",
-                        }}
-                      >
-                        <span style={{ width: 6, height: 6, borderRadius: "50%", background: "#34d399", boxShadow: "0 0 6px #34d399" }} />
-                        {((cs as Record<string, unknown>).demo3dText as string) || "3D Simulátor skladu"}
-                      </Link>
-                    )}
                   </div>
                 </div>
               </SpotlightCard>

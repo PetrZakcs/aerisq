@@ -224,8 +224,6 @@ const dict = {
         tagList: ["Shoptet · Shopify · WooCommerce", "Returns Automation", "Payment Reconciliation", "Feed Sync"],
         safeUrl: "/case-studies/ecommerce?lang=en",
         demoUrl: "/demo/ecommerce",
-        demo3dUrl: "/demo/ecommerce-3d.html",
-        demo3dText: "3D Warehouse Simulator →",
       },
       {
         kicker: "CURRENTLY BUILDING",
@@ -237,8 +235,6 @@ const dict = {
         tagList: ["CAD/PDF Parsing", "Helios / SAP ERP", "CNC Capacity Planning", "Shift Scheduling"],
         safeUrl: "/case-studies/strojirenstvi?lang=en",
         demoUrl: "/demo/strojirenstvi",
-        demo3dUrl: "/demo/strojirenstvi-3d.html",
-        demo3dText: "3D Machine Shop Simulator →",
       },
     ],
 
@@ -611,8 +607,6 @@ const dict = {
         tagList: ["Shoptet · Shopify · WooCommerce", "Automatizace vratek", "Párování plateb", "Dynamické marže"],
         safeUrl: "/case-studies/ecommerce",
         demoUrl: "/demo/ecommerce",
-        demo3dUrl: "/demo/ecommerce-3d.html",
-        demo3dText: "3D Simulátor skladu →",
       },
       {
         kicker: "PRÁVĚ STAVÍME",
@@ -624,8 +618,6 @@ const dict = {
         tagList: ["CAD/PDF Vytěžování", "ERP Helios / SAP", "Kapacitní plánování CNC", "Shift Scheduling"],
         safeUrl: "/case-studies/strojirenstvi",
         demoUrl: "/demo/strojirenstvi",
-        demo3dUrl: "/demo/strojirenstvi-3d.html",
-        demo3dText: "3D Simulátor strojírny →",
       },
     ],
 

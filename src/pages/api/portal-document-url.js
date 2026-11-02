@@ -47,15 +47,15 @@
 // Same dual-auth pattern throughout the GET handlers: an explicit id param (documentId's owning
 // project, or clientId/projectId directly) is checked against staff (any authenticated team
 // member) OR the calling client's own ownership via getCallerClient/assertOwnsProject.
-const { selectRows, insertRow, updateRow, deleteRows, signStorageUrl, getUserFromToken, getStaffRole, adminCreateUser, getUserByEmail, adminSetUserPassword } = require('./_lib/supabaseAdmin');
-const { createReport } = require('./_lib/googleDocs');
-const { getCallerClient, assertOwnsProject, getCallerStaff } = require('./_lib/portalAuth');
-const { listInvoicesForSubject } = require('./_lib/fakturoid');
-const { getBoardItems } = require('./_lib/trello');
-const { writeAuditLog } = require('./_lib/auditLog');
-const { sendEmail } = require('./_lib/resend');
-const { escapeHtml } = require('./_lib/text');
-const { logServerError } = require('./_lib/errorLog');
+const { selectRows, insertRow, updateRow, deleteRows, signStorageUrl, getUserFromToken, getStaffRole, adminCreateUser, getUserByEmail, adminSetUserPassword } = require('../../server/legacyLib/supabaseAdmin');
+const { createReport } = require('../../server/legacyLib/googleDocs');
+const { getCallerClient, assertOwnsProject, getCallerStaff } = require('../../server/legacyLib/portalAuth');
+const { listInvoicesForSubject } = require('../../server/legacyLib/fakturoid');
+const { getBoardItems } = require('../../server/legacyLib/trello');
+const { writeAuditLog } = require('../../server/legacyLib/auditLog');
+const { sendEmail } = require('../../server/legacyLib/resend');
+const { escapeHtml } = require('../../server/legacyLib/text');
+const { logServerError } = require('../../server/legacyLib/errorLog');
 
 const PORTAL_URL = process.env.PORTAL_URL || 'https://aerisq.cz/clients';
 

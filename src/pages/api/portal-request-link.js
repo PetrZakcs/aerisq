@@ -2,8 +2,8 @@
 // public forms (submit-audit.js etc.), but this one deliberately returns { ok: true } in EVERY
 // case — including "this email isn't a client" and "email send failed" — so the portal login
 // screen never leaks which addresses are registered clients (see sendMagicLink in supabaseAdmin.js).
-const { sendMagicLink } = require('./_lib/supabaseAdmin');
-const { checkRateLimit, checkRateLimitByEmail } = require('./_lib/rateLimit');
+const { sendMagicLink } = require('../../server/legacyLib/supabaseAdmin');
+const { checkRateLimit, checkRateLimitByEmail } = require('../../server/legacyLib/rateLimit');
 
 const EMAIL_RE = /^\S+@\S+\.\S+$/;
 const PORTAL_URL = process.env.PORTAL_URL || 'https://aerisq.cz/clients';

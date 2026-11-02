@@ -1,7 +1,4 @@
 {
-  "proxy": {
-    "entrypoint": "proxy.js"
-  },
   "headers": [
     {
       "source": "/(.*)",
