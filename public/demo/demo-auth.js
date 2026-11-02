@@ -568,7 +568,7 @@
       }
       expiredBar.innerHTML = `
         <div>
-          ⚠️ <strong>${isEn ? 'VIP preview link expired' : 'Platnost VIP odkazu vypršela'}</strong>: ${escapeHtml(vipClient.client)} (${vipClient.expDate ? vipClient.expDate.toLocaleDateString('cs-CZ') : ''})
+          <strong>${isEn ? 'VIP preview link expired' : 'Platnost VIP odkazu vypršela'}</strong>: ${escapeHtml(vipClient.client)} (${vipClient.expDate ? vipClient.expDate.toLocaleDateString('cs-CZ') : ''})
         </div>
         <a href="https://calendly.com/petr-aerisq/aerisq" target="_blank" rel="noopener" class="aq-vip-expired-cta">
           ${isEn ? 'Request new access link ➔' : 'Požádat o nový odkaz ➔'}
@@ -612,7 +612,7 @@
       <div class="aq-modal-card">
         <div style="display:flex;align-items:center;justify-content:space-between">
           <div style="display:flex;align-items:center;gap:8px">
-            <span style="font-size:18px">🔒</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
             <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399;font-weight:700">${isEn ? "WE'LL SHOW THIS ON A CALL" : 'UKÁŽEME NA HOVORU'}</span>
           </div>
           <button style="background:none;border:none;color:#71717a;font-size:18px;cursor:pointer" onclick="document.getElementById('aq-demo-modal').remove()">✕</button>

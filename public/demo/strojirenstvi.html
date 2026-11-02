@@ -21,6 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Unbounded:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <script src="/demo/demo-auth.js"></script>
+<script src="/demo/demo-i18n.js"></script>
 <style>
 :root{
   --bg:#FFFFFF; --panel:#F4F4F2; --panel-2:#EBEBE8; --surface:#FFFFFF; --surface-2:#F4F4F2;
@@ -391,7 +392,9 @@ input[type=range]{width:100%;accent-color:#10b981;cursor:pointer}
 
           <!-- Locked Overlay for Public Visitors (Unlocked for Super Admin) -->
           <div class="aq-locked-overlay">
-            <div class="aq-locked-icon">🔒</div>
+            <div class="aq-locked-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            </div>
             <div class="aq-locked-title">Výpočet normohodin a ceny nabídky</div>
             <p class="aq-locked-desc">Tuhle část ve veřejné ukázce neukazujeme. Projdeme ji na online hovoru, nad výkresy podobnými vašim.</p>
             <button type="button" class="aq-locked-cta" onclick="window.AerisQDemoAuth.showLockModal('Výpočet normohodin a ceny nabídky')">

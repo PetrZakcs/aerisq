@@ -529,7 +529,7 @@ export default function AuditCta({ t, lang }: { t: ReturnType<typeof getDictiona
                 </label>
               </div>
 
-              {/* Hidden honeypot */}
+              {/* Hidden honeypot for bot protection */}
               <input
                 className="aqx-hp"
                 name="website_hp"
@@ -538,6 +538,7 @@ export default function AuditCta({ t, lang }: { t: ReturnType<typeof getDictiona
                 aria-hidden="true"
                 value={hp}
                 onChange={(e) => setHp(e.target.value)}
+                style={{ position: "absolute", left: -9999, width: 1, height: 1, opacity: 0, pointerEvents: "none" }}
               />
 
               <div className="aqx-foot">

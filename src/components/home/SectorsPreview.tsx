@@ -180,7 +180,7 @@ export default function SectorsPreview({ t }: { t: ReturnType<typeof getDictiona
                     {lang === "en" ? "Explore the solution →" : "Prozkoumat řešení →"}
                   </Link>
                   <Link
-                    href={metric.demoHref}
+                    href={`${metric.demoHref}${lang === "en" ? "?lang=en" : ""}`}
                     style={{
                       fontFamily: "'Geist Mono', monospace",
                       fontSize: 11,

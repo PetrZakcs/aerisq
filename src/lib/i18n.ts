@@ -584,7 +584,7 @@ const dict = {
         solution: "Multimodální AI concierge ve 20+ jazycích napojený na PMS odbavuje dotazy a dynamicky prodává volné wellness a stoly. Personál na place má tablet napojený přímo na sklad surovin v kuchyni a směny se automaticky rozvrhují dle predikované obsazenosti.",
         tagList: ["HotelTime / PMS", "Multilingual Concierge", "Plánování směn", "Storyous / Kuchyně", "Vytěžování dodáků"],
         safeUrl: "/case-studies/resort",
-        demoUrl: "/demo/resort",
+        demoUrl: "/demo/resort?lang=en",
       },
       {
         kicker: "V PROVOZU",
@@ -595,7 +595,7 @@ const dict = {
         solution: "Nástroj nepřetržitě monitoruje realitní inzerci, dražby a insolvence, napojuje se na katastr nemovitostí (ČÚZK) a okamžitě generuje akviziční report s rozpadem vlastníků, podílů, břemen a cenových map lokality.",
         tagList: ["Katastr nemovitostí (ČÚZK)", "Vlastnická struktura", "Investiční akviziční list", "Cenové mapy"],
         safeUrl: "/case-studies/developer",
-        demoUrl: "/demo/developer",
+        demoUrl: "/demo/developer?lang=en",
       },
       {
         kicker: "UKÁZKOVÉ ŘEŠENÍ",
@@ -606,7 +606,7 @@ const dict = {
         solution: "AI vrstva přímo napojená na e-shop a ERP: automatické posouzení vratek z fotky, automatické spárování plateb z bankovního výpisu a okamžitá synchronizace dodavatelských ceníků s dynamickým výpočtem marže.",
         tagList: ["Shoptet · Shopify · WooCommerce", "Automatizace vratek", "Párování plateb", "Dynamické marže"],
         safeUrl: "/case-studies/ecommerce",
-        demoUrl: "/demo/ecommerce",
+        demoUrl: "/demo/ecommerce?lang=en",
       },
       {
         kicker: "PRÁVĚ STAVÍME",
@@ -617,7 +617,7 @@ const dict = {
         solution: "Multimodální pipeline čte PDF výkresy a CAD specifikace, sestaví položkový kusovník zakázky (BOM), ověří dostupnost tyčoviny a nástrojů v ERP (Helios/SAP), naplánuje optimální frontu na strojích a navrhne obsazení směn.",
         tagList: ["CAD/PDF Vytěžování", "ERP Helios / SAP", "Kapacitní plánování CNC", "Shift Scheduling"],
         safeUrl: "/case-studies/strojirenstvi",
-        demoUrl: "/demo/strojirenstvi",
+        demoUrl: "/demo/strojirenstvi?lang=en",
       },
     ],
 

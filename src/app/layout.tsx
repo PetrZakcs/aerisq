@@ -16,6 +16,14 @@ export const metadata: Metadata = {
   title: "AerisQ — AI transformace firemního provozu & Autonomní agenti",
   description:
     "AerisQ staví produkční AI agenty a RAG systémy na míru vašim ERP a CRM. V Discovery fázi prověříme technickou proveditelnost a ručíme za stabilitu s garantovaným 24/7 SLA.",
+  icons: {
+    icon: [
+      { url: "/favicon.png", type: "image/png" },
+      { url: "/favicon.ico", sizes: "any" },
+    ],
+    shortcut: "/favicon.png",
+    apple: "/apple-touch-icon.png",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

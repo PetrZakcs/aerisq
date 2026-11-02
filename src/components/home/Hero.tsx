@@ -286,7 +286,7 @@ const WORKFLOW_DETAILS_EN: Record<TabKey, WorkflowConfig> = {
     outputAction: "Stock blank verified & draft quote created for approval",
     outcome: "Quoting cut from 3 days to 20 minutes · Estimator freed up for the shop floor",
     caseStudyUrl: "/case-studies/strojirenstvi",
-    demoUrl: "/demo/strojirenstvi",
+    demoUrl: "/demo/strojirenstvi?lang=en",
     bomTitle: "Job bill of materials (BOM) & dimensions per ČSN EN ISO 2768",
     bomRows: [
       { item: "Housing flange V4", param: "⌀ 140 mm ±0.05", norm: "ISO 2768-m", stock: "Bar 42CrMo4 (24 pcs)", status: "IN STOCK", time: "0.42s" },
@@ -336,7 +336,7 @@ const WORKFLOW_DETAILS_EN: Record<TabKey, WorkflowConfig> = {
     outputAction: "Booking updated & German reply sent to the guest",
     outcome: "Front desk saves 4 h a day · Night requests answered · Instant upsell",
     caseStudyUrl: "/case-studies/resort",
-    demoUrl: "/demo/resort",
+    demoUrl: "/demo/resort?lang=en",
     bomTitle: "Mews PMS transaction record & late-night guest check-in",
     bomRows: [
       { item: "Booking #BKG-99218", param: "Deluxe Suite #302", norm: "Booking.com API", stock: "M. Weber (Munich, DE)", status: "WRITTEN TO PMS", time: "0.12s" },
@@ -386,7 +386,7 @@ const WORKFLOW_DETAILS_EN: Record<TabKey, WorkflowConfig> = {
     outputAction: "Credit note issued, matched at the bank & refund sent",
     outcome: "Return handled in 30 seconds · No manual retyping in support",
     caseStudyUrl: "/case-studies/ecommerce",
-    demoUrl: "/demo/ecommerce",
+    demoUrl: "/demo/ecommerce?lang=en",
     bomTitle: "WMS return inspection & Pohoda accounting sync",
     bomRows: [
       { item: "Order OBJ-88219", param: "Return: cracked display", norm: "14-day statutory period", stock: "Shoptet warehouse", status: "MATCHED IN ERP", time: "0.15s" },
@@ -436,7 +436,7 @@ const WORKFLOW_DETAILS_EN: Record<TabKey, WorkflowConfig> = {
     outputAction: "Full acquisition sheet and investment memo sent to management",
     outcome: "Due diligence cut from 1 week to 3 minutes · An offer ahead of competitors",
     caseStudyUrl: "/case-studies/developer",
-    demoUrl: "/demo/developer",
+    demoUrl: "/demo/developer?lang=en",
     bomTitle: "ČÚZK Land Registry title check & yield model",
     bomRows: [
       { item: "Apartment building 640 m²", param: "Prague 7, Holešovice", norm: "ČÚZK LV 1842", stock: "Public auction", status: "TITLE CHECKED", time: "0.38s" },

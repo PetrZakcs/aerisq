@@ -106,7 +106,7 @@ export const constructionContent: ByLang<PgDetailContent> = {
       ctaText: "Read Developer Case Study →",
       ctaUrl: "/case-studies/developer?lang=en",
       demoText: "Live Demo →",
-      demoUrl: "/demo/developer",
+      demoUrl: "/demo/developer?lang=en",
     },
     strip: [
       { k: "Bills of Quantities & Budgets", pre: "Cross-checking bid vs control estimates → ", bold: "80% time saved for estimators" },
@@ -193,7 +193,7 @@ export const manufacturingContent: ByLang<PgDetailContent> = {
       ctaText: "Read Machining Case Study →",
       ctaUrl: "/case-studies/strojirenstvi?lang=en",
       demoText: "Live Demo →",
-      demoUrl: "/demo/strojirenstvi",
+      demoUrl: "/demo/strojirenstvi?lang=en",
     },
     strip: [
       { k: "RFQs & Drawings", pre: "Manual typing of BOMs and dimensions into ERP → ", bold: "30–60 min per RFQ" },
@@ -625,7 +625,7 @@ export const hospitalityContent: ByLang<PgDetailContent> = {
       ctaText: "Read Resort Case Study →",
       ctaUrl: "/case-studies/resort?lang=en",
       demoText: "Explore Live Resort Preview →",
-      demoUrl: "/demo/resort",
+      demoUrl: "/demo/resort?lang=en",
     },
     strip: [
       { k: "24/7 AI Concierge", pre: "Guest answers in 30+ languages in under 30 seconds → ", bold: "zero front-desk lag" },
@@ -712,7 +712,7 @@ export const realestateContent: ByLang<PgDetailContent> = {
       ctaText: "Read Developer Case Study →",
       ctaUrl: "/case-studies/developer?lang=en",
       demoText: "Live Demo →",
-      demoUrl: "/demo/developer",
+      demoUrl: "/demo/developer?lang=en",
     },
     strip: [
       { k: "Inquiries & Pricing", pre: "Instant answers on price and availability in under a minute → ", bold: "sales only talks to qualified buyers" },
@@ -799,7 +799,7 @@ export const ecommerceContent: ByLang<PgDetailContent> = {
       ctaText: "Read E-Commerce Case Study →",
       ctaUrl: "/case-studies/ecommerce?lang=en",
       demoText: "Interactive Demo →",
-      demoUrl: "/demo/ecommerce",
+      demoUrl: "/demo/ecommerce?lang=en",
     },
     strip: [
       { k: "Address Cleansing", pre: "Instant address verification against postal registries → ", bold: "0 carrier label delivery errors" },

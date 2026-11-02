@@ -754,6 +754,15 @@ body {
 .aqx-f input.bad {
   border-color: #f87171;
 }
+.aqx-hp {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px !important;
+  height: 1px !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  clip: rect(0, 0, 0, 0) !important;
+}
 .aqx-foot {
   display: flex;
   align-items: center;
