@@ -3,6 +3,7 @@ import { RoiProvider } from "@/lib/RoiContext";
 import StatusBar from "@/components/StatusBar";
 import Hero from "@/components/home/Hero";
 import TechMarquee from "@/components/home/TechMarquee";
+import WorkflowEngine from "@/components/home/WorkflowEngine";
 import Services from "@/components/home/Services";
 import SectorsPreview from "@/components/home/SectorsPreview";
 import RoiCalculator from "@/components/home/RoiCalculator";
@@ -36,7 +37,10 @@ export default async function Home({
         {/* 02 // Enterprise Stack Social Proof (Helios, SAP, Mews, Shoptet, ČÚZK) */}
         <TechMarquee t={t} lang={lang} />
         <div className="attio-section-divider" aria-hidden="true" />
-        {/* 03 // Three Architectural Pillars Bento Grid */}
+        {/* 03 // Real-Time Autonomous Workflow Engine (Interactive Live Node Canvas) */}
+        <WorkflowEngine lang={lang} />
+        <div className="attio-section-divider" aria-hidden="true" />
+        {/* 04 // Three Architectural Pillars Bento Grid */}
         <Services t={t} lang={lang} />
         <div className="attio-section-divider" aria-hidden="true" />
         {/* 04 // 4 Specialized Industry Verticals */}

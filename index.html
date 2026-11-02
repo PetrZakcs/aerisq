@@ -1236,6 +1236,12 @@ body{animation:pageFadeIn .35s ease both}
           <sc-if value="{{ cs.hasDemoUrl }}" hint-placeholder-val="{{ false }}">
             <a href="{{ cs.demoUrl }}" style="display:inline-flex;align-items:center;gap:8px;padding:10px 15px;border-radius:6px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:#e4e4e7;font-weight:600;font-size:13px;text-decoration:none;font-family:'Geist',sans-serif">{{ t.liveDemoCta }}</a>
           </sc-if>
+          <sc-if value="{{ cs.hasDemo3dUrl }}" hint-placeholder-val="{{ false }}">
+            <a href="{{ cs.demo3dUrl }}" style="display:inline-flex;align-items:center;gap:7px;padding:10px 15px;border-radius:6px;background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.35);color:#34d399;font-weight:700;font-size:13px;text-decoration:none;font-family:'Geist',sans-serif;box-shadow:0 0 16px rgba(52,211,153,.15)">
+              <span style="width:6px;height:6px;border-radius:50%;background:#34d399"></span>
+              {{ cs.demo3dText }}
+            </a>
+          </sc-if>
         </div>
       </div>
     </sc-for>
@@ -1814,6 +1820,12 @@ body{animation:pageFadeIn .35s ease both}
               </sc-if>
               <sc-if value="{{ cs.hasDemoUrl }}" hint-placeholder-val="{{ false }}">
                 <a href="{{ cs.demoUrl }}" style="display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:6px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:#e4e4e7;font-weight:600;font-size:13.5px;text-decoration:none;font-family:'Geist',sans-serif">{{ t.liveDemoCta }}</a>
+              </sc-if>
+              <sc-if value="{{ cs.hasDemo3dUrl }}" hint-placeholder-val="{{ false }}">
+                <a href="{{ cs.demo3dUrl }}" style="display:inline-flex;align-items:center;gap:7px;padding:11px 18px;border-radius:6px;background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.35);color:#34d399;font-weight:700;font-size:13.5px;text-decoration:none;font-family:'Geist',sans-serif;box-shadow:0 0 18px rgba(52,211,153,.15)">
+                  <span style="width:6px;height:6px;border-radius:50%;background:#34d399"></span>
+                  {{ cs.demo3dText }}
+                </a>
               </sc-if>
             </div>
           </div>
@@ -5058,7 +5070,7 @@ const DICT = {
     heroTitle: 'AI agents that run in your operations. Not on slides.',
     heroTitle1: 'AI that runs in production.',
     heroTitle2: 'Not on slides. One process at a time.',
-    heroSub: 'A small senior engineering studio from Prague. In Discovery we map where time leaks in your operations, pick the process with the highest return, and build an AI agent for it directly on top of your ERP, CRM, PMS, or online store — no data migration. The first version runs on live data within 14 days. The code and data stay yours.',
+    heroSub: 'Autonomous AI agents connected directly to your ERP (SAP, Helios, Mews, Shoptet). Slashing processing times from days to seconds and eliminating repetitive administrative work.',
     heroSub2: "",
     ctaDeployAI: 'Book an Initial Process Audit →', ctaBuildMVP: 'Calculate Savings in ROI Calculator →',
     heroTrust1: 'Data remains strictly yours · Cloud & On-Premise (GDPR)', heroTrust2: 'Discovery audit with 100% credit on implementation', heroTrust3: 'You talk directly to the person who will build it',
@@ -5290,7 +5302,7 @@ const DICT = {
     heroTitle: 'AI agenti, kteří běží ve vašem provozu. Ne na slidech.',
     heroTitle1: 'AI, která běží v provozu.',
     heroTitle2: 'Ne na slidech. Jeden proces po druhém.',
-    heroSub: 'Malé seniorní inženýrské studio z Prahy. V Discovery fázi u vás zmapujeme, kde mizí čas, vybereme proces s nejvyšší návratností a postavíme na něj AI agenta přímo nad vaše ERP, CRM, PMS nebo e-shop — bez migrace dat. První verze běží na ostrých datech do 14 dnů. Kód i data zůstávají vaše.',
+    heroSub: 'Nasazujeme autonomní AI agenty přímo do vašeho ERP (Helios, SAP, Mews, Shoptet či Pohoda). Zkracujeme procesy z dnů na sekundy a uvolňujeme tým z manuální rutiny.',
     heroSub2: '',
     ctaDeployAI: 'Domluvit úvodní procesní audit →', ctaBuildMVP: 'Spočítat návratnost v ROI kalkulačce →',
     heroTrust1: 'Data neopouští firmu · Cloud i On-Premise (GDPR)', heroTrust2: 'Úvodní audit 2–6 týdnů, cena se v plné výši odečte z realizace', heroTrust3: 'Mluvíte přímo s tím, kdo bude systém programovat',
@@ -8899,7 +8911,10 @@ class Component extends DCLogic {
         safeUrl: '/case-studies/ecommerce',
         hasUrl: true,
         demoUrl: '/demo/ecommerce',
-        hasDemoUrl: true
+        hasDemoUrl: true,
+        demo3dUrl: '/demo/ecommerce-3d.html',
+        demo3dText: '3D Simulátor skladu →',
+        hasDemo3dUrl: true
       },
       {
         idx: 3,
@@ -8915,7 +8930,10 @@ class Component extends DCLogic {
         safeUrl: '/case-studies/strojirenstvi',
         hasUrl: true,
         demoUrl: '/demo/strojirenstvi',
-        hasDemoUrl: true
+        hasDemoUrl: true,
+        demo3dUrl: '/demo/strojirenstvi-3d.html',
+        demo3dText: '3D Simulátor CNC dílny →',
+        hasDemo3dUrl: true
       },
       {
         idx: 4,
@@ -8964,7 +8982,10 @@ class Component extends DCLogic {
         safeUrl: '/case-studies/ecommerce?lang=en',
         hasUrl: true,
         demoUrl: '/demo/ecommerce',
-        hasDemoUrl: true
+        hasDemoUrl: true,
+        demo3dUrl: '/demo/ecommerce-3d.html',
+        demo3dText: '3D Warehouse Simulator →',
+        hasDemo3dUrl: true
       },
       {
         idx: 3,
@@ -8980,7 +9001,10 @@ class Component extends DCLogic {
         safeUrl: '/case-studies/strojirenstvi?lang=en',
         hasUrl: true,
         demoUrl: '/demo/strojirenstvi',
-        hasDemoUrl: true
+        hasDemoUrl: true,
+        demo3dUrl: '/demo/strojirenstvi-3d.html',
+        demo3dText: '3D CNC Workshop Simulator →',
+        hasDemo3dUrl: true
       },
       {
         idx: 4,
