@@ -1,8 +1,7 @@
 "use client";
 
-import Link from "next/link";
-import { useSearchParams } from "next/navigation";
-import { getDictionary, resolveLang } from "@/lib/i18n";
+import Link, { useLang } from "@/components/LangLink";
+import { getDictionary } from "@/lib/i18n";
 
 const accent = "#34d399";
 const monoLink: React.CSSProperties = {
@@ -14,8 +13,7 @@ const monoLink: React.CSSProperties = {
 };
 
 export default function Footer() {
-  const searchParams = useSearchParams();
-  const lang = resolveLang(searchParams.get("lang") ?? undefined);
+  const lang = useLang();
   const t = getDictionary(lang);
 
   return (

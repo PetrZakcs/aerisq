@@ -2,8 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
-import Link from "next/link";
-import { getDictionary, resolveLang, type Lang } from "@/lib/i18n";
+import Link, { useLang } from "@/components/LangLink";
+import { getDictionary, type Lang } from "@/lib/i18n";
+import { localizeHref } from "@/lib/langLinks";
 import { offeringMenuItems, sectorMenuItems } from "@/lib/nav";
 
 const accent = "#34d399";
@@ -12,12 +13,10 @@ function useLangSwitch() {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
+  // Translate the path too: /industries/x and /obory/y are the same page in two languages.
   return (target: Lang) => {
-    const params = new URLSearchParams(searchParams.toString());
-    if (target === "en") params.set("lang", "en");
-    else params.delete("lang");
-    const qs = params.toString();
-    router.push(qs ? `${pathname}?${qs}` : pathname);
+    const qs = searchParams.toString();
+    router.push(localizeHref(qs ? `${pathname}?${qs}` : pathname, target));
   };
 }
 
@@ -84,7 +83,8 @@ const menuRowStyle: React.CSSProperties = {
 
 export default function Header() {
   const searchParams = useSearchParams();
-  const lang = resolveLang(searchParams.get("lang") ?? undefined);
+  const lang = useLang();
+  const pathname = usePathname();
   const t = getDictionary(lang);
   const switchLang = useLangSwitch();
   const [offeringsOpen, setOfferingsOpen] = useState(false);
@@ -135,7 +135,18 @@ export default function Header() {
       }}
     >
       <div style={{ display: "flex", alignItems: "center", gap: 28, flexWrap: "wrap" }}>
-        <Link href="/" style={{ display: "flex", alignItems: "center", gap: 8, textDecoration: "none", cursor: "pointer" }}>
+        <Link
+          href="/"
+          aria-label="AerisQ"
+          onClick={(e) => {
+            // Already on the home page: the link would be a no-op, so scroll back to the top instead
+            if (pathname === "/" || pathname === "/en") {
+              e.preventDefault();
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+          }}
+          style={{ display: "flex", alignItems: "center", gap: 8, textDecoration: "none", cursor: "pointer" }}
+        >
           <span style={{ display: "flex", alignItems: "center", gap: 4 }}>
             <span style={{ width: 5, height: 5, borderRadius: "50%", background: "#52525b" }} />
             <span style={{ width: 12, height: 1, background: "#52525b" }} />
@@ -242,9 +253,6 @@ export default function Header() {
         </div>
         <Link href="/case-studies" style={{ color: "#a1a1aa", textDecoration: "none", fontSize: 13.5, cursor: "pointer", fontFamily: "'Geist', sans-serif", fontWeight: 500 }}>
           {t.navCaseStudies}
-        </Link>
-        <Link href="/blog" style={{ color: "#a1a1aa", textDecoration: "none", fontSize: 13.5, cursor: "pointer", fontFamily: "'Geist', sans-serif", fontWeight: 500 }}>
-          {t.navBlog}
         </Link>
         <Link href="/careers" style={{ color: "#a1a1aa", textDecoration: "none", fontSize: 13.5, cursor: "pointer", fontFamily: "'Geist', sans-serif", fontWeight: 500 }}>
           {t.navCareers}
@@ -397,9 +405,6 @@ export default function Header() {
 
             <Link href="/case-studies" onClick={closeMobileNav} style={{ display: "flex", alignItems: "center", color: "#fafafa", textDecoration: "none", fontSize: 16, fontWeight: 600, fontFamily: "'Geist', sans-serif", padding: "14px 4px", cursor: "pointer", borderBottom: "1px solid rgba(255,255,255,.08)", minHeight: 44, boxSizing: "border-box" }}>
               {t.navCaseStudies}
-            </Link>
-            <Link href="/blog" onClick={closeMobileNav} style={{ display: "flex", alignItems: "center", color: "#fafafa", textDecoration: "none", fontSize: 16, fontWeight: 600, fontFamily: "'Geist', sans-serif", padding: "14px 4px", cursor: "pointer", borderBottom: "1px solid rgba(255,255,255,.08)", minHeight: 44, boxSizing: "border-box" }}>
-              {t.navBlog}
             </Link>
             <Link href="/careers" onClick={closeMobileNav} style={{ display: "flex", alignItems: "center", color: "#fafafa", textDecoration: "none", fontSize: 16, fontWeight: 600, fontFamily: "'Geist', sans-serif", padding: "14px 4px", cursor: "pointer", borderBottom: "1px solid rgba(255,255,255,.08)", marginBottom: 20, minHeight: 44, boxSizing: "border-box" }}>
               {t.navCareers}

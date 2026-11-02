@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/LangLink";
 import { getDictionary, resolveLang } from "@/lib/i18n";
 import { offeringMenuItems } from "@/lib/nav";
 import { offeringPages } from "@/lib/pageContent";
@@ -18,7 +18,7 @@ export default async function OfferingHubPage({
   return (
     <div style={{ maxWidth: 1160, margin: "0 auto", padding: "clamp(56px,8vw,96px) clamp(20px,4vw,48px) clamp(64px,8vw,96px)" }}>
       <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 12, color: accent, letterSpacing: ".06em", marginBottom: 16 }}>
-        {"02 · SLUŽBY & INŽENÝRING"}
+        {isCs ? "02 · SLUŽBY & INŽENÝRING" : "02 · SERVICES & ENGINEERING"}
       </div>
       <h1 style={{ fontFamily: "'Unbounded', sans-serif", fontSize: "clamp(28px,4vw,44px)", fontWeight: 800, letterSpacing: "-.02em", margin: "0 0 16px", lineHeight: 1.1 }}>
         {t.navOffering}

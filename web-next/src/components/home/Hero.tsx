@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
+import Link, { useLang } from "@/components/LangLink";
 import type { getDictionary } from "@/lib/i18n";
 import { Badge } from "@/components/ui/Badge";
 
@@ -75,7 +75,7 @@ const WORKFLOW_DETAILS: Record<TabKey, WorkflowConfig> = {
     agentDetails: [
       "Vytěženo 14 kót a tolerancí (Ra 0.8, materiál 42CrMo4)",
       "Sestaven položkový kusovník zakázky (BOM)",
-      "Chybovost: 0.0 % · Validováno proti normám ČSN / ISO",
+      "Kóty ověřené proti normám ČSN / ISO",
     ],
     latency: "0.84s",
     outputTag: "INTEGRACE DO PODNIKOVÉHO ERP",
@@ -131,7 +131,7 @@ const WORKFLOW_DETAILS: Record<TabKey, WorkflowConfig> = {
     outputTag: "INTEGRACE DO HOTELOVÉHO SYSTÉMU",
     outputTarget: "Mews Commander / Previo PMS",
     outputAction: "Rezervace aktualizována & odeslána německá odpověď hostovi",
-    outcome: "Recepce ušetří 4 h denně · 100 % nočních poptávek vyřízeno · Okamžitý upsell",
+    outcome: "Recepce ušetří 4 h denně · Noční dotazy vyřízené · Okamžitý upsell",
     caseStudyUrl: "/case-studies/resort",
     demoUrl: "/demo/resort",
     bomTitle: "Mews PMS Transakční záznam & Noční odbavení hosta",
@@ -265,10 +265,215 @@ const WORKFLOW_DETAILS: Record<TabKey, WorkflowConfig> = {
   },
 };
 
+const WORKFLOW_DETAILS_EN: Record<TabKey, WorkflowConfig> = {
+  mfg: {
+    index: "01",
+    tabLabel: "Machining & Manufacturing",
+    industryBadge: "MACHINING & CNC MANUFACTURING",
+    inputTag: "INCOMING TECHNICAL DOCUMENT",
+    inputTitle: "Technical CAD / PDF job drawing",
+    inputMeta: "Flange_V4_A3.pdf (1.2 MB) · RFQ #2026-089 from a customer",
+    agentTag: "AERISQ // CAD EXTRACTION PIPELINE",
+    agentTitle: "Extracting geometry, dimensions and BOM",
+    agentDetails: [
+      "14 dimensions and tolerances extracted (Ra 0.8, material 42CrMo4)",
+      "Job bill of materials (BOM) assembled",
+      "Dimensions checked against ČSN / ISO standards",
+    ],
+    latency: "0.84s",
+    outputTag: "ENTERPRISE ERP INTEGRATION",
+    outputTarget: "Helios Nephrite / SAP S/4HANA",
+    outputAction: "Stock blank verified & draft quote created for approval",
+    outcome: "Quoting cut from 3 days to 20 minutes · Estimator freed up for the shop floor",
+    caseStudyUrl: "/case-studies/strojirenstvi",
+    demoUrl: "/demo/strojirenstvi",
+    bomTitle: "Job bill of materials (BOM) & dimensions per ČSN EN ISO 2768",
+    bomRows: [
+      { item: "Housing flange V4", param: "⌀ 140 mm ±0.05", norm: "ISO 2768-m", stock: "Bar 42CrMo4 (24 pcs)", status: "IN STOCK", time: "0.42s" },
+      { item: "Centre bore H7", param: "⌀ 80 mm (+0.030)", norm: "ISO 286-2", stock: "CNC lathe #2", status: "CAPACITY OK", time: "0.21s" },
+      { item: "Flange threads (4×)", param: "M12 × 1.5 - 6H", norm: "ISO 965-1", stock: "M12 tap in stock", status: "VERIFIED", time: "0.11s" },
+      { item: "Sealing face roughness", param: "Ra 0.8 μm", norm: "ISO 4287", stock: "Cylindrical grinding", status: "REQUIREMENT OK", time: "0.10s" },
+    ],
+    telemetry: {
+      endpoint: "POST /api/v2/helios/inuvio/quotes/commit",
+      security: "mTLS 1.3 · AES-256-GCM · On-Prem DB Bridge",
+      latencyMs: "142 ms",
+      checksum: "SHA-256: 4f8b91a27e04 · CHECKSUM VERIFIED",
+      fields: [
+        { key: "drawing_id", label: "Technical CAD drawing", val: "DWG-2026-H204 (DXF/PDF)", status: "PARSED" },
+        { key: "material_norm", label: "Material grade", val: "1.4301 / AISI 304 stainless", status: "IN STOCK" },
+        { key: "tolerances", label: "Critical tolerances", val: "⌀ 140 mm ±0.05 · Ra 0.8", status: "ČSN ISO OK" },
+        { key: "machining_time", label: "CNC time standard", val: "18.4 min (5-axis milling)", status: "CALCULATED" },
+        { key: "erp_system", label: "Enterprise ERP", val: "Helios iNuvio (Asseco)", status: "ONLINE" },
+        { key: "bom_lines_inserted", label: "BOM lines", val: "14 items written to DB", status: "SUCCESS" },
+      ],
+      logs: [
+        { offset: "+0.00s", msg: "CAD/PDF drawing captured from the RFQ portal" },
+        { offset: "+0.42s", msg: "Extracting dimensions, tolerances and surface finish Ra" },
+        { offset: "+0.84s", msg: "Validating the BOM against ČSN EN ISO 2768" },
+        { offset: "+1.12s", msg: "Calculating machine time and material pre-costing" },
+        { offset: "+1.42s", msg: "Transactional commit to Helios iNuvio (HTTP 200)" },
+      ],
+    },
+  },
+  hosp: {
+    index: "02",
+    tabLabel: "Hotels & Hospitality",
+    industryBadge: "HOTEL RESORTS & RESTAURANT GROUPS",
+    inputTag: "BOOKING & WEB GUEST MESSAGE",
+    inputTitle: "Request in German: “Late arrival after 22:00 + spa?”",
+    inputMeta: "Booking Deluxe Suite #302 · Arriving tonight",
+    agentTag: "AERISQ // PMS AUTOMATION LAYER",
+    agentTitle: "Context check in the PMS & late-night check-in",
+    agentDetails: [
+      "Natural reply in German · Guest history verified in the PMS",
+      "Night door-lock PIN generated",
+      "Free wellness slot booked automatically (+1,650 CZK upsell)",
+    ],
+    latency: "0.32s",
+    outputTag: "HOTEL SYSTEM INTEGRATION",
+    outputTarget: "Mews Commander / Previo PMS",
+    outputAction: "Booking updated & German reply sent to the guest",
+    outcome: "Front desk saves 4 h a day · Night requests answered · Instant upsell",
+    caseStudyUrl: "/case-studies/resort",
+    demoUrl: "/demo/resort",
+    bomTitle: "Mews PMS transaction record & late-night guest check-in",
+    bomRows: [
+      { item: "Booking #BKG-99218", param: "Deluxe Suite #302", norm: "Booking.com API", stock: "M. Weber (Munich, DE)", status: "WRITTEN TO PMS", time: "0.12s" },
+      { item: "Night access PIN", param: "Code *8821#", norm: "Salto door lock", stock: "Valid 22:00–06:00", status: "ACTIVATED", time: "0.08s" },
+      { item: "Wellness slot (upsell)", param: "Sauna + massage 10:30", norm: "Wellness capacity OK", stock: "+1,650 CZK revenue", status: "POSTED TO BILL", time: "0.07s" },
+      { item: "Reply to guest", param: "German (natural)", norm: "E-mail & WhatsApp", stock: "Sent automatically", status: "DELIVERED", time: "0.05s" },
+    ],
+    telemetry: {
+      endpoint: "POST /api/v1/mews/commander/reservations/update",
+      security: "OAuth 2.0 · TLS 1.3 · Mews Open API Connector",
+      latencyMs: "98 ms",
+      checksum: "SHA-256: 9e2c4180fd91 · CHECKSUM VERIFIED",
+      fields: [
+        { key: "guest_profile", label: "Guest profile", val: "M. Weber (Munich, DE)", status: "VIP GUEST" },
+        { key: "reservation_id", label: "Room booking", val: "Deluxe Suite #302", status: "CONFIRMED" },
+        { key: "checkin_mode", label: "Arrival mode", val: "Contactless late-night arrival", status: "ACTIVE" },
+        { key: "door_pin_issued", label: "Night PIN code", val: "*8821# (valid 22:00–06:00)", status: "LOCK OK" },
+        { key: "upsell_service", label: "Extra service", val: "Private sauna (+1,650 CZK)", status: "POSTED" },
+        { key: "pms_target", label: "Hotel PMS", val: "Mews Commander Enterprise", status: "ONLINE" },
+      ],
+      logs: [
+        { offset: "+0.00s", msg: "Guest question in German received via the Booking API" },
+        { offset: "+0.11s", msg: "Checking free wellness capacity in the PMS calendar" },
+        { offset: "+0.19s", msg: "Generating a Salto lock PIN and assigning it to the room" },
+        { offset: "+0.28s", msg: "Posting the 1,650 CZK extra service to the hotel bill" },
+        { offset: "+0.32s", msg: "Sending the German reply to the guest via WhatsApp/e-mail" },
+      ],
+    },
+  },
+  gastro: {
+    index: "03",
+    tabLabel: "E-Commerce & Logistics",
+    industryBadge: "E-COMMERCE & FULFILLMENT",
+    inputTag: "RETURN / COMPLAINT REQUEST",
+    inputTitle: "Customer photo of a damaged parcel",
+    inputMeta: "Order #8821 · Shoptet / Shopify",
+    agentTag: "AERISQ // WMS VISION PIPELINE",
+    agentTitle: "Automatic check of goods condition and purchase",
+    agentDetails: [
+      "Computer vision confirmed packaging damage from the photo",
+      "14-day return window & serial number checked in the database",
+      "Packeta / DPD return label generated",
+    ],
+    latency: "0.45s",
+    outputTag: "STORE & ACCOUNTING INTEGRATION",
+    outputTarget: "Shoptet WMS / Pohoda / ABRA",
+    outputAction: "Credit note issued, matched at the bank & refund sent",
+    outcome: "Return handled in 30 seconds · No manual retyping in support",
+    caseStudyUrl: "/case-studies/ecommerce",
+    demoUrl: "/demo/ecommerce",
+    bomTitle: "WMS return inspection & Pohoda accounting sync",
+    bomRows: [
+      { item: "Order OBJ-88219", param: "Return: cracked display", norm: "14-day statutory period", stock: "Shoptet warehouse", status: "MATCHED IN ERP", time: "0.15s" },
+      { item: "Vision damage check", param: "Impact damage to packaging", norm: "Confidence 99.4 %", stock: "Customer photo", status: "DAMAGE ACCEPTED", time: "0.14s" },
+      { item: "Carrier return label", param: "DPD #CZ-88219-R", norm: "DPD / Packeta API", stock: "Říčany collection depot", status: "GENERATED", time: "0.09s" },
+      { item: "Credit note DB-8429", param: "Amount 2,490 CZK", norm: "ČSOB / Comgate gateway", stock: "Pohoda accounting", status: "REFUNDED TO CARD", time: "0.07s" },
+    ],
+    telemetry: {
+      endpoint: "POST /api/v3/shoptet/returns/process",
+      security: "Signed Webhook HMAC · Shoptet Enterprise API",
+      latencyMs: "115 ms",
+      checksum: "SHA-256: 3a77d19c0be5 · CHECKSUM VERIFIED",
+      fields: [
+        { key: "order_id", label: "Store order", val: "OBJ-88219 (Shoptet)", status: "DELIVERED" },
+        { key: "return_reason", label: "Return reason", val: "Impact damage to packaging", status: "CHECK" },
+        { key: "vision_confidence", label: "Vision analysis", val: "Damage match (99.4 %)", status: "CONFIRMED" },
+        { key: "carrier_label", label: "Return label", val: "DPD CZ-88219-R (Říčany pickup)", status: "GENERATED" },
+        { key: "credit_note", label: "Credit note issued", val: "DB-8429 (amount: 2,490 CZK)", status: "POHODA OK" },
+        { key: "wms_target", label: "WMS & accounting", val: "Shoptet WMS / Stormware Pohoda", status: "ONLINE" },
+      ],
+      logs: [
+        { offset: "+0.00s", msg: "Customer uploaded a photo of the damaged parcel" },
+        { offset: "+0.14s", msg: "Computer vision confirmed packaging damage and serial number" },
+        { offset: "+0.22s", msg: "Checking the 14-day statutory period in the Shoptet DB" },
+        { offset: "+0.35s", msg: "DPD carrier return label generated" },
+        { offset: "+0.45s", msg: "Credit note issued in Pohoda and payment matched at the bank" },
+      ],
+    },
+  },
+  real: {
+    index: "04",
+    tabLabel: "Real Estate & Development",
+    industryBadge: "REAL ESTATE & INVESTMENT DEVELOPMENT",
+    inputTag: "NEW PROPERTY IN MONITORING",
+    inputTitle: "Apartment building 640 m², Prague 7 (public auction)",
+    inputMeta: "Acquisition scanner for the property market and insolvencies",
+    agentTag: "AERISQ // CADASTRE DUE DILIGENCE",
+    agentTitle: "Instant Land Registry (ČÚZK) & yield check",
+    agentDetails: [
+      "Title deed (LV 1842) and debt-free status verified",
+      "Easements and liens checked",
+      "Net NOI and yield calculated (yield: 6.84 %)",
+    ],
+    latency: "1.12s",
+    outputTag: "REAL ESTATE CRM INTEGRATION",
+    outputTarget: "Realman CRM / Slack Alert",
+    outputAction: "Full acquisition sheet and investment memo sent to management",
+    outcome: "Due diligence cut from 1 week to 3 minutes · An offer ahead of competitors",
+    caseStudyUrl: "/case-studies/developer",
+    demoUrl: "/demo/developer",
+    bomTitle: "ČÚZK Land Registry title check & yield model",
+    bomRows: [
+      { item: "Apartment building 640 m²", param: "Prague 7, Holešovice", norm: "ČÚZK LV 1842", stock: "Public auction", status: "TITLE CHECKED", time: "0.38s" },
+      { item: "Legal defects check", param: "0 easements", norm: "Insolvency register OK", stock: "Clear ownership", status: "DEBT-FREE", time: "0.31s" },
+      { item: "Zoning & regulation", param: "Code SV-5 (residential)", norm: "Prague 7 building office", stock: "+2 storeys possible", status: "PERMISSIBLE", time: "0.24s" },
+      { item: "Net operating yield", param: "NOI: 6.84 % p.a.", norm: "Rent: 2,480,000 CZK", stock: "Realman CRM feed", status: "INVESTMENT MEMO OK", time: "0.19s" },
+    ],
+    telemetry: {
+      endpoint: "POST /api/v2/cuzk/cadastre/diligence",
+      security: "ČÚZK WSGP API · Realman CRM Bridge",
+      latencyMs: "165 ms",
+      checksum: "SHA-256: 7b15fa4281f9 · CHECKSUM VERIFIED",
+      fields: [
+        { key: "cadastre_lv", label: "Title deed", val: "LV 1842 (ČÚZK Prague 7)", status: "CHECKED" },
+        { key: "property_type", label: "Property", val: "Apartment building 640 m² (Holešovice)", status: "AUCTION" },
+        { key: "legal_defects", label: "Legal defects", val: "0 easements · 0 enforcements", status: "CLEAR" },
+        { key: "noi_net_yield", label: "Net yield", val: "6.84 % p.a. (2,480,000 CZK)", status: "CALCULATED" },
+        { key: "zoning_code", label: "Zoning plan", val: "Code SV-5 · +2 storeys possible", status: "APPROVED" },
+        { key: "crm_distribution", label: "Distribution", val: "Realman CRM / Slack Alert", status: "ONLINE" },
+      ],
+      logs: [
+        { offset: "+0.00s", msg: "Scanner caught a new auction in the Holešovice cadastral area" },
+        { offset: "+0.38s", msg: "Querying the Land Registry (ČÚZK) for LV 1842" },
+        { offset: "+0.69s", msg: "Checking the ISIR insolvency register and easements" },
+        { offset: "+0.92s", msg: "Calculating NOI operating yield and building coefficient" },
+        { offset: "+1.12s", msg: "Acquisition memo sent to partners in Realman CRM" },
+      ],
+    },
+  },
+};
+
 export default function Hero({ t }: { t: ReturnType<typeof getDictionary> }) {
   const [activeTab, setActiveTab] = useState<TabKey>("mfg");
   const [viewMode, setViewMode] = useState<ViewMode>("workflow");
-  const current = WORKFLOW_DETAILS[activeTab];
+  const isEn = useLang() === "en";
+  const details = isEn ? WORKFLOW_DETAILS_EN : WORKFLOW_DETAILS;
+  const current = details[activeTab];
 
   return (
     <section
@@ -491,7 +696,7 @@ export default function Hero({ t }: { t: ReturnType<typeof getDictionary> }) {
             >
               {TAB_KEYS.map((key) => {
                 const active = key === activeTab;
-                const tabData = WORKFLOW_DETAILS[key];
+                const tabData = details[key];
                 return (
                   <button
                     key={key}
@@ -571,7 +776,7 @@ export default function Hero({ t }: { t: ReturnType<typeof getDictionary> }) {
                   transition: "background .15s ease",
                 }}
               >
-                02 // DATOVÝ KUSOVNÍK (BOM)
+                {isEn ? "02 // DATA BOM" : "02 // DATOVÝ KUSOVNÍK (BOM)"}
               </button>
               <button
                 onClick={() => setViewMode("payload")}
@@ -711,28 +916,28 @@ export default function Hero({ t }: { t: ReturnType<typeof getDictionary> }) {
                       <div style={{ background: "rgba(0,0,0,0.6)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 6, padding: "12px", fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#a1a1aa", lineHeight: 1.45 }}>
                         <div style={{ color: "#fafafa", marginBottom: 2 }}>M. Weber (München, DE)</div>
                         <div>Booking.com ID: #BKG-99218 · Deluxe Suite #302</div>
-                        <div style={{ color: accent, marginTop: 4 }}>Příjezd: Dnes 22:45 · Bezkontaktní PIN *8821#</div>
+                        <div style={{ color: accent, marginTop: 4 }}>{isEn ? "Arrival: today 22:45 · Contactless PIN *8821#" : "Příjezd: Dnes 22:45 · Bezkontaktní PIN *8821#"}</div>
                       </div>
                     )}
                     {activeTab === "gastro" && (
                       <div style={{ background: "rgba(0,0,0,0.6)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 6, padding: "12px", fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#a1a1aa", lineHeight: 1.45 }}>
-                        <div style={{ color: "#fafafa", marginBottom: 2 }}>Vratka: OBJ-88219 (Shoptet)</div>
-                        <div>Sledovací kód DPD: #DPD-CZ-88219</div>
-                        <div style={{ color: accent, marginTop: 4 }}>Stav: Mechanické poškození obalu ověřeno (99.4%)</div>
+                        <div style={{ color: "#fafafa", marginBottom: 2 }}>{isEn ? "Return: OBJ-88219 (Shoptet)" : "Vratka: OBJ-88219 (Shoptet)"}</div>
+                        <div>{isEn ? "DPD tracking code: #DPD-CZ-88219" : "Sledovací kód DPD: #DPD-CZ-88219"}</div>
+                        <div style={{ color: accent, marginTop: 4 }}>{isEn ? "Status: packaging damage verified (99.4%)" : "Stav: Mechanické poškození obalu ověřeno (99.4%)"}</div>
                       </div>
                     )}
                     {activeTab === "real" && (
                       <div style={{ background: "rgba(0,0,0,0.6)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 6, padding: "12px", fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#a1a1aa", lineHeight: 1.45 }}>
-                        <div style={{ color: "#fafafa", marginBottom: 2 }}>Katastr ČÚZK: Praha 7, LV 1842</div>
-                        <div>Výměra: 640 m² · Funkční využití SV-5</div>
-                        <div style={{ color: accent, marginTop: 4 }}>Čistý roční výnos: 6.84 % (NOI)</div>
+                        <div style={{ color: "#fafafa", marginBottom: 2 }}>{isEn ? "ČÚZK Land Registry: Prague 7, LV 1842" : "Katastr ČÚZK: Praha 7, LV 1842"}</div>
+                        <div>{isEn ? "Area: 640 m² · Zoning SV-5" : "Výměra: 640 m² · Funkční využití SV-5"}</div>
+                        <div style={{ color: accent, marginTop: 4 }}>{isEn ? "Net annual yield: 6.84 % (NOI)" : "Čistý roční výnos: 6.84 % (NOI)"}</div>
                       </div>
                     )}
                   </div>
                   <div style={{ display: "flex", alignItems: "center", gap: 7, borderTop: "1px solid rgba(255,255,255,0.06)", paddingTop: 12 }}>
                     <span style={{ width: 6, height: 6, borderRadius: "50%", background: accent, display: "inline-block" }} />
                     <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#fafafa" }}>
-                      STATUS: PŘIJATO DO PIPELINE
+                      {isEn ? "STATUS: ACCEPTED INTO PIPELINE" : "STATUS: PŘIJATO DO PIPELINE"}
                     </span>
                   </div>
                 </div>
@@ -839,7 +1044,7 @@ export default function Hero({ t }: { t: ReturnType<typeof getDictionary> }) {
                   </div>
                   <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", borderTop: `1px solid ${accent}33`, paddingTop: 12 }}>
                     <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: accent, fontWeight: 600 }}>
-                      VALIDACE: 100% PŘESNOST
+                      {isEn ? "VALIDATION: ESTIMATOR REVIEW" : "VALIDACE: KONTROLA TECHNOLOGEM"}
                     </span>
                     <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: "#71717a" }}>
                       Zero Data Retention
@@ -910,7 +1115,7 @@ export default function Hero({ t }: { t: ReturnType<typeof getDictionary> }) {
                   <div style={{ display: "flex", alignItems: "center", gap: 7, borderTop: "1px solid rgba(255,255,255,0.06)", paddingTop: 12 }}>
                     <span style={{ width: 6, height: 6, borderRadius: "50%", background: accent, display: "inline-block" }} />
                     <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#d4d4d8" }}>
-                      Zápis do DB dokončen za {current.latency}
+                      {isEn ? "DB write completed in" : "Zápis do DB dokončen za"} {current.latency}
                     </span>
                   </div>
                 </div>
@@ -932,19 +1137,19 @@ export default function Hero({ t }: { t: ReturnType<typeof getDictionary> }) {
                   {"// "}{current.bomTitle}
                 </div>
                 <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: "#71717a" }}>
-                  EXTRACTED VIA AERISQ NEURAL PIPELINE · 100% ČSN EN ISO SHODA
+                  {isEn ? "EXTRACTED VIA AERISQ PIPELINE · CHECKED AGAINST ČSN EN ISO" : "VYTĚŽENO AERISQ PIPELINE · KONTROLA PROTI ČSN EN ISO"}
                 </div>
               </div>
 
               <table style={{ width: "100%", borderCollapse: "collapse", fontFamily: "'Geist Mono', monospace", fontSize: 12, textAlign: "left" }}>
                 <thead>
                   <tr style={{ borderBottom: "1px solid rgba(255,255,255,0.1)", background: "rgba(255,255,255,0.02)" }}>
-                    <th style={{ padding: "10px 14px", color: "#71717a", fontWeight: 600 }}>POLOŽKA / OPERACE</th>
-                    <th style={{ padding: "10px 14px", color: "#71717a", fontWeight: 600 }}>PARAMETR</th>
-                    <th style={{ padding: "10px 14px", color: "#71717a", fontWeight: 600 }}>NORMA / STANDARD</th>
-                    <th style={{ padding: "10px 14px", color: "#71717a", fontWeight: 600 }}>SKLAD / POLOTOVAR</th>
-                    <th style={{ padding: "10px 14px", color: "#71717a", fontWeight: 600 }}>ERP STAV</th>
-                    <th style={{ padding: "10px 14px", color: "#71717a", fontWeight: 600 }}>LATENCE</th>
+                    <th style={{ padding: "10px 14px", color: "#71717a", fontWeight: 600 }}>{isEn ? "ITEM / OPERATION" : "POLOŽKA / OPERACE"}</th>
+                    <th style={{ padding: "10px 14px", color: "#71717a", fontWeight: 600 }}>{isEn ? "PARAMETER" : "PARAMETR"}</th>
+                    <th style={{ padding: "10px 14px", color: "#71717a", fontWeight: 600 }}>{isEn ? "STANDARD" : "NORMA / STANDARD"}</th>
+                    <th style={{ padding: "10px 14px", color: "#71717a", fontWeight: 600 }}>{isEn ? "STOCK / BLANK" : "SKLAD / POLOTOVAR"}</th>
+                    <th style={{ padding: "10px 14px", color: "#71717a", fontWeight: 600 }}>{isEn ? "ERP STATUS" : "ERP STAV"}</th>
+                    <th style={{ padding: "10px 14px", color: "#71717a", fontWeight: 600 }}>{isEn ? "LATENCY" : "LATENCE"}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -1057,10 +1262,10 @@ export default function Hero({ t }: { t: ReturnType<typeof getDictionary> }) {
                 >
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12, paddingBottom: 8, borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
                     <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: accent, letterSpacing: ".06em", textTransform: "uppercase", fontWeight: 700 }}>
-                      {"// ZVALIDOVANÁ INTEGRACE ERP"}
+                      {isEn ? "// VALIDATED ERP INTEGRATION" : "// ZVALIDOVANÁ INTEGRACE ERP"}
                     </span>
                     <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10, color: "#71717a" }}>
-                      100% TYPOVÁ INTEGRITA
+                      {isEn ? "TYPE-CHECKED DATA" : "TYPOVĚ KONTROLOVANÁ DATA"}
                     </span>
                   </div>
 
@@ -1119,10 +1324,10 @@ export default function Hero({ t }: { t: ReturnType<typeof getDictionary> }) {
                   <div>
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12, paddingBottom: 8, borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
                       <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: "#fafafa", letterSpacing: ".06em", textTransform: "uppercase", fontWeight: 700 }}>
-                        {"// PRODUKČNÍ AUDIT TRAIL"}
+                        {isEn ? "// PRODUCTION AUDIT TRAIL" : "// PRODUKČNÍ AUDIT TRAIL"}
                       </span>
                       <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10, color: "#34d399" }}>
-                        NULOVÉ HALUCINACE
+                        {isEn ? "GROUNDED AI RESPONSES" : "ODPOVĚDI VÁZANÉ NA DATA"}
                       </span>
                     </div>
 
@@ -1192,7 +1397,7 @@ export default function Hero({ t }: { t: ReturnType<typeof getDictionary> }) {
                   fontWeight: 700,
                 }}
               >
-                PROVOZNÍ DOPAD
+                {isEn ? "OPERATIONAL IMPACT" : "PROVOZNÍ DOPAD"}
               </span>
               <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 12.5, color: "#fafafa", fontWeight: 500 }}>
                 {current.outcome}
@@ -1218,7 +1423,7 @@ export default function Hero({ t }: { t: ReturnType<typeof getDictionary> }) {
                   transition: "all 0.15s ease",
                 }}
               >
-                Otevřít živou ukázku (Demo) →
+                {isEn ? "Open the live demo →" : "Otevřít živou ukázku (Demo) →"}
               </Link>
               <Link
                 href={current.caseStudyUrl}
@@ -1238,7 +1443,7 @@ export default function Hero({ t }: { t: ReturnType<typeof getDictionary> }) {
                   transition: "all 0.15s ease",
                 }}
               >
-                Detailní případová studie →
+                {isEn ? "Detailed case study →" : "Detailní případová studie →"}
               </Link>
             </div>
           </div>

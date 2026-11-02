@@ -1,4 +1,5 @@
 import type { getDictionary } from "@/lib/i18n";
+import Link from "@/components/LangLink";
 
 const accent = "#34d399";
 
@@ -13,12 +14,12 @@ export default function OpenWork({ t }: { t: ReturnType<typeof getDictionary> })
       </div>
       <div style={{ border: "1px solid rgba(255,255,255,.1)", borderRadius: 6, background: "#0a0a0a", padding: 32, display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 16 }}>
         <p style={{ color: "#a1a1aa", fontSize: 14, lineHeight: 1.6, margin: 0, maxWidth: 520 }}>{t.openWorkEmpty}</p>
-        <a
+        <Link
           href="/careers"
           style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "11px 20px", background: "transparent", border: `1px solid ${accent}`, color: accent, borderRadius: 4, textDecoration: "none", fontSize: 13, fontWeight: 600, fontFamily: "'JetBrains Mono', monospace", whiteSpace: "nowrap", cursor: "pointer" }}
         >
           {t.openWorkCta}
-        </a>
+        </Link>
       </div>
     </section>
   );

@@ -31,7 +31,6 @@ const nextConfig: NextConfig = {
       { source: "/portal/:path*", destination: "/portal.html" },
       { source: "/case-studies/:slug", destination: "/case-studies/:slug.html" },
       { source: "/demo/:slug", destination: "/demo/:slug.html" },
-      { source: "/careers", destination: "/" },
       { source: "/industries", destination: "/obory?lang=en" },
       { source: "/services", destination: "/nabidka?lang=en" },
       { source: "/services/:slug", destination: "/nabidka/:slug?lang=en" },

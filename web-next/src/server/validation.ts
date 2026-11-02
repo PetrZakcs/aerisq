@@ -77,3 +77,28 @@ export const newsletterSchema = z.object({
 
 export type NewsletterInput = z.infer<typeof newsletterSchema>;
 
+
+// admin.html renders cvLink and linkedin straight into <a href> for staff, so only http(s) URLs are
+// accepted — a `javascript:` URI would otherwise run in a staff session (see SETUP.md, 17 Sep 2026).
+const HTTP_URL_REGEX = /^https?:\/\/\S+$/i;
+
+export const applicationSchema = z.object({
+  name: z.string().trim().min(1, 'Jméno je povinné').max(200),
+  email: z.string().trim().regex(EMAIL_REGEX, 'Neplatný formát e-mailu').max(200),
+  cvLink: z.string().trim().max(2000).regex(HTTP_URL_REGEX, 'Odkaz musí začínat http(s)://'),
+  linkedin: z
+    .string()
+    .trim()
+    .max(500)
+    .optional()
+    .default('')
+    .refine((v) => !v || HTTP_URL_REGEX.test(v), 'Odkaz musí začínat http(s)://'),
+  roleInterest: z.string().trim().max(200).optional().default(''),
+  compExpectation: z.string().trim().max(200).optional().default(''),
+  whyUs: z.string().trim().max(4000).optional().default(''),
+  message: z.string().trim().max(4000).optional().default(''),
+  lang: z.enum(['cs', 'en']).optional().default('cs'),
+  website_hp: z.string().optional(),
+});
+
+export type ApplicationInput = z.infer<typeof applicationSchema>;

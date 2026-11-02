@@ -34,7 +34,7 @@ export default async function Home({
         <Hero t={t} />
         <div className="attio-section-divider" aria-hidden="true" />
         {/* 02 // Enterprise Stack Social Proof (Helios, SAP, Mews, Shoptet, ČÚZK) */}
-        <TechMarquee t={t} />
+        <TechMarquee t={t} lang={lang} />
         <div className="attio-section-divider" aria-hidden="true" />
         {/* 03 // Three Architectural Pillars Bento Grid */}
         <Services t={t} lang={lang} />

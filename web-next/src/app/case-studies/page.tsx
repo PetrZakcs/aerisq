@@ -1,30 +1,26 @@
-import Link from "next/link";
+import Link from "@/components/LangLink";
 import { getDictionary, resolveLang } from "@/lib/i18n";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import { Badge } from "@/components/ui/Badge";
 
 const accent = "#34d399";
 
-const CASE_METRICS: Record<string, { kpi: string; label: string; payback: string }> = {
+const CASE_METRICS: Record<string, Record<"cs" | "en", { kpi: string; label: string; payback: string }>> = {
   resort: {
-    kpi: "-4 HOD / DEN",
-    label: "Úspora času recepce",
-    payback: "Návratnost: 2.1 měsíce",
+    cs: { kpi: "-4 HOD / DEN", label: "Úspora času recepce", payback: "Návratnost: 2.1 měsíce" },
+    en: { kpi: "-4 H / DAY", label: "Front-desk time saved", payback: "Payback: 2.1 months" },
   },
   developer: {
-    kpi: "1 TÝDEN → 3 MIN",
-    label: "Due-diligence katastru",
-    payback: "První nabídka před konkurencí",
+    cs: { kpi: "1 TÝDEN → 3 MIN", label: "Due-diligence katastru", payback: "První nabídka před konkurencí" },
+    en: { kpi: "1 WEEK → 3 MIN", label: "Land Registry due diligence", payback: "First offer ahead of competitors" },
   },
   ecommerce: {
-    kpi: "30 SEKUND",
-    label: "Automatické odbavení vratky",
-    payback: "0 ručních přepisů do ERP",
+    cs: { kpi: "30 SEKUND", label: "Automatické odbavení vratky", payback: "0 ručních přepisů do ERP" },
+    en: { kpi: "30 SECONDS", label: "Automatic return handling", payback: "0 manual re-entries into the ERP" },
   },
   strojirenstvi: {
-    kpi: "3 DNY → 20 MIN",
-    label: "Kalkulace výkresu do nabídky",
-    payback: "Návratnost: 2.4 měsíce",
+    cs: { kpi: "3 DNY → 20 MIN", label: "Kalkulace výkresu do nabídky", payback: "Návratnost: 2.4 měsíce" },
+    en: { kpi: "3 DAYS → 20 MIN", label: "Drawing costed into a quote", payback: "Payback: 2.4 months" },
   },
 };
 
@@ -58,7 +54,7 @@ export default async function CaseStudiesPage({
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(380px,100%),1fr))", gap: 28 }}>
           {t.homeCaseStudies.map((cs) => {
             const slug = cs.safeUrl?.split("?")[0]?.replace("/case-studies/", "") || "strojirenstvi";
-            const metric = CASE_METRICS[slug] || { kpi: "100% PŘESNOST", label: "Automatizace", payback: "Návratnost < 3 měsíce" };
+            const metric = (CASE_METRICS[slug] || CASE_METRICS.strojirenstvi)[lang];
 
             return (
               <SpotlightCard

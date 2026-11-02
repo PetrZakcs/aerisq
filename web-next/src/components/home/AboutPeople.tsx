@@ -1,15 +1,17 @@
 "use client";
 
+import { useLang } from "@/components/LangLink";
 import type { getDictionary } from "@/lib/i18n";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
 
 const accent = "#34d399";
 
 export default function AboutPeople({ t }: { t: ReturnType<typeof getDictionary> }) {
+  const isEn = useLang() === "en";
   const cards = [
     { title: t.aboutBizTitle, desc: t.aboutBizDesc, role: "BYZNYSOVÝ AUDIT & ROI" },
-    { title: t.aboutAiTitle, desc: t.aboutAiDesc, role: "ARCHITEKTURA & BEZPEČNOST" },
-    { title: t.aboutSweTitle, desc: t.aboutSweDesc, role: "PRODUKČNÍ SOFTWAROVÝ VÝVOJ" },
+    { title: t.aboutAiTitle, desc: t.aboutAiDesc, role: isEn ? "ARCHITECTURE & SECURITY" : "ARCHITEKTURA & BEZPEČNOST" },
+    { title: t.aboutSweTitle, desc: t.aboutSweDesc, role: isEn ? "PRODUCTION SOFTWARE ENGINEERING" : "PRODUKČNÍ SOFTWAROVÝ VÝVOJ" },
   ];
 
   return (
@@ -54,7 +56,7 @@ export default function AboutPeople({ t }: { t: ReturnType<typeof getDictionary>
               </div>
             </div>
             <div style={{ marginTop: 20, paddingTop: 12, borderTop: "1px solid rgba(255,255,255,0.06)", fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: "#71717a" }}>
-              SENIOR INŽENÝŘI · PŘÍMÝ KONTAKT
+              {isEn ? "SENIOR ENGINEERS · DIRECT CONTACT" : "SENIOR INŽENÝŘI · PŘÍMÝ KONTAKT"}
             </div>
           </SpotlightCard>
         ))}

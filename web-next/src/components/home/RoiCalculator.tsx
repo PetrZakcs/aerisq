@@ -76,13 +76,15 @@ export default function RoiCalculator({ t, lang }: { t: ReturnType<typeof getDic
             {t.roiTitle}
           </h2>
           <p style={{ fontFamily: "'Geist', sans-serif", color: "#a1a1aa", fontSize: 14, lineHeight: 1.6, margin: "0 0 28px" }}>
-            Kolik hodin zbytečného přepisování a manuální rutiny dnes pálí vaše týmy? Posuňte posuvníky a zjistěte okamžitý dopad na EBITDA.
+            {lang === "en"
+              ? "How many hours of needless retyping and manual routine is your team burning today? Move the sliders to see the immediate impact on EBITDA."
+              : "Kolik hodin zbytečného přepisování a manuální rutiny dnes pálí vaše týmy? Posuňte posuvníky a zjistěte okamžitý dopad na EBITDA."}
           </p>
 
           <div style={{ marginBottom: 28 }}>
             <div style={{ display: "flex", justifyContent: "space-between", fontFamily: "'Geist Mono', monospace", fontSize: 12.5, color: "#fafafa", marginBottom: 10 }}>
               <span>{t.roiTeamSize}</span>
-              <span style={{ color: accent, fontWeight: 700 }}>{employees} pracovníků</span>
+              <span style={{ color: accent, fontWeight: 700 }}>{employees} {lang === "en" ? "people" : "pracovníků"}</span>
             </div>
             <input
               type="range"
@@ -99,7 +101,7 @@ export default function RoiCalculator({ t, lang }: { t: ReturnType<typeof getDic
           <div>
             <div style={{ display: "flex", justifyContent: "space-between", fontFamily: "'Geist Mono', monospace", fontSize: 12.5, color: "#fafafa", marginBottom: 10 }}>
               <span>{t.roiWeeklyHours}</span>
-              <span style={{ color: accent, fontWeight: 700 }}>{hoursPerDay} hod / denně</span>
+              <span style={{ color: accent, fontWeight: 700 }}>{hoursPerDay} {lang === "en" ? "h / day" : "hod / denně"}</span>
             </div>
             <input
               type="range"

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/LangLink";
 import { getDictionary, resolveLang } from "@/lib/i18n";
 import { SECTOR_SLUGS_CS, SECTOR_SLUGS_EN } from "@/lib/nav";
 

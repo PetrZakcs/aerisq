@@ -145,7 +145,7 @@ export const manufacturingContent: ByLang<PgDetailContent> = {
     heroSub:
       "Zmapujeme, jak dnes technologové zpracovávají poptávky, výkresy a kusovníky (BOM), a nasadíme AI přímo do toho provozu s napojením na váš ERP (Helios, Abra, SAP). Podporu neukončujeme dřív, než nový způsob práce nahradí ruční přepisování a chyby v objednávkách materiálu.",
     caseStudy: {
-      kicker: "UKÁZKOVÉ ŘEŠENÍ · HLEDÁME PILOTNÍHO KLIENTA",
+      kicker: "UKÁZKOVÉ ŘEŠENÍ",
       title: "Akviziční poptávkový kanál: Vytěžování výkresů, AI předkalkulace a nabídky do 15 minut",
       desc: "Ukázkové řešení pro zakázkovou strojírenskou výrobu: automatické čtení výkresů, návrh normohodin na soustruhu a CNC frézce, schvalovací panel pro technologa a odeslání nabídky zákazníkovi bez prostojů. Navazující krok: kapacitní plánování CNC strojů.",
       ctaText: "Přečíst případovou studii strojírenství →",
@@ -187,7 +187,7 @@ export const manufacturingContent: ByLang<PgDetailContent> = {
     heroSub:
       "We map how your engineers actually process RFQs, drawings, and BOMs today, then deploy AI directly into that workflow, wired into your ERP (SAP, Helios). Our support doesn't end until the new way of working replaces manual data entry and ordering errors for good.",
     caseStudy: {
-      kicker: "SOLUTION BLUEPRINT · LOOKING FOR A PILOT CLIENT",
+      kicker: "SOLUTION BLUEPRINT",
       title: "Automated RFQ Intake: Engineering Drawing Extraction, AI Estimation & Quotes in 15 Minutes",
       desc: "A solution blueprint for custom CNC machining: automated technical drawing parsing, machine cycle time estimation, technologist approval dashboard, and instant PDF quote dispatch. Next step: capacity planning.",
       ctaText: "Read Machining Case Study →",

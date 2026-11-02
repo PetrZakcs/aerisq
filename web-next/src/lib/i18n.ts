@@ -190,7 +190,7 @@ const dict = {
     solutionLabel: "SOLUTION",
     inProgressLabel: "CURRENTLY BUILDING",
     liveLabel: "LIVE",
-    seekingClientsLabel: "SEEKING FIRST CLIENTS",
+    seekingClientsLabel: "SOLUTION BLUEPRINT",
     homeCaseStudies: [
       {
         kicker: "LIVE & IN PROGRESS",
@@ -215,10 +215,10 @@ const dict = {
         demoUrl: "/demo/developer",
       },
       {
-        kicker: "SEEKING PILOT PARTNERS",
+        kicker: "SOLUTION BLUEPRINT",
         tag: "E-COMMERCE & LOGISTICS",
         title: "Autonomous E-Commerce Back-Office: Returns, Payment Reconciliation & Supplier Feeds",
-        subhead: "Open pilot program for high-volume online retailers running on Shoptet, Shopify, or WooCommerce.",
+        subhead: "For high-volume online retailers running on Shoptet, Shopify, or WooCommerce.",
         problem: "Support agents spent entire mornings manually verifying damaged goods returns, while accountants hand-matched orphaned bank transfers and managers updated supplier price feeds manually.",
         solution: "AI automation layer integrated into store and ERP: computer vision returns approval from photos, zero-touch bank reconciliation, and real-time nightly supplier feed sync with dynamic margin recalculation.",
         tagList: ["Shoptet · Shopify · WooCommerce", "Returns Automation", "Payment Reconciliation", "Feed Sync"],
@@ -577,7 +577,7 @@ const dict = {
     solutionLabel: "ŘEŠENÍ",
     inProgressLabel: "PRÁVĚ STAVÍME",
     liveLabel: "V PROVOZU",
-    seekingClientsLabel: "HLEDÁME PRVNÍ KLIENTY",
+    seekingClientsLabel: "UKÁZKOVÉ ŘEŠENÍ",
     homeCaseStudies: [
       {
         kicker: "V PROVOZU & PRÁVĚ STAVÍME",
@@ -602,10 +602,10 @@ const dict = {
         demoUrl: "/demo/developer",
       },
       {
-        kicker: "HLEDÁME PRVNÍ KLIENTY / PILOT",
+        kicker: "UKÁZKOVÉ ŘEŠENÍ",
         tag: "E-COMMERCE & LOGISTIKA",
         title: "Autonomní back-office e-shopu: Expedice, vratky, párování plateb a dodavatelské feedy",
-        subhead: "Otevřené pilotní partnerství pro e-shopy s vysokou obrátkou objednávek a dodavatelských ceníků.",
+        subhead: "Pro e-shopy s vysokou obrátkou objednávek a dodavatelských ceníků.",
         problem: "Zákaznická podpora a účtárna tráví hodiny ručním dohledáváním vratek, párováním plateb s chybným variabilním symbolem a nočním přepisováním ceníků z nestrukturovaných dodavatelských feedů.",
         solution: "AI vrstva přímo napojená na e-shop a ERP: automatické posouzení vratek z fotky, automatické spárování plateb z bankovního výpisu a okamžitá synchronizace dodavatelských ceníků s dynamickým výpočtem marže.",
         tagList: ["Shoptet · Shopify · WooCommerce", "Automatizace vratek", "Párování plateb", "Dynamické marže"],

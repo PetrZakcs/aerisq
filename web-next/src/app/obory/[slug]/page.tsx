@@ -45,7 +45,7 @@ export default async function SectorDetailPage({
       lang={lang}
       content={content}
       relatedLabel={t.navSectors}
-      relatedEyebrow={"03 · ODVĚTVÍ"}
+      relatedEyebrow={lang === "en" ? "03 · SECTORS" : "03 · ODVĚTVÍ"}
       relatedLinks={relatedLinks}
       auditHref="/#audit"
     />

@@ -768,7 +768,7 @@ body{animation:pageFadeIn .35s ease both}
     </div>
     <a onClick="{{ goCaseStudies }}" style="color:#a1a1aa;text-decoration:none;font-size:13.5px;cursor:pointer;font-family:'Geist',sans-serif;font-weight:500" style-hover="color:#fafafa">{{ t.navCaseStudies }}</a>
     <sc-if value="{{ blogEnabled }}" hint-placeholder-val="{{ false }}">
-    <a onClick="{{ goBlog }}" style="color:#a1a1aa;text-decoration:none;font-size:13.5px;cursor:pointer;font-family:'Geist',sans-serif;font-weight:500" style-hover="color:#fafafa">{{ t.navBlog }}</a>
+    <sc-if value="{{ blogEnabled }}" hint-placeholder-val="{{ false }}"><a onClick="{{ goBlog }}" style="color:#a1a1aa;text-decoration:none;font-size:13.5px;cursor:pointer;font-family:'Geist',sans-serif;font-weight:500" style-hover="color:#fafafa">{{ t.navBlog }}</a></sc-if>
     </sc-if>
     <a onClick="{{ goCareers }}" style="color:#a1a1aa;text-decoration:none;font-size:13.5px;cursor:pointer;font-family:'Geist',sans-serif;font-weight:500" style-hover="color:#fafafa">{{ t.navCareers }}</a>
     <div role="group" aria-label="Language selection" style="display:flex;align-items:center;border:1px solid rgba(255,255,255,.1);border-radius:4px;overflow:hidden">
@@ -825,7 +825,7 @@ body{animation:pageFadeIn .35s ease both}
 
       <a onClick="{{ goCaseStudies }}" style="display:flex;align-items:center;color:#fafafa;text-decoration:none;font-size:16px;font-weight:600;font-family:'Geist',sans-serif;padding:14px 4px;cursor:pointer;border-bottom:1px solid rgba(255,255,255,.08);min-height:44px;box-sizing:border-box">{{ t.navCaseStudies }}</a>
       <sc-if value="{{ blogEnabled }}" hint-placeholder-val="{{ false }}">
-      <a onClick="{{ goBlog }}" style="display:flex;align-items:center;color:#fafafa;text-decoration:none;font-size:16px;font-weight:600;font-family:'Geist',sans-serif;padding:14px 4px;cursor:pointer;border-bottom:1px solid rgba(255,255,255,.08);min-height:44px;box-sizing:border-box">{{ t.navBlog }}</a>
+      <sc-if value="{{ blogEnabled }}" hint-placeholder-val="{{ false }}"><a onClick="{{ goBlog }}" style="display:flex;align-items:center;color:#fafafa;text-decoration:none;font-size:16px;font-weight:600;font-family:'Geist',sans-serif;padding:14px 4px;cursor:pointer;border-bottom:1px solid rgba(255,255,255,.08);min-height:44px;box-sizing:border-box">{{ t.navBlog }}</a></sc-if>
       </sc-if>
       <a onClick="{{ goCareers }}" style="display:flex;align-items:center;color:#fafafa;text-decoration:none;font-size:16px;font-weight:600;font-family:'Geist',sans-serif;padding:14px 4px;cursor:pointer;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:16px;min-height:44px;box-sizing:border-box">{{ t.navCareers }}</a>
 
@@ -5094,7 +5094,7 @@ const DICT = {
     stackSub: 'No need to replace your ERP, CRM, or POS. We build AI agents directly on top of the software you already use.',
     stackErpLabel: 'CLIENT ERP & BUSINESS SYSTEMS',
     stackAiLabel: 'AI, ORCHESTRATION & CODE INFRASTRUCTURE',
-    thinkEyebrow: 'CASE STUDIES', thinkTitle: 'One system in production, three solution blueprints.', thinkSub: 'Problem, solution and stack. The live project is published with client permission; blueprints run on fictional data.', illustrativeExampleLabel: 'MODEL SCENARIO', inProgressLabel: 'CURRENTLY BUILDING', liveLabel: 'LIVE', seekingClientsLabel: 'SEEKING FIRST CLIENTS',
+    thinkEyebrow: 'CASE STUDIES', thinkTitle: 'One system in production, three solution blueprints.', thinkSub: 'Problem, solution and stack. The live project is published with client permission; blueprints run on fictional data.', illustrativeExampleLabel: 'MODEL SCENARIO', inProgressLabel: 'CURRENTLY BUILDING', liveLabel: 'LIVE', seekingClientsLabel: 'SOLUTION BLUEPRINT',
     problemLabel: 'PROBLEM', solutionLabel: 'SOLUTION',
     roadmapEyebrow: '07 · METHODOLOGY & DELIVERY', roadmapTitle: 'How we deploy: one process, then the next.', roadmapBadge: '4 STEPS · ONE PROCESS AT A TIME',
     roadmapSub: 'We don\'t sell a transformation program. Every step ends with something that runs, and you decide on the next one only once the previous one has shown results.',
@@ -5325,7 +5325,7 @@ const DICT = {
     aboutSweTitle: 'ZŮSTÁVÁME MALÍ SCHVÁLNĚ', aboutSweDesc: 'Čím víc lidí je mezi vámi a tím, kdo systém staví, tím víc se cestou ztratí. Držíme se malého seniorního týmu, který zná každý projekt od začátku do konce.',
     stackSub: 'Nenutíme vás měnit zavedené ERP, CRM ani pokladní systémy. AI agenty stavíme přímo nad software, který už používáte.',
     stackErpLabel: 'FIREMNÍ SYSTÉMY & ERP NAŠICH KLIENTŮ',
-    thinkEyebrow: 'PŘÍPADOVÉ STUDIE', thinkTitle: 'Jeden systém v provozu, tři ukázková řešení.', thinkSub: 'Problém, řešení a použitý stack. Projekt v provozu zveřejňujeme se svolením klienta, ukázková řešení běží na smyšlených datech.', illustrativeExampleLabel: 'MODELOVÝ SCÉNÁŘ', inProgressLabel: 'PRÁVĚ STAVÍME', liveLabel: 'V PROVOZU', seekingClientsLabel: 'HLEDÁME PRVNÍ KLIENTY',
+    thinkEyebrow: 'PŘÍPADOVÉ STUDIE', thinkTitle: 'Jeden systém v provozu, tři ukázková řešení.', thinkSub: 'Problém, řešení a použitý stack. Projekt v provozu zveřejňujeme se svolením klienta, ukázková řešení běží na smyšlených datech.', illustrativeExampleLabel: 'MODELOVÝ SCÉNÁŘ', inProgressLabel: 'PRÁVĚ STAVÍME', liveLabel: 'V PROVOZU', seekingClientsLabel: 'UKÁZKOVÉ ŘEŠENÍ',
     problemLabel: 'PROBLÉM', solutionLabel: 'ŘEŠENÍ',
     auditEyebrow: '11 · PROCESNÍ & TECHNICKÝ AUDIT', auditTitle: 'Zahajte audit provozu & připravte se na technický hovor', auditScarcity: '◆ Osobní konzultace přímo se seniorními inženýry · Omezená měsíční kapacita',
     auditWhatYouGetTitle: 'Co přesně získáte na 30min technickém hovoru s inženýry',
@@ -8023,7 +8023,7 @@ class Component extends DCLogic {
       heroEyebrow: 'AKVIZIČNÍ POPTÁVKOVÝ KANÁL · STROJÍRENSKÁ AUTOMATIZACE',
       heroTitle: 'Od nahraného výkresu v PDF po schválenou kalkulaci a nabídku do 15 minut',
       heroSub: 'Zákazník nahraje poptávku s technickými výkresy. AI systém analyzuje materiál, rozměry a potřebné operace, navrhne předkalkulaci na základě historie realizovaných projektů a předloží ji technologovi ke schválení. Žádné 4 dny čekání na nacenění.',
-      caseKicker: 'UKÁZKOVÉ ŘEŠENÍ · HLEDÁME PILOTNÍHO KLIENTA',
+      caseKicker: 'UKÁZKOVÉ ŘEŠENÍ',
       caseTitle: 'Akviziční poptávkový kanál: Vytěžování výkresů, AI předkalkulace a nabídky do 15 minut',
       caseDesc: 'Ukázkové řešení pro zakázkovou strojírenskou výrobu: automatické čtení výkresů, návrh normohodin na soustruhu a CNC frézce, schvalovací panel pro technologa a odeslání nabídky zákazníkovi bez prostojů. Navazující krok: kapacitní plánování CNC strojů.',
       caseCta: 'Přečíst případovou studii strojírenství →',
@@ -8212,7 +8212,7 @@ class Component extends DCLogic {
       heroEyebrow: 'AUTOMATED RFQ INTAKE · MANUFACTURING AUTOMATION',
       heroTitle: 'From uploaded PDF engineering drawing to approved quote in 15 minutes',
       heroSub: 'Clients submit technical drawings via a branded portal. AI analyzes material grade, stock dimensions, and required machining operations, generates an accurate cost estimate based on historical jobs, and presents it to your technologist for one-click approval.',
-      caseKicker: 'SOLUTION BLUEPRINT · LOOKING FOR A PILOT CLIENT',
+      caseKicker: 'SOLUTION BLUEPRINT',
       caseTitle: 'Automated RFQ Intake: Engineering Drawing Extraction, AI Estimation & Quotes in 15 Minutes',
       caseDesc: 'A solution blueprint for custom CNC machining: automated technical drawing parsing, machine cycle time estimation, technologist approval dashboard, and instant PDF quote dispatch. Next step: capacity planning.',
       caseCta: 'Read machining case study →',

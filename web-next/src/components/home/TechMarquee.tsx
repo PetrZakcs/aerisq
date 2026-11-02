@@ -1,6 +1,6 @@
-import type { getDictionary } from "@/lib/i18n";
+import type { getDictionary, Lang } from "@/lib/i18n";
 
-type Chip = { label: string } & ({ img: string } | { svg: React.ReactNode });
+type Chip = { label: string; labelEn?: string } & ({ img: string } | { svg: React.ReactNode });
 
 const tier1: Chip[] = [
   { img: "https://cdn.simpleicons.org/sap", label: "SAP ERP" },
@@ -86,6 +86,7 @@ const tier1: Chip[] = [
   },
   {
     label: "Katastr nemovitostí ČR",
+    labelEn: "Czech Land Registry (ČÚZK)",
     svg: (
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#eab308" strokeWidth={2}>
         <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6" />
@@ -117,29 +118,31 @@ const tier2: Chip[] = [
   { img: "https://cdn.simpleicons.org/zapier", label: "Zapier API" },
 ];
 
-function ChipEl({ chip }: { chip: Chip }) {
+function ChipEl({ chip, isEn }: { chip: Chip; isEn: boolean }) {
+  const label = isEn && chip.labelEn ? chip.labelEn : chip.label;
   return (
     <span className="tech-chip" role="listitem">
-      {"img" in chip ? <img src={chip.img} alt={chip.label} loading="lazy" width={18} height={18} /> : chip.svg}
-      <span>{chip.label}</span>
+      {"img" in chip ? <img src={chip.img} alt={label} loading="lazy" width={18} height={18} /> : chip.svg}
+      <span>{label}</span>
     </span>
   );
 }
 
-function Row({ chips, reverse }: { chips: Chip[]; reverse?: boolean }) {
+function Row({ chips, reverse, isEn }: { chips: Chip[]; reverse?: boolean; isEn: boolean }) {
   const doubled = [...chips, ...chips];
   return (
     <div className="tech-marquee-row">
       <div className={reverse ? "tech-marquee-track tech-marquee-track--reverse" : "tech-marquee-track"}>
         {doubled.map((chip, i) => (
-          <ChipEl key={`${chip.label}-${i}`} chip={chip} />
+          <ChipEl key={`${chip.label}-${i}`} chip={chip} isEn={isEn} />
         ))}
       </div>
     </div>
   );
 }
 
-export default function TechMarquee({ t }: { t: ReturnType<typeof getDictionary> }) {
+export default function TechMarquee({ t, lang }: { t: ReturnType<typeof getDictionary>; lang: Lang }) {
+  const isEn = lang === "en";
   return (
     <section
       id="stack"
@@ -159,17 +162,17 @@ export default function TechMarquee({ t }: { t: ReturnType<typeof getDictionary>
           <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#34d399", letterSpacing: ".06em", textTransform: "uppercase", fontWeight: 600 }}>
             01 · {t.stackErpLabel}
           </span>
-          <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#71717a" }}>Přímé API &amp; DB konektory bez migrace</span>
+          <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#71717a" }}>{isEn ? "Direct API & DB connectors, no migration" : "Přímé API & DB konektory bez migrace"}</span>
         </div>
-        <Row chips={tier1} />
+        <Row isEn={isEn} chips={tier1} />
 
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, margin: "24px 0 8px" }}>
           <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#34d399", letterSpacing: ".06em", textTransform: "uppercase", fontWeight: 600 }}>
             02 · {t.stackAiLabel}
           </span>
-          <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#71717a" }}>LLM vrstvy, orchestrace &amp; zabezpečená databáze</span>
+          <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#71717a" }}>{isEn ? "LLM layers, orchestration & secured database" : "LLM vrstvy, orchestrace & zabezpečená databáze"}</span>
         </div>
-        <Row chips={tier2} reverse />
+        <Row isEn={isEn} chips={tier2} reverse />
       </div>
     </section>
   );

@@ -1,35 +1,28 @@
 "use client";
 
-import Link from "next/link";
+import Link, { useLang } from "@/components/LangLink";
 import type { getDictionary } from "@/lib/i18n";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
 
 const accent = "#34d399";
 
-const SECTOR_METRICS: Record<string, { kpi: string; label: string; demoHref: string }> = {
-  "E-Commerce & Logistika": {
-    kpi: "30 SEKUND",
-    label: "Automatické odbavení vratky & dobropis",
-    demoHref: "/demo/ecommerce",
-  },
-  "Hotelnictví & Gastro": {
-    kpi: "-4 HOD / DEN",
-    label: "Úspora recepce & noční odbavení v DE",
-    demoHref: "/demo/resort",
-  },
-  "Strojírenství & Výroba": {
-    kpi: "3 DNY → 20 MIN",
-    label: "Vytěžení kót z CAD výkresu do nabídky",
-    demoHref: "/demo/strojirenstvi",
-  },
-  "Developeři & Reality": {
-    kpi: "1 TÝDEN → 3 MIN",
-    label: "Akviziční scanner Katastru ČÚZK & výnos",
-    demoHref: "/demo/developer",
-  },
+const METRICS = {
+  ecommerce: { cs: { kpi: "30 SEKUND", label: "Automatické odbavení vratky & dobropis" }, en: { kpi: "30 SECONDS", label: "Automatic return handling & credit note" }, demoHref: "/demo/ecommerce" },
+  hospitality: { cs: { kpi: "-4 HOD / DEN", label: "Úspora recepce & noční odbavení v DE" }, en: { kpi: "-4 H / DAY", label: "Front-desk time saved & late check-in in German" }, demoHref: "/demo/resort" },
+  manufacturing: { cs: { kpi: "3 DNY → 20 MIN", label: "Vytěžení kót z CAD výkresu do nabídky" }, en: { kpi: "3 DAYS → 20 MIN", label: "Dimensions from the CAD drawing into the quote" }, demoHref: "/demo/strojirenstvi" },
+  realestate: { cs: { kpi: "1 TÝDEN → 3 MIN", label: "Akviziční scanner Katastru ČÚZK & výnos" }, en: { kpi: "1 WEEK → 3 MIN", label: "ČÚZK Land Registry acquisition scanner & yield" }, demoHref: "/demo/developer" },
+};
+// Card badges differ per language, so map both to the same sector
+const BADGE_SECTOR: Record<string, keyof typeof METRICS> = {
+  "E-Commerce & Logistika": "ecommerce", "E-Commerce & Logistics": "ecommerce",
+  "Hotelnictví & Gastro": "hospitality", "Hotels & Hospitality": "hospitality",
+  "Strojírenství & Výroba": "manufacturing", "Manufacturing & Industry": "manufacturing",
+  "Developeři & Reality": "realestate", "Real Estate & Land": "realestate",
+  "Realizace & Stavby": "realestate", "Construction & Delivery": "realestate",
 };
 
 export default function SectorsPreview({ t }: { t: ReturnType<typeof getDictionary> }) {
+  const lang = useLang();
   return (
     <section
       data-parity="sectors-preview"
@@ -70,7 +63,8 @@ export default function SectorsPreview({ t }: { t: ReturnType<typeof getDictiona
 
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(280px,100%),1fr))", gap: 20 }}>
         {t.oboryCards.map((card, idx) => {
-          const metric = SECTOR_METRICS[card.badge] || { kpi: "100% PŘESNOST", label: "Automatizace do ERP", demoHref: "/demo/strojirenstvi" };
+          const m = METRICS[BADGE_SECTOR[card.badge] || "realestate"];
+          const metric = { ...m[lang], demoHref: m.demoHref };
           const systems = card.systems.split(/·|,/).map((s) => s.trim()).filter(Boolean);
 
           return (
@@ -183,7 +177,7 @@ export default function SectorsPreview({ t }: { t: ReturnType<typeof getDictiona
                       gap: 4,
                     }}
                   >
-                    Prozkoumat řešení →
+                    {lang === "en" ? "Explore the solution →" : "Prozkoumat řešení →"}
                   </Link>
                   <Link
                     href={metric.demoHref}
@@ -199,7 +193,7 @@ export default function SectorsPreview({ t }: { t: ReturnType<typeof getDictiona
                       transition: "all .15s ease",
                     }}
                   >
-                    Živé demo
+                    {lang === "en" ? "Live demo" : "Živé demo"}
                   </Link>
                 </div>
               </div>
