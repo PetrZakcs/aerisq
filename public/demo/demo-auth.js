@@ -373,6 +373,57 @@
       margin-top: 4px;
     }
 
+    @media (max-width: 860px) {
+      .aq-locked-container.is-locked {
+        max-height: 280px;
+        overflow: hidden;
+        position: relative;
+        padding: 14px !important;
+      }
+      .aq-locked-container.is-locked .aq-blur-target {
+        max-height: 210px;
+        overflow: hidden;
+        pointer-events: none !important;
+        user-select: none !important;
+      }
+      .aq-locked-overlay {
+        padding: 16px 14px;
+        gap: 8px;
+      }
+      .aq-locked-icon {
+        width: 32px;
+        height: 32px;
+        font-size: 14px;
+      }
+      .aq-locked-title {
+        font-size: 13px;
+        line-height: 1.25;
+        max-width: 290px;
+      }
+      .aq-locked-desc {
+        font-size: 11px;
+        line-height: 1.35;
+        max-width: 280px;
+      }
+      .aq-locked-cta {
+        font-size: 11.5px;
+        padding: 7px 15px;
+        margin-top: 2px;
+      }
+      .aq-admin-unlock-hint {
+        font-size: 9.5px;
+        margin-top: 2px;
+      }
+      .aq-modal-backdrop {
+        padding: 12px;
+      }
+      .aq-modal-card {
+        padding: 18px 16px;
+        gap: 12px;
+        border-radius: 10px;
+      }
+    }
+
     /* Modal */
     .aq-modal-backdrop {
       position: fixed;
