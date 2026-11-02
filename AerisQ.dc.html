@@ -996,62 +996,44 @@ body{animation:pageFadeIn .35s ease both}
 
 <section id="services" style="max-width:1280px;margin:0 auto;padding:clamp(40px,6vw,72px) clamp(20px,4vw,48px);border-top:1px solid rgba(255,255,255,.08)" class="tf-grid-line tf-grid-line-x reveal-on-scroll">
   <div style="font-family:'Geist Mono',monospace;font-size:12px;color:{{ accentColor }};letter-spacing:.08em;margin-bottom:14px;text-transform:uppercase">{{ t.servicesEyebrow }}</div>
-  <h2 style="font-family:'Unbounded',sans-serif;font-size:clamp(24px,3vw,34px);font-weight:800;letter-spacing:-.02em;margin:0 0 16px;max-width:700px;line-height:1.25">{{ t.servicesTitle }}</h2>
-  <p style="font-family:'Geist',sans-serif;color:#71717a;font-size:14px;margin:0 0 48px;max-width:640px">{{ t.servicesSub }}</p>
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:18px;margin-bottom:32px">
+    <div>
+      <h2 style="font-family:'Unbounded',sans-serif;font-size:clamp(24px,3vw,34px);font-weight:800;letter-spacing:-.02em;margin:0 0 12px;max-width:700px;line-height:1.25">{{ t.servicesTitle }}</h2>
+      <p style="font-family:'Geist',sans-serif;color:#a1a1aa;font-size:14.5px;margin:0;max-width:640px;line-height:1.6">{{ t.servicesSub }}</p>
+    </div>
+    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:rgba(255,255,255,.03);padding:4px;border:1px solid rgba(255,255,255,.08);border-radius:6px">
+      <sc-for list="{{ servicesSectorTabs }}" as="stab" hint-placeholder-count="4">
+        <button onClick="{{ stab.onClick }}" style="{{ stab.style }}">{{ stab.label }}</button>
+      </sc-for>
+    </div>
+  </div>
   
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:0;border:1px solid rgba(255,255,255,.08);border-radius:6px;overflow:hidden;background:rgba(255,255,255,.01)">
-    
-    <!-- Pillar 01 -->
-    <div class="interactive-card tf-grid-line tf-grid-line-y" style="padding:40px 32px;background:#0a0a0b;display:flex;flex-direction:column;justify-content:space-between;min-height:360px">
-      <div>
-        <div style="width:36px;height:36px;border:1px solid rgba(255,255,255,.1);border-radius:4px;display:flex;align-items:center;justify-content:center;margin-bottom:24px;color:{{ accentColor }}">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="4" y1="9" x2="6" y2="9"></line><line x1="4" y1="15" x2="6" y2="15"></line><line x1="18" y1="9" x2="20" y2="9"></line><line x1="18" y1="15" x2="20" y2="15"></line><line x1="9" y1="4" x2="9" y2="6"></line><line x1="15" y1="4" x2="15" y2="6"></line><line x1="9" y1="18" x2="9" y2="20"></line><line x1="15" y1="18" x2="15" y2="20"></line></svg>
+    <sc-for list="{{ currentPillars }}" as="pillar" hint-placeholder-count="3">
+      <div class="interactive-card tf-grid-line tf-grid-line-y" style="padding:40px 32px;background:#0a0a0b;display:flex;flex-direction:column;justify-content:space-between;min-height:380px">
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:20px;flex-wrap:wrap">
+            <span class="premium-tag" style="color:{{ accentColor }};margin:0">{{ pillar.tag }}</span>
+            <sc-if value="{{ pillar.hasDemo3d }}" hint-placeholder-val="{{ false }}">
+              <a href="{{ pillar.demo3dUrl }}" style="display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:4px;background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.35);color:#34d399;font-weight:700;font-size:11px;text-decoration:none;font-family:'Geist Mono',monospace;box-shadow:0 0 12px rgba(52,211,153,.15)">
+                <span style="width:5px;height:5px;border-radius:50%;background:#34d399;display:inline-block"></span>
+                {{ pillar.demo3dLabel }}
+              </a>
+            </sc-if>
+          </div>
+          <h3 style="font-family:'Unbounded',sans-serif;font-size:17px;font-weight:700;margin:0 0 14px;letter-spacing:-.01em;line-height:1.3">{{ pillar.title }}</h3>
+          <p style="font-family:'Geist',sans-serif;color:#a1a1aa;font-size:13.5px;line-height:1.65;margin:0 0 24px">{{ pillar.desc }}</p>
         </div>
-        <div class="premium-tag" style="color:#71717a;margin-bottom:10px">{{ t.pillar01Tag }}</div>
-        <h3 style="font-family:'Unbounded',sans-serif;font-size:17px;font-weight:700;margin:0 0 16px;letter-spacing:-.01em;line-height:1.3">{{ t.pillar01Title }}</h3>
-        <p style="font-family:'Geist',sans-serif;color:#a1a1aa;font-size:13.5px;line-height:1.65;margin:0 0 24px">{{ t.pillar01Desc }}</p>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:10px">
-        <div style="display:flex;align-items:center;gap:8px;font-family:'Geist Mono',monospace;font-size:11.5px;color:#d4d4d8"><span style="color:{{ accentColor }}">▸</span>{{ t.pillar01Item1 }}</div>
-        <div style="display:flex;align-items:center;gap:8px;font-family:'Geist Mono',monospace;font-size:11.5px;color:#d4d4d8"><span style="color:{{ accentColor }}">▸</span>{{ t.pillar01Item2 }}</div>
-        <div style="display:flex;align-items:center;gap:8px;font-family:'Geist Mono',monospace;font-size:11.5px;color:#d4d4d8"><span style="color:{{ accentColor }}">▸</span>{{ t.pillar01Item3 }}</div>
-      </div>
-    </div>
-
-    <!-- Pillar 02 -->
-    <div class="interactive-card tf-grid-line tf-grid-line-y" style="padding:40px 32px;background:#0a0a0b;display:flex;flex-direction:column;justify-content:space-between;min-height:360px">
-      <div>
-        <div style="width:36px;height:36px;border:1px solid rgba(255,255,255,.1);border-radius:4px;display:flex;align-items:center;justify-content:center;margin-bottom:24px;color:{{ accentColor }}">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 21 7 21 17 12 22 3 17 3 7"></polygon><line x1="12" y1="2" x2="12" y2="22"></line><line x1="3" y1="7" x2="21" y2="17"></line><line x1="21" y1="7" x2="3" y2="17"></line></svg>
+        <div style="display:flex;flex-direction:column;gap:10px;padding-top:16px;border-top:1px solid rgba(255,255,255,.05)">
+          <sc-for list="{{ pillar.items }}" as="pitem" hint-placeholder-count="3">
+            <div style="display:flex;align-items:flex-start;gap:8px;font-family:'Geist Mono',monospace;font-size:11.5px;color:#d4d4d8;line-height:1.5">
+              <span style="color:{{ accentColor }};margin-top:1px">▸</span>
+              <span>{{ pitem }}</span>
+            </div>
+          </sc-for>
         </div>
-        <div class="premium-tag" style="color:#71717a;margin-bottom:10px">{{ t.pillar02Tag }}</div>
-        <h3 style="font-family:'Unbounded',sans-serif;font-size:17px;font-weight:700;margin:0 0 16px;letter-spacing:-.01em;line-height:1.3">{{ t.pillar02Title }}</h3>
-        <p style="font-family:'Geist',sans-serif;color:#a1a1aa;font-size:13.5px;line-height:1.65;margin:0 0 24px">{{ t.pillar02Desc }}</p>
       </div>
-      <div style="display:flex;flex-direction:column;gap:10px">
-        <div style="display:flex;align-items:center;gap:8px;font-family:'Geist Mono',monospace;font-size:11.5px;color:#d4d4d8"><span style="color:{{ accentColor }}">▸</span>{{ t.pillar02Item1 }}</div>
-        <div style="display:flex;align-items:center;gap:8px;font-family:'Geist Mono',monospace;font-size:11.5px;color:#d4d4d8"><span style="color:{{ accentColor }}">▸</span>{{ t.pillar02Item2 }}</div>
-        <div style="display:flex;align-items:center;gap:8px;font-family:'Geist Mono',monospace;font-size:11.5px;color:#d4d4d8"><span style="color:{{ accentColor }}">▸</span>{{ t.pillar02Item3 }}</div>
-      </div>
-    </div>
-
-    <!-- Pillar 03 -->
-    <div class="interactive-card" style="padding:40px 32px;background:#0a0a0b;display:flex;flex-direction:column;justify-content:space-between;min-height:360px">
-      <div>
-        <div style="width:36px;height:36px;border:1px solid rgba(255,255,255,.1);border-radius:4px;display:flex;align-items:center;justify-content:center;margin-bottom:24px;color:{{ accentColor }}">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="20" x2="4" y2="10"></line><line x1="10" y1="20" x2="10" y2="4"></line><line x1="16" y1="20" x2="16" y2="13"></line><line x1="22" y1="20" x2="22" y2="8"></line></svg>
-        </div>
-        <div class="premium-tag" style="color:#71717a;margin-bottom:10px">{{ t.pillar03Tag }}</div>
-        <h3 style="font-family:'Unbounded',sans-serif;font-size:17px;font-weight:700;margin:0 0 16px;letter-spacing:-.01em;line-height:1.3">{{ t.pillar03Title }}</h3>
-        <p style="font-family:'Geist',sans-serif;color:#a1a1aa;font-size:13.5px;line-height:1.65;margin:0 0 24px">{{ t.pillar03Desc }}</p>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:10px">
-        <div style="display:flex;align-items:center;gap:8px;font-family:'Geist Mono',monospace;font-size:11.5px;color:#d4d4d8"><span style="color:{{ accentColor }}">▸</span>{{ t.pillar03Item1 }}</div>
-        <div style="display:flex;align-items:center;gap:8px;font-family:'Geist Mono',monospace;font-size:11.5px;color:#d4d4d8"><span style="color:{{ accentColor }}">▸</span>{{ t.pillar03Item2 }}</div>
-        <div style="display:flex;align-items:center;gap:8px;font-family:'Geist Mono',monospace;font-size:11.5px;color:#d4d4d8"><span style="color:{{ accentColor }}">▸</span>{{ t.pillar03Item3 }}</div>
-      </div>
-    </div>
-
+    </sc-for>
   </div>
 </section>
 
@@ -1245,6 +1227,25 @@ body{animation:pageFadeIn .35s ease both}
         </div>
       </div>
     </sc-for>
+  </div>
+  <div style="margin-top:28px;padding:24px 28px;border:1px solid rgba(52,211,153,.25);border-radius:8px;background:radial-gradient(120% 120% at 50% 0%, rgba(52,211,153,.06) 0%, #09090b 100%);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px">
+    <div style="max-width:700px">
+      <div style="font-family:'Geist Mono',monospace;font-size:11px;color:{{ accentColor }};letter-spacing:.08em;margin-bottom:6px;text-transform:uppercase;display:flex;align-items:center;gap:7px">
+        <span style="width:6px;height:6px;border-radius:50%;background:{{ accentColor }};display:inline-block"></span>
+        INTERAKTIVNÍ 3D SIMULÁTORY PROVOZU
+      </div>
+      <div style="font-family:'Unbounded',sans-serif;font-size:17px;font-weight:700;color:#fafafa;margin-bottom:6px;line-height:1.3">Vyzkoušejte si autonomní procesy v reálném 3D prostředí</div>
+      <div style="font-family:'Geist',sans-serif;font-size:13.5px;color:#a1a1aa;line-height:1.55">Živé low-poly simulace skladu s AMR roboty a Balíkobotem nebo CNC obráběcí dílny s automatickou předkalkulací z výkresů.</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <a href="/demo/ecommerce-3d.html" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:7px;padding:10px 16px;border-radius:6px;background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.35);color:#34d399;font-weight:700;font-size:13px;text-decoration:none;font-family:'Geist',sans-serif;box-shadow:0 0 16px rgba(52,211,153,.15)">
+        <span style="width:6px;height:6px;border-radius:50%;background:#34d399"></span>
+        3D Sklad (E-commerce) →
+      </a>
+      <a href="/demo/strojirenstvi-3d.html" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:7px;padding:10px 16px;border-radius:6px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);color:#fafafa;font-weight:600;font-size:13px;text-decoration:none;font-family:'Geist',sans-serif">
+        3D CNC Dílna (Výroba) →
+      </a>
+    </div>
   </div>
 </section>
 </sc-if>
@@ -5065,7 +5066,7 @@ const DICT = {
     navHowWeSolve: 'How we approach it',
     readCaseStudyCta: 'Read Case Study →', allCaseStudiesLink: 'All case studies →', liveDemoCta: 'Live Demo →',
     bookCallBtn: 'Book a call →',
-    footerHome: 'Home', footerPrivacy: 'Privacy Policy', footerTerms: 'Terms of Service', footerTagline: 'Your code. From day one.', footerEuBadge: 'Engineered in Prague, European Union 🇪🇺',
+    footerHome: 'Home', footerPrivacy: 'Privacy Policy', footerTerms: 'Terms of Service', footerTagline: 'Your code. From day one.', footerEuBadge: 'Engineered in Prague, European Union',
     heroEyebrow: 'AI ENGINEERING STUDIO · PRAGUE',
     heroTitle: 'AI agents that run in your operations. Not on slides.',
     heroTitle1: 'AI that runs in production.',
@@ -5254,7 +5255,7 @@ const DICT = {
     navHowWeSolve: 'Jak to řešíme',
     readCaseStudyCta: 'Přečíst případovou studii →', allCaseStudiesLink: 'Všechny případové studie →', liveDemoCta: 'Živá ukázka →',
     bookCallBtn: 'Rezervovat hovor →',
-    footerHome: 'Domů', footerPrivacy: 'Zásady soukromí', footerTerms: 'Obchodní podmínky', footerTagline: 'Kód je váš. Od prvního dne.', footerEuBadge: 'Vyvíjeno v Praze, Evropská unie 🇪🇺',
+    footerHome: 'Domů', footerPrivacy: 'Zásady soukromí', footerTerms: 'Obchodní podmínky', footerTagline: 'Kód je váš. Od prvního dne.', footerEuBadge: 'Vyvíjeno v Praze, Evropská unie',
     clientPortal: 'Klientský portál',
     sectorLockedBadge: 'PŘIPRAVUJEME', sectorLockedBrowse: 'Co už máme hotové →',
     sectorLockedText: 'Tuhle podstránku teprve stavíme na míru vašemu oboru — ať tu nemáte jen obecnou omáčku. Napište nám rovnou, probereme váš provoz osobně, nebo se mrkněte, co už máme hotové.',
@@ -5651,6 +5652,325 @@ const HERO_PIPELINES = {
         { pre: '[DEAL_ALERT]', text: 'Target threshold met (>6.5%) → Deal brief dispatched' }
       ],
       statusText: 'EVALUATED IN 1.12s [DEAL FLAGGED]'
+    }
+  }
+};
+
+const SERVICES_PILLARS = {
+  cs: {
+    mfg: {
+      label: 'Strojírenství & Výroba',
+      pillars: [
+        {
+          tag: 'PILÍŘ 01 // AUTONOMNÍ AGENTI',
+          title: 'Čtení CAD výkresů & strojní předkalkulace',
+          desc: 'Agenti samostatně extrahují kóty, tolerance (Ra, ISO) a materiály z 2D PDF a 3D CAD výkresů. Počítají strojní čas a marži bez manuálního přepisování.',
+          items: [
+            'Čtení výkresů v PDF, DWG a STEP 3D',
+            'Předkalkulace strojního času a materiálu',
+            'Ověření tolerancí a jakosti povrchu dle ISO'
+          ],
+          hasDemo3d: true,
+          demo3dUrl: '/demo/strojirenstvi-3d.html',
+          demo3dLabel: '3D CNC Dílna →'
+        },
+        {
+          tag: 'PILÍŘ 02 // ZÁKLADNÍ KONEKTORY',
+          title: 'Přímé napojení do Helios iNuvio & SAP',
+          desc: 'Kusovníky BOM a technologické postupy se zapisují přímo do vašeho stávajícího ERP. Žádná migrace dat ani změna zvyklostí konstruktérů.',
+          items: [
+            'Automatické zakládání zakázek a kusovníků BOM',
+            'Obousměrná synchronizace skladových zásob',
+            'Generování podkladů pro nákup hutního materiálu'
+          ],
+          hasDemo3d: false
+        },
+        {
+          tag: 'PILÍŘ 03 // BEZPEČNOST & SVRCHOVANOST',
+          title: 'Průmyslová bezpečnost & On-Premise',
+          desc: 'Vaše výkresy a výrobní know-how neopustí brány podniku. Možnost provozovat AI modely plně izolovaně na vašem firemním serverovém HW.',
+          items: [
+            'Air-gapped režim bez připojení k internetu',
+            'Lokální běh modelů na vlastním hardwaru',
+            '100% ochrana patentů a výrobního tajemství'
+          ],
+          hasDemo3d: false
+        }
+      ]
+    },
+    ecommerce: {
+      label: 'E-commerce & Logistika',
+      pillars: [
+        {
+          tag: 'PILÍŘ 01 // AUTONOMNÍ AGENTI',
+          title: 'Autonomní dispečer expedice & Balíkobot',
+          desc: 'Automatická kontrola adres, validace PSČ a generování přepravních štítků ZPL. Chytré směrování zásilek k dopravcům (DPD, Zásilkovna, GLS) bez ručního klikání.',
+          items: [
+            'Okamžitý tisk ZPL štítků na Zebra tiskárnách',
+            'Napojení na Shoptet, Pohodu a Balíkobot API',
+            'Inteligentní výběr dopravce dle hmotnosti a depa'
+          ],
+          hasDemo3d: true,
+          demo3dUrl: '/demo/ecommerce-3d.html',
+          demo3dLabel: '3D Simulátor skladu →'
+        },
+        {
+          tag: 'PILÍŘ 02 // ZÁKLADNÍ KONEKTORY',
+          title: 'AI Vratky, reklamace & počítačové vidění',
+          desc: 'Počítačové vidění analyzuje fotodokumentaci vráceného zboží, detekuje poškození, automaticky vystavuje dobropisy a okamžitě uvolňuje vratky do prodeje.',
+          items: [
+            'Computer vision klasifikace stavu vráceného zboží',
+            'Automatické vystavení dobropisu a refundace',
+            'Okamžitá naskladňovací inventura do Pohody/Shoptetu'
+          ],
+          hasDemo3d: false
+        },
+        {
+          tag: 'PILÍŘ 03 // BEZPEČNOST & SVRCHOVANOST',
+          title: 'Omnichannel podpora & call centrum',
+          desc: 'E-mailová i telefonická AI triáž dotazů na stav zásilek. Vyhodnocení zákaznických hovorů, detekce nespokojenosti a zápis přímo do CRM.',
+          items: [
+            'Odpovědi na stav balíku do 15 sekund',
+            'AI sumarizace hovorů a úkolů do CRM',
+            'Proaktivní hlídání zásilek zaseknutých na depu'
+          ],
+          hasDemo3d: false
+        }
+      ]
+    },
+    hosp: {
+      label: 'Hotelnictví & Gastro',
+      pillars: [
+        {
+          tag: 'PILÍŘ 01 // AUTONOMNÍ AGENTI',
+          title: 'Autonomní recepce & Mews / Fidelio PMS',
+          desc: 'Automatický WhatsApp a SMS check-in hostů, digitální klíče, 24/7 AI concierge v 30 jazycích a okamžitý zápis požadavků na úklid do PMS bez zdržení recepce.',
+          items: [
+            'WhatsApp check-in & digitální klíče od pokoje',
+            '24/7 AI concierge s doporučením wellness a menu',
+            'Přímá obousměrná integrace do Mews & Fidelio'
+          ],
+          hasDemo3d: false
+        },
+        {
+          tag: 'PILÍŘ 02 // ZÁKLADNÍ KONEKTORY',
+          title: 'Gastro inventura & vytěžování dodáků z fotky',
+          desc: 'Šéfkuchař vyfotí papírový dodací list telefonem. AI z něj vytěží položky, jednotkové ceny i DPH rovnou do pokladního skladu (Dotykačka, Storyous, Vento).',
+          items: [
+            'OCR papírových dodacích listů z mobilu do 10 sekund',
+            'Automatické párování surovin a skladových karet',
+            'Upozornění na zdražení dodavatelů a přepočet marže'
+          ],
+          hasDemo3d: false
+        },
+        {
+          tag: 'PILÍŘ 03 // BEZPEČNOST & SVRCHOVANOST',
+          title: 'Predikce obsazenosti & plánování směn',
+          desc: 'AI analyzuje křivku rezervací, počasí i wellness obsazenost a navrhne přesný rozpis směn personálu. Zamezí přeplácení zbytečných brigádníků v prázdných dnech.',
+          items: [
+            'Automatické sestavení rozpisu směn dle poptávky',
+            'RevPAR predikce a dynamická cenotvorba pokojů',
+            'Optimalizace nákladů na personál o 15–25 %'
+          ],
+          hasDemo3d: false
+        }
+      ]
+    },
+    real: {
+      label: 'Reality & Development',
+      pillars: [
+        {
+          tag: 'PILÍŘ 01 // AUTONOMNÍ AGENTI',
+          title: 'Akviziční skauting & Katastr API (ČÚZK)',
+          desc: 'Průběžný monitoring stavebních parcel, územních plánů a břemen. AI skóruje bonitu pozemků a generuje akviziční listy pro investiční výbor.',
+          items: [
+            'Automatické vytěžování LV z Katastru nemovitostí',
+            'Analýza ochranných pásem a územního plánu obce',
+            'Kvalifikace vlastníků a příprava oslovovacích dopisů'
+          ],
+          hasDemo3d: false
+        },
+        {
+          tag: 'PILÍŘ 02 // ZÁKLADNÍ KONEKTORY',
+          title: 'Klientský portál & klientské změny',
+          desc: 'Digitální katalog standardů a klientských změn pro kupující bytů. Automatický přepočet položkového rozpočtu a harmonogramu předání.',
+          items: [
+            'Samoobslužný výběr obkladů, sanity a podlah',
+            'Automatický dodatek smlouvy a položkový rozpočet',
+            'Odstranění sporů při předávání hotových jednotek'
+          ],
+          hasDemo3d: false
+        },
+        {
+          tag: 'PILÍŘ 03 // BEZPEČNOST & SVRCHOVANOST',
+          title: 'Vícepráce & bankovní reporting úvěru',
+          desc: 'Zápis víceprací z fotek a stavebního deníku. Sestavení podkladů pro bankovní inspekci při čerpání úvěrových tranší za 48 hodin namísto 3 týdnů.',
+          items: [
+            'Párování faktur subdodavatelů s rozpočtem stavby',
+            'Automatický export podkladů pro financující banku',
+            'Okamžitá kontrola čerpání rozpočtu jednotlivých profesí'
+          ],
+          hasDemo3d: false
+        }
+      ]
+    }
+  },
+  en: {
+    mfg: {
+      label: 'Machining & Manufacturing',
+      pillars: [
+        {
+          tag: 'PILLAR 01 // AUTONOMOUS AGENTS',
+          title: 'CAD Drawing Parsing & Cycle Time Estimation',
+          desc: 'Agents independently extract dimensions, tolerances (Ra, ISO), and materials from 2D PDFs and 3D CAD files, calculating machine runtimes and margins automatically.',
+          items: [
+            'Drawing parsing across PDF, DWG, and STEP 3D',
+            'Machine cycle time and raw material pre-calculation',
+            'ISO tolerance and surface roughness verification'
+          ],
+          hasDemo3d: true,
+          demo3dUrl: '/demo/strojirenstvi-3d.html',
+          demo3dLabel: '3D CNC Workshop →'
+        },
+        {
+          tag: 'PILLAR 02 // CORE CONNECTORS',
+          title: 'Direct Integration into SAP & ERP',
+          desc: 'BOMs and manufacturing operations are written directly into your ERP. No data migrations or forced workflow changes for engineers.',
+          items: [
+            'Automatic job order and BOM creation',
+            'Bi-directional raw stock and inventory sync',
+            'Automated raw metal procurement requests'
+          ],
+          hasDemo3d: false
+        },
+        {
+          tag: 'PILLAR 03 // SECURITY & SOVEREIGNTY',
+          title: 'Industrial Security & On-Premise',
+          desc: 'Your CAD files and manufacturing know-how stay behind company firewalls. Run models completely air-gapped on company-owned server hardware.',
+          items: [
+            'Air-gapped operation without internet connectivity',
+            'Local model execution on private hardware',
+            '100% intellectual property & patent protection'
+          ],
+          hasDemo3d: false
+        }
+      ]
+    },
+    ecommerce: {
+      label: 'E-commerce & Logistics',
+      pillars: [
+        {
+          tag: 'PILLAR 01 // AUTONOMOUS AGENTS',
+          title: 'Autonomous Fulfillment Dispatcher',
+          desc: 'Real-time address validation, postal code routing, and ZPL shipping label generation. Smart courier assignment (DPD, DHL, GLS) without manual clicking.',
+          items: [
+            'Instant Zebra ZPL label printing and packing station sync',
+            'Direct Shoptet, ERP, and shipping carrier API integrations',
+            'Smart courier selection based on weight, rate, and SLA'
+          ],
+          hasDemo3d: true,
+          demo3dUrl: '/demo/ecommerce-3d.html',
+          demo3dLabel: '3D Warehouse Simulator →'
+        },
+        {
+          tag: 'PILLAR 02 // CORE CONNECTORS',
+          title: 'AI Returns & Computer Vision Inspection',
+          desc: 'Computer vision inspects customer return photos, detects damage, automatically issues credit memos, and returns sellable goods to inventory.',
+          items: [
+            'Computer vision wear and damage detection',
+            'Automated refund approval and credit memo issuance',
+            'Instant restock update in ERP and storefront'
+          ],
+          hasDemo3d: false
+        },
+        {
+          tag: 'PILLAR 03 // SECURITY & SOVEREIGNTY',
+          title: 'Omnichannel Support & Call Center AI',
+          desc: 'Email and phone triage for delivery status inquiries in under 15 seconds. Call summarization, sentiment scoring, and automatic ticket logging.',
+          items: [
+            'Sub-15 second tracking inquiries resolution',
+            'Automated call transcripts and CRM task assignment',
+            'Proactive alerts for parcels held up at sorting hubs'
+          ],
+          hasDemo3d: false
+        }
+      ]
+    },
+    hosp: {
+      label: 'Hospitality & F&B',
+      pillars: [
+        {
+          tag: 'PILLAR 01 // AUTONOMOUS AGENTS',
+          title: 'Autonomous Reception & Mews PMS',
+          desc: 'Automated WhatsApp check-in, digital room keys, 24/7 multilingual concierge in 30+ languages, and immediate housekeeping dispatch in your PMS.',
+          items: [
+            'WhatsApp room check-in & digital key delivery',
+            '24/7 AI guest concierge for wellness and restaurant booking',
+            'Two-way sync with Mews, Fidelio, and custom PMS'
+          ],
+          hasDemo3d: false
+        },
+        {
+          tag: 'PILLAR 02 // CORE CONNECTORS',
+          title: 'Kitchen Inventory & Delivery Note OCR',
+          desc: 'Kitchen staff snap a photo of paper invoices. AI extracts items, weights, VAT, and pricing directly into your POS inventory.',
+          items: [
+            'Mobile OCR for paper delivery notes in under 10 seconds',
+            'Automatic ingredient mapping to inventory cards',
+            'Instant supplier price change alerts and margin recalculation'
+          ],
+          hasDemo3d: false
+        },
+        {
+          tag: 'PILLAR 03 // SECURITY & SOVEREIGNTY',
+          title: 'Demand Forecasting & Shift Rostering',
+          desc: 'AI analyzes reservation curves, weather forecasts, and events to build optimized staff rosters, cutting overtime and over-staffing.',
+          items: [
+            'Automated shift scheduling based on real guest occupancy',
+            'RevPAR predictive optimization and dynamic room pricing',
+            '15-25% reduction in staffing inefficiency'
+          ],
+          hasDemo3d: false
+        }
+      ]
+    },
+    real: {
+      label: 'Real Estate & Development',
+      pillars: [
+        {
+          tag: 'PILLAR 01 // AUTONOMOUS AGENTS',
+          title: 'Land Acquisition & Cadastre API',
+          desc: 'Continuous parcel and zoning plan monitoring. AI scores land suitability, easements, and compiles acquisition briefs for investment committees.',
+          items: [
+            'Automated land registry parcel and ownership extraction',
+            'Municipal zoning plan and easement compliance checks',
+            'Targeted landowner outreach letters generation'
+          ],
+          hasDemo3d: false
+        },
+        {
+          tag: 'PILLAR 02 // CORE CONNECTORS',
+          title: 'Client Portal & Change Orders',
+          desc: 'Digital finishes catalog and change orders for apartment buyers. Automatic budget recalculation and handover schedule tracking.',
+          items: [
+            'Self-service selection of tiles, fixtures, and flooring',
+            'Instant contract amendment and itemized cost estimation',
+            'Eliminates handover disputes and paperwork backlogs'
+          ],
+          hasDemo3d: false
+        },
+        {
+          tag: 'PILLAR 03 // SECURITY & SOVEREIGNTY',
+          title: 'Change Orders & Bank Drawdown Reports',
+          desc: 'Log change orders from site photos and digital logs. Prepare construction loan drawdown audit packages in 48 hours instead of 3 weeks.',
+          items: [
+            'Subcontractor invoice matching against project budget',
+            'Automated export of bank audit compliance packages',
+            'Real-time cost tracking per construction discipline'
+          ],
+          hasDemo3d: false
+        }
+      ]
     }
   }
 };
@@ -6095,6 +6415,7 @@ class Component extends DCLogic {
     submitted: false, submitting: false, submitError: false, auditHp: '', qualAnswers: {},
     accentColor: '#34d399', animatePipeline: true, compact: false,
     heroPipelineTab: 'hosp',
+    servicesSectorTab: 'mfg',
     employees: 15, hoursPerDay: 10,
     // Only meaningful for non-Czech visitors (Czech visitors always see CZK, tied to lang) -- lets
     // an international visitor switch the ROI estimate's currency instead of being stuck on EUR
@@ -7182,6 +7503,7 @@ class Component extends DCLogic {
   };
 
   setHeroPipelineTab = (tab) => this.setState({ heroPipelineTab: tab });
+  setServicesSectorTab = (tab) => this.setState({ servicesSectorTab: tab });
 
   // --- Universal Sector & Service Audit & Calendly lead modal handlers ---------------------------------------
   openAuditModal = (sectorKey = 'ecommerce', platform) => {
@@ -8727,6 +9049,20 @@ class Component extends DCLogic {
       };
     });
 
+    const activeServicesTabKey = s.servicesSectorTab || 'mfg';
+    const servicesDict = (SERVICES_PILLARS[s.lang] && SERVICES_PILLARS[s.lang][activeServicesTabKey]) || SERVICES_PILLARS.cs.mfg;
+    const servicesSectorTabs = ['mfg', 'ecommerce', 'hosp', 'real'].map(key => {
+      const p = (SERVICES_PILLARS[s.lang] && SERVICES_PILLARS[s.lang][key]) || SERVICES_PILLARS.cs[key];
+      const active = activeServicesTabKey === key;
+      return {
+        key,
+        label: p.label,
+        onClick: () => this.setServicesSectorTab(key),
+        style: `padding:6px 13px;border-radius:4px;font-family:'Geist Mono',monospace;font-size:11px;font-weight:600;cursor:pointer;transition:all .15s;border:1px solid ${active ? accent : 'rgba(255,255,255,.08)'};background:${active ? accent + '1a' : 'transparent'};color:${active ? '#fafafa' : '#71717a'}`
+      };
+    });
+    const currentPillars = servicesDict.pillars;
+
     // See computeRoiNumbers for the actual formula/constants (AUTOMATION_SHARE, blended hourly
     // rates) -- this used to be copy-pasted here independently of the other two call sites.
     const { savedHoursMonthly, savedMonthly, savedYearly, fteSaved } = computeRoiNumbers(s);
@@ -9451,6 +9787,7 @@ class Component extends DCLogic {
       accentColor: accent,
       cardGap: s.compact ? '16px' : '24px', cardPad: s.compact ? '22px' : '32px',
       heroTabs, activePipeline, setHeroPipelineTab: this.setHeroPipelineTab,
+      servicesSectorTabs, currentPillars, setServicesSectorTab: this.setServicesSectorTab,
       pipelineAnim: s.animatePipeline ? 'flowDot 2.2s linear infinite' : 'none',
       pipelineAnim2: s.animatePipeline ? 'flowDot 2.2s linear infinite .7s' : 'none',
       heroDeployAI: this.heroDeployAI, heroBuildMVP: this.heroBuildMVP, goAuditWithRoi: this.goAuditWithRoi,

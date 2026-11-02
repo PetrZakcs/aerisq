@@ -9,10 +9,13 @@
     "dev:legacy": "npx -y serve . -p 3100",
     "serve": "npx -y serve .",
     "verify": "python3 scripts/verify-templates.py",
-    "build": "npm run build:next",
-    "build:next": "npm --prefix web-next run build",
+    "build": "test -f web-next/node_modules/.bin/next || (cd web-next && npm install); npm --prefix web-next run build",
+    "build:next": "test -f web-next/node_modules/.bin/next || (cd web-next && npm install); npm --prefix web-next run build",
     "test:smoke": "node scripts/smoke-test.js"
   },
+  "workspaces": [
+    "web-next"
+  ],
   "keywords": [
     "aerisq",
     "ai",
