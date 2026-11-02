@@ -3,6 +3,7 @@
 import type { getDictionary, Lang } from "@/lib/i18n";
 import { useRoiState } from "@/lib/RoiContext";
 import { useAnimatedNumber } from "@/components/ui/AnimatedNumber";
+import { SpotlightCard } from "@/components/ui/SpotlightCard";
 
 const accent = "#34d399";
 const HOURLY_RATE_CZK = 280;
@@ -53,30 +54,35 @@ export default function RoiCalculator({ t, lang }: { t: ReturnType<typeof getDic
     <section
       id="roi"
       data-parity="roi"
-      style={{ maxWidth: 1280, margin: "0 auto", padding: "clamp(40px,6vw,72px) clamp(20px,4vw,48px) clamp(48px,7vw,80px)" }}
+      style={{ maxWidth: 1280, margin: "0 auto", padding: "clamp(48px,6vw,80px) clamp(20px,4vw,48px)" }}
     >
-      <div
+      <SpotlightCard
         style={{
-          border: "1px solid rgba(255,255,255,.08)",
-          borderRadius: 8,
-          background: "#0a0a0b",
-          padding: "clamp(20px,4vw,48px)",
+          border: "1px solid rgba(255,255,255,.1)",
+          borderRadius: 12,
+          background: "linear-gradient(180deg, rgba(16,16,20,0.7) 0%, rgba(8,8,10,0.95) 100%)",
+          padding: "clamp(24px,4vw,48px)",
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fit,minmax(min(280px,100%),1fr))",
-          gap: "clamp(24px,4vw,40px)",
+          gridTemplateColumns: "repeat(auto-fit,minmax(min(300px,100%),1fr))",
+          gap: "clamp(28px,4vw,44px)",
+          boxShadow: "0 30px 80px -20px rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,255,255,0.1)",
         }}
       >
         <div>
-          <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 12, color: accent, letterSpacing: ".08em", marginBottom: 14, textTransform: "uppercase" }}>
+          <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11.5, color: accent, letterSpacing: ".08em", marginBottom: 14, textTransform: "uppercase" }}>
             {t.roiEyebrow}
           </div>
-          <h2 style={{ fontFamily: "'Unbounded', sans-serif", fontSize: "clamp(20px,2.6vw,26px)", fontWeight: 800, letterSpacing: "-.02em", margin: "0 0 28px", lineHeight: 1.3 }}>
+          <h2 style={{ fontFamily: "'Unbounded', sans-serif", fontSize: "clamp(22px,2.6vw,28px)", fontWeight: 800, letterSpacing: "-.02em", margin: "0 0 16px", lineHeight: 1.3, color: "#fafafa" }}>
             {t.roiTitle}
           </h2>
-          <div style={{ marginBottom: 26 }}>
-            <div style={{ display: "flex", justifyContent: "space-between", fontFamily: "'Geist Mono', monospace", fontSize: 12, color: "#a1a1aa", marginBottom: 10 }}>
+          <p style={{ fontFamily: "'Geist', sans-serif", color: "#a1a1aa", fontSize: 14, lineHeight: 1.6, margin: "0 0 28px" }}>
+            Kolik hodin zbytečného přepisování a manuální rutiny dnes pálí vaše týmy? Posuňte posuvníky a zjistěte okamžitý dopad na EBITDA.
+          </p>
+
+          <div style={{ marginBottom: 28 }}>
+            <div style={{ display: "flex", justifyContent: "space-between", fontFamily: "'Geist Mono', monospace", fontSize: 12.5, color: "#fafafa", marginBottom: 10 }}>
               <span>{t.roiTeamSize}</span>
-              <span style={{ color: accent }}>{employees}</span>
+              <span style={{ color: accent, fontWeight: 700 }}>{employees} pracovníků</span>
             </div>
             <input
               type="range"
@@ -86,13 +92,14 @@ export default function RoiCalculator({ t, lang }: { t: ReturnType<typeof getDic
               value={employees}
               onChange={(e) => setEmployees(Number(e.target.value))}
               aria-label={t.roiTeamSize}
-              style={{ width: "100%", accentColor: accent }}
+              style={{ width: "100%", accentColor: accent, cursor: "pointer", height: 28 }}
             />
           </div>
+
           <div>
-            <div style={{ display: "flex", justifyContent: "space-between", fontFamily: "'Geist Mono', monospace", fontSize: 12, color: "#a1a1aa", marginBottom: 10 }}>
+            <div style={{ display: "flex", justifyContent: "space-between", fontFamily: "'Geist Mono', monospace", fontSize: 12.5, color: "#fafafa", marginBottom: 10 }}>
               <span>{t.roiWeeklyHours}</span>
-              <span style={{ color: accent }}>{hoursPerDay} h</span>
+              <span style={{ color: accent, fontWeight: 700 }}>{hoursPerDay} hod / denně</span>
             </div>
             <input
               type="range"
@@ -102,14 +109,16 @@ export default function RoiCalculator({ t, lang }: { t: ReturnType<typeof getDic
               value={hoursPerDay}
               onChange={(e) => setHoursPerDay(Number(e.target.value))}
               aria-label={t.roiWeeklyHours}
-              style={{ width: "100%", accentColor: accent }}
+              style={{ width: "100%", accentColor: accent, cursor: "pointer", height: 28 }}
             />
           </div>
         </div>
 
-        <div style={{ border: "1px solid rgba(255,255,255,.08)", borderRadius: 6, padding: 28, display: "flex", flexDirection: "column", justifyContent: "center", background: "#000" }}>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
-            <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: accent, letterSpacing: ".06em", textTransform: "uppercase" }}>{t.roiResultLabel}</div>
+        <div style={{ border: "1px solid rgba(255,255,255,.08)", borderRadius: 10, padding: 28, display: "flex", flexDirection: "column", justifyContent: "center", background: "rgba(0,0,0,0.6)" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
+            <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: accent, letterSpacing: ".06em", textTransform: "uppercase", fontWeight: 700 }}>
+              {t.roiResultLabel}
+            </div>
             {lang !== "cs" && (
               <div style={{ display: "flex" }}>
                 <button onClick={() => setCurrency("EUR")} style={currencyBtnStyle(currency === "EUR", "left")}>
@@ -121,46 +130,61 @@ export default function RoiCalculator({ t, lang }: { t: ReturnType<typeof getDic
               </div>
             )}
           </div>
-          <div style={{ fontFamily: "'Unbounded', sans-serif", fontSize: "clamp(26px,3.4vw,36px)", fontWeight: 800, letterSpacing: "-.02em", color: "#fff", marginBottom: 14, lineHeight: 1.15 }}>
+          <div style={{ fontFamily: "'Unbounded', sans-serif", fontSize: "clamp(26px,3.4vw,36px)", fontWeight: 800, letterSpacing: "-.02em", color: "#fafafa", marginBottom: 16, lineHeight: 1.15 }}>
             {roiYearlyDisplay}
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginBottom: 16, background: "rgba(255,255,255,.03)", border: "1px solid rgba(255,255,255,.08)", borderRadius: 6, padding: "12px 14px" }}>
             <div>
-              <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10, color: "#71717a", textTransform: "uppercase", marginBottom: 4 }}>{t.roiMetricMonthly}</div>
-              <div style={{ fontFamily: "'Unbounded', sans-serif", fontSize: 14, fontWeight: 700, color: "#fafafa" }}>{roiMonthlyDisplay}</div>
+              <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10, color: "#71717a", textTransform: "uppercase", marginBottom: 4 }}>
+                {t.roiMetricMonthly}
+              </div>
+              <div style={{ fontFamily: "'Unbounded', sans-serif", fontSize: 14, fontWeight: 700, color: "#fafafa" }}>
+                {roiMonthlyDisplay}
+              </div>
             </div>
             <div>
-              <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10, color: "#71717a", textTransform: "uppercase", marginBottom: 4 }}>{t.roiMetricFte}</div>
+              <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10, color: "#71717a", textTransform: "uppercase", marginBottom: 4 }}>
+                {t.roiMetricFte}
+              </div>
               <div style={{ fontFamily: "'Unbounded', sans-serif", fontSize: 14, fontWeight: 700, color: accent }}>
                 {fteSaved} FTE <span style={{ fontSize: 11, fontWeight: 400, color: "#a1a1aa" }}>({savedHoursMonthly} h/m)</span>
               </div>
             </div>
           </div>
-          <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 12.5, color: "#a1a1aa", lineHeight: 1.55, marginBottom: 8 }}>
+          <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 12.5, color: "#a1a1aa", lineHeight: 1.55, marginBottom: 10 }}>
             {roiAssumption(lang, employees, hoursPerDay, fteSaved, savedHoursMonthly)}
           </div>
-          <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 11, color: "#71717a", lineHeight: 1.5, marginBottom: 20 }}>{t.roiDisclaimer}</div>
+          <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 11, color: "#71717a", lineHeight: 1.5, marginBottom: 20 }}>
+            {t.roiDisclaimer}
+          </div>
           <a
             href="#audit"
             style={{
               display: "inline-flex",
               alignItems: "center",
               justifyContent: "center",
-              padding: "13px 20px",
-              background: accent,
-              color: "#000",
-              borderRadius: 4,
+              gap: 8,
+              padding: "14px 22px",
+              background: "#fafafa",
+              color: "#08080a",
+              borderRadius: 6,
               fontWeight: 700,
-              fontSize: 13,
+              fontSize: 13.5,
               textDecoration: "none",
               cursor: "pointer",
               fontFamily: "'Geist', sans-serif",
+              boxShadow: "0 4px 18px rgba(255,255,255,.14)",
+              transition: "transform .15s ease",
             }}
           >
-            {t.roiCta}
+            <span>{t.roiCta}</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
           </a>
         </div>
-      </div>
+      </SpotlightCard>
     </section>
   );
 }

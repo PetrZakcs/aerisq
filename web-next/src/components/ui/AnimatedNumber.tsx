@@ -57,3 +57,4 @@ export function AnimatedNumber({
   const animated = useAnimatedNumber(value, duration);
   return <span>{formatter ? formatter(animated) : animated.toLocaleString()}</span>;
 }
+

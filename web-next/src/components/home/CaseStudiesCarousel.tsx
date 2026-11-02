@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import type { getDictionary } from "@/lib/i18n";
+import { SpotlightCard } from "@/components/ui/SpotlightCard";
+import { Badge } from "@/components/ui/Badge";
 
 const accent = "#34d399";
 
@@ -150,26 +152,9 @@ export default function CaseStudiesCarousel({ t }: { t: ReturnType<typeof getDic
           >
             {t.allCaseStudiesLink || "Všechny případové studie →"}
           </Link>
-          <div
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 7,
-              fontFamily: "'Geist Mono', monospace",
-              fontSize: 11,
-              color: "#a1a1aa",
-              padding: "7px 14px",
-              background: "rgba(255,255,255,.03)",
-              border: "1px solid rgba(255,255,255,.08)",
-              borderRadius: 20,
-              letterSpacing: ".04em",
-            }}
-          >
-            <span style={{ width: 6, height: 6, borderRadius: "50%", background: accent, display: "inline-block", boxShadow: `0 0 8px ${accent}` }} />
-            <span>
-              {String(active + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
-            </span>
-          </div>
+          <Badge variant="live">
+            {String(active + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
+          </Badge>
           <div style={{ display: "flex", gap: 8 }}>
             <button id="casePrevBtn" className="case-nav-btn" aria-label="Předchozí případová studie">
               ←
@@ -187,23 +172,29 @@ export default function CaseStudiesCarousel({ t }: { t: ReturnType<typeof getDic
         style={{ display: "flex", gap: 24, overflowX: "auto", padding: "8px 4px 20px", scrollSnapType: "x mandatory", scrollBehavior: "smooth" }}
       >
         {t.homeCaseStudies.map((cs) => (
-          <div
+          <SpotlightCard
             key={cs.title}
-            className="case-study-card interactive-card"
+            className="case-study-card"
             style={{
               flex: "0 0 min(540px,85vw)",
               scrollSnapAlign: "start",
               border: "1px solid rgba(255,255,255,.1)",
-              borderRadius: 8,
+              borderRadius: 10,
               background: "radial-gradient(120% 120% at 50% 0%, rgba(255,255,255,.03) 0%, #080809 100%)",
-              padding: 32,
-              display: "flex",
-              flexDirection: "column",
-              justifyContent: "space-between",
             }}
           >
-            <div>
-              <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", marginBottom: 16 }}>
+            <div
+              style={{
+                padding: "clamp(20px, 4vw, 32px)",
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "space-between",
+                height: "100%",
+                boxSizing: "border-box",
+              }}
+            >
+              <div>
+                <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", marginBottom: 16 }}>
                 <span
                   style={{
                     display: "inline-flex",
@@ -296,8 +287,32 @@ export default function CaseStudiesCarousel({ t }: { t: ReturnType<typeof getDic
                   {t.liveDemoCta || "Živá ukázka (Demo)"}
                 </Link>
               )}
+              {"demo3dUrl" in cs && Boolean((cs as Record<string, unknown>).demo3dUrl) && (
+                <Link
+                  href={(cs as Record<string, unknown>).demo3dUrl as string}
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 7,
+                    padding: "10px 16px",
+                    borderRadius: 6,
+                    background: "rgba(52,211,153,.08)",
+                    border: "1px solid rgba(52,211,153,.35)",
+                    color: "#34d399",
+                    fontWeight: 700,
+                    fontSize: 13,
+                    textDecoration: "none",
+                    fontFamily: "'Geist', sans-serif",
+                    boxShadow: "0 0 16px rgba(52,211,153,.15)",
+                  }}
+                >
+                  <span style={{ width: 6, height: 6, borderRadius: "50%", background: "#34d399" }} />
+                  {((cs as Record<string, unknown>).demo3dText as string) || "3D Simulátor skladu"}
+                </Link>
+              )}
             </div>
-          </div>
+            </div>
+          </SpotlightCard>
         ))}
       </div>
     </section>

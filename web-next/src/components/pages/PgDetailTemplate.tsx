@@ -119,6 +119,29 @@ export default function PgDetailTemplate({
                   {content.caseStudy.demoText || "Živá ukázka (Demo)"}
                 </Link>
               )}
+              {content.caseStudy.demo3dUrl && (
+                <Link
+                  href={content.caseStudy.demo3dUrl}
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 8,
+                    padding: "11px 18px",
+                    border: "1px solid rgba(52,211,153,.35)",
+                    color: "#34d399",
+                    fontWeight: 700,
+                    fontSize: 13.5,
+                    borderRadius: 6,
+                    textDecoration: "none",
+                    background: "rgba(52,211,153,.08)",
+                    fontFamily: "'Geist', sans-serif",
+                    boxShadow: "0 0 20px rgba(52,211,153,.15)",
+                  }}
+                >
+                  <span style={{ width: 7, height: 7, borderRadius: "50%", background: "#34d399", boxShadow: "0 0 8px #34d399" }} />
+                  {content.caseStudy.demo3dText || "3D Simulátor skladu"}
+                </Link>
+              )}
             </div>
           </div>
         )}
@@ -139,9 +162,11 @@ export default function PgDetailTemplate({
                 <p>{p.desc}</p>
                 <div className="pg-pillar-list">
                   {p.items.map((it) => (
-                    <div key={it}>
-                      <span style={{ color: accent }}>▸</span>
-                      {it}
+                    <div key={it} style={{ display: "flex", alignItems: "flex-start", gap: 8 }}>
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke={accent} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, marginTop: 4 }}>
+                        <polyline points="9 18 15 12 9 6" />
+                      </svg>
+                      <span>{it}</span>
                     </div>
                   ))}
                 </div>

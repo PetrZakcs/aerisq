@@ -34,6 +34,8 @@ export interface PgCaseStudy {
   ctaUrl: string;
   demoText?: string;
   demoUrl?: string;
+  demo3dText?: string;
+  demo3dUrl?: string;
 }
 export interface PgDetailContent {
   eyebrow: string;
@@ -101,9 +103,9 @@ export const constructionContent: ByLang<PgDetailContent> = {
       kicker: "LIVE SINCE 10/2026 · REAL ESTATE & DEVELOPMENT",
       title: "Single System for a Developer: Acquisitions, Construction & Leasing",
       desc: "Production system for a real estate developer: screens acquisitions, tracks build costs, and manages tenant requests.",
-      ctaText: "Read Developer Case Study ➔",
+      ctaText: "Read Developer Case Study →",
       ctaUrl: "/case-studies/developer?lang=en",
-      demoText: "Live Demo ➔",
+      demoText: "Live Demo →",
       demoUrl: "/demo/developer",
     },
     strip: [
@@ -175,7 +177,7 @@ export const manufacturingContent: ByLang<PgDetailContent> = {
     faq: [
       { q: "Musíme mít vlastní IT oddělení?", a: "Ne. Většina strojírenských firem interní IT programátory nemá — stavíme nástroje tak, aby je snadno ovládal technolog, kalkulant nebo vedoucí výroby." },
       { q: "Co když používáme starší ERP systém (Helios Orange, Abra, K2)?", a: "To je naprosto standardní. Napojujeme se na váš stávající systém přes API, databázi nebo importní rozhraní — nemusíte nic měnit ani migrovat." },
-      { q: "Jak je chráněno naše výrobní know-how a výkresy?", a: "Data a výkresy nikdy neopustí vaše servery a nepoužívají se k trénování žádných veřejných modelů. Vše běží v privátním, zabezpečeném prostředí." },
+      { q: "Jak je chráněno naše výrobní know-how a výkresy?", a: "Výkresy a výrobní postupy podléhají přísnému NDA a režimu Zero Data Retention. Data nikdy neslouží k trénování externích modelů. V závislosti na vašich bezpečnostních směrnicích běží vytěžování v privátním cloudu v EU nebo 100% On-Premise na vašem vlastním železe bez přístupu k internetu." },
       { q: "Nahradí AI našeho technologa?", a: "Rozhodně ne. AI technologovi pouze ušetří 30 minut mechanického přepisování rozměrů a položek do tabulky. Stanovení postupu, řezných podmínek a finální ceny zůstává plně v rukou odborníka." },
     ],
   },
@@ -188,9 +190,9 @@ export const manufacturingContent: ByLang<PgDetailContent> = {
       kicker: "SOLUTION BLUEPRINT · LOOKING FOR A PILOT CLIENT",
       title: "Automated RFQ Intake: Engineering Drawing Extraction, AI Estimation & Quotes in 15 Minutes",
       desc: "A solution blueprint for custom CNC machining: automated technical drawing parsing, machine cycle time estimation, technologist approval dashboard, and instant PDF quote dispatch. Next step: capacity planning.",
-      ctaText: "Read Machining Case Study ➔",
+      ctaText: "Read Machining Case Study →",
       ctaUrl: "/case-studies/strojirenstvi?lang=en",
-      demoText: "Live Demo ➔",
+      demoText: "Live Demo →",
       demoUrl: "/demo/strojirenstvi",
     },
     strip: [
@@ -620,9 +622,9 @@ export const hospitalityContent: ByLang<PgDetailContent> = {
       kicker: "SOLUTION BLUEPRINT · RESORT & HOSPITALITY",
       title: "Autonomous Resort Operations: Front Desk, Guest Inbox, F&B & Brewery",
       desc: "AI guest email assistant with human-in-the-loop reception approval, mobile delivery note OCR into inventory, and unified management across hotel, dining, and craft brewery.",
-      ctaText: "Read Resort Case Study ➔",
+      ctaText: "Read Resort Case Study →",
       ctaUrl: "/case-studies/resort?lang=en",
-      demoText: "Explore Live Resort Preview ➔",
+      demoText: "Explore Live Resort Preview →",
       demoUrl: "/demo/resort",
     },
     strip: [
@@ -707,9 +709,9 @@ export const realestateContent: ByLang<PgDetailContent> = {
       kicker: "LIVE SINCE 10/2026 · REAL ESTATE & DEVELOPMENT",
       title: "Single System for a Developer: Acquisitions, Construction & Leasing",
       desc: "Production system for a real estate developer: screens acquisitions, tracks build costs, and manages tenant requests.",
-      ctaText: "Read Developer Case Study ➔",
+      ctaText: "Read Developer Case Study →",
       ctaUrl: "/case-studies/developer?lang=en",
-      demoText: "Live Demo ➔",
+      demoText: "Live Demo →",
       demoUrl: "/demo/developer",
     },
     strip: [
@@ -756,6 +758,8 @@ export const ecommerceContent: ByLang<PgDetailContent> = {
       ctaUrl: "/case-studies/ecommerce",
       demoText: "Živá ukázka (Demo)",
       demoUrl: "/demo/ecommerce",
+      demo3dText: "3D Simulátor skladu →",
+      demo3dUrl: "/demo/ecommerce-3d.html",
     },
     strip: [
       { k: "Validace košíku", pre: "Kontrola adresy a telefonu vůči registrům do 1 s → ", bold: "0 chyb na štítcích dopravců" },
@@ -794,10 +798,12 @@ export const ecommerceContent: ByLang<PgDetailContent> = {
       kicker: "SOLUTION BLUEPRINT · FICTIONAL DATA",
       title: "Operating System for E-Commerce: Catalog AI Pipeline, Balíkobot Courier Bridge & Zero-Touch Invoicing",
       desc: "Peak season preparation for Black Friday & Q4: automated courier dispatch via Balíkobot (DPD/Packeta/GLS), studio photo cleanup, zero-touch invoice and payment automation via API, and 3-second call debriefs.",
-      ctaText: "Read E-Commerce Case Study ➔",
+      ctaText: "Read E-Commerce Case Study →",
       ctaUrl: "/case-studies/ecommerce?lang=en",
-      demoText: "Interactive Demo ➔",
+      demoText: "Interactive Demo →",
       demoUrl: "/demo/ecommerce",
+      demo3dText: "3D Warehouse Simulator →",
+      demo3dUrl: "/demo/ecommerce-3d.html",
     },
     strip: [
       { k: "Address Cleansing", pre: "Instant address verification against postal registries → ", bold: "0 carrier label delivery errors" },

@@ -264,17 +264,17 @@ export default function Header() {
             alignItems: "center",
             gap: 6,
             padding: "8px 16px",
-            border: `1px solid ${accent}`,
-            color: "#000",
-            background: accent,
-            borderRadius: 4,
+            border: "1px solid #ffffff",
+            color: "#08080a",
+            background: "#fafafa",
+            borderRadius: 6,
             textDecoration: "none",
-            fontSize: 12.5,
+            fontSize: 13,
             fontWeight: 700,
             fontFamily: "'Geist', sans-serif",
-            transition: "all .2s",
+            transition: "transform .15s ease, box-shadow .15s ease",
             cursor: "pointer",
-            boxShadow: "0 4px 12px rgba(52,211,153,.15)",
+            boxShadow: "0 2px 10px rgba(255,255,255,.16), inset 0 1px 0 rgba(255,255,255,.8)",
           }}
         >
           {t.navAudit}
@@ -316,9 +316,12 @@ export default function Header() {
               <button
                 onClick={closeMobileNav}
                 aria-label="Zavřít menu"
-                style={{ background: "transparent", border: "1px solid rgba(255,255,255,.14)", borderRadius: 6, color: "#fafafa", width: 40, height: 40, fontSize: 16, cursor: "pointer" }}
+                style={{ background: "transparent", border: "1px solid rgba(255,255,255,.14)", borderRadius: 6, color: "#fafafa", width: 40, height: 40, cursor: "pointer", display: "inline-flex", alignItems: "center", justifyContent: "center" }}
               >
-                ✕
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
               </button>
             </div>
 
@@ -398,7 +401,7 @@ export default function Header() {
             <Link href="/blog" onClick={closeMobileNav} style={{ display: "flex", alignItems: "center", color: "#fafafa", textDecoration: "none", fontSize: 16, fontWeight: 600, fontFamily: "'Geist', sans-serif", padding: "14px 4px", cursor: "pointer", borderBottom: "1px solid rgba(255,255,255,.08)", minHeight: 44, boxSizing: "border-box" }}>
               {t.navBlog}
             </Link>
-            <Link href="/careers" onClick={closeMobileNav} style={{ display: "flex", alignItems: "center", color: "#fafafa", textDecoration: "none", fontSize: 16, fontWeight: 600, fontFamily: "'Geist', sans-serif", padding: "14px 4px", cursor: "pointer", borderBottom: "1px solid rgba(255,255,255,.08)", marginBottom: 16, minHeight: 44, boxSizing: "border-box" }}>
+            <Link href="/careers" onClick={closeMobileNav} style={{ display: "flex", alignItems: "center", color: "#fafafa", textDecoration: "none", fontSize: 16, fontWeight: 600, fontFamily: "'Geist', sans-serif", padding: "14px 4px", cursor: "pointer", borderBottom: "1px solid rgba(255,255,255,.08)", marginBottom: 20, minHeight: 44, boxSizing: "border-box" }}>
               {t.navCareers}
             </Link>
 
@@ -420,9 +423,9 @@ export default function Header() {
                 justifyContent: "center",
                 gap: 6,
                 padding: 14,
-                border: `1px solid ${accent}`,
-                color: "#000",
-                background: accent,
+                border: "1px solid #ffffff",
+                color: "#08080a",
+                background: "#fafafa",
                 borderRadius: 6,
                 textDecoration: "none",
                 fontSize: 14,
@@ -431,6 +434,7 @@ export default function Header() {
                 cursor: "pointer",
                 minHeight: 44,
                 boxSizing: "border-box",
+                boxShadow: "0 2px 10px rgba(255,255,255,.16), inset 0 1px 0 rgba(255,255,255,.8)",
               }}
             >
               {t.navAudit}

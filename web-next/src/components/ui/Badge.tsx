@@ -64,3 +64,4 @@ export function Badge({ children, variant = "emerald", className = "", style }: 
     </span>
   );
 }
+

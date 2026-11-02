@@ -17,7 +17,8 @@ export default function Newsletter({ t, lang }: { t: ReturnType<typeof getDictio
   const subscribe = async () => {
     if (!canSubmit) return;
     setSubmitted(true);
-    await postToApi("/api/subscribe-newsletter", { email, lang, website_hp: hp });
+    const res = await postToApi("/api/subscribe-newsletter", { email, lang, website_hp: hp });
+    if (!res.ok) setSubmitted(false);
   };
 
   return (
