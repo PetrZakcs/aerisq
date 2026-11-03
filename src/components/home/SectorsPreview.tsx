@@ -26,6 +26,7 @@ export default function SectorsPreview({ t }: { t: ReturnType<typeof getDictiona
   const lang = useLang();
   return (
     <section
+      id="obory"
       data-parity="sectors-preview"
       style={{ maxWidth: 1280, margin: "0 auto", padding: "clamp(28px,4vw,44px) clamp(20px,4vw,48px)", borderTop: "1px solid rgba(255,255,255,.08)" }}
     >

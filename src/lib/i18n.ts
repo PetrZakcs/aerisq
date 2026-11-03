@@ -59,7 +59,7 @@ const dict = {
     heroSub:
       "Autonomous AI agents connected directly to your ERP (SAP, Helios, Mews, Shoptet). Slashing processing times from days to seconds and eliminating repetitive administrative work.",
     ctaDeployAI: "Book 20-min Technical Audit →",
-    ctaBuildMVP: "Calculate Net EBITDA Savings ↓",
+    ctaBuildMVP: "Explore sectors & demos ↓",
     heroTrust1: "Production pilot live within 14 days",
     heroTrust2: "Zero migration: Direct API layer on your legacy ERP/CRM",
     heroTrust3: "Bank-grade security: On-Premise or Private EU Cloud (GDPR)",
@@ -448,7 +448,7 @@ const dict = {
     heroSub:
       "Nasazujeme autonomní AI agenty přímo do vašeho ERP (Helios, SAP, Mews, Shoptet či Pohoda). Zkracujeme procesy z dnů na sekundy a uvolňujeme tým z manuální rutiny.",
     ctaDeployAI: "Rezervovat 20min technický audit →",
-    ctaBuildMVP: "Spočítat úsporu v ROI kalkulačce ↓",
+    ctaBuildMVP: "Prozkoumat obory & demoverze ↓",
     heroTrust1: "Produkční pilot v provozu do 14 dnů",
     heroTrust2: "Zero-migration: Přímé napojení na stávající ERP bez odstávky",
     heroTrust3: "Bankovní bezpečnost: On-Premise nebo privátní EU Cloud (GDPR)",
