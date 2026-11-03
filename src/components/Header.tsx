@@ -251,6 +251,26 @@ export default function Header() {
             </button>
             {offeringsOpen && (
               <div className="nav-menu-panel" role="menu" style={menuPanelStyle}>
+                <Link
+                  role="menuitem"
+                  href="/pilot"
+                  onClick={() => setOfferingsOpen(false)}
+                  className="nav-menu-row"
+                  style={{
+                    ...menuRowStyle,
+                    background: "rgba(52,211,153,.08)",
+                    border: "1px solid rgba(52,211,153,.25)",
+                    marginBottom: 6,
+                  }}
+                >
+                  <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10, color: accent, fontWeight: 700 }}>
+                    PILOT
+                  </span>
+                  <span style={{ color: "#ffffff", fontWeight: 650, display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%" }}>
+                    <span>{lang === "cs" ? "14denní produkční pilot" : "14-Day Production Pilot"}</span>
+                    <span style={{ color: accent, fontSize: 12 }}>→</span>
+                  </span>
+                </Link>
                 {offerings.map((item) => (
                   <Link key={item.key} role="menuitem" href={item.href} onClick={() => setOfferingsOpen(false)} className="nav-menu-row" style={menuRowStyle}>
                     <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: accent }}>{item.idx}</span>
@@ -463,6 +483,17 @@ export default function Header() {
               </button>
               {mobileOfferingsOpen && (
                 <div style={{ padding: "0 4px 10px" }}>
+                  <Link
+                    href="/pilot"
+                    onClick={closeMobileNav}
+                    style={{ width: "100%", textAlign: "left", background: "rgba(52,211,153,.08)", border: "1px solid rgba(52,211,153,.25)", borderRadius: 8, color: "#ffffff", fontFamily: "'Geist', sans-serif", fontSize: 14.5, fontWeight: 700, padding: "12px 10px", cursor: "pointer", minHeight: 44, boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "space-between", textDecoration: "none", marginBottom: 6 }}
+                  >
+                    <span style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                      <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10, color: accent, background: "rgba(52,211,153,.15)", padding: "2px 6px", borderRadius: 4 }}>PILOT</span>
+                      <span>{lang === "cs" ? "14denní produkční pilot" : "14-Day Production Pilot"}</span>
+                    </span>
+                    <span style={{ color: accent, fontSize: 13 }}>→</span>
+                  </Link>
                   {offerings.map((item) => (
                     <Link
                       key={item.key}

@@ -164,13 +164,13 @@ export default function Footer() {
               <Link href="/#stack" style={{ color: "#d4d4d8", fontSize: 13, textDecoration: "none", fontFamily: "'Geist', sans-serif" }}>
                 {isEn ? "ERP Connectors" : "ERP Konektory"}
               </Link>
-              <Link href="/#security" style={{ color: "#d4d4d8", fontSize: 13, textDecoration: "none", fontFamily: "'Geist', sans-serif" }}>
+              <Link href="/#stack" style={{ color: "#d4d4d8", fontSize: 13, textDecoration: "none", fontFamily: "'Geist', sans-serif" }}>
                 {isEn ? "Security & On-Prem" : "Bezpečnost & On-Prem"}
               </Link>
-              <Link href="/#roadmap" style={{ color: "#d4d4d8", fontSize: 13, textDecoration: "none", fontFamily: "'Geist', sans-serif" }}>
-                {isEn ? "14-Day Pilot Roadmap" : "14denní pilot"}
+              <Link href="/pilot" style={{ color: "#34d399", fontSize: 13, textDecoration: "none", fontFamily: "'Geist', sans-serif", fontWeight: 600 }}>
+                {isEn ? "14-Day Pilot Roadmap" : "14denní pilot"} →
               </Link>
-              <Link href="/#roi" style={{ color: "#d4d4d8", fontSize: 13, textDecoration: "none", fontFamily: "'Geist', sans-serif" }}>
+              <Link href="/#audit" style={{ color: "#d4d4d8", fontSize: 13, textDecoration: "none", fontFamily: "'Geist', sans-serif" }}>
                 {isEn ? "EBITDA Calculator" : "Kalkulačka návratnosti"}
               </Link>
               <Link href="/careers" style={{ color: "#d4d4d8", fontSize: 13, textDecoration: "none", fontFamily: "'Geist', sans-serif" }}>

@@ -7,6 +7,9 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      { source: "/roadmap", destination: "/pilot", permanent: false },
+      { source: "/14-denni-pilot", destination: "/pilot", permanent: true },
+      { source: "/14-day-pilot", destination: "/pilot?lang=en", permanent: true },
       { source: "/obory/reality", destination: "/obory/reality-development", permanent: true },
       { source: "/obory/stavebnictvi", destination: "/obory/reality-development", permanent: true },
       { source: "/obory/realizace-stavby", destination: "/obory/reality-development", permanent: true },

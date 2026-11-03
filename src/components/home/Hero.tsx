@@ -267,9 +267,11 @@ export default function Hero({ t }: { t: ReturnType<typeof getDictionary> }) {
       {/* Top Header & Executive Value Proposition */}
       <div style={{ position: "relative", zIndex: 1, maxWidth: 920, margin: "0 auto 32px", textAlign: "center" }}>
         <div style={{ display: "inline-flex", marginBottom: 14 }}>
-          <Badge variant="live">
-            {t.heroBadge}
-          </Badge>
+          <Link href="/pilot" style={{ textDecoration: "none" }}>
+            <Badge variant="live" style={{ cursor: "pointer" }}>
+              {t.heroBadge}
+            </Badge>
+          </Link>
         </div>
 
         <h1
@@ -341,28 +343,57 @@ export default function Hero({ t }: { t: ReturnType<typeof getDictionary> }) {
 
         {/* 4 Executive Trust Guarantees */}
         <div style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-          {[t.heroTrust1, t.heroTrust2, t.heroTrust3, t.heroTrust4].map((trust) => (
-            <div
-              key={trust}
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: 6,
-                padding: "4px 11px",
-                background: "rgba(255,255,255,.03)",
-                border: "1px solid rgba(255,255,255,0.08)",
-                borderRadius: 9999,
-                fontFamily: "'Geist Mono', monospace",
-                fontSize: 11,
-                color: "#d4d4d8",
-              }}
-            >
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke={accent} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                <polyline points="20 6 9 17 4 12" />
-              </svg>
-              <span>{trust}</span>
-            </div>
-          ))}
+          {[t.heroTrust1, t.heroTrust2, t.heroTrust3, t.heroTrust4].map((trust, idx) => {
+            if (idx === 0) {
+              return (
+                <Link
+                  key={trust}
+                  href="/pilot"
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 6,
+                    padding: "4px 12px",
+                    background: "rgba(52,211,153,.1)",
+                    border: "1px solid rgba(52,211,153,.3)",
+                    borderRadius: 9999,
+                    fontFamily: "'Geist Mono', monospace",
+                    fontSize: 11,
+                    color: "#ffffff",
+                    textDecoration: "none",
+                    cursor: "pointer",
+                    transition: "all .15s ease",
+                  }}
+                >
+                  <span style={{ width: 6, height: 6, borderRadius: "50%", background: accent, boxShadow: `0 0 8px ${accent}` }} />
+                  <span>{trust}</span>
+                  <span style={{ color: accent, fontSize: 11, marginLeft: 2, fontWeight: 700 }}>→</span>
+                </Link>
+              );
+            }
+            return (
+              <div
+                key={trust}
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 6,
+                  padding: "4px 11px",
+                  background: "rgba(255,255,255,.03)",
+                  border: "1px solid rgba(255,255,255,0.08)",
+                  borderRadius: 9999,
+                  fontFamily: "'Geist Mono', monospace",
+                  fontSize: 11,
+                  color: "#d4d4d8",
+                }}
+              >
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke={accent} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span>{trust}</span>
+              </div>
+            );
+          })}
         </div>
       </div>
 

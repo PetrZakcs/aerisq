@@ -1,0 +1,456 @@
+import Link from "@/components/LangLink";
+import { getDictionary, resolveLang } from "@/lib/i18n";
+import AuditCta from "@/components/home/AuditCta";
+import { Badge } from "@/components/ui/Badge";
+import { SpotlightCard } from "@/components/ui/SpotlightCard";
+
+const accent = "#34d399";
+
+export const metadata = {
+  title: "14denní produkční AI pilot — AerisQ",
+  description:
+    "Funkční AI agent ve vašem provozu do 14 dnů. Bezpečné napojení na vaše ERP, žádná migrace systémů a garance návratnosti.",
+};
+
+export default async function PilotPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+}) {
+  const resolvedParams = await searchParams;
+  const lang = resolveLang(resolvedParams.lang);
+  const isEn = lang === "en";
+  const t = getDictionary(lang);
+
+  const steps = [
+    {
+      step: "01",
+      days: isEn ? "Days 1–3" : "Dny 1–3",
+      title: isEn ? "Technical Discovery & API Connectors" : "Technický audit & napojení rozhraní",
+      badge: isEn ? "INTEGRATION" : "ARCHITEKTURA & DATA",
+      desc: isEn
+        ? "We review 1 specific bottleneck (RFQ quoting, CAD drawings, delivery notes, or cadastral analysis). We establish read-only API connectors to your ERP, execute mutual NDA, and configure EU private cloud or on-premise execution."
+        : "Společně vybereme 1 konkrétní proces s největší časovou ztrátou (naceňování výkresů, vratky, digitalizace dodacích listů nebo katastrální prověrka). Prověříme read-only API vašeho ERP, podepíšeme vzájemné NDA a nastavíme zabezpečenou infrastrukturu v EU nebo on-premise.",
+      deliverable: isEn
+        ? "Deliverable: Signed technical specification & active secure data pipeline."
+        : "Výstup: Schválená technická specifikace a funkční read-only konektor.",
+    },
+    {
+      step: "02",
+      days: isEn ? "Days 4–9" : "Dny 4–9",
+      title: isEn ? "Model Training & Calibration on Real Samples" : "Trénink pipeline & kalibrace na reálných datech",
+      badge: isEn ? "CALIBRATION" : "MODELING & VALIDACE",
+      desc: isEn
+        ? "We calibrate the extraction and reasoning pipeline against 50–100 samples of your real historical files. We encode company-specific validation rules and tolerances, and spin up an internal operator dashboard for 1-click approvals."
+        : "Nakonfigurujeme AI pipeline a natrénujeme ji na vzorku 50–100 vašich reálných historických zakázek, smluv či dokladů. Nastavíme validační pravidla podle vašich norem a zprovozníme interní webové rozhraní pro kontrolu operátorem na 1 klik.",
+      deliverable: isEn
+        ? "Deliverable: Functional agent pipeline with P95 latency under 4s and operator interface."
+        : "Výstup: Funkční agent s P95 latencí pod 4 sekundy a rozhraním pro operátory.",
+    },
+    {
+      step: "03",
+      days: isEn ? "Days 10–13" : "Dny 10–13",
+      title: isEn ? "Live Production Testing Alongside Your Team" : "Ostrý zkušební provoz po boku vašeho týmu",
+      badge: isEn ? "LIVE VERIFICATION" : "PRODUKČNÍ VERIFIKACE",
+      desc: isEn
+        ? "The AI agent runs live on active incoming jobs alongside your key technologist or dispatcher. Every decision is logged, edge cases escalate cleanly to human operators, and AerisQ engineers tune parameters daily."
+        : "AI asistent běží na živých zakázkách po boku vašeho klíčového technologa, dispečera nebo operátora. Systém loguje každou operaci, sporné případy bezpečně předává lidem a inženýři AerisQ průběžně ladí hraniční stavy.",
+      deliverable: isEn
+        ? "Deliverable: Verified operations on live production jobs with zero downtime."
+        : "Výstup: Ověřený provoz na reálných zakázkách bez zásahu do stávajícího chodu firmy.",
+    },
+    {
+      step: "04",
+      days: isEn ? "Day 14" : "Den 14",
+      title: isEn ? "ROI Quantification & Production Decision" : "Kvantifikace výsledků, ROI report & rozhodnutí",
+      badge: isEn ? "ROI AUDIT" : "VYHODNOCENÍ & SLA",
+      desc: isEn
+        ? "We review hard telemetry: exact hours saved per technician, response speed improvement, and financial EBITDA payback. You decide whether to transition into ongoing production under SLA, or conclude with zero further commitments."
+        : "Společně projdeme naměřená telemetrická data: přesný počet ušetřených hodin specialistů, zkrácení doby odezvy a finanční dopad na EBITDA. Na základě tvrdých čísel se rozhodnete, zda systém překlopíme do trvalého provozu se SLA garancí, nebo spolupráci ukončíme bez dalších závazků.",
+      deliverable: isEn
+        ? "Deliverable: Comprehensive audit report, architecture documentation & ROI calculation."
+        : "Výstup: Kompletní auditní zpráva, dokumentace architektury a kalkulace návratnosti.",
+    },
+  ];
+
+  const guarantees = [
+    {
+      title: isEn ? "Zero Operational Disruption" : "Nulové narušení běžného provozu",
+      desc: isEn
+        ? "The pilot runs in parallel as an assistive layer. Your existing ERP, accounting, and staff workflows continue unchanged with zero downtime risk."
+        : "Pilot běží paralelně jako asistivní vrstva. Vaše stávající ERP, účetnictví i denní práce lidí pokračují beze změny a bez rizika výpadku provozu.",
+    },
+    {
+      title: isEn ? "100% Data Sovereignty in EU" : "100% bezpečnost a suverenita dat v EU",
+      desc: isEn
+        ? "Your data never leaves the EU and is never used to train public models. We support on-premise deployments or dedicated private cloud VPCs."
+        : "Vaše firemní data nikdy neopouštějí EU a nepoužívají se k trénování cizích modelů. Podporujeme on-premise provoz na vašem železe i privátní cloud.",
+    },
+    {
+      title: isEn ? "Full Code & IP Ownership" : "Plné vlastnictví kódu a modelů",
+      desc: isEn
+        ? "All connectors, system documentation, and prompt architectures become your exclusive intellectual property. Zero proprietary vendor lock-in."
+        : "Veškeré vytvořené konektory, integrační skripty a promptní šablony zůstávají vaším majetkem. Žádný proprietární vendor lock-in.",
+    },
+    {
+      title: isEn ? "Direct Access to Senior Engineers" : "Přímé jednání se systémovými inženýry",
+      desc: isEn
+        ? "You work directly with the senior system architects building your solution — no sales reps, account middlemen, or abstract slides."
+        : "Jednáte přímo se systémovými architekty, kteří software staví a nasazují do produkce — žádní obchodníci, zprostředkovatelé ani obecné prezentace.",
+    },
+  ];
+
+  return (
+    <main className="attio-grid-bg" style={{ minHeight: "100vh", position: "relative" }}>
+      {/* Ambient Top Glow */}
+      <div className="attio-mesh-glow" aria-hidden="true" />
+
+      <div style={{ position: "relative", zIndex: 1 }}>
+        <div style={{ maxWidth: 1240, margin: "0 auto", padding: "clamp(30px, 4.5vw, 64px) clamp(20px, 4vw, 48px)" }}>
+          {/* Back Link */}
+          <Link
+            href="/"
+            style={{
+              fontFamily: "'Geist Mono', monospace",
+              fontSize: 12,
+              color: "#34d399",
+              textDecoration: "none",
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 6,
+              marginBottom: 20,
+              fontWeight: 600,
+            }}
+          >
+            ← {isEn ? "Back to Homepage" : "Zpět na hlavní stranu"}
+          </Link>
+
+          {/* Hero Section */}
+          <div style={{ maxWidth: 880, marginBottom: 40 }}>
+            <div style={{ display: "inline-flex", marginBottom: 14 }}>
+              <Badge variant="live">
+                {isEn ? "14-DAY PRODUCTION PILOT · RISK-FREE" : "14-DENNÍ PRODUKČNÍ PILOT · BEZ RIZIKA"}
+              </Badge>
+            </div>
+
+            <h1
+              style={{
+                fontFamily: "'Geist', -apple-system, sans-serif",
+                fontSize: "clamp(30px, 4.4vw, 54px)",
+                fontWeight: 800,
+                letterSpacing: "-.035em",
+                lineHeight: 1.1,
+                color: "#ffffff",
+                margin: "0 0 18px",
+              }}
+            >
+              {isEn ? (
+                <>
+                  Production AI Pilot in Your Operations Within 14 Days.
+                </>
+              ) : (
+                <>
+                  Produkční pilot ve vaší firmě do 14 dnů.
+                </>
+              )}
+            </h1>
+
+            <p
+              style={{
+                fontFamily: "'Geist', sans-serif",
+                fontSize: "clamp(15.5px, 1.25vw, 18px)",
+                lineHeight: 1.6,
+                color: "#a1a1aa",
+                margin: "0 0 28px",
+                maxWidth: 760,
+              }}
+            >
+              {isEn
+                ? "We don't start with endless theoretical workshops or ERP overhauls. Within two weeks, we integrate a dedicated AI pipeline into your live operational data and measure hard hours saved and EBITDA return."
+                : "Nezačínáme měsíčními teoretickými workshopy ani výměnou stávajících systémů. Do 14 dnů nasadíme 1 funkčního AI agenta na vaše reálná data v ERP a změříme přesný dopad na čas lidí i finanční návratnost."}
+            </p>
+
+            <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
+              <a
+                href="#audit"
+                className="attio-btn-primary"
+                style={{
+                  padding: "13px 28px",
+                  fontSize: 14.5,
+                  textDecoration: "none",
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 8,
+                }}
+              >
+                <span>{isEn ? "Schedule 20-Min Planning Call" : "Domluvit 20min plánovací hovor"}</span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </a>
+              <a
+                href="#harmonogram"
+                className="attio-btn-secondary"
+                style={{
+                  padding: "13px 24px",
+                  fontSize: 14.5,
+                  textDecoration: "none",
+                }}
+              >
+                {isEn ? "View 14-Day Timeline ↓" : "14denní harmonogram sprintu ↓"}
+              </a>
+            </div>
+          </div>
+
+          {/* 4 Big Numbers Metric Strip */}
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
+              gap: 16,
+              marginBottom: 56,
+            }}
+          >
+            {[
+              {
+                val: "14 dní",
+                valEn: "14 Days",
+                lbl: isEn ? "TIME TO LIVE DEPLOYMENT" : "ČAS K OSTRÉMU NASAZENÍ",
+                desc: isEn ? "From first technical call to live operational test" : "Od úvodního hovoru k ostrému testu na vašich datech",
+              },
+              {
+                val: "0 změn",
+                valEn: "0 Changes",
+                lbl: isEn ? "NO SYSTEM REPLACEMENT" : "BEZ VÝMĚNY STÁVAJÍCÍCH SYSTÉMŮ",
+                desc: isEn ? "Runs over your current ERP, CRM, and databases" : "Napojení na vaše stávající ERP, CRM i databáze",
+              },
+              {
+                val: "99.8%",
+                valEn: "99.8%",
+                lbl: isEn ? "PRECISION & HUMAN CONTROL" : "PŘESNOST & LIDSKÁ KONTROLA",
+                desc: isEn ? "Human-in-the-Loop: edge cases approved in 1 click" : "Human-in-the-Loop: sporné případy schvaluje člověk",
+              },
+              {
+                val: "100%",
+                valEn: "100%",
+                lbl: isEn ? "VALUE SLA GUARANTEE" : "GARANCE SPOKOJENOSTI",
+                desc: isEn ? "Pay implementation fee only if target ROI is proven" : "Platba vázaná na prokázání očekávané časové úspory",
+              },
+            ].map((m, idx) => (
+              <SpotlightCard
+                key={idx}
+                style={{
+                  padding: "22px 24px",
+                  background: "rgba(14, 14, 18, 0.75)",
+                  border: "1px solid rgba(255,255,255,0.08)",
+                  borderRadius: 16,
+                }}
+              >
+                <div
+                  style={{
+                    fontFamily: "'Geist Mono', monospace",
+                    fontSize: 28,
+                    fontWeight: 800,
+                    color: accent,
+                    letterSpacing: "-.02em",
+                    marginBottom: 6,
+                  }}
+                >
+                  {isEn ? m.valEn : m.val}
+                </div>
+                <div
+                  style={{
+                    fontFamily: "'Geist Mono', monospace",
+                    fontSize: 10.5,
+                    color: "#d4d4d8",
+                    textTransform: "uppercase",
+                    letterSpacing: ".06em",
+                    fontWeight: 700,
+                    marginBottom: 6,
+                  }}
+                >
+                  {m.lbl}
+                </div>
+                <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 13, color: "#a1a1aa", lineHeight: 1.45 }}>
+                  {m.desc}
+                </div>
+              </SpotlightCard>
+            ))}
+          </div>
+
+          {/* 14-Day Timeline Section */}
+          <section id="harmonogram" style={{ marginBottom: 64, scrollMarginTop: 80 }}>
+            <div style={{ maxWidth: 780, marginBottom: 28 }}>
+              <div
+                style={{
+                  fontFamily: "'Geist Mono', monospace",
+                  fontSize: 11.5,
+                  color: accent,
+                  letterSpacing: ".08em",
+                  textTransform: "uppercase",
+                  marginBottom: 8,
+                }}
+              >
+                {isEn ? "SPRINT TIMELINE · DAY BY DAY" : "HARMONOGRAM SPRINTU · DEN PO DNI"}
+              </div>
+              <h2
+                style={{
+                  fontFamily: "'Geist', sans-serif",
+                  fontSize: "clamp(24px, 3.2vw, 36px)",
+                  fontWeight: 800,
+                  letterSpacing: "-.03em",
+                  color: "#fafafa",
+                  margin: "0 0 12px",
+                }}
+              >
+                {isEn ? "What happens during the 14 days" : "Jak probíhá 14denní pilotní sprint"}
+              </h2>
+              <p style={{ fontFamily: "'Geist', sans-serif", fontSize: 15, color: "#a1a1aa", lineHeight: 1.55, margin: 0 }}>
+                {isEn
+                  ? "A structured, transparent engineering sprint. No hidden black boxes. Every milestone has a concrete deliverable verified by your team."
+                  : "Strukturovaný, transparentní inženýrský sprint bez černé skříňky. Každá fáze má jasně definovaný a ověřitelný výstup."}
+              </p>
+            </div>
+
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(270px, 1fr))", gap: 18 }}>
+              {steps.map((st) => (
+                <SpotlightCard
+                  key={st.step}
+                  style={{
+                    padding: "24px 22px",
+                    background: "rgba(14, 14, 18, 0.78)",
+                    border: "1px solid rgba(255,255,255,0.08)",
+                    borderRadius: 18,
+                    display: "flex",
+                    flexDirection: "column",
+                    justifyContent: "space-between",
+                  }}
+                >
+                  <div>
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
+                      <span
+                        style={{
+                          fontFamily: "'Geist Mono', monospace",
+                          fontSize: 12,
+                          fontWeight: 800,
+                          color: accent,
+                          background: "rgba(52,211,153,.1)",
+                          border: "1px solid rgba(52,211,153,.25)",
+                          padding: "3px 8px",
+                          borderRadius: 6,
+                        }}
+                      >
+                        {st.days}
+                      </span>
+                      <span
+                        style={{
+                          fontFamily: "'Geist Mono', monospace",
+                          fontSize: 10,
+                          color: "#71717a",
+                          textTransform: "uppercase",
+                          letterSpacing: ".05em",
+                        }}
+                      >
+                        {st.badge}
+                      </span>
+                    </div>
+
+                    <h3
+                      style={{
+                        fontFamily: "'Geist', sans-serif",
+                        fontSize: 17,
+                        fontWeight: 700,
+                        color: "#ffffff",
+                        margin: "0 0 10px",
+                        lineHeight: 1.3,
+                      }}
+                    >
+                      {st.title}
+                    </h3>
+
+                    <p style={{ fontFamily: "'Geist', sans-serif", fontSize: 13.5, color: "#a1a1aa", lineHeight: 1.55, margin: "0 0 16px" }}>
+                      {st.desc}
+                    </p>
+                  </div>
+
+                  <div
+                    style={{
+                      paddingTop: 12,
+                      borderTop: "1px solid rgba(255,255,255,0.08)",
+                      fontFamily: "'Geist Mono', monospace",
+                      fontSize: 11,
+                      color: "#34d399",
+                      lineHeight: 1.4,
+                    }}
+                  >
+                    {st.deliverable}
+                  </div>
+                </SpotlightCard>
+              ))}
+            </div>
+          </section>
+
+          {/* 4 Guarantees Grid */}
+          <section style={{ marginBottom: 64 }}>
+            <div style={{ maxWidth: 780, marginBottom: 24 }}>
+              <div
+                style={{
+                  fontFamily: "'Geist Mono', monospace",
+                  fontSize: 11.5,
+                  color: accent,
+                  letterSpacing: ".08em",
+                  textTransform: "uppercase",
+                  marginBottom: 8,
+                }}
+              >
+                {isEn ? "SECURITY & DE-RISKING" : "BEZPEČNOST & ZÁRUKY"}
+              </div>
+              <h2
+                style={{
+                  fontFamily: "'Geist', sans-serif",
+                  fontSize: "clamp(22px, 2.8vw, 32px)",
+                  fontWeight: 800,
+                  letterSpacing: "-.03em",
+                  color: "#fafafa",
+                  margin: "0 0 10px",
+                }}
+              >
+                {isEn ? "Why a 14-day pilot is completely risk-free" : "Proč do 14denního pilotu jít bez obav"}
+              </h2>
+            </div>
+
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 16 }}>
+              {guarantees.map((g, idx) => (
+                <div
+                  key={idx}
+                  style={{
+                    padding: "20px 22px",
+                    background: "rgba(14, 14, 18, 0.6)",
+                    border: "1px solid rgba(255,255,255,0.08)",
+                    borderRadius: 14,
+                  }}
+                >
+                  <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke={accent} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                    <span style={{ fontFamily: "'Geist', sans-serif", fontSize: 15, fontWeight: 700, color: "#ffffff" }}>
+                      {g.title}
+                    </span>
+                  </div>
+                  <p style={{ fontFamily: "'Geist', sans-serif", fontSize: 13, color: "#a1a1aa", lineHeight: 1.5, margin: 0 }}>
+                    {g.desc}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </section>
+        </div>
+
+        {/* Embedded Interactive Audit & Calendly Section */}
+        <AuditCta t={t} lang={lang} />
+      </div>
+    </main>
+  );
+}
