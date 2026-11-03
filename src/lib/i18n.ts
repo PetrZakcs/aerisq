@@ -53,17 +53,17 @@ const dict = {
     footerEuBadge: "Engineered in Prague · European Union",
     clientPortal: "Client Portal",
 
-    heroBadge: "ENTERPRISE AI OPERATIONS · ACADEMIC AI & GEOSPATIAL INTELLIGENCE",
+    heroBadge: "OPERATIONAL AI AUTOMATION · PILOT LIVE IN 14 DAYS",
     heroTitle1: "Scale business operations.",
     heroTitle2: "Without linear headcount growth.",
     heroSub:
       "Autonomous AI agents connected directly to your ERP (SAP, Helios, Mews, Shoptet). Slashing processing times from days to seconds and eliminating repetitive administrative work.",
-    ctaDeployAI: "Book 20-min Technical Audit →",
+    ctaDeployAI: "Book 20-min free consultation →",
     ctaBuildMVP: "Explore sectors & demos ↓",
     heroTrust1: "Production pilot live within 14 days",
     heroTrust2: "Zero migration: Direct API layer on your legacy ERP/CRM",
     heroTrust3: "Bank-grade security: On-Premise or Private EU Cloud (GDPR)",
-    heroTrust4: "Discovery audit is 100% credited toward implementation",
+    heroTrust4: "Free & non-binding: Honest feasibility check for your workflow",
     heroPipelines: {
       mfg: {
         label: "Drawings & RFQ",
@@ -442,17 +442,17 @@ const dict = {
     footerEuBadge: "Vyvíjeno v Praze · Evropská unie",
     clientPortal: "Klientský portál",
 
-    heroBadge: "ENTERPRISE AI OPERACE · AKADEMICKÝ VÝZKUM & GEODATA",
+    heroBadge: "AI AUTOMATIZACE PROVOZU FIRMY · VÝSLEDKY DO 14 DNŮ",
     heroTitle1: "Škálovatelný provoz firmy.",
     heroTitle2: "Bez lineárního růstu nákladů a lidí.",
     heroSub:
       "Nasazujeme autonomní AI agenty přímo do vašeho ERP (Helios, SAP, Mews, Shoptet či Pohoda). Zkracujeme procesy z dnů na sekundy a uvolňujeme tým z manuální rutiny.",
-    ctaDeployAI: "Rezervovat 20min technický audit →",
+    ctaDeployAI: "Domluvit 20min nezávaznou konzultaci →",
     ctaBuildMVP: "Prozkoumat obory & demoverze ↓",
     heroTrust1: "Produkční pilot v provozu do 14 dnů",
     heroTrust2: "Zero-migration: Přímé napojení na stávající ERP bez odstávky",
     heroTrust3: "Bankovní bezpečnost: On-Premise nebo privátní EU Cloud (GDPR)",
-    heroTrust4: "Discovery audit je 100% odečitatelný z ceny realizace",
+    heroTrust4: "Nezávazně a zdarma: Řekneme na rovinu, zda má AI smysl",
     heroPipelines: {
       mfg: {
         label: "Výkresy & RFQ",
