@@ -213,7 +213,7 @@ export default function Footer() {
                   boxShadow: "0 2px 10px rgba(52, 211, 153, 0.25)",
                 }}
               >
-                {t.navAudit} →
+                {t.navAudit}
               </Link>
               <a
                 href="/clients"

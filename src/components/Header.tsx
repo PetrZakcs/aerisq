@@ -71,18 +71,19 @@ const menuRowStyle: React.CSSProperties = {
   textAlign: "left",
   background: "transparent",
   border: "none",
-  borderRadius: 6,
-  padding: "11px 10px",
-  color: "#a1a1aa",
+  borderRadius: 8,
+  padding: "9px 12px",
+  color: "#d4d4d8",
   fontFamily: "'Geist', sans-serif",
   fontSize: 13.5,
-  fontWeight: 600,
+  fontWeight: 550,
   cursor: "pointer",
-  display: "grid",
-  gridTemplateColumns: "22px 1fr 14px",
+  display: "flex",
   alignItems: "center",
-  gap: 10,
+  gap: 12,
   textDecoration: "none",
+  transition: "all .15s ease",
+  boxSizing: "border-box",
 };
 
 export default function Header() {
@@ -254,10 +255,6 @@ export default function Header() {
                   <Link key={item.key} role="menuitem" href={item.href} onClick={() => setOfferingsOpen(false)} className="nav-menu-row" style={menuRowStyle}>
                     <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: accent }}>{item.idx}</span>
                     <span style={{ color: "#fafafa" }}>{item.label}</span>
-                    <svg className="nav-menu-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ color: "#52525b" }}>
-                      <line x1="5" y1="12" x2="19" y2="12" />
-                      <polyline points="12 5 19 12 12 19" />
-                    </svg>
                   </Link>
                 ))}
                 <div style={{ borderTop: "1px solid rgba(255,255,255,.08)", margin: "6px 0 0", paddingTop: 6 }}>
@@ -301,10 +298,6 @@ export default function Header() {
                         </span>
                       )}
                     </span>
-                    <svg className="nav-menu-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ color: "#52525b" }}>
-                      <line x1="5" y1="12" x2="19" y2="12" />
-                      <polyline points="12 5 19 12 12 19" />
-                    </svg>
                   </Link>
                 ))}
                 <div style={{ borderTop: "1px solid rgba(255,255,255,.08)", margin: "6px 0 0", paddingTop: 6 }}>

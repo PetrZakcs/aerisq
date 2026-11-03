@@ -21,7 +21,7 @@ const dict = {
     offeringOnpremTitle: "On-Premise AI",
     offeringOnpremText:
       "The same AI agents and models deployed on your own hardware or private cloud — for data that can't leave the building. No round-trip to a public cloud, no lock-in to a single model vendor.",
-    bookCallBtn: "Book a call →",
+    bookCallBtn: "Book a call",
     pgApproachEyebrow: "APPROACH",
     pgApproachTitle: "Three things we actually deploy — not three slides in a strategy deck",
     pgApproachSub: "We pick one pain point we can fix in weeks, not quarters, and connect it to what already works in your business.",
@@ -58,7 +58,7 @@ const dict = {
     heroTitle2: "Without linear headcount growth.",
     heroSub:
       "Autonomous AI agents connected directly to your ERP (SAP, Helios, Mews, Shoptet). Slashing processing times from days to seconds and eliminating repetitive administrative work.",
-    ctaDeployAI: "Book 20-min free consultation →",
+    ctaDeployAI: "Book 20-min free consultation",
     ctaBuildMVP: "Explore sectors & demos ↓",
     heroTrust1: "Production pilot live within 14 days",
     heroTrust2: "Zero migration: Direct API layer on your legacy ERP/CRM",
@@ -410,7 +410,7 @@ const dict = {
     offeringOnpremTitle: "On-Premise AI",
     offeringOnpremText:
       "Stejní AI agenti a modely nasazení přímo na vašem hardwaru nebo ve vašem privátním cloudu — pro data, která nemohou opustit budovu. Žádná cesta do veřejného cloudu, žádná závislost na jednom modelovém dodavateli.",
-    bookCallBtn: "Rezervovat hovor →",
+    bookCallBtn: "Domluvit hovor",
     pgApproachEyebrow: "PŘÍSTUP",
     pgApproachTitle: "Tři věci, které skutečně nasadíme — ne tři slidy ve strategii",
     pgApproachSub: "Vybíráme jednu bolest, kterou umíme vyřešit za týdny, ne kvartály, a napojíme ji na to, co už ve firmě funguje.",
@@ -447,7 +447,7 @@ const dict = {
     heroTitle2: "Bez lineárního růstu nákladů a lidí.",
     heroSub:
       "Nasazujeme autonomní AI agenty přímo do vašeho ERP (Helios, SAP, Mews, Shoptet či Pohoda). Zkracujeme procesy z dnů na sekundy a uvolňujeme tým z manuální rutiny.",
-    ctaDeployAI: "Domluvit 20min nezávaznou konzultaci →",
+    ctaDeployAI: "Domluvit 20min nezávaznou konzultaci",
     ctaBuildMVP: "Prozkoumat obory & demoverze ↓",
     heroTrust1: "Produkční pilot v provozu do 14 dnů",
     heroTrust2: "Zero-migration: Přímé napojení na stávající ERP bez odstávky",
