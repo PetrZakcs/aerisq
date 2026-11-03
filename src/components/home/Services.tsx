@@ -529,20 +529,20 @@ export default function Services({ t, lang = "cs" }: { t: ReturnType<typeof getD
       style={{
         maxWidth: 1280,
         margin: "0 auto",
-        padding: "clamp(48px,6vw,80px) clamp(20px,4vw,48px)",
+        padding: "clamp(28px,4vw,44px) clamp(20px,4vw,48px)",
         borderTop: "1px solid rgba(255,255,255,.08)",
         position: "relative",
       }}
     >
       {/* Section Header */}
-      <div style={{ maxWidth: 780, marginBottom: 36 }}>
+      <div style={{ maxWidth: 780, marginBottom: 20 }}>
         <div
           style={{
             fontFamily: "'Geist Mono', monospace",
             fontSize: 11.5,
             color: accent,
             letterSpacing: ".08em",
-            marginBottom: 12,
+            marginBottom: 10,
             textTransform: "uppercase",
             display: "flex",
             alignItems: "center",
@@ -554,11 +554,11 @@ export default function Services({ t, lang = "cs" }: { t: ReturnType<typeof getD
         </div>
         <h2
           style={{
-            fontFamily: "'Unbounded', sans-serif",
-            fontSize: "clamp(24px,3vw,34px)",
+            fontFamily: "'Geist', -apple-system, sans-serif",
+            fontSize: "clamp(22px,2.6vw,30px)",
             fontWeight: 800,
-            letterSpacing: "-.02em",
-            margin: "0 0 16px",
+            letterSpacing: "-.03em",
+            margin: "0 0 10px",
             lineHeight: 1.25,
             color: "#fafafa",
           }}
@@ -569,9 +569,9 @@ export default function Services({ t, lang = "cs" }: { t: ReturnType<typeof getD
           style={{
             fontFamily: "'Geist', sans-serif",
             color: "#a1a1aa",
-            fontSize: 15,
+            fontSize: 14,
             margin: 0,
-            lineHeight: 1.65,
+            lineHeight: 1.55,
           }}
         >
           {t.servicesSub}
@@ -601,10 +601,10 @@ export default function Services({ t, lang = "cs" }: { t: ReturnType<typeof getD
         {/* Living Bento 1: Autonomní agent & Live Audit Telemetry Stream */}
         <SpotlightCard
           style={{
-            padding: "32px 28px",
+            padding: "22px 20px",
             background: "linear-gradient(180deg, rgba(20,20,24,0.7) 0%, rgba(10,10,12,0.98) 100%)",
             border: "1px solid rgba(255,255,255,.08)",
-            borderRadius: 10,
+            borderRadius: 18,
             display: "flex",
             flexDirection: "column",
             justifyContent: "space-between",
@@ -646,7 +646,7 @@ export default function Services({ t, lang = "cs" }: { t: ReturnType<typeof getD
               </button>
             </div>
 
-            <h3 style={{ fontFamily: "'Unbounded', sans-serif", fontSize: 18, fontWeight: 700, margin: "0 0 12px", color: "#fafafa" }}>
+            <h3 style={{ fontFamily: "'Geist', -apple-system, sans-serif", fontSize: 18, fontWeight: 700, margin: "0 0 12px", color: "#fafafa" }}>
               {pillars[0].title}
             </h3>
             <p style={{ color: "#a1a1aa", fontSize: 13, lineHeight: 1.55, margin: "0 0 20px" }}>
@@ -706,10 +706,10 @@ export default function Services({ t, lang = "cs" }: { t: ReturnType<typeof getD
         {/* Living Bento 2: Univerzální systémový můstek (API & DB Connectors) */}
         <SpotlightCard
           style={{
-            padding: "32px 28px",
+            padding: "22px 20px",
             background: "linear-gradient(180deg, rgba(20,20,24,0.7) 0%, rgba(10,10,12,0.98) 100%)",
             border: "1px solid rgba(255,255,255,.08)",
-            borderRadius: 10,
+            borderRadius: 18,
             display: "flex",
             flexDirection: "column",
             justifyContent: "space-between",
@@ -721,7 +721,7 @@ export default function Services({ t, lang = "cs" }: { t: ReturnType<typeof getD
               {pillars[1].tag}
             </div>
 
-            <h3 style={{ fontFamily: "'Unbounded', sans-serif", fontSize: 18, fontWeight: 700, margin: "0 0 12px", color: "#fafafa" }}>
+            <h3 style={{ fontFamily: "'Geist', -apple-system, sans-serif", fontSize: 18, fontWeight: 700, margin: "0 0 12px", color: "#fafafa" }}>
               {pillars[1].title}
             </h3>
             <p style={{ color: "#a1a1aa", fontSize: 13, lineHeight: 1.55, margin: "0 0 20px" }}>
@@ -738,8 +738,8 @@ export default function Services({ t, lang = "cs" }: { t: ReturnType<typeof getD
                     type="button"
                     onClick={() => setActiveConnectorIndex(idx)}
                     style={{
-                      padding: "6px 10px",
-                      borderRadius: 4,
+                      padding: "6px 12px",
+                      borderRadius: 9999,
                       border: isActive ? `1px solid ${accent}` : "1px solid rgba(255,255,255,0.1)",
                       background: isActive ? "rgba(52,211,153,0.12)" : "rgba(0,0,0,0.4)",
                       color: isActive ? "#fafafa" : "#a1a1aa",
@@ -758,10 +758,10 @@ export default function Services({ t, lang = "cs" }: { t: ReturnType<typeof getD
             {/* Live Connector Specs Box */}
             <div
               style={{
-                background: "#050507",
+                background: "rgba(6, 6, 8, 0.7)",
                 border: "1px solid rgba(255,255,255,0.08)",
-                borderRadius: 6,
-                padding: "14px 16px",
+                borderRadius: 14,
+                padding: "16px 18px",
                 marginBottom: 20,
               }}
             >
@@ -797,10 +797,10 @@ export default function Services({ t, lang = "cs" }: { t: ReturnType<typeof getD
         {/* Living Bento 3: Svrchovaná bezpečnost & On-Premise Shield */}
         <SpotlightCard
           style={{
-            padding: "32px 28px",
+            padding: "22px 20px",
             background: "linear-gradient(180deg, rgba(20,20,24,0.7) 0%, rgba(10,10,12,0.98) 100%)",
             border: "1px solid rgba(255,255,255,.08)",
-            borderRadius: 10,
+            borderRadius: 18,
             display: "flex",
             flexDirection: "column",
             justifyContent: "space-between",
@@ -814,13 +814,13 @@ export default function Services({ t, lang = "cs" }: { t: ReturnType<typeof getD
               </div>
 
               {/* Interactive Cloud vs On-Prem Switch */}
-              <div style={{ display: "flex", background: "rgba(0,0,0,0.5)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 4, padding: 2 }}>
+              <div style={{ display: "flex", background: "rgba(0,0,0,0.5)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 9999, padding: 3 }}>
                 <button
                   type="button"
                   onClick={() => setDeployMode("cloud")}
                   style={{
-                    padding: "3px 8px",
-                    borderRadius: 3,
+                    padding: "4px 10px",
+                    borderRadius: 9999,
                     border: "none",
                     background: deployMode === "cloud" ? accent : "transparent",
                     color: deployMode === "cloud" ? "#04140d" : "#71717a",
@@ -828,6 +828,7 @@ export default function Services({ t, lang = "cs" }: { t: ReturnType<typeof getD
                     fontSize: 10,
                     fontWeight: 700,
                     cursor: "pointer",
+                    transition: "all .15s ease",
                   }}
                 >
                   EU CLOUD
@@ -836,8 +837,8 @@ export default function Services({ t, lang = "cs" }: { t: ReturnType<typeof getD
                   type="button"
                   onClick={() => setDeployMode("onprem")}
                   style={{
-                    padding: "3px 8px",
-                    borderRadius: 3,
+                    padding: "4px 10px",
+                    borderRadius: 9999,
                     border: "none",
                     background: deployMode === "onprem" ? accent : "transparent",
                     color: deployMode === "onprem" ? "#04140d" : "#71717a",
@@ -845,6 +846,7 @@ export default function Services({ t, lang = "cs" }: { t: ReturnType<typeof getD
                     fontSize: 10,
                     fontWeight: 700,
                     cursor: "pointer",
+                    transition: "all .15s ease",
                   }}
                 >
                   ON-PREM
@@ -852,7 +854,7 @@ export default function Services({ t, lang = "cs" }: { t: ReturnType<typeof getD
               </div>
             </div>
 
-            <h3 style={{ fontFamily: "'Unbounded', sans-serif", fontSize: 18, fontWeight: 700, margin: "0 0 12px", color: "#fafafa" }}>
+            <h3 style={{ fontFamily: "'Geist', -apple-system, sans-serif", fontSize: 18, fontWeight: 700, margin: "0 0 12px", color: "#fafafa" }}>
               {pillars[2].title}
             </h3>
             <p style={{ color: "#a1a1aa", fontSize: 13, lineHeight: 1.55, margin: "0 0 20px" }}>
@@ -862,10 +864,10 @@ export default function Services({ t, lang = "cs" }: { t: ReturnType<typeof getD
             {/* Architecture Shield Spec Box tailored to the vertical */}
             <div
               style={{
-                background: "#050507",
+                background: "rgba(6, 6, 8, 0.7)",
                 border: "1px solid rgba(255,255,255,0.08)",
-                borderRadius: 6,
-                padding: "14px 16px",
+                borderRadius: 14,
+                padding: "16px 18px",
                 marginBottom: 20,
               }}
             >

@@ -279,6 +279,7 @@ body.hide-panels:not(.has-sel) #insp{display:none}
 .step.lost .sl{color:var(--warn)}
 .kpi.surge{border-color:rgba(251,191,36,.35)}
 </style>
+<script src="/demo/demo-i18n.js"></script>
 </head>
 <body data-mtab="track" class="m-collapsed">
 <canvas id="c" tabindex="0" aria-label="3D simulace strojírenské firmy. Táhněte pro posun, pravým tlačítkem otáčejte, kolečkem přibližujte."></canvas>
@@ -1075,8 +1076,8 @@ const portal = {
     R(120, 12, 640, 30, 15, '#ffffff');
     T('https://portal.vase-firma.cz/poptavka', 140, 33, '500 17px "JetBrains Mono", monospace', '#475569');
     g.fillStyle = '#0f172a'; g.fillRect(0, 54, W, 62);
-    T('Strojírna Vysočina', 36, 94, '700 26px Geist, sans-serif', '#ffffff');
-    T('Klientský portál · poptávky obrábění', 300, 94, '500 18px Geist, sans-serif', '#94a3b8');
+    T('Strojírna', 36, 94, '700 26px Geist, sans-serif', '#ffffff');
+    T('Klientský portál · poptávky obrábění', 180, 94, '500 18px Geist, sans-serif', '#94a3b8');
     const e = this.ev, o = e?.rfq, k = e?.k ?? 0;
     if (o) T(o.customer, W - 32, 94, '600 17px Geist, sans-serif', '#34d399', 'right');
     const field = (label, value, x, y, w, active) => {
@@ -1104,7 +1105,7 @@ const portal = {
     if (e.type === 'upload') {
       if (k > 0.86) { done(`Poptávka ${o.id} přijata`, 'Potvrzení odešlo na e-mail. Nabídku dostanete do 15 minut.'); return; }
       T('Nová poptávka', 60, 172, '700 32px Geist, sans-serif');
-      if (o.urgent) { R(300, 146, 130, 34, 17, '#fef3c7'); T('⚡ urgentní', 316, 170, '600 17px Geist, sans-serif', '#b45309'); }
+      if (o.urgent) { R(300, 146, 130, 34, 17, '#fef3c7'); T('urgentní', 316, 170, '600 17px Geist, sans-serif', '#b45309'); }
       field('Firma', typed(o.customer, 0, 0.18), 60, 200, 400, k < 0.18);
       field('Kontakt', typed(o.contact, 0.12, 0.26), 60, 286, 400, k >= 0.12 && k < 0.26);
       field('Požadovaný termín', typed(o.urgent ? 'co nejdříve' : 'do 3 týdnů', 0.2, 0.3), 60, 372, 400, k >= 0.2 && k < 0.3);
@@ -2417,7 +2418,7 @@ function select(ent) {
 function renderInspectorFrame() {
   const head = $('#insHead'), act = $('#insActions');
   if (!sel) {
-    head.innerHTML = `<div class="ins-head"><span class="kind">Přehled firmy</span><span class="chip ok">Live</span></div><h2>OmniFlow MFG · Strojírna Vysočina</h2><p class="sub">Smyšlená zakázková strojírna · 5 CNC strojů · ${esc(erpLabel())}</p>`;
+    head.innerHTML = `<div class="ins-head"><span class="kind">Přehled firmy</span><span class="chip ok">Live</span></div><h2>OmniFlow MFG · Strojírna</h2><p class="sub">Smyšlená zakázková strojírna · 5 CNC strojů · ${esc(erpLabel())}</p>`;
     act.innerHTML = '';
     return;
   }
@@ -2651,7 +2652,7 @@ function renderTables() {
       const qt = o.quoteMin != null ? `${nf1.format(o.quoteMin)} min` : '—';
       const st = o.lost ? chip('nepotvrzeno', 'warn') : o.missing ? chip('čeká na zákazníka', 'warn') : chip(STAGES[o.stage], o.stage >= 5 ? 'ok' : o.stage === 2 ? 'warn' : 'info');
       const items = o.items.map(it => it.part.dwg).join(', ');
-      return row(o.doc && o.doc.root.parent ? o.doc : null, `<td class="m">${esc(o.zak || o.id)}${o.urgent ? ' <span style="color:var(--warn)">⚡</span>' : ''}</td><td>${o.channel === 'portal' ? chip('portál', 'ok') : chip('e-mail', 'info')}</td><td>${esc(o.customer)}</td><td><span class="m">${o.items.length}×</span> <span style="color:var(--muted)">${esc(items)}</span></td><td class="m r">${o.stage >= 2 ? o.match + ' %' : '—'}</td><td class="m r">${o.stage >= 2 ? kc(o.total()) : '—'}</td><td class="m">${esc(o.delivery || '—')}</td><td>${st}</td><td class="m r">${qt}</td>`);
+      return row(o.doc && o.doc.root.parent ? o.doc : null, `<td class="m">${esc(o.zak || o.id)}${o.urgent ? ' <span style="color:var(--warn)"></span>' : ''}</td><td>${o.channel === 'portal' ? chip('portál', 'ok') : chip('e-mail', 'info')}</td><td>${esc(o.customer)}</td><td><span class="m">${o.items.length}×</span> <span style="color:var(--muted)">${esc(items)}</span></td><td class="m r">${o.stage >= 2 ? o.match + ' %' : '—'}</td><td class="m r">${o.stage >= 2 ? kc(o.total()) : '—'}</td><td class="m">${esc(o.delivery || '—')}</td><td>${st}</td><td class="m r">${qt}</td>`);
     }).join('');
     $('#teleMeta').textContent = `${S.inbox + portal.queue.length} ve schránce · ${tray.list.length} u zákazníka · ${rail.filter(d => d.order.stage === 2).length} ke schválení`;
   } else if (teleTab === 'plan') {

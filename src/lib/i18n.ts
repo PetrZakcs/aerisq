@@ -53,7 +53,7 @@ const dict = {
     footerEuBadge: "Engineered in Prague · European Union",
     clientPortal: "Client Portal",
 
-    heroBadge: "ENTERPRISE AI OPERATIONS & SYSTEM INTEGRATION",
+    heroBadge: "ENTERPRISE AI OPERATIONS · ACADEMIC AI & GEOSPATIAL INTELLIGENCE",
     heroTitle1: "Scale business operations.",
     heroTitle2: "Without linear headcount growth.",
     heroSub:
@@ -173,19 +173,31 @@ const dict = {
     stackErpLabel: "CLIENT ERP & BUSINESS SYSTEMS",
     stackAiLabel: "AI, ORCHESTRATION & CODE INFRASTRUCTURE",
 
-    aboutEyebrow: "05 · THE PEOPLE BEHIND IT",
-    aboutTitle: "Not a sales team and a dev team. The same people.",
-    aboutBizTitle: "WHOEVER TALKS TO YOU WRITES THE CODE",
-    aboutBizDesc: "There's no account manager on the first call who then hands your brief to a team you'll never meet. You talk directly to the person who will actually build your ERP or PMS integration.",
-    aboutAiTitle: "OPERATIONS FIRST, CODE SECOND",
-    aboutAiDesc: "Before a single line of code, we sit down with the person who actually owns that process — not management. Only then do we know what to build.",
-    aboutSweTitle: "WE STAY SMALL ON PURPOSE",
-    aboutSweDesc: "The more people stand between you and whoever is actually building the system, the more gets lost along the way. We keep a small senior team that knows every project start to finish.",
+    aboutEyebrow: "05 · ENGINEERING CREDENTIALS & TEAM",
+    aboutTitle: "Academic AI Research, Geospatial Intelligence & Senior Execution.",
+    aboutSub:
+      "We don't build superficial wrappers or brittle no-code templates. Our team unifies university research in machine learning, deep expertise in spatial and cadastral data analytics, and uncompromising production systems engineering.",
+    aboutBizTitle: "ACADEMIC FOUNDATION IN ARTIFICIAL INTELLIGENCE",
+    aboutBizRole: "MACHINE LEARNING · LOCAL LLMs & RAG",
+    aboutBizDesc:
+      "Our team brings advanced university backgrounds in machine learning and applied AI. We understand transformer mathematics, local open-weight fine-tuning (Llama, DeepSeek), embedding topologies, and multimodal vision for technical blueprints. We build architectures that are mathematically grounded and fully verifiable.",
+    aboutAiTitle: "GEOSPATIAL & CADASTRAL DATA ANALYTICS",
+    aboutAiRole: "SPATIAL INTELLIGENCE · CUZK & GIS",
+    aboutAiDesc:
+      "We specialize in high-throughput spatial datasets, national land registries (CUZK), GIS polygons, zoning plans, and satellite imagery. We engineer sub-second spatial querying pipelines that turn millions of unstructured geographical and cadastral records into actionable commercial decisions.",
+    aboutSweTitle: "DIRECT PARTNER-LEVEL ENGINEERING ACCESS",
+    aboutSweRole: "ZERO INTERMEDIARIES · SENIOR ARCHITECTS",
+    aboutSweDesc:
+      "From technical discovery to live production deployment, you work exclusively with senior systems architects who design and write your code. Zero junior handoffs, zero account managers playing telephone. Every line of code is owned by an experienced engineer accountable for operational uptime.",
+    aboutTrust1: "Academic Machine Learning Background",
+    aboutTrust2: "Geospatial & Cadastral (CUZK) Expertise",
+    aboutTrust3: "100% Senior Systems Architects",
+    aboutTrust4: "On-Premise & Bank-Grade Security",
 
-    thinkEyebrow: "06 · CURRENT PROJECTS",
-    thinkTitle: "Real projects with real clients. We publish numbers once they carry weight.",
+    thinkEyebrow: "06 · PRODUCTION DEPLOYMENTS & RETURNS",
+    thinkTitle: "Production Deployments with Measurable Operating Returns.",
     thinkSub:
-      "None of these have numbers worth publishing yet — we'd rather wait for data from longer real-world use than report a result after one week. The team using the system goes through our training, and we keep helping as long as needed, with monthly tuning based on real data.",
+      "We don't deliver slide decks or theoretical experiments. Every system runs directly on live operational infrastructure, verified against hard business benchmarks — engineering hours saved, order throughput, and elimination of manual bottlenecks.",
     problemLabel: "PROBLEM",
     solutionLabel: "SOLUTION",
     inProgressLabel: "CURRENTLY BUILDING",
@@ -280,7 +292,7 @@ const dict = {
       { who: "Classic dev agencies", what: "Custom software to rigid spec", where: "They hand over a Git repo. Whether employees adopt it in daily routines under real transaction volume is not their responsibility.", isUs: false },
       { who: "No-code AI tools", what: "Generic out-of-the-box chatbots", where: "They work for neat demos. In production, they fail on complex business logic, enterprise security, and messy documents.", isUs: false },
       { who: "Big 4 consultancies", what: "Strategic transformation roadmaps", where: "They deliver theoretical roadmaps and slide decks. Actually engineering the systems requires a separate, multi-year engagement.", isUs: false },
-      { who: "AerisQ (Engineering Precision)", what: "Discovery analysis, robust architecture & production code", where: "Bring us any idea or challenge — our Discovery phase deeply analyzes your data and feasibility, builds directly into your ERP/CRM, and guarantees reliability under SLA.", isUs: true },
+      { who: "AerisQ (Engineering Precision)", what: "Academic AI research, geospatial depth & production code in your ERP", where: "Bring us any complex process or data bottleneck — our Discovery phase deeply audits feasibility, integrates directly into your live ERP/CRM, and guarantees stability under strict SLA.", isUs: true },
     ],
 
     slaEyebrow: "09 · SECURITY & GUARANTEES",
@@ -347,7 +359,7 @@ const dict = {
       { q: "We've worked with an agency that disappeared after handing over the code. How is this different?", a: "That's why an SLA retainer is part of the offer. Once deployed, the system runs under our monitoring with a guaranteed incident response time — not just a GitHub repo and radio silence." },
       { q: "How do we know the initial audit isn't just a sales tactic to get us to buy anything afterward?", a: "Because its fee is fully credited toward the implementation price. If you decide not to proceed, you only pay for the analysis itself — nothing more." },
       { q: "How do you guarantee enterprise data privacy and ensure our proprietary data never trains public AI models?", a: "Contractually and architecturally across 3 layers: 1) Strict Zero Data Retention (ZDR) agreements — we use enterprise-tier infrastructure with binding DPA/GDPR terms that legally prohibit model training on customer payloads. 2) Network & storage isolation — end-to-end encryption (TLS 1.3, AES-256) with private vector stores and tenant isolation. 3) For defense, banking, or strict IP environments, we deploy open-weight foundation models (e.g. Llama) 100% on-premise on your bare-metal servers with zero external internet connectivity." },
-      { q: "Why trust a small studio over a large consulting firm?", a: "Because you talk directly to the engineers writing the code — not an account manager relaying requirements to a team you'll never meet. A smaller team means faster decisions and no layers of bureaucracy." },
+      { q: "Why choose a specialized AI engineering firm over a generalist consultancy or Big 4 agency?", a: "Traditional consulting firms sell lengthy theoretical slide decks drafted by junior analysts, outsourcing actual technical delivery. At AerisQ, you collaborate directly with senior systems architects holding advanced academic backgrounds in machine learning, geospatial analytics, and high-throughput data pipelines. We don't deliver slideware — we engineer production code integrated directly into your ERP/CRM, backed by rigorous uptime SLAs." },
     ],
 
     sectorsHomeEyebrow: "03 · SECTOR VERTICALS",
@@ -375,17 +387,10 @@ const dict = {
         href: "/industries/machining-manufacturing",
       },
       {
-        badge: "Real Estate & Land",
-        title: "Real Estate Developers",
-        text: "Cadastre land acquisition scraping, client CRM pipelines, and project document sync.",
-        systems: "Realman · Poski Real · Urbium · Salesforce · Cadastre API",
-        href: "/industries/real-estate-development",
-      },
-      {
-        badge: "Construction & Delivery",
-        title: "Construction & Delivery",
-        text: "Budget item tracking, subcontractor schedule control, and automated site logs.",
-        systems: "KROS · Eurocalc · Aspe · Stavario · Helios ERP",
+        badge: "Real Estate, Development & Construction",
+        title: "Real Estate, Development & Construction",
+        text: "Cadastre parcel acquisition, client 3D WebGL configurators, automated site logs, and subcontractor budget tracking.",
+        systems: "CUZK Land Registry · Realman · Poski Real · Stavario · Eurocalc · Custom ERP",
         href: "/industries/real-estate-development",
       },
     ],
@@ -437,7 +442,7 @@ const dict = {
     footerEuBadge: "Vyvíjeno v Praze · Evropská unie",
     clientPortal: "Klientský portál",
 
-    heroBadge: "ENTERPRISE AI OPERACE & INTEGRACE",
+    heroBadge: "ENTERPRISE AI OPERACE · AKADEMICKÝ VÝZKUM & GEODATA",
     heroTitle1: "Škálovatelný provoz firmy.",
     heroTitle2: "Bez lineárního růstu nákladů a lidí.",
     heroSub:
@@ -556,19 +561,31 @@ const dict = {
     stackErpLabel: "FIREMNÍ SYSTÉMY & ERP NAŠICH KLIENTŮ",
     stackAiLabel: "AI, AUTOMATIZACE & INŽENÝRSKÁ INFRASTRUKTURA",
 
-    aboutEyebrow: "05 · LIDÉ ZA TÍM",
-    aboutTitle: "Nejsme oddělení prodeje a oddělení vývoje. Jsou to titíž lidé.",
-    aboutBizTitle: "KDO S VÁMI MLUVÍ, TEN PÍŠE KÓD",
-    aboutBizDesc: "Na úvodním hovoru nesedí account manager, co zadání předá týmu, který nikdy nepotkáte. Mluvíte rovnou s člověkem, co bude vaše ERP nebo PMS reálně programovat.",
-    aboutAiTitle: "NEJDŘÍV PROVOZ, PAK KÓD",
-    aboutAiDesc: "Než padne první řádek kódu, sedneme si s člověkem, co danou agendu reálně řeší — ne s vedením. Teprve pak víme, co se má postavit.",
-    aboutSweTitle: "ZŮSTÁVÁME MALÍ SCHVÁLNĚ",
-    aboutSweDesc: "Čím víc lidí je mezi vámi a tím, kdo systém staví, tím víc se cestou ztratí. Držíme se malého seniorního týmu, který zná každý projekt od začátku do konce.",
+    aboutEyebrow: "05 · INŽENÝRSKÉ ZÁZEMÍ & TÝM",
+    aboutTitle: "Akademický background v AI, analýza geodat a seniorní inženýrská exekuce.",
+    aboutSub:
+      "Nestavíme povrchní no-code šablony ani křehké integrace. Náš tým spojuje univerzitní výzkum v umělé inteligenci, letité zkušenosti se zpracováním geoprostorových a katastrálních dat a nekompromisní produkční softwarový vývoj.",
+    aboutBizTitle: "AKADEMICKÝ VÝZKUM V AI & STROJOVÉM UČENÍ",
+    aboutBizRole: "STROJOVÉ UČENÍ · LOKÁLNÍ MODELY & RAG",
+    aboutBizDesc:
+      "Máme univerzitní background v teoretické i aplikované AI. Rozumíme matematice transformerů, trénování a fine-tuningu lokálních open-weight modelů (Llama, DeepSeek), embeddingovým prostorům i multimodálnímu vidění pro technické výkresy. Stavíme řešení, která jsou algoritmicky přesná a plně verifikovatelná.",
+    aboutAiTitle: "ANALÝZA GEOPROSTOROVÝCH & KATASTRÁLNÍCH DAT",
+    aboutAiRole: "PROSTOROVÁ INTELIGENCE · ČÚZK & GIS",
+    aboutAiDesc:
+      "Dlouhodobě se specializujeme na prostorová a polygonální data, katastr nemovitostí (ČÚZK), GIS vrstvy, územní plány i satelitní snímky. Dokážeme propojit prostorové dotazy a cenové mapy s rozsáhlými podnikovými databázemi do bleskových analytických pipeline s odezvou v milisekundách.",
+    aboutSweTitle: "PŘÍMÁ SENIORNÍ PRÁCE BEZ ZPROSTŘEDKOVATELŮ",
+    aboutSweRole: "BEZ ZPROSTŘEDKOVATELŮ · SENIOR ARCHITEKTI",
+    aboutSweDesc:
+      "Od úvodního technického auditu po nasazení do produkce jednáte výhradně se seniorními softwarovými architekty, kteří systém navrhují a sami kódují. Žádní juniorní stážisté, žádní account manažeři přepisující zadání. Každý náš řádek kódu má konkrétního autora, který ručí za jeho stabilitu v ostrém provozu.",
+    aboutTrust1: "Univerzitní zázemí ve výzkumu AI",
+    aboutTrust2: "Geoprostorová analýza & katastr ČÚZK",
+    aboutTrust3: "100% seniorní architekti bez juniorů",
+    aboutTrust4: "On-Premise provoz & bankovní bezpečnost",
 
-    thinkEyebrow: "06 · AKTUÁLNÍ PROJEKTY",
-    thinkTitle: "Reálné projekty u klientů. Čísla zveřejníme, až budou mít váhu.",
+    thinkEyebrow: "06 · PRODUKČNÍ PROJEKTY & VÝSLEDKY",
+    thinkTitle: "Produkční nasazení u klientů s měřitelnou návratností.",
     thinkSub:
-      "U žádného z nich zatím nemáme čísla, která by stála za zveřejnění — radši počkáme na data z delšího reálného provozu, než na výsledek po týdnu. Tým, který vrstvu používá, prochází naším zaškolením a dál mu pomáháme, dokud je potřeba, s měsíčními úpravami podle reálných dat.",
+      "Neukazujeme teoretické experimenty ani obecné prezentace. Každý náš systém běží přímo nad reálnými daty v ostrém provozu a jeho přínos kvantifikujeme podle tvrdých provozních metrik — úspory hodin technických týmů, propustnosti zakázek a eliminace manuální chybovosti.",
     problemLabel: "PROBLÉM",
     solutionLabel: "ŘEŠENÍ",
     inProgressLabel: "PRÁVĚ STAVÍME",
@@ -663,7 +680,7 @@ const dict = {
       { who: "Klasické vývojářské agentury", what: "Kód na zakázku podle striktního zadání", where: "Předají repozitář na GitHubu. Zda systém funguje v reálném provozu a tým ho v každodenní rutině spolehlivě používá, už neřeší.", isUs: false },
       { who: "Krabicové no-code AI nástroje", what: "Generické chatboty a šablony", where: "Vypadají hezky na demo. V ostrém provozu selhávají na výjimkách, nestrukturovaných datech a podnikové bezpečnosti.", isUs: false },
       { who: "Velké poradenské domy (Big 4)", what: "Strategické transformační roadmapy", where: "Předají stostránkovou studii a plány. Reálná softwarová stavba a integrace je samostatná, několikaletá a nákladná zakázka.", isUs: false },
-      { who: "AerisQ (Technologická preciznost)", what: "Discovery analýza, robustní architektura & produkční kód", where: "Můžete přijít s jakýmkoliv nápadem či problémem — v Discovery fázi do hloubky zanalyzujeme data i proveditelnost, postavíme kód přímo do ERP a ručíme za stabilitu se SLA.", isUs: true },
+      { who: "AerisQ (Technologická preciznost)", what: "Akademický AI výzkum, hluboká geodata & produkční kód v ERP", where: "Přineste jakýkoliv komplexní proces či výzvu — v Discovery fázi do hloubky zanalyzujeme data, napojíme se přímo na vaše ERP/CRM a ručíme za spolehlivost s garantovaným SLA.", isUs: true },
     ],
 
     slaEyebrow: "09 · BEZPEČNOST & ZÁRUKY",
@@ -730,7 +747,7 @@ const dict = {
       { q: "Měli jsme agenturu, co po odevzdání kódu zmizela. Jak to řešíte vy?", a: "Proto je součástí nabídky i SLA retainer. Po nasazení systém běží pod naším dohledem s garantovanou reakční dobou na incidenty — ne jen předaný repozitář na GitHubu a konec komunikace." },
       { q: "Jak poznáme, že úvodní audit není jen obchodní trik, abyste nám pak prodali cokoliv?", a: "Protože se jeho cena v plné výši odečítá z ceny realizace. Pokud se rozhodnete nepokračovat, zaplatíte jen za samotnou analýzu — nic navíc." },
       { q: "Jak garantujete bezpečnost dat a vyloučení trénování veřejných AI modelů na našem know-how?", a: "Smluvně i technicky na 3 úrovních: 1) Smluvní garance Zero Data Retention (ZDR) — využíváme výhradně zabezpečená enterprise API s právně závazným zákazem ukládání a trénování na datech klienta (plná GDPR compliance). 2) Architektonická izolace — datové toky jsou šifrovány (AES-256 / TLS 1.3) a vektorové databáze běží v privátní podsíti. 3) Pro provozy s bankovním či vojenským režimem nasazujeme open-weight modely (např. Llama) 100% On-Premise na vašem vlastním hardware za firewallem bez jakéhokoliv připojení do veřejného internetu." },
-      { q: "Proč věřit malému studiu místo velké poradenské firmy?", a: "Protože s vámi mluví přímo inženýři, kteří kód píšou — ne account manager předávající zadání týmu, který nikdy nepotkáte. Menší tým znamená rychlejší rozhodování a žádné vrstvy byrokracie." },
+      { q: "Proč zvolit specializovanou inženýrskou firmu místo generické velké poradenské agentury (Big 4)?", a: "Velké poradenské domy prodávají stostránkové PowerPoint studie zpracované juniorními analytiky, ale reálný vývoj a integraci outsourcují. V AerisQ jednáte od prvního dne přímo se seniorními inženýry s akademickým zázemím v AI a dlouholetou praxí v analýze geoprostorových i podnikových dat. Nenavrhujeme teoretické roadmapy — stavíme přesný produkční kód přímo do vašeho ERP/CRM a ručíme za stabilitu systému se smluvním SLA." },
     ],
 
     sectorsHomeEyebrow: "03 · SPECIALIZOVANÁ ODVĚTVÍ",
@@ -758,17 +775,10 @@ const dict = {
         href: "/obory/strojirenstvi-vyroba",
       },
       {
-        badge: "Developeři & Reality",
-        title: "Developeři & Reality",
-        text: "Akvizice parcel z katastru, klientské CRM a centrální projektová dokumentace.",
-        systems: "Realman · Poski Real · Urbium · Salesforce · Katastr API",
-        href: "/obory/reality-development",
-      },
-      {
-        badge: "Realizace & Stavby",
-        title: "Realizace & Stavby",
-        text: "Hlídání rozpočtů, harmonogramů subdodavatelů a automatický stavební deník.",
-        systems: "KROS · Eurocalc · Aspe · Stavario · Helios ERP",
+        badge: "Reality, Development & Stavby",
+        title: "Reality, Development & Stavby",
+        text: "Akvizice parcel z katastru ČÚZK, klientské 3D modely, automatický stavební deník a hlídání rozpočtů subdodavatelů.",
+        systems: "Katastr ČÚZK · Realman · Poski Real · Stavario · Eurocalc · Vlastní ERP",
         href: "/obory/reality-development",
       },
     ],

@@ -3,6 +3,7 @@ node_modules/
 .next/
 .DS_Store
 *.log
+*.tsbuildinfo
 .env
 .env.local
 web-next/node_modules/

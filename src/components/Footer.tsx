@@ -4,16 +4,10 @@ import Link, { useLang } from "@/components/LangLink";
 import { getDictionary } from "@/lib/i18n";
 
 const accent = "#34d399";
-const monoLink: React.CSSProperties = {
-  fontFamily: "'JetBrains Mono', monospace",
-  fontSize: 12,
-  color: "#71717a",
-  textDecoration: "none",
-  cursor: "pointer",
-};
 
 export default function Footer() {
   const lang = useLang();
+  const isEn = lang === "en";
   const t = getDictionary(lang);
 
   return (
@@ -21,83 +15,298 @@ export default function Footer() {
       style={{
         maxWidth: 1280,
         margin: "0 auto",
-        padding: "32px clamp(20px,4vw,48px)",
-        borderTop: "1px solid rgba(255,255,255,.08)",
-        display: "flex",
-        justifyContent: "space-between",
-        alignItems: "center",
-        flexWrap: "wrap",
-        gap: 16,
-        textAlign: "center",
+        padding: "clamp(48px, 6vw, 72px) clamp(20px, 4vw, 48px) 36px",
+        borderTop: "1px solid rgba(255, 255, 255, 0.08)",
       }}
     >
-      <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
-        <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 12, color: "#71717a" }}>AerisQ © 2026</span>
-        <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 11, color: "#52525b" }}>{t.footerEuBadge}</span>
-        <a href="mailto:petr@aerisq.cz" style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 11, color: "#52525b", textDecoration: "none" }}>
-          petr@aerisq.cz
-        </a>
-      </div>
+      {/* Top Footer Tier: Brand, System Status & Fast Nav */}
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "flex-start",
+          flexWrap: "wrap",
+          gap: 36,
+          marginBottom: 44,
+        }}
+      >
+        {/* Brand & Mission Column */}
+        <div style={{ maxWidth: 380 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 14 }}>
+            <img
+              src="/logo.png"
+              alt="AerisQ logo"
+              width={26}
+              height={26}
+              style={{
+                width: 26,
+                height: 26,
+                borderRadius: 7,
+                display: "block",
+                flexShrink: 0,
+                boxShadow: "0 0 14px rgba(52, 211, 153, 0.16)",
+              }}
+            />
+            <span
+              style={{
+                fontFamily: "'Geist', -apple-system, sans-serif",
+                fontWeight: 750,
+                fontSize: 18,
+                letterSpacing: "-.03em",
+                color: "#fafafa",
+              }}
+            >
+              Aeris<span style={{ color: accent }}>Q</span>
+            </span>
+          </div>
 
-      <div style={{ display: "flex", alignItems: "center", gap: 22, flexWrap: "wrap" }}>
-        <Link
-          href="/#audit"
+          <p
+            style={{
+              fontFamily: "'Geist', sans-serif",
+              fontSize: 13.5,
+              lineHeight: 1.6,
+              color: "#a1a1aa",
+              margin: "0 0 16px",
+            }}
+          >
+            {isEn
+              ? "Autonomous enterprise execution infrastructure. Direct cognitive integration into Helios, SAP, and custom ERPs for manufacturing, hospitality, and logistics."
+              : "Autonomní exekuční infrastruktura pro podnikové operace. Přímé propojení kognitivních modelů s Helios, SAP a Pohodou bez lidské manuální rutiny."}
+          </p>
+
+          {/* Cosmoframe Live Status Pill */}
+          <div
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 8,
+              padding: "5px 12px",
+              borderRadius: 9999,
+              background: "rgba(52, 211, 153, 0.08)",
+              border: "1px solid rgba(52, 211, 153, 0.25)",
+              fontFamily: "'Geist Mono', monospace",
+              fontSize: 10.5,
+              color: accent,
+            }}
+          >
+            <span
+              style={{
+                width: 5,
+                height: 5,
+                borderRadius: "50%",
+                background: accent,
+                boxShadow: `0 0 6px ${accent}`,
+              }}
+            />
+            <span>AERISQ // PRODUCTION OPERATIONAL · 99.98%</span>
+          </div>
+        </div>
+
+        {/* Navigation Columns */}
+        <div
           style={{
-            fontFamily: "'JetBrains Mono', monospace",
-            fontSize: 12,
-            fontWeight: 700,
-            color: accent,
-            textDecoration: "none",
-            cursor: "pointer",
-            border: `1px solid ${accent}`,
-            padding: "4px 10px",
-            borderRadius: 4,
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(130px, 1fr))",
+            gap: "clamp(24px, 4vw, 48px)",
+            minWidth: "min(540px, 100%)",
           }}
         >
-          {t.navAudit}
-        </Link>
-        <Link href="/" style={monoLink}>
-          {t.footerHome}
-        </Link>
-        <a href="https://www.instagram.com/aerisq.tech/" target="_blank" rel="noopener" style={{ color: "#71717a", textDecoration: "none", display: "flex" }}>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <rect x="2" y="2" width="20" height="20" rx="5" />
-            <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" />
-            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-          </svg>
-        </a>
-        <a href="https://www.linkedin.com/company/aerisqtech/" target="_blank" rel="noopener" style={{ color: "#71717a", textDecoration: "none", display: "flex" }}>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z" />
-            <rect x="2" y="9" width="4" height="12" />
-            <circle cx="4" cy="4" r="2" />
-          </svg>
-        </a>
-        <Link href="/privacy" style={monoLink}>
-          {t.footerPrivacy}
-        </Link>
-        <Link href="/terms" style={monoLink}>
-          {t.footerTerms}
-        </Link>
-        <a
-          href="/clients"
-          style={{
-            fontFamily: "'JetBrains Mono', monospace",
-            fontSize: 11,
-            color: "#71717a",
-            textDecoration: "none",
-            border: "1px solid rgba(255,255,255,.1)",
-            padding: "4px 8px",
-            borderRadius: 4,
-          }}
-        >
-          {t.clientPortal}
-        </a>
+          {/* Solutions Column */}
+          <div>
+            <div
+              style={{
+                fontFamily: "'Geist Mono', monospace",
+                fontSize: 11,
+                color: accent,
+                letterSpacing: ".06em",
+                textTransform: "uppercase",
+                marginBottom: 14,
+                fontWeight: 700,
+              }}
+            >
+              {isEn ? "SOLUTIONS" : "OBORY & ŘEŠENÍ"}
+            </div>
+            <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+              <Link href="/obory/strojirenstvi-vyroba" style={{ color: "#d4d4d8", fontSize: 13, textDecoration: "none", fontFamily: "'Geist', sans-serif" }}>
+                {isEn ? "Manufacturing & CNC" : "Strojírenství & CNC"}
+              </Link>
+              <Link href="/obory/hotelnictvi-restaurace" style={{ color: "#d4d4d8", fontSize: 13, textDecoration: "none", fontFamily: "'Geist', sans-serif" }}>
+                {isEn ? "Hospitality & Resorts" : "Hotelnictví & Rezorty"}
+              </Link>
+              <Link href="/obory/ecommerce-logistika" style={{ color: "#d4d4d8", fontSize: 13, textDecoration: "none", fontFamily: "'Geist', sans-serif" }}>
+                {isEn ? "E-Commerce & Logistics" : "E-commerce & Logistika"}
+              </Link>
+              <Link href="/obory/reality-development" style={{ color: "#d4d4d8", fontSize: 13, textDecoration: "none", fontFamily: "'Geist', sans-serif" }}>
+                {isEn ? "Real Estate, Development & Construction" : "Reality, development & stavby"}
+              </Link>
+              <Link href="/case-studies" style={{ color: "#d4d4d8", fontSize: 13, textDecoration: "none", fontFamily: "'Geist', sans-serif" }}>
+                {isEn ? "All Case Studies" : "Případové studie"}
+              </Link>
+            </div>
+          </div>
+
+          {/* Architecture Column */}
+          <div>
+            <div
+              style={{
+                fontFamily: "'Geist Mono', monospace",
+                fontSize: 11,
+                color: accent,
+                letterSpacing: ".06em",
+                textTransform: "uppercase",
+                marginBottom: 14,
+                fontWeight: 700,
+              }}
+            >
+              {isEn ? "ARCHITECTURE" : "INFRASTRUKTURA"}
+            </div>
+            <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+              <Link href="/#stack" style={{ color: "#d4d4d8", fontSize: 13, textDecoration: "none", fontFamily: "'Geist', sans-serif" }}>
+                {isEn ? "ERP Connectors" : "ERP Konektory"}
+              </Link>
+              <Link href="/#security" style={{ color: "#d4d4d8", fontSize: 13, textDecoration: "none", fontFamily: "'Geist', sans-serif" }}>
+                {isEn ? "Security & On-Prem" : "Bezpečnost & On-Prem"}
+              </Link>
+              <Link href="/#roadmap" style={{ color: "#d4d4d8", fontSize: 13, textDecoration: "none", fontFamily: "'Geist', sans-serif" }}>
+                {isEn ? "14-Day Pilot Roadmap" : "14denní pilot"}
+              </Link>
+              <Link href="/#roi" style={{ color: "#d4d4d8", fontSize: 13, textDecoration: "none", fontFamily: "'Geist', sans-serif" }}>
+                {isEn ? "EBITDA Calculator" : "Kalkulačka návratnosti"}
+              </Link>
+              <Link href="/careers" style={{ color: "#d4d4d8", fontSize: 13, textDecoration: "none", fontFamily: "'Geist', sans-serif" }}>
+                {t.navCareers}
+              </Link>
+            </div>
+          </div>
+
+          {/* Trust & Access Column */}
+          <div>
+            <div
+              style={{
+                fontFamily: "'Geist Mono', monospace",
+                fontSize: 11,
+                color: accent,
+                letterSpacing: ".06em",
+                textTransform: "uppercase",
+                marginBottom: 14,
+                fontWeight: 700,
+              }}
+            >
+              {isEn ? "CLIENT ACCESS" : "PŘÍSTUP KLIENTŮ"}
+            </div>
+            <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+              <Link
+                href="/#audit"
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 6,
+                  padding: "6px 14px",
+                  borderRadius: 9999,
+                  background: accent,
+                  color: "#04140d",
+                  fontFamily: "'Geist', sans-serif",
+                  fontSize: 12,
+                  fontWeight: 700,
+                  textDecoration: "none",
+                  width: "fit-content",
+                  boxShadow: "0 2px 10px rgba(52, 211, 153, 0.25)",
+                }}
+              >
+                {t.navAudit} →
+              </Link>
+              <a
+                href="/clients"
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 6,
+                  padding: "6px 14px",
+                  borderRadius: 9999,
+                  background: "rgba(255,255,255,0.05)",
+                  border: "1px solid rgba(255,255,255,0.12)",
+                  color: "#d4d4d8",
+                  fontFamily: "'Geist Mono', monospace",
+                  fontSize: 11,
+                  textDecoration: "none",
+                  width: "fit-content",
+                }}
+              >
+                {t.clientPortal}
+              </a>
+              <a
+                href="mailto:petr@aerisq.cz"
+                style={{
+                  fontFamily: "'Geist Mono', monospace",
+                  fontSize: 11.5,
+                  color: "#a1a1aa",
+                  textDecoration: "none",
+                  marginTop: 6,
+                }}
+              >
+                petr@aerisq.cz
+              </a>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 12, color: "#52525b", letterSpacing: ".03em" }}>
-        {t.footerTagline}
-      </span>
+      {/* Bottom Bar: Copyright, Socials, Legal Links */}
+      <div
+        style={{
+          borderTop: "1px solid rgba(255, 255, 255, 0.06)",
+          paddingTop: 24,
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          flexWrap: "wrap",
+          gap: 16,
+        }}
+      >
+        <div style={{ display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap" }}>
+          <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11.5, color: "#71717a" }}>
+            AerisQ © 2026
+          </span>
+          <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#52525b" }}>
+            {t.footerEuBadge}
+          </span>
+        </div>
+
+        <div style={{ display: "flex", alignItems: "center", gap: 20, flexWrap: "wrap" }}>
+          <a
+            href="https://www.linkedin.com/company/aerisqtech/"
+            target="_blank"
+            rel="noopener"
+            aria-label="AerisQ on LinkedIn"
+            style={{ color: "#71717a", textDecoration: "none", display: "flex", transition: "color .15s" }}
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z" />
+              <rect x="2" y="9" width="4" height="12" />
+              <circle cx="4" cy="4" r="2" />
+            </svg>
+          </a>
+          <a
+            href="https://www.instagram.com/aerisq.tech/"
+            target="_blank"
+            rel="noopener"
+            aria-label="AerisQ on Instagram"
+            style={{ color: "#71717a", textDecoration: "none", display: "flex", transition: "color .15s" }}
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" />
+              <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" />
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+            </svg>
+          </a>
+          <Link href="/privacy" style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11.5, color: "#71717a", textDecoration: "none" }}>
+            {t.footerPrivacy}
+          </Link>
+          <Link href="/terms" style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11.5, color: "#71717a", textDecoration: "none" }}>
+            {t.footerTerms}
+          </Link>
+        </div>
+      </div>
     </footer>
   );
 }

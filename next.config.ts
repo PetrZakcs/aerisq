@@ -9,6 +9,12 @@ const nextConfig: NextConfig = {
     return [
       { source: "/obory/reality", destination: "/obory/reality-development", permanent: true },
       { source: "/obory/stavebnictvi", destination: "/obory/reality-development", permanent: true },
+      { source: "/obory/realizace-stavby", destination: "/obory/reality-development", permanent: true },
+      { source: "/industries/construction", destination: "/industries/real-estate-development", permanent: true },
+      { source: "/zasady-soukromi", destination: "/privacy", permanent: true },
+      { source: "/obchodni-podminky", destination: "/terms", permanent: true },
+      { source: "/privacy-policy", destination: "/privacy?lang=en", permanent: true },
+      { source: "/terms-of-service", destination: "/terms?lang=en", permanent: true },
       { source: "/obory/hotelnictvi-gastro", destination: "/obory/hotelnictvi-restaurace", permanent: true },
       { source: "/obory/vyroba", destination: "/obory/strojirenstvi-vyroba", permanent: true },
       { source: "/industries/manufacturing", destination: "/industries/machining-manufacturing", permanent: true },

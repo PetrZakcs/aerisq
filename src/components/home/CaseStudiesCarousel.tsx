@@ -121,19 +121,19 @@ export default function CaseStudiesCarousel({ t }: { t: ReturnType<typeof getDic
   return (
     <section
       data-parity="case-studies"
-      style={{ maxWidth: 1280, margin: "0 auto", padding: "clamp(40px,6vw,72px) clamp(20px,4vw,48px)", borderTop: "1px solid rgba(255,255,255,.08)" }}
+      style={{ maxWidth: 1280, margin: "0 auto", padding: "clamp(28px,4vw,44px) clamp(20px,4vw,48px)", borderTop: "1px solid rgba(255,255,255,.08)" }}
     >
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: 16, marginBottom: 32 }}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: 14, marginBottom: 20 }}>
         <div>
-          <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 12, color: accent, letterSpacing: ".08em", marginBottom: 14, textTransform: "uppercase" }}>
+          <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11.5, color: accent, letterSpacing: ".08em", marginBottom: 10, textTransform: "uppercase" }}>
             {t.thinkEyebrow}
           </div>
-          <h2 style={{ fontFamily: "'Unbounded', sans-serif", fontSize: "clamp(24px,3vw,34px)", fontWeight: 800, letterSpacing: "-.02em", margin: "0 0 12px", maxWidth: 700, lineHeight: 1.25 }}>
+          <h2 style={{ fontFamily: "'Geist', -apple-system, sans-serif", fontSize: "clamp(22px,2.6vw,30px)", fontWeight: 800, letterSpacing: "-.03em", margin: "0 0 8px", maxWidth: 700, lineHeight: 1.25 }}>
             {t.thinkTitle}
           </h2>
-          <p style={{ color: "#71717a", fontFamily: "'Geist Mono', monospace", fontSize: 13, lineHeight: 1.6, margin: 0, maxWidth: 640 }}>{t.thinkSub}</p>
+          <p style={{ color: "#71717a", fontFamily: "'Geist Mono', monospace", fontSize: 12.5, lineHeight: 1.5, margin: 0, maxWidth: 640 }}>{t.thinkSub}</p>
         </div>
-        <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
           <Link
             href="/case-studies"
             style={{
@@ -141,12 +141,12 @@ export default function CaseStudiesCarousel({ t }: { t: ReturnType<typeof getDic
               alignItems: "center",
               gap: 6,
               fontFamily: "'Geist Mono', monospace",
-              fontSize: 11.5,
+              fontSize: 11,
               color: accent,
               textDecoration: "none",
               cursor: "pointer",
               letterSpacing: ".04em",
-              marginRight: 8,
+              marginRight: 6,
               fontWeight: 700,
             }}
           >
@@ -155,7 +155,7 @@ export default function CaseStudiesCarousel({ t }: { t: ReturnType<typeof getDic
           <Badge variant="live">
             {String(active + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
           </Badge>
-          <div style={{ display: "flex", gap: 8 }}>
+          <div style={{ display: "flex", gap: 6 }}>
             <button id="casePrevBtn" className="case-nav-btn" aria-label="Předchozí případová studie">
               ←
             </button>
@@ -169,23 +169,23 @@ export default function CaseStudiesCarousel({ t }: { t: ReturnType<typeof getDic
       <div
         ref={trackRef}
         className="case-studies-track"
-        style={{ display: "flex", gap: 24, overflowX: "auto", padding: "8px 4px 20px", scrollSnapType: "x mandatory", scrollBehavior: "smooth" }}
+        style={{ display: "flex", gap: 16, overflowX: "auto", padding: "4px 4px 14px", scrollSnapType: "x mandatory", scrollBehavior: "smooth" }}
       >
         {t.homeCaseStudies.map((cs) => (
           <SpotlightCard
             key={cs.title}
             className="case-study-card"
             style={{
-              flex: "0 0 min(540px,85vw)",
+              flex: "0 0 min(480px,85vw)",
               scrollSnapAlign: "start",
               border: "1px solid rgba(255,255,255,.1)",
-              borderRadius: 10,
+              borderRadius: 18,
               background: "radial-gradient(120% 120% at 50% 0%, rgba(255,255,255,.03) 0%, #080809 100%)",
             }}
           >
             <div
               style={{
-                padding: "clamp(20px, 4vw, 32px)",
+                padding: "clamp(18px, 3vw, 24px)",
                 display: "flex",
                 flexDirection: "column",
                 justifyContent: "space-between",
@@ -205,8 +205,8 @@ export default function CaseStudiesCarousel({ t }: { t: ReturnType<typeof getDic
                     letterSpacing: ".05em",
                     color: "var(--text-secondary)",
                     border: "1px solid var(--border-strong)",
-                    borderRadius: 3,
-                    padding: "2px 6px",
+                    borderRadius: 9999,
+                    padding: "3px 8px",
                     textTransform: "uppercase",
                     whiteSpace: "nowrap",
                   }}
@@ -215,7 +215,7 @@ export default function CaseStudiesCarousel({ t }: { t: ReturnType<typeof getDic
                 </span>
                 <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "var(--text-muted)", letterSpacing: ".04em" }}>{cs.tag}</span>
               </div>
-              <h3 style={{ fontFamily: "'Unbounded', sans-serif", fontSize: 18, fontWeight: 700, margin: "0 0 6px", letterSpacing: "-.01em", lineHeight: 1.3 }}>{cs.title}</h3>
+              <h3 style={{ fontFamily: "'Geist', -apple-system, sans-serif", fontSize: 18, fontWeight: 700, margin: "0 0 6px", letterSpacing: "-.02em", lineHeight: 1.3 }}>{cs.title}</h3>
               <div style={{ fontSize: 13, color: accent, fontFamily: "'Geist Mono', monospace", marginBottom: 18, lineHeight: 1.4 }}>{cs.subhead}</div>
               <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
                 <div style={{ borderLeft: "2px solid #52525b", paddingLeft: 14 }}>
@@ -238,7 +238,7 @@ export default function CaseStudiesCarousel({ t }: { t: ReturnType<typeof getDic
                   <span
                     key={tag}
                     className="interactive-card"
-                    style={{ border: "1px solid rgba(255,255,255,.08)", borderRadius: 4, padding: "4px 8px", fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: "#d4d4d8", background: "#050505" }}
+                    style={{ border: "1px solid rgba(255,255,255,.08)", borderRadius: 9999, padding: "4px 10px", fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: "#d4d4d8", background: "#050505" }}
                   >
                     {tag}
                   </span>
@@ -254,13 +254,15 @@ export default function CaseStudiesCarousel({ t }: { t: ReturnType<typeof getDic
                     alignItems: "center",
                     gap: 8,
                     padding: "10px 16px",
-                    borderRadius: 6,
+                    borderRadius: 9999,
                     background: accent,
                     color: "#04261b",
                     fontWeight: 700,
                     fontSize: 13,
                     textDecoration: "none",
                     fontFamily: "'Geist', sans-serif",
+                    boxShadow: "0 2px 12px rgba(52, 211, 153, 0.25)",
+                    transition: "all .15s ease",
                   }}
                 >
                   {t.readCaseStudyCta || "Přečíst případovou studii →"}
@@ -273,18 +275,21 @@ export default function CaseStudiesCarousel({ t }: { t: ReturnType<typeof getDic
                     display: "inline-flex",
                     alignItems: "center",
                     gap: 8,
-                    padding: "10px 16px",
-                    borderRadius: 6,
-                    background: "rgba(255,255,255,.05)",
-                    border: "1px solid rgba(255,255,255,.12)",
-                    color: "#e4e4e7",
-                    fontWeight: 600,
+                    padding: "10px 18px",
+                    borderRadius: 9999,
+                    background: "rgba(52,211,153,.08)",
+                    border: "1px solid rgba(52,211,153,.35)",
+                    color: accent,
+                    fontWeight: 700,
                     fontSize: 13,
                     textDecoration: "none",
                     fontFamily: "'Geist', sans-serif",
+                    boxShadow: "0 0 20px rgba(52,211,153,.15)",
+                    transition: "all .15s ease",
                   }}
                 >
-                  {t.liveDemoCta || "Živá ukázka (Demo)"}
+                  <span style={{ width: 6, height: 6, borderRadius: "50%", background: accent, boxShadow: `0 0 6px ${accent}` }} />
+                  <span>{t.liveDemoCta || "Spustit interaktivní demo →"}</span>
                 </Link>
               )}
             </div>

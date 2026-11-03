@@ -45,11 +45,14 @@ export function SpotlightCard({
       className={`spotlight-card ${className}`}
       style={{
         position: "relative",
-        borderRadius: 10,
+        borderRadius: 18,
         border: "1px solid rgba(255, 255, 255, 0.08)",
-        background: "#0a0a0b",
+        background: "rgba(14, 14, 18, 0.75)",
+        backdropFilter: "blur(20px)",
+        WebkitBackdropFilter: "blur(20px)",
+        boxShadow: "0 20px 50px -15px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.08)",
         overflow: "hidden",
-        transition: "border-color 0.25s ease, box-shadow 0.25s ease",
+        transition: "border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease",
         ...style,
       }}
       {...props}

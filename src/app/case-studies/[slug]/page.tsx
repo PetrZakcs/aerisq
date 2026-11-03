@@ -1,18 +1,18 @@
 import { notFound } from "next/navigation";
 import { getDictionary, resolveLang } from "@/lib/i18n";
-import { sectorPages } from "@/lib/pageContent";
-import PgDetailTemplate from "@/components/pages/PgDetailTemplate";
+import { caseStudyDetails } from "@/lib/caseStudiesContent";
+import CaseStudyDetailTemplate from "@/components/pages/CaseStudyDetailTemplate";
 
-const SLUG_TO_SECTOR: Record<string, string> = {
-  strojirenstvi: "manufacturing",
-  "strojirenstvi-vyroba": "manufacturing",
-  machining: "manufacturing",
-  resort: "hospitality",
-  "hotelnictvi-restaurace": "hospitality",
-  hospitality: "hospitality",
-  developer: "realestate",
-  "reality-development": "realestate",
-  realestate: "realestate",
+const SLUG_ALIASES: Record<string, string> = {
+  strojirenstvi: "strojirenstvi",
+  "strojirenstvi-vyroba": "strojirenstvi",
+  machining: "strojirenstvi",
+  resort: "resort",
+  "hotelnictvi-restaurace": "resort",
+  hospitality: "resort",
+  developer: "developer",
+  "reality-development": "developer",
+  realestate: "developer",
   ecommerce: "ecommerce",
   "ecommerce-logistika": "ecommerce",
 };
@@ -28,29 +28,32 @@ export default async function CaseStudyDetailPage({
   const lang = resolveLang((await searchParams).lang);
   const t = getDictionary(lang);
 
-  const sectorKey = SLUG_TO_SECTOR[slug];
-  const data = sectorKey ? sectorPages[sectorKey] : undefined;
-  if (!data) notFound();
+  const key = SLUG_ALIASES[slug];
+  const item = key ? caseStudyDetails[key] : undefined;
+  if (!item) notFound();
 
-  const content = data[lang];
-  const relatedLinks = [
-    { key: "mfg", label: "Strojírenství & CNC Výroba", href: "/case-studies/strojirenstvi", active: slug.includes("strojiren") },
-    { key: "hosp", label: "Hotelnictví & Rezorty", href: "/case-studies/resort", active: slug.includes("resort") },
-    { key: "ecom", label: "E-Commerce & Logistika", href: "/case-studies/ecommerce", active: slug.includes("ecommerce") },
-    { key: "real", label: "Reality & Development", href: "/case-studies/developer", active: slug.includes("developer") },
-  ]
-    .filter((item) => !item.active)
-    .map(({ key, label, href }) => ({ key, label, href }));
+  const detail = item[lang];
+
+  const related = Object.keys(caseStudyDetails)
+    .filter((k) => k !== key)
+    .map((k) => {
+      const d = caseStudyDetails[k][lang];
+      return {
+        slug: d.slug,
+        title: d.title,
+        sectorLabel: d.sectorLabel,
+        kpi: d.kpi,
+        kpiLabel: d.kpiLabel,
+        href: `/case-studies/${d.slug}${lang === "en" ? "?lang=en" : ""}`,
+      };
+    });
 
   return (
-    <PgDetailTemplate
+    <CaseStudyDetailTemplate
       t={t}
       lang={lang}
-      content={content}
-      relatedLabel={t.navCaseStudies}
-      relatedEyebrow={"04 · PŘÍPADOVÉ STUDIE"}
-      relatedLinks={relatedLinks}
-      auditHref="/#audit"
+      detail={detail}
+      relatedCaseStudies={related}
     />
   );
 }

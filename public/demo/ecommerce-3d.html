@@ -274,7 +274,89 @@ body.hide-panels:not(.has-sel) #insp{display:none}
 @media (prefers-reduced-motion:reduce){
   .live,.step.cur .sd::after{animation:none}
 }
+
+/* ---------- E-shop Storefront (OmniStore B2C) ---------- */
+.btn-eshop{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px;border-radius:var(--r-s);background:linear-gradient(135deg,rgba(52,211,153,.2) 0%,rgba(16,185,129,.08) 100%);border:1px solid rgba(52,211,153,.45);color:var(--ink);cursor:pointer;font-weight:600;font-size:12.5px;white-space:nowrap;transition:all .15s}
+.btn-eshop:hover{background:rgba(52,211,153,.26);border-color:var(--accent);box-shadow:0 0 16px rgba(52,211,153,.28)}
+.btn-eshop.active{background:var(--accent);color:#04140d;border-color:var(--accent);box-shadow:0 0 20px rgba(52,211,153,.5)}
+.btn-eshop .eshop-pill{font-family:var(--f-num);font-size:10px;padding:1px 6px;border-radius:999px;background:rgba(52,211,153,.25);color:var(--accent);border:1px solid rgba(52,211,153,.4);letter-spacing:.04em}
+.btn-eshop.active .eshop-pill{background:#04140d;color:#34d399;border-color:#04140d}
+
+.eshop-drawer{position:fixed;top:90px;left:14px;width:min(440px,calc(100vw - 28px));max-height:calc(100vh - 105px);z-index:30;display:flex;flex-direction:column;overflow:hidden;background:rgba(12,14,18,.95);border:1px solid rgba(52,211,153,.38);border-radius:var(--r);box-shadow:0 24px 60px -10px rgba(0,0,0,.85),0 0 40px rgba(52,211,153,.15);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);animation:eshopIn .22s cubic-bezier(0.16,1,0.3,1)}
+.eshop-drawer[hidden]{display:none!important}
+@keyframes eshopIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+
+.eshop-header{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.02)}
+.eshop-header-mark{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#34d399,#059669);display:grid;place-items:center;color:#04140d;flex:none}
+.eshop-header-mark svg{width:16px;height:16px}
+.eshop-header-info{min-width:0;flex:1}
+.eshop-header-title{font-weight:700;font-size:13.5px;letter-spacing:-.01em;display:flex;align-items:center;gap:6px}
+.eshop-header-sub{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.eshop-header-close{width:26px;height:26px;border-radius:7px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;display:grid;place-items:center;font-size:16px;line-height:1}
+.eshop-header-close:hover{color:var(--ink);border-color:var(--line-2)}
+
+.eshop-nav{display:flex;align-items:center;gap:4px;padding:8px 10px;border-bottom:1px solid var(--line);background:rgba(0,0,0,.15)}
+.eshop-nav button{border:0;background:transparent;padding:5px 10px;border-radius:6px;font-size:11.5px;font-weight:600;color:var(--muted);cursor:pointer;transition:all .15s}
+.eshop-nav button:hover{color:var(--ink);background:rgba(255,255,255,.04)}
+.eshop-nav button.on{background:var(--accent-soft);color:var(--accent);box-shadow:0 0 0 1px var(--accent-line) inset}
+.eshop-nav .cart-cnt{font-family:var(--f-num);font-size:10px;padding:1px 5px;border-radius:4px;background:var(--accent);color:#04140d;margin-left:4px;font-weight:700}
+
+.eshop-body{overflow-y:auto;overflow-x:hidden;flex:1;min-height:0;padding:12px;display:flex;flex-direction:column;gap:10px;scrollbar-width:thin}
+.eshop-card{display:flex;gap:12px;padding:10px;border-radius:10px;background:rgba(255,255,255,.025);border:1px solid var(--line);transition:border-color .15s}
+.eshop-card:hover{border-color:var(--line-2)}
+.eshop-card-thumb{width:60px;height:60px;border-radius:8px;background:#151820;border:1px solid var(--line);display:grid;place-items:center;flex:none;color:var(--accent)}
+.eshop-card-thumb svg{width:24px;height:24px}
+.eshop-card-meta{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.eshop-card-title{font-weight:600;font-size:13px;line-height:1.2}
+.eshop-card-sku{font-family:var(--f-num);font-size:10px;color:var(--muted)}
+.eshop-card-desc{font-size:11px;color:var(--muted);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.eshop-card-row{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:4px}
+.eshop-card-price{font-family:var(--f-num);font-size:13px;font-weight:700;color:var(--ink)}
+.eshop-card-stock{font-size:10.5px;color:var(--accent);font-family:var(--f-num)}
+.eshop-card-actions{display:flex;gap:6px}
+.eshop-btn-sm{padding:4px 9px;border-radius:6px;font-size:11px;font-weight:600;cursor:pointer;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink-2)}
+.eshop-btn-sm:hover{background:rgba(255,255,255,.08);color:var(--ink)}
+.eshop-btn-sm.pri{background:var(--accent);color:#04140d;border-color:var(--accent)}
+.eshop-btn-sm.pri:hover{filter:brightness(1.08)}
+
+.eshop-cart-list{display:flex;flex-direction:column;gap:6px}
+.eshop-cart-item{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;background:rgba(255,255,255,.02);border:1px solid var(--line);border-radius:8px;font-size:12px}
+.eshop-cart-item .name{font-weight:600;color:var(--ink)}
+.eshop-cart-item .price{font-family:var(--f-num);font-weight:700}
+.eshop-cart-item .del{background:none;border:0;color:var(--muted);cursor:pointer;font-size:14px;padding:0 4px}
+.eshop-cart-item .del:hover{color:var(--bad)}
+
+.eshop-field{display:flex;flex-direction:column;gap:4px}
+.eshop-field label{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+.eshop-field select,.eshop-field input{height:32px;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:7px;padding:0 10px;color:var(--ink);font-size:12px;font-family:var(--f-ui)}
+.eshop-field select{cursor:pointer}
+.eshop-field select option{background:#161920;color:var(--ink)}
+
+.eshop-order-btn{padding:10px 14px;border-radius:8px;background:var(--accent);color:#04140d;font-weight:700;font-size:13px;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 4px 18px rgba(52,211,153,.35);transition:transform .12s,filter .12s}
+.eshop-order-btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+
+.eshop-webhook-log{padding:8px 10px;border-radius:7px;background:#06080b;border:1px solid rgba(52,211,153,.3);font-family:var(--f-num);font-size:10px;color:var(--accent);display:flex;flex-direction:column;gap:2px}
+.eshop-webhook-log .kicker{color:var(--muted);font-size:9px}
+
+.eshop-trk-head{background:rgba(52,211,153,.07);border:1px solid rgba(52,211,153,.3);border-radius:9px;padding:10px 12px}
+.eshop-trk-head b{font-family:var(--f-num);font-size:14px;color:var(--ink)}
+.eshop-trk-head span{font-size:11.5px;color:var(--muted);display:block;margin-top:2px}
+
+.eshop-steps{display:flex;flex-direction:column;gap:10px;position:relative;padding-left:16px;margin:6px 0 6px 6px;border-left:2px solid rgba(255,255,255,.1)}
+.eshop-step{position:relative;display:flex;flex-direction:column;gap:2px;font-size:12px}
+.eshop-step::before{content:"";position:absolute;left:-22px;top:2px;width:10px;height:10px;border-radius:50%;background:#1b1d24;border:2px solid var(--line)}
+.eshop-step.done::before{background:var(--accent);border-color:var(--accent)}
+.eshop-step.cur::before{background:var(--accent);border-color:var(--accent);box-shadow:0 0 8px var(--accent)}
+.eshop-step .t{font-weight:600;color:var(--muted)}
+.eshop-step.cur .t,.eshop-step.done .t{color:var(--ink)}
+.eshop-step .d{font-size:11px;color:var(--muted)}
+.eshop-actions-row{display:flex;gap:8px;margin-top:8px}
+
+@media (max-width:760px){
+  .eshop-drawer{top:115px;left:8px;right:8px;width:auto;max-height:65vh}
+}
 </style>
+<script src="/demo/demo-i18n.js"></script>
 </head>
 <body data-mtab="track" class="m-collapsed">
 <canvas id="c" tabindex="0" aria-label="3D simulace fulfillment skladu. Táhněte pro posun, pravým tlačítkem otáčejte, kolečkem přibližujte."></canvas>
@@ -313,6 +395,11 @@ body.hide-panels:not(.has-sel) #insp{display:none}
           <option value="shopify">Shopify Plus</option>
         </select>
       </label>
+      <button class="btn-eshop" id="btnToggleEshop" aria-pressed="false" title="Otevřít e-shopovou výlohu a simulátor nákupu">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span>E-shop výloha</span>
+        <span class="eshop-pill">Koupit</span>
+      </button>
       <div class="seg" id="areas" role="group" aria-label="Oblast skladu">
         <button data-area="overview" class="on">Přehled</button>
         <button data-area="highbay">High-bay &amp; AMR</button>
@@ -368,6 +455,26 @@ body.hide-panels:not(.has-sel) #insp{display:none}
       <div class="tbl-wrap"><table id="tbl"></table></div>
     </div>
   </section>
+
+  <!-- E-shop Storefront Drawer (OmniStore B2C) -->
+  <aside id="eshopDrawer" class="eshop-drawer glass" aria-label="Zákaznický e-shop a simulátor nákupu" hidden>
+    <div class="eshop-header">
+      <div class="eshop-header-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      </div>
+      <div class="eshop-header-info">
+        <div class="eshop-header-title">OmniStore · Zákaznická výloha</div>
+        <div class="eshop-header-sub" id="eshopStorePlatform">Shoptet Enterprise ↔ OmniFlow WMS</div>
+      </div>
+      <button class="eshop-header-close" id="btnCloseEshop" title="Zavřít výlohu">×</button>
+    </div>
+    <div class="eshop-nav" role="tablist">
+      <button id="eshopTabCatalog" class="on">Katalog produktů</button>
+      <button id="eshopTabCart">Košík &amp; Pokladna <span id="eshopCartBadge" class="cart-cnt" hidden>0</span></button>
+      <button id="eshopTabStatus">Sledování expedice</button>
+    </div>
+    <div id="eshopBody" class="eshop-body"></div>
+  </aside>
 </div>
 
 <div id="pill" class="pill" hidden></div>
@@ -438,14 +545,14 @@ const SCEN = {
 };
 
 const SKUS = [
-  { sku: 'BND-TRL-OLV-M', name: 'Bunda Trail · olivová · M', g: 860, p: 3290 },
-  { sku: 'LGN-RUN-BLK-S', name: 'Legíny Run · černé · S', g: 210, p: 990 },
-  { sku: 'SHO-TRL-GRY-42', name: 'Boty Trail · šedé · 42', g: 940, p: 2790 },
-  { sku: 'TEE-BSC-WHT-L', name: 'Triko Basic · bílé · L', g: 180, p: 490 },
-  { sku: 'CAP-MRN-NVY-U', name: 'Čepice Merino · navy', g: 90, p: 590 },
-  { sku: 'BAG-DAY-20L-BK', name: 'Batoh Day 20 l', g: 640, p: 1890 },
-  { sku: 'SCK-MRN-3PK-43', name: 'Ponožky Merino 3 pack', g: 150, p: 450 },
-  { sku: 'FLC-MID-SND-M', name: 'Mikina Fleece · písková · M', g: 520, p: 1690 },
+  { sku: 'BND-TRL-OLV-M', name: 'Bunda Trail · olivová · M', g: 860, p: 3290, desc: 'Membrána 20 000 mm, podlepené švy, YKK zipy', rack: 'Regál A-02', icon: 'jacket' },
+  { sku: 'LGN-RUN-BLK-S', name: 'Legíny Run · černé · S', g: 210, p: 990, desc: 'Rychleschnoucí elastický úplet, reflexní prvky', rack: 'Regál B-01', icon: 'pants' },
+  { sku: 'SHO-TRL-GRY-42', name: 'Boty Trail · šedé · 42', g: 940, p: 2790, desc: 'Vibram Megagrip podešev, drop 4 mm, tlumení EVA', rack: 'Regál C-04', icon: 'shoe' },
+  { sku: 'TEE-BSC-WHT-L', name: 'Triko Basic · bílé · L', g: 180, p: 490, desc: '100% bio bavlna 180 g/m², předepraný materiál', rack: 'Regál A-05', icon: 'shirt' },
+  { sku: 'CAP-MRN-NVY-U', name: 'Čepice Merino · navy', g: 90, p: 590, desc: '100% merino vlna superfine, antibakteriální úplet', rack: 'Regál B-03', icon: 'cap' },
+  { sku: 'BAG-DAY-20L-BK', name: 'Batoh Day 20 l', g: 640, p: 1890, desc: 'Cordura 500D, polstrovaná záda, hrudní popruh', rack: 'Regál C-01', icon: 'bag' },
+  { sku: 'SCK-MRN-3PK-43', name: 'Ponožky Merino 3 pack', g: 150, p: 450, desc: 'Zesílená pata a špička, bezešvý lem, balení 3 páry', rack: 'Regál A-03', icon: 'socks' },
+  { sku: 'FLC-MID-SND-M', name: 'Mikina Fleece · písková · M', g: 520, p: 1690, desc: 'Polartec Microfleece, vysoký límec, nízká hmotnost', rack: 'Regál B-04', icon: 'jacket' },
 ];
 
 const CARRIERS = [
@@ -1810,6 +1917,9 @@ function dispatchJobs() {
     const o = pickQueue.shift();
     st.assigned++; o.station = st;
     avail[0].assign(o, st, pc);
+    if (o.isEshopOrder && o === S.trackOrder) {
+      select(avail[0]);
+    }
   }
 }
 
@@ -1822,7 +1932,15 @@ function step(h) {
   }
   for (let i = pendingValidate.length - 1; i >= 0; i--) {
     const o = pendingValidate[i];
-    if (S.simT >= o.validateAt) { setStage(o, 1); pickQueue.push(o); pendingValidate.splice(i, 1); }
+    if (S.simT >= o.validateAt) {
+      setStage(o, 1);
+      if (o.isEshopOrder) {
+        pickQueue.unshift(o);
+      } else {
+        pickQueue.push(o);
+      }
+      pendingValidate.splice(i, 1);
+    }
   }
   dispatchJobs();
   for (const a of amrs) a.update(h);
@@ -2286,6 +2404,298 @@ $('#tbl').addEventListener('pointerdown', e => {
 });
 
 /* =========================================================
+   E-shop Storefront (OmniStore B2C)
+   ========================================================= */
+let eshopTab = 'catalog';
+const eshopCart = [
+  { sku: 'BND-TRL-OLV-M', qty: 1 }
+];
+let lastEshopOrder = null;
+let eshopCustomerName = 'Jan Dvořák';
+let eshopCustomerCity = 'Brno';
+let eshopSelectedCarrier = 'zas';
+
+function eshopIcon(kind) {
+  if (kind === 'jacket') return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4l5 2 3-2 3 2 5-2v16l-5-1-3 1-3-1-5 1V4z"/><path d="M12 4v16"/><path d="M4 10h16"/></svg>';
+  if (kind === 'pants') return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h12l-1.5 18-4.5-2-4.5 2L6 3z"/><path d="M12 9v10"/></svg>';
+  if (kind === 'shoe') return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 17l4-9 6 1 4 3 6 1v4H2z"/><path d="M6 8l3 4"/></svg>';
+  if (kind === 'shirt') return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 4L3 8l3 3 1-1v10h10V10l1 1 3-3-4-4-3 2-4-2z"/></svg>';
+  if (kind === 'cap') return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 16a8 8 0 0 1 16 0H4z"/><path d="M2 16h20v2H2z"/></svg>';
+  if (kind === 'bag') return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="6" width="14" height="15" rx="3"/><path d="M9 6V4a3 3 0 0 1 6 0v2"/><path d="M9 11h6"/></svg>';
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/></svg>';
+}
+
+function spawnCustomOrder(itemsList, carrierKey, customerName) {
+  const n = S.orderNum++;
+  const items = itemsList && itemsList.length ? itemsList : [SKUS[0]];
+  const carrier = CARRIERS.find(c => c.key === carrierKey) || pickCarrier();
+  const o = {
+    num: n,
+    id: S.store.id(n),
+    store: S.store,
+    items,
+    customerName: customerName || 'Zákazník e-shopu',
+    weight: items.reduce((a, i) => a + i.g, 0) + randi(110, 180),
+    value: items.reduce((a, i) => a + i.p, 0),
+    carrier,
+    tracking: null,
+    stage: 0,
+    ts: [S.clock],
+    created: S.simT,
+    validateAt: S.simT + 0.12,
+    station: null,
+    amr: null,
+    parcel: null,
+    latency: null,
+    isEshopOrder: true,
+  };
+  orders.unshift(o);
+  pendingValidate.unshift(o);
+  lastEshopOrder = o;
+  S.trackOrder = o;
+  S.trackManual = true;
+  S.follow = true;
+  followTarget = true;
+  
+  toast(`<b>E-shop ${esc(S.store.label)}:</b> Nová objednávka <b>${esc(o.id)}</b> (${esc(o.customerName)}) přijata přes webhook! Zboží: ${items.map(it => esc(it.name)).join(', ')}. Robot AMR vyráží k regálu.`, 'ok');
+
+  return o;
+}
+
+function renderEshop() {
+  const d = $('#eshopDrawer');
+  if (!d || d.hidden) return;
+
+  $('#eshopStorePlatform').textContent = `${S.store.label} ↔ OmniFlow WMS (${S.store.erp})`;
+  $('#eshopTabCatalog').classList.toggle('on', eshopTab === 'catalog');
+  $('#eshopTabCart').classList.toggle('on', eshopTab === 'cart');
+  $('#eshopTabStatus').classList.toggle('on', eshopTab === 'status');
+
+  const badge = $('#eshopCartBadge');
+  const cartCount = eshopCart.reduce((sum, item) => sum + item.qty, 0);
+  if (badge) {
+    badge.textContent = cartCount;
+    badge.hidden = cartCount === 0;
+  }
+
+  const b = $('#eshopBody');
+  if (!b) return;
+
+  if (eshopTab === 'catalog') {
+    b.innerHTML = SKUS.map(it => `
+      <div class="eshop-card">
+        <div class="eshop-card-thumb">${eshopIcon(it.icon)}</div>
+        <div class="eshop-card-meta">
+          <div class="eshop-card-title">${esc(it.name)}</div>
+          <div class="eshop-card-sku">${esc(it.sku)} · ${esc(it.rack || 'Sklad')}</div>
+          <div class="eshop-card-desc">${esc(it.desc || '')}</div>
+          <div class="eshop-card-row">
+            <span class="eshop-card-price">${money(it.p, S.store)}</span>
+            <span class="eshop-card-stock">Live sklad: ${fmtG(it.g)}</span>
+          </div>
+        </div>
+        <div class="eshop-card-actions" style="flex-direction:column;justify-content:center">
+          <button class="eshop-btn-sm pri" onclick="window.__quickBuyEshop('${it.sku}')">Koupit</button>
+          <button class="eshop-btn-sm" onclick="window.__addToEshopCart('${it.sku}')">+ Košík</button>
+        </div>
+      </div>
+    `).join('');
+  } else if (eshopTab === 'cart') {
+    const cartItems = eshopCart.map(ci => ({
+      item: SKUS.find(s => s.sku === ci.sku) || SKUS[0],
+      qty: ci.qty
+    }));
+    const totalVal = cartItems.reduce((acc, ci) => acc + (ci.item.p * ci.qty), 0);
+    const totalWeight = cartItems.reduce((acc, ci) => acc + (ci.item.g * ci.qty), 0);
+
+    b.innerHTML = `
+      <div class="eshop-checkout">
+        <div class="eshop-field">
+          <label>Položky v nákupním košíku (${cartCount} ks)</label>
+          <div class="eshop-cart-list">
+            ${cartItems.length ? cartItems.map(ci => `
+              <div class="eshop-cart-item">
+                <span class="name">${esc(ci.item.name)} <small style="color:var(--muted)">(${ci.qty}×)</small></span>
+                <span class="price">${money(ci.item.p * ci.qty, S.store)}</span>
+                <button class="del" onclick="window.__removeEshopCart('${ci.item.sku}')" title="Odebrat">×</button>
+              </div>
+            `).join('') : '<div style="font-size:12px;color:var(--muted);padding:10px 0">Košík je prázdný. Vyberte produkt v katalogu.</div>'}
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:baseline;padding:4px 0;font-size:13px">
+          <span style="color:var(--muted)">Celkem (hmotnost ${fmtG(totalWeight)}):</span>
+          <b style="font-family:var(--f-num);font-size:16px;color:var(--accent)">${money(totalVal, S.store)}</b>
+        </div>
+
+        <div class="eshop-field">
+          <label>Dopravce (Balíkobot napojení)</label>
+          <select id="eshopSelCarrier">
+            ${CARRIERS.map(c => `
+              <option value="${c.key}" ${c.key === eshopSelectedCarrier ? 'selected' : ''}>${esc(c.name)} · Rampa ${c.bx === 9 ? 'R1' : c.bx === 15 ? 'R2' : 'R3'}</option>
+            `).join('')}
+          </select>
+        </div>
+
+        <div class="eshop-field">
+          <label>Zákazník (Simulace doručení)</label>
+          <input type="text" id="eshopCustInput" value="${esc(eshopCustomerName)} · ${esc(eshopCustomerCity)}" placeholder="Jméno a město zákazníka" />
+        </div>
+
+        <div class="eshop-webhook-log">
+          <span class="kicker">Webhook synchronizace · Shoptet ↔ OmniFlow API</span>
+          <span>POST /api/webhooks/orders/create → 200 OK</span>
+          <span style="color:var(--muted)">Platforma: ${esc(S.store.label)} · ERP zápis: ${esc(S.store.erp)}</span>
+        </div>
+
+        <button class="eshop-order-btn" onclick="window.__submitEshopOrder()" ${cartItems.length ? '' : 'disabled style="opacity:0.5;cursor:not-allowed"'}>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          Dokončit nákup → Odeslat do 3D skladu
+        </button>
+      </div>
+    `;
+
+    const sc = $('#eshopSelCarrier');
+    if (sc) sc.addEventListener('change', e => { eshopSelectedCarrier = e.target.value; });
+    const ci = $('#eshopCustInput');
+    if (ci) ci.addEventListener('input', e => { eshopCustomerName = e.target.value; });
+  } else if (eshopTab === 'status') {
+    const o = lastEshopOrder || orders.find(x => x.isEshopOrder) || S.trackOrder || orders[0];
+    if (!o) {
+      b.innerHTML = '<div style="font-size:12px;color:var(--muted);padding:14px">Zatím nebyla vytvořena žádná objednávka. Vyberte položky a dokončete nákup.</div>';
+      return;
+    }
+
+    const stg = o.stage;
+    b.innerHTML = `
+      <div class="eshop-tracking">
+        <div class="eshop-trk-head">
+          <b>${esc(o.id)}</b>
+          <span>${esc(o.customerName || 'Zákazník e-shopu')} · ${esc(o.carrier.name)}</span>
+          <span style="color:var(--ink-2);margin-top:4px">${esc(o.items.map(i => i.name).join(', '))} (${money(o.value, S.store)})</span>
+        </div>
+
+        <div class="eshop-steps">
+          <div class="eshop-step ${stg >= 1 ? 'done' : 'cur'}">
+            <span class="t">1. Objednávka přijata (Webhook z e-shopu)</span>
+            <span class="d">Přijato do WMS systému ${esc(S.store.label)}, ověření adresy a zásob</span>
+          </div>
+          <div class="eshop-step ${stg >= 2 ? 'done' : stg === 1 ? 'cur' : ''}">
+            <span class="t">2. AMR robot vychystává z regálu</span>
+            <span class="d">${o.amr ? `${esc(o.amr.name)} míří k regálu a veze polici` : 'Čeká na přiřazení volného AMR robota'}</span>
+          </div>
+          <div class="eshop-step ${stg >= 3 ? 'done' : stg === 2 ? 'cur' : ''}">
+            <span class="t">3. Balicí linka &amp; štítek Balíkobot</span>
+            <span class="d">${o.tracking ? `Štítek ${esc(o.tracking)} vytištěn, zabaleno v krabici` : 'Zabalení, kontrola váhy a tisk štítku'}</span>
+          </div>
+          <div class="eshop-step ${stg >= 4 ? 'done' : stg === 3 ? 'cur' : ''}">
+            <span class="t">4. Třídění na pásu k dopravci (${esc(o.carrier.name)})</span>
+            <span class="d">Optický scanner nasměroval zásilku do skluzu rampy</span>
+          </div>
+          <div class="eshop-step ${stg >= 5 ? 'done' : stg === 4 ? 'cur' : ''}">
+            <span class="t">5. Naloženo do vozu ${esc(o.carrier.name)} &amp; expedováno</span>
+            <span class="d">${stg === 5 ? 'Zásilka je v dodávce na cestě na centrální depo!' : 'Nakládka do přistavené dodávky'}</span>
+          </div>
+        </div>
+
+        <div class="eshop-actions-row">
+          <button class="eshop-btn-sm pri" onclick="window.__focus3dEshopOrder()" style="flex:1">Sledovat ve 3D skladu →</button>
+          <button class="eshop-btn-sm" onclick="window.__setEshopTab('catalog')">+ Další nákup</button>
+        </div>
+      </div>
+    `;
+  }
+}
+
+function updateEshopStatus() {
+  if (eshopTab === 'status' && !$('#eshopDrawer')?.hidden) {
+    renderEshop();
+  }
+}
+
+// Global functions for inline click events
+window.__setEshopTab = tab => {
+  eshopTab = tab;
+  renderEshop();
+};
+
+window.__addToEshopCart = sku => {
+  const ex = eshopCart.find(ci => ci.sku === sku);
+  if (ex) ex.qty++;
+  else eshopCart.push({ sku, qty: 1 });
+  const item = SKUS.find(s => s.sku === sku);
+  toast(`Přidáno do košíku: <b>${esc(item ? item.name : sku)}</b>.`, 'ok');
+  renderEshop();
+};
+
+window.__removeEshopCart = sku => {
+  const idx = eshopCart.findIndex(ci => ci.sku === sku);
+  if (idx !== -1) {
+    eshopCart.splice(idx, 1);
+    renderEshop();
+  }
+};
+
+window.__quickBuyEshop = sku => {
+  const item = SKUS.find(s => s.sku === sku);
+  if (!item) return;
+  eshopCart.length = 0;
+  eshopCart.push({ sku, qty: 1 });
+  eshopTab = 'cart';
+  $('#eshopDrawer').hidden = false;
+  $('#btnToggleEshop')?.classList.add('active');
+  renderEshop();
+};
+
+window.__submitEshopOrder = () => {
+  if (!eshopCart.length) return;
+  const itemsList = [];
+  for (const ci of eshopCart) {
+    const it = SKUS.find(s => s.sku === ci.sku);
+    if (it) {
+      for (let q = 0; q < ci.qty; q++) itemsList.push(it);
+    }
+  }
+  const cust = eshopCustomerName || 'Zákazník e-shopu';
+  const o = spawnCustomOrder(itemsList, eshopSelectedCarrier, cust);
+  eshopCart.length = 0;
+  eshopTab = 'status';
+  renderEshop();
+};
+
+window.__focus3dEshopOrder = () => {
+  const o = lastEshopOrder || S.trackOrder;
+  if (!o) return;
+  S.trackOrder = o;
+  S.trackManual = true;
+  S.follow = true;
+  followTarget = true;
+  const ent = (o.parcel && o.parcel.root.visible && o.parcel.mode !== 'van')
+    ? o.parcel
+    : (o.amr || (o.station && o.stage < 3 ? o.station : null) || vans.find(v => v.loaded.some(p => p.order === o)));
+  if (ent) select(ent);
+  toast(`Kamera zaměřena na <b>${esc(o.id)}</b> (${esc(o.carrier.name)}).`, 'ok');
+};
+
+$('#btnToggleEshop')?.addEventListener('click', () => {
+  const d = $('#eshopDrawer');
+  if (!d) return;
+  d.hidden = !d.hidden;
+  $('#btnToggleEshop')?.classList.toggle('active', !d.hidden);
+  if (!d.hidden) renderEshop();
+});
+
+$('#btnCloseEshop')?.addEventListener('click', () => {
+  const d = $('#eshopDrawer');
+  if (d) d.hidden = true;
+  $('#btnToggleEshop')?.classList.remove('active');
+});
+
+$('#eshopTabCatalog')?.addEventListener('click', () => window.__setEshopTab('catalog'));
+$('#eshopTabCart')?.addEventListener('click', () => window.__setEshopTab('cart'));
+$('#eshopTabStatus')?.addEventListener('click', () => window.__setEshopTab('status'));
+
+/* =========================================================
    Day / night
    ========================================================= */
 const sunDay = new THREE.Color(0xfff1dc), sunNight = new THREE.Color(0x8fa6d9);
@@ -2343,7 +2753,7 @@ function frame(now) {
   applyCamera(rdt);
   renderer.render(scene, camera);
   $('#clock').textContent = fmtClock(S.clock);
-  if ((uiT += rdt) > 0.25) { uiT = 0; renderKPIs(); renderTracker(); renderInspector(); pruneOrders(); measureFreeArea(); }
+  if ((uiT += rdt) > 0.25) { uiT = 0; renderKPIs(); renderTracker(); renderInspector(); pruneOrders(); measureFreeArea(); updateEshopStatus(); }
   if ((listT += rdt) > 1) { listT = 0; renderTrackerList(); }
   if ((tblT += rdt) > 0.7) { tblT = 0; renderTables(); }
   requestAnimationFrame(frame);

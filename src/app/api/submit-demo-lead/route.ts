@@ -4,6 +4,7 @@ import { checkRateLimit } from '@/server/rateLimit';
 import { insertRow } from '@/server/supabase';
 import { sendEmail } from '@/server/resend';
 import { escapeHtml, formatTableRow } from '@/server/text';
+import { syncLeadToGoogleSheets } from '@/server/googleSheets';
 
 export async function POST(request: Request) {
   if (!(await checkRateLimit(request, 'submit-demo-lead'))) {
@@ -66,6 +67,18 @@ export async function POST(request: Request) {
     } else {
       await insertRow('demo_leads', row);
     }
+
+    // Mirror to Google Sheets if GOOGLE_SHEETS_WEBHOOK_URL is set
+    syncLeadToGoogleSheets({
+      type: 'demo_lead',
+      name: displayName,
+      company: displayCompany,
+      email: data.email,
+      phone: data.phone,
+      focus: data.sector,
+      problem: data.scenario || data.details,
+      source: 'demo_form',
+    }).catch((err) => console.error('[GoogleSheets] demo lead sync error:', err));
 
     if (data.abTestName && data.abVariant) {
       try {

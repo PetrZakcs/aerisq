@@ -1,6 +1,7 @@
 import Link from "@/components/LangLink";
 import { getDictionary, resolveLang } from "@/lib/i18n";
 import { SECTOR_SLUGS_CS, SECTOR_SLUGS_EN } from "@/lib/nav";
+import { SpotlightCard } from "@/components/ui/SpotlightCard";
 
 const accent = "#34d399";
 
@@ -11,9 +12,11 @@ const CARD_LINKS: Record<string, { cs: string; en: string }> = {
   "Hotels & Hospitality": { cs: `/obory/${SECTOR_SLUGS_CS.hospitality}`, en: `/industries/${SECTOR_SLUGS_EN.hospitality}` },
   "Strojírenství & Výroba": { cs: `/obory/${SECTOR_SLUGS_CS.manufacturing}`, en: `/industries/${SECTOR_SLUGS_EN.manufacturing}` },
   "Mechanical & Manufacturing": { cs: `/obory/${SECTOR_SLUGS_CS.manufacturing}`, en: `/industries/${SECTOR_SLUGS_EN.manufacturing}` },
+  "Reality, Development & Stavby": { cs: `/obory/${SECTOR_SLUGS_CS.realestate}`, en: `/industries/${SECTOR_SLUGS_EN.realestate}` },
+  "Real Estate, Development & Construction": { cs: `/obory/${SECTOR_SLUGS_CS.realestate}`, en: `/industries/${SECTOR_SLUGS_EN.realestate}` },
   "Developeři & Reality": { cs: `/obory/${SECTOR_SLUGS_CS.realestate}`, en: `/industries/${SECTOR_SLUGS_EN.realestate}` },
   "Real Estate Developers": { cs: `/obory/${SECTOR_SLUGS_CS.realestate}`, en: `/industries/${SECTOR_SLUGS_EN.realestate}` },
-  "Realizace & Stavby": { cs: `/obory/reality-development`, en: `/industries/real-estate-development` },
+  "Realizace & Stavby": { cs: `/obory/${SECTOR_SLUGS_CS.realestate}`, en: `/industries/${SECTOR_SLUGS_EN.realestate}` },
 };
 
 export default async function SectorsHubPage({
@@ -26,72 +29,114 @@ export default async function SectorsHubPage({
   const isCs = lang === "cs";
 
   return (
-    <div style={{ maxWidth: 1160, margin: "0 auto", padding: "clamp(56px,8vw,96px) clamp(20px,4vw,48px) clamp(64px,8vw,96px)" }}>
-      <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 12, color: accent, letterSpacing: ".06em", marginBottom: 16 }}>
-        {t.sectorsHomeEyebrow || "03 · SPECIALIZOVANÁ ODVĚTVÍ"}
-      </div>
-      <h1 style={{ fontFamily: "'Unbounded', sans-serif", fontSize: "clamp(28px,4vw,44px)", fontWeight: 800, letterSpacing: "-.02em", margin: "0 0 16px", lineHeight: 1.1 }}>
-        {t.navSectors}
-      </h1>
-      <p style={{ color: "#a1a1aa", fontSize: 15, lineHeight: 1.7, maxWidth: 640, margin: "0 0 40px", fontFamily: "'Geist', sans-serif" }}>
-        {isCs
-          ? "AI agenti a softwarová infrastruktura nasazená přímo do vašeho oborového provozu — bez migrací a bez výměny zaběhnutých systémů."
-          : "Specialized AI agents and workflow automation deployed directly into your operational systems."}
-      </p>
+    <main className="attio-grid-bg" style={{ minHeight: "100vh", position: "relative" }}>
+      {/* Ambient Top Glow */}
+      <div className="attio-mesh-glow" aria-hidden="true" />
 
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(320px,100%),1fr))", gap: 24 }}>
-        {t.oboryCards.map((card) => {
-          const link = CARD_LINKS[card.badge]?.[lang] || `/obory/${SECTOR_SLUGS_CS.ecommerce}`;
-          return (
-            <Link
-              key={card.badge}
-              href={link}
-              className="interactive-card"
-              style={{
-                textDecoration: "none",
-                padding: 32,
-                border: "1px solid rgba(255,255,255,.08)",
-                borderRadius: 10,
-                background: "#0a0a0b",
-                display: "flex",
-                flexDirection: "column",
-                gap: 14,
-                position: "relative",
-                overflow: "hidden",
-                cursor: "pointer",
-              }}
-            >
-              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
-                <span
+      <div style={{ position: "relative", zIndex: 1, maxWidth: 1220, margin: "0 auto", padding: "clamp(36px,5vw,60px) clamp(20px,4vw,48px) clamp(48px,6vw,72px)" }}>
+        <div style={{ maxWidth: 760, marginBottom: 32 }}>
+          <div
+            style={{
+              fontFamily: "'Geist Mono', monospace",
+              fontSize: 11.5,
+              color: accent,
+              letterSpacing: ".08em",
+              textTransform: "uppercase",
+              display: "flex",
+              alignItems: "center",
+              gap: 8,
+              marginBottom: 12,
+            }}
+          >
+            <span style={{ width: 6, height: 6, borderRadius: "50%", background: accent, boxShadow: `0 0 8px ${accent}` }} />
+            {t.sectorsHomeEyebrow || (isCs ? "03 · SPECIALIZOVANÁ ODVĚTVÍ" : "03 · SPECIALIZED VERTICALS")}
+          </div>
+          <h1
+            style={{
+              fontFamily: "'Geist', -apple-system, sans-serif",
+              fontSize: "clamp(28px,3.8vw,48px)",
+              fontWeight: 800,
+              letterSpacing: "-.03em",
+              margin: "0 0 14px",
+              lineHeight: 1.15,
+              color: "#fafafa",
+            }}
+          >
+            {t.navSectors}
+          </h1>
+          <p style={{ color: "#a1a1aa", fontSize: 15, lineHeight: 1.6, maxWidth: 660, margin: 0, fontFamily: "'Geist', sans-serif" }}>
+            {isCs
+              ? "AI agenti a systémová integrace nasazená přímo do vašeho oborového provozu — bez zdlouhavých migrací a bez výměny zaběhnutých ERP systémů."
+              : "Specialized AI agents and automated workflow layers deployed directly into your production ERP and operational software."}
+          </p>
+        </div>
+
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(340px, 100%), 1fr))", gap: 20 }}>
+          {t.oboryCards.map((card) => {
+            const link = CARD_LINKS[card.badge]?.[lang] || `/obory/${SECTOR_SLUGS_CS.ecommerce}`;
+            return (
+              <Link
+                key={card.badge}
+                href={link}
+                style={{ textDecoration: "none", color: "inherit", display: "flex" }}
+              >
+                <SpotlightCard
                   style={{
-                    fontFamily: "'JetBrains Mono', monospace",
-                    fontSize: 10.5,
-                    letterSpacing: ".05em",
-                    color: accent,
-                    textTransform: "uppercase",
-                    padding: "3px 8px",
-                    borderRadius: 4,
-                    background: "rgba(52,211,153,.08)",
-                    border: `1px solid ${accent}33`,
+                    width: "100%",
+                    display: "flex",
+                    flexDirection: "column",
+                    justifyContent: "space-between",
+                    padding: "24px 22px",
+                    border: "1px solid rgba(255,255,255,.09)",
+                    borderRadius: 16,
+                    background: "rgba(14, 14, 18, 0.75)",
+                    gap: 16,
                   }}
                 >
-                  {card.badge}
-                </span>
-                <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 14, color: accent, fontWeight: 700 }}>→</span>
-              </div>
-              <h2 style={{ fontFamily: "'Unbounded', sans-serif", fontSize: 20, fontWeight: 700, margin: 0, color: "#fafafa" }}>
-                {card.title}
-              </h2>
-              <p style={{ color: "#a1a1aa", fontSize: 14, lineHeight: 1.65, margin: 0, fontFamily: "'Geist', sans-serif", flex: 1 }}>
-                {card.text}
-              </p>
-              <div style={{ paddingTop: 14, borderTop: "1px solid rgba(255,255,255,.06)", fontFamily: "'JetBrains Mono', monospace", fontSize: 11, color: "#71717a" }}>
-                {card.systems}
-              </div>
-            </Link>
-          );
-        })}
+                  <div>
+                    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, marginBottom: 14 }}>
+                      <span
+                        style={{
+                          fontFamily: "'Geist Mono', monospace",
+                          fontSize: 10.5,
+                          letterSpacing: ".06em",
+                          color: accent,
+                          textTransform: "uppercase",
+                          padding: "3px 8px",
+                          borderRadius: 4,
+                          background: "rgba(52,211,153,.1)",
+                          border: `1px solid ${accent}44`,
+                          fontWeight: 700,
+                        }}
+                      >
+                        {card.badge}
+                      </span>
+                      <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 13, color: accent, fontWeight: 700 }}>
+                        PROZKOUMAT →
+                      </span>
+                    </div>
+                    <h2 style={{ fontFamily: "'Geist', -apple-system, sans-serif", fontSize: 19, fontWeight: 700, margin: "0 0 10px", color: "#fafafa", lineHeight: 1.3 }}>
+                      {card.title}
+                    </h2>
+                    <p style={{ color: "#a1a1aa", fontSize: 13.5, lineHeight: 1.6, margin: 0, fontFamily: "'Geist', sans-serif" }}>
+                      {card.text}
+                    </p>
+                  </div>
+
+                  <div style={{ paddingTop: 14, borderTop: "1px solid rgba(255,255,255,.08)", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, flexWrap: "wrap" }}>
+                    <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#d4d4d8" }}>
+                      {card.systems}
+                    </span>
+                    <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10, color: "#71717a" }}>
+                      PRODUKČNÍ PILOT
+                    </span>
+                  </div>
+                </SpotlightCard>
+              </Link>
+            );
+          })}
+        </div>
       </div>
-    </div>
+    </main>
   );
 }

@@ -27,7 +27,7 @@ const SECTOR_CONFIGS: Record<Lang, Record<SectorKey, SectorConfig>> = {
       label: "Strojírenství & Výroba",
       badge: "STROJÍRENSTVÍ · VÝROBNÍ OPERACE",
       dbSector: "manufacturing_case_study",
-      needQuestion: "Co chcete vyřešit jako první? (můžete vybrat víc)",
+      needQuestion: "Co chcete vyřešit jako první?",
       needs: [
         "Rychlejší cenové nabídky",
         "Čtení výkresů a materiálu",
@@ -42,7 +42,7 @@ const SECTOR_CONFIGS: Record<Lang, Record<SectorKey, SectorConfig>> = {
       label: "Hotelnictví & Rezorty",
       badge: "HOTELNICTVÍ & REZORTY · PROVOZNÍ AUTOMATIZACE",
       dbSector: "hospitality_case_study",
-      needQuestion: "Co chcete vyřešit jako první? (můžete vybrat víc)",
+      needQuestion: "Co chcete vyřešit jako první?",
       needs: [
         "Rezervace a obsazenost bez OTAs",
         "Automatická komunikace s hosty",
@@ -57,7 +57,7 @@ const SECTOR_CONFIGS: Record<Lang, Record<SectorKey, SectorConfig>> = {
       label: "E-commerce & Logistika",
       badge: "E-COMMERCE & LOGISTIKA · AUTOMATIZACE SKLADU",
       dbSector: "ecommerce_case_study",
-      needQuestion: "Co chcete vyřešit jako první? (můžete vybrat víc)",
+      needQuestion: "Co chcete vyřešit jako první?",
       needs: [
         "Automatizace vratek a reklamací",
         "24/7 AI zákaznická podpora",
@@ -72,7 +72,7 @@ const SECTOR_CONFIGS: Record<Lang, Record<SectorKey, SectorConfig>> = {
       label: "Reality & Development",
       badge: "REALITY & DEVELOPMENT · INVESTIČNÍ SYSTÉM",
       dbSector: "developer_case_study",
-      needQuestion: "Co chcete vyřešit jako první? (můžete vybrat víc)",
+      needQuestion: "Co chcete vyřešit jako první?",
       needs: [
         "Hledání nabídek a výpočet marže",
         "Náklady a průběh staveb",
@@ -87,7 +87,7 @@ const SECTOR_CONFIGS: Record<Lang, Record<SectorKey, SectorConfig>> = {
       label: "Back-office & Finance",
       badge: "ENTERPRISE AUTOMATION · DIGITÁLNÍ ARCHITEKTURA",
       dbSector: "enterprise_audit",
-      needQuestion: "Co chcete vyřešit jako první? (můžete vybrat víc)",
+      needQuestion: "Co chcete vyřešit jako první?",
       needs: [
         "Automatizace manuální rutiny a přepisů",
         "AI asistenti a automatizace podpory",
@@ -104,7 +104,7 @@ const SECTOR_CONFIGS: Record<Lang, Record<SectorKey, SectorConfig>> = {
       label: "Manufacturing & CNC",
       badge: "MANUFACTURING · PRODUCTION OPERATIONS",
       dbSector: "manufacturing_case_study",
-      needQuestion: "What is your primary bottleneck? (select all that apply)",
+      needQuestion: "What is your primary bottleneck?",
       needs: [
         "Faster quote generation & RFQ analysis",
         "CAD/PDF drawing & material extraction",
@@ -119,7 +119,7 @@ const SECTOR_CONFIGS: Record<Lang, Record<SectorKey, SectorConfig>> = {
       label: "Hospitality & Resorts",
       badge: "HOSPITALITY & RESORTS · OPERATIONS COPILOT",
       dbSector: "hospitality_case_study",
-      needQuestion: "What is your primary bottleneck? (select all that apply)",
+      needQuestion: "What is your primary bottleneck?",
       needs: [
         "Guest messaging & multilingual inquiries",
         "Direct bookings without OTA fees",
@@ -134,7 +134,7 @@ const SECTOR_CONFIGS: Record<Lang, Record<SectorKey, SectorConfig>> = {
       label: "E-Commerce & Logistics",
       badge: "E-COMMERCE & WAREHOUSE · LOGISTICS AUTOMATION",
       dbSector: "ecommerce_case_study",
-      needQuestion: "What is your primary bottleneck? (select all that apply)",
+      needQuestion: "What is your primary bottleneck?",
       needs: [
         "Automated return and refund management",
         "24/7 AI customer service copilot",
@@ -149,7 +149,7 @@ const SECTOR_CONFIGS: Record<Lang, Record<SectorKey, SectorConfig>> = {
       label: "Real Estate & Development",
       badge: "REAL ESTATE & DEVELOPMENT · OPERATING SYSTEM",
       dbSector: "developer_case_study",
-      needQuestion: "What is your primary bottleneck? (select all that apply)",
+      needQuestion: "What is your primary bottleneck?",
       needs: [
         "Deal sourcing & automated margin calculation",
         "Construction cost tracking & receipt OCR",
@@ -164,7 +164,7 @@ const SECTOR_CONFIGS: Record<Lang, Record<SectorKey, SectorConfig>> = {
       label: "Back-office & Finance",
       badge: "ENTERPRISE AUTOMATION · SYSTEM ARCHITECTURE",
       dbSector: "enterprise_audit",
-      needQuestion: "What is your primary bottleneck? (select all that apply)",
+      needQuestion: "What is your primary bottleneck?",
       needs: [
         "Automating manual administrative routines",
         "AI customer and operations copilots",
@@ -181,6 +181,101 @@ const WHEN_OPTIONS: Record<Lang, string[]> = {
   cs: ["Hned", "Do 3 měsíců", "Zatím se rozhlížím"],
   en: ["Immediately", "Within 3 months", "Just exploring for now"],
 };
+
+function getRoiForecast(sector: SectorKey, sizeIndex: number, isCs: boolean) {
+  const idx = Math.max(0, Math.min(2, sizeIndex));
+  const forecasts: Record<
+    SectorKey,
+    Array<{ hours: string; payback: string; highlight: string }>
+  > = {
+    mfg: [
+      {
+        hours: isCs ? "25–40 h / měs" : "25–40 hrs / mo",
+        payback: isCs ? "do 60 dní" : "within 60 days",
+        highlight: isCs ? "Kalkulace výkresu do 20 min místo 3 dnů" : "Quote drawings in 20 min instead of 3 days",
+      },
+      {
+        hours: isCs ? "50–85 h / měs" : "50–85 hrs / mo",
+        payback: isCs ? "do 45 dní" : "within 45 days",
+        highlight: isCs ? "Úspora technologů ~45 tis. Kč/měsíc a eliminace chyb" : "Technologist savings and zero BOM mistakes",
+      },
+      {
+        hours: isCs ? "90–160 h / měs" : "90–160 hrs / mo",
+        payback: isCs ? "do 35 dní" : "within 35 days",
+        highlight: isCs ? "Automatická fronta zakázek na CNC a směnný rozvrh" : "Automated CNC job queuing and shift scheduling",
+      },
+    ],
+    hospitality: [
+      {
+        hours: isCs ? "20–35 h / měs" : "20–35 hrs / mo",
+        payback: isCs ? "do 60 dní" : "within 60 days",
+        highlight: isCs ? "Odpovědi hostům ve 30+ jazycích do 30 vteřin" : "Guest replies in 30+ languages under 30 seconds",
+      },
+      {
+        hours: isCs ? "45–75 h / měs" : "45–75 hrs / mo",
+        payback: isCs ? "do 45 dní" : "within 45 days",
+        highlight: isCs ? "Příjemka z papírového dodáku do pokladny za 4 sekundy" : "Delivery note photo parsed into POS inventory in 4s",
+      },
+      {
+        hours: isCs ? "85–150 h / měs" : "85–150 hrs / mo",
+        payback: isCs ? "do 30 dní" : "within 30 days",
+        highlight: isCs ? "+15–18 % tržeb za wellness a prediktivní směny" : "+15–18% ancillary revenue & predictive rostering",
+      },
+    ],
+    ecommerce: [
+      {
+        hours: isCs ? "20–35 h / měs" : "20–35 hrs / mo",
+        payback: isCs ? "do 60 dní" : "within 60 days",
+        highlight: isCs ? "0 chyb v adresách a registru dopravců" : "0 carrier shipping label validation errors",
+      },
+      {
+        hours: isCs ? "45–90 h / měs" : "45–90 hrs / mo",
+        payback: isCs ? "do 40 dní" : "within 40 days",
+        highlight: isCs ? "-45 % nachozených tras ve skladu díky wave pickingu" : "-45% warehouse walking distance via wave picking",
+      },
+      {
+        hours: isCs ? "110–230 h / měs" : "110–230 hrs / mo",
+        payback: isCs ? "do 30 dní" : "within 30 days",
+        highlight: isCs ? "Okamžitý ZPL tisk štítků do 1.2 s a 70 % vratek bez lidí" : "1.2s Zebra ZPL label print & 70% automated returns",
+      },
+    ],
+    realestate: [
+      {
+        hours: isCs ? "18–35 h / měs" : "18–35 hrs / mo",
+        payback: isCs ? "do 60 dní" : "within 60 days",
+        highlight: isCs ? "Prověření katastru (ČÚZK) a bezdlužnosti do 3 minut" : "Land Registry (CUZK) due diligence in 3 minutes",
+      },
+      {
+        hours: isCs ? "40–75 h / měs" : "40–75 hrs / mo",
+        payback: isCs ? "do 45 dní" : "within 45 days",
+        highlight: isCs ? "Investiční akviziční memo a výnosový model na 1 klik" : "Investment memo and yield forecast on 1 click",
+      },
+      {
+        hours: isCs ? "80–140 h / měs" : "80–140 hrs / mo",
+        payback: isCs ? "do 35 dní" : "within 35 days",
+        highlight: isCs ? "Centrální přehled rozestavěnosti a milníků projektů" : "Real-time cross-project milestone dashboard",
+      },
+    ],
+    general: [
+      {
+        hours: isCs ? "25–45 h / měs" : "25–45 hrs / mo",
+        payback: isCs ? "do 60 dní" : "within 60 days",
+        highlight: isCs ? "Konec mechanického přepisování rutinních tabulek" : "End of manual spreadsheets and repetitive data entry",
+      },
+      {
+        hours: isCs ? "55–110 h / měs" : "55–110 hrs / mo",
+        payback: isCs ? "do 45 dní" : "within 45 days",
+        highlight: isCs ? "Vlastní privátní RAG agent nad interními smlouvami" : "Private on-premise RAG assistant over company contracts",
+      },
+      {
+        hours: isCs ? "120–260 h / měs" : "120–260 hrs / mo",
+        payback: isCs ? "do 30 dní" : "within 30 days",
+        highlight: isCs ? "Komplexní API orchestrace a 99.99 % SLA uptime" : "Enterprise API orchestration and 99.99% SLA uptime",
+      },
+    ],
+  };
+  return forecasts[sector][idx];
+}
 
 export default function AuditCta({ t, lang }: { t: ReturnType<typeof getDictionary>; lang: Lang }) {
   const isCs = lang === "cs";
@@ -202,6 +297,8 @@ export default function AuditCta({ t, lang }: { t: ReturnType<typeof getDictiona
   const [errorMsg, setErrorMsg] = useState("");
 
   const currentCfg = sectors[activeSector];
+  const sizeIdx = currentCfg.sizes.indexOf(selectedSize);
+  const roiForecast = getRoiForecast(activeSector, sizeIdx >= 0 ? sizeIdx : 1, isCs);
 
   const handleSectorChange = (sKey: SectorKey) => {
     setActiveSector(sKey);
@@ -301,13 +398,13 @@ export default function AuditCta({ t, lang }: { t: ReturnType<typeof getDictiona
       style={{
         maxWidth: 1280,
         margin: "0 auto",
-        padding: "clamp(48px,7vw,96px) clamp(20px,4vw,48px)",
+        padding: "clamp(30px,4vw,48px) clamp(20px,4vw,48px)",
         borderTop: "1px solid rgba(255,255,255,.08)",
         scrollMarginTop: 80,
         boxSizing: "border-box",
       }}
     >
-      <div style={{ maxWidth: 840, marginBottom: 36 }}>
+      <div style={{ maxWidth: 840, marginBottom: 18 }}>
         <div
           style={{
             fontFamily: "'Geist Mono', monospace",
@@ -315,7 +412,7 @@ export default function AuditCta({ t, lang }: { t: ReturnType<typeof getDictiona
             color: accent,
             letterSpacing: ".08em",
             textTransform: "uppercase",
-            marginBottom: 12,
+            marginBottom: 10,
             display: "flex",
             alignItems: "center",
             gap: 8,
@@ -326,18 +423,18 @@ export default function AuditCta({ t, lang }: { t: ReturnType<typeof getDictiona
         </div>
         <h2
           style={{
-            fontFamily: "'Unbounded', sans-serif",
-            fontSize: "clamp(26px,3.2vw,36px)",
+            fontFamily: "'Geist', -apple-system, sans-serif",
+            fontSize: "clamp(22px,2.6vw,30px)",
             fontWeight: 800,
-            letterSpacing: "-.02em",
-            margin: "0 0 14px",
+            letterSpacing: "-.03em",
+            margin: "0 0 10px",
             lineHeight: 1.25,
             color: "#fafafa",
           }}
         >
           {isCs ? "Ukážeme vám to nad vaším provozem." : "See it modeled around your operations."}
         </h2>
-        <p style={{ color: "#a1a1aa", fontSize: 15, lineHeight: 1.6, margin: 0, maxWidth: 680 }}>
+        <p style={{ color: "#a1a1aa", fontSize: 14, lineHeight: 1.55, margin: 0, maxWidth: 680 }}>
           {isCs
             ? "Tři klepnutí a kontakt, hned potom si vyberete termín 20minutového auditu. Připravíme ho přesně na to, co řešíte vy."
             : "Answer three quick questions, leave your contact, and pick a calendar slot. We tailor the 20-minute audit strictly to your workflows."}
@@ -345,7 +442,7 @@ export default function AuditCta({ t, lang }: { t: ReturnType<typeof getDictiona
       </div>
 
       {/* Sector Pill Switcher (STRV / Attio style) */}
-      <div style={{ marginBottom: 28 }}>
+      <div style={{ marginBottom: 18 }}>
         <div
           style={{
             fontFamily: "'Geist Mono', monospace",
@@ -369,7 +466,7 @@ export default function AuditCta({ t, lang }: { t: ReturnType<typeof getDictiona
                 style={{
                   padding: "8px 16px",
                   border: isActive ? `1px solid ${accent}` : "1px solid rgba(255,255,255,.14)",
-                  borderRadius: 6,
+                  borderRadius: 9999,
                   background: isActive ? "rgba(52,211,153,.12)" : "rgba(255,255,255,.03)",
                   color: isActive ? "#fafafa" : "#a1a1aa",
                   fontFamily: "'Geist', sans-serif",
@@ -538,8 +635,55 @@ export default function AuditCta({ t, lang }: { t: ReturnType<typeof getDictiona
                 aria-hidden="true"
                 value={hp}
                 onChange={(e) => setHp(e.target.value)}
-                style={{ position: "absolute", left: -9999, width: 1, height: 1, opacity: 0, pointerEvents: "none" }}
+                style={{ display: "none", position: "absolute", left: -9999, width: 1, height: 1, opacity: 0, pointerEvents: "none" }}
               />
+
+              {/* Real-time Predictive ROI Calculation Card */}
+              <div
+                style={{
+                  margin: "18px 0 6px",
+                  border: "1px solid rgba(52, 211, 153, 0.3)",
+                  borderRadius: 14,
+                  background: "linear-gradient(180deg, rgba(52, 211, 153, 0.07) 0%, rgba(10, 14, 12, 0.7) 100%)",
+                  padding: "14px 18px",
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  flexWrap: "wrap",
+                  gap: 12,
+                  boxShadow: "0 0 30px rgba(52, 211, 153, 0.08)",
+                }}
+              >
+                <div style={{ maxWidth: 360 }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: 7, marginBottom: 4 }}>
+                    <span style={{ width: 6, height: 6, borderRadius: "50%", background: "#34d399", boxShadow: "0 0 8px #34d399" }} />
+                    <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: "#34d399", letterSpacing: ".06em", textTransform: "uppercase", fontWeight: 700 }}>
+                      {isCs ? "Prediktivní odhad pro váš provoz" : "Live Operational Forecast"}
+                    </span>
+                  </div>
+                  <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 13, color: "#d4d4d8", lineHeight: 1.4 }}>
+                    {roiForecast.highlight}
+                  </div>
+                </div>
+                <div style={{ display: "flex", alignItems: "center", gap: 16, flexWrap: "wrap" }}>
+                  <div>
+                    <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 9.5, color: "#a1a1aa", textTransform: "uppercase", letterSpacing: ".04em" }}>
+                      {isCs ? "Očekávaná úspora" : "Expected Savings"}
+                    </div>
+                    <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 15, fontWeight: 750, color: "#34d399" }}>
+                      ~{roiForecast.hours}
+                    </div>
+                  </div>
+                  <div style={{ borderLeft: "1px solid rgba(255,255,255,0.1)", paddingLeft: 16 }}>
+                    <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 9.5, color: "#a1a1aa", textTransform: "uppercase", letterSpacing: ".04em" }}>
+                      {isCs ? "Návratnost investice" : "Payback Period"}
+                    </div>
+                    <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 15, fontWeight: 750, color: "#ffffff" }}>
+                      {roiForecast.payback}
+                    </div>
+                  </div>
+                </div>
+              </div>
 
               <div className="aqx-foot">
                 <button className="aqx-btn" type="submit" disabled={submitting}>

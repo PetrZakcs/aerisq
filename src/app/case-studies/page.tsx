@@ -33,25 +33,29 @@ export default async function CaseStudiesPage({
   const t = getDictionary(lang);
 
   return (
-    <div style={{ maxWidth: 1280, margin: "0 auto", padding: "clamp(56px,8vw,96px) clamp(20px,4vw,48px) clamp(64px,8vw,96px)" }}>
-      {/* Header section */}
-      <section style={{ marginBottom: 48 }}>
-        <div style={{ display: "inline-flex", marginBottom: 16 }}>
-          <Badge variant="live">
-            {t.caseEyebrow}
-          </Badge>
-        </div>
-        <h1 style={{ fontFamily: "'Unbounded', sans-serif", fontSize: "clamp(28px,4.4vw,48px)", fontWeight: 800, lineHeight: 1.15, letterSpacing: "-.02em", margin: "0 0 20px", maxWidth: 880, color: "#fafafa" }}>
-          {t.caseTitle}
-        </h1>
-        <p style={{ color: "#a1a1aa", fontSize: 16, lineHeight: 1.7, maxWidth: 720, margin: 0, fontFamily: "'Geist', sans-serif" }}>
-          {t.caseSub1}
-        </p>
-      </section>
+    <main className="attio-grid-bg" style={{ minHeight: "100vh", position: "relative" }}>
+      {/* Ambient Top Glow */}
+      <div className="attio-mesh-glow" aria-hidden="true" />
 
-      {/* Grid of Case Studies */}
-      <section>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(380px,100%),1fr))", gap: 28 }}>
+      <div style={{ position: "relative", zIndex: 1, maxWidth: 1240, margin: "0 auto", padding: "clamp(36px,5vw,60px) clamp(20px,4vw,48px) clamp(48px,6vw,72px)" }}>
+        {/* Header section */}
+        <section style={{ marginBottom: 36, maxWidth: 840 }}>
+          <div style={{ display: "inline-flex", marginBottom: 14 }}>
+            <Badge variant="live">
+              {t.caseEyebrow}
+            </Badge>
+          </div>
+          <h1 style={{ fontFamily: "'Geist', -apple-system, sans-serif", fontSize: "clamp(28px,4vw,48px)", fontWeight: 800, lineHeight: 1.12, letterSpacing: "-.03em", margin: "0 0 16px", color: "#fafafa" }}>
+            {t.caseTitle}
+          </h1>
+          <p style={{ color: "#a1a1aa", fontSize: 15, lineHeight: 1.6, maxWidth: 680, margin: 0, fontFamily: "'Geist', sans-serif" }}>
+            {t.caseSub1}
+          </p>
+        </section>
+
+        {/* Grid of Case Studies */}
+        <section>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(360px,100%),1fr))", gap: 24 }}>
           {t.homeCaseStudies.map((cs) => {
             const slug = cs.safeUrl?.split("?")[0]?.replace("/case-studies/", "") || "strojirenstvi";
             const metric = (CASE_METRICS[slug] || CASE_METRICS.strojirenstvi)[lang];
@@ -190,17 +194,19 @@ export default async function CaseStudiesPage({
                           gap: 8,
                           padding: "11px 18px",
                           borderRadius: 6,
-                          background: "rgba(255,255,255,.05)",
-                          border: "1px solid rgba(255,255,255,.12)",
-                          color: "#e4e4e7",
-                          fontWeight: 600,
+                          background: "rgba(52,211,153,.08)",
+                          border: "1px solid rgba(52,211,153,.35)",
+                          color: accent,
+                          fontWeight: 700,
                           fontSize: 13.5,
                           textDecoration: "none",
                           fontFamily: "'Geist', sans-serif",
-                          transition: "background .15s ease",
+                          boxShadow: "0 0 16px rgba(52,211,153,.15)",
+                          transition: "all .15s ease",
                         }}
                       >
-                        {t.liveDemoCta || "Živá ukázka (Demo)"}
+                        <span style={{ width: 6, height: 6, borderRadius: "50%", background: accent, boxShadow: `0 0 6px ${accent}` }} />
+                        <span>{t.liveDemoCta || "Spustit demo →"}</span>
                       </Link>
                     )}
                   </div>
@@ -210,6 +216,7 @@ export default async function CaseStudiesPage({
           })}
         </div>
       </section>
-    </div>
+      </div>
+    </main>
   );
 }

@@ -544,14 +544,14 @@
       const expDateStr = vipClient.exp > 0 ? new Date(vipClient.exp).toLocaleDateString('cs-CZ') : (isEn ? 'Unlimited' : 'Neomezená');
       vipBar.innerHTML = `
         <div class="aq-vip-left">
-          <span class="aq-vip-star">★</span>
+          <span class="aq-vip-star" style="display:inline-flex;align-items:center"><svg width="12" height="12" viewBox="0 0 24 24" fill="#34d399"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
           <span class="aq-vip-title">${isEn ? 'VIP ACCESS FOR:' : 'EXKLUZIVNÍ NÁHLED PRO:'} <strong>${escapeHtml(vipClient.client)}</strong></span>
           <span class="aq-vip-pill">● ${isEn ? 'UNLOCKED MODEL' : 'PLNĚ ODEMČENÁ UKÁZKA'}</span>
         </div>
         <div class="aq-vip-right">
           <span class="aq-vip-exp">${isEn ? 'Valid until: ' : 'Platnost do: '}${expDateStr}</span>
           <a href="https://calendly.com/petr-aerisq/aerisq" target="_blank" rel="noopener" class="aq-vip-cta">
-            ${isEn ? 'Book Technical Review ➔' : 'Domluvit hovor k této ukázce ➔'}
+            ${isEn ? 'Book Technical Review →' : 'Domluvit hovor k této ukázce →'}
           </a>
         </div>
       `;
@@ -571,7 +571,7 @@
           <strong>${isEn ? 'VIP preview link expired' : 'Platnost VIP odkazu vypršela'}</strong>: ${escapeHtml(vipClient.client)} (${vipClient.expDate ? vipClient.expDate.toLocaleDateString('cs-CZ') : ''})
         </div>
         <a href="https://calendly.com/petr-aerisq/aerisq" target="_blank" rel="noopener" class="aq-vip-expired-cta">
-          ${isEn ? 'Request new access link ➔' : 'Požádat o nový odkaz ➔'}
+          ${isEn ? 'Request new access link →' : 'Požádat o nový odkaz →'}
         </a>
       `;
     } else if (expiredBar) {
@@ -615,14 +615,14 @@
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
             <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399;font-weight:700">${isEn ? "WE'LL SHOW THIS ON A CALL" : 'UKÁŽEME NA HOVORU'}</span>
           </div>
-          <button style="background:none;border:none;color:#71717a;font-size:18px;cursor:pointer" onclick="document.getElementById('aq-demo-modal').remove()">✕</button>
+          <button style="background:none;border:none;color:#71717a;font-size:18px;cursor:pointer" onclick="document.getElementById('aq-demo-modal').remove()" aria-label="Zavřít">&times;</button>
         </div>
         <h3 style="margin:0;font-size:18px;font-weight:700">${title || (isEn ? "We'll walk through this step on a call" : 'Tenhle krok ukážeme na hovoru')}</h3>
         <p style="margin:0;font-size:13px;color:#a1a1aa;line-height:1.5">${desc || (isEn ? "We don't trigger this action in the public demo. We'll walk through it live during an online call using data tailored to your operations." : 'Ve veřejné ukázce tenhle krok nespouštíme. Projdeme ho na online hovoru, nad daty podobnými vašim.')}</p>
         
         <div style="display:flex;flex-direction:column;gap:10px;margin-top:8px">
           <a href="https://calendly.com/petr-aerisq/aerisq" target="_blank" rel="noopener" class="aq-locked-cta" style="justify-content:center;padding:11px 18px;font-size:13px">
-            ${isEn ? 'Book 20-min technical call ➔' : 'Domluvit 20min online technický hovor ➔'}
+            ${isEn ? 'Book 20-min technical call →' : 'Domluvit 20min online technický hovor →'}
           </a>
           <a href="${caseStudyUrl}" style="color:#a1a1aa;font-size:11.5px;text-align:center;text-decoration:underline">
             ${isEn ? 'or fill in inquiry form in case study' : 'nebo přejít na podrobnou případovou studii'}

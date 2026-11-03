@@ -4,11 +4,11 @@ const accent = "#34d399";
 
 export default function HomeFaq({ t }: { t: ReturnType<typeof getDictionary> }) {
   return (
-    <section data-parity="faq" style={{ maxWidth: 900, margin: "0 auto", padding: "clamp(40px,6vw,72px) clamp(20px,4vw,48px)", borderTop: "1px solid rgba(255,255,255,.08)" }}>
-      <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 12, color: accent, letterSpacing: ".08em", marginBottom: 14, textTransform: "uppercase" }}>
+    <section data-parity="faq" style={{ maxWidth: 900, margin: "0 auto", padding: "clamp(28px,4vw,44px) clamp(20px,4vw,48px)", borderTop: "1px solid rgba(255,255,255,.08)" }}>
+      <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11.5, color: accent, letterSpacing: ".08em", marginBottom: 10, textTransform: "uppercase" }}>
         {t.homeFaqEyebrow}
       </div>
-      <h2 style={{ fontFamily: "'Unbounded', sans-serif", fontSize: "clamp(24px,3vw,34px)", fontWeight: 800, letterSpacing: "-.02em", margin: "0 0 32px", maxWidth: 700, lineHeight: 1.25 }}>
+      <h2 style={{ fontFamily: "'Geist', -apple-system, sans-serif", fontSize: "clamp(22px,2.6vw,30px)", fontWeight: 800, letterSpacing: "-.03em", margin: "0 0 18px", maxWidth: 700, lineHeight: 1.25 }}>
         {t.homeFaqTitle}
       </h2>
       <div>

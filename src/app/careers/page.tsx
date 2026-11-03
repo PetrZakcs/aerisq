@@ -52,13 +52,25 @@ export default async function CareersPage({
   const tracks = await loadTracks(lang);
 
   return (
-    <main style={{ maxWidth: 1080, margin: "0 auto", padding: "clamp(56px,8vw,96px) clamp(20px,4vw,48px) clamp(64px,8vw,96px)" }}>
-      <section style={{ marginBottom: 48 }}>
-        <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 12, color: accent, letterSpacing: ".06em", marginBottom: 16 }}>{c.eyebrow}</div>
-        <h1 style={{ fontFamily: "'Unbounded', sans-serif", fontSize: "clamp(30px,5vw,52px)", fontWeight: 700, letterSpacing: "-.03em", lineHeight: 1.08, margin: "0 0 18px" }}>{c.title}</h1>
-        <p style={{ color: "#a1a1aa", fontSize: "clamp(15px,1.6vw,18px)", lineHeight: 1.6, maxWidth: 680, margin: 0 }}>{c.sub}</p>
-      </section>
-      <CareersForm lang={lang} tracks={tracks} />
+    <main className="attio-grid-bg" style={{ minHeight: "100vh", position: "relative" }}>
+      {/* Ambient Top Glow */}
+      <div className="attio-mesh-glow" aria-hidden="true" />
+
+      <div style={{ position: "relative", zIndex: 1, maxWidth: 1080, margin: "0 auto", padding: "clamp(36px,5vw,60px) clamp(20px,4vw,48px) clamp(48px,6vw,72px)" }}>
+        <section style={{ marginBottom: 36, maxWidth: 720 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 8, fontFamily: "'Geist Mono', monospace", fontSize: 11.5, color: accent, letterSpacing: ".08em", textTransform: "uppercase", marginBottom: 12 }}>
+            <span style={{ width: 6, height: 6, borderRadius: "50%", background: accent, boxShadow: `0 0 8px ${accent}` }} />
+            {c.eyebrow}
+          </div>
+          <h1 style={{ fontFamily: "'Geist', -apple-system, sans-serif", fontSize: "clamp(28px,4vw,48px)", fontWeight: 800, letterSpacing: "-.03em", lineHeight: 1.12, margin: "0 0 16px", color: "#fafafa" }}>
+            {c.title}
+          </h1>
+          <p style={{ color: "#a1a1aa", fontSize: 15.5, lineHeight: 1.6, maxWidth: 640, margin: 0, fontFamily: "'Geist', sans-serif" }}>
+            {c.sub}
+          </p>
+        </section>
+        <CareersForm lang={lang} tracks={tracks} />
+      </div>
     </main>
   );
 }

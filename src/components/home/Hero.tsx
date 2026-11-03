@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef, useEffect, useCallback } from "react";
 import Link, { useLang } from "@/components/LangLink";
 import type { getDictionary } from "@/lib/i18n";
 import { Badge } from "@/components/ui/Badge";
@@ -475,6 +475,27 @@ export default function Hero({ t }: { t: ReturnType<typeof getDictionary> }) {
   const details = isEn ? WORKFLOW_DETAILS_EN : WORKFLOW_DETAILS;
   const current = details[activeTab];
 
+  const frameRef = useRef<HTMLDivElement>(null);
+  const [coords, setCoords] = useState<{ x: number; y: number } | null>(null);
+  const [isHovered, setIsHovered] = useState(false);
+  const [tickerCount, setTickerCount] = useState(1428);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setTickerCount((prev) => prev + (Math.random() > 0.6 ? 1 : 0));
+    }, 4500);
+    return () => clearInterval(timer);
+  }, []);
+
+  const handleMouseMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
+    if (!frameRef.current) return;
+    const rect = frameRef.current.getBoundingClientRect();
+    setCoords({
+      x: e.clientX - rect.left,
+      y: e.clientY - rect.top,
+    });
+  }, []);
+
   return (
     <section
       data-parity="hero"
@@ -482,7 +503,7 @@ export default function Hero({ t }: { t: ReturnType<typeof getDictionary> }) {
         position: "relative",
         maxWidth: 1320,
         margin: "0 auto",
-        padding: "clamp(56px,7vw,92px) clamp(20px,4vw,48px) clamp(56px,7vw,92px)",
+        padding: "clamp(36px,5vw,60px) clamp(20px,4vw,48px) clamp(32px,4vw,48px)",
       }}
     >
       {/* Ambient Radial Aura Mesh (STRV-style subtle breathing background glow) */}
@@ -490,11 +511,11 @@ export default function Hero({ t }: { t: ReturnType<typeof getDictionary> }) {
         aria-hidden="true"
         style={{
           position: "absolute",
-          top: -100,
+          top: -80,
           left: "50%",
           transform: "translateX(-50%)",
           width: "min(1280px, 96vw)",
-          height: 560,
+          height: 480,
           background: "radial-gradient(ellipse 65% 55% at 50% 20%, rgba(52, 211, 153, 0.11) 0%, rgba(52, 211, 153, 0.02) 50%, transparent 75%)",
           pointerEvents: "none",
           zIndex: 0,
@@ -503,8 +524,8 @@ export default function Hero({ t }: { t: ReturnType<typeof getDictionary> }) {
       />
 
       {/* Top Header & Executive Value Proposition (Attio Monumental Centered Style) */}
-      <div style={{ position: "relative", zIndex: 1, maxWidth: 940, margin: "0 auto 48px", textAlign: "center" }}>
-        <div style={{ display: "inline-flex", marginBottom: 20 }}>
+      <div style={{ position: "relative", zIndex: 1, maxWidth: 920, margin: "0 auto 32px", textAlign: "center" }}>
+        <div style={{ display: "inline-flex", marginBottom: 14 }}>
           <Badge variant="live">
             {t.heroBadge}
           </Badge>
@@ -513,12 +534,12 @@ export default function Hero({ t }: { t: ReturnType<typeof getDictionary> }) {
         <h1
           style={{
             fontFamily: "'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
-            fontSize: "clamp(34px, 4.4vw, 58px)",
+            fontSize: "clamp(27px, 4.4vw, 56px)",
             fontWeight: 800,
-            lineHeight: 1.1,
+            lineHeight: 1.08,
             letterSpacing: "-0.04em",
-            margin: "0 0 22px",
-            color: "#fafafa",
+            margin: "0 0 16px",
+            color: "#ffffff",
           }}
         >
           <span>{t.heroTitle1}</span>
@@ -526,7 +547,7 @@ export default function Hero({ t }: { t: ReturnType<typeof getDictionary> }) {
             style={{
               display: "block",
               marginTop: 6,
-              background: "linear-gradient(180deg, #ffffff 40%, #a1a1aa 100%)",
+              background: "linear-gradient(180deg, #ffffff 30%, #94a3b8 100%)",
               WebkitBackgroundClip: "text",
               WebkitTextFillColor: "transparent",
             }}
@@ -538,59 +559,39 @@ export default function Hero({ t }: { t: ReturnType<typeof getDictionary> }) {
         <p
           style={{
             fontFamily: "'Geist', sans-serif",
-            fontSize: "clamp(15.5px, 1.15vw, 18px)",
-            lineHeight: 1.68,
+            fontSize: "clamp(15px, 1.15vw, 17px)",
+            lineHeight: 1.55,
             color: "#a1a1aa",
             maxWidth: 720,
-            margin: "0 auto 34px",
+            margin: "0 auto 24px",
+            fontWeight: 400,
           }}
         >
           {t.heroSub}
         </p>
 
-        {/* CTA Buttons: Executive High-Contrast Apple/STRV Styling */}
-        <div style={{ display: "flex", gap: 14, justifyContent: "center", alignItems: "center", flexWrap: "wrap", marginBottom: 34 }}>
+        {/* CTA Buttons: Executive High-Contrast Attio Styling */}
+        <div style={{ display: "flex", gap: 12, justifyContent: "center", alignItems: "center", flexWrap: "wrap", marginBottom: 24 }}>
           <a
             href="#audit"
+            className="attio-btn-primary"
             style={{
-              padding: "15px 32px",
-              background: "#fafafa",
-              color: "#08080a",
-              border: "1px solid rgba(255,255,255,0.9)",
-              borderRadius: 6,
-              fontWeight: 700,
-              fontSize: 14.5,
-              cursor: "pointer",
-              fontFamily: "'Geist', sans-serif",
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 8,
-              boxShadow: "0 4px 20px rgba(255,255,255,.16), inset 0 1px 0 rgba(255,255,255,.6)",
-              textDecoration: "none",
-              transition: "transform .15s ease, box-shadow .15s ease",
+              padding: "13px 28px",
+              fontSize: 14,
             }}
           >
             <span>{t.ctaDeployAI}</span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
               <line x1="5" y1="12" x2="19" y2="12" />
               <polyline points="12 5 19 12 12 19" />
             </svg>
           </a>
           <a
             href="#roi"
+            className="attio-btn-secondary"
             style={{
-              padding: "15px 28px",
-              background: "rgba(255,255,255,.04)",
-              color: "#fafafa",
-              border: "1px solid rgba(255,255,255,.12)",
-              borderRadius: 6,
-              fontWeight: 600,
-              fontSize: 14.5,
-              cursor: "pointer",
-              fontFamily: "'Geist', sans-serif",
-              textDecoration: "none",
-              backdropFilter: "blur(8px)",
-              transition: "background .15s ease, border-color .15s ease",
+              padding: "13px 24px",
+              fontSize: 14,
             }}
           >
             {t.ctaBuildMVP}
@@ -598,25 +599,24 @@ export default function Hero({ t }: { t: ReturnType<typeof getDictionary> }) {
         </div>
 
         {/* 4 Executive Trust Guarantees - Pure Precision SVG checkmarks, ZERO emojis */}
-        <div style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+        <div style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
           {[t.heroTrust1, t.heroTrust2, t.heroTrust3, t.heroTrust4].map((trust) => (
             <div
               key={trust}
               style={{
                 display: "inline-flex",
                 alignItems: "center",
-                gap: 7,
-                padding: "6px 14px",
+                gap: 6,
+                padding: "4px 11px",
                 background: "rgba(255,255,255,.03)",
-                border: "1px solid rgba(255,255,255,.09)",
-                borderRadius: 20,
+                border: "1px solid rgba(255,255,255,0.08)",
+                borderRadius: 9999,
                 fontFamily: "'Geist Mono', monospace",
-                fontSize: 11.5,
+                fontSize: 11,
                 color: "#d4d4d8",
-                backdropFilter: "blur(8px)",
               }}
             >
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke={accent} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke={accent} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                 <polyline points="20 6 9 17 4 12" />
               </svg>
               <span>{trust}</span>
@@ -635,48 +635,65 @@ export default function Hero({ t }: { t: ReturnType<typeof getDictionary> }) {
         }}
       >
         <div
+          ref={frameRef}
+          onMouseMove={handleMouseMove}
+          onMouseEnter={() => setIsHovered(true)}
+          onMouseLeave={() => {
+            setIsHovered(false);
+            setCoords(null);
+          }}
           style={{
             position: "relative",
-            border: "1px solid rgba(255,255,255,0.12)",
-            borderRadius: 14,
+            border: "1px solid rgba(255,255,255,0.1)",
+            borderRadius: 20,
             background: "linear-gradient(180deg, #0e0e13 0%, #070709 100%)",
-            boxShadow: "0 40px 100px -20px rgba(0,0,0,0.95), 0 0 70px -15px rgba(52,211,153,0.15), inset 0 1px 0 rgba(255,255,255,0.14)",
+            boxShadow: "0 40px 100px -20px rgba(0,0,0,0.95), 0 0 70px -15px rgba(52,211,153,0.12), inset 0 1px 0 rgba(255,255,255,0.12)",
             overflow: "hidden",
           }}
         >
-          {/* 4 Architectural Framing Crosshairs (Attio / STRV Standard) */}
-          <span aria-hidden="true" style={{ position: "absolute", top: 6, left: 8, fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "rgba(255,255,255,0.22)", pointerEvents: "none", zIndex: 10 }}>+</span>
-          <span aria-hidden="true" style={{ position: "absolute", top: 6, right: 8, fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "rgba(255,255,255,0.22)", pointerEvents: "none", zIndex: 10 }}>+</span>
-          <span aria-hidden="true" style={{ position: "absolute", bottom: 6, left: 8, fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "rgba(255,255,255,0.22)", pointerEvents: "none", zIndex: 10 }}>+</span>
-          <span aria-hidden="true" style={{ position: "absolute", bottom: 6, right: 8, fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "rgba(255,255,255,0.22)", pointerEvents: "none", zIndex: 10 }}>+</span>
+          {/* Dynamic Cursor Spotlight Layer across the canvas */}
+          {isHovered && coords && (
+            <div
+              aria-hidden="true"
+              style={{
+                position: "absolute",
+                inset: 0,
+                pointerEvents: "none",
+                background: `radial-gradient(650px circle at ${coords.x}px ${coords.y}px, rgba(52, 211, 153, 0.12), transparent 70%)`,
+                zIndex: 1,
+              }}
+            />
+          )}
 
           {/* Top Window Bar: Industry Switcher Tabs & Live Status */}
           <div
             style={{
+              position: "relative",
+              zIndex: 3,
               display: "flex",
               alignItems: "center",
               justifyContent: "space-between",
-              padding: "14px 22px",
+              padding: "10px 18px",
               borderBottom: "1px solid rgba(255,255,255,0.08)",
               background: "rgba(0,0,0,0.65)",
-              gap: 12,
+              gap: 10,
               flexWrap: "wrap",
             }}
           >
             {/* Window Dots & Live Engine Status */}
             <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-              <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-                <span style={{ width: 9, height: 9, borderRadius: "50%", background: "#ef4444", opacity: 0.65 }} />
-                <span style={{ width: 9, height: 9, borderRadius: "50%", background: "#eab308", opacity: 0.65 }} />
-                <span style={{ width: 9, height: 9, borderRadius: "50%", background: "#22c55e", opacity: 0.65 }} />
+              <div style={{ display: "flex", alignItems: "center", gap: 5 }}>
+                <span style={{ width: 8, height: 8, borderRadius: "50%", background: "#ef4444", opacity: 0.65 }} />
+                <span style={{ width: 8, height: 8, borderRadius: "50%", background: "#eab308", opacity: 0.65 }} />
+                <span style={{ width: 8, height: 8, borderRadius: "50%", background: "#22c55e", opacity: 0.65 }} />
               </div>
-              <div style={{ display: "flex", alignItems: "center", gap: 7, marginLeft: 6 }}>
-                <span style={{ position: "relative", display: "inline-flex", width: 7, height: 7 }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 6, marginLeft: 4 }}>
+                <span style={{ position: "relative", display: "inline-flex", width: 6, height: 6 }}>
                   <span style={{ position: "absolute", width: "100%", height: "100%", borderRadius: "50%", background: accent, opacity: 0.75, animation: "ping 1.6s cubic-bezier(0, 0, 0.2, 1) infinite" }} />
-                  <span style={{ position: "relative", width: 7, height: 7, borderRadius: "50%", background: accent }} />
+                  <span style={{ position: "relative", width: 6, height: 6, borderRadius: "50%", background: accent }} />
                 </span>
-                <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#fafafa", letterSpacing: "0.05em" }}>
-                  AERISQ // RUNTIME · 1 428 TX/H · LATENCE 0.42s · 0.0% ERROR
+                <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: "#fafafa", letterSpacing: "0.05em" }}>
+                  AERISQ // RUNTIME · {tickerCount.toLocaleString("cs-CZ")} TX/H · LATENCE {current.latency}
                 </span>
               </div>
             </div>
@@ -687,7 +704,7 @@ export default function Hero({ t }: { t: ReturnType<typeof getDictionary> }) {
               style={{
                 display: "flex",
                 alignItems: "center",
-                gap: 6,
+                gap: 5,
                 overflowX: "auto",
                 WebkitOverflowScrolling: "touch",
                 maxWidth: "100%",
@@ -704,11 +721,11 @@ export default function Hero({ t }: { t: ReturnType<typeof getDictionary> }) {
                     style={{
                       display: "inline-flex",
                       alignItems: "center",
-                      gap: 8,
-                      padding: "7px 14px",
-                      borderRadius: 6,
+                      gap: 6,
+                      padding: "5px 12px",
+                      borderRadius: 9999,
                       fontFamily: "'Geist', sans-serif",
-                      fontSize: 12.5,
+                      fontSize: 12,
                       fontWeight: active ? 700 : 500,
                       cursor: "pointer",
                       whiteSpace: "nowrap",
@@ -720,7 +737,7 @@ export default function Hero({ t }: { t: ReturnType<typeof getDictionary> }) {
                       boxShadow: active ? `0 0 16px ${accent}26, inset 0 1px 0 rgba(255,255,255,0.2)` : "none",
                     }}
                   >
-                    <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: active ? accent : "#71717a", fontWeight: 700 }}>
+                    <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: active ? accent : "#71717a", fontWeight: 700 }}>
                       {tabData.index}
                     </span>
                     <span>{tabData.tabLabel}</span>
@@ -747,12 +764,12 @@ export default function Hero({ t }: { t: ReturnType<typeof getDictionary> }) {
               <button
                 onClick={() => setViewMode("workflow")}
                 style={{
-                  padding: "6px 12px",
+                  padding: "5px 10px",
                   background: viewMode === "workflow" ? "rgba(255,255,255,0.12)" : "transparent",
                   color: viewMode === "workflow" ? "#fafafa" : "#a1a1aa",
                   border: "none",
                   fontFamily: "'Geist Mono', monospace",
-                  fontSize: 11,
+                  fontSize: 10.5,
                   fontWeight: 600,
                   whiteSpace: "nowrap",
                   cursor: "pointer",
@@ -764,36 +781,36 @@ export default function Hero({ t }: { t: ReturnType<typeof getDictionary> }) {
               <button
                 onClick={() => setViewMode("bom")}
                 style={{
-                  padding: "6px 12px",
+                  padding: "5px 10px",
                   background: viewMode === "bom" ? `${accent}24` : "transparent",
                   color: viewMode === "bom" ? accent : "#a1a1aa",
                   border: "none",
                   fontFamily: "'Geist Mono', monospace",
-                  fontSize: 11,
+                  fontSize: 10.5,
                   fontWeight: 600,
                   whiteSpace: "nowrap",
                   cursor: "pointer",
                   transition: "background .15s ease",
                 }}
               >
-                {isEn ? "02 // DATA BOM" : "02 // DATOVÝ KUSOVNÍK (BOM)"}
+                {isEn ? "02 // DATA BOM" : "02 // DATOVÝ KUSOVNÍK"}
               </button>
               <button
                 onClick={() => setViewMode("payload")}
                 style={{
-                  padding: "6px 12px",
+                  padding: "5px 10px",
                   background: viewMode === "payload" ? "rgba(255,255,255,0.12)" : "transparent",
                   color: viewMode === "payload" ? "#fafafa" : "#a1a1aa",
                   border: "none",
                   fontFamily: "'Geist Mono', monospace",
-                  fontSize: 11,
+                  fontSize: 10.5,
                   fontWeight: 600,
                   whiteSpace: "nowrap",
                   cursor: "pointer",
                   transition: "background .15s ease",
                 }}
               >
-                03 // ERP TELEMETRIE & AUDIT
+                03 // ERP AUDIT
               </button>
             </div>
           </div>
@@ -801,9 +818,11 @@ export default function Hero({ t }: { t: ReturnType<typeof getDictionary> }) {
           {/* VIEW 1: Attio Node-Based Workflow Canvas */}
           {viewMode === "workflow" && (
             <div
+              key={`${activeTab}-workflow`}
+              className="attio-tab-content-morph"
               style={{
                 position: "relative",
-                padding: "clamp(24px, 3.5vw, 36px)",
+                padding: "clamp(18px, 2.5vw, 24px)",
                 backgroundImage: "radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px)",
                 backgroundSize: "24px 24px",
               }}
@@ -812,7 +831,7 @@ export default function Hero({ t }: { t: ReturnType<typeof getDictionary> }) {
                 style={{
                   display: "grid",
                   gridTemplateColumns: "repeat(auto-fit, minmax(min(280px, 100%), 1fr))",
-                  gap: 20,
+                  gap: 16,
                   alignItems: "stretch",
                   position: "relative",
                   zIndex: 2,
@@ -822,15 +841,17 @@ export default function Hero({ t }: { t: ReturnType<typeof getDictionary> }) {
                 <div
                   style={{
                     position: "relative",
-                    border: "1px solid rgba(255,255,255,0.14)",
-                    borderRadius: 10,
-                    background: "radial-gradient(120% 120% at 50% 0%, rgba(255,255,255,0.04) 0%, rgba(8,8,10,0.96) 100%)",
-                    padding: "22px 24px",
+                    border: "1px solid rgba(255,255,255,0.09)",
+                    borderRadius: 16,
+                    background: "rgba(12, 12, 16, 0.75)",
+                    backdropFilter: "blur(20px)",
+                    WebkitBackdropFilter: "blur(20px)",
+                    padding: "18px 20px",
                     display: "flex",
                     flexDirection: "column",
                     justifyContent: "space-between",
-                    gap: 16,
-                    boxShadow: "inset 0 1px 0 0 rgba(255,255,255,0.08)",
+                    gap: 12,
+                    boxShadow: "inset 0 1px 0 0 rgba(255,255,255,0.08), 0 20px 40px -15px rgba(0,0,0,0.7)",
                     overflow: "hidden",
                   }}
                 >
@@ -849,21 +870,6 @@ export default function Hero({ t }: { t: ReturnType<typeof getDictionary> }) {
                       border: "2px solid #08080a",
                       boxShadow: `0 0 8px ${accent}`,
                       zIndex: 4,
-                    }}
-                  />
-
-                  {/* Active Laser Scanning Beam */}
-                  <div
-                    style={{
-                      position: "absolute",
-                      left: 0,
-                      right: 0,
-                      height: 2,
-                      background: `linear-gradient(90deg, transparent 0%, ${accent} 50%, transparent 100%)`,
-                      boxShadow: `0 0 14px 3px ${accent}`,
-                      animation: "scanBeam 2.4s ease-in-out infinite",
-                      pointerEvents: "none",
-                      zIndex: 5,
                     }}
                   />
 
@@ -888,7 +894,7 @@ export default function Hero({ t }: { t: ReturnType<typeof getDictionary> }) {
                         RAW_INPUT
                       </span>
                     </div>
-                    <div style={{ fontFamily: "'Unbounded', sans-serif", fontSize: 15, fontWeight: 700, color: "#ffffff", lineHeight: 1.35, marginBottom: 10 }}>
+                    <div style={{ fontFamily: "'Geist', -apple-system, sans-serif", fontSize: 16, fontWeight: 700, color: "#ffffff", lineHeight: 1.35, marginBottom: 10 }}>
                       {current.inputTitle}
                     </div>
                     <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 12, color: "#a1a1aa", lineHeight: 1.5, background: "rgba(0,0,0,0.45)", border: "1px solid rgba(255,255,255,0.06)", borderRadius: 6, padding: "10px 12px", marginBottom: 12 }}>
@@ -913,24 +919,56 @@ export default function Hero({ t }: { t: ReturnType<typeof getDictionary> }) {
                       </div>
                     )}
                     {activeTab === "hosp" && (
-                      <div style={{ background: "rgba(0,0,0,0.6)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 6, padding: "12px", fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#a1a1aa", lineHeight: 1.45 }}>
-                        <div style={{ color: "#fafafa", marginBottom: 2 }}>M. Weber (München, DE)</div>
-                        <div>Booking.com ID: #BKG-99218 · Deluxe Suite #302</div>
-                        <div style={{ color: accent, marginTop: 4 }}>{isEn ? "Arrival: today 22:45 · Contactless PIN *8821#" : "Příjezd: Dnes 22:45 · Bezkontaktní PIN *8821#"}</div>
+                      <div style={{ background: "rgba(0,0,0,0.6)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 6, padding: "12px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
+                        <svg width="110" height="42" viewBox="0 0 110 42" fill="none" style={{ flexShrink: 0 }}>
+                          <rect x="10" y="6" width="90" height="30" rx="4" stroke={accent} strokeWidth="1.5" fill="rgba(52,211,153,0.06)" />
+                          <rect x="20" y="13" width="14" height="14" rx="2" stroke="rgba(255,255,255,0.4)" strokeWidth="1" />
+                          <line x1="42" y1="16" x2="88" y2="16" stroke="rgba(255,255,255,0.5)" strokeWidth="2" strokeLinecap="round" />
+                          <line x1="42" y1="24" x2="72" y2="24" stroke={accent} strokeWidth="2" strokeLinecap="round" />
+                        </svg>
+                        <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: "#a1a1aa", lineHeight: 1.4, textAlign: "right" }}>
+                          <div style={{ color: "#fafafa" }}>M. Weber · Suite #302</div>
+                          <div style={{ color: accent }}>{isEn ? "PIN *8821# · Mews sync" : "PIN *8821# · Mews sync"}</div>
+                        </div>
                       </div>
                     )}
                     {activeTab === "gastro" && (
-                      <div style={{ background: "rgba(0,0,0,0.6)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 6, padding: "12px", fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#a1a1aa", lineHeight: 1.45 }}>
-                        <div style={{ color: "#fafafa", marginBottom: 2 }}>{isEn ? "Return: OBJ-88219 (Shoptet)" : "Vratka: OBJ-88219 (Shoptet)"}</div>
-                        <div>{isEn ? "DPD tracking code: #DPD-CZ-88219" : "Sledovací kód DPD: #DPD-CZ-88219"}</div>
-                        <div style={{ color: accent, marginTop: 4 }}>{isEn ? "Status: packaging damage verified (99.4%)" : "Stav: Mechanické poškození obalu ověřeno (99.4%)"}</div>
+                      <div style={{ background: "rgba(0,0,0,0.6)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 6, padding: "12px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
+                        <svg width="110" height="42" viewBox="0 0 110 42" fill="none" style={{ flexShrink: 0 }}>
+                          <rect x="6" y="8" width="98" height="26" rx="3" stroke="rgba(255,255,255,0.2)" fill="rgba(255,255,255,0.02)" />
+                          <line x1="16" y1="12" x2="16" y2="30" stroke={accent} strokeWidth="2" />
+                          <line x1="22" y1="12" x2="22" y2="30" stroke="rgba(255,255,255,0.6)" strokeWidth="1" />
+                          <line x1="28" y1="12" x2="28" y2="30" stroke="rgba(255,255,255,0.6)" strokeWidth="2.5" />
+                          <line x1="36" y1="12" x2="36" y2="30" stroke={accent} strokeWidth="1.5" />
+                          <line x1="44" y1="12" x2="44" y2="30" stroke="rgba(255,255,255,0.6)" strokeWidth="2" />
+                          <line x1="52" y1="12" x2="52" y2="30" stroke={accent} strokeWidth="2.5" />
+                          <line x1="60" y1="12" x2="60" y2="30" stroke="rgba(255,255,255,0.6)" strokeWidth="1" />
+                          <line x1="68" y1="12" x2="68" y2="30" stroke="rgba(255,255,255,0.6)" strokeWidth="3" />
+                          <line x1="76" y1="12" x2="76" y2="30" stroke={accent} strokeWidth="2" />
+                          <line x1="84" y1="12" x2="84" y2="30" stroke="rgba(255,255,255,0.6)" strokeWidth="1.5" />
+                          <line x1="92" y1="12" x2="92" y2="30" stroke="rgba(255,255,255,0.6)" strokeWidth="2" />
+                        </svg>
+                        <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: "#a1a1aa", lineHeight: 1.4, textAlign: "right" }}>
+                          <div style={{ color: "#fafafa" }}>OBJ-88219 · DPD</div>
+                          <div style={{ color: accent }}>{isEn ? "Damage 99.4% verified" : "Poškození ověřeno 99.4%"}</div>
+                        </div>
                       </div>
                     )}
                     {activeTab === "real" && (
-                      <div style={{ background: "rgba(0,0,0,0.6)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 6, padding: "12px", fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#a1a1aa", lineHeight: 1.45 }}>
-                        <div style={{ color: "#fafafa", marginBottom: 2 }}>{isEn ? "ČÚZK Land Registry: Prague 7, LV 1842" : "Katastr ČÚZK: Praha 7, LV 1842"}</div>
-                        <div>{isEn ? "Area: 640 m² · Zoning SV-5" : "Výměra: 640 m² · Funkční využití SV-5"}</div>
-                        <div style={{ color: accent, marginTop: 4 }}>{isEn ? "Net annual yield: 6.84 % (NOI)" : "Čistý roční výnos: 6.84 % (NOI)"}</div>
+                      <div style={{ background: "rgba(0,0,0,0.6)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 6, padding: "12px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
+                        <svg width="110" height="42" viewBox="0 0 110 42" fill="none" style={{ flexShrink: 0 }}>
+                          <polygon points="12,34 32,8 78,6 98,26 64,36" stroke={accent} strokeWidth="1.5" fill="rgba(52,211,153,0.08)" />
+                          <line x1="32" y1="8" x2="64" y2="36" stroke="rgba(255,255,255,0.2)" strokeDasharray="2 2" />
+                          <circle cx="32" cy="8" r="2.5" fill={accent} />
+                          <circle cx="78" cy="6" r="2.5" fill={accent} />
+                          <circle cx="98" cy="26" r="2.5" fill={accent} />
+                          <circle cx="64" cy="36" r="2.5" fill={accent} />
+                          <circle cx="12" cy="34" r="2.5" fill={accent} />
+                        </svg>
+                        <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: "#a1a1aa", lineHeight: 1.4, textAlign: "right" }}>
+                          <div style={{ color: "#fafafa" }}>Parc. #412/18 Holešovice</div>
+                          <div style={{ color: accent }}>ČÚZK LV 1842 · SV-5</div>
+                        </div>
                       </div>
                     )}
                   </div>
@@ -946,21 +984,20 @@ export default function Hero({ t }: { t: ReturnType<typeof getDictionary> }) {
                 <div
                   style={{
                     position: "relative",
-                    border: `1px solid ${accent}`,
-                    borderRadius: 10,
-                    background: `radial-gradient(120% 120% at 50% 0%, ${accent}16 0%, rgba(9,15,12,0.97) 100%)`,
-                    padding: "22px 24px",
+                    border: `1px solid rgba(52, 211, 153, 0.45)`,
+                    borderRadius: 16,
+                    background: "rgba(14, 22, 18, 0.8)",
+                    backdropFilter: "blur(20px)",
+                    WebkitBackdropFilter: "blur(20px)",
+                    padding: "18px 20px",
                     display: "flex",
                     flexDirection: "column",
                     justifyContent: "space-between",
-                    gap: 16,
-                    boxShadow: `0 0 50px ${accent}26, inset 0 1px 0 0 rgba(52,211,153,0.45)`,
+                    gap: 12,
+                    boxShadow: `0 0 50px rgba(52,211,153,0.18), inset 0 1px 0 0 rgba(52,211,153,0.45)`,
                     overflow: "hidden",
                   }}
                 >
-                  {/* Active Neural Scanning Beam across AI Core */}
-                  <div className="neural-scan-line" />
-
                   {/* Socket Port IN on left */}
                   <div
                     aria-hidden="true"
@@ -1019,8 +1056,27 @@ export default function Hero({ t }: { t: ReturnType<typeof getDictionary> }) {
                         LATENCY: {current.latency}
                       </span>
                     </div>
-                    <div style={{ fontFamily: "'Unbounded', sans-serif", fontSize: 15, fontWeight: 700, color: "#ffffff", lineHeight: 1.35, marginBottom: 12 }}>
+                    <div style={{ fontFamily: "'Geist', -apple-system, sans-serif", fontSize: 16, fontWeight: 700, color: "#ffffff", lineHeight: 1.35, marginBottom: 8 }}>
                       {current.agentTitle}
+                    </div>
+                    {/* Live Processing Telemetry Equalizer */}
+                    <div style={{ display: "flex", alignItems: "center", gap: 3, marginBottom: 12, padding: "4px 8px", background: "rgba(52,211,153,0.06)", border: "1px solid rgba(52,211,153,0.18)", borderRadius: 4, width: "fit-content" }}>
+                      {[10, 16, 8, 14, 18, 12, 16, 9].map((h, i) => (
+                        <span
+                          key={i}
+                          style={{
+                            display: "inline-block",
+                            width: 2.5,
+                            height: h,
+                            background: accent,
+                            borderRadius: 1.5,
+                            animation: `streamBar 1.1s ease-in-out infinite alternate ${i * 0.12}s`,
+                          }}
+                        />
+                      ))}
+                      <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 9.5, color: accent, marginLeft: 6, letterSpacing: ".05em", fontWeight: 700 }}>
+                        REAL-TIME INFERENCE
+                      </span>
                     </div>
                     <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                       {current.agentDetails.map((detail, idx) => (
@@ -1056,15 +1112,17 @@ export default function Hero({ t }: { t: ReturnType<typeof getDictionary> }) {
                 <div
                   style={{
                     position: "relative",
-                    border: "1px solid rgba(255,255,255,0.18)",
-                    borderRadius: 10,
-                    background: "radial-gradient(120% 120% at 50% 0%, rgba(255,255,255,0.04) 0%, rgba(8,8,10,0.96) 100%)",
-                    padding: "22px 24px",
+                    border: "1px solid rgba(255,255,255,0.09)",
+                    borderRadius: 16,
+                    background: "rgba(12, 12, 16, 0.75)",
+                    backdropFilter: "blur(20px)",
+                    WebkitBackdropFilter: "blur(20px)",
+                    padding: "18px 20px",
                     display: "flex",
                     flexDirection: "column",
                     justifyContent: "space-between",
-                    gap: 16,
-                    boxShadow: "inset 0 1px 0 0 rgba(255,255,255,0.08)",
+                    gap: 12,
+                    boxShadow: "inset 0 1px 0 0 rgba(255,255,255,0.08), 0 20px 40px -15px rgba(0,0,0,0.7)",
                   }}
                 >
                   {/* Socket Port IN on left */}
@@ -1105,7 +1163,7 @@ export default function Hero({ t }: { t: ReturnType<typeof getDictionary> }) {
                         COMMITTED
                       </span>
                     </div>
-                    <div style={{ fontFamily: "'Unbounded', sans-serif", fontSize: 15, fontWeight: 700, color: "#ffffff", lineHeight: 1.35, marginBottom: 8 }}>
+                    <div style={{ fontFamily: "'Geist', -apple-system, sans-serif", fontSize: 16, fontWeight: 700, color: "#ffffff", lineHeight: 1.35, marginBottom: 8 }}>
                       {current.outputTarget}
                     </div>
                     <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 12, color: "#a1a1aa", lineHeight: 1.5, background: "rgba(0,0,0,0.45)", border: "1px solid rgba(255,255,255,0.06)", borderRadius: 6, padding: "10px 12px" }}>
@@ -1126,6 +1184,8 @@ export default function Hero({ t }: { t: ReturnType<typeof getDictionary> }) {
           {/* VIEW 2: Attio-Style High-Density Data Grid (BOM & Parameters Table) */}
           {viewMode === "bom" && (
             <div
+              key={`${activeTab}-bom`}
+              className="attio-tab-content-morph"
               style={{
                 padding: "24px 28px",
                 background: "#060608",
@@ -1175,6 +1235,8 @@ export default function Hero({ t }: { t: ReturnType<typeof getDictionary> }) {
           {/* VIEW 3: Attio Enterprise ERP Telemetry & Audit Inspector */}
           {viewMode === "payload" && (
             <div
+              key={`${activeTab}-payload`}
+              className="attio-tab-content-morph"
               style={{
                 padding: "24px 28px",
                 background: "#050507",
@@ -1350,7 +1412,7 @@ export default function Hero({ t }: { t: ReturnType<typeof getDictionary> }) {
                       padding: "10px 12px",
                       background: "rgba(255,255,255,0.02)",
                       border: "1px solid rgba(255,255,255,0.06)",
-                      borderRadius: 6,
+                      borderRadius: 9999,
                       fontFamily: "'Geist Mono', monospace",
                       fontSize: 10,
                       color: "#a1a1aa",
@@ -1372,13 +1434,13 @@ export default function Hero({ t }: { t: ReturnType<typeof getDictionary> }) {
           {/* Bottom Bar: Concrete Management Outcome & Direct Action Links */}
           <div
             style={{
-              padding: "16px 24px",
+              padding: "12px 20px",
               borderTop: "1px solid rgba(255,255,255,0.08)",
               background: "rgba(0,0,0,0.7)",
               display: "flex",
               alignItems: "center",
               justifyContent: "space-between",
-              gap: 16,
+              gap: 14,
               flexWrap: "wrap",
             }}
           >
@@ -1416,8 +1478,8 @@ export default function Hero({ t }: { t: ReturnType<typeof getDictionary> }) {
                   display: "inline-flex",
                   alignItems: "center",
                   gap: 6,
-                  padding: "7px 14px",
-                  borderRadius: 5,
+                  padding: "8px 16px",
+                  borderRadius: 9999,
                   background: "rgba(255,255,255,0.06)",
                   border: "1px solid rgba(255,255,255,0.14)",
                   transition: "all 0.15s ease",
@@ -1436,8 +1498,8 @@ export default function Hero({ t }: { t: ReturnType<typeof getDictionary> }) {
                   display: "inline-flex",
                   alignItems: "center",
                   gap: 6,
-                  padding: "7px 14px",
-                  borderRadius: 5,
+                  padding: "8px 16px",
+                  borderRadius: 9999,
                   background: `${accent}14`,
                   border: `1px solid ${accent}33`,
                   transition: "all 0.15s ease",

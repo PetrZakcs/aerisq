@@ -147,30 +147,30 @@ export default function TechMarquee({ t, lang }: { t: ReturnType<typeof getDicti
     <section
       id="stack"
       data-parity="stack"
-      style={{ maxWidth: 1280, margin: "0 auto", padding: "clamp(48px,7vw,84px) clamp(20px,4vw,48px)", borderTop: "1px solid rgba(255,255,255,.08)" }}
+      style={{ maxWidth: 1280, margin: "0 auto", padding: "clamp(28px,4vw,44px) clamp(20px,4vw,48px)", borderTop: "1px solid rgba(255,255,255,.08)" }}
     >
-      <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 12, color: "#34d399", letterSpacing: ".08em", marginBottom: 14, textTransform: "uppercase" }}>
+      <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11.5, color: "#34d399", letterSpacing: ".08em", marginBottom: 10, textTransform: "uppercase" }}>
         {t.stackEyebrow}
       </div>
-      <h2 style={{ fontFamily: "'Unbounded', sans-serif", fontSize: "clamp(24px,3vw,34px)", fontWeight: 800, letterSpacing: "-.02em", margin: "0 0 12px", lineHeight: 1.25 }}>
+      <h2 style={{ fontFamily: "'Geist', -apple-system, sans-serif", fontSize: "clamp(22px,2.6vw,30px)", fontWeight: 800, letterSpacing: "-.03em", margin: "0 0 10px", lineHeight: 1.25 }}>
         {t.stackTitle}
       </h2>
-      <p style={{ color: "#a1a1aa", fontFamily: "'Geist', sans-serif", fontSize: 15, lineHeight: 1.6, margin: "0 0 40px", maxWidth: 780 }}>{t.stackSub}</p>
+      <p style={{ color: "#a1a1aa", fontFamily: "'Geist', sans-serif", fontSize: 14, lineHeight: 1.55, margin: "0 0 24px", maxWidth: 760 }}>{t.stackSub}</p>
 
       <div className="tech-marquee" role="list" aria-label="Ecosystem & Systems AerisQ integrates with">
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, marginBottom: 8 }}>
-          <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#34d399", letterSpacing: ".06em", textTransform: "uppercase", fontWeight: 600 }}>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, marginBottom: 6 }}>
+          <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: "#34d399", letterSpacing: ".06em", textTransform: "uppercase", fontWeight: 600 }}>
             01 · {t.stackErpLabel}
           </span>
-          <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#71717a" }}>{isEn ? "Direct API & DB connectors, no migration" : "Přímé API & DB konektory bez migrace"}</span>
+          <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: "#71717a" }}>{isEn ? "Direct API & DB connectors, no migration" : "Přímé API & DB konektory bez migrace"}</span>
         </div>
         <Row isEn={isEn} chips={tier1} />
 
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, margin: "24px 0 8px" }}>
-          <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#34d399", letterSpacing: ".06em", textTransform: "uppercase", fontWeight: 600 }}>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, margin: "14px 0 6px" }}>
+          <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: "#34d399", letterSpacing: ".06em", textTransform: "uppercase", fontWeight: 600 }}>
             02 · {t.stackAiLabel}
           </span>
-          <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#71717a" }}>{isEn ? "LLM layers, orchestration & secured database" : "LLM vrstvy, orchestrace & zabezpečená databáze"}</span>
+          <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: "#71717a" }}>{isEn ? "LLM layers, orchestration & secured database" : "LLM vrstvy, orchestrace & zabezpečená databáze"}</span>
         </div>
         <Row isEn={isEn} chips={tier2} reverse />
       </div>

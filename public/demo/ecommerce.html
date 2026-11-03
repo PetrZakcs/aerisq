@@ -368,6 +368,7 @@ body.app-mode .content{padding:0;gap:0}
   <b>Veřejná ukázka</b>
   <span class="muted-s">smyšlená data · plnou verzi stavíme nad vaším e-shopem</span>
   <span class="sp">
+    <a href="/demo/ecommerce-3d.html" style="color:#34d399;font-weight:600;display:inline-flex;align-items:center;gap:4px">3D digitální dvojče skladu →</a>
     <a href="/case-studies/ecommerce">← <span class="hide-m">Zpět na </span>případovou studii</a>
     <a class="hide-m" href="/">Web AerisQ</a>
     <a class="cta" href="/case-studies/ecommerce#hovor">Domluvit hovor</a>
@@ -485,7 +486,7 @@ const STATE = {
       time: 'Dnes, 11:42',
       duration: '02:14',
       topic: 'Změna doručení před odjezdem: Přesměrování do výdejního boxu',
-      sentiment: 'Nervózní ➔ Nadšený (10/10)',
+      sentiment: 'Nervózní → Nadšený (10/10)',
       sentimentScore: 10,
       debrief: {
         summary: 'Zákazník urgentně volal před neplánovanou služební cestou do Brna. Potřeboval balík #AQ-89421 přesměrovat z domácí adresy v Praze do výdejního boxu u brněnského nádraží ještě před odpoledním svozem dopravce.',
@@ -520,7 +521,7 @@ const STATE = {
       time: 'Dnes, 10:15',
       duration: '01:45',
       topic: 'Okamžitá výměna velikosti a bezpapírová vratka do Z-Boxu',
-      sentiment: 'Nejistý ➔ Nadšený (10/10)',
+      sentiment: 'Nejistý → Nadšený (10/10)',
       sentimentScore: 10,
       debrief: {
         summary: 'Zákazník obdržel trekové boty ve velikosti 42, ale při zkoušení doma v ponožce zjistil, že potřebuje vel. 43. Operátor přímo během hovoru ověřil stav skladu, rezervoval vel. 43 a vygeneroval bezpapírový vratkový PIN pro samoobslužný Z-Box.',
@@ -555,7 +556,7 @@ const STATE = {
       time: 'Dnes, 09:12',
       duration: '02:05',
       topic: 'Garance naskladnění z ranní rampy (ASN) a expresní expedice',
-      sentiment: 'Obezřetný ➔ Plně uklidněný (10/10)',
+      sentiment: 'Obezřetný → Plně uklidněný (10/10)',
       sentimentScore: 10,
       debrief: {
         summary: 'Zákazník plánuje v sobotu brzy ráno odjezd do Tater a nutně potřeboval ověřit, zda zboží označené jako "naskladňuje se" stihne dorazit do pátku. Operátor díky živé skladové synchronizaci viděl, že závoz ZAV-104 byl ráno v 08:15 složen na rampě 2, zkontrolován čtečkou čárových kódů a položka je již v balicí frontě.',
@@ -683,6 +684,7 @@ const STATE = {
 
 const NAV_ITEMS = [
   { key: 'prehled', label: 'Přehled', short: 'Přehled', icon: '<path d="M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z"/>', count: '' },
+  { key: 'eshop', label: 'E-shop výloha & košík', short: 'E-shop', icon: '<path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>', count: 'Live nákup' },
   { key: 'katalog', label: 'Katalog & AI Studio', short: 'Katalog', icon: '<path d="M4 16l4.586-4.586a2 2 0 0 1 2.828 0L16 16m-2-2l1.586-1.586a2 2 0 0 1 2.828 0L20 14m-6-6h.01M6 20h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2z"/>', count: '1 čeká' },
   { key: 'sklad', label: 'Expedice & Balíkobot', short: 'Expedice', icon: '<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16zM3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"/>', count: 'Balíkobot' },
   { key: 'hovory', label: 'Call centrum & Voice AI', short: 'Hovory', icon: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>', count: '3 nahrávky' },
@@ -783,7 +785,7 @@ function openDrawer(html, title) {
   d.innerHTML = `
     <div class="dh-head">
       <h3>${title}</h3>
-      <button onclick="closeDrawer()" class="btn" style="min-width:38px;min-height:38px;padding:0;display:grid;place-items:center;font-size:16px;border-radius:6px" aria-label="Zavřít">✕</button>
+      <button onclick="closeDrawer()" class="btn" style="min-width:38px;min-height:38px;padding:0;display:grid;place-items:center;font-size:18px;border-radius:6px" aria-label="Zavřít">&times;</button>
     </div>
     <div class="dh-body">${html}</div>
     <div class="dh-foot">
@@ -1093,7 +1095,7 @@ function renderPhone() {
             <div style="font-size:12.5px;font-weight:500;margin-top:6px">${d.items}</div>
             <div style="font-size:11.5px;color:var(--muted)">${d.diff}</div>
             ${d.status === 'pending'
-              ? `<button class="m-btn" style="padding:9px;font-size:12px;margin-top:4px" onclick="mScanSupplier('${d.id}')">Naskenovat paletu na rampě ➔</button>`
+              ? `<button class="m-btn" style="padding:9px;font-size:12px;margin-top:4px" onclick="mScanSupplier('${d.id}')">Naskenovat paletu na rampě →</button>`
               : `<div class="status-pill ok" style="width:100%;justify-content:center;font-size:11px;padding:6px;margin-top:4px">✓ Zapsáno do skladového stavu e-shopu</div>`}
           </div>
         `).join('')}
@@ -1115,7 +1117,7 @@ function renderPhone() {
             ${idx === 0 ? `
               <div style="width:100%;height:170px;border-radius:12px;overflow:hidden;position:relative;background:#000;margin-bottom:4px">
                 <img src="${r.imgAudit}" alt="Foto vratky z PDA" style="width:100%;height:100%;object-fit:cover;display:block">
-                <span style="position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.75);backdrop-filter:blur(8px);color:#34d399;font-size:10.5px;font-weight:600;padding:3px 8px;border-radius:5px;font-family:var(--f-num)">📷 PDA optika · 14:02</span>
+                <span style="position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.75);backdrop-filter:blur(8px);color:#34d399;font-size:10.5px;font-weight:600;padding:3px 8px;border-radius:5px;font-family:var(--f-num)">PDA optika · 14:02</span>
               </div>
             ` : ''}
             <div class="m-row" style="align-items:flex-start">
@@ -1149,7 +1151,7 @@ function renderPhone() {
 
       <button class="m-btn" onclick="mDispatchBatch()">
         <svg class="i" viewBox="0 0 24 24" style="stroke:currentColor;fill:none;stroke-width:2.2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
-        Předat hromadný svoz kurýrovi (3 balíky) ➔
+        Předat hromadný svoz kurýrovi (3 balíky) →
       </button>
 
       <div class="m-sec">
@@ -1172,7 +1174,7 @@ function renderPhone() {
             <div style="font-size:12.5px;color:var(--ink-2);margin-top:4px">${x.items}</div>
             <div class="m-row" style="margin-top:6px">
               <span class="mono" style="font-size:11.5px;color:var(--good);font-weight:600">${x.tracking}</span>
-              <button class="btn" style="padding:4px 10px;font-size:11px" onclick="mReprintLabel('${x.id}')">🖨️ ZPL tisk</button>
+              <button class="btn" style="padding:4px 10px;font-size:11px" onclick="mReprintLabel('${x.id}')">ZPL tisk</button>
             </div>
           </div>
         `).join('')}
@@ -1200,7 +1202,7 @@ function renderPhone() {
         <div style="font-size:13px;font-weight:600;margin-top:6px;color:var(--ink)">${c.topic}</div>
         
         <div style="background:var(--panel-2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-top:6px;display:flex;flex-direction:column;gap:4px">
-          <b style="font-size:11px;color:var(--good)">⚡ Automatické akce bez klikání:</b>
+          <b style="font-size:11px;color:var(--good)">Automatické akce bez klikání:</b>
           <div style="font-size:11.5px;color:var(--ink-2);line-height:1.4">
             ${c.debrief.actions.map(a => `• ${a}`).join('<br>')}
           </div>
@@ -1344,6 +1346,128 @@ function renderView() {
         </div>
       </div>
     `;
+  } else if (STATE.tab === 'eshop') {
+    tTitle.textContent = 'E-shop výloha (OmniStore B2C / D2C)';
+    tSub.textContent = 'Zákaznická výloha s reálnou synchronizací skladu: Shoptet Enterprise ↔ OmniFlow WMS ↔ Pohoda';
+    v.innerHTML = `
+      <div style="display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:20px;align-items:start">
+        <div class="panel-card" style="margin-bottom:0">
+          <div class="panel-head">
+            <div>
+              <h2>Katalog produktů na e-shopu (Live skladem)</h2>
+              <span class="muted" style="font-size:12.5px">Každá objednávka okamžitě generuje webhook do skladu a spouští vychystání roboty AMR</span>
+            </div>
+            <a href="/demo/ecommerce-3d" class="btn primary" style="font-size:12px;padding:6px 12px;text-decoration:none">
+              <svg class="i" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+              Sledovat ve 3D robotickém skladu →
+            </a>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:10px">
+            <div style="border:1px solid var(--line);border-radius:var(--r);background:var(--panel);padding:14px;display:flex;flex-direction:column;gap:8px">
+              <div style="height:120px;background:#151820;border-radius:6px;display:grid;place-items:center;color:#34d399">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4l5 2 3-2 3 2 5-2v16l-5-1-3 1-3-1-5 1V4z"/><path d="M12 4v16"/><path d="M4 10h16"/></svg>
+              </div>
+              <div style="font-weight:700;font-size:14px">Bunda Trail Pro · Olivová · M</div>
+              <div style="font-size:12px;color:var(--muted)">Membrána 20 000 mm, YKK zipy, podlepené švy</div>
+              <div style="font-family:var(--f-num);font-size:11px;color:var(--good)">Regál A-02 · Skladem 14 ks</div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:8px">
+                <b style="font-family:var(--f-num);font-size:16px">3 290 Kč</b>
+                <button class="btn primary" style="padding:6px 12px;font-size:12px" onclick="showToast('Bunda Trail Pro vložena do košíku! Vyzkoušejte checkout vpravo.')">+ Koupit</button>
+              </div>
+            </div>
+
+            <div style="border:1px solid var(--line);border-radius:var(--r);background:var(--panel);padding:14px;display:flex;flex-direction:column;gap:8px">
+              <div style="height:120px;background:#151820;border-radius:6px;display:grid;place-items:center;color:#34d399">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h12l-1.5 18-4.5-2-4.5 2L6 3z"/><path d="M12 9v10"/></svg>
+              </div>
+              <div style="font-weight:700;font-size:14px">Legíny Run Speed · Černé · S</div>
+              <div style="font-size:12px;color:var(--muted)">Rychleschnoucí kompresní úplet, reflexní potisk</div>
+              <div style="font-family:var(--f-num);font-size:11px;color:var(--good)">Regál B-01 · Skladem 42 ks</div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:8px">
+                <b style="font-family:var(--f-num);font-size:16px">990 Kč</b>
+                <button class="btn primary" style="padding:6px 12px;font-size:12px" onclick="showToast('Legíny Run Speed vloženy do košíku!')">+ Koupit</button>
+              </div>
+            </div>
+
+            <div style="border:1px solid var(--line);border-radius:var(--r);background:var(--panel);padding:14px;display:flex;flex-direction:column;gap:8px">
+              <div style="height:120px;background:#151820;border-radius:6px;display:grid;place-items:center;color:#34d399">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 17l4-9 6 1 4 3 6 1v4H2z"/><path d="M6 8l3 4"/></svg>
+              </div>
+              <div style="font-weight:700;font-size:14px">Boty Trail Alpine · Šedé · 42</div>
+              <div style="font-size:12px;color:var(--muted)">Vibram Megagrip, drop 4 mm, tlumení EVA pěnou</div>
+              <div style="font-family:var(--f-num);font-size:11px;color:var(--good)">Regál C-04 · Skladem 8 ks</div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:8px">
+                <b style="font-family:var(--f-num);font-size:16px">2 790 Kč</b>
+                <button class="btn primary" style="padding:6px 12px;font-size:12px" onclick="showToast('Boty Trail Alpine vloženy do košíku!')">+ Koupit</button>
+              </div>
+            </div>
+
+            <div style="border:1px solid var(--line);border-radius:var(--r);background:var(--panel);padding:14px;display:flex;flex-direction:column;gap:8px">
+              <div style="height:120px;background:#151820;border-radius:6px;display:grid;place-items:center;color:#34d399">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 4L3 8l3 3 1-1v10h10V10l1 1 3-3-4-4-3 2-4-2z"/></svg>
+              </div>
+              <div style="font-weight:700;font-size:14px">Triko Basic Merino · Bílé · L</div>
+              <div style="font-size:12px;color:var(--muted)">100% bio bavlna 180 g/m², předepraný úplet</div>
+              <div style="font-family:var(--f-num);font-size:11px;color:var(--good)">Regál A-05 · Skladem 120 ks</div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:8px">
+                <b style="font-family:var(--f-num);font-size:16px">490 Kč</b>
+                <button class="btn primary" style="padding:6px 12px;font-size:12px" onclick="showToast('Triko Basic Merino vloženo do košíku!')">+ Koupit</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Checkout / Webhook Simulator Panel -->
+        <div class="panel-card" style="margin-bottom:0">
+          <div class="panel-head">
+            <h2>Rychlý nákup & Webhook</h2>
+            <span class="status-pill ok">Shoptet API</span>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div>
+              <label class="eyebrow" style="display:block;margin-bottom:4px">Vybrané položky</label>
+              <div style="padding:10px;background:var(--panel);border:1px solid var(--line);border-radius:6px;font-size:13px;display:flex;justify-content:space-between">
+                <span>Bunda Trail Pro · Olivová · M</span>
+                <b>3 290 Kč</b>
+              </div>
+            </div>
+
+            <div>
+              <label class="eyebrow" style="display:block;margin-bottom:4px">Zvolený dopravce</label>
+              <select style="width:100%;height:36px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:0 10px;font-size:13px">
+                <option>Zásilkovna / Packeta (Výdejní místo)</option>
+                <option>DPD Private (Doručení na adresu)</option>
+                <option>PPL Parcel Connect</option>
+                <option>GLS Express</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="eyebrow" style="display:block;margin-bottom:4px">Zákazník</label>
+              <input type="text" value="Jan Novotný · Brno" style="width:100%;height:36px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:0 10px;font-size:13px" />
+            </div>
+
+            <div style="background:#0e1014;border:1px solid rgba(52,211,153,.3);border-radius:8px;padding:12px;font-family:var(--f-num);font-size:11.5px;color:#34d399">
+              <div style="color:var(--muted);font-size:10px;margin-bottom:4px">AUTOMATICKÝ WEBHOOK DISPATCH</div>
+              <div>POST /api/orders/webhook</div>
+              <div>Status: 200 OK (24 ms)</div>
+              <div style="color:#fafafa;margin-top:4px">Pohoda ERP: Faktura vystavena</div>
+              <div style="color:#fafafa">Balíkobot: ZPL štítek vytištěn</div>
+            </div>
+
+            <button class="btn primary" style="padding:12px;font-size:14px;justify-content:center" onclick="showToast('Objednávka byla odeslána do skladu! Spusťte 3D demo pro zobrazení robotického vychystání.')">
+              Dokončit nákup → Odeslat do skladu
+            </button>
+
+            <a href="/demo/ecommerce-3d" class="btn" style="text-align:center;justify-content:center;font-size:13px;text-decoration:none">
+              Otevřít 3D sklad (Sledovat AMR roboty) →
+            </a>
+          </div>
+        </div>
+      </div>
+    `;
   } else if (STATE.tab === 'katalog') {
     tTitle.textContent = 'Katalog & AI Vizuální Studio';
     tSub.textContent = 'Automatizovaná pipeline: dodavatelský feed → AI copy → AI Studio & Lifestyle foto → 1-click publikace';
@@ -1381,7 +1505,7 @@ function renderView() {
                   <b>${p.priceSell}</b> <span class="good" style="font-size:11.5px">(${p.margin})</span>
                 </div>
                 ${p.status === 'pending' 
-                  ? `<button class="btn primary" style="padding:6px 12px;font-size:12.5px" onclick="event.stopPropagation();approveProduct('${p.id}')">Schválit ➔</button>` 
+                  ? `<button class="btn primary" style="padding:6px 12px;font-size:12.5px" onclick="event.stopPropagation();approveProduct('${p.id}')">Schválit →</button>` 
                   : `<span class="good" style="font-size:12.5px;font-weight:600">✓ Live na e-shopu</span>`}
               </div>
             </div>
@@ -1412,9 +1536,9 @@ function renderView() {
           </div>
           <div class="sentiment-arc">
             <span>Nervózní (3/10)</span>
-            <span style="color:#a1a1aa">➔</span>
-            <span>⚡ AI Zásah</span>
-            <span style="color:#a1a1aa">➔</span>
+            <span style="color:#a1a1aa">→</span>
+            <span>AI Zásah</span>
+            <span style="color:#a1a1aa">→</span>
             <span style="font-weight:700">Nadšený (10/10)</span>
           </div>
         </div>
@@ -1454,10 +1578,10 @@ function renderView() {
                   <td>
                     <div style="max-width:320px;font-size:12px;color:var(--ink-2);line-height:1.35">
                       <b>✓ AI Shrnutí:</b> ${c.debrief.summary.slice(0, 80)}…
-                      <div class="muted" style="font-size:11px;margin-top:2px">⚡ Odezva zápisu do CRM: 2,4 s</div>
+                      <div class="muted" style="font-size:11px;margin-top:2px">Odezva zápisu do CRM: 2,4 s</div>
                     </div>
                   </td>
-                  <td><button class="btn" style="padding:6px 10px;font-size:12px" onclick="event.stopPropagation();viewCall('${c.id}')">Poslechnout & Rozbor ➔</button></td>
+                  <td><button class="btn" style="padding:6px 10px;font-size:12px" onclick="event.stopPropagation();viewCall('${c.id}')">Poslechnout & Rozbor →</button></td>
                 </tr>
               `).join('')}
             </tbody>
@@ -1486,12 +1610,12 @@ function renderView() {
             </div>
             <div style="font-size:13px;font-weight:600">${c.topic}</div>
             <div class="debrief-box" style="padding:10px;gap:6px">
-              <div class="dh" style="font-size:10px">⚡ Okamžitý rozbor pro volače (2,4 s)</div>
+              <div class="dh" style="font-size:10px">Okamžitý rozbor pro volače (2,4 s)</div>
               <p style="font-size:12px;margin:0;color:var(--ink);line-height:1.35">${c.debrief.summary}</p>
             </div>
             <div class="m-foot">
               <span class="muted" style="font-size:11px">GDPR přepis řeči</span>
-              <button class="btn primary" style="padding:5px 12px;font-size:12px" onclick="event.stopPropagation();viewCall('${c.id}')">Přehrát & Rozbor ➔</button>
+              <button class="btn primary" style="padding:5px 12px;font-size:12px" onclick="event.stopPropagation();viewCall('${c.id}')">Přehrát & Rozbor →</button>
             </div>
           </div>
         `).join('')}
@@ -1503,15 +1627,15 @@ function renderView() {
         </div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px">
           <div class="debrief-box">
-            <span class="dh">⚡ 1. Okamžitý přepis do textu</span>
+            <span class="dh">1. Okamžitý přepis do textu</span>
             <p style="font-size:12.5px;color:var(--ink);margin:0;line-height:1.4">Vše probíhá v privátním EU cloudu v souladu s GDPR. Během hovoru běží živý přepis řeči s rozlišením mluvčích.</p>
           </div>
           <div class="debrief-box">
-            <span class="dh">⚡ 2. Rozbor a zápis do CRM (2,4 s)</span>
+            <span class="dh">2. Rozbor a zápis do CRM (2,4 s)</span>
             <p style="font-size:12.5px;color:var(--ink);margin:0;line-height:1.4">Operátor nemusí po hovoru 5 minut psát poznámky — AI vygeneruje strukturované shrnutí a okamžitě ho propíše do e-shopu.</p>
           </div>
           <div class="debrief-box">
-            <span class="dh">⚡ 3. Zpětná vazba pro operátora</span>
+            <span class="dh">3. Zpětná vazba pro operátora</span>
             <p style="font-size:12.5px;color:var(--ink);margin:0;line-height:1.4">Okamžité doporučení pro další hovory, kontrola souladu s firemním manuálem a tipy na konverzi bez prodlev.</p>
           </div>
         </div>
@@ -1527,7 +1651,7 @@ function renderView() {
           <div>
             <div style="display:flex;align-items:center;gap:8px">
               <span class="eyebrow" style="color:var(--good)">Architektura logistiky</span>
-              <span class="status-pill ok">Musím mít vlastní sklad? ➔ NEMUSÍTE</span>
+              <span class="status-pill ok">Musím mít vlastní sklad? → NEMUSÍTE</span>
             </div>
             <h2 style="margin:4px 0 2px">Připojení expedice a logistiky k systému</h2>
           </div>
@@ -1625,14 +1749,14 @@ function renderView() {
                   </td>
                   <td>
                     <span style="font-size:12px;color:${d.status === 'received' ? 'var(--good)' : 'var(--muted)'};font-weight:600">
-                      ${d.status === 'received' ? '⚡ Vteřinový zápis do e-shopu' : 'Čeká na fyzický sken'}
+                      ${d.status === 'received' ? 'Vteřinový zápis do e-shopu' : 'Čeká na fyzický sken'}
                     </span>
                     <div class="muted" style="font-size:11px">${d.diff}</div>
                   </td>
                   <td>
                     ${d.status === 'pending'
-                      ? `<button class="btn primary" style="padding:4px 8px;font-size:12px" onclick="event.stopPropagation();scanSupplierDelivery('${d.id}')">Přijmout na rampě ➔</button>`
-                      : `<button class="btn" style="padding:4px 8px;font-size:12px" onclick="event.stopPropagation();viewDelivery('${d.id}')">Audit detail ➔</button>`}
+                      ? `<button class="btn primary" style="padding:4px 8px;font-size:12px" onclick="event.stopPropagation();scanSupplierDelivery('${d.id}')">Přijmout na rampě →</button>`
+                      : `<button class="btn" style="padding:4px 8px;font-size:12px" onclick="event.stopPropagation();viewDelivery('${d.id}')">Audit detail →</button>`}
                   </td>
                 </tr>
               `).join('')}
@@ -1659,8 +1783,8 @@ function renderView() {
               <div class="m-foot">
                 <span class="muted" style="font-size:11px">${d.diff}</span>
                 ${d.status === 'pending'
-                  ? `<button class="btn primary" style="padding:5px 10px;font-size:12px" onclick="event.stopPropagation();scanSupplierDelivery('${d.id}')">Naskenovat ➔</button>`
-                  : `<button class="btn" style="padding:5px 10px;font-size:12px" onclick="event.stopPropagation();viewDelivery('${d.id}')">Detail ➔</button>`}
+                  ? `<button class="btn primary" style="padding:5px 10px;font-size:12px" onclick="event.stopPropagation();scanSupplierDelivery('${d.id}')">Naskenovat →</button>`
+                  : `<button class="btn" style="padding:5px 10px;font-size:12px" onclick="event.stopPropagation();viewDelivery('${d.id}')">Detail →</button>`}
               </div>
             </div>
           `).join('')}
@@ -1739,7 +1863,7 @@ function renderView() {
               </div>
               <div class="m-foot">
                 <span class="muted" style="font-size:11px">ZPL tisk hotov</span>
-                <button class="btn" style="padding:4px 10px;font-size:12px" onclick="event.stopPropagation();viewDispatch('${x.id}')">Štítek ➔</button>
+                <button class="btn" style="padding:4px 10px;font-size:12px" onclick="event.stopPropagation();viewDispatch('${x.id}')">Štítek →</button>
               </div>
             </div>
           `).join('')}
@@ -1783,7 +1907,7 @@ function renderView() {
                   <td>
                     <div style="display:flex;align-items:center;gap:8px">
                       <img src="${r.imgAudit}" alt="Foto vratky" style="width:38px;height:38px;object-fit:cover;border-radius:4px;border:1px solid var(--line);flex:none">
-                      <span class="status-pill ok" style="font-size:11px">📷 Ověřeno</span>
+                      <span class="status-pill ok" style="font-size:11px">Ověřeno</span>
                     </div>
                   </td>
                   <td><span class="status-pill ok">${r.creditStatus}</span></td>
@@ -1806,7 +1930,7 @@ function renderView() {
                     <div class="muted" style="font-size:11px">${r.carrier} · <span class="mono">${r.order}</span></div>
                   </div>
                 </div>
-                <span class="status-pill ok">📷 Audit OK</span>
+                <span class="status-pill ok">Audit OK</span>
               </div>
               <div style="font-size:12.5px;color:var(--ink-2)">${r.items}</div>
               <div class="debrief-box" style="padding:10px;gap:4px">
@@ -1815,7 +1939,7 @@ function renderView() {
               </div>
               <div class="m-foot">
                 <span class="good" style="font-size:11.5px;font-weight:600">${r.creditStatus}</span>
-                <button class="btn" style="padding:4px 10px;font-size:12px" onclick="event.stopPropagation();viewReturn('${r.id}')">Foto detail ➔</button>
+                <button class="btn" style="padding:4px 10px;font-size:12px" onclick="event.stopPropagation();viewReturn('${r.id}')">Foto detail →</button>
               </div>
             </div>
           `).join('')}
@@ -1846,7 +1970,7 @@ function renderView() {
       <div class="panel-card">
         <div class="panel-head">
           <h2>Poslední vystavené faktury</h2>
-          <button class="btn" onclick="showToast('Export dokladů pro účetní systém byl vygenerován.')">Export pro účetní systém ➔</button>
+          <button class="btn" onclick="showToast('Export dokladů pro účetní systém byl vygenerován.')">Export pro účetní systém →</button>
         </div>
         
         <!-- Desktop table -->
@@ -1946,7 +2070,7 @@ function renderView() {
         </div>
         <div style="display:flex;gap:10px;margin-top:14px">
           <input type="text" id="chatInp" class="btn" style="flex:1;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:10px 14px" placeholder="Napište zprávu pro AI agenta (např. 'Máte skladem velikost XL?')..." onkeydown="if(event.key==='Enter')sendChat()">
-          <button class="btn primary" onclick="sendChat()">Odeslat ➔</button>
+          <button class="btn primary" onclick="sendChat()">Odeslat →</button>
         </div>
       </div>
     `;
@@ -2050,7 +2174,7 @@ function viewProduct(id) {
     </div>
 
     ${p.status === 'pending' ? `
-      <button class="btn primary" style="width:100%;padding:12px;font-size:14px" onclick="approveProduct('${p.id}');closeDrawer()">Schválit a publikovat na e-shop ➔</button>
+      <button class="btn primary" style="width:100%;padding:12px;font-size:14px" onclick="approveProduct('${p.id}');closeDrawer()">Schválit a publikovat na e-shop →</button>
     ` : `
       <div class="status-pill ok" style="padding:10px;justify-content:center;font-size:13px">✓ Produkt je aktivní na e-shopu</div>
     `}
@@ -2063,7 +2187,7 @@ function viewCall(id) {
   openDrawer(`
     <!-- INSTANT AI DEBRIEF -->
     <div class="debrief-box">
-      <div class="dh">⚡ Okamžité AI vyhodnocení pro volače (do 2,4 s po položení)</div>
+      <div class="dh">Okamžité AI vyhodnocení pro volače (do 2,4 s po položení)</div>
       <div style="font-size:13px;color:var(--ink);line-height:1.45">
         <b>Shrnutí hovoru:</b> ${c.debrief.summary}
       </div>
@@ -2126,7 +2250,7 @@ function simulateNewCall() {
     time: 'Právě teď',
     duration: '01:52',
     topic: 'Dotaz na termín doručení a stav balíku před Black Friday',
-    sentiment: 'Nervózní ➔ Spokojený (10/10)',
+    sentiment: 'Nervózní → Spokojený (10/10)',
     sentimentScore: 10,
     debrief: {
       summary: `Zákazník (${callerLabel}) ověřoval, zda objednávka ${orderNum} dorazí do pátku. Operátor díky živé skladové synchronizaci potvrdil dokončení balení a odpolední svoz kurýra dnes v 15:30.`,
@@ -2211,7 +2335,7 @@ function viewDelivery(id) {
     </div>
 
     ${d.status === 'pending' ? `
-      <button class="btn primary" style="width:100%;padding:12px;font-size:14px" onclick="scanSupplierDelivery('${d.id}');closeDrawer()">Potvrdit sken na rampě a zapsat do e-shopu ➔</button>
+      <button class="btn primary" style="width:100%;padding:12px;font-size:14px" onclick="scanSupplierDelivery('${d.id}');closeDrawer()">Potvrdit sken na rampě a zapsat do e-shopu →</button>
     ` : `
       <div class="status-pill ok" style="padding:10px;justify-content:center;font-size:13px">✓ Naskladněno a spárováno se skladem i e-shopem</div>
     `}
@@ -2223,7 +2347,7 @@ function viewDispatch(id) {
   if (!x) return;
   openDrawer(`
     <div style="border:1px solid var(--line);border-radius:var(--r);background:#111;aspect-ratio:16/10;overflow:hidden;display:grid;place-items:center;color:#fafafa;padding:20px;text-align:center">
-      <div style="font-size:36px;margin-bottom:8px">📦</div>
+      <div><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.75" style="margin-bottom:8px;display:inline-block"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></div>
       <b>Expediční ZPL přepravní štítek</b>
       <span class="good" style="font-size:12.5px;display:block;margin-top:4px">✓ ${x.labelStatus} · ${x.carrier}</span>
       <span class="mono" style="font-size:11.5px;color:var(--acc)">Trasování: ${x.tracking}</span>
@@ -2244,7 +2368,7 @@ function viewDispatch(id) {
       </div>
     </div>
 
-    <button class="btn primary" style="width:100%;padding:12px;font-size:14px" onclick="showToast('Přepravní štítek vytisknut na balicí tiskárnu ZPL!');closeDrawer()">Vytisknout náhradní štítek ➔</button>
+    <button class="btn primary" style="width:100%;padding:12px;font-size:14px" onclick="showToast('Přepravní štítek vytisknut na balicí tiskárnu ZPL!');closeDrawer()">Vytisknout náhradní štítek →</button>
   `, `Rozvážka balíku: ${x.id}`);
 }
 
@@ -2276,7 +2400,7 @@ function viewReturn(id) {
       </div>
     </div>
 
-    <button class="btn primary" style="width:100%;padding:12px;font-size:14px" onclick="showToast('Auditní záznam vratky byl potvrzen a zápočet odeslán!');closeDrawer()">Potvrdit a uzavřít vratku ➔</button>
+    <button class="btn primary" style="width:100%;padding:12px;font-size:14px" onclick="showToast('Auditní záznam vratky byl potvrzen a zápočet odeslán!');closeDrawer()">Potvrdit a uzavřít vratku →</button>
   `, `Vratka: ${r.id}`);
 }
 

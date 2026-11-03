@@ -300,6 +300,7 @@
             <button onClick="{{ onQuickNewClient }}" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#fafafa;border-radius:4px;padding:9px 14px;font-family:'JetBrains Mono',monospace;font-size:12px;cursor:pointer;font-weight:600">+ Nový klient</button>
             <button onClick="{{ onQuickAddReward }}" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#fafafa;border-radius:4px;padding:9px 14px;font-family:'JetBrains Mono',monospace;font-size:12px;cursor:pointer">💰 Odměny obchodníků</button>
             <button onClick="{{ exportLeadsToCsv }}" style="background:transparent;border:1px solid rgba(255,255,255,.14);color:#a1a1aa;border-radius:4px;padding:9px 14px;font-family:'JetBrains Mono',monospace;font-size:12px;cursor:pointer">📥 Export leadů (CSV)</button>
+            <button onClick="{{ syncLeadsToGoogleSheets }}" style="background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.3);color:#34d399;border-radius:4px;padding:9px 14px;font-family:'JetBrains Mono',monospace;font-size:12px;cursor:pointer;font-weight:600">📊 Google Sheets Sync</button>
             <button onClick="{{ onPrintExecutiveReport }}" style="background:transparent;border:1px solid rgba(255,255,255,.14);color:#a1a1aa;border-radius:4px;padding:9px 12px;font-family:'JetBrains Mono',monospace;font-size:12px;cursor:pointer" title="Vytisknout souhrn">🖨️ Tisk</button>
           </div>
         </div>
@@ -1555,6 +1556,7 @@
             <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;flex:1;justify-content:flex-end">
               <input placeholder="🔍 Hledat v leadech (jméno, firma, e-mail, tel, web)..." value="{{ leadSearchQuery }}" onChange="{{ setLeadSearchQuery }}" style="{{ inputStyle }};min-width:240px;max-width:380px;flex:1;padding:8px 12px;font-size:12px" />
               <button onClick="{{ exportLeadsToCsv }}" style="background:transparent;border:1px solid rgba(255,255,255,.14);color:#a1a1aa;border-radius:4px;padding:8px 14px;font-family:'JetBrains Mono',monospace;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px">📥 Export CSV</button>
+              <button onClick="{{ syncLeadsToGoogleSheets }}" style="background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.3);color:#34d399;border-radius:4px;padding:8px 14px;font-family:'JetBrains Mono',monospace;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-weight:600">📊 Google Sheets</button>
             </div>
           </div>
           <div style="display:flex;flex-direction:column;gap:12px">
@@ -4918,6 +4920,48 @@ petr@aerisq.cz`;
     URL.revokeObjectURL(url);
   };
 
+  syncLeadsToGoogleSheets = async () => {
+    const leads = this.state.auditRequests;
+    if (!leads || !leads.length) {
+      alert('V systému zatím nejsou žádné leady k synchronizaci.');
+      return;
+    }
+    const currentUrl = localStorage.getItem('aerisq_sheets_webhook_url') || '';
+    const webhookUrl = prompt(
+      'Zadejte Google Apps Script Webhook URL pro synchronizaci do Google Sheets:\n(Nápověda: V Google Sheetu -> Rozšíření -> Apps Script -> Nasadit jako webovou aplikaci)',
+      currentUrl
+    );
+    if (!webhookUrl) return;
+    localStorage.setItem('aerisq_sheets_webhook_url', webhookUrl.trim());
+
+    let count = 0;
+    try {
+      for (const lead of leads) {
+        await fetch(webhookUrl.trim(), {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            type: 'audit_request',
+            name: lead.name || '',
+            company: lead.company || '',
+            email: lead.email || '',
+            phone: lead.phone || '',
+            website: lead.website || '',
+            focus: lead.focus || '',
+            budget: lead.budget || '',
+            problem: lead.problem || lead.notes || '',
+            source: 'admin_panel_sync'
+          })
+        });
+        count++;
+      }
+      alert('Synchronizace dokončena! Odesláno ' + count + ' leadů do Google Sheets.');
+    } catch (err) {
+      alert('Chyba při odesílání do Google Sheets: ' + err.message);
+    }
+  };
+
   exportClientsToCsv = () => {
     const clients = this.state.clients;
     if (!clients.length) return;
@@ -7078,7 +7122,7 @@ Vygenerováno z AerisQ Enterprise OS · https://www.aerisq.cz/admin`;
       abTestRows, hasAbTestRows, noAbTestRows,
       leadSearchQuery: s.leadSearchQuery, setLeadSearchQuery: this.setLeadSearchQuery, clearLeadSearchQuery: this.clearLeadSearchQuery,
       clientSearchQuery: s.clientSearchQuery, setClientSearchQuery: this.setClientSearchQuery, clearClientSearchQuery: this.clearClientSearchQuery,
-      exportLeadsToCsv: this.exportLeadsToCsv, exportClientsToCsv: this.exportClientsToCsv,
+      exportLeadsToCsv: this.exportLeadsToCsv, syncLeadsToGoogleSheets: this.syncLeadsToGoogleSheets, exportClientsToCsv: this.exportClientsToCsv,
       heroTitleEn: s.heroTitleEn, setHeroTitleEn: this.setHeroTitleEn,
       heroSubEn: s.heroSubEn, setHeroSubEn: this.setHeroSubEn,
       heroTitleCs: s.heroTitleCs, setHeroTitleCs: this.setHeroTitleCs,

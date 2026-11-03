@@ -17,17 +17,17 @@ export default function Roadmap({ t }: { t: ReturnType<typeof getDictionary> }) 
   return (
     <section
       data-parity="roadmap"
-      style={{ maxWidth: 1280, margin: "0 auto", padding: "clamp(48px,6vw,80px) clamp(20px,4vw,48px)", borderTop: "1px solid rgba(255,255,255,.08)" }}
+      style={{ maxWidth: 1280, margin: "0 auto", padding: "clamp(28px,4vw,44px) clamp(20px,4vw,48px)", borderTop: "1px solid rgba(255,255,255,.08)" }}
     >
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: 16, marginBottom: 36 }}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: 14, marginBottom: 18 }}>
         <div>
-          <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11.5, color: accent, letterSpacing: ".08em", marginBottom: 14, textTransform: "uppercase" }}>
+          <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11.5, color: accent, letterSpacing: ".08em", marginBottom: 10, textTransform: "uppercase" }}>
             {t.roadmapEyebrow}
           </div>
-          <h2 style={{ fontFamily: "'Unbounded', sans-serif", fontSize: "clamp(24px,3vw,34px)", fontWeight: 800, letterSpacing: "-.02em", margin: "0 0 12px", maxWidth: 740, lineHeight: 1.25 }}>
+          <h2 style={{ fontFamily: "'Geist', -apple-system, sans-serif", fontSize: "clamp(22px,2.6vw,30px)", fontWeight: 800, letterSpacing: "-.03em", margin: "0 0 8px", maxWidth: 740, lineHeight: 1.25 }}>
             {t.roadmapTitle}
           </h2>
-          <p style={{ fontFamily: "'Geist', sans-serif", color: "#a1a1aa", fontSize: 15, lineHeight: 1.65, margin: 0, maxWidth: 680 }}>
+          <p style={{ fontFamily: "'Geist', sans-serif", color: "#a1a1aa", fontSize: 13.5, lineHeight: 1.55, margin: 0, maxWidth: 680 }}>
             {t.roadmapSub}
           </p>
         </div>
@@ -77,14 +77,14 @@ export default function Roadmap({ t }: { t: ReturnType<typeof getDictionary> }) 
           <SpotlightCard
             key={phase.tag}
             style={{
-              padding: "28px 22px",
+              padding: "18px 16px",
               background: i === 0 ? "radial-gradient(120% 120% at 50% 0%, rgba(52,211,153,0.1) 0%, rgba(10,10,12,0.95) 100%)" : "linear-gradient(180deg, rgba(20,20,24,0.5) 0%, rgba(10,10,12,0.9) 100%)",
               border: `1px solid ${i === 0 ? "rgba(52,211,153,0.35)" : "rgba(255,255,255,0.08)"}`,
-              borderRadius: 8,
+              borderRadius: 16,
               display: "flex",
               flexDirection: "column",
               justifyContent: "space-between",
-              minHeight: 280,
+              minHeight: 210,
               boxShadow: i === 0
                 ? "0 20px 50px -15px rgba(52,211,153,0.12), inset 0 1px 0 rgba(255,255,255,0.15)"
                 : "0 20px 40px -15px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.08)",
@@ -100,7 +100,7 @@ export default function Roadmap({ t }: { t: ReturnType<typeof getDictionary> }) 
                   KROK 0{i + 1}
                 </span>
               </div>
-              <h3 style={{ fontFamily: "'Unbounded', sans-serif", fontSize: 15.5, fontWeight: 700, margin: "0 0 8px", letterSpacing: "-.01em", lineHeight: 1.35, color: "#fafafa" }}>
+              <h3 style={{ fontFamily: "'Geist', -apple-system, sans-serif", fontSize: 16, fontWeight: 700, margin: "0 0 8px", letterSpacing: "-.02em", lineHeight: 1.35, color: "#fafafa" }}>
                 {phase.title}
               </h3>
               <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: accent, marginBottom: 14 }}>

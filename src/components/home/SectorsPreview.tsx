@@ -17,6 +17,7 @@ const BADGE_SECTOR: Record<string, keyof typeof METRICS> = {
   "E-Commerce & Logistika": "ecommerce", "E-Commerce & Logistics": "ecommerce",
   "Hotelnictví & Gastro": "hospitality", "Hotels & Hospitality": "hospitality",
   "Strojírenství & Výroba": "manufacturing", "Manufacturing & Industry": "manufacturing",
+  "Reality, Development & Stavby": "realestate", "Real Estate, Development & Construction": "realestate",
   "Developeři & Reality": "realestate", "Real Estate & Land": "realestate",
   "Realizace & Stavby": "realestate", "Construction & Delivery": "realestate",
 };
@@ -26,14 +27,14 @@ export default function SectorsPreview({ t }: { t: ReturnType<typeof getDictiona
   return (
     <section
       data-parity="sectors-preview"
-      style={{ maxWidth: 1280, margin: "0 auto", padding: "clamp(48px,6vw,80px) clamp(20px,4vw,48px)", borderTop: "1px solid rgba(255,255,255,.08)" }}
+      style={{ maxWidth: 1280, margin: "0 auto", padding: "clamp(28px,4vw,44px) clamp(20px,4vw,48px)", borderTop: "1px solid rgba(255,255,255,.08)" }}
     >
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: 16, marginBottom: 36 }}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: 14, marginBottom: 20 }}>
         <div>
-          <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11.5, color: accent, letterSpacing: ".08em", marginBottom: 14, textTransform: "uppercase" }}>
+          <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11.5, color: accent, letterSpacing: ".08em", marginBottom: 10, textTransform: "uppercase" }}>
             {t.sectorsHomeEyebrow}
           </div>
-          <h2 style={{ fontFamily: "'Unbounded', sans-serif", fontSize: "clamp(24px,3vw,34px)", fontWeight: 800, letterSpacing: "-.02em", margin: 0, maxWidth: 740, lineHeight: 1.25, color: "#fafafa" }}>
+          <h2 style={{ fontFamily: "'Geist', -apple-system, sans-serif", fontSize: "clamp(22px,2.6vw,30px)", fontWeight: 800, letterSpacing: "-.03em", margin: 0, maxWidth: 740, lineHeight: 1.25, color: "#fafafa" }}>
             {t.sectorsHomeTitle}
           </h2>
         </div>
@@ -46,10 +47,10 @@ export default function SectorsPreview({ t }: { t: ReturnType<typeof getDictiona
             background: "rgba(255,255,255,.04)",
             border: "1px solid rgba(255,255,255,.14)",
             color: "#fafafa",
-            padding: "9px 18px",
-            borderRadius: 6,
+            padding: "8px 16px",
+            borderRadius: 9999,
             fontFamily: "'Geist Mono', monospace",
-            fontSize: 12,
+            fontSize: 11.5,
             fontWeight: 600,
             cursor: "pointer",
             textDecoration: "none",
@@ -61,7 +62,7 @@ export default function SectorsPreview({ t }: { t: ReturnType<typeof getDictiona
         </Link>
       </div>
 
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(280px,100%),1fr))", gap: 20 }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(280px,100%),1fr))", gap: 16 }}>
         {t.oboryCards.map((card, idx) => {
           const m = METRICS[BADGE_SECTOR[card.badge] || "realestate"];
           const metric = { ...m[lang], demoHref: m.demoHref };
@@ -71,15 +72,15 @@ export default function SectorsPreview({ t }: { t: ReturnType<typeof getDictiona
             <SpotlightCard
               key={card.badge}
               style={{
-                borderRadius: 10,
+                borderRadius: 18,
                 background: "linear-gradient(180deg, rgba(20,21,26,0.7) 0%, rgba(9,10,12,0.98) 100%)",
                 border: "1px solid rgba(255,255,255,.08)",
                 boxShadow: "inset 0 1px 0 rgba(255,255,255,0.1), 0 8px 30px rgba(0,0,0,0.5)",
                 display: "flex",
                 flexDirection: "column",
                 justifyContent: "space-between",
-                padding: 28,
-                minHeight: 340,
+                padding: "20px 20px",
+                minHeight: 250,
                 position: "relative",
               }}
             >
@@ -96,10 +97,10 @@ export default function SectorsPreview({ t }: { t: ReturnType<typeof getDictiona
                         letterSpacing: ".06em",
                         color: accent,
                         textTransform: "uppercase",
-                        padding: "3px 8px",
-                        borderRadius: 4,
-                        background: "rgba(52,211,153,.08)",
-                        border: `1px solid ${accent}33`,
+                        padding: "4px 10px",
+                        borderRadius: 9999,
+                        background: "rgba(52,211,153,.1)",
+                        border: `1px solid ${accent}44`,
                         fontWeight: 700,
                         alignSelf: "flex-start",
                       }}
@@ -116,8 +117,8 @@ export default function SectorsPreview({ t }: { t: ReturnType<typeof getDictiona
                         color: "#fafafa",
                         background: "rgba(0,0,0,0.6)",
                         border: "1px solid rgba(255,255,255,0.14)",
-                        padding: "3px 8px",
-                        borderRadius: 4,
+                        padding: "4px 10px",
+                        borderRadius: 9999,
                         display: "inline-block",
                         boxShadow: "0 0 12px rgba(52,211,153,0.14)",
                       }}
@@ -130,7 +131,7 @@ export default function SectorsPreview({ t }: { t: ReturnType<typeof getDictiona
                   </div>
                 </div>
 
-                <h3 style={{ fontFamily: "'Unbounded', sans-serif", fontSize: 17.5, fontWeight: 700, margin: "0 0 10px", color: "#fafafa", letterSpacing: "-.01em", lineHeight: 1.35 }}>
+                <h3 style={{ fontFamily: "'Geist', -apple-system, sans-serif", fontSize: 18, fontWeight: 700, margin: "0 0 10px", color: "#fafafa", letterSpacing: "-.02em", lineHeight: 1.35 }}>
                   {card.title}
                 </h3>
                 <p style={{ color: "#a1a1aa", fontSize: 13, lineHeight: 1.6, margin: "0 0 20px", fontFamily: "'Geist', sans-serif" }}>
@@ -153,8 +154,8 @@ export default function SectorsPreview({ t }: { t: ReturnType<typeof getDictiona
                           color: "#d4d4d8",
                           background: "rgba(255,255,255,0.03)",
                           border: "1px solid rgba(255,255,255,0.08)",
-                          borderRadius: 3,
-                          padding: "2px 7px",
+                          borderRadius: 9999,
+                          padding: "3px 9px",
                         }}
                       >
                         {sys}

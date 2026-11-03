@@ -516,25 +516,21 @@ export default function WorkflowEngine({
   return (
     <div
       style={{
-        marginBottom: 56,
+        marginBottom: 32,
         position: "relative",
-        background: "radial-gradient(130% 130% at 50% 0%, rgba(20,20,28,0.7) 0%, #08080a 100%)",
-        border: "1px solid rgba(255,255,255,0.12)",
-        borderRadius: 12,
+        background: "rgba(12, 12, 16, 0.85)",
+        backdropFilter: "blur(20px)",
+        WebkitBackdropFilter: "blur(20px)",
+        border: "1px solid rgba(255,255,255,0.09)",
+        borderRadius: 20,
         overflow: "hidden",
-        boxShadow: "0 20px 60px rgba(0,0,0,0.6)",
+        boxShadow: "0 24px 60px -15px rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,255,255,0.08)",
       }}
     >
-      {/* Precision Attio Crosshairs in all 4 corners */}
-      <span className="attio-crosshair tl">+</span>
-      <span className="attio-crosshair tr">+</span>
-      <span className="attio-crosshair bl">+</span>
-      <span className="attio-crosshair br">+</span>
-
       {/* Top Header & Vertical Switcher Bar */}
       <div
         style={{
-          padding: "16px clamp(16px,3vw,28px)",
+          padding: "10px clamp(16px,2.5vw,22px)",
           borderBottom: "1px solid rgba(255,255,255,0.08)",
           background: "rgba(10,10,12,0.8)",
           backdropFilter: "blur(12px)",
@@ -542,7 +538,7 @@ export default function WorkflowEngine({
           justifyContent: "space-between",
           alignItems: "center",
           flexWrap: "wrap",
-          gap: 12,
+          gap: 10,
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
@@ -572,7 +568,7 @@ export default function WorkflowEngine({
               gap: 6,
               background: isPlaying ? "rgba(52,211,153,0.14)" : "rgba(255,255,255,0.04)",
               border: `1px solid ${isPlaying ? accent : "rgba(255,255,255,0.12)"}`,
-              borderRadius: 4,
+              borderRadius: 9999,
               padding: "4px 8px",
               fontFamily: "'Geist Mono', monospace",
               fontSize: 10,
@@ -597,7 +593,7 @@ export default function WorkflowEngine({
                 onClick={() => handleVerticalSelect(vKey)}
                 style={{
                   padding: "6px 12px",
-                  borderRadius: 4,
+                  borderRadius: 9999,
                   border: isActive ? `1px solid ${accent}` : "1px solid rgba(255,255,255,0.1)",
                   background: isActive ? "rgba(52,211,153,0.12)" : "rgba(255,255,255,0.02)",
                   color: isActive ? "#fafafa" : "#a1a1aa",
@@ -616,20 +612,20 @@ export default function WorkflowEngine({
       </div>
 
       {/* Hero Explainer within the Engine */}
-      <div style={{ padding: "24px clamp(16px,3vw,32px) 16px", borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
+      <div style={{ padding: "16px clamp(16px,2.5vw,24px) 12px", borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
         <h3
           style={{
-            fontFamily: "'Unbounded', sans-serif",
-            fontSize: "clamp(16px,2vw,20px)",
+            fontFamily: "'Geist', -apple-system, sans-serif",
+            fontSize: "clamp(15px,1.8vw,18px)",
             fontWeight: 700,
             color: "#fafafa",
-            margin: "0 0 6px",
+            margin: "0 0 4px",
             lineHeight: 1.35,
           }}
         >
           {current.title}
         </h3>
-        <p style={{ color: "#a1a1aa", fontSize: 13.5, margin: 0, lineHeight: 1.55 }}>
+        <p style={{ color: "#a1a1aa", fontSize: 13, margin: 0, lineHeight: 1.5 }}>
           {current.subtitle}
         </p>
       </div>
@@ -638,7 +634,7 @@ export default function WorkflowEngine({
       <div
         className="workflow-desktop-canvas attio-grid-bg"
         style={{
-          padding: "36px clamp(16px,3vw,32px)",
+          padding: "20px clamp(16px,2.5vw,24px)",
           position: "relative",
           overflowX: "auto",
         }}
@@ -663,8 +659,8 @@ export default function WorkflowEngine({
                 <div
                   onClick={() => handleNodeClick(i)}
                   style={{
-                    padding: "20px 18px",
-                    borderRadius: 8,
+                    padding: "14px 14px",
+                    borderRadius: 14,
                     background: isSelected
                       ? "linear-gradient(180deg, rgba(52,211,153,0.12) 0%, rgba(15,22,18,0.95) 100%)"
                       : "linear-gradient(180deg, rgba(22,22,26,0.9) 0%, rgba(12,12,14,0.95) 100%)",
@@ -705,7 +701,7 @@ export default function WorkflowEngine({
 
                   <div
                     style={{
-                      fontFamily: "'Unbounded', sans-serif",
+                      fontFamily: "'Geist', -apple-system, sans-serif",
                       fontSize: 14,
                       fontWeight: 700,
                       color: "#fafafa",
@@ -723,7 +719,7 @@ export default function WorkflowEngine({
                     style={{
                       background: "rgba(0,0,0,0.45)",
                       border: "1px solid rgba(255,255,255,0.06)",
-                      borderRadius: 4,
+                      borderRadius: 9999,
                       padding: "8px 10px",
                       fontFamily: "'Geist Mono', monospace",
                       fontSize: 10.5,
@@ -857,7 +853,7 @@ export default function WorkflowEngine({
             </span>
           </div>
 
-          <div style={{ fontFamily: "'Unbounded', sans-serif", fontSize: 16, fontWeight: 700, color: "#fafafa", marginBottom: 8 }}>
+          <div style={{ fontFamily: "'Geist', -apple-system, sans-serif", fontSize: 16, fontWeight: 700, color: "#fafafa", marginBottom: 8 }}>
             {activeNode.title}
           </div>
 
@@ -903,7 +899,7 @@ export default function WorkflowEngine({
                 alignItems: "center",
                 gap: 6,
                 padding: "6px 12px",
-                borderRadius: 4,
+                borderRadius: 9999,
                 background: "rgba(255,255,255,0.08)",
                 border: "1px solid rgba(255,255,255,0.14)",
                 color: "#fafafa",
@@ -925,7 +921,7 @@ export default function WorkflowEngine({
         style={{
           borderTop: "1px solid rgba(255,255,255,0.08)",
           background: "rgba(10,10,12,0.9)",
-          padding: "16px clamp(16px,3vw,28px)",
+          padding: "12px clamp(16px,2.5vw,22px)",
           display: "flex",
           justifyContent: "space-between",
           alignItems: "center",
@@ -952,7 +948,7 @@ export default function WorkflowEngine({
                 color: "#fafafa",
                 background: "rgba(255,255,255,0.06)",
                 padding: "3px 8px",
-                borderRadius: 4,
+                borderRadius: 9999,
               }}
             >
               {activeNode.step} · {activeNode.title}
@@ -968,7 +964,7 @@ export default function WorkflowEngine({
                 background: "rgba(0,0,0,0.5)",
                 border: "1px solid rgba(255,255,255,0.06)",
                 padding: "3px 8px",
-                borderRadius: 4,
+                borderRadius: 9999,
               }}
             >
               {current.telemetry.latency}
@@ -981,7 +977,7 @@ export default function WorkflowEngine({
                 background: "rgba(0,0,0,0.5)",
                 border: "1px solid rgba(255,255,255,0.06)",
                 padding: "3px 8px",
-                borderRadius: 4,
+                borderRadius: 9999,
               }}
             >
               {current.telemetry.throughput}
@@ -994,7 +990,7 @@ export default function WorkflowEngine({
                 background: "rgba(52,211,153,0.08)",
                 border: `1px solid rgba(52,211,153,0.25)`,
                 padding: "3px 8px",
-                borderRadius: 4,
+                borderRadius: 9999,
               }}
             >
               {current.telemetry.accuracy}

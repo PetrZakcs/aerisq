@@ -42,33 +42,33 @@ export default function SecurityGuarantees({ t }: { t: ReturnType<typeof getDict
   return (
     <section
       data-parity="security"
-      style={{ maxWidth: 1280, margin: "0 auto", padding: "clamp(48px,6vw,80px) clamp(20px,4vw,48px)", borderTop: "1px solid rgba(255,255,255,.08)" }}
+      style={{ maxWidth: 1280, margin: "0 auto", padding: "clamp(28px,4vw,44px) clamp(20px,4vw,48px)", borderTop: "1px solid rgba(255,255,255,.08)" }}
     >
-      <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11.5, color: accent, letterSpacing: ".08em", marginBottom: 14, textTransform: "uppercase" }}>
+      <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11.5, color: accent, letterSpacing: ".08em", marginBottom: 10, textTransform: "uppercase" }}>
         {t.slaEyebrow}
       </div>
-      <h2 style={{ fontFamily: "'Unbounded', sans-serif", fontSize: "clamp(24px,3vw,34px)", fontWeight: 800, letterSpacing: "-.02em", margin: "0 0 40px", maxWidth: 740, lineHeight: 1.25 }}>
+      <h2 style={{ fontFamily: "'Geist', -apple-system, sans-serif", fontSize: "clamp(22px,2.6vw,30px)", fontWeight: 800, letterSpacing: "-.03em", margin: "0 0 20px", maxWidth: 740, lineHeight: 1.25 }}>
         {t.slaTitle}
       </h2>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(220px,100%),1fr))", gap: 18 }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(220px,100%),1fr))", gap: 14 }}>
         {cards.map((card, idx) => (
           <SpotlightCard
             key={card.title}
             style={{
               border: "1px solid rgba(255,255,255,.08)",
-              borderRadius: 8,
-              padding: "26px 22px",
+              borderRadius: 16,
+              padding: "20px 18px",
               background: "linear-gradient(180deg, rgba(20,20,24,0.5) 0%, rgba(10,10,12,0.95) 100%)",
               display: "flex",
               flexDirection: "column",
               justifyContent: "space-between",
-              minHeight: 220,
-              boxShadow: "0 20px 40px -15px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.08)",
+              minHeight: 180,
+              boxShadow: "0 16px 36px -15px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.08)",
               transition: "transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease",
             }}
           >
             <div>
-              <div style={{ width: 34, height: 34, borderRadius: 6, border: "1px solid rgba(255,255,255,0.1)", background: "rgba(255,255,255,0.02)", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 18 }}>
+              <div style={{ width: 32, height: 32, borderRadius: 6, border: "1px solid rgba(255,255,255,0.1)", background: "rgba(255,255,255,0.02)", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 14 }}>
                 {securityIcons[idx]}
               </div>
               <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: accent, letterSpacing: ".05em", marginBottom: 10, textTransform: "uppercase", fontWeight: 700 }}>

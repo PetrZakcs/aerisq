@@ -4,6 +4,7 @@ import { checkRateLimit } from '@/server/rateLimit';
 import { insertRow } from '@/server/supabase';
 import { sendEmail } from '@/server/resend';
 import { escapeHtml, formatTableRow } from '@/server/text';
+import { syncLeadToGoogleSheets } from '@/server/googleSheets';
 
 export async function POST(request: Request) {
   if (!(await checkRateLimit(request, 'submit-audit'))) {
@@ -50,6 +51,22 @@ export async function POST(request: Request) {
       roi_saved_yearly: data.roiSavedYearly,
       roi_currency: data.roiCurrency,
     });
+
+    // Mirror to Google Sheets if GOOGLE_SHEETS_WEBHOOK_URL is set
+    syncLeadToGoogleSheets({
+      type: 'audit_request',
+      name: data.name,
+      email: data.email,
+      company: data.company,
+      phone: data.phone,
+      website: data.website,
+      focus: data.focus,
+      budget: data.budget,
+      problem: data.problem,
+      roi_saved_yearly: data.roiSavedYearly,
+      roi_currency: data.roiCurrency,
+      source: 'audit_form',
+    }).catch((err) => console.error('[GoogleSheets] background dispatch error:', err));
 
     const e = escapeHtml;
     const phone = data.phone.replace(/[^\d+ ]/g, '').slice(0, 30);
