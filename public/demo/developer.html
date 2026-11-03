@@ -707,11 +707,18 @@ textarea.inp{resize:vertical;font-size:14px;line-height:1.45;min-height:84px}
 .pub-bar .cta{background:#6ee7b7;color:#052e22;text-decoration:none;font-weight:600;padding:6px 12px;border-radius:999px}
 .pub-fab{position:fixed;right:max(20px,env(safe-area-inset-right,0px));bottom:max(20px,env(safe-area-inset-bottom,0px));z-index:70;background:#0b0b0b;color:#fafafa;text-decoration:none;font-weight:600;font-size:14px;padding:13px 18px;border-radius:999px;box-shadow:0 12px 30px -10px rgba(0,0,0,.45)}
 body.app-mode .pub-bar,body.app-mode .pub-fab{display:none}
-@media (max-width:860px){.pub-bar .muted-s{display:none}.pub-fab{bottom:calc(76px + env(safe-area-inset-bottom,0px))}}
+@media (max-width:860px){
+  .pub-bar{padding:8px 12px;font-size:11.5px;flex-direction:column;align-items:stretch;gap:6px}
+  .pub-bar .muted-s{display:none}
+  .pub-bar .sp{margin-left:0;justify-content:space-between;width:100%;gap:6px}
+  .pub-bar .hide-m{display:none}
+  .pub-bar a.cta{padding:4px 10px;font-size:11px;border-radius:999px}
+  .pub-fab{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+}
 </style>
 </head>
 <body>
-<div class="pub-bar"><b>Veřejná ukázka</b><span class="muted-s">smyšlená data · plnou verzi stavíme nad vaším provozem</span><span class="sp"><a href="/case-studies/developer">← Zpět na případovou studii</a><a href="/">Web AerisQ</a><a class="cta" href="/case-studies/developer#hovor">Domluvit hovor</a></span></div>
+<div class="pub-bar"><b>Veřejná ukázka</b><span class="muted-s">smyšlená data · plnou verzi stavíme nad vaším provozem</span><span class="sp"><a href="/case-studies/developer">← <span class="hide-m">Zpět na </span>případovku</a><a href="/" class="hide-m">Web AerisQ</a><a class="cta" href="/case-studies/developer#hovor">Domluvit hovor</a></span></div>
 <a class="pub-fab" href="/case-studies/developer#hovor">Chci to pro svou firmu →</a>
 
 <div class="app">

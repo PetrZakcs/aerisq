@@ -153,8 +153,48 @@ input[type=range]{width:100%;accent-color:#10b981;cursor:pointer}
 .q-row{display:flex;justify-content:space-between;align-items:center;padding:11px 13px;border:1px solid var(--line-2);border-radius:6px;background:var(--panel);font-size:13px}
 .q-row b{font-size:13.5px}
 
+.bnav{display:none}
 @media(max-width:860px){
-  .app{grid-template-columns:1fr}
+  .pub-bar{padding:8px 12px;font-size:11.5px;flex-direction:column;align-items:stretch;gap:6px}
+  .pub-bar .sp{margin-left:0;justify-content:space-between;width:100%;gap:6px;flex-wrap:wrap}
+  .pub-bar .sp a{font-size:11.5px}
+  .pub-bar a.cta{padding:4px 10px;font-size:11px;border-radius:999px}
+
+  .bnav{
+    display:grid!important;
+    grid-template-columns:repeat(5,1fr);
+    position:fixed!important;
+    left:0!important;
+    right:0!important;
+    bottom:0!important;
+    z-index:60!important;
+    background:rgba(11,11,11,.94)!important;
+    backdrop-filter:blur(16px)!important;
+    -webkit-backdrop-filter:blur(16px)!important;
+    border-top:1px solid var(--line-2)!important;
+    padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))!important;
+  }
+  .bnav button{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:2px;
+    background:transparent;
+    border:none;
+    font-size:10px;
+    font-family:inherit;
+    color:var(--muted);
+    padding:4px 2px;
+    font-weight:500;
+    cursor:pointer;
+    min-height:42px;
+    touch-action:manipulation;
+  }
+  .bnav button svg.i{width:17px;height:17px}
+  .bnav button.on{color:#34d399;font-weight:700}
+  .bnav button.on svg.i{stroke:#34d399}
+
+  .app{grid-template-columns:1fr;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))!important}
   .side{display:none}
   .grid-main{grid-template-columns:1fr}
   .app,.grid-main{grid-template-columns:minmax(0,1fr)}
@@ -163,7 +203,8 @@ input[type=range]{width:100%;accent-color:#10b981;cursor:pointer}
   .top h1{font-size:22px;line-height:1.15}
   .top-r{margin-left:0;flex-direction:column;align-items:stretch;gap:6px;width:100%}
   .top-r select{width:100%;max-width:100%;white-space:normal;text-overflow:ellipsis}
-  .pub-fab{left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));text-align:center;font-size:13px;padding:11px 14px}
+  .pub-fab{left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));text-align:center;font-size:12.5px;padding:10px 14px;bottom:calc(68px + env(safe-area-inset-bottom,0px))!important}
+  .param-grid{grid-template-columns:1fr;gap:8px}
 
   /* Compact locked section on mobile */
   .aq-locked-container.is-locked {
@@ -1073,6 +1114,8 @@ function setNavActive(idx) {
   navBtnIds.forEach((id, i) => {
     const el = document.getElementById(id);
     if (el) el.classList.toggle('on', i === idx);
+    const bEl = document.getElementById(`bnav-btn-${i}`);
+    if (bEl) bEl.classList.toggle('on', i === idx);
   });
 }
 
@@ -1090,5 +1133,28 @@ function handleNavClick(idx) {
 // Initial render
 loadScenario('shaft');
 </script>
+
+<nav class="bnav" id="bnav" aria-label="Navigace poptávkového toku">
+  <button type="button" class="on" id="bnav-btn-0" onclick="handleNavClick(0)">
+    <svg class="i" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+    <span>Výkresy</span>
+  </button>
+  <button type="button" id="bnav-btn-1" onclick="handleNavClick(1)">
+    <svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+    <span>AI Kóty</span>
+  </button>
+  <button type="button" id="bnav-btn-2" onclick="handleNavClick(2)">
+    <svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+    <span>Historie</span>
+  </button>
+  <button type="button" id="bnav-btn-3" onclick="handleNavClick(3)">
+    <svg class="i" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7.5" r="4"></circle><polyline points="17 11 19 13 23 9"></polyline></svg>
+    <span>Schválení</span>
+  </button>
+  <button type="button" id="bnav-btn-4" onclick="handleNavClick(4)">
+    <svg class="i" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+    <span>Nabídka</span>
+  </button>
+</nav>
 </body>
 </html>

@@ -820,11 +820,19 @@ textarea.inp{resize:vertical;font-size:14px;line-height:1.45;min-height:84px}
 .pub-bar .cta{background:#6ee7b7;color:#052e22;text-decoration:none;font-weight:600;padding:6px 12px;border-radius:999px}
 .pub-fab{position:fixed;right:max(20px,env(safe-area-inset-right,0px));bottom:max(20px,env(safe-area-inset-bottom,0px));z-index:70;background:#0b0b0b;color:#fafafa;text-decoration:none;font-weight:600;font-size:14px;padding:13px 18px;border-radius:999px;box-shadow:0 12px 30px -10px rgba(0,0,0,.45)}
 body.app-mode .pub-bar,body.app-mode .pub-fab,body.m-mode .pub-fab{display:none}
-@media (max-width:860px){.pub-bar .muted-s{display:none}.pub-fab{bottom:calc(76px + env(safe-area-inset-bottom,0px))}}
+@media (max-width:860px){
+  .pub-bar{flex-wrap:nowrap;gap:10px;padding-top:8px;padding-bottom:8px;font-size:12.5px}
+  .pub-bar .muted-s{display:none}
+  .pub-bar .sp{margin-left:auto;gap:10px}
+  .pub-fab{bottom:calc(76px + env(safe-area-inset-bottom,0px));padding:11px 16px;font-size:13px;right:max(14px,env(safe-area-inset-right,0px))}
+}
+@media (max-width:560px){
+  .pub-bar .back-link{display:none}
+}
 </style>
 </head>
 <body>
-<div class="pub-bar"><b>Veřejná ukázka</b><span class="muted-s">smyšlená data · plnou verzi ukážeme na online hovoru</span><span class="sp"><a href="/obory/hotelnictvi-restaurace">Zpět na aerisq.cz</a><a class="cta" href="/case-studies/resort#audit">Domluvit hovor</a></span></div>
+<div class="pub-bar"><b>Veřejná ukázka</b><span class="muted-s">smyšlená data · plnou verzi ukážeme na online hovoru</span><span class="sp"><a class="back-link" href="/obory/hotelnictvi-restaurace">Zpět na aerisq.cz</a><a class="cta" href="/case-studies/resort#audit">Domluvit hovor</a></span></div>
 <a class="pub-fab" href="/case-studies/resort#audit">Chci to pro svůj hotel →</a>
 <div class="app">
   <aside class="side" aria-label="Hlavní navigace">
