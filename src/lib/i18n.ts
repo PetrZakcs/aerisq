@@ -44,7 +44,7 @@ const dict = {
     liveDemoCta: "Live Demo →",
     allCaseStudiesLink: "All Case Studies →",
     caseEyebrow: "CASE STUDIES",
-    caseTitle: "One live system and three solution blueprints.",
+    caseTitle: "Two live systems and two solution blueprints.",
     caseSub1: "Real project breakdowns — problem, solution, stack. Added here once client work wraps and clears for public sharing.",
     footerHome: "Home",
     footerPrivacy: "Privacy Policy",
@@ -205,7 +205,7 @@ const dict = {
     seekingClientsLabel: "SOLUTION BLUEPRINT",
     homeCaseStudies: [
       {
-        kicker: "LIVE & IN PROGRESS",
+        kicker: "LIVE IN PRODUCTION",
         tag: "HOTELS & RESTAURANTS",
         title: "End-to-End Operational AI Layer: From 24/7 Guest Inquiries to Kitchen Flow and Shifts",
         subhead: "A real deployed system for a boutique resort, hotel, restaurant and wellness.",
@@ -238,7 +238,7 @@ const dict = {
         demoUrl: "/demo/ecommerce",
       },
       {
-        kicker: "CURRENTLY BUILDING",
+        kicker: "SOLUTION BLUEPRINT",
         tag: "MANUFACTURING & ENGINEERING",
         title: "Engineering Drawing Extraction, CNC Capacity Planning & Shift Scheduling",
         subhead: "Active project for a precision metalworking company — quotation turn-around cut from 3 days to 20 minutes.",
@@ -433,7 +433,7 @@ const dict = {
     liveDemoCta: "Živá ukázka (Demo)",
     allCaseStudiesLink: "Všechny případové studie →",
     caseEyebrow: "PŘÍPADOVÉ STUDIE",
-    caseTitle: "Jeden systém v provozu a tři ukázková řešení.",
+    caseTitle: "Dva systémy v provozu a dvě ukázková řešení.",
     caseSub1: "Rozbor reálných projektů — problém, řešení, použitý stack. Přidáváme je, jak se spolupráce s klienty uzavírá a dostaneme svolení je zveřejnit.",
     footerHome: "Domů",
     footerPrivacy: "Zásady soukromí",
@@ -593,7 +593,7 @@ const dict = {
     seekingClientsLabel: "UKÁZKOVÉ ŘEŠENÍ",
     homeCaseStudies: [
       {
-        kicker: "V PROVOZU & PRÁVĚ STAVÍME",
+        kicker: "V PROVOZU",
         tag: "HOTELNICTVÍ & RESTAURACE",
         title: "Komplexní provozní AI vrstva rezortu: Od cizojazyčného hosta po koordinaci kuchyně a směn",
         subhead: "Reálný projekt pro rezort s hotelem, restaurací a wellnessem — v provozu na datech klienta.",
@@ -626,7 +626,7 @@ const dict = {
         demoUrl: "/demo/ecommerce?lang=en",
       },
       {
-        kicker: "PRÁVĚ STAVÍME",
+        kicker: "UKÁZKOVÉ ŘEŠENÍ",
         tag: "STROJÍRENSTVÍ & ZAKÁZKOVÁ VÝROBA",
         title: "Vytěžování technických výkresů, kapacitní plánování CNC strojů a rozpis směn",
         subhead: "Reálný projekt pro kovoobráběcí firmu — zkrácení tvorby nabídky z 3 dnů na 20 minut.",
