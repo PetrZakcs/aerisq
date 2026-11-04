@@ -278,7 +278,7 @@
         heroCtaDemo: 'Prohlédnout živou ukázku rozhraní →',
         check1: '✓ Ukázka na smyšlených datech',
         check2: '✓ Nasazení po modulech',
-        check3: '✓ Shoptet ↔ Balíkobot ↔ Dopravci',
+        check3: 'E-shop ↔ Balíkobot ↔ Dopravci',
         check4: '✓ Méně ruční rutiny a chyb',
         termTitle: 'aerisq@eshop-engine · ukázka',
         termFoot: 'Ukázková data · simulace provozu',
@@ -337,11 +337,11 @@
           'generování popisků a parametrů v jednotném tónu e-shopu',
           'AI čištění pozadí na studiovou bílou s realistickými stíny',
           'automatická tvorba promo formátů s parametry pro sociální sítě',
-          'hromadné 1-click schválení a okamžitý export do Shoptetu / e-shopu'
+          'hromadné 1-click schválení a okamžitý export do e-shopu'
         ],
         mod2Eye: '02 · Expedice, Dopravci & Sledování (Balíkobot)',
         mod2Title: 'Blesková expedice bez chyb v adresách a hlídání doručení',
-        mod2Desc: 'Kompletní automatizace předávání balíků dopravcům. Propojení objednávek ze Shoptetu přes Balíkobot nebo přímá API dopravců (DPD, Zásilkovna, GLS). Tisk štítků na jedno pípnutí čtečky, watchdog hlídající zpožděné balíky na depech a online vratkový hub s fotodokumentací poškození.',
+        mod2Desc: 'Kompletní automatizace předávání balíků dopravcům. Propojení objednávek z e-shopu přes Balíkobot nebo přímá API dopravců (DPD, Zásilkovna, GLS). Tisk štítků na jedno pípnutí čtečky, watchdog hlídající zpožděné balíky na depech a online vratkový hub s fotodokumentací poškození.',
         mod2List: [
           'tisk přepravních štítků DPD, Zásilkovna i GLS na jedno pípnutí bez ručního přepisování',
           'automatické předání sledovacího čísla do e-shopu a okamžitá SMS/e-mail notifikace zákazníkovi',
@@ -351,7 +351,7 @@
         ],
         mod3Eye: '03 · Automatizace fakturace & plateb (Zero-touch finance)',
         mod3Title: 'Okamžité vystavení dokladů a automatické párování plateb',
-        mod3Desc: 'Nenahrazujeme váš osvědčený účetní software (Fakturoid, iDoklad, Pohoda), ale propojujeme ho přes API se skladem a bankou. Faktury se vystavují automaticky vteřinu po expedici balíku a bankovní platby se párují v reálném čase i při překlepu ve variabilním symbolu.',
+        mod3Desc: 'Nenahrazujeme váš osvědčený účetní a ERP software (Fakturoid, iDoklad, podnikový systém), ale propojujeme ho přes API se skladem a bankou. Faktury se vystavují automaticky vteřinu po expedici balíku a bankovní platby se párují v reálném čase i při překlepu ve variabilním symbolu.',
         mod3List: [
           'automatické vystavení daňového dokladu ve Fakturoidu / iDokladu při zabalení balíku',
           'inteligentní párování plateb s bankovním API (i při chybějícím variabilním symbolu dle shody částky a jména)',
@@ -408,9 +408,9 @@
         faqItems: [
           { q: 'Stihne se systém nasadit ještě před Black Friday a vánoční špičkou?', a: 'Ano, proto stavíme modulárně. Nemusíte nasazovat vše najednou — nejčastěji před sezónou prioritně spouštíme katalogovou pipeline se studiovým čištěním fotek a expediční můstek (Balíkobot / dopravci) s AI podporou, což jsou úzká hrdla, která pálí nejvíce.' },
           { q: 'Musíme mít vlastní fyzický sklad, nebo systém funguje i bez něj?', a: 'Vlastní sklad mít nemusíte. AerisQ je od základu připraven na všechny 3 modely e-commerce logistiky: 3PL Fulfillment (externí partner přes REST API), dropshipping ze skladů dodavatelů i vlastní sklad či balicí stůl s Balíkobotem.' },
-          { q: 'Na jaké e-shopové platformy a ERP dokážete systém napojit?', a: 'Napojujeme se na běžné e-shopové platformy (Shoptet, WooCommerce, Shopify, custom řešení), expediční nástroje (Balíkobot, DPD, Zásilkovna, GLS), české účetní systémy (Fakturoid, iDoklad, Pohoda, Money S3) i bankovní API. Konkrétní napojení u vás ověříme na úvodním hovoru.' },
+          { q: 'Na jaké e-shopové platformy a ERP dokážete systém napojit?', a: 'Napojujeme se na běžné e-shopové platformy (custom řešení, standardní e-shopy přes REST API), expediční nástroje (Balíkobot, DPD, Zásilkovna, GLS), účetní a ERP systémy (Fakturoid, iDoklad, firemní ERP) i bankovní API. Konkrétní napojení u vás ověříme na úvodním hovoru.' },
           { q: 'Jak funguje AI čištění a úprava produktových fotografií?', a: 'Pipeline vezme fotku z dodavatelského feedu nebo skladu, automaticky vyčistí rušivé či nekvalitní pozadí na čisté bílé nebo neutrální studiové pozadí, dopočítá realistický měkký stín a připraví webové formáty (WebP/AVIF) pro e-shop i promo šablony pro sítě.' },
-          { q: 'Nahrazujete stávající fakturační a účetní software (Fakturoid, iDoklad, Pohoda)?', a: 'Nenahrazujeme a ani to nedoporučujeme — daňovou a legislativní stránku je nejbezpečnější nechat prověřenému účetnímu softwaru. My nad něj stavíme automatizační vrstvu přes API: okamžité vystavení faktury při expedici a inteligentní párování plateb s bankou bez ručního klikání.' },
+          { q: 'Nahrazujete stávající fakturační a účetní software?', a: 'Nenahrazujeme a ani to nedoporučujeme — daňovou a legislativní stránku je nejbezpečnější nechat prověřenému účetnímu softwaru. My nad něj stavíme automatizační vrstvu přes API: okamžité vystavení faktury při expedici a inteligentní párování plateb s bankou bez ručního klikání.' },
           { q: 'Jak je zajištěno soukromí a bezpečnost u přepisu hovorů na call centru?', a: 'Všechny hovory jsou zpracovávány v zabezpečeném evropském cloudu v souladu s GDPR. Přepis řeší privátní modely bez sdílení dat třetím stranám a nahrávky jsou archivovány dle vámi nastavených retenčních pravidel.' }
         ],
         finalEye: 'Začněte včas',
@@ -429,7 +429,7 @@
         heroCtaDemo: 'Explore Live Solution Preview →',
         check1: '✓ Demo on fictional data',
         check2: '✓ Rolled out module by module',
-        check3: '✓ Shoptet ↔ Balíkobot ↔ Couriers',
+        check3: 'Storefront ↔ Balikobot ↔ Couriers',
         check4: '✓ Less manual routine & errors',
         termTitle: 'aerisq@eshop-engine · demo',
         termFoot: 'Sample data · simulated operations',
@@ -460,7 +460,7 @@
         sec1Sub: 'A typical merchant with thousands of SKUs heading into peak Q4: support overload, slow manual product onboarding, courier handoff delays, and hours spent clicking invoices and matching bank payments.',
         sec1BeforeT: 'How It Often Works Today',
         sec1BeforeList: [
-          'prolonged catalog listing: supplier spreadsheets were typed into Shoptet manually and photos retouched for hours',
+          'prolonged catalog listing: supplier spreadsheets were typed into storefront manually and photos retouched for hours',
           'shipping errors: manual copying of delivery addresses into courier portals and delays during daily carrier pickups',
           'unclaimed packages: nobody proactively tracked stuck parcels on transit depots until they bounced back',
           'manual invoicing: operators spent hours daily generating invoices and searching for unmatched bank transfers',
@@ -488,7 +488,7 @@
           'copywriting and structured specs generated in brand tone-of-voice',
           'AI studio photo cleanup on pure white backgrounds with realistic shadows',
           'automated generation of social promo formats with key specifications',
-          'unified 1-click batch approval interface with instant Shoptet export'
+          'unified 1-click batch approval interface with instant storefront export'
         ],
         mod2Eye: '02 · Shipping, Couriers & Tracking Bridge (Balíkobot)',
         mod2Title: 'Rapid error-free dispatch and proactive delivery watchdog',
@@ -502,7 +502,7 @@
         ],
         mod3Eye: '03 · Invoice & Payment Automation (Zero-touch finance)',
         mod3Title: 'Instant document generation and automated payment matching',
-        mod3Desc: 'We do not replace your trusted accounting software (Fakturoid, iDoklad, Pohoda); we connect it via API to fulfillment and banking. Invoices are issued the moment a package is packed, and payments match automatically even with typoed variable symbols.',
+        mod3Desc: 'We do not replace your trusted accounting and ERP software (Fakturoid, iDoklad, ERP); we connect it via API to fulfillment and banking. Invoices are issued the moment a package is packed, and payments match automatically even with typoed variable symbols.',
         mod3List: [
           'automated tax invoice creation via billing API upon package completion',
           'tolerant payment reconciliation via bank APIs (matching by amount and customer name if reference code is missing)',
@@ -511,11 +511,11 @@
         ],
         mod4Eye: '04 · Support & Call Center AI',
         mod4Title: 'AI web assistant and instant post-call debrief into CRM',
-        mod4Desc: 'An on-site AI concierge answers routine parcel tracking, stock, and sizing inquiries 24/7. In the call center, phone calls are transcribed and summarized within 3 seconds of hanging up via Whisper, saving 3 bullet points directly into Shoptet/CRM notes.',
+        mod4Desc: 'An on-site AI concierge answers routine parcel tracking, stock, and sizing inquiries 24/7. In the call center, phone calls are transcribed and summarized within 3 seconds of hanging up via Whisper, saving 3 bullet points directly into CRM notes.',
         mod4List: [
           '24/7 web customer concierge with live integration into order status and carrier tracking',
           'automatic call transcription and 3-bullet structured summary generated in 3 seconds',
-          'automatic ticket note saved in Shoptet/CRM without manual agent note-taking',
+          'automatic ticket note saved in CRM without manual agent note-taking',
           'sentiment analysis and automated escalation of problematic shipments to support leads'
         ],
         sec3Eye: 'Merchandise & Document Lifecycle',
@@ -559,9 +559,9 @@
         faqItems: [
           { q: 'Can this architecture be deployed in time for Black Friday and Christmas peak?', a: 'Yes, because our architecture is strictly modular. You do not need to deploy everything at once — before peak season, clients typically prioritize the catalog pipeline with studio photo cleanup and shipping automation (Balíkobot / couriers) with AI support, which relieves the biggest bottlenecks.' },
           { q: 'Do we need our own physical warehouse, or does this work with 3PL fulfillment?', a: 'You do not need a physical warehouse. AerisQ supports all three logistics models: 3PL Fulfillment (integrating via REST API / webhooks), dropshipping from supplier warehouses, and in-house packing benches using Balíkobot.' },
-          { q: 'Which e-commerce platforms and ERP systems can you connect to?', a: 'We connect directly with major platforms (Shoptet, WooCommerce, Shopify, custom stores), shipping hubs (Balíkobot, DPD, Packeta, GLS), accounting software (Fakturoid, iDoklad, Pohoda, Money S3), and bank APIs. We confirm the specific integrations for your setup on the first call.' },
+          { q: 'Which e-commerce platforms and ERP systems can you connect to?', a: 'We connect directly with major platforms (custom stores, e-commerce APIs), shipping hubs (Balíkobot, DPD, Packeta, GLS), accounting and ERP software (Fakturoid, iDoklad, ERP), and bank APIs. We confirm the specific integrations for your setup on the first call.' },
           { q: 'How does AI studio photo retouching work in practice?', a: 'The pipeline takes a basic supplier photo or warehouse snapshot, automatically removes distracting backgrounds onto clean studio white or neutral gray, renders a natural soft shadow, and prepares web formats (WebP/AVIF) and social promo templates.' },
-          { q: 'Do you replace our existing billing software (Fakturoid, iDoklad, Pohoda)?', a: 'No, and we advise against it — tax and accounting compliance is best left to dedicated, compliant accounting platforms. We build an automation layer on top via API: issuing invoices instantly upon package dispatch and matching bank payments automatically without manual clicks.' },
+          { q: 'Do you replace our existing billing software?', a: 'No, and we advise against it — tax and accounting compliance is best left to dedicated, compliant accounting platforms. We build an automation layer on top via API: issuing invoices instantly upon package dispatch and matching bank payments automatically without manual clicks.' },
           { q: 'How is customer privacy and GDPR compliance handled for call recordings?', a: 'All audio processing occurs within encrypted European private cloud infrastructure in strict compliance with GDPR. Audio is transcribed using private models with zero third-party training, and recordings follow your data retention policies.' }
         ],
         finalEye: 'Act Ahead of Peak',
@@ -735,7 +735,7 @@
           'HOTELOVÁ POŠTA': [
             ['08:14:02', 'INBOX', 'nová zpráva z Booking.com: rodina Muller (Německo), pobyt 14.-17.11.', 'ok'],
             ['08:14:04', 'ANALÝZA', 'dotaz na parkování dodávky + poplatek za labradora + bezlepkovou snídani', 'ok'],
-            ['08:14:06', 'PMS KONTROLA', 'rezervace #REZ-8812 nalezena v Mews PMS · pokoj Superior #204 volný', 'ok'],
+            ['08:14:06', 'PMS KONTROLA', 'rezervace #REZ-8812 nalezena v hotelovém PMS · pokoj Superior #204 volný', 'ok'],
             ['08:14:08', 'DRAFT', 'sestaven německý koncept odpovědi s potvrzením stravy a parkingu', 'ok'],
             ['08:14:10', 'HITL', 'předáno k 1-klik schválení recepční (návrh připraven za 8 sekund)', 'w']
           ],
@@ -743,7 +743,7 @@
             ['09:30:15', 'FOTO SCAN', 'přijat snímek dodacího listu z mobilu šéfkuchaře (Maso Klouda)', 'ok'],
             ['09:30:17', 'OCR EXTRAKCE', 'vytěženo 7 položek: Hovězí svíčková 12.4kg, Vepřová panenka 8.1kg...', 'ok'],
             ['09:30:19', 'KONTROLA DPH', 'součet 14 820 Kč odpovídá sazbě 12 % · nulový rozdíl', 'ok'],
-            ['09:30:21', 'POS ZÁPIS', 'příjemka automaticky zaúčtována do skladu Storyous POS (čas 3.8s)', 'ok']
+            ['09:30:21', 'POS ZÁPIS', 'příjemka automaticky zaúčtována do pokladního skladu POS (čas 3.8s)', 'ok']
           ],
           'SMĚNY & OBSAZENOST': [
             ['11:00:10', 'DATA FEED', 'analýza rezervací na víkend: 42/45 pokojů obsazeno (93.3 % kapacity)', 'ok'],
@@ -767,7 +767,7 @@
         sec1Sub: 'Typický resort s 30–80 pokoji, restaurací a wellness čelí roztříštěným datům napříč několika nesouvisejícími systémy. Personál tráví hodiny denně zbytečným přeposíláním informací a papírováním.',
         sec2Eye: '02 · ARCHITEKTURA SYSTÉMU AERISQ',
         sec2Title: 'Čtyři pilíře autonomního provozu',
-        sec2Sub: 'Nestavíme další uzavřenou aplikaci, kterou byste se museli učit. Inteligentní vrstva jde nad vaše stávající PMS (např. Mews, Previo, HotelTime) a pokladnu (např. Storyous, Dotykačka). Konkrétní napojení ověříme v discovery.',
+        sec2Sub: 'Nestavíme další uzavřenou aplikaci, kterou byste se museli učit. Inteligentní vrstva jde nad vaše stávající hotelové PMS a gastro pokladní systémy. Konkrétní napojení ověříme v úvodním auditu.',
         sec3Eye: '03 · MODELOVÝ DEN',
         sec3Title: 'Jak vypadá provoz resortu s asistencí AI',
         sec3Sub: 'Od ranního check-outu po noční samoobslužný příjezd. Podívejte se, jak se jednotlivé moduly synchronizují v průběhu celého dne.',
@@ -801,7 +801,7 @@
           'GUEST INBOX': [
             ['08:14:02', 'INBOX', 'new message from Booking.com: Muller family (Germany), staying Nov 14-17', 'ok'],
             ['08:14:04', 'ANALYSIS', 'query: van parking + pet fee for retriever + gluten-free breakfast', 'ok'],
-            ['08:14:06', 'PMS SYNC', 'booking #REZ-8812 verified in Mews PMS · Superior room #204 confirmed', 'ok'],
+            ['08:14:06', 'PMS SYNC', 'booking #REZ-8812 verified in hotel PMS · Superior room #204 confirmed', 'ok'],
             ['08:14:08', 'DRAFT', 'contextual German response drafted with dietary & parking confirmation', 'ok'],
             ['08:14:10', 'HITL', 'queued for 1-click front desk authorization (drafted in 8 seconds)', 'w']
           ],
@@ -809,7 +809,7 @@
             ['09:30:15', 'SCAN', 'mobile photo received from head chef (Meat Supplier Klouda)', 'ok'],
             ['09:30:17', 'OCR', '7 line items parsed: Beef Tenderloin 12.4kg, Pork Tenderloin 8.1kg...', 'ok'],
             ['09:30:19', 'VAT CHECK', 'invoice total €582 matches 12% reduced rate · 0 discrepancy', 'ok'],
-            ['09:30:21', 'POS SYNC', 'inventory intake posted into Storyous POS stock (duration: 3.8s)', 'ok']
+            ['09:30:21', 'POS SYNC', 'inventory intake posted into POS stock (duration: 3.8s)', 'ok']
           ],
           'SHIFTS & OCCUPANCY': [
             ['11:00:10', 'OCCUPANCY', 'weekend forecast analysis: 42/45 rooms booked (93.3% capacity)', 'ok'],
@@ -833,7 +833,7 @@
         sec1Sub: 'A typical resort property with 30–80 rooms, dining, and wellness deals with fragmented data across disconnected legacy systems. Teams spend hours every day re-typing information between screens.',
         sec2Eye: '02 · THE AERISQ SYSTEM ARCHITECTURE',
         sec2Title: 'Four pillars of autonomous resort operations',
-        sec2Sub: 'We do not introduce another rigid software portal to learn. The automation layer sits on top of your existing PMS (e.g. Mews, Previo, HotelTime) and POS (e.g. Storyous, Dotykačka). We confirm the integrations in discovery.',
+        sec2Sub: 'We do not introduce another rigid software portal to learn. The automation layer sits on top of your existing hotel PMS and gastro POS systems. We confirm the integrations in the initial consultation.',
         sec3Eye: '03 · A MODEL DAY',
         sec3Title: 'How resort operations run with AI assistance',
         sec3Sub: 'From morning departures to self-service midnight arrivals. See how each module synchronizes throughout the day.',
@@ -1546,7 +1546,7 @@
     "✓ Tisk štítku: DPD / Zásilkovna": "✓ Label printed: DPD / Packeta",
     "Watchdog: Zásilka v doručování": "Watchdog: parcel out for delivery",
     "Bez chyb v doručovací adrese": "No errors in the delivery address",
-    "Objednávka ze Shoptetu": "Order from Shoptet",
+    "Objednávka z e-shopu": "Order from Storefront",
     "PŘEDÁNO DO EXPEDICE": "HANDED OVER TO DISPATCH",
     "Balíkobot / DPD / Zásilkovna": "Balíkobot / DPD / Packeta",
     "AUTOMATICKÝ TISK ŠTÍTKU": "AUTOMATIC LABEL PRINTING",
@@ -1700,7 +1700,7 @@
     "(můžete víc)": "(select all that apply)",
     "✓ 30 minut, nezávazně · Podíváme se na 1 váš konkrétní proces a řekneme na rovinu, zda má smysl ho automatizovat a za kolik.": "✓ 30 minutes, no obligation · We look at 1 specific process of yours and tell you straight whether it makes sense to automate it and at what cost.",
     "Musíme měnit náš stávající rezervační systém nebo pokladnu?": "Do we have to change our current booking system or POS?",
-    "V žádném případě. Stavíme integrační můstek nad vašimi stávajícími nástroji (např. Mews, Previo, HotelTime, Storyous, Dotykačka, Vento). Personál i hosté pracují v prostředí, na které jsou zvyklí, a AI funguje jako neviditelný motor na pozadí.": "Not at all. We build an integration bridge on top of your existing tools (e.g. Mews, Previo, HotelTime, Storyous, Dotykačka, Vento). Staff and guests keep working in the environment they know, and the AI runs as an invisible engine in the background.",
+    "V žádném případě. Stavíme integrační můstek nad vašimi stávajícími nástroji (např. hotelové PMS a pokladní systémy). Personál i hosté pracují v prostředí, na které jsou zvyklí, a AI funguje jako neviditelný motor na pozadí.": "Not at all. We build an integration bridge on top of your existing tools (such as hotel PMS and POS systems). Staff and guests keep working in the environment they know, and the AI runs as an invisible engine in the background.",
     "Co se stane, když AI špatně pochopí dotaz hosta?": "What happens if the AI misunderstands a guest's question?",
     "Veškerá komunikace s hosty funguje v režimu Human-in-the-Loop. AI připraví návrh odpovědi ve správném jazyce včetně odkazu na hotelová pravidla a recepční zprávu jedním klikem schválí, upraví nebo odmítne. Nic neodchází bez vědomí vašeho týmu.": "All guest communication runs in Human-in-the-Loop mode. The AI drafts a reply in the right language, including a link to the house rules, and the receptionist approves, edits or rejects it with one click. Nothing goes out without your team knowing.",
     "Jak přesné je vytěžování dodacích listů v kuchyni?": "How accurate is the delivery note extraction in the kitchen?",

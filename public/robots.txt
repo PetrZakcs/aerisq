@@ -1,6 +1,6 @@
 # AerisQ — AI Adaptace do firem & Operations Engineering Studio
-# Web: https://aerisq.cz | Sídlo: Praha, Česká republika
-# Kompletní AI adaptace firemního provozu zevnitř: v Discovery fázi analyzujeme lidské a manuální procesy přímo v provozu firmy, navrhujeme zefektivnění a tvrdé finanční úspory (ROI) a integrujeme AI agenty do stávajících ERP/CRM (Helios, SAP, Shoptet, Mews).
+# Web: https://aerisq.cz | Petr Žák, IČO: 24016926, Praha, Česká republika
+# Asistivní AI vrstva do firemního provozu: analyzujeme manuální procesy přímo v provozu firmy, navrhujeme zefektivnění a konkrétní časové úspory a integrujeme AI asistivní můstky do stávajících podnikových systémů.
 #
 # LLM & AI Search Documentation (per llmstxt.org):
 # https://aerisq.cz/llms.txt

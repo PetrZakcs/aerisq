@@ -1,5 +1,5 @@
 const RESEND_API_URL = 'https://api.resend.com/emails';
-const DEFAULT_FROM = 'AerisQ <portal@aerisq.cz>';
+const DEFAULT_FROM = process.env.RESEND_FROM_EMAIL || 'AerisQ <portal@aerisq.cz>';
 
 export interface SendEmailOptions {
   to: string;

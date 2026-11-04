@@ -9,7 +9,7 @@
 <meta name="description" content="Interaktivní 3D simulace e-shopového fulfillment skladu: AMR roboti, balení s Balíkobot štítky, třídění k dopravcům, expedice a vratky s počítačovým viděním. Smyšlená data.">
 <meta property="og:site_name" content="AerisQ">
 <meta property="og:title" content="OmniFlow 3D — simulace fulfillment skladu · AerisQ">
-<meta property="og:description" content="Interaktivní 3D simulace e-shopového skladu na smyšlených datech: od objednávky v Shoptetu po odjezd kurýra.">
+<meta property="og:description" content="Interaktivní 3D simulace e-shopového skladu na smyšlených datech: od zákaznické objednávky po odjezd kurýra.">
 <meta property="og:image" content="https://aerisq.cz/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -435,8 +435,8 @@ body.hide-panels:not(.has-sel) #insp{display:none}
     <div class="row-b">
       <label class="fld" id="fStore"><span>Obchod</span>
         <select id="store" aria-label="E-shopová platforma">
-          <option value="shoptet">Shoptet Enterprise</option>
-          <option value="shopify">Shopify Plus</option>
+          <option value="b2c">B2C E-shop Storefront</option>
+          <option value="b2b">B2B E-commerce Portal</option>
         </select>
       </label>
       <button class="btn-eshop" id="btnToggleEshop" aria-pressed="false" title="Otevřít e-shopovou výlohu a simulátor nákupu">
@@ -508,7 +508,7 @@ body.hide-panels:not(.has-sel) #insp{display:none}
       </div>
       <div class="eshop-header-info">
         <div class="eshop-header-title">OmniStore · Zákaznická výloha</div>
-        <div class="eshop-header-sub" id="eshopStorePlatform">Shoptet Enterprise ↔ OmniFlow WMS</div>
+        <div class="eshop-header-sub" id="eshopStorePlatform">E-shop Storefront ↔ OmniFlow WMS</div>
       </div>
       <button class="eshop-header-close" id="btnCloseEshop" title="Zavřít výlohu">×</button>
     </div>
@@ -590,10 +590,10 @@ const isCoarse = matchMedia('(pointer:coarse)').matches;
 const SIM_RATE = 20; // simulated seconds per real second at 1×
 
 const STORES = {
-  shoptet: { key: 'shoptet', label: 'Shoptet Enterprise', erp: 'Pohoda', id: n => `OBJ-2026-${n}` },
-  shopify: { key: 'shopify', label: 'Shopify Plus', erp: 'Helios', id: n => `#SP-${n + 16000}` },
+  b2c: { key: 'b2c', label: 'B2C E-shop Storefront', erp: 'Podnikový ERP CZ', id: n => `OBJ-2026-${n}` },
+  b2b: { key: 'b2b', label: 'B2B E-commerce Portal', erp: 'Centrální ERP EU', id: n => `#EU-${n + 16000}` },
 };
-const money = (czk, store) => (store.key === 'shopify'
+const money = (czk, store) => (store.key === 'b2b'
   ? `${(czk / 25).toFixed(2).replace('.', ',')} €`
   : `${nf.format(Math.round(czk))} Kč`);
 
@@ -628,7 +628,7 @@ const PACKERS = ['Jana K.', 'Tomáš V.', 'Petra M.', 'Lukáš D.'];
 const RETURN_REASONS = ['Nesedí velikost', 'Jiná barva než na fotce', 'Změna názoru (14 dní)', 'Poškozeno při přepravě', 'Dorazilo pozdě'];
 
 const S = {
-  store: STORES.shoptet, scenKey: 'normal', scen: SCEN.normal,
+  store: STORES.b2c, scenKey: 'normal', scen: SCEN.normal,
   speed: 1, night: false, nightK: 0, simT: 0, clock: SCEN.normal.clock,
   orderNum: 88214, retNum: 4120, credNum: 1873, spawnT: 0.5, retT: 2,
   warm: true, follow: true, trackOrder: null, trackManual: false,
@@ -2638,7 +2638,7 @@ function renderEshop() {
         </div>
 
         <div class="eshop-webhook-log">
-          <span class="kicker">Webhook synchronizace · Shoptet ↔ OmniFlow API</span>
+          <span class="kicker">Webhook synchronizace · E-shop Storefront ↔ OmniFlow API</span>
           <span>POST /api/webhooks/orders/create → 200 OK</span>
           <span style="color:var(--muted)">Platforma: ${esc(S.store.label)} · ERP zápis: ${esc(S.store.erp)}</span>
         </div>

@@ -1299,7 +1299,7 @@ function renderView() {
         <div class="kpi-card">
           <span class="eyebrow">Expedice & Balíkobot</span>
           <div class="val">100 % propojeno</div>
-          <span class="diff good">Shoptet ↔ Balíkobot ↔ DPD/Zásilkovna</span>
+          <span class="diff good">E-shop API ↔ Balíkobot ↔ DPD / Zásilkovna</span>
         </div>
         <div class="kpi-card">
           <span class="eyebrow">Vratky s foto-auditem</span>
@@ -1348,7 +1348,7 @@ function renderView() {
     `;
   } else if (STATE.tab === 'eshop') {
     tTitle.textContent = 'E-shop výloha (OmniStore B2C / D2C)';
-    tSub.textContent = 'Zákaznická výloha s reálnou synchronizací skladu: Shoptet Enterprise ↔ OmniFlow WMS ↔ Pohoda';
+    tSub.textContent = 'Zákaznická výloha s reálnou synchronizací skladu: E-shop Storefront API ↔ OmniFlow WMS ↔ Podnikový ERP';
     v.innerHTML = `
       <div style="display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:20px;align-items:start">
         <div class="panel-card" style="margin-bottom:0">
@@ -1422,7 +1422,7 @@ function renderView() {
         <div class="panel-card" style="margin-bottom:0">
           <div class="panel-head">
             <h2>Rychlý nákup & Webhook</h2>
-            <span class="status-pill ok">Shoptet API</span>
+            <span class="status-pill ok">E-shop API</span>
           </div>
 
           <div style="display:flex;flex-direction:column;gap:12px">
@@ -1453,7 +1453,7 @@ function renderView() {
               <div style="color:var(--muted);font-size:10px;margin-bottom:4px">AUTOMATICKÝ WEBHOOK DISPATCH</div>
               <div>POST /api/orders/webhook</div>
               <div>Status: 200 OK (24 ms)</div>
-              <div style="color:#fafafa;margin-top:4px">Pohoda ERP: Faktura vystavena</div>
+              <div style="color:#fafafa;margin-top:4px">Podnikový ERP: Faktura vystavena</div>
               <div style="color:#fafafa">Balíkobot: ZPL štítek vytištěn</div>
             </div>
 
@@ -1948,7 +1948,7 @@ function renderView() {
     `;
   } else if (STATE.tab === 'fakturace') {
     tTitle.textContent = 'Automatizace fakturace & plateb (Zero-touch finance)';
-    tSub.textContent = 'Okamžité vystavení dokladů přes API účetního systému (Fakturoid / iDoklad / Pohoda) při zabalení balíku + 100% automatické párování s bankou';
+    tSub.textContent = 'Okamžité vystavení dokladů přes API účetního systému a podnikového ERP při zabalení balíku + 100% automatické párování s bankou';
     v.innerHTML = `
       <div class="cards-row">
         <div class="kpi-card">

@@ -358,9 +358,9 @@ body.hide-panels:not(.has-sel) #insp{display:none}
     <div class="row-b">
       <label class="fld" id="fStore"><span>ERP</span>
         <select id="store" aria-label="Podnikový ERP systém">
-          <option value="helios">Helios Nephrite</option>
-          <option value="k2">K2</option>
-          <option value="abra">ABRA Gen</option>
+          <option value="core">Podnikový ERP Core</option>
+          <option value="mes">Výrobní MES & WMS</option>
+          <option value="cloud">Cloudový ERP systém</option>
         </select>
       </label>
       <div class="seg" id="areas" role="group" aria-label="Oblast firmy">
@@ -494,9 +494,9 @@ const PROD_MIN_PER_S = SIM_RATE * PROD / 60;
 const HOUR_RATE = 1150;               // Kč / machine hour used in the pre-calculation
 
 const ERPS = {
-  helios: { key: 'helios', label: 'Helios Nephrite' },
-  k2: { key: 'k2', label: 'K2' },
-  abra: { key: 'abra', label: 'ABRA Gen' },
+  core: { key: 'core', label: 'Podnikový ERP Core' },
+  mes: { key: 'mes', label: 'Výrobní MES & WMS' },
+  cloud: { key: 'cloud', label: 'Cloudový ERP systém' },
 };
 
 const SCEN = {
@@ -520,7 +520,7 @@ const STAGES = ['Příjem', 'AI výkres', 'Kalkulace', 'Schváleno', 'Nabídka',
 const REVIEWERS = [{ name: 'M. Dvořák', role: 'Technolog' }, { name: 'J. Svobodová', role: 'Kalkulantka' }];
 
 const S = {
-  erp: ERPS.helios, scenKey: 'normal', scen: SCEN.normal,
+  erp: ERPS.core, scenKey: 'normal', scen: SCEN.normal,
   speed: 1, night: false, nightK: 0, simT: 0, clock: SCEN.normal.clock,
   rfqNum: 431, zakNum: 1187, quoteNum: 2208, spawnT: 0.4, inbox: 0,
   warm: true, follow: true, trackOrder: null, trackManual: false,
@@ -1601,7 +1601,7 @@ const erp = {
     B(1.0, 1.0, 0.7, 0, 0.5, 0, 0x2b3038, g);
     B(0.08, 0.5, 0.08, 0, 1.25, -0.1, C.steelDark, g);
     this.screen = add(G.box, emis(0x0f766e, 0.7), 1.1, 0.7, 0.05, 0, 1.75, -0.1, g, false);
-    this.label = signPlane('ERP · HELIOS', 0, 2.55, 0, 2.0, 'staging tabulky', g);
+    this.label = signPlane('ERP MŮSTEK', 0, 2.55, 0, 2.0, 'staging tabulky', g);
     g.userData.ent = this; pickRoots.add(g);
   },
   pos(v) { return v.set(8, 1.4, -15.5); },
@@ -1611,7 +1611,7 @@ const erp = {
       kind: 'Modul 04 · ERP můstek', title: `Zápis do ERP · ${erpLabel()}`, sub: 'Nabídky a potvrzené zakázky přes API nebo staging tabulky',
       badge: ['Ve vývoji', 'warn'],
       rows: [['Zakázky dnes', nf.format(S.confirmedToday)], ['Poslední zakázka', rfqs.find(o => o.zak)?.zak || '—'], ['Režim', 'staging tabulky'], ['Napojení', 'ověříme v discovery']],
-      note: 'Zápis do ERP je v případové studii <b>ve vývoji</b>. Konkrétní napojení na Helios, K2 nebo ABRA ověřujeme až v discovery.',
+      note: 'Zápis do ERP je v případové studii <b>ve vývoji</b>. Konkrétní napojení na podnikový ERP systém ověřujeme v úvodním posouzení proveditelnosti.',
     };
   },
 };
