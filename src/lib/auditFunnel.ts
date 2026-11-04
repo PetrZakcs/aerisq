@@ -25,7 +25,7 @@ export const FOCUS_META: Record<Lang, { key: FocusKey; label: string }[]> = {
     { key: "realestate", label: "Reality & Investiční development (Screening trhu, čistá výnosnost Yield)" },
     { key: "hospitality", label: "Hotelnictví, Rezorty & Wellness (24/7 concierge, plánování směn, PMS)" },
     { key: "gastro", label: "Gastro & Restaurace (Vytěžování dodáků z fotky, směny, stoly, sklad)" },
-    { key: "ecommerce", label: "E-commerce & Logistika (Shoptet/Shopify, synchronizace skladů, vratky)" },
+    { key: "ecommerce", label: "E-commerce & Logistika (synchronizace skladů, automatizace vratek, WMS)" },
     { key: "ops", label: "Back-office, Finance & Právo (Vytěžování smluv, fakturace, reporting)" },
   ],
   en: [
@@ -33,7 +33,7 @@ export const FOCUS_META: Record<Lang, { key: FocusKey; label: string }[]> = {
     { key: "realestate", label: "Real Estate & Investments (Market Screening, Net Yield / NOI)" },
     { key: "hospitality", label: "Hotels, Resorts & Wellness (24/7 Concierge, Shift Scheduling, PMS)" },
     { key: "gastro", label: "Restaurants & F&B (Delivery Note OCR, Table Flow, Inventory)" },
-    { key: "ecommerce", label: "E-commerce & Logistics (Warehouse Sync, Automated Returns, Shoptet/Shopify)" },
+    { key: "ecommerce", label: "E-commerce & Logistics (Warehouse Sync, Automated Returns, WMS)" },
     { key: "ops", label: "Back-office, Finance & Legal (Contracts, Invoices, Reporting)" },
   ],
 };
@@ -63,7 +63,7 @@ export const FOCUS_FINAL_NOTE_COPY: Record<Lang, Record<FocusKey, string>> = {
     realestate: "Popište vaši investiční strategii, lokalitu nebo specifické požadavky na screening a Yield…",
     hospitality: "Uveďte váš PMS systém, kapacitu resortu nebo co v komunikaci s hosty a směnách nejvíc hoří…",
     gastro: "Uveďte váš pokladní systém, počet provozů nebo jak dnes řešíte dodáky, směny a odpisy…",
-    ecommerce: "Uveďte vaši e-commerce platformu (Shoptet, Shopify…), ERP a kde v logistice/vratkách ztrácíte čas…",
+    ecommerce: "Uveďte vaši e-commerce platformu, skladový/ERP systém a kde v logistice/vratkách ztrácíte čas…",
     ops: "Kde dnes vaši lidé tráví nejvíce času ručním přepisem smluv, faktur a rutinní administrativou…",
   },
   en: {
@@ -71,7 +71,7 @@ export const FOCUS_FINAL_NOTE_COPY: Record<Lang, Record<FocusKey, string>> = {
     realestate: "Describe your investment criteria, asset types, or screening and Net Yield requirements…",
     hospitality: "Specify your hotel PMS, room capacity, or shift & guest communication bottlenecks…",
     gastro: "Specify your POS/inventory system, venue count, or current delivery note & food waste challenges…",
-    ecommerce: "Specify your e-commerce platform (Shoptet, Shopify…), ERP, and where logistics/returns cause delays…",
+    ecommerce: "Specify your e-commerce platform, warehouse/ERP, and where logistics/returns cause delays…",
     ops: "Where do your team members spend the most time on manual data entry, contracts, and routine admin…",
   },
 };
@@ -79,7 +79,7 @@ export const FOCUS_FINAL_NOTE_COPY: Record<Lang, Record<FocusKey, string>> = {
 export const FOCUS_QUALIFY_QUESTIONS: Record<Lang, Record<FocusKey, { key: string; question: string; options: string[] }[]>> = {
   cs: {
     mfg: [
-      { key: "mfg_erp", question: "Jaké systémy / ERP dnes ve výrobě provozujete?", options: ["Helios (Orange / iNuvio)", "SAP / Microsoft Dynamics", "ABRA / K2 / Pohoda", "Vlastní ERP / tabulky v Excelu"] },
+      { key: "mfg_erp", question: "Jaké systémy / ERP dnes ve výrobě provozujete?", options: ["Standardní komerční ERP", "Robustní enterprise ERP", "Lokální výrobní a skladové ERP", "Vlastní systém / tabulky v Excelu"] },
       { key: "mfg_bottleneck", question: "Kde vzniká největší manuální rutina a zpoždění?", options: ["Vytěžování rozměrů a tolerancí z PDF/CAD výkresů", "Přepis zakázek do ERP & sestavování kusovníků (BOM)", "Kontrola skladových zásob a výrobních kapacit", "Manuální tvorba a schvalování cenových nabídek"] },
       { key: "mfg_volume", question: "Kolik technických poptávek / výkresů měsíčně odbavujete?", options: ["Do 50 výkresů / měsíc", "50–200 výkresů / měsíc", "200–500 výkresů / měsíc", "500+ výkresů / sériová výroba"] },
     ],
@@ -89,29 +89,29 @@ export const FOCUS_QUALIFY_QUESTIONS: Record<Lang, Record<FocusKey, { key: strin
       { key: "re_portfolio", question: "Jaký investiční objem / počet jednotek spravujete či plánujete?", options: ["Do 20 jednotek", "20–100 jednotek", "100–500 jednotek", "500+ jednotek / institucionální fond"] },
     ],
     hospitality: [
-      { key: "hosp_pms", question: "Jaký PMS / rezervační systém provozujete?", options: ["Mews / HotelTime", "PrevIO / Mevis / Hores", "Opera / Cloudbeds / Fidelio", "Vlastní rezervační systém"] },
+      { key: "hosp_pms", question: "Jaký PMS / rezervační systém provozujete?", options: ["Moderní cloudové PMS", "Tradiční hotelový systém", "Mezinárodní řetězcový systém", "Vlastní rezervační řešení"] },
       { key: "hosp_priority", question: "Co potřebujete primárně vyřešit?", options: ["24/7 vícejazyčný concierge & online check-in", "Automatické plánování směn personálu a housekeepingu", "Dynamický upselling wellness, gastra a doplňkových služeb", "Propojení rezervačních kanálů a prevence overbookingu"] },
       { key: "hosp_capacity", question: "Jaká je kapacita vašeho hotelu či resortu?", options: ["Do 30 pokojů / boutique hotel", "30–80 pokojů", "80–200 pokojů", "200+ pokojů / hotelový řetězec"] },
     ],
     gastro: [
-      { key: "gastro_pos", question: "Jaký pokladní a skladový systém používáte?", options: ["Storyous / Dotykačka", "Vento / Septim / GastroSoft", "Agis / Jiný komerční POS", "Excel / Papírová evidence dodáků"] },
+      { key: "gastro_pos", question: "Jaký pokladní a skladový systém používáte?", options: ["Moderní cloudový gastro POS", "Tradiční restaurační systém", "Specializovaný pokladní software", "Excel / Papírová evidence dodáků"] },
       { key: "gastro_priority", question: "Kde vzniká největší manuální rutina a ztráty?", options: ["Přepisování papírových dodáků z fotky do skladu", "Plánování směn (kuchyň, bar, obsluha)", "Sledování a minimalizace odpisů surovin", "Vyřizování rezervací a obrátka stolů"] },
       { key: "gastro_venues", question: "Kolik provozoven / bister / restaurací řídíte?", options: ["1 provozovna", "2–4 provozovny", "5–10 provozoven", "10+ provozoven / franšízová síť"] },
     ],
     ecommerce: [
-      { key: "ecom_platform", question: "Na jaké platformě a ERP váš e-shop běží?", options: ["Shoptet / Shoptet Premium", "WooCommerce / WordPress", "Shopify / Magento", "Vlastní systém / Pohoda / Abra"] },
+      { key: "ecom_platform", question: "Na jaké platformě a ERP váš e-shop běží?", options: ["Komerční pronajímaná e-shop platforma", "Open-source e-commerce systém", "Globální e-commerce platforma", "Vlastní zakázkový e-shop & ERP"] },
       { key: "ecom_bottleneck", question: "Kde vzniká největší zpoždění a manuální zátěž?", options: ["Zákaznická podpora, e-maily a dotazy ke stavu objednávek", "Zpracování vratek, reklamací a refundací", "Synchronizace skladových zásob a dodavatelských feedů", "Manuální přepis objednávek a fakturace"] },
       { key: "ecom_volume", question: "Jaký je váš měsíční objem objednávek?", options: ["Do 500 objednávek / měsíc", "500–2 500 objednávek / měsíc", "2 500–10 000 objednávek / měsíc", "10 000+ objednávek / měsíc"] },
     ],
     ops: [
       { key: "ops_docs", question: "Kde dnes probíhá nejvíce manuálního přepisu dokumentů?", options: ["Smlouvy, dodatky, plné moci & právní dokumenty", "Faktury, objednávky, ISDOC & účetní doklady", "Zákaznická podpora, e-maily a tickety", "Slučování dat a reporting z více systémů"] },
-      { key: "ops_data", question: "Kde se nachází vaše provozní data?", options: ["ERP / CRM databáze (Helios, Pohoda, HubSpot…)", "Cloudové disky (Google Drive, OneDrive, SharePoint)", "E-mailové schránky a sdílené složky", "Mix oddělených systémů a lokálních souborů"] },
+      { key: "ops_data", question: "Kde se nachází vaše provozní data?", options: ["ERP a relační SQL databáze", "Cloudové disky (Google Drive, OneDrive, SharePoint)", "E-mailové schránky a sdílené složky", "Mix oddělených systémů a lokálních souborů"] },
       { key: "ops_deployment", question: "Jaké jsou vaše bezpečnostní požadavky na nasazení?", options: ["Zabezpečený privátní EU cloud (GDPR, SOC2)", "Plně izolovaný On-Premise na vlastním firemním HW", "Dle doporučení technického auditu"] },
     ],
   },
   en: {
     mfg: [
-      { key: "mfg_erp", question: "Which ERP / operational system do you run today?", options: ["Helios (Orange / iNuvio)", "SAP / Microsoft Dynamics", "ABRA / K2 / Custom ERP", "Spreadsheets & manual tools"] },
+      { key: "mfg_erp", question: "Which ERP / operational system do you run today?", options: ["Standard commercial ERP", "Enterprise ERP system", "Local manufacturing & warehouse ERP", "Spreadsheets & internal tools"] },
       { key: "mfg_bottleneck", question: "Where is the biggest bottleneck?", options: ["PDF drawing parsing & quoting", "ERP order entry & BOM generation", "Inventory & production capacity tracking", "Manual quote approvals & calculations"] },
       { key: "mfg_volume", question: "How many technical RFQs / drawings do you process monthly?", options: ["Up to 50 / mo", "50–200 / mo", "200–500 / mo", "500+ / series production"] },
     ],
@@ -121,17 +121,17 @@ export const FOCUS_QUALIFY_QUESTIONS: Record<Lang, Record<FocusKey, { key: strin
       { key: "re_portfolio", question: "Target portfolio / asset count?", options: ["Up to 20 units", "20–100 units", "100–500 units", "500+ units / fund"] },
     ],
     hospitality: [
-      { key: "hosp_pms", question: "Which PMS / booking engine do you use?", options: ["Mews / HotelTime", "PrevIO / Mevis / Hores", "Opera / Cloudbeds / Fidelio", "Custom booking software"] },
+      { key: "hosp_pms", question: "Which PMS / booking engine do you use?", options: ["Modern cloud PMS", "Traditional hotel property management", "Global chain reservation system", "Custom booking software"] },
       { key: "hosp_priority", question: "Top operational priority?", options: ["24/7 multilingual concierge & mobile check-in", "Automated staff shift scheduling & housekeeping", "Dynamic wellness & ancillary upselling", "Channel manager sync & overbooking prevention"] },
       { key: "hosp_capacity", question: "Property or resort capacity?", options: ["Up to 30 rooms / boutique", "30–80 rooms", "80–200 rooms", "200+ rooms / hotel chain"] },
     ],
     gastro: [
-      { key: "gastro_pos", question: "Which POS and inventory system do you operate?", options: ["Storyous / Dotykačka", "Vento / Septim / GastroSoft", "Other commercial POS", "Excel / Paper records"] },
+      { key: "gastro_pos", question: "Which POS and inventory system do you operate?", options: ["Modern cloud dining POS", "Traditional restaurant system", "Specialized commercial POS", "Excel / Paper records"] },
       { key: "gastro_priority", question: "Where does the biggest routine loss occur?", options: ["Manual paper delivery note entry to inventory", "Shift scheduling (kitchen / floor / bar)", "Food waste & raw ingredient tracking", "Table reservations and turn optimization"] },
       { key: "gastro_venues", question: "How many venues / restaurants do you manage?", options: ["1 location", "2–4 locations", "5–10 locations", "10+ locations / franchise chain"] },
     ],
     ecommerce: [
-      { key: "ecom_platform", question: "Which platform and ERP powers your e-commerce store?", options: ["Shoptet / Shoptet Premium", "WooCommerce / WordPress", "Shopify / Magento", "Custom engine / ERP Pohoda / Abra"] },
+      { key: "ecom_platform", question: "Which platform and ERP powers your e-commerce store?", options: ["Hosted e-commerce platform", "Open-source store platform", "Global enterprise e-commerce", "Custom store engine & internal ERP"] },
       { key: "ecom_bottleneck", question: "Where is the main delay and manual load?", options: ["Customer support, emails & order status inquiries", "Automated returns, RMA & refund processing", "Real-time warehouse & supplier feed sync", "Manual order transcription & invoicing"] },
       { key: "ecom_volume", question: "Monthly order volume?", options: ["Up to 500 orders / mo", "500–2,500 orders / mo", "2,500–10,000 orders / mo", "10,000+ orders / mo"] },
     ],
@@ -238,8 +238,8 @@ export function estimateFor(
     return {
       headline: cs ? `Odhad: 3× rychlejší expedice & 70 % vratek bez zásahu` : `Estimate: 3x faster fulfillment & 70% automated returns`,
       subline: cs
-        ? `Synchronizace skladů, zákaznický support & integrace Shoptet/ERP (~${yearlyFormatted} ${currencyStr}/rok)`
-        : `Warehouse sync, customer support & Shoptet/ERP integrations (~${currencyStr}${yearlyFormatted}/yr)`,
+        ? `Synchronizace skladů, zákaznický support & integrace e-shopu a ERP (~${yearlyFormatted} ${currencyStr}/rok)`
+        : `Warehouse sync, customer support & e-commerce/ERP integrations (~${currencyStr}${yearlyFormatted}/yr)`,
     };
   }
   return {

@@ -3,18 +3,20 @@ import type { getDictionary, Lang } from "@/lib/i18n";
 type Chip = { label: string; labelEn?: string } & ({ img: string } | { svg: React.ReactNode });
 
 const tier1: Chip[] = [
-  { img: "https://cdn.simpleicons.org/sap", label: "SAP ERP" },
   {
-    label: "Asseco HELIOS",
+    label: "Podnikové ERP (REST & SQL)",
+    labelEn: "Enterprise ERP (REST & SQL)",
     svg: (
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" strokeWidth={2}>
-        <circle cx="12" cy="12" r="9" />
-        <path d="M12 3v18M3 12h18" />
+        <rect x="2" y="3" width="20" height="14" rx="2" />
+        <line x1="8" y1="21" x2="16" y2="21" />
+        <line x1="12" y1="17" x2="12" y2="21" />
       </svg>
     ),
   },
   {
-    label: "ABRA Gen / Flexi",
+    label: "Výrobní kusovníky (BOM)",
+    labelEn: "Manufacturing BOM & Routing",
     svg: (
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ef4444" strokeWidth={2}>
         <polygon points="12 2 22 12 12 22 2 12" />
@@ -22,59 +24,19 @@ const tier1: Chip[] = [
     ),
   },
   {
-    label: "Mews PMS",
+    label: "Skladový systém (WMS)",
+    labelEn: "Warehouse WMS & Inventory",
     svg: (
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14b8a6" strokeWidth={2}>
-        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
-        <polyline points="9 22 9 12 15 12 15 22" />
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" strokeWidth={2}>
+        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+        <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+        <line x1="12" y1="22.08" x2="12" y2="12" />
       </svg>
     ),
   },
   {
-    label: "PrevIO PMS",
-    svg: (
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" strokeWidth={2}>
-        <rect x="3" y="4" width="18" height="16" rx="2" />
-        <line x1="16" y1="2" x2="16" y2="6" />
-        <line x1="8" y1="2" x2="8" y2="6" />
-        <line x1="3" y1="10" x2="21" y2="10" />
-      </svg>
-    ),
-  },
-  {
-    label: "Storyous Gastro",
-    svg: (
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" strokeWidth={2}>
-        <path d="M18 8h1a4 4 0 0 1 0 8h-1" />
-        <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z" />
-        <line x1="6" y1="1" x2="6" y2="4" />
-        <line x1="10" y1="1" x2="10" y2="4" />
-      </svg>
-    ),
-  },
-  {
-    label: "Dotykačka POS",
-    svg: (
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" strokeWidth={2}>
-        <rect x="4" y="2" width="16" height="20" rx="2" />
-        <line x1="8" y1="6" x2="16" y2="6" />
-        <line x1="8" y1="10" x2="16" y2="10" />
-        <line x1="8" y1="14" x2="16" y2="14" />
-      </svg>
-    ),
-  },
-  {
-    label: "Shoptet API",
-    svg: (
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" strokeWidth={2}>
-        <circle cx="9" cy="21" r="1" />
-        <circle cx="20" cy="21" r="1" />
-        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
-      </svg>
-    ),
-  },
-  {
-    label: "Stormware Pohoda",
+    label: "Účetní & fakturační API",
+    labelEn: "Accounting & Invoicing APIs",
     svg: (
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6366f1" strokeWidth={2}>
         <rect x="4" y="2" width="16" height="20" rx="2" />
@@ -85,7 +47,40 @@ const tier1: Chip[] = [
     ),
   },
   {
-    label: "Katastr nemovitostí ČR",
+    label: "Rezervační hotelové PMS",
+    labelEn: "Hospitality & Hotel PMS",
+    svg: (
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14b8a6" strokeWidth={2}>
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+        <polyline points="9 22 9 12 15 12 15 22" />
+      </svg>
+    ),
+  },
+  {
+    label: "Restaurace & Gastro POS",
+    labelEn: "Restaurant & Gastro POS",
+    svg: (
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" strokeWidth={2}>
+        <path d="M18 8h1a4 4 0 0 1 0 8h-1" />
+        <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z" />
+        <line x1="6" y1="1" x2="6" y2="4" />
+        <line x1="10" y1="1" x2="10" y2="4" />
+      </svg>
+    ),
+  },
+  {
+    label: "E-Commerce platformy & API",
+    labelEn: "E-Commerce Platforms & APIs",
+    svg: (
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" strokeWidth={2}>
+        <circle cx="9" cy="21" r="1" />
+        <circle cx="20" cy="21" r="1" />
+        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+      </svg>
+    ),
+  },
+  {
+    label: "Katastr nemovitostí ČR (ČÚZK)",
     labelEn: "Czech Land Registry (ČÚZK)",
     svg: (
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#eab308" strokeWidth={2}>
@@ -95,8 +90,30 @@ const tier1: Chip[] = [
       </svg>
     ),
   },
-  { img: "https://cdn.simpleicons.org/salesforce", label: "Salesforce CRM" },
-  { img: "https://cdn.simpleicons.org/hubspot", label: "HubSpot" },
+  {
+    label: "Balíková API & Dopravci",
+    labelEn: "Carrier APIs & Shipping",
+    svg: (
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#a855f7" strokeWidth={2}>
+        <rect x="1" y="3" width="15" height="13" rx="2" />
+        <polygon points="16 8 20 8 23 11 23 16 16 16 16 8" />
+        <circle cx="5.5" cy="18.5" r="2.5" />
+        <circle cx="18.5" cy="18.5" r="2.5" />
+      </svg>
+    ),
+  },
+  {
+    label: "Firemní CRM & Pipeline",
+    labelEn: "Enterprise CRM & Pipeline",
+    svg: (
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" strokeWidth={2}>
+        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+        <circle cx="9" cy="7" r="4" />
+        <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+        <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+      </svg>
+    ),
+  },
   { img: "https://cdn.simpleicons.org/microsoft", label: "Microsoft 365 / Entra" },
   { img: "https://cdn.simpleicons.org/google", label: "Google Workspace" },
 ];

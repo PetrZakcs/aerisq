@@ -64,7 +64,7 @@ export const caseStudyDetails: Record<string, ByLang<CaseStudyDetail>> = {
       kpiLabel: "Kalkulace výkresu do závazné nabídky",
       payback: "Návratnost investice: do 2.4 měsíce",
       status: "Produkční architektura",
-      techStack: ["Python", "CAD / PDF Parser", "Helios / SAP REST API", "Linear Programming CNC", "Zero Data Retention"],
+      techStack: ["Python", "CAD / PDF Parser", "ERP REST & SQL API", "Linear Programming CNC", "Zero Data Retention"],
       problemTitle: "Problém v běžném provozu",
       problemDesc: "Technologové a kalkulanti trávili hodiny mechanickým přepisováním rozměrů, jakostí ocelí a tolerancí z papírových či PDF výkresů do kalkulačních tabulek. Tvorba nabídky trvala v průměru 3 dny, což vedlo ke ztrátě zakázek ve prospěch rychlejší konkurence.",
       problemPoints: [
@@ -91,7 +91,7 @@ export const caseStudyDetails: Record<string, ByLang<CaseStudyDetail>> = {
         {
           step: "KROK 02",
           title: "Srovnání s historií v ERP",
-          desc: "Sémantické vyhledání geometricky podobných dílů v historii Helios / SAP. Odvození optimálních řezných podmínek a normohodin.",
+          desc: "Sémantické vyhledání geometricky podobných dílů v historii zakázek v ERP. Odvození optimálních řezných podmínek a normohodin.",
           tag: "HISTORICAL RAG",
         },
         {
@@ -130,7 +130,7 @@ export const caseStudyDetails: Record<string, ByLang<CaseStudyDetail>> = {
       kpiLabel: "Drawing costed into an executive quote",
       payback: "Payback period: within 2.4 months",
       status: "Production Architecture",
-      techStack: ["Python", "CAD / PDF Parser", "Helios / SAP REST API", "Linear Programming CNC", "Zero Data Retention"],
+      techStack: ["Python", "CAD / PDF Parser", "ERP REST & SQL API", "Linear Programming CNC", "Zero Data Retention"],
       problemTitle: "The Operational Bottleneck",
       problemDesc: "Engineers and estimators spent hours manually transcribing dimensions, steel grades, and tight tolerances from blueprints into spreadsheets. Generating a quote took an average of 3 days, often losing orders to faster competitors.",
       problemPoints: [
@@ -157,7 +157,7 @@ export const caseStudyDetails: Record<string, ByLang<CaseStudyDetail>> = {
         {
           step: "STEP 02",
           title: "Historical ERP Reconciliation",
-          desc: "Semantic matching against geometrically similar past jobs in ERP (SAP / Helios) to infer proven feeds, speeds and machining hours.",
+          desc: "Semantic matching against geometrically similar past jobs in ERP to infer proven feeds, speeds and machining hours.",
           tag: "HISTORICAL RAG",
         },
         {
@@ -199,7 +199,7 @@ export const caseStudyDetails: Record<string, ByLang<CaseStudyDetail>> = {
       kpiLabel: "Zkrácení pochůzkových tras a bleskový tisk štítků",
       payback: "0 ručních přepisů do ERP · Návratnost do 30 dní",
       status: "Produkční architektura",
-      techStack: ["Shoptet / Shopify Webhooks", "Balíkobot API", "Zebra ZPL Station", "Stormware Pohoda Sync", "Serverless Python"],
+      techStack: ["E-Commerce Webhooky", "Balíkobot API", "Zebra ZPL Station", "Účetní & ERP Sync", "Serverless Python"],
       problemTitle: "Problém v běžném provozu",
       problemDesc: "Během sezónních špiček (Black Friday, Vánoce) balírna nestíhala kompletovat balíky. Skladníci nachodili kilometry navíc kvůli chaotickému řazení objednávek a zákaznická podpora trávila hodiny manuálním dohledáváním vratek a přepisováním faktur.",
       problemPoints: [
@@ -213,14 +213,14 @@ export const caseStudyDetails: Record<string, ByLang<CaseStudyDetail>> = {
         "Validace a oprava adres v košíku vůči registrům do 1 sekundy bez zásahu člověka",
         "Inteligentní wave picking shlukuje balíky do nejkratší trasy pro Zebra terminály",
         "Přímý tisk štítků Zásilkovna, DPD a GLS do 1.2 s bez klikání na počítači",
-        "Computer vision zkontroluje fotku poškozeného balíku a automaticky vystaví dobropis v Pohodě",
+        "Computer vision zkontroluje fotku poškozeného balíku a automaticky vystaví dobropis v účetním ERP",
       ],
       architectureTitle: "Jak systém funguje krok za krokem",
       architectureSteps: [
         {
           step: "KROK 01",
           title: "Validace po nákupu",
-          desc: "Webhook ze Shoptetu/Shopify spustí kontrolu adresy, telefonu a platby. Překlepy v PSČ se opraví dřív, než objednávka doputuje do skladu.",
+          desc: "Webhook z e-shopu spustí kontrolu adresy, telefonu a platby. Překlepy v PSČ se opraví dřív, než objednávka doputuje do skladu.",
           tag: "ADDRESS CLEANSING",
         },
         {
@@ -265,7 +265,7 @@ export const caseStudyDetails: Record<string, ByLang<CaseStudyDetail>> = {
       kpiLabel: "Reduction in warehouse walking distance & instant label print",
       payback: "0 manual re-entries into ERP · Payback within 30 days",
       status: "Production Architecture",
-      techStack: ["Shoptet / Shopify Webhooks", "Balíkobot API", "Zebra ZPL Station", "Stormware Pohoda Sync", "Serverless Python"],
+      techStack: ["E-Commerce Webhooks", "Balíkobot API", "Zebra ZPL Station", "Accounting & ERP Sync", "Serverless Python"],
       problemTitle: "The Operational Bottleneck",
       problemDesc: "During peak seasons (Black Friday, holidays), warehouse picking slowed to a crawl. Staff walked redundant paths between aisles and customer support spent hours manually validating damaged parcels and processing refund credit notes.",
       problemPoints: [
@@ -286,7 +286,7 @@ export const caseStudyDetails: Record<string, ByLang<CaseStudyDetail>> = {
         {
           step: "STEP 01",
           title: "Post-Checkout Verification",
-          desc: "Webhooks from Shoptet/Shopify trigger instant postal code, address and phone checks before orders hit warehouse queues.",
+          desc: "Webhooks from the e-commerce store trigger instant postal code, address and phone checks before orders hit warehouse queues.",
           tag: "ADDRESS CLEANSING",
         },
         {
@@ -334,7 +334,7 @@ export const caseStudyDetails: Record<string, ByLang<CaseStudyDetail>> = {
       kpiLabel: "Úspora času recepce a personálu",
       payback: "Návratnost investice: 2.1 měsíce",
       status: "Ostrý provoz na datech klienta",
-      techStack: ["HotelTime / Mews / Previo PMS", "Dotykačka / Storyous POS", "Multilingual RAG", "Mobile Vision OCR"],
+      techStack: ["Hotelové PMS API", "Gastro & Pokladní POS", "Multilingual RAG", "Mobile Vision OCR"],
       problemTitle: "Problém v běžném provozu",
       problemDesc: "Recepce trávila 4+ hodin denně přepisem rezervací a cizojazyčných e-mailů z Bookingu. V restauraci vázla komunikace s kuchyní (ztracené lístky, neznalost stavu surovin) a papírové dodáky zeleniny a masa se přepisovaly po večerech do pokladního skladu.",
       problemPoints: [
@@ -346,7 +346,7 @@ export const caseStudyDetails: Record<string, ByLang<CaseStudyDetail>> = {
       solutionDesc: "Multimodální 24/7 AI concierge ve 30+ jazycích napojený na PMS odbavuje dotazy a dynamicky prodává volné wellness kapacity. Kuchař vyfotí dodací list mobilem a příjemka se do 4 sekund zapíše do pokladního systému.",
       solutionPoints: [
         "24/7 vícejazyčný concierge s eskalací citlivých požadavků na personál (Human-in-the-Loop)",
-        "Okamžité vytěžení papírového dodáku z fotky mobilním telefonem přímo do Dotykačky/Storyous",
+        "Okamžité vytěžení papírového dodáku z fotky mobilním telefonem přímo do pokladního a skladového systému",
         "Prediktivní rozpis směn pro kuchyň i úklid podle potvrzené obsazenosti a předpovědi počasí",
         "Chytrý upselling wellness balíčků a degustací před příjezdem hosta",
       ],
@@ -398,7 +398,7 @@ export const caseStudyDetails: Record<string, ByLang<CaseStudyDetail>> = {
       kpiLabel: "Front-desk and administrative labor saved",
       payback: "Payback period: 2.1 months",
       status: "Live on Client Data",
-      techStack: ["HotelTime / Mews / Previo PMS", "Dotykačka / Storyous POS", "Multilingual RAG", "Mobile Vision OCR"],
+      techStack: ["Hotel PMS API", "Dining & Retail POS", "Multilingual RAG", "Mobile Vision OCR"],
       problemTitle: "The Operational Bottleneck",
       problemDesc: "Front-desk staff spent 4+ hours daily answering repetitive booking queries in multiple languages. In the restaurant, kitchen staff manually copied paper delivery notes into stock systems at night, and shift rosters were scheduled by guesswork.",
       problemPoints: [

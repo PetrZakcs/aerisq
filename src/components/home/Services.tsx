@@ -59,7 +59,7 @@ const VERTICAL_DATA: Record<Lang, Record<WorkflowVertical, VerticalContent>> = {
         },
         {
           tag: "PILÍŘ 02 // ZÁKLADNÍ KONEKTORY",
-          title: "Přímé napojení do Helios iNuvio & SAP",
+          title: "Přímé napojení do podnikového ERP",
           desc: "Kusovníky BOM a technologické postupy se zapisují přímo do vašeho stávajícího ERP. Žádná migrace dat ani změna zvyklostí konstruktérů.",
           items: [
             "Automatické zakládání zakázek a kusovníků BOM",
@@ -81,13 +81,13 @@ const VERTICAL_DATA: Record<Lang, Record<WorkflowVertical, VerticalContent>> = {
       events: [
         { id: "1", time: "14:32:01", tag: "INCOMING_RFQ", color: "#38bdf8", text: "Výkres H-204_revC.pdf přijat z e-mailu klienta", saved: "0.2s" },
         { id: "2", time: "14:32:03", tag: "TOLERANCE_OK", color: "#34d399", text: "Všechny kóty (⌀140 mm ±0.05) v normě ISO 2768-m", saved: "+25 min" },
-        { id: "3", time: "14:32:04", tag: "HELIOS_SYNC", color: "#a78bfa", text: "Kusovník zapsán do zakázky #2026-0849 v Helios iNuvio", saved: "+20 min" },
+        { id: "3", time: "14:32:04", tag: "ERP_SYNC", color: "#a78bfa", text: "Kusovník zapsán do zakázky #2026-0849 ve vašem ERP", saved: "+20 min" },
         { id: "4", time: "14:32:06", tag: "QUOTE_SENT", color: "#fbbf24", text: "Cenová nabídka odeslána s marží 38 % schválenou modelem", saved: "Hotovo" },
       ],
       connectors: [
-        { name: "Helios iNuvio", category: "ERP & Výroba", protocol: "REST API / SQL View", latency: "11 ms", type: "Obousměrná synchronizace zakázek a kusovníků BOM" },
-        { name: "SAP & Dynamics", category: "Enterprise ERP", protocol: "OData / RFC Connector", latency: "18 ms", type: "Čtení skladových zásob a zápis materiálových karet" },
-        { name: "Abra & K2", category: "Výrobní ERP", protocol: "mServer / API", latency: "15 ms", type: "Plánování výrobních kapacit a technologických operací" },
+        { name: "Podnikové ERP (REST API)", category: "ERP & Výroba", protocol: "REST API / SQL View", latency: "11 ms", type: "Obousměrná synchronizace zakázek a kusovníků BOM" },
+        { name: "Skladové hospodářství", category: "Sklad & Materiál", protocol: "SQL / Webhooks", latency: "18 ms", type: "Čtení skladových zásob a zápis materiálových karet" },
+        { name: "Výrobní dispečink & CNC", category: "Výrobní plánování", protocol: "Direct DB / API", latency: "15 ms", type: "Plánování výrobních kapacit a technologických operací" },
         { name: "SolidWorks PDM", category: "CAD Repository", protocol: "Vault API", latency: "9 ms", type: "Automatická extrakce 3D modelů a revizí výkresů" },
         { name: "Autodesk Vault", category: "Konstrukce", protocol: "Job Processor API", latency: "14 ms", type: "Čtení metadat sestav a export kusovníků" },
       ],
@@ -112,7 +112,7 @@ const VERTICAL_DATA: Record<Lang, Record<WorkflowVertical, VerticalContent>> = {
         },
         {
           tag: "PILÍŘ 02 // ZÁKLADNÍ KONEKTORY",
-          title: "Propojení s Mews, Previo & HotelTime",
+          title: "Propojení s hotelovým PMS a recepcí",
           desc: "Žádné ruční přepisování hostů z OTAs. Systém synchronizuje dostupnost pokojů, ceny i platby napříč rezervačními kanály v reálném čase.",
           items: [
             "Přímé obousměrné napojení do hotelového PMS",
@@ -134,15 +134,15 @@ const VERTICAL_DATA: Record<Lang, Record<WorkflowVertical, VerticalContent>> = {
       events: [
         { id: "1", time: "14:32:01", tag: "WHATSAPP_GUEST", color: "#38bdf8", text: "Dotaz hosta ze Španělska na bezlepkovou snídani a wellness", saved: "0.1s" },
         { id: "2", time: "14:32:02", tag: "NLP_ROUTED", color: "#34d399", text: "Zpráva přeložena a potvrzena bez asistence recepce", saved: "+10 min" },
-        { id: "3", time: "14:32:04", tag: "MEWS_PMS_SYNC", color: "#a78bfa", text: "Rezervace Suite #302 zapsána a přiřazen přístupový PIN", saved: "+15 min" },
+        { id: "3", time: "14:32:04", tag: "PMS_SYNC", color: "#a78bfa", text: "Rezervace Suite #302 zapsána a přiřazen přístupový PIN", saved: "+15 min" },
         { id: "4", time: "14:32:05", tag: "CHECKIN_SENT", color: "#fbbf24", text: "Odkaz na mobilní check-in doručen hostovi přes WhatsApp", saved: "Hotovo" },
       ],
       connectors: [
-        { name: "Mews Open API", category: "Property Management (PMS)", protocol: "REST API v2", latency: "12 ms", type: "Synchronizace pokojů, hostů a virtuální platební brány" },
-        { name: "Previo / Mevis", category: "Hotelový PMS", protocol: "XML / REST Connector", latency: "16 ms", type: "Přímé propojení recepce, úklidu a rezervačních balíčků" },
-        { name: "HotelTime Solutions", category: "Cloud PMS", protocol: "Webhooks Stream", latency: "14 ms", type: "Aktualizace obsazenosti a automatická fakturace pobytů" },
-        { name: "Storyous POS", category: "Restaurace & Bar", protocol: "API Real-time", latency: "9 ms", type: "Přepis restauračních účtů přímo na hotelový pokoj hosta" },
-        { name: "Dotykačka Gastro", category: "Sklad & Pokladna", protocol: "REST Cloud", latency: "13 ms", type: "Automatické vytěžování dodacích listů surovin z fotky" },
+        { name: "Hotelové PMS API", category: "Property Management (PMS)", protocol: "REST API", latency: "12 ms", type: "Synchronizace pokojů, hostů a virtuální platební brány" },
+        { name: "Channel Manager & Rezervace", category: "Hotelové kanály", protocol: "XML / REST Connector", latency: "16 ms", type: "Přímé propojení recepce, úklidu a rezervačních balíčků" },
+        { name: "Cloudový rezervační engine", category: "Hotelové systémy", protocol: "Webhooks Stream", latency: "14 ms", type: "Aktualizace obsazenosti a automatická fakturace pobytů" },
+        { name: "Gastro POS & Pokladna", category: "Restaurace & Bar", protocol: "API Real-time", latency: "9 ms", type: "Přepis restauračních účtů přímo na hotelový pokoj hosta" },
+        { name: "Skladový systém surovin", category: "Sklad surovin", protocol: "REST Cloud", latency: "13 ms", type: "Automatické vytěžování dodacích listů surovin z fotky" },
       ],
       securityNote: {
         cloudTitle: "PRIVÁTNÍ EU INFRASTRUKTURA (REZORTY)",
@@ -165,7 +165,7 @@ const VERTICAL_DATA: Record<Lang, Record<WorkflowVertical, VerticalContent>> = {
         },
         {
           tag: "PILÍŘ 02 // ZÁKLADNÍ KONEKTORY",
-          title: "Přímé propojení Shoptet, Shopify & Pohoda",
+          title: "Přímé propojení e-shopu, skladu a účetnictví",
           desc: "Napojení na skladový systém WMS, dopravce (Zásilkovna, DPD) i platební brány. Zápisy probíhají automaticky bez prodlev a chyb.",
           items: [
             "Webhook synchronizace objednávek v milisekundách",
@@ -187,13 +187,13 @@ const VERTICAL_DATA: Record<Lang, Record<WorkflowVertical, VerticalContent>> = {
       events: [
         { id: "1", time: "14:32:01", tag: "RETURN_SUBMIT", color: "#38bdf8", text: "Zákazník nahrál vratku k objednávce #2026-7849", saved: "0.2s" },
         { id: "2", time: "14:32:02", tag: "VISION_PASS", color: "#34d399", text: "AI vize potvrdila neporušený originální obal z fotky", saved: "+18 min" },
-        { id: "3", time: "14:32:03", tag: "SHOPTET_CREDIT", color: "#a78bfa", text: "Dobropis vystaven a zapsán do účetnictví Pohoda", saved: "+15 min" },
+        { id: "3", time: "14:32:03", tag: "REFUND_SYNC", color: "#a78bfa", text: "Dobropis vystaven a zapsán do účetního ERP", saved: "+15 min" },
         { id: "4", time: "14:32:05", tag: "LABEL_ISSUED", color: "#fbbf24", text: "Kód pro Zásilkovnu odeslán zákazníkovi v SMS zprávě", saved: "Hotovo" },
       ],
       connectors: [
-        { name: "Shoptet / Premium", category: "E-Commerce platforma", protocol: "Webhook API v2", latency: "8 ms", type: "Synchronizace objednávek, stavů expedice a refundací" },
-        { name: "Shopify Plus", category: "Globální e-shop", protocol: "GraphQL Admin API", latency: "14 ms", type: "Automatizace katalogu, tagování zákazníků a vratek" },
-        { name: "Pohoda & Abra", category: "Sklad & Účetnictví", protocol: "XML / mServer", latency: "22 ms", type: "Generování faktur, dobropisů a skladových příjemek" },
+        { name: "E-Commerce platforma", category: "E-Commerce", protocol: "Webhook API", latency: "8 ms", type: "Synchronizace objednávek, stavů expedice a refundací" },
+        { name: "Globální e-shop systém", category: "Multi-store", protocol: "GraphQL Admin API", latency: "14 ms", type: "Automatizace katalogu, tagování zákazníků a vratek" },
+        { name: "Účetní & fakturační ERP", category: "Sklad & Účetnictví", protocol: "XML / API Bridge", latency: "22 ms", type: "Generování faktur, dobropisů a skladových příjemek" },
         { name: "Zásilkovna / Packeta", category: "Logistika & Doprava", protocol: "REST Logistics API", latency: "11 ms", type: "Okamžité vystavení podacího štítku pro vratku" },
         { name: "Comgate & Stripe", category: "Platební brány", protocol: "REST Webhook", latency: "7 ms", type: "Automatické vyplacení refundace po schválení vratky" },
       ],
@@ -246,7 +246,7 @@ const VERTICAL_DATA: Record<Lang, Record<WorkflowVertical, VerticalContent>> = {
       connectors: [
         { name: "ČÚZK Katastr nemovitostí", category: "Státní správa & Mapy", protocol: "WFS / REST API", latency: "14 ms", type: "Ověření listů vlastnictví (LV), parcel a věcných břemen" },
         { name: "CenovéMapy.cz & Reality", category: "Realitní data", protocol: "Aggregator API", latency: "19 ms", type: "Srovnávací analýza realizovaných prodejních cen v mikro-lokalitě" },
-        { name: "Helios Stavebnictví", category: "Projektové řízení", protocol: "SQL ERP Bridge", latency: "16 ms", type: "Evidence rozpočtů staveb, subdodavatelů a zádržného" },
+        { name: "Stavební ERP & Rozpočty", category: "Projektové řízení", protocol: "SQL ERP Bridge", latency: "16 ms", type: "Evidence rozpočtů staveb, subdodavatelů a zádržného" },
         { name: "StavebníDeník.cz", category: "Evidence staveb", protocol: "REST Cloud", latency: "11 ms", type: "Vytěžování fotodokumentace a denních zápisů ze staveb" },
         { name: "Bankovní API (Fio / ČSOB)", category: "Financování", protocol: "Open Banking PSD2", latency: "8 ms", type: "Automatické párování nájmů a úvěrového čerpání" },
       ],
@@ -273,7 +273,7 @@ const VERTICAL_DATA: Record<Lang, Record<WorkflowVertical, VerticalContent>> = {
         },
         {
           tag: "PILLAR 02 // CORE CONNECTORS",
-          title: "Direct Bridge into Helios iNuvio & SAP",
+          title: "Direct Bridge into Enterprise ERP",
           desc: "BOM lines and manufacturing operations write directly into your existing ERP. Zero data migration and zero workflow disruption for mechanical engineers.",
           items: [
             "Autonomous job creation and BOM line entry",
@@ -295,13 +295,13 @@ const VERTICAL_DATA: Record<Lang, Record<WorkflowVertical, VerticalContent>> = {
       events: [
         { id: "1", time: "14:32:01", tag: "INCOMING_RFQ", color: "#38bdf8", text: "Drawing H-204_revC.pdf ingested from client email", saved: "0.2s" },
         { id: "2", time: "14:32:03", tag: "TOLERANCE_OK", color: "#34d399", text: "All dimensions (⌀140 mm ±0.05) verified ISO 2768-m", saved: "+25 min" },
-        { id: "3", time: "14:32:04", tag: "HELIOS_SYNC", color: "#a78bfa", text: "BOM recorded into job #2026-0849 in Helios iNuvio", saved: "+20 min" },
+        { id: "3", time: "14:32:04", tag: "ERP_SYNC", color: "#a78bfa", text: "BOM recorded into job #2026-0849 in your ERP", saved: "+20 min" },
         { id: "4", time: "14:32:06", tag: "QUOTE_SENT", color: "#fbbf24", text: "Automated quote dispatched with 38% pre-verified margin", saved: "Done" },
       ],
       connectors: [
-        { name: "Helios iNuvio", category: "ERP & Manufacturing", protocol: "REST API / SQL View", latency: "11 ms", type: "Two-way synchronization of work orders and BOM lines" },
-        { name: "SAP & Dynamics", category: "Enterprise ERP", protocol: "OData / RFC Connector", latency: "18 ms", type: "Warehouse stock lookup and material card updates" },
-        { name: "Abra & K2", category: "Industrial ERP", protocol: "mServer / API", latency: "15 ms", type: "Machine capacity scheduling and operation routing" },
+        { name: "Enterprise ERP (REST API)", category: "ERP & Manufacturing", protocol: "REST API / SQL View", latency: "11 ms", type: "Two-way synchronization of work orders and BOM lines" },
+        { name: "Inventory & Material Ledger", category: "Enterprise ERP", protocol: "OData / Webhooks", latency: "18 ms", type: "Warehouse stock lookup and material card updates" },
+        { name: "Production Dispatch & CNC", category: "Industrial ERP", protocol: "Direct DB / API", latency: "15 ms", type: "Machine capacity scheduling and operation routing" },
         { name: "SolidWorks PDM", category: "CAD Repository", protocol: "Vault API", latency: "9 ms", type: "Automated 3D model geometry and revision extraction" },
         { name: "Autodesk Vault", category: "Engineering CAD", protocol: "Job Processor API", latency: "14 ms", type: "Assembly metadata extraction and BOM exports" },
       ],
@@ -326,7 +326,7 @@ const VERTICAL_DATA: Record<Lang, Record<WorkflowVertical, VerticalContent>> = {
         },
         {
           tag: "PILLAR 02 // CORE CONNECTORS",
-          title: "Native Integration with Mews, Previo & HotelTime",
+          title: "Native Integration with Hotel PMS & Front Desk",
           desc: "Zero manual OTA re-typing. The system synchronizes room availability, dynamic rates, and card transactions across booking channels in real time.",
           items: [
             "Native bi-directional link to your existing hotel PMS",
@@ -348,15 +348,15 @@ const VERTICAL_DATA: Record<Lang, Record<WorkflowVertical, VerticalContent>> = {
       events: [
         { id: "1", time: "14:32:01", tag: "WHATSAPP_GUEST", color: "#38bdf8", text: "Inquiry from Spanish guest regarding spa booking and gluten-free dining", saved: "0.1s" },
         { id: "2", time: "14:32:02", tag: "NLP_ROUTED", color: "#34d399", text: "Query translated and answered with zero front desk delay", saved: "+10 min" },
-        { id: "3", time: "14:32:04", tag: "MEWS_PMS_SYNC", color: "#a78bfa", text: "Suite #302 secured in Mews PMS with digital door PIN assigned", saved: "+15 min" },
+        { id: "3", time: "14:32:04", tag: "PMS_SYNC", color: "#a78bfa", text: "Suite #302 secured in PMS with digital door PIN assigned", saved: "+15 min" },
         { id: "4", time: "14:32:05", tag: "CHECKIN_SENT", color: "#fbbf24", text: "Digital key check-in voucher delivered to guest via WhatsApp", saved: "Done" },
       ],
       connectors: [
-        { name: "Mews Open API", category: "Property Management (PMS)", protocol: "REST API v2", latency: "12 ms", type: "Syncs rooms, guests, and tokenized payment terminals" },
-        { name: "Previo / Mevis", category: "Hotel PMS", protocol: "XML / REST Connector", latency: "16 ms", type: "Connects reception, housekeeping, and dynamic rate packages" },
-        { name: "HotelTime Solutions", category: "Cloud PMS", protocol: "Webhooks Stream", latency: "14 ms", type: "Live room status updates and automated invoicing" },
-        { name: "Storyous POS", category: "Dining & Bar", protocol: "API Real-time", latency: "9 ms", type: "Posts dining tabs directly to guest hotel folio" },
-        { name: "Dotykačka Gastro", category: "Inventory & POS", protocol: "REST Cloud", latency: "13 ms", type: "Extracts handwritten delivery notes from smartphone photos" },
+        { name: "Hotel PMS API", category: "Property Management (PMS)", protocol: "REST API v2", latency: "12 ms", type: "Syncs rooms, guests, and tokenized payment terminals" },
+        { name: "Channel Manager & Rates", category: "Hotel PMS", protocol: "XML / REST Connector", latency: "16 ms", type: "Connects reception, housekeeping, and dynamic rate packages" },
+        { name: "Cloud Booking Engine", category: "Cloud PMS", protocol: "Webhooks Stream", latency: "14 ms", type: "Live room status updates and automated invoicing" },
+        { name: "Dining POS & Bar System", category: "Dining & Bar", protocol: "API Real-time", latency: "9 ms", type: "Posts dining tabs directly to guest hotel folio" },
+        { name: "Kitchen Inventory & OCR", category: "Inventory & POS", protocol: "REST Cloud", latency: "13 ms", type: "Extracts handwritten delivery notes from smartphone photos" },
       ],
       securityNote: {
         cloudTitle: "PRIVATE EU CLOUD (HOSPITALITY)",
@@ -379,7 +379,7 @@ const VERTICAL_DATA: Record<Lang, Record<WorkflowVertical, VerticalContent>> = {
         },
         {
           tag: "PILLAR 02 // CORE CONNECTORS",
-          title: "Direct Connectors to Shoptet, Shopify & Pohoda",
+          title: "Direct Connectors to E-Commerce, WMS & ERP",
           desc: "Seamless bridge to warehouse WMS, shipping couriers (DHL, Packeta), and payment gateways. Updates execute in milliseconds with zero errors.",
           items: [
             "Millisecond webhook sync for new orders and inventory",
@@ -401,13 +401,13 @@ const VERTICAL_DATA: Record<Lang, Record<WorkflowVertical, VerticalContent>> = {
       events: [
         { id: "1", time: "14:32:01", tag: "RETURN_SUBMIT", color: "#38bdf8", text: "Customer initiated return for order #2026-7849", saved: "0.2s" },
         { id: "2", time: "14:32:02", tag: "VISION_PASS", color: "#34d399", text: "Computer vision confirmed undamaged original seal from photo", saved: "+18 min" },
-        { id: "3", time: "14:32:03", tag: "SHOPTET_CREDIT", color: "#a78bfa", text: "Credit note generated and synced into Pohoda ledger", saved: "+15 min" },
+        { id: "3", time: "14:32:03", tag: "REFUND_SYNC", color: "#a78bfa", text: "Credit note generated and synced into accounting ERP", saved: "+15 min" },
         { id: "4", time: "14:32:05", tag: "LABEL_ISSUED", color: "#fbbf24", text: "Packeta return barcode delivered to customer via SMS", saved: "Done" },
       ],
       connectors: [
-        { name: "Shoptet / Premium", category: "E-Commerce Platform", protocol: "Webhook API v2", latency: "8 ms", type: "Syncs order status, fulfillment, and automated refunds" },
-        { name: "Shopify Plus", category: "Global Store", protocol: "GraphQL Admin API", latency: "14 ms", type: "Automates inventory, customer tagging, and return flows" },
-        { name: "Pohoda & Abra", category: "Warehouse & Accounting", protocol: "XML / mServer", latency: "22 ms", type: "Issues invoices, credit notes, and warehouse receipts" },
+        { name: "E-Commerce Platform", category: "E-Commerce", protocol: "Webhook API", latency: "8 ms", type: "Syncs order status, fulfillment, and automated refunds" },
+        { name: "Global Store Architecture", category: "Multi-store", protocol: "GraphQL Admin API", latency: "14 ms", type: "Automates inventory, customer tagging, and return flows" },
+        { name: "Accounting & Warehouse ERP", category: "Warehouse & Accounting", protocol: "XML / API Bridge", latency: "22 ms", type: "Issues invoices, credit notes, and warehouse receipts" },
         { name: "Zásilkovna / Packeta", category: "Logistics Carrier", protocol: "REST Logistics API", latency: "11 ms", type: "Instant return drop-off label and tracking generation" },
         { name: "Comgate & Stripe", category: "Payment Gateways", protocol: "REST Webhook", latency: "7 ms", type: "Autonomous refund trigger upon verified return intake" },
       ],
@@ -460,7 +460,7 @@ const VERTICAL_DATA: Record<Lang, Record<WorkflowVertical, VerticalContent>> = {
       connectors: [
         { name: "ČÚZK Land Registry", category: "Cadastre & Maps", protocol: "WFS / REST API", latency: "14 ms", type: "Verifies title deeds, parcel borders, and easements" },
         { name: "PriceMaps & Portals", category: "Market Intelligence", protocol: "Aggregator API", latency: "19 ms", type: "Micro-market comps and transaction pricing benchmarks" },
-        { name: "Helios Construction", category: "Project Management", protocol: "SQL ERP Bridge", latency: "16 ms", type: "Tracks site job budgets, subcontractors, and holdbacks" },
+        { name: "Construction ERP", category: "Project Management", protocol: "SQL ERP Bridge", latency: "16 ms", type: "Tracks site job budgets, subcontractors, and holdbacks" },
         { name: "SiteLog Cloud", category: "Job Site Records", protocol: "REST Cloud", latency: "11 ms", type: "Extracts site logs and photo progress documentation" },
         { name: "Open Banking APIs", category: "Financing & Escrow", protocol: "PSD2 Open Banking", latency: "8 ms", type: "Automated rent reconciliation and loan drawdown tracking" },
       ],

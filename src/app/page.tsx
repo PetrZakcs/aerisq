@@ -31,7 +31,7 @@ export default async function Home({
       {/* 01 // Hlavní message: Hero & interaktivní 3-kroková pipeline pro 4 obory */}
       <Hero t={t} />
       <SectionDivider />
-      {/* 02 // Důvěryhodné integrace do ERP stacku (Helios, SAP, Mews, Shoptet, ČÚZK, Pohoda, ABRA) */}
+      {/* 02 // Důvěryhodné integrace do podnikového software stacku (ERP, WMS, PMS, e-commerce, SQL databáze) */}
       <TechMarquee t={t} lang={lang} />
       <SectionDivider />
       {/* 03 // 4 specializované obory & měřitelný přínos s proklikem do ukázek */}

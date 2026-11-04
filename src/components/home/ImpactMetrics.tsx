@@ -61,13 +61,13 @@ const METRICS: MetricItem[] = [
 ];
 
 const CONNECTORS = [
-  { name: "Asseco HELIOS", type: "ERP", latency: "14ms" },
-  { name: "SAP S/4HANA", type: "ENTERPRISE", latency: "18ms" },
-  { name: "Stormware Pohoda", type: "ACCOUNTING", latency: "9ms" },
-  { name: "ABRA Gen / Flexi", type: "ERP", latency: "11ms" },
-  { name: "Mews Commander", type: "PMS", latency: "8ms" },
-  { name: "Shoptet Premium", type: "E-COM", latency: "6ms" },
-  { name: "Katastr ČÚZK", type: "REGISTRY", latency: "21ms" },
+  { name: "Podnikové ERP (REST/SQL)", type: "ERP", latency: "14ms" },
+  { name: "Skladový systém (WMS)", type: "LOGISTICS", latency: "11ms" },
+  { name: "Účetní & fakturační API", type: "ACCOUNTING", latency: "9ms" },
+  { name: "Hotelové & rezervační PMS", type: "HOSPITALITY", latency: "8ms" },
+  { name: "E-Commerce webhooky", type: "E-COM", latency: "6ms" },
+  { name: "Katastr ČÚZK (WFS/REST)", type: "REGISTRY", latency: "21ms" },
+  { name: "Výrobní kusovníky (BOM)", type: "MFG", latency: "12ms" },
 ];
 
 export default function ImpactMetrics({ lang: propLang }: { lang?: Lang }) {
@@ -328,8 +328,8 @@ export default function ImpactMetrics({ lang: propLang }: { lang?: Lang }) {
             }}
           >
             {isEn
-              ? "“Industrial, logistics, and hospitality companies do not need another theoretical AI slide deck. They need dependable software that connects to Helios, SAP, or Pohoda and reclaims hundreds of engineer hours from day one.”"
-              : "„České strojírenské, logistické a hotelové firmy nepotřebují další teoretické powerpointové prezentace. Potřebují spolehlivý kód, který se napojí na jejich Helios, SAP nebo Pohodu a od prvního týdne uvolní klíčové lidi z manuální rutiny.“"}
+              ? "“Industrial, logistics, and hospitality companies do not need another theoretical AI slide deck. They need dependable software that connects directly to their existing ERP, accounting, and databases and reclaims hundreds of engineer hours from day one.”"
+              : "„České strojírenské, logistické a hotelové firmy nepotřebují další teoretické powerpointové prezentace. Potřebují spolehlivý kód, který se napojí na jejich stávající ERP, účetnictví a databáze a od prvního týdne uvolní klíčové lidi z manuální rutiny.“"}
           </blockquote>
           <div
             style={{

@@ -139,7 +139,7 @@ const SECTOR_CONFIGS: Record<Lang, Record<SectorKey, SectorConfig>> = {
         "Automated return and refund management",
         "24/7 AI customer service copilot",
         "Stock forecasting & automated purchasing",
-        "ERP, Shoptet / Shopify synchronization",
+        "ERP, e-commerce & warehouse synchronization",
       ],
       sizeQuestion: "Monthly order volume?",
       sizes: ["Up to 500 orders", "500–3,000 orders", "3,000+ orders"],
@@ -488,17 +488,17 @@ const SECTOR_AUDIT_FOCUS: Record<
     mfg: {
       demo: "OCR výkresů (PDF/DWG), automatická kalkulace materiálu a export hotové cenové nabídky do PDF.",
       metric: "Změříme přesný čas vašich technologů na 1 nabídku a ukážeme potenciál zkrácení z dnů na 20 minut.",
-      takeaway: "Doporučení architektury: napojení na vaše stávající ERP (Helios, Abra, SAP) a pilotní harmonogram.",
+      takeaway: "Doporučení architektury: napojení na vaše stávající podnikové ERP a pilotní harmonogram.",
     },
     hospitality: {
       demo: "24/7 vícejazyčný AI concierge pro hosty na WhatsAppu, čtení papírových dodáků do POS a synchro obsazenosti.",
       metric: "Spočítáme úsporu na OTA provizích a čas personálu recepce i restaurace strávený rutinní administrativou.",
-      takeaway: "Návrh integrace na váš PMS (Mevis, HotelTime, Previo) bez zásahu do stávajícího provozu hostů.",
+      takeaway: "Návrh integrace na váš stávající PMS bez zásahu do každodenního provozu hostů.",
     },
     ecommerce: {
       demo: "Samoobslužný vratkový portál, tisk ZPL štítků do 1.2 s a AI operátor řešící stav objednávek a sklad.",
       metric: "Vyčíslíme eliminaci chyb ve vratkách a úsporu nachozených tras skladníků při expedici.",
-      takeaway: "Konkrétní plán API propojení se Shoptetem / Shopify / BaseLinkerem a garantovaná návratnost do 30 dní.",
+      takeaway: "Konkrétní plán API propojení s vaším e-shopem, skladem a ERP s garantovanou návratností do 30 dní.",
     },
     realestate: {
       demo: "Automatická lustrace parcely na ČÚZK, čtení faktur subdodavatelů staveb a investiční cash-flow model.",
@@ -515,17 +515,17 @@ const SECTOR_AUDIT_FOCUS: Record<
     mfg: {
       demo: "CAD/PDF drawing OCR, automated material cost calculation, and 1-click quotation PDF generation.",
       metric: "Measure technologist hours spent per quote and demonstrate time reduction from 3 days to 20 minutes.",
-      takeaway: "Architecture roadmap: seamless integration with your existing ERP (Helios, Abra, SAP) and pilot milestones.",
+      takeaway: "Architecture roadmap: seamless integration with your existing enterprise ERP and pilot milestones.",
     },
     hospitality: {
       demo: "24/7 multilingual guest concierge on WhatsApp, paper delivery note OCR to POS, and direct booking engine.",
       metric: "Quantify commission savings bypassing OTAs and staff hours saved across reception and F&B operations.",
-      takeaway: "PMS integration blueprint (Mevis, HotelTime, Previo) with zero disruption to daily guest experiences.",
+      takeaway: "PMS integration blueprint for your existing property system with zero disruption to daily guest experiences.",
     },
     ecommerce: {
       demo: "Self-service returns portal, 1.2s Zebra ZPL shipping label printing, and 24/7 AI tracking & customer copilot.",
       metric: "Measure error rate reduction in returns and warehouse walking distance saved during order fulfillment.",
-      takeaway: "Direct API integration plan with Shoptet / Shopify / BaseLinker with payback guaranteed within 30 days.",
+      takeaway: "Direct API integration plan with your e-commerce store, WMS, and ERP with payback guaranteed within 30 days.",
     },
     realestate: {
       demo: "Automated Land Registry (CUZK) parcel due diligence, subcontractor invoice OCR, and cash-flow forecast.",

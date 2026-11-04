@@ -70,8 +70,8 @@ export default function Footer() {
             }}
           >
             {isEn
-              ? "Autonomous AI agents and workflow automation. Seamless assistive integration with Helios, Pohoda, Mews, and custom ERPs with zero migration risk."
-              : "AI agenti a automatizace firemních procesů. Bezpečné asistivní napojení na Helios, Pohodu, Mews i vlastní systémy bez nutnosti výměny stávajícího softwaru."}
+              ? "Autonomous AI agents and workflow automation. Seamless assistive integration with your existing ERP, accounting, and database software with zero migration risk."
+              : "AI agenti a automatizace firemních procesů. Bezpečné asistivní napojení na stávající podnikový software a databáze bez nutnosti výměny systémů."}
           </p>
 
           {/* Cosmoframe Live Status Pill */}
@@ -161,10 +161,10 @@ export default function Footer() {
               {isEn ? "ARCHITECTURE" : "INFRASTRUKTURA"}
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-              <Link href="/#stack" style={{ color: "#d4d4d8", fontSize: 13, textDecoration: "none", fontFamily: "'Geist', sans-serif" }}>
-                {isEn ? "ERP Connectors" : "ERP Konektory"}
+              <Link href={isEn ? "/services/enterprise?lang=en" : "/nabidka/enterprise-software"} style={{ color: "#d4d4d8", fontSize: 13, textDecoration: "none", fontFamily: "'Geist', sans-serif" }}>
+                {isEn ? "Enterprise Connectors" : "Podnikové konektory"}
               </Link>
-              <Link href="/#stack" style={{ color: "#d4d4d8", fontSize: 13, textDecoration: "none", fontFamily: "'Geist', sans-serif" }}>
+              <Link href={isEn ? "/services/onprem?lang=en" : "/nabidka/on-premise-ai"} style={{ color: "#d4d4d8", fontSize: 13, textDecoration: "none", fontFamily: "'Geist', sans-serif" }}>
                 {isEn ? "Security & On-Prem" : "Bezpečnost & On-Prem"}
               </Link>
               <Link href="/pilot" style={{ color: "#34d399", fontSize: 13, textDecoration: "none", fontFamily: "'Geist', sans-serif", fontWeight: 600 }}>

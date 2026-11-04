@@ -74,10 +74,10 @@ const WORKFLOWS: Record<Lang, Record<WorkflowVertical, VerticalWorkflow>> = {
         {
           step: "04 // ACTION",
           badge: "ERP_DISPATCH",
-          title: "Zápis do Heliosu",
+          title: "Zápis do ERP",
           desc: "Vytvoření kusovníku BOM, naskladnění operací a odeslání nabídky.",
           payloadKey: "target_erp",
-          payloadValue: "Helios iNuvio (Zakázka #2026-0849)",
+          payloadValue: "Výrobní ERP (Zakázka #2026-0849)",
           status: "DISPEČINK DOKONČEN",
           metric: "0.4s",
         },
@@ -93,7 +93,7 @@ const WORKFLOWS: Record<Lang, Record<WorkflowVertical, VerticalWorkflow>> = {
       tabLabel: "Hotelnictví (Host → PMS)",
       badge: "REZORTNÍ OPERACE // GUEST CONCIERGE",
       title: "Od dotazu hosta v e-mailu k online check-inu a zápisu do PMS bez recepce.",
-      subtitle: "24/7 vícejazyčná komunikace s hosty napojená přímo do rezervačního systému Mews či Previo.",
+      subtitle: "24/7 vícejazyčná komunikace s hosty napojená přímo do vašeho stávajícího rezervačního PMS.",
       nodes: [
         {
           step: "01 // TRIGGER",
@@ -118,7 +118,7 @@ const WORKFLOWS: Record<Lang, Record<WorkflowVertical, VerticalWorkflow>> = {
         {
           step: "03 // LOGIC",
           badge: "PMS_LOOKUP",
-          title: "Ověření v Mews",
+          title: "Ověření v PMS",
           desc: "Vyhledání volného pokoje Suite Deluxe s dynamickou cenou.",
           payloadKey: "pms_availability",
           payloadValue: "Suite #302 volný · Cena: 4 200 Kč/noc",
@@ -147,7 +147,7 @@ const WORKFLOWS: Record<Lang, Record<WorkflowVertical, VerticalWorkflow>> = {
       tabLabel: "E-commerce (Vratky → Sklad)",
       badge: "LOGISTICKÉ OPERACE // VRATKY & SKLAD",
       title: "Od vyplnění vratkového formuláře k expedici nového kusu a refundaci.",
-      subtitle: "Automatická vizuální kontrola poškození z fotky, generování štítku a zápis do Shoptetu.",
+      subtitle: "Automatická vizuální kontrola poškození z fotky, generování štítku a synchronizace do e-shopu a ERP.",
       nodes: [
         {
           step: "01 // TRIGGER",
@@ -181,10 +181,10 @@ const WORKFLOWS: Record<Lang, Record<WorkflowVertical, VerticalWorkflow>> = {
         },
         {
           step: "04 // ACTION",
-          badge: "SHOPTET_SYNC",
+          badge: "ERP_SYNC",
           title: "Účetnictví & Refund",
-          desc: "Vystavení dobropisu v Pohodě a vrácení platby přes platební bránu.",
-          payloadKey: "pohoda_credit",
+          desc: "Vystavení dobropisu v účetním systému a vrácení platby přes platební bránu.",
+          payloadKey: "credit_note",
           payloadValue: "Dobropis #DB-2026-0849 vystaven",
           status: "SYNCHRONIZOVÁNO",
           metric: "0.3s",
@@ -292,10 +292,10 @@ const WORKFLOWS: Record<Lang, Record<WorkflowVertical, VerticalWorkflow>> = {
         {
           step: "04 // ACTION",
           badge: "ERP_DISPATCH",
-          title: "Helios / SAP Entry",
+          title: "ERP & BOM Entry",
           desc: "Generates ERP BOM lines, schedules operations, and formats the client quote.",
           payloadKey: "target_erp",
-          payloadValue: "Helios iNuvio (Order #2026-0849)",
+          payloadValue: "Production ERP (Order #2026-0849)",
           status: "DISPATCH COMPLETE",
           metric: "0.4s",
         },
@@ -311,7 +311,7 @@ const WORKFLOWS: Record<Lang, Record<WorkflowVertical, VerticalWorkflow>> = {
       tabLabel: "Hospitality (Guest → PMS)",
       badge: "RESORT OPERATIONS // GUEST CONCIERGE",
       title: "From multilingual guest query to online check-in and PMS sync in 2 seconds.",
-      subtitle: "24/7 autonomous guest communications connected natively to Mews, Previo, or HotelTime.",
+      subtitle: "24/7 autonomous guest communications connected natively to your existing PMS and booking channels.",
       nodes: [
         {
           step: "01 // TRIGGER",
@@ -336,7 +336,7 @@ const WORKFLOWS: Record<Lang, Record<WorkflowVertical, VerticalWorkflow>> = {
         {
           step: "03 // LOGIC",
           badge: "PMS_LOOKUP",
-          title: "Mews PMS Check",
+          title: "PMS Availability Check",
           desc: "Locates available Suite Deluxe room with dynamic rate optimization.",
           payloadKey: "pms_availability",
           payloadValue: "Suite #302 available · €168 / night",
@@ -399,10 +399,10 @@ const WORKFLOWS: Record<Lang, Record<WorkflowVertical, VerticalWorkflow>> = {
         },
         {
           step: "04 // ACTION",
-          badge: "SHOPTET_SYNC",
+          badge: "ERP_SYNC",
           title: "Accounting & Refund",
           desc: "Issues credit note in ERP and triggers instant payment gateway refund.",
-          payloadKey: "pohoda_credit",
+          payloadKey: "credit_note",
           payloadValue: "Credit note #CN-2026-0849 issued",
           status: "ERP LEDGER SYNCED",
           metric: "0.3s",

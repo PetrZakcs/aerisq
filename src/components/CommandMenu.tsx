@@ -113,14 +113,14 @@ export default function CommandMenu({
       id: "sec-ecom",
       category: isCs ? "Sektory & Odvětví" : "Industry Sectors",
       title: isCs ? "E-commerce & Logistika" : "E-Commerce & Logistics",
-      subtitle: isCs ? "Propojení Shoptetu/Shopify s ERP a dopravci" : "Syncing Shoptet/Shopify with ERP and couriers",
+      subtitle: isCs ? "Propojení e-shopu s ERP a dopravci" : "Syncing e-commerce store with ERP and couriers",
       href: isCs ? "/obory/ecommerce-logistika" : "/industries/ecommerce",
     },
     {
       id: "sec-hosp",
       category: isCs ? "Sektory & Odvětví" : "Industry Sectors",
       title: isCs ? "Hotelnictví & Restaurace" : "Hotels & Restaurants",
-      subtitle: isCs ? "Integrace PMS, Mews, Previo a personální směny" : "PMS integration, Mews, Previo and shift scheduling",
+      subtitle: isCs ? "Integrace PMS, rezervačních systémů a personální směny" : "PMS integration, booking engines and shift scheduling",
       href: isCs ? "/obory/hotelnictvi-restaurace" : "/industries/hospitality",
     },
     {

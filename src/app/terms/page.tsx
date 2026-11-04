@@ -104,7 +104,7 @@ export default async function TermsPage({
                   posouzení proveditelnosti, pilotních implementací a technických konzultací poskytovaných <strong>Petrem Žákem</strong> (provozovatel
                   technologické platformy a inženýrských služeb AerisQ, podnikající fyzická osoba zapsaná v živnostenském rejstříku, IČO: 24016926, se sídlem v České republice,
                   kontaktní e-mail: <a href="mailto:petr@aerisq.cz" style={{ color: "#34d399", textDecoration: "none" }}>petr@aerisq.cz</a>,
-                  dále jen &bdquo;AerisQ&ldquo; nebo &bdquo;Poskytovatel&ldquo;) firemním zákazníkům (&bdquo;Objednatel&ldquo;).
+                  dále jen „AerisQ“ nebo „Poskytovatel“) firemním zákazníkům („Objednatel“).
                   Všechny smluvní vztahy jsou uzavírány výhradně v režimu B2B (mezi podnikateli).
                 </>
               )}

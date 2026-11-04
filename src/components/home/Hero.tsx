@@ -45,7 +45,7 @@ const WORKFLOW_DETAILS: Record<TabKey, WorkflowConfig> = {
     ],
     latency: "0.84s",
     outputTag: "INTEGRACE DO PODNIKOVÉHO ERP",
-    outputTarget: "Helios Nephrite / SAP S/4HANA",
+    outputTarget: "Podnikové ERP / Výrobní systém",
     outputAction: "Ověřen skladový polotovar & vytvořen návrh nabídky ke schválení",
     outcome: "Zkrácení kalkulace z 3 dnů na 20 minut · Uvolněný technolog pro dílnu",
     caseStudyUrl: "/case-studies/strojirenstvi",
@@ -67,7 +67,7 @@ const WORKFLOW_DETAILS: Record<TabKey, WorkflowConfig> = {
     ],
     latency: "0.32s",
     outputTag: "INTEGRACE HOTELOVÉHO SYSTÉMU",
-    outputTarget: "Mews Commander / Previo PMS",
+    outputTarget: "Hotelové PMS / Rezervační systém",
     outputAction: "Zápis do rezervace & odeslání německé odpovědi hostu",
     outcome: "Úspora 4 h denně na recepci · Noční odbavení bez personálu · Okamžitý upsell",
     caseStudyUrl: "/case-studies/resort",
@@ -79,7 +79,7 @@ const WORKFLOW_DETAILS: Record<TabKey, WorkflowConfig> = {
     industryBadge: "E-COMMERCE & FULFILLMENT",
     inputTag: "POŽADAVEK NA VRATKU / REKLAMACI",
     inputTitle: "Fotografie poškozeného balíku od zákazníka",
-    inputMeta: "Objednávka #8821 · Shoptet / Shopify",
+    inputMeta: "Objednávka #8821 · E-shop platforma",
     agentTag: "AERISQ // WMS VISION PIPELINE",
     agentTitle: "Automatická kontrola stavu zboží a nákupu",
     agentDetails: [
@@ -89,7 +89,7 @@ const WORKFLOW_DETAILS: Record<TabKey, WorkflowConfig> = {
     ],
     latency: "0.45s",
     outputTag: "INTEGRACE E-SHOPU & ÚČETNICTVÍ",
-    outputTarget: "Shoptet WMS / Pohoda / ABRA",
+    outputTarget: "Skladový systém (WMS) & Účetní ERP",
     outputAction: "Vystaven dobropis, spárována banka & odeslána refundace",
     outcome: "Odbavení vratky do 30 vteřin · Nulové manuální přepisování na podpoře",
     caseStudyUrl: "/case-studies/ecommerce",
@@ -136,7 +136,7 @@ const WORKFLOW_DETAILS_EN: Record<TabKey, WorkflowConfig> = {
     ],
     latency: "0.84s",
     outputTag: "ENTERPRISE ERP INTEGRATION",
-    outputTarget: "Helios Nephrite / SAP S/4HANA",
+    outputTarget: "Enterprise ERP / Production Database",
     outputAction: "Stock blank verified & formal quote draft created for review",
     outcome: "Quoting cycle cut from 3 days to 20 minutes · Estimator freed for workshop",
     caseStudyUrl: "/case-studies/strojirenstvi",
@@ -158,7 +158,7 @@ const WORKFLOW_DETAILS_EN: Record<TabKey, WorkflowConfig> = {
     ],
     latency: "0.32s",
     outputTag: "HOTEL SYSTEM INTEGRATION",
-    outputTarget: "Mews Commander / Previo PMS",
+    outputTarget: "Hospitality PMS / Booking Engine",
     outputAction: "Booking updated & German reply sent to the guest",
     outcome: "Front desk saves 4 h a day · Night requests answered · Instant upsell",
     caseStudyUrl: "/case-studies/resort",
@@ -170,7 +170,7 @@ const WORKFLOW_DETAILS_EN: Record<TabKey, WorkflowConfig> = {
     industryBadge: "E-COMMERCE & FULFILLMENT",
     inputTag: "RETURN / COMPLAINT REQUEST",
     inputTitle: "Customer photo of a damaged parcel",
-    inputMeta: "Order #8821 · Shoptet / Shopify",
+    inputMeta: "Order #8821 · E-Commerce Platform",
     agentTag: "AERISQ // WMS VISION PIPELINE",
     agentTitle: "Automatic check of goods condition and purchase",
     agentDetails: [
@@ -180,7 +180,7 @@ const WORKFLOW_DETAILS_EN: Record<TabKey, WorkflowConfig> = {
     ],
     latency: "0.45s",
     outputTag: "STORE & ACCOUNTING INTEGRATION",
-    outputTarget: "Shoptet WMS / Pohoda / ABRA",
+    outputTarget: "Warehouse WMS & Accounting ERP",
     outputAction: "Credit note issued, matched at the bank & refund sent",
     outcome: "Return handled in 30 seconds · No manual retyping in support",
     caseStudyUrl: "/case-studies/ecommerce",
@@ -625,7 +625,7 @@ export default function Hero({ t }: { t: ReturnType<typeof getDictionary> }) {
                       </svg>
                       <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: "#a1a1aa", lineHeight: 1.4, textAlign: "right" }}>
                         <div style={{ color: "#fafafa" }}>M. Weber · Suite #302</div>
-                        <div style={{ color: accent }}>PIN *8821# · Mews sync</div>
+                        <div style={{ color: accent }}>PIN *8821# · PMS sync</div>
                       </div>
                     </div>
                   )}

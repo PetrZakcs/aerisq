@@ -345,7 +345,7 @@ export default function AuditModal({
                   placeholder={
                     isEn
                       ? `E.g., Automating RFQ quoting from CAD drawings, ERP syncing, customer support bottleneck...`
-                      : `Např. automatizace cenových nabídek z výkresů, napojení Heliosu, vytěžování PDF rozpočtů...`
+                      : `Např. automatizace cenových nabídek z výkresů, napojení podnikového ERP, vytěžování PDF rozpočtů...`
                   }
                   style={{
                     width: "100%",
