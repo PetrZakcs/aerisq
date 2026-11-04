@@ -4,6 +4,7 @@ import Hero from "@/components/home/Hero";
 import TechMarquee from "@/components/home/TechMarquee";
 import SectorsPreview from "@/components/home/SectorsPreview";
 import AboutPeople from "@/components/home/AboutPeople";
+import CompareTable from "@/components/home/CompareTable";
 import AuditCta from "@/components/home/AuditCta";
 
 function SectionDivider() {
@@ -36,10 +37,13 @@ export default async function Home({
       {/* 03 // 4 specializované obory & měřitelný přínos s proklikem do ukázek */}
       <SectorsPreview t={t} />
       <SectionDivider />
-      {/* 04 // Inženýrský tým s akademickým AI backgroundem (ČVUT / MFF UK) */}
+      {/* 04 // Zakladatel, inženýrská specializace (GIS, DPZ, ČÚZK, ERP) & osobní garance */}
       <AboutPeople t={t} />
       <SectionDivider />
-      {/* 05 // Konverzní blok: domluvení hovoru / technický audit */}
+      {/* 05 // Pozice vůči trhu & Kdy pro vás nejsme vhodný partner */}
+      <CompareTable t={t} />
+      <SectionDivider />
+      {/* 06 // Konverzní blok: domluvení hovoru / technický audit */}
       <AuditCta t={t} lang={lang} />
     </main>
   );

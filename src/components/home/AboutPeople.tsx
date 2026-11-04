@@ -11,6 +11,21 @@ export default function AboutPeople({ t }: { t: ReturnType<typeof getDictionary>
 
   const cards = [
     {
+      title: t.aboutAiTitle,
+      role: t.aboutAiRole,
+      desc: t.aboutAiDesc,
+      icon: (
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={accent} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <polygon points="12 2 2 7 12 12 22 7 12 2" />
+          <polyline points="2 17 12 22 22 17" />
+          <polyline points="2 12 12 17 22 12" />
+        </svg>
+      ),
+      tags: isEn
+        ? ["Land Registry (CUZK)", "GIS Polygon Operations", "Zoning & Satellite Maps", "Spatial Indexing"]
+        : ["Katastr nemovitostí (ČÚZK)", "GIS polygonální vrstvy", "Územní plány & satelity", "Prostorové indexování"],
+    },
+    {
       title: t.aboutBizTitle,
       role: t.aboutBizRole,
       desc: t.aboutBizDesc,
@@ -28,23 +43,8 @@ export default function AboutPeople({ t }: { t: ReturnType<typeof getDictionary>
         </svg>
       ),
       tags: isEn
-        ? ["Local LLMs (Llama / DeepSeek)", "Multimodal Vision RAG", "Embedding Mathematics", "Model Fine-Tuning"]
-        : ["Lokální modely (Llama, DeepSeek)", "Multimodální Vision RAG", "Matematika embeddingů", "Fine-tuning na datech"],
-    },
-    {
-      title: t.aboutAiTitle,
-      role: t.aboutAiRole,
-      desc: t.aboutAiDesc,
-      icon: (
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={accent} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <polygon points="12 2 2 7 12 12 22 7 12 2" />
-          <polyline points="2 17 12 22 22 17" />
-          <polyline points="2 12 12 17 22 12" />
-        </svg>
-      ),
-      tags: isEn
-        ? ["Land Registry (CUZK)", "GIS Polygon Operations", "Zoning & Satellite Maps", "Spatial Indexing"]
-        : ["Katastr nemovitostí (ČÚZK)", "GIS polygonální vrstvy", "Územní plány & satelity", "Prostorové indexování"],
+        ? ["Assistive Vision OCR", "Technical Blueprints", "Private Document RAG", "Human-in-the-Loop"]
+        : ["Asistivní Vision OCR", "Technické výkresy", "Privátní dokumentový RAG", "Human-in-the-Loop"],
     },
     {
       title: t.aboutSweTitle,
@@ -60,8 +60,8 @@ export default function AboutPeople({ t }: { t: ReturnType<typeof getDictionary>
         </svg>
       ),
       tags: isEn
-        ? ["Direct Partner Access", "On-Premise GPU Nodes", "Zero-Trust & NIS2 Audit", "24/7 Guaranteed SLA"]
-        : ["Přímý kontakt s architekty", "On-Premise GPU clustery", "Zero-Trust & NIS2 audit", "24/7 garantované SLA"],
+        ? ["Direct Founder Contact", "Private EU Cloud / On-Premise", "Strict NDA & GDPR", "Guaranteed SLA"]
+        : ["Přímý kontakt se zakladatelem", "Privátní EU Cloud / On-Premise", "Přísné NDA & GDPR", "Garantované SLA"],
     },
   ];
 
@@ -86,6 +86,185 @@ export default function AboutPeople({ t }: { t: ReturnType<typeof getDictionary>
       <p style={{ fontFamily: "'Geist', sans-serif", fontSize: "clamp(14.5px, 1.2vw, 16px)", color: "#a1a1aa", maxWidth: 820, lineHeight: 1.6, margin: "0 0 32px" }}>
         {t.aboutSub}
       </p>
+
+      {/* Founder Personal Profile Card */}
+      <SpotlightCard
+        style={{
+          border: "1px solid rgba(52, 211, 153, 0.28)",
+          borderRadius: 20,
+          padding: "clamp(20px, 3.5vw, 32px)",
+          background: "linear-gradient(180deg, rgba(20,24,28,0.7) 0%, rgba(10,12,16,0.95) 100%)",
+          marginBottom: 24,
+          boxShadow: "0 20px 45px -15px rgba(0,0,0,0.8), inset 0 1px 0 rgba(52,211,153,0.15)",
+        }}
+      >
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(min(280px, 100%), 1fr))",
+            gap: "clamp(20px, 3vw, 36px)",
+            alignItems: "center",
+          }}
+        >
+          {/* Left: Founder Identity */}
+          <div style={{ display: "flex", gap: 18, alignItems: "flex-start" }}>
+            <div
+              style={{
+                width: 68,
+                height: 68,
+                borderRadius: "50%",
+                background: "linear-gradient(135deg, rgba(52,211,153,0.2) 0%, rgba(16,185,129,0.05) 100%)",
+                border: "2px solid rgba(52,211,153,0.45)",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                flexShrink: 0,
+                boxShadow: "0 0 24px rgba(52,211,153,0.2)",
+              }}
+            >
+              <span
+                style={{
+                  fontFamily: "'Geist Mono', monospace",
+                  fontSize: 22,
+                  fontWeight: 800,
+                  color: "#f4f4f5",
+                  letterSpacing: ".02em",
+                }}
+              >
+                PŽ
+              </span>
+            </div>
+
+            <div style={{ flex: 1, minWidth: 0 }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", marginBottom: 4 }}>
+                <h3
+                  style={{
+                    fontFamily: "'Geist', -apple-system, sans-serif",
+                    fontSize: 20,
+                    fontWeight: 800,
+                    color: "#fafafa",
+                    letterSpacing: "-.02em",
+                    margin: 0,
+                  }}
+                >
+                  Petr Žák
+                </h3>
+                <span
+                  style={{
+                    fontFamily: "'Geist Mono', monospace",
+                    fontSize: 10.5,
+                    color: accent,
+                    border: "1px solid rgba(52,211,153,0.35)",
+                    background: "rgba(52,211,153,0.08)",
+                    padding: "2px 8px",
+                    borderRadius: 4,
+                    letterSpacing: ".04em",
+                    fontWeight: 600,
+                  }}
+                >
+                  {isEn ? "FOUNDER & LEAD ENGINEER" : "ZAKLADATEL & LEAD ENGINEER"}
+                </span>
+              </div>
+
+              <div
+                style={{
+                  fontFamily: "'Geist Mono', monospace",
+                  fontSize: 11.5,
+                  color: "#a1a1aa",
+                  lineHeight: 1.5,
+                  marginBottom: 10,
+                }}
+              >
+                {isEn
+                  ? "Registered Sole Proprietorship · ID: 24016926 · Prague, Czech Republic"
+                  : "Fyzická osoba zapsaná v živnostenském rejstříku · IČO: 24016926 · Praha, ČR"}
+              </div>
+
+              <div style={{ display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap" }}>
+                <a
+                  href="mailto:petr@aerisq.cz"
+                  style={{
+                    fontFamily: "'Geist Mono', monospace",
+                    fontSize: 12,
+                    color: "#f4f4f5",
+                    textDecoration: "none",
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 6,
+                    border: "1px solid rgba(255,255,255,0.12)",
+                    background: "rgba(255,255,255,0.04)",
+                    padding: "4px 10px",
+                    borderRadius: 6,
+                    transition: "all .15s ease",
+                  }}
+                >
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                    <polyline points="22,6 12,13 2,6" />
+                  </svg>
+                  <span>petr@aerisq.cz</span>
+                </a>
+
+                <a
+                  href="#audit"
+                  style={{
+                    fontFamily: "'Geist Mono', monospace",
+                    fontSize: 12,
+                    color: accent,
+                    textDecoration: "none",
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 6,
+                    border: "1px solid rgba(52,211,153,0.3)",
+                    background: "rgba(52,211,153,0.06)",
+                    padding: "4px 10px",
+                    borderRadius: 6,
+                  }}
+                >
+                  <span>{isEn ? "Book 20-min Audit →" : "Domluvit 20min audit →"}</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          {/* Right: Personal Guarantee Manifesto */}
+          <div
+            style={{
+              padding: "16px 20px",
+              background: "rgba(255,255,255,0.02)",
+              border: "1px solid rgba(255,255,255,0.07)",
+              borderRadius: 14,
+            }}
+          >
+            <div
+              style={{
+                fontFamily: "'Geist Mono', monospace",
+                fontSize: 10,
+                color: accent,
+                letterSpacing: ".06em",
+                textTransform: "uppercase",
+                marginBottom: 6,
+                fontWeight: 700,
+              }}
+            >
+              {isEn ? "PERSONAL COMMITMENT & DIRECT OWNERSHIP" : "OSOBNÍ GARANCE & PŘÍMÁ ODPOVĚDNOST"}
+            </div>
+            <p
+              style={{
+                fontFamily: "'Geist', sans-serif",
+                fontSize: 13.5,
+                lineHeight: 1.6,
+                color: "#d4d4d8",
+                margin: 0,
+              }}
+            >
+              {isEn
+                ? "At AerisQ, you never deal with commissioned salespeople or hand off company data to detached junior coders. Every architecture, ERP connector, and data security perimeter is designed and personally guaranteed by me — from the initial feasibility consultation through live production support."
+                : "V AerisQ nejednáte s obchodníky ani nepředáváte citlivá firemní data externím juniorním kodérům. Každou systémovou architekturu, integraci do vašeho ERP i bezpečnostní perimetr navrhuji a ručím za ni osobně — od prvního 20minutového auditu až po ostrý provoz."}
+            </p>
+          </div>
+        </div>
+      </SpotlightCard>
 
       {/* 3 Pillar Spotlight Cards */}
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(320px, 100%), 1fr))", gap: 18, marginBottom: 24 }}>
@@ -151,7 +330,7 @@ export default function AboutPeople({ t }: { t: ReturnType<typeof getDictionary>
                   {isEn ? "VERIFIED ENGINEERING CREDENTIALS" : "OVĚŘENÉ INŽENÝRSKÉ STANDARDY"}
                 </span>
                 <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10, color: "#71717a" }}>
-                  AERISQ // CORE
+                  AERISQ // FOUNDER & CORE
                 </span>
               </div>
             </div>

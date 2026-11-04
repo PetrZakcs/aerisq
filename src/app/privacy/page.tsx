@@ -91,8 +91,8 @@ export default async function PrivacyPage({
             <p>
               {isEn ? (
                 <>
-                  The controller of personal data is <strong>AerisQ s.r.o.</strong> (in formation / represented by Ing. Petr Žák),
-                  operating in the Czech Republic and the European Union (&quot;Controller&quot; or &quot;AerisQ&quot;).
+                  The controller of personal data is <strong>Petr Žák</strong> (operator of the AerisQ technology platform and engineering services,
+                  registered sole proprietor / independent contractor, ID: 24016926), operating in the Czech Republic and the European Union (&quot;Controller&quot; or &quot;AerisQ&quot;).
                   Contact for data protection and security queries:{" "}
                   <a href="mailto:petr@aerisq.cz" style={{ color: "#34d399", textDecoration: "none" }}>
                     petr@aerisq.cz
@@ -100,8 +100,8 @@ export default async function PrivacyPage({
                 </>
               ) : (
                 <>
-                  Správcem osobních údajů je společnost <strong>AerisQ s.r.o.</strong> (v zakládání / zastoupená Ing. Petrem Žákem),
-                  se sídlem v České republice (&bdquo;Správce&ldquo; nebo &bdquo;AerisQ&ldquo;).
+                  Správcem osobních údajů je <strong>Petr Žák</strong> (provozovatel technologické platformy a inženýrských služeb AerisQ,
+                  podnikající fyzická osoba zapsaná v živnostenském rejstříku, IČO: 24016926), se sídlem v České republice (&bdquo;Správce&ldquo; nebo &bdquo;AerisQ&ldquo;).
                   Kontaktní e-mail pro záležitosti ochrany osobních údajů a informační bezpečnosti:{" "}
                   <a href="mailto:petr@aerisq.cz" style={{ color: "#34d399", textDecoration: "none" }}>
                     petr@aerisq.cz

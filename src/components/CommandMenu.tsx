@@ -143,7 +143,7 @@ export default function CommandMenu({
       id: "off-ai",
       category: isCs ? "Služby" : "Services",
       title: isCs ? "AI Integrace & Lokální modely" : "AI Integration & Local Models",
-      subtitle: isCs ? "Privátní RAG pipeline a autonomní agenti" : "Private RAG pipelines and autonomous agents",
+      subtitle: isCs ? "Privátní RAG pipeline a asistivní AI agenti" : "Private RAG pipelines and assistive AI agents",
       href: isCs ? "/nabidka/ai-integrace" : "/services/ai",
     },
     {

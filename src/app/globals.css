@@ -1752,4 +1752,72 @@ h6 {
   background: rgba(52, 211, 153, 0.12) !important;
 }
 
+/* ==========================================================================
+   Framer-Grade Elevation & Visual Motion
+   ========================================================================== */
+
+/* Laser Scanning Beam Animation */
+.aq-schematic-wrap {
+  position: relative;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.aq-laser-beam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(52, 211, 153, 0.15) 15%,
+    #34d399 50%,
+    rgba(52, 211, 153, 0.15) 85%,
+    transparent 100%
+  );
+  box-shadow: 0 0 10px 2px rgba(52, 211, 153, 0.5), 0 0 3px #34d399;
+  pointer-events: none;
+  animation: laserScan 3s ease-in-out infinite alternate;
+  z-index: 3;
+}
+
+@keyframes laserScan {
+  0% {
+    top: 2%;
+    opacity: 0.35;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    top: 94%;
+    opacity: 0.35;
+  }
+}
+
+/* Subtle Specular Card Glow */
+.aq-specular-card {
+  position: relative;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.aq-specular-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(52, 211, 153, 0.3) !important;
+  box-shadow: 0 20px 45px -12px rgba(0, 0, 0, 0.8), 0 0 30px rgba(52, 211, 153, 0.08) !important;
+}
+
+
 

@@ -115,7 +115,6 @@ const tier2: Chip[] = [
   { img: "https://cdn.simpleicons.org/typescript", label: "TypeScript / Next.js" },
   { img: "https://cdn.simpleicons.org/redis", label: "Redis Queue" },
   { img: "https://cdn.simpleicons.org/cloudflare", label: "Cloudflare" },
-  { img: "https://cdn.simpleicons.org/zapier", label: "Zapier API" },
 ];
 
 function ChipEl({ chip, isEn }: { chip: Chip; isEn: boolean }) {

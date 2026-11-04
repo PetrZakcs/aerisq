@@ -26,6 +26,13 @@ export interface CaseStudyDetail {
   payback: string;
   status: string;
   techStack: string[];
+  clientName?: string;
+  clientType?: string;
+  testimonial?: {
+    quote: string;
+    author: string;
+    role: string;
+  };
   problemTitle: string;
   problemDesc: string;
   problemPoints: string[];
@@ -320,13 +327,20 @@ export const caseStudyDetails: Record<string, ByLang<CaseStudyDetail>> = {
       sectorKey: "hospitality",
       sectorLabel: "Hotelnictví & Restaurace",
       sectorHref: "/obory/hotelnictvi-restaurace",
-      kicker: "UKÁZKOVÉ ŘEŠENÍ · RESORT & GASTRO",
-      title: "Autonomní provoz resortu: Recepce, hotelová pošta, F&B i pivovar",
-      subhead: "AI concierge pro hotelovou poštu s kontrolou recepce (HITL), automatická příjemka z fotky dodacího listu a propojení napříč hotelem, restaurací a vlastním pivovarem.",
+      kicker: "PRODUKČNÍ NASAZENÍ · HOTEL & KLÁŠTER ŽELIV",
+      title: "Asistivní AI provoz resortu: Recepce, vícejazyčná pošta, F&B i pivovar",
+      subhead: "AI concierge pro hotelovou poštu s kontrolou personálu (HITL), automatická příjemka z fotky dodacího listu do pokladny a koordinace hotelu, restaurace a klášterního pivovaru.",
       kpi: "-4 HOD / DEN",
       kpiLabel: "Úspora času recepce a personálu",
       payback: "Návratnost investice: 2.1 měsíce",
       status: "Ostrý provoz na datech klienta",
+      clientName: "Hotel & Klášter Želiv",
+      clientType: "Historický resort · Hotel, Klášterní pivovar, Restaurace & Wellness",
+      testimonial: {
+        quote: "Největší přínos pro nás byla okamžitá úleva na recepci a v kuchyni. Hosté ze zahraničí dostávají přesné odpovědi v němčině i angličtině během minut a personál nemusí po večerech ručně přepisovat stohy papírových dodacích listů do skladu.",
+        author: "Vedení provozu",
+        role: "Hotel & Klášter Želiv",
+      },
       techStack: ["HotelTime / Mews / Previo PMS", "Dotykačka / Storyous POS", "Multilingual RAG", "Mobile Vision OCR"],
       problemTitle: "Problém v běžném provozu",
       problemDesc: "Recepce trávila 4+ hodin denně přepisem rezervací a cizojazyčných e-mailů z Bookingu. V restauraci vázla komunikace s kuchyní (ztracené lístky, neznalost stavu surovin) a papírové dodáky zeleniny a masa se přepisovaly po večerech do pokladního skladu.",
@@ -384,13 +398,20 @@ export const caseStudyDetails: Record<string, ByLang<CaseStudyDetail>> = {
       sectorKey: "hospitality",
       sectorLabel: "Hotels & Restaurants",
       sectorHref: "/industries/hospitality",
-      kicker: "SOLUTION BLUEPRINT · RESORT & HOSPITALITY",
-      title: "Autonomous Resort Operations: Front Desk, Guest Inbox, F&B & Brewery",
-      subhead: "AI guest communication copilot with human-in-the-loop review, mobile delivery note OCR into POS inventory, and unified management across hotel, dining, and craft brewery.",
+      kicker: "LIVE PRODUCTION · HOTEL & MONASTERY ŽELIV",
+      title: "Assistive AI Operations for Resort: Front Desk, Multilingual Inbox, F&B & Brewery",
+      subhead: "AI guest communication copilot with staff review (HITL), mobile delivery note OCR into POS inventory, and operations sync across hotel, dining, and craft monastery brewery.",
       kpi: "-4 HRS / DAY",
       kpiLabel: "Front-desk and administrative labor saved",
       payback: "Payback period: 2.1 months",
       status: "Live on Client Data",
+      clientName: "Hotel & Monastery Želiv",
+      clientType: "Historic Resort · Hotel, Monastery Craft Brewery, Restaurant & Wellness",
+      testimonial: {
+        quote: "The biggest relief was immediate operational offload at the front desk and kitchen. International guests get answers in German and English within minutes, and our staff no longer spends late nights retyping paper delivery notes into stock inventory.",
+        author: "Operations Management",
+        role: "Hotel & Monastery Želiv",
+      },
       techStack: ["HotelTime / Mews / Previo PMS", "Dotykačka / Storyous POS", "Multilingual RAG", "Mobile Vision OCR"],
       problemTitle: "The Operational Bottleneck",
       problemDesc: "Front-desk staff spent 4+ hours daily answering repetitive booking queries in multiple languages. In the restaurant, kitchen staff manually copied paper delivery notes into stock systems at night, and shift rosters were scheduled by guesswork.",
@@ -467,7 +488,7 @@ export const caseStudyDetails: Record<string, ByLang<CaseStudyDetail>> = {
         "Vedení nemělo přehled o čerpání rozpočtů na stavbách a komunikaci s nájemníky na jednom místě",
       ],
       solutionTitle: "Řešení a architektura s AerisQ",
-      solutionDesc: "Autonomní systém nepřetržitě monitoruje realitní inzerci, dražby a insolvence, napojuje se na katastr nemovitostí (ČÚZK) a okamžitě generuje akviziční report s rozpadem vlastníků, břemen a cenových map lokality.",
+      solutionDesc: "Asistivní systém nepřetržitě monitoruje realitní inzerci, dražby a insolvence, napojuje se na katastr nemovitostí (ČÚZK) a okamžitě generuje akviziční report s rozpadem vlastníků, břemen a cenových map lokality.",
       solutionPoints: [
         "Automatické stažení listu vlastnictví (LV) z ČÚZK a rozpad všech spoluvlastníků do 3 minut",
         "Okamžitá kontrola insolvenčního rejstříku (ISIR) a exekucí pro vyloučení právních vad",

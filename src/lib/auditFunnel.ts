@@ -214,8 +214,8 @@ export function estimateFor(
     return {
       headline: cs ? `Odhad: Screening trhu & Net Yield pod 3 min (~${fteSaved} FTE)` : `Estimate: Under 3-min deal screening & Net Yield (~${fteSaved} FTE)`,
       subline: cs
-        ? `Autonomní screening Sreality/katastru & parsing smluv (~${yearlyFormatted} ${currencyStr}/rok)`
-        : `Autonomous market screening & lease contract parsing (~${currencyStr}${yearlyFormatted}/yr)`,
+        ? `Automatizovaný screening Sreality/katastru & parsing smluv (~${yearlyFormatted} ${currencyStr}/rok)`
+        : `Automated market screening & lease contract parsing (~${currencyStr}${yearlyFormatted}/yr)`,
     };
   }
   if (focus === "hospitality") {

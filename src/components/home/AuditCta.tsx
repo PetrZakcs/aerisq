@@ -391,8 +391,8 @@ const SECTOR_METRICS: Record<SectorKey, SectorMetricConfig> = {
         baseHours: 16,
         shortLabel: { cs: "Zakázkový software", en: "Bespoke software" },
         focusHighlight: {
-          cs: "Software na míru s 99.99 % SLA uptime a plným vlastnictvím",
-          en: "Custom-tailored software with 99.99% SLA uptime and IP ownership",
+          cs: "Software na míru s garantovaným SLA a 100% vlastnictvím kódu",
+          en: "Custom-tailored software with dedicated SLA and 100% code ownership",
         },
       },
     ],
@@ -1026,8 +1026,8 @@ export default function AuditCta({ t, lang }: { t: ReturnType<typeof getDictiona
                 {/* Methodology footnote */}
                 <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 11, color: "#71717a", lineHeight: 1.4 }}>
                   {isCs
-                    ? "* Konzervativní odhad modelovaný dle reálných dat našich klientů. Přesná čísla pro váš systém spočítáme na auditu."
-                    : "* Conservative estimate calibrated against real client deployments. Exact figures will be modeled during the audit."}
+                    ? "* Modelový odhad, přesné číslo spočítáme na auditu."
+                    : "* Model estimate; exact figures are calculated during the audit."}
                 </div>
               </div>
 

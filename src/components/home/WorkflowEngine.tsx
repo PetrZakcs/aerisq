@@ -85,7 +85,7 @@ const WORKFLOWS: Record<Lang, Record<WorkflowVertical, VerticalWorkflow>> = {
       telemetry: {
         latency: "2.6s celkový čas",
         throughput: "Až 120 výkresů / hod",
-        accuracy: "99.8 % spolehlivost kót",
+        accuracy: "Kontrola technologem (Human-in-the-Loop)",
       },
     },
     hospitality: {
@@ -138,7 +138,7 @@ const WORKFLOWS: Record<Lang, Record<WorkflowVertical, VerticalWorkflow>> = {
       ],
       telemetry: {
         latency: "1.8s celkový čas",
-        throughput: "24/7 bez lidského zásahu",
+        throughput: "Nepřetržitý provoz bez čekání",
         accuracy: "98.9 % spokojenost hostů",
       },
     },
@@ -246,7 +246,7 @@ const WORKFLOWS: Record<Lang, Record<WorkflowVertical, VerticalWorkflow>> = {
       ],
       telemetry: {
         latency: "2.7s celkový čas",
-        throughput: "Kontinuální monitoring 24/7",
+        throughput: "Kontinuální monitoring trhu",
         accuracy: "96.4 % odhad nákladů",
       },
     },
@@ -303,7 +303,7 @@ const WORKFLOWS: Record<Lang, Record<WorkflowVertical, VerticalWorkflow>> = {
       telemetry: {
         latency: "2.6s end-to-end",
         throughput: "Up to 120 drawings / hour",
-        accuracy: "99.8% dimension accuracy",
+        accuracy: "Engineer validation (Human-in-the-Loop)",
       },
     },
     hospitality: {
@@ -356,7 +356,7 @@ const WORKFLOWS: Record<Lang, Record<WorkflowVertical, VerticalWorkflow>> = {
       ],
       telemetry: {
         latency: "1.8s end-to-end",
-        throughput: "24/7 zero human wait time",
+        throughput: "Continuous automated response",
         accuracy: "98.9% guest satisfaction",
       },
     },
@@ -464,7 +464,7 @@ const WORKFLOWS: Record<Lang, Record<WorkflowVertical, VerticalWorkflow>> = {
       ],
       telemetry: {
         latency: "2.7s end-to-end",
-        throughput: "24/7 continuous market scan",
+        throughput: "Continuous market monitoring",
         accuracy: "96.4% cost accuracy",
       },
     },

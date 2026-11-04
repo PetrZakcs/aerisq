@@ -48,7 +48,7 @@ const VERTICAL_DATA: Record<Lang, Record<WorkflowVertical, VerticalContent>> = {
     mfg: {
       pillars: [
         {
-          tag: "PILÍŘ 01 // AUTONOMNÍ AGENTI",
+          tag: "PILÍŘ 01 // ASISTIVNÍ AGENTI",
           title: "Čtení CAD výkresů & strojní předkalkulace",
           desc: "Agenti samostatně extrahují kóty, tolerance (Ra, ISO) a materiály z 2D PDF a 3D CAD výkresů. Počítají strojní čas a marži bez manuálního přepisování.",
           items: [
@@ -101,7 +101,7 @@ const VERTICAL_DATA: Record<Lang, Record<WorkflowVertical, VerticalContent>> = {
     hospitality: {
       pillars: [
         {
-          tag: "PILÍŘ 01 // AUTONOMNÍ AGENTI",
+          tag: "PILÍŘ 01 // ASISTIVNÍ AGENTI",
           title: "24/7 Vícejazyčný concierge & online check-in",
           desc: "Agent komunikuje s hosty v 15 jazycích přes WhatsApp, e-mail i Booking.com. Samostatně odbavuje rezervace wellness, dotazy na stravu a bezkontaktní check-in.",
           items: [
@@ -127,7 +127,7 @@ const VERTICAL_DATA: Record<Lang, Record<WorkflowVertical, VerticalContent>> = {
           items: [
             "Šifrování platebních a osobních údajů hostů",
             "Soulad s GDPR a bezpečné ukládání dokladů",
-            "24/7 SLA dostupnost i během nočních check-inů",
+            "Nepřetržitá dostupnost pro hosty i během nočních check-inů",
           ],
         },
       ],
@@ -154,7 +154,7 @@ const VERTICAL_DATA: Record<Lang, Record<WorkflowVertical, VerticalContent>> = {
     ecommerce: {
       pillars: [
         {
-          tag: "PILÍŘ 01 // AUTONOMNÍ AGENTI",
+          tag: "PILÍŘ 01 // ASISTIVNÍ AGENTI",
           title: "Automatizace vratek, reklamací & podpora",
           desc: "Počítačové vidění zkontroluje stav vráceného zboží z fotky, vygeneruje štítek pro dopravce a okamžitě informuje zákazníka bez práce skladu.",
           items: [
@@ -207,7 +207,7 @@ const VERTICAL_DATA: Record<Lang, Record<WorkflowVertical, VerticalContent>> = {
     realestate: {
       pillars: [
         {
-          tag: "PILÍŘ 01 // AUTONOMNÍ AGENTI",
+          tag: "PILÍŘ 01 // ASISTIVNÍ AGENTI",
           title: "Screening trhu nemovitostí & výpočet Net Yield",
           desc: "Agenti 24/7 sledují inzertní servery, dražby a insolvence. U každé nabídky okamžitě modelují výnosnost, rekonstrukční CAPEX a právní rizika.",
           items: [
@@ -229,7 +229,7 @@ const VERTICAL_DATA: Record<Lang, Record<WorkflowVertical, VerticalContent>> = {
         {
           tag: "PILÍŘ 03 // BEZPEČNOST & SVRCHOVANOST",
           title: "Institucionální bezpečnost & data pod NDA",
-          desc: "Ceny vašich akvizic, investoři a nájemní smlouvy jsou chráněny nejpřísnějším bankovním šifrováním. Žádné sdílené cloudové databáze.",
+          desc: "Ceny vašich akvizic, investoři a nájemní smlouvy jsou chráněny silným šifrováním. Žádné sdílené veřejné databáze.",
           items: [
             "Oddělená databáze pro každého investičního partnera",
             "Role-based přístupy (účetní a stavbyvedoucí jen pro čtení)",
@@ -252,7 +252,7 @@ const VERTICAL_DATA: Record<Lang, Record<WorkflowVertical, VerticalContent>> = {
       ],
       securityNote: {
         cloudTitle: "INSTITUCIONÁLNÍ INVESTIČNÍ CLOUD",
-        cloudDesc: "Přísná izolace investičních memorand, nájemních smluv a finančních modelů pod bankovním NDA.",
+        cloudDesc: "Přísná izolace investičních memorand, nájemních smluv a finančních modelů pod podepsaným NDA.",
         onpremTitle: "ON-PREMISE PRO INVESTIČNÍ FONDY",
         onpremDesc: "Lokální nasazení pro developerské a private-equity skupiny s vlastní serverovou infrastrukturou.",
       },
@@ -262,7 +262,7 @@ const VERTICAL_DATA: Record<Lang, Record<WorkflowVertical, VerticalContent>> = {
     mfg: {
       pillars: [
         {
-          tag: "PILLAR 01 // AUTONOMOUS AGENTS",
+          tag: "PILLAR 01 // ASSISTIVE AGENTS",
           title: "CAD Drawing Parsing & Machining Costing",
           desc: "Agents autonomously extract dimensions, tolerances (Ra, ISO), and materials from 2D PDFs and 3D CAD files. They compute cutting time and margin without manual effort.",
           items: [
@@ -315,7 +315,7 @@ const VERTICAL_DATA: Record<Lang, Record<WorkflowVertical, VerticalContent>> = {
     hospitality: {
       pillars: [
         {
-          tag: "PILLAR 01 // AUTONOMOUS AGENTS",
+          tag: "PILLAR 01 // ASSISTIVE AGENTS",
           title: "24/7 Multilingual Concierge & Digital Check-in",
           desc: "The agent talks to guests in 15 languages over WhatsApp, email, and Booking.com. It autonomously processes spa bookings, dietary queries, and keyless check-in.",
           items: [
@@ -337,11 +337,11 @@ const VERTICAL_DATA: Record<Lang, Record<WorkflowVertical, VerticalContent>> = {
         {
           tag: "PILLAR 03 // SECURITY & SOVEREIGNTY",
           title: "GDPR Guest Privacy & PCI-DSS Compliance",
-          desc: "Guest personal profiles and payment methods are safeguarded by bank-grade encryption with full audit logs for every operational query.",
+          desc: "Guest personal profiles and payment methods are safeguarded by strict encryption with full audit logs for every operational query.",
           items: [
             "End-to-end encryption of cardholder and guest PII",
             "Full GDPR compliance and secure document storage",
-            "24/7 SLA uptime guarantee during overnight check-in flows",
+            "Continuous availability for guests during overnight check-in flows",
           ],
         },
       ],
@@ -368,7 +368,7 @@ const VERTICAL_DATA: Record<Lang, Record<WorkflowVertical, VerticalContent>> = {
     ecommerce: {
       pillars: [
         {
-          tag: "PILLAR 01 // AUTONOMOUS AGENTS",
+          tag: "PILLAR 01 // ASSISTIVE AGENTS",
           title: "Automated Returns, Warranty & 24/7 Support",
           desc: "Computer vision verifies product and packaging condition from customer photos, prints return carrier shipping labels, and triggers instant refunds.",
           items: [
@@ -421,7 +421,7 @@ const VERTICAL_DATA: Record<Lang, Record<WorkflowVertical, VerticalContent>> = {
     realestate: {
       pillars: [
         {
-          tag: "PILLAR 01 // AUTONOMOUS AGENTS",
+          tag: "PILLAR 01 // ASSISTIVE AGENTS",
           title: "Real Estate Market Screening & Net Yield",
           desc: "Agents monitor listings, land registries, and auctions 24/7. For every target property, they model net margin, renovation CAPEX, and legal risks under 3 seconds.",
           items: [
@@ -443,7 +443,7 @@ const VERTICAL_DATA: Record<Lang, Record<WorkflowVertical, VerticalContent>> = {
         {
           tag: "PILLAR 03 // SECURITY & SOVEREIGNTY",
           title: "Institutional Security & Strict NDA Data",
-          desc: "Acquisition purchase prices, investor identities, and lease contracts are protected by bank-grade security. Zero shared multi-tenant cloud databases.",
+          desc: "Acquisition purchase prices, investor identities, and lease contracts are protected by strong encryption and strict NDA isolation. Zero shared multi-tenant public databases.",
           items: [
             "Isolated database instances for each investment entity",
             "Role-based permissions (read-only for accountants and site managers)",
@@ -466,7 +466,7 @@ const VERTICAL_DATA: Record<Lang, Record<WorkflowVertical, VerticalContent>> = {
       ],
       securityNote: {
         cloudTitle: "INSTITUTIONAL INVESTMENT CLOUD",
-        cloudDesc: "Strict isolation of investment memos, lease contracts, and financial models under bank NDA.",
+        cloudDesc: "Strict isolation of investment memos, lease contracts, and financial models under signed NDA.",
         onpremTitle: "ON-PREMISE FOR PRIVATE EQUITY",
         onpremDesc: "Local deployment tailored for private equity and development groups with internal server infrastructure.",
       },
@@ -598,7 +598,7 @@ export default function Services({ t, lang = "cs" }: { t: ReturnType<typeof getD
           gap: 20,
         }}
       >
-        {/* Living Bento 1: Autonomní agent & Live Audit Telemetry Stream */}
+        {/* Living Bento 1: Asistivní agent & Live Audit Telemetry Stream */}
         <SpotlightCard
           style={{
             padding: "22px 20px",

@@ -468,6 +468,50 @@ export default function CaseStudyDetailTemplate({
           </div>
         </section>
 
+        {/* Testimonial & Client Reference Card (if provided) */}
+        {detail.testimonial && (
+          <section style={{ marginBottom: 48 }}>
+            <SpotlightCard
+              style={{
+                border: "1px solid rgba(52,211,153,0.35)",
+                borderRadius: 18,
+                background: "linear-gradient(180deg, rgba(52,211,153,0.08) 0%, rgba(12,18,14,0.92) 100%)",
+                padding: "clamp(24px, 3.5vw, 36px)",
+                boxShadow: "0 20px 45px -15px rgba(0,0,0,0.8), inset 0 1px 0 rgba(52,211,153,0.2)",
+              }}
+            >
+              <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 14, flexWrap: "wrap" }}>
+                <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: accent, letterSpacing: ".08em", textTransform: "uppercase", fontWeight: 700 }}>
+                  {isCs ? "OVĚŘENÁ REFERENCE Z PROVOZU" : "VERIFIED PRODUCTION REFERENCE"}
+                </span>
+                {detail.clientName && (
+                  <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: "#d4d4d8", border: "1px solid rgba(255,255,255,0.12)", background: "rgba(255,255,255,0.04)", padding: "2px 8px", borderRadius: 4 }}>
+                    {detail.clientName}
+                  </span>
+                )}
+              </div>
+              <blockquote style={{ margin: "0 0 18px", padding: 0, border: "none" }}>
+                <p style={{ fontFamily: "'Geist', sans-serif", fontSize: "clamp(15.5px, 1.4vw, 18px)", lineHeight: 1.65, color: "#fafafa", fontStyle: "italic", margin: 0 }}>
+                  &ldquo;{detail.testimonial.quote}&rdquo;
+                </p>
+              </blockquote>
+              <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+                <div style={{ width: 40, height: 40, borderRadius: "50%", background: "rgba(52,211,153,0.15)", border: "1px solid rgba(52,211,153,0.4)", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "'Geist Mono', monospace", fontSize: 14, fontWeight: 700, color: accent, flexShrink: 0 }}>
+                  {detail.clientName ? detail.clientName.charAt(0) : "R"}
+                </div>
+                <div>
+                  <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 14, fontWeight: 700, color: "#ffffff" }}>
+                    {detail.testimonial.author}
+                  </div>
+                  <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11.5, color: "#a1a1aa" }}>
+                    {detail.testimonial.role} {detail.clientType ? `· ${detail.clientType}` : ""}
+                  </div>
+                </div>
+              </div>
+            </SpotlightCard>
+          </section>
+        )}
+
         {/* Tech Stack Chips */}
         <section style={{ marginBottom: 48, padding: "20px 24px", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 14, background: "rgba(255,255,255,0.02)" }}>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 12 }}>

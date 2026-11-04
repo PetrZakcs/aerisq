@@ -13,9 +13,9 @@ import "./globals.css";
 // "same" font. Pixel fidelity with legacy is the hard requirement here, so this reproduces
 // legacy's exact font-loading mechanism instead of using the Next.js-recommended approach.
 export const metadata: Metadata = {
-  title: "AerisQ — AI transformace firemního provozu & Autonomní agenti",
+  title: "AerisQ — Asistivní AI pro firemní provoz & Integrace do ERP",
   description:
-    "AerisQ staví produkční AI agenty a RAG systémy na míru vašim ERP a CRM. V Discovery fázi prověříme technickou proveditelnost a ručíme za stabilitu s garantovaným 24/7 SLA.",
+    "AerisQ staví asistivní AI agenty napojené přímo na vaše firemní systémy (Helios, Abra, Pohoda, Mews). Zkracujeme manuální rutinu a garantujeme funkční pilot do 14 dnů s předem danými akceptačními kritérii.",
   icons: {
     icon: [
       { url: "/favicon.png", type: "image/png" },

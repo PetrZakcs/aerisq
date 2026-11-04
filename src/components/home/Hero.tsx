@@ -219,14 +219,6 @@ export default function Hero({ t }: { t: ReturnType<typeof getDictionary> }) {
   const frameRef = useRef<HTMLDivElement>(null);
   const [coords, setCoords] = useState<{ x: number; y: number } | null>(null);
   const [isHovered, setIsHovered] = useState(false);
-  const [tickerCount, setTickerCount] = useState(1428);
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setTickerCount((prev) => prev + (Math.random() > 0.6 ? 1 : 0));
-    }, 4500);
-    return () => clearInterval(timer);
-  }, []);
 
   const handleMouseMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
     if (!frameRef.current) return;
@@ -465,7 +457,7 @@ export default function Hero({ t }: { t: ReturnType<typeof getDictionary> }) {
                   <span style={{ position: "relative", width: 6, height: 6, borderRadius: "50%", background: accent }} />
                 </span>
                 <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: "#fafafa", letterSpacing: "0.05em" }}>
-                  {isEn ? `AERISQ // RUNTIME · ${tickerCount.toLocaleString("en-US")} TX/H · LATENCY ${current.latency}` : `AERISQ // PRODUKČNÍ PIPELINE · ${tickerCount.toLocaleString("cs-CZ")} TX/H · ODEZVA ${current.latency}`}
+                  {isEn ? `AERISQ // PIPELINE RUNTIME · MULTI-AGENT EXECUTION · LATENCY ${current.latency}` : `AERISQ // PRODUKČNÍ PIPELINE · ASISTIVNÍ AGENTI · ODEZVA ${current.latency}`}
                 </span>
               </div>
             </div>
@@ -604,9 +596,10 @@ export default function Hero({ t }: { t: ReturnType<typeof getDictionary> }) {
                     {current.inputMeta}
                   </div>
 
-                  {/* Vector Schematic Preview */}
+                  {/* Vector Schematic Preview with Animated Laser Scan */}
                   {activeTab === "mfg" && (
-                    <div style={{ background: "rgba(0,0,0,0.6)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 6, padding: "12px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+                    <div className="aq-schematic-wrap">
+                      <div className="aq-laser-beam" aria-hidden="true" />
                       <svg width="120" height="42" viewBox="0 0 120 42" fill="none">
                         <rect x="2" y="2" width="116" height="38" rx="2" stroke="rgba(255,255,255,0.2)" strokeDasharray="3 3" />
                         <circle cx="36" cy="21" r="14" stroke={accent} strokeWidth="1.5" />
@@ -622,7 +615,8 @@ export default function Hero({ t }: { t: ReturnType<typeof getDictionary> }) {
                     </div>
                   )}
                   {activeTab === "hosp" && (
-                    <div style={{ background: "rgba(0,0,0,0.6)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 6, padding: "12px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
+                    <div className="aq-schematic-wrap">
+                      <div className="aq-laser-beam" aria-hidden="true" />
                       <svg width="110" height="42" viewBox="0 0 110 42" fill="none" style={{ flexShrink: 0 }}>
                         <rect x="10" y="6" width="90" height="30" rx="4" stroke={accent} strokeWidth="1.5" fill="rgba(52,211,153,0.06)" />
                         <rect x="20" y="13" width="14" height="14" rx="2" stroke="rgba(255,255,255,0.4)" strokeWidth="1" />
@@ -636,7 +630,8 @@ export default function Hero({ t }: { t: ReturnType<typeof getDictionary> }) {
                     </div>
                   )}
                   {activeTab === "gastro" && (
-                    <div style={{ background: "rgba(0,0,0,0.6)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 6, padding: "12px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
+                    <div className="aq-schematic-wrap">
+                      <div className="aq-laser-beam" aria-hidden="true" />
                       <svg width="110" height="42" viewBox="0 0 110 42" fill="none" style={{ flexShrink: 0 }}>
                         <rect x="6" y="8" width="98" height="26" rx="3" stroke="rgba(255,255,255,0.2)" fill="rgba(255,255,255,0.02)" />
                         <line x1="16" y1="12" x2="16" y2="30" stroke={accent} strokeWidth="2" />
@@ -658,7 +653,8 @@ export default function Hero({ t }: { t: ReturnType<typeof getDictionary> }) {
                     </div>
                   )}
                   {activeTab === "real" && (
-                    <div style={{ background: "rgba(0,0,0,0.6)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 6, padding: "12px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
+                    <div className="aq-schematic-wrap">
+                      <div className="aq-laser-beam" aria-hidden="true" />
                       <svg width="110" height="42" viewBox="0 0 110 42" fill="none" style={{ flexShrink: 0 }}>
                         <polygon points="12,34 32,8 78,6 98,26 64,36" stroke={accent} strokeWidth="1.5" fill="rgba(52,211,153,0.08)" />
                         <line x1="32" y1="8" x2="64" y2="36" stroke="rgba(255,255,255,0.2)" strokeDasharray="2 2" />

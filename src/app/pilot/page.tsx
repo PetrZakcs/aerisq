@@ -226,10 +226,10 @@ export default async function PilotPage({
                 desc: isEn ? "Runs over your current ERP, CRM, and databases" : "Napojení na vaše stávající ERP, CRM i databáze",
               },
               {
-                val: "99.8%",
-                valEn: "99.8%",
-                lbl: isEn ? "PRECISION & HUMAN CONTROL" : "PŘESNOST & LIDSKÁ KONTROLA",
-                desc: isEn ? "Human-in-the-Loop: edge cases approved in 1 click" : "Human-in-the-Loop: sporné případy schvaluje člověk",
+                val: "Asistivní AI",
+                valEn: "Assistive AI",
+                lbl: isEn ? "ENGINEER VALIDATION" : "KONTROLA TECHNOLOGEM",
+                desc: isEn ? "Accuracy measured on your drawings in pilot; edge cases verified by staff" : "Přesnost změříme na vašich výkresech v pilotu, sporné kóty kontroluje technolog",
               },
               {
                 val: "100%",
@@ -454,3 +454,4 @@ export default async function PilotPage({
     </main>
   );
 }
+

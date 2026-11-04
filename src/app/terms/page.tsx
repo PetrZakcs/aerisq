@@ -92,43 +92,81 @@ export default async function TermsPage({
               {isEn ? (
                 <>
                   These Terms of Service govern the delivery of software development, artificial intelligence systems integration,
-                  operational process audits, and technical advisory provided by <strong>AerisQ s.r.o.</strong> (in formation /
-                  represented by Ing. Petr Žák, &quot;AerisQ&quot; or &quot;Provider&quot;) to corporate clients (&quot;Client&quot;).
+                  feasibility audits, pilot deployments, and technical advisory provided by <strong>Petr Žák</strong> (operator of the
+                  AerisQ technology platform and engineering services, registered sole proprietor / independent contractor, ID: 24016926, based in the
+                  Czech Republic, email: <a href="mailto:petr@aerisq.cz" style={{ color: "#34d399", textDecoration: "none" }}>petr@aerisq.cz</a>,
+                  hereinafter &quot;AerisQ&quot; or &quot;Provider&quot;) to corporate clients (&quot;Client&quot;).
                   AerisQ engages exclusively in B2B engineering services; our offerings are not directed at retail consumers.
                 </>
               ) : (
                 <>
                   Tyto Všeobecné obchodní podmínky upravují poskytování softwarového vývoje, integrace systémů umělé inteligence,
-                  procesních auditů a technických konzultací společností <strong>AerisQ s.r.o.</strong> (v zakládání / zastoupené
-                  Ing. Petrem Žákem, &bdquo;AerisQ&ldquo; nebo &bdquo;Poskytovatel&ldquo;) firemním zákazníkům (&bdquo;Objednatel&ldquo;).
-                  Všechny smluvní vztahy jsou uzavírány v režimu B2B (mezi podnikateli).
+                  posouzení proveditelnosti, pilotních implementací a technických konzultací poskytovaných <strong>Petrem Žákem</strong> (provozovatel
+                  technologické platformy a inženýrských služeb AerisQ, podnikající fyzická osoba zapsaná v živnostenském rejstříku, IČO: 24016926, se sídlem v České republice,
+                  kontaktní e-mail: <a href="mailto:petr@aerisq.cz" style={{ color: "#34d399", textDecoration: "none" }}>petr@aerisq.cz</a>,
+                  dále jen &bdquo;AerisQ&ldquo; nebo &bdquo;Poskytovatel&ldquo;) firemním zákazníkům (&bdquo;Objednatel&ldquo;).
+                  Všechny smluvní vztahy jsou uzavírány výhradně v režimu B2B (mezi podnikateli).
                 </>
               )}
             </p>
           </section>
 
-          {/* Section 2: Discovery Audit Credit */}
-          <section style={{ background: "rgba(52, 211, 153, 0.04)", border: "1px solid rgba(52, 211, 153, 0.2)", borderRadius: 8, padding: 20 }}>
+          {/* Section 2: Feasibility, Pilot & Guarantee */}
+          <section style={{ background: "rgba(52, 211, 153, 0.04)", border: "1px solid rgba(52, 211, 153, 0.2)", borderRadius: 8, padding: 22 }}>
             <h2 style={{ color: "#34d399", fontSize: 18, fontWeight: 700, margin: "0 0 10px" }}>
-              {isEn ? "2. Discovery Audit & 100% Credit Toward Implementation" : "2. Garance kreditu z Discovery Auditu"}
+              {isEn ? "2. Feasibility Scoping, 14-Day Pilot Structure & Satisfaction Guarantee" : "2. Posouzení proveditelnosti, struktura 14denního pilotu a podmínky garance"}
             </h2>
-            <p style={{ margin: 0 }}>
+            <div style={{ margin: 0, lineHeight: 1.6, display: "flex", flexDirection: "column", gap: 12 }}>
               {isEn ? (
                 <>
-                  Every new client engagement commences with an in-depth Discovery &amp; Process Audit.
-                  <strong> 100% of the fee paid for the Discovery Audit is credited in full against the invoice for subsequent production implementation</strong>.
-                  The audit delivers an actionable architectural blueprint, exact ROI quantification, data security posture review, and fixed-price phase estimates.
-                  If the client decides not to proceed with development, the entire architectural documentation and process analysis remain their unencumbered property.
+                  <p style={{ margin: 0 }}>
+                    Initial technical consultation and basic feasibility review (checking ERP endpoints and workflow bottlenecks) are provided <strong>free of charge and without obligation</strong>.
+                    Upon mutual agreement, the engagement proceeds to a structured 14-day production pilot consisting of two distinct pricing components:
+                  </p>
+                  <ul style={{ paddingLeft: 20, margin: 0 }}>
+                    <li>
+                      <strong>Infrastructure &amp; Setup Fee:</strong> Covers direct technical expenditure for configuring isolated environments, secure API bridges, and repository provisioning. This fee is fixed, non-refundable, and payable prior to project kickoff.
+                    </li>
+                    <li>
+                      <strong>Implementation Success Fee:</strong> Subject to our <strong>100% satisfaction guarantee</strong>. If the delivered pilot fails to demonstrate the agreed acceptance criteria within the 14-day evaluation window, the Client is not billed this fee.
+                    </li>
+                  </ul>
+                  <p style={{ margin: 0 }}>
+                    <strong>Mandatory Conditions for Guarantee Validity:</strong>
+                    <br />
+                    1. <em>Signed Acceptance Criteria:</em> Acceptance benchmarks (e.g., specific processing time compression or data extraction precision) must be strictly quantifiable and signed in writing by both parties prior to kickoff.
+                    <br />
+                    2. <em>Timely Data &amp; Credentials:</em> The Client undertakes to provide test files, schema documentation, and read-only / staging API credentials within 3 business days of kickoff.
+                    <br />
+                    3. <em>Designated Validator:</em> The Client appoints a dedicated specialist (production engineer, tech lead, or operations manager) available for iterative feedback. Lack of timely client cooperation voids the satisfaction guarantee.
+                  </p>
                 </>
               ) : (
                 <>
-                  Každá nová zakázka standardně začíná hloubkovým Discovery Auditem procesů a dat.
-                  <strong> 100 % částky zaplacené za úvodní audit je v plné výši započteno jako kredit na následný ostrý vývoj a nasazení systému</strong>.
-                  Výstupem auditu je technická specifikace, kalkulace reálné návratnosti (ROI), analýza napojení na stávající ERP a přesný harmonogram realizace.
-                  Pokud se Objednatel rozhodne ve vývoji nepokračovat, kompletní architektonická dokumentace zůstává v jeho vlastnictví.
+                  <p style={{ margin: 0 }}>
+                    Úvodní 20minutová technická konzultace a základní posouzení proveditelnosti (prověření rozhraní ERP, struktury dat a úzkých hrdel) probíhá <strong>zcela bezplatně a nezávazně</strong>.
+                    Při oboustranné shodě následuje 14denní funkční pilotní projekt rozdělený do dvou transparentních složek:
+                  </p>
+                  <ul style={{ paddingLeft: 20, margin: 0 }}>
+                    <li>
+                      <strong>Poplatek za přípravu infrastruktury (Setup Fee):</strong> Pokrývá přímé technické náklady na konfiguraci izolovaného běhového prostředí, zabezpečených API můstků a inicializaci repozitáře. Tento poplatek je fixní, nevratný a splatný před zahájením prací.
+                    </li>
+                    <li>
+                      <strong>Implementační poplatek za pilotní řešení (Success Fee):</strong> Podléhá naší <strong>100% garanci spokojenosti</strong>. Pokud pilot ve 14denní lhůtě neprokáže sjednaná akceptační kritéria, tato částka se Objednateli neúčtuje.
+                    </li>
+                  </ul>
+                  <p style={{ margin: 0 }}>
+                    <strong>Podmínky platnosti garance spokojenosti:</strong>
+                    <br />
+                    1. <em>Písemná akceptační kritéria:</em> Cílová kritéria (např. konkrétní zkrácení doby odbavení nebo parametry vytěžení) musí být exaktně měřitelná a oboustranně písemně odsouhlasena před zahájením prací.
+                    <br />
+                    2. <em>Včasné dodání dat a přístupů:</em> Objednatel se zavazuje dodat testovací data, vzorky dokumentů a přístupy do testovacího či read-only rozhraní ERP nejpozději do 3 pracovních dnů od kickoffu.
+                    <br />
+                    3. <em>Určení odpovědné osoby pro validaci:</em> Objednatel určí konkrétního odborného pracovníka (technologa, vedoucího IT či provozu) pro průběžnou kontrolu výstupů. Neposkytnutí potřebné součinnosti ze strany Objednatele vylučuje uplatnění garance.
+                  </p>
                 </>
               )}
-            </p>
+            </div>
           </section>
 
           {/* Section 3: 100% IP & Code Ownership */}
@@ -170,16 +208,16 @@ export default async function TermsPage({
             </h2>
             <ul style={{ paddingLeft: 20, margin: "10px 0" }}>
               <li>
-                <strong>{isEn ? "Phase 1 — Discovery & System Blueprint:" : "Fáze 1 — Audit a technická specifikace:"}</strong>{" "}
-                {isEn ? "Detailed analysis of existing data silos and ERP endpoints, finalized within 2 to 4 weeks." : "Hloubková analýza stávajících datových toků a ERP rozhraní v horizontu 2 až 4 týdnů."}
+                <strong>{isEn ? "Phase 1 — Feasibility Scoping & Acceptance Criteria (1–3 days):" : "Fáze 1 — Posouzení proveditelnosti a zadání (1–3 dny):"}</strong>{" "}
+                {isEn ? "Free technical consultation, NDA execution, read-only ERP access validation, and definition of measurable acceptance criteria for the pilot." : "Bezplatná úvodní konzultace, podpis NDA, prověření read-only či testovacího přístupu do ERP a stanovení písemných akceptačních kritérií pilotu."}
               </li>
               <li>
-                <strong>{isEn ? "Phase 2 — Functional Production Pilot:" : "Fáze 2 — Funkční produkční pilot:"}</strong>{" "}
-                {isEn ? "First high-impact module operating live in production within 14 business days from kickoff." : "Nasazení prvního klíčového modulu na reálný provoz do 14 pracovních dnů od schválení zadání."}
+                <strong>{isEn ? "Phase 2 — Functional 14-Day Production Pilot (up to 14 business days):" : "Fáze 2 — Funkční produkční pilot (do 14 pracovních dnů):"}</strong>{" "}
+                {isEn ? "Deployment of the first assistive agent operating live over real data with human-in-the-loop validation, backed by our 100% satisfaction guarantee." : "Nasazení prvního asistivního agenta do ostrého provozu (v asistivním režimu s lidským schválením) za fixní cenu s garancí splnění dohodnutých kritérií."}
               </li>
               <li>
-                <strong>{isEn ? "Phase 3 — Full Scale Deployment & Handover:" : "Fáze 3 — Škálování, předání a zaškolení:"}</strong>{" "}
-                {isEn ? "Complete system deployment, automated end-to-end testing, disaster recovery protocols, and team onboarding." : "Kompletní nasazení systému, integrační testy, havarijní plány a zaškolení odpovědných pracovníků."}
+                <strong>{isEn ? "Phase 3 — Full Scale Deployment, Code Handover & SLA:" : "Fáze 3 — Škálování, předání kódu a servisní podpora:"}</strong>{" "}
+                {isEn ? "Full operational deployment, 100% source code transfer, end-to-end integration testing, team onboarding, and dedicated SLA coverage." : "Kompletní nasazení systému, předání 100 % zdrojového kódu a dokumentace, zaškolení pracovníků a volitelná servisní smlouva (SLA)."}
               </li>
             </ul>
           </section>

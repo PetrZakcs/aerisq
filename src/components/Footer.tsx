@@ -70,8 +70,8 @@ export default function Footer() {
             }}
           >
             {isEn
-              ? "Autonomous enterprise execution infrastructure. Direct cognitive integration into Helios, SAP, and custom ERPs for manufacturing, hospitality, and logistics."
-              : "Autonomní exekuční infrastruktura pro podnikové operace. Přímé propojení kognitivních modelů s Helios, SAP a Pohodou bez lidské manuální rutiny."}
+              ? "Autonomous AI agents and workflow automation. Seamless assistive integration with Helios, Pohoda, Mews, and custom ERPs with zero migration risk."
+              : "AI agenti a automatizace firemních procesů. Bezpečné asistivní napojení na Helios, Pohodu, Mews i vlastní systémy bez nutnosti výměny stávajícího softwaru."}
           </p>
 
           {/* Cosmoframe Live Status Pill */}
@@ -98,7 +98,7 @@ export default function Footer() {
                 boxShadow: `0 0 6px ${accent}`,
               }}
             />
-            <span>AERISQ // PRODUCTION OPERATIONAL · 99.98%</span>
+            <span>AERISQ // SYSTEM OPERATIONAL</span>
           </div>
         </div>
 
@@ -234,18 +234,26 @@ export default function Footer() {
               >
                 {t.clientPortal}
               </a>
-              <a
-                href="mailto:petr@aerisq.cz"
-                style={{
-                  fontFamily: "'Geist Mono', monospace",
-                  fontSize: 11.5,
-                  color: "#a1a1aa",
-                  textDecoration: "none",
-                  marginTop: 6,
-                }}
-              >
-                petr@aerisq.cz
-              </a>
+              <div style={{ marginTop: 8, display: "flex", flexDirection: "column", gap: 3 }}>
+                <span style={{ fontFamily: "'Geist', sans-serif", fontSize: 12, color: "#fafafa", fontWeight: 600 }}>
+                  Petr Žák
+                </span>
+                <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#71717a" }}>
+                  {isEn ? "Lead Engineer & Founder" : "Zakladatel & Lead Engineer"}
+                </span>
+                <a
+                  href="mailto:petr@aerisq.cz"
+                  style={{
+                    fontFamily: "'Geist Mono', monospace",
+                    fontSize: 11.5,
+                    color: accent,
+                    textDecoration: "none",
+                    marginTop: 2,
+                  }}
+                >
+                  petr@aerisq.cz
+                </a>
+              </div>
             </div>
           </div>
         </div>
@@ -266,6 +274,9 @@ export default function Footer() {
         <div style={{ display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap" }}>
           <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11.5, color: "#71717a" }}>
             AerisQ © 2026
+          </span>
+          <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#71717a" }}>
+            {isEn ? "Petr Žák · ID: 24016926 · Registered Sole Proprietor (Czech Republic)" : "Petr Žák · IČO: 24016926 · Fyzická osoba zapsaná v ŽR"}
           </span>
           <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#52525b" }}>
             {t.footerEuBadge}

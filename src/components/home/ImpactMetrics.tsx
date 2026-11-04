@@ -23,20 +23,20 @@ const METRICS: MetricItem[] = [
     label: "ZRYCHLENÍ ODBAVENÍ",
     labelEn: "THROUGHPUT MULTIPLIER",
     tag: "SPEED",
-    desc: "Zkrácení času od poptávky k nabídce ze 3–4 dnů na 4 sekundy. Poptávky se naceňují a zapisují do ERP okamžitě.",
-    descEn: "From 3–4 days to 4 seconds. RFQs, CAD drawings, and orders are costed and synced to ERP instantly.",
-    footnote: "Měřeno na 50 000+ operacích",
-    footnoteEn: "Measured across 50,000+ operations",
+    desc: "Zkrácení času od poptávky k nabídce ze 3–4 dnů na minuty. Poptávky se předvyplní a připraví k rychlému schválení.",
+    descEn: "From 3–4 days to minutes. RFQs, CAD drawings, and orders are pre-costed and queued for fast approval.",
+    footnote: "Interní provozní benchmark",
+    footnoteEn: "Internal operational benchmark",
   },
   {
-    val: "99.8%",
-    label: "PŘESNOST KÓT & NOREM",
-    labelEn: "COGNITIVE ACCURACY",
+    val: "Pilotní test",
+    label: "PŘESNOST VÝKRESŮ",
+    labelEn: "BLUEPRINT PRECISION",
     tag: "PRECISION",
-    desc: "Validace tolerancí dle ČSN EN ISO 2768-m. Nulová chybovost při automatickém generování kusovníků (BOM).",
-    descEn: "Validated against ISO 2768-m. Zero transcription errors when populating production BOMs.",
-    footnote: "ČSN EN ISO 2768-m standard",
-    footnoteEn: "ISO 2768-m & DIN 7168 standards",
+    desc: "Přesnost změříme na vašich výkresech v pilotu. Sporné kóty a přísné tolerance vždy kontroluje technolog.",
+    descEn: "Accuracy is measured directly on your blueprints during the pilot. Edge cases are always verified by your engineer.",
+    footnote: "Měřeno na reálných datech klienta",
+    footnoteEn: "Measured on client production files",
   },
   {
     val: "14 dní",
@@ -46,7 +46,7 @@ const METRICS: MetricItem[] = [
     desc: "Od zahájení k ostrému testu na vašich reálných datech a ERP. Žádné teoretické měsíční workshopy.",
     descEn: "From contract to live testing on your real ERP data. No abstract multi-month consulting workshops.",
     footnote: "Garantovaný termín nasazení",
-    footnoteEn: "Guaranteed SLA milestone",
+    footnoteEn: "Guaranteed milestone",
   },
   {
     val: "< 3 měs.",
@@ -151,9 +151,9 @@ export default function ImpactMetrics({ lang: propLang }: { lang?: Lang }) {
             color: "#a1a1aa",
           }}
         >
-          <span style={{ color: accent, fontWeight: 700 }}>2026 // AUDITED</span>
+          <span style={{ color: accent, fontWeight: 700 }}>2026 // PRODUCTION</span>
           <span>·</span>
-          <span>{isEn ? "SLA 99.98%" : "GARANCE 99.98%"}</span>
+          <span>{isEn ? "SLA REACTION < 4H" : "SLA REAKCE DO 4H"}</span>
         </div>
       </div>
 
