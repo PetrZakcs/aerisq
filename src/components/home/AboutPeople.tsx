@@ -58,8 +58,8 @@ export default function AboutPeople({ t }: { t: ReturnType<typeof getDictionary>
         </svg>
       ),
       tags: isEn
-        ? ["Real Operations Experience", "Quantifiable ROI Modeling", "Margin Optimization", "Business Before Code"]
-        : ["Zkušenosti z reálných provozů", "Kalkulace reálného ROI", "Ochrana firemních marží", "Byznys před technologií"],
+        ? ["Real Operations Experience", "Targeted Scoping & Root Cause", "Bottleneck Elimination", "Measurable ROI & Margin Gain"]
+        : ["Zkušenosti z reálných provozů", "Správné otázky místo dohadů", "Odhalení úzkých hrdel", "Měřitelná úspora nákladů"],
     },
   ];
 

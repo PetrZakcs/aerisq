@@ -187,10 +187,10 @@ const dict = {
     aboutAiRole: "SPATIAL INTELLIGENCE · SATELLITE & CADASTRE",
     aboutAiDesc:
       "We specialize in high-throughput spatial datasets, national land registries (CUZK), GIS polygons, zoning plans, and satellite imagery. We engineer sub-second spatial querying pipelines that turn millions of unstructured geographical and cadastral records into actionable commercial decisions.",
-    aboutSweTitle: "BUSINESS ACUMEN & QUANTIFIABLE ROI",
-    aboutSweRole: "BUSINESS DEVELOPMENT · REAL OPERATIONS & MARGINS",
+    aboutSweTitle: "BUSINESS ACUMEN & REAL-WORLD OPERATIONS",
+    aboutSweRole: "OPERATIONS & BUSINESS · MEASURABLE ROI",
     aboutSweDesc:
-      "We don't build technology for technology's sake. Thanks to our dedicated business developer and hands-on experience in real-world operations, we understand business workflows, gross margins, and cash flow. Every automation is engineered to deliver measurable ROI and resolve genuine operational bottlenecks before writing a single line of code.",
+      "We don't build useless tools or shelfware. Hands-on experience across commercial operations gives us the clarity to ask the right questions, uncovering what your team genuinely needs and where workflows break down. Every solution is engineered to eliminate a real bottleneck and deliver immediate, quantifiable time and cost savings.",
     aboutTrust1: "Academic AI Foundations (CTU & Charles Univ)",
     aboutTrust2: "Geospatial Analytics & Cadastre CUZK (CZU)",
     aboutTrust3: "Real Operations Experience & ROI Focus",
@@ -612,10 +612,10 @@ const dict = {
     aboutAiRole: "PROSTOROVÁ INTELIGENCE · SATELITY, ÚZEMNÍ PLÁNY & WFS",
     aboutAiDesc:
       "Dlouhodobě se specializujeme na prostorová a polygonální data, dálkový průzkum Země (DPZ), katastr nemovitostí (ČÚZK API, WFS, RÚIAN) a územní plány. Dokážeme propojit prostorové dotazy a cenové mapy s rozsáhlými podnikovými databázemi do bleskových analytických pipeline s odezvou v milisekundách.",
-    aboutSweTitle: "BYZNYSOVÉ MYŠLENÍ & EKONOMICKÁ NÁVRATNOST",
-    aboutSweRole: "BUSINESS DEVELOPMENT · REÁLNÉ PROVOZY & MARŽE",
+    aboutSweTitle: "BYZNYSOVÝ VHLED & PROVOZNÍ PRAXE",
+    aboutSweRole: "BYZNYS & PROVOZ FIRMY · REÁLNÁ NÁVRATNOST",
     aboutSweDesc:
-      "Nekódujeme samoúčelné technologické hračky. Díky našemu business developerovi a zkušenostem z reálných provozů chápeme fungování firem, marže i cash flow. Každou automatizaci navrhujeme tak, aby měla prokazatelnou návratnost a řešila skutečné úzké hrdlo vašeho podniku dřív, než napíšeme první řádek kódu.",
+      "Nevytváříme zbytečné nástroje ani software do šuplíku. Díky zkušenostem z reálných provozů víme, jak se správně ptát, abychom zjistili, co v praxi skutečně potřebujete a kde vás procesně tlačí bota. Každé řešení navrhujeme tak, aby odstranilo skutečné úzké hrdlo a přineslo okamžitou, měřitelnou úsporu času i nákladů.",
     aboutTrust1: "Akademické AI zázemí (ČVUT & MFF UK)",
     aboutTrust2: "Inženýrské kořeny v geodatech & ČÚZK (ČZU)",
     aboutTrust3: "Zkušenosti z reálných provozů & důraz na ROI",
