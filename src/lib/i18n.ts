@@ -176,13 +176,13 @@ const dict = {
     stackAiLabel: "AI, ORCHESTRATION & CODE INFRASTRUCTURE",
 
     aboutEyebrow: "ENGINEERING CREDENTIALS & TEAM",
-    aboutTitle: "Engineering roots in geospatial data and applied AI. No theoretical slide decks.",
+    aboutTitle: "Engineers from CTU & Charles University (MFF UK). Academic AI & Data Foundations.",
     aboutSub:
-      "We don't build superficial wrappers or brittle no-code templates. AerisQ builds on strong engineering roots (CZU, GIS, remote sensing, and the Czech Cadastre CUZK), paired with years of data processing and custom enterprise software delivery.",
+      "We don't build superficial wrappers or brittle no-code templates. Our development team brings academic foundations in machine learning and applied AI from CTU and Charles University (MFF UK), combined with founder expertise in geoinformatics (CZU), remote sensing, and national cadastral data (CUZK). The result is robust, deterministic code wired directly into your enterprise systems.",
     aboutBizTitle: "APPLIED MACHINE LEARNING & PRIVATE LLMs",
-    aboutBizRole: "CZU & APPLIED AI PIPELINES · PRIVATE MODELS",
+    aboutBizRole: "CTU & CHARLES UNIV (MFF UK) · APPLIED AI · PRIVATE MODELS",
     aboutBizDesc:
-      "We specialize in the practical deployment of open-weight models, vector embeddings, RAG architectures, and multimodal data extraction from technical files. We build architectures that are mathematically sound, deterministic, and verifiable.",
+      "We specialize in the practical deployment of open-weight models, vector embeddings, RAG architectures, and multimodal data extraction from technical blueprints and documents. We build architectures that are mathematically sound, deterministic, and verifiable.",
     aboutAiTitle: "GEOSPATIAL DATA, REMOTE SENSING & CUZK",
     aboutAiRole: "SPATIAL INTELLIGENCE · SATELLITE & CADASTRE",
     aboutAiDesc:
@@ -191,8 +191,8 @@ const dict = {
     aboutSweRole: "ZERO INTERMEDIARIES · HANDS-ON DEVELOPERS",
     aboutSweDesc:
       "From technical consultation to live deployment, you work directly with the engineers designing and coding your system. Zero account managers playing telephone. Every line of code is owned by an engineer accountable for operational reliability.",
-    aboutTrust1: "Engineering Roots (CZU, GIS, Remote Sensing)",
-    aboutTrust2: "Geospatial Analytics & Cadastre (CUZK)",
+    aboutTrust1: "Academic AI Foundations (CTU & Charles Univ)",
+    aboutTrust2: "Geospatial Analytics & Cadastre CUZK (CZU)",
     aboutTrust3: "Direct Access to System Engineers",
     aboutTrust4: "Private EU Cloud or On-Premise (GDPR)",
 
@@ -242,11 +242,11 @@ const dict = {
       {
         kicker: "LIVE IN PRODUCTION",
         tag: "MANUFACTURING & ENGINEERING",
-        title: "Historical ERP Job Quoting & Labor Standards in 20 Minutes",
-        subhead: "Live deployment for a precision metalworking company — quotation turn-around cut from 3 days to 20 minutes with human-in-the-loop sign-off.",
-        problem: "Estimators manually searched historical ERP orders to estimate machining hours and quote prices, taking an average of 3 days per request.",
-        solution: "AI model matches RFQ specifications against past jobs in ERP to propose accurate labor standards and machining times, reviewed by the engineer in 20 minutes.",
-        tagList: ["ERP Job History", "Labor Pre-calculation", "Human-in-the-Loop", "Quotes in 20 Min"],
+        title: "Engineering Drawing Extraction & ERP Job Quoting in 20 Minutes",
+        subhead: "Live deployment for a precision metalworking company — automated drawing extraction, quotation turn-around cut from 3 days to 20 minutes with human-in-the-loop sign-off.",
+        problem: "Estimators manually extracted dimensions and tolerances from drawings and searched historical ERP orders, taking an average of 3 days per quote.",
+        solution: "Multimodal Vision AI parses technical blueprints and matches past jobs in ERP to propose accurate labor standards and machining times, reviewed by the engineer in 20 minutes.",
+        tagList: ["Drawing Extraction (PDF/CAD)", "ERP Job History", "Human-in-the-Loop", "Quotes in 20 Min"],
         safeUrl: "/case-studies/strojirenstvi?lang=en",
         demoUrl: "/demo/strojirenstvi",
       },
@@ -396,7 +396,7 @@ const dict = {
       { q: "We've worked with an agency that disappeared after handing over the code. How is this different?", a: "That's why an SLA retainer is part of the offer. Once deployed, the system runs under our monitoring with a guaranteed incident response time — not just a GitHub repo and radio silence." },
       { q: "How does the initial feasibility audit work and is it really free?", a: "Yes, our initial 20-minute technical consultation and feasibility assessment are completely free of charge and non-binding. We honestly evaluate your current systems and tell you straightforwardly whether AI automation makes commercial sense. If we agree to proceed, we launch a 14-day production pilot with a fixed price and a 100% satisfaction guarantee based on written acceptance criteria." },
       { q: "How do you guarantee enterprise data privacy and ensure our proprietary data never trains public AI models?", a: "Contractually and architecturally across 3 layers: 1) Strict Zero Data Retention (ZDR) agreements — we use enterprise-tier infrastructure with binding DPA/GDPR terms that legally prohibit model training on customer payloads. 2) Network & storage isolation — end-to-end encryption (TLS 1.3, AES-256) with private vector stores and tenant isolation. 3) For strict confidentiality or high-security IP environments, we deploy open-weight foundation models (e.g. Llama) 100% on-premise on your bare-metal servers with zero external internet connectivity." },
-      { q: "Why choose a specialized AI engineering firm over a generalist consultancy or Big 4 agency?", a: "Traditional consulting firms sell lengthy theoretical slide decks drafted by junior analysts, outsourcing actual technical delivery. At AerisQ, you collaborate directly with founder Petr Žák (engineering background from CZU, spatial data analysis, remote sensing, and land cadastre) and hands-on developers. We engineer production code integrated directly into your ERP/CRM, backed by dedicated SLA support." },
+      { q: "Why choose a specialized AI engineering firm over a generalist consultancy or Big 4 agency?", a: "Traditional consulting firms sell lengthy theoretical slide decks drafted by junior analysts, outsourcing actual technical delivery. At AerisQ, you collaborate directly with founder Petr Žák (engineering background from CZU in geoinformatics and cadastral analytics) alongside developers and machine learning engineers with academic AI foundations from CTU and Charles University (MFF UK). We engineer production code integrated directly into your ERP/CRM, backed by dedicated SLA support." },
     ],
 
     sectorsHomeEyebrow: "SECTOR VERTICALS",
@@ -601,13 +601,13 @@ const dict = {
     stackAiLabel: "AI, AUTOMATIZACE & INŽENÝRSKÁ INFRASTRUKTURA",
 
     aboutEyebrow: "INŽENÝRSKÉ ZÁZEMÍ & VÝVOJOVÝ TÝM",
-    aboutTitle: "Inženýrské zázemí v geodatech a aplikované AI. Žádné teoretické studie.",
+    aboutTitle: "Inženýři z ČVUT a MFF UK za vývojem. Akademické zázemí v AI & datech.",
     aboutSub:
-      "Nestavíme povrchní no-code šablony ani křehké integrace. AerisQ staví na pevném inženýrském zázemí (ČZU, GIS, DPZ a katastr nemovitostí ČÚZK), praktických zkušenostech s vývojem rozsáhlých datových pipeline a nekompromisním zakázkovém softwarovém inženýrství.",
+      "Nestavíme povrchní no-code šablony ani křehké integrace. Náš vývojový tým tvoří inženýři a vývojáři s akademickým zázemím v aplikované AI a informatice z ČVUT a MFF UK, doplněný expertizou zakladatele v geoinformatice (ČZU), dálkovém průzkumu a datech katastru nemovitostí (ČÚZK). Výsledkem je deterministický, robustní kód napojený přímo do vašich podnikových systémů.",
     aboutBizTitle: "APLIKOVANÉ STROJOVÉ UČENÍ & LOKÁLNÍ MODELY",
-    aboutBizRole: "ČZU & APLIKOVANÉ AI PIPELINE · PRIVÁTNÍ MODELY",
+    aboutBizRole: "ČVUT & MFF UK · APLIKOVANÉ AI PIPELINE · PRIVÁTNÍ MODELY",
     aboutBizDesc:
-      "Rozumíme reálnému nasazení lokálních open-weight modelů, embeddingovým prostorům, RAG architekturám i multimodálnímu vytěžování dat z nestrukturovaných podkladů. Stavíme řešení, která jsou algoritmicky robustní, verifikovatelná a bezpečně oddělená od veřejných cloudů.",
+      "Rozumíme reálnému nasazení lokálních open-weight modelů, embeddingovým prostorům, RAG architekturám i multimodálnímu vytěžování dat z technické a výkresové dokumentace. Stavíme řešení, která jsou algoritmicky robustní, verifikovatelná a bezpečně oddělená od veřejných cloudů.",
     aboutAiTitle: "GEOPROSTOROVÁ DATA, DPZ & KATASTR ČÚZK",
     aboutAiRole: "PROSTOROVÁ INTELIGENCE · SATELITY, ÚZEMNÍ PLÁNY & WFS",
     aboutAiDesc:
@@ -616,8 +616,8 @@ const dict = {
     aboutSweRole: "BEZ PROSTŘEDNÍKŮ · PŘÍMÝ AUTOR KÓDU",
     aboutSweDesc:
       "Od úvodního technického auditu po nasazení do produkce jednáte přímo s lidmi z vývoje, kteří váš systém navrhují a sami kódují. Žádní obchodníci přeposílající e-maily ani přeprodej cizích řešení. Každý náš řádek kódu má konkrétního autora, který ručí za stabilitu systému.",
-    aboutTrust1: "Inženýrské zázemí (ČZU, GIS, DPZ)",
-    aboutTrust2: "Geoprostorová analýza & katastr ČÚZK",
+    aboutTrust1: "Akademické AI zázemí (ČVUT & MFF UK)",
+    aboutTrust2: "Inženýrské kořeny v geodatech & ČÚZK (ČZU)",
     aboutTrust3: "Přímý kontakt s vývojáři bez obchodníků",
     aboutTrust4: "On-Premise nebo privátní EU Cloud (GDPR)",
 
@@ -667,11 +667,11 @@ const dict = {
       {
         kicker: "V PROVOZU",
         tag: "STROJÍRENSTVÍ & ZAKÁZKOVÁ VÝROBA",
-        title: "Předkalkulace zakázek z historie v ERP: AI návrh norem a nabídky do 20 minut",
-        subhead: "Reálný projekt pro strojírenskou firmu — odhad cen a pracnosti z minulých zakázek se schválením technologem (zkrácení ze 3 dnů na 20 minut).",
-        problem: "Technologové ručně přepisovali kótování a materiály do tabulek a dohledávali historii podobných zakázek v ERP, což zdržovalo odeslání nabídek o několik dní.",
-        solution: "AI model vyhledá v historii ERP zakázek podobné díly a navrhne technologické časy i ceny. Technolog návrh zkontroluje (Human-in-the-Loop) a nabídka odchází do 20 minut.",
-        tagList: ["Historie zakázek v ERP", "Předkalkulace norem", "Human-in-the-Loop", "Nabídky do 20 min"],
+        title: "Vytěžování výkresů a předkalkulace zakázek v ERP: AI návrh norem a nabídky do 20 minut",
+        subhead: "Reálné nasazení pro strojírenskou firmu — automatické vytěžování výkresů v PDF/CAD, odhad cen a pracnosti z minulých zakázek se schválením technologem (zkrácení ze 3 dnů na 20 minut).",
+        problem: "Technologové ručně přepisovali kótování a materiály z výkresů do tabulek a dohledávali historii podobných zakázek v ERP, což zdržovalo odeslání nabídek o několik dní.",
+        solution: "Multimodální Vision AI vytěží technický výkres, vyhledá v historii ERP zakázek podobné díly a navrhne technologické časy i ceny. Technolog návrh zkontroluje (Human-in-the-Loop) a nabídka odchází do 20 minut.",
+        tagList: ["Vytěžování výkresů (PDF/CAD)", "Historie zakázek v ERP", "Human-in-the-Loop", "Nabídky do 20 min"],
         safeUrl: "/case-studies/strojirenstvi",
         demoUrl: "/demo/strojirenstvi?lang=en",
       },
@@ -821,7 +821,7 @@ const dict = {
       { q: "Měli jsme agenturu, co po odevzdání kódu zmizela. Jak to řešíte vy?", a: "Proto je součástí nabídky i SLA retainer. Po nasazení systém běží pod naším dohledem s garantovanou reakční dobou na incidenty — ne jen předaný repozitář na GitHubu a konec komunikace." },
       { q: "Jak probíhá úvodní audit a je skutečně nezávazný?", a: "Ano, úvodní 20minutová technická konzultace a základní posouzení proveditelnosti jsou zcela bezplatné a nezávazné. Otevřeně zhodnotíme vaše systémy a řekneme na rovinu, zda pro vás má AI smysl. Pokud se dohodneme na realizaci, následuje 14denní pilot za fixní cenu s garancí splnění dohodnutých akceptačních kritérií." },
       { q: "Jak garantujete bezpečnost dat a vyloučení trénování veřejných AI modelů na našem know-how?", a: "Smluvně i technicky na 3 úrovních: 1) Smluvní garance Zero Data Retention (ZDR) — využíváme výhradně zabezpečená enterprise API s právně závazným zákazem ukládání a trénování na datech klienta (plná GDPR compliance). 2) Architektonická izolace — datové toky jsou šifrovány (AES-256 / TLS 1.3) a vektorové databáze běží v privátní podsíti. 3) Pro provozy s přísným bezpečnostním režimem a ochranou know-how nasazujeme open-weight modely (např. Llama) 100% On-Premise na vašem vlastním hardware za firewallem bez jakéhokoliv připojení do veřejného internetu." },
-      { q: "Proč zvolit specializovanou inženýrskou firmu místo generické velké poradenské agentury (Big 4)?", a: "Velké poradenské domy prodávají stostránkové PowerPoint studie zpracované juniorními analytiky, ale reálný vývoj a integraci outsourcují. V AerisQ jednáte od prvního dne přímo se zakladatelem Petrem Žákem (inženýrské zázemí ČZU v analýze geodat, DPZ a katastru nemovitostí) a našimi vývojáři. Nenavrhujeme teoretické roadmapy — stavíme přesný produkční kód přímo do vašeho ERP/CRM a ručíme za stabilitu systému se smluvním SLA." },
+      { q: "Proč zvolit specializovanou inženýrskou firmu místo generické velké poradenské agentury (Big 4)?", a: "Velké poradenské domy prodávají stostránkové PowerPoint studie zpracované juniorními analytiky, ale reálný vývoj a integraci outsourcují. V AerisQ jednáte od prvního dne přímo se zakladatelem Petrem Žákem (inženýrské zázemí ČZU v analýze geodat a katastru nemovitostí) a vývojáři s akademickým AI zázemím z ČVUT a MFF UK. Nenavrhujeme teoretické roadmapy — stavíme přesný produkční kód přímo do vašeho ERP/CRM a ručíme za stabilitu systému se smluvním SLA." },
     ],
 
     sectorsHomeEyebrow: "SPECIALIZOVANÁ ODVĚTVÍ",

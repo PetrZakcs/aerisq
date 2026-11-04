@@ -37,7 +37,7 @@ export default async function Home({
       {/* 03 // 4 specializované obory & měřitelný přínos s proklikem do ukázek */}
       <SectorsPreview t={t} />
       <SectionDivider />
-      {/* Inženýrský tým a zakladatel (zázemí ČZU, GIS, DPZ a katastr nemovitostí) */}
+      {/* Inženýrský tým s akademickým AI backgroundem (ČVUT / MFF UK) a inženýrským zázemím ČZU */}
       <AboutPeople t={t} />
       <SectionDivider />
       {/* 05 // Pozice vůči trhu & Kdy pro vás nejsme vhodný partner */}

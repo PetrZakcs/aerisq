@@ -389,9 +389,9 @@ export const manufacturingContent: ByLang<PgDetailContent> = {
     heroSub:
       "Zmapujeme, jak dnes technologové zpracovávají poptávky, výkresy a kusovníky (BOM), a nasadíme AI přímo do toho provozu s napojením na váš stávající ERP software. Podporu neukončujeme dřív, než nový způsob práce nahradí ruční přepisování a chyby v objednávkách materiálu.",
     caseStudy: {
-      kicker: "UKÁZKOVÉ ŘEŠENÍ · STROJÍRENSTVÍ & VÝROBA",
+      kicker: "V OSTRÉM PROVOZU · STROJÍRENSTVÍ & VÝROBA",
       title: "Akviziční poptávkový kanál: Vytěžování výkresů, AI předkalkulace a nabídky do 20 minut",
-      desc: "Ukázkové řešení pro zakázkovou strojírenskou výrobu: automatické čtení výkresů, návrh normohodin na soustruhu a CNC frézce, schvalovací panel pro technologa a odeslání nabídky zákazníkovi bez prostojů. Navazující krok: kapacitní plánování CNC strojů.",
+      desc: "Nasazené řešení pro zakázkovou strojírenskou výrobu: automatické čtení a vytěžování výkresů, návrh normohodin na soustruhu a CNC frézce, schvalovací panel pro technologa a odeslání nabídky zákazníkovi bez prostojů. Navazující krok: kapacitní plánování CNC strojů.",
       kpi: "3 DNY → 20 MIN",
       kpiLabel: "Kalkulace výkresu do závazné nabídky",
       problem: "Technologové ručně přepisovali kótování a materiály z PDF výkresů do kalkulací a plánovači ručně skládali pořadí zakázek na CNC strojích a směny lidí podle aktuální docházky a zakázek.",
@@ -438,9 +438,9 @@ export const manufacturingContent: ByLang<PgDetailContent> = {
     heroSub:
       "We map how your engineers actually process RFQs, drawings, and BOMs today, then deploy AI directly into that workflow, wired into your enterprise ERP. Our support doesn't end until the new way of working replaces manual data entry and ordering errors for good.",
     caseStudy: {
-      kicker: "SOLUTION BLUEPRINT · MANUFACTURING & MACHINING",
+      kicker: "LIVE PRODUCTION · MANUFACTURING & MACHINING",
       title: "Automated RFQ Intake: Engineering Drawing Extraction, AI Estimation & Quotes in 20 Minutes",
-      desc: "A solution blueprint for custom CNC machining: automated technical drawing parsing, machine cycle time estimation, technologist approval dashboard, and instant PDF quote dispatch. Next step: capacity planning.",
+      desc: "Production solution for custom CNC machining: automated technical drawing parsing, machine cycle time estimation, technologist approval dashboard, and instant PDF quote dispatch. Next step: capacity planning.",
       kpi: "3 DAYS → 20 MIN",
       kpiLabel: "Drawing costed into an executive quote",
       problem: "Engineers manually extracted dimensions and tolerances from unstructured PDF blueprints into ERP spreadsheets, while planners hand-scheduled constrained CNC machinery and staffing rosters.",

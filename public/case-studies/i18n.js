@@ -573,10 +573,10 @@
 
     strojirenstvi: {
       cs: {
-        metaTitle: 'Ukázkové řešení: systém pro strojírenství & zakázkovou výrobu — AerisQ',
-        metaDesc: 'Ukázkové řešení akvizičního poptávkového kanálu pro zakázkovou strojírenskou výrobu: automatické vytěžování PDF výkresů, AI předkalkulace z historie zakázek a schvalovací panel pro technologa.',
+        metaTitle: 'V provozu: systém pro strojírenství & zakázkovou výrobu — AerisQ',
+        metaDesc: 'Nasazený systém akvizičního poptávkového kanálu pro zakázkovou strojírenskou výrobu: automatické vytěžování PDF/CAD výkresů, AI předkalkulace z historie zakázek a schvalovací panel pro technologa.',
         crumbCurrent: 'Systém pro strojírenství & výrobu',
-        heroBadge: 'UKÁZKOVÉ ŘEŠENÍ · STROJÍRENSTVÍ & VÝROBA',
+        heroBadge: 'V OSTRÉM PROVOZU · STROJÍRENSTVÍ & VÝROBA',
         heroTitle: 'Akviziční poptávkový kanál: Nabídky do 20 minut.',
         heroLead: 'Zákazník nahraje technický výkres v PDF nebo CAD. AI z něj vytěží rozměry, materiál i tolerance, najde podobné realizované zakázky v ERP a navrhne předkalkulaci normohodin. Technolog zkontroluje návrh v 1-klik panelu a expeduje nabídku dřív než konkurence otevře e-mail.',
         heroCtaCall: 'Domluvit procesní audit',
@@ -643,10 +643,10 @@
         formSizes: ['Do 20', '20–60', 'Víc než 60']
       },
       en: {
-        metaTitle: 'Solution Blueprint: Quoting & RFQ Intake for Machining & Manufacturing — AerisQ',
+        metaTitle: 'Live Production: Quoting & RFQ Intake for Machining & Manufacturing — AerisQ',
         metaDesc: 'Automated engineering drawing extraction, machine hour estimation from historical orders, and human-in-the-loop technologist oversight. Target: quotes in 20 minutes.',
         crumbCurrent: 'Machining & Manufacturing System',
-        heroBadge: 'MACHINING & MANUFACTURING · SOLUTION BLUEPRINT',
+        heroBadge: 'MACHINING & MANUFACTURING · LIVE PRODUCTION',
         heroTitle: 'Automated RFQ Intake: Engineering quotes dispatched in 20 minutes.',
         heroLead: 'Clients upload technical drawings in PDF or CAD. AI parses material grades, dimensions, and tolerances, benchmarks against historical job orders in your ERP, and drafts a norm-hour cost estimate. Technologists review in a 1-click dashboard and dispatch quotes before competitors even open the email.',
         heroCtaCall: 'Book Strategy Call →',

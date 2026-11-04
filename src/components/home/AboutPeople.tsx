@@ -28,8 +28,8 @@ export default function AboutPeople({ t }: { t: ReturnType<typeof getDictionary>
         </svg>
       ),
       tags: isEn
-        ? ["Engineering Roots (CZU)", "Local Models & Private RAG", "Multimodal Vision OCR", "Deterministic Pipelines"]
-        : ["Inženýrské zázemí ČZU", "Lokální modely & privátní RAG", "Multimodální Vision OCR", "Deterministické pipeline"],
+        ? ["CTU & Charles Univ (MFF UK)", "Applied Machine Learning", "Multimodal Vision RAG", "Local LLMs (Llama / DeepSeek)"]
+        : ["Zázemí ČVUT & MFF UK", "Aplikované strojové učení", "Multimodální Vision RAG", "Lokální LLM modely"],
     },
     {
       title: t.aboutAiTitle,
@@ -43,8 +43,8 @@ export default function AboutPeople({ t }: { t: ReturnType<typeof getDictionary>
         </svg>
       ),
       tags: isEn
-        ? ["Land Registry (CUZK)", "GIS Polygon Operations", "Zoning & Satellite Maps", "Spatial Indexing"]
-        : ["Katastr nemovitostí (ČÚZK)", "GIS polygonální vrstvy", "Územní plány & satelity", "Prostorové indexování"],
+        ? ["Engineering Roots (CZU)", "Land Registry (CUZK)", "GIS Polygon Operations", "Spatial Indexing"]
+        : ["Inženýrské zázemí ČZU", "Katastr nemovitostí (ČÚZK)", "GIS polygonální vrstvy", "Prostorové indexování"],
     },
     {
       title: t.aboutSweTitle,
