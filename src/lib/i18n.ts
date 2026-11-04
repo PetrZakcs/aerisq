@@ -173,10 +173,10 @@ const dict = {
     stackErpLabel: "SUPPORTED ERP & ENTERPRISE SYSTEMS",
     stackAiLabel: "AI, ORCHESTRATION & CODE INFRASTRUCTURE",
 
-    aboutEyebrow: "05 · FOUNDER & CORE SPECIALIZATION",
+    aboutEyebrow: "05 · ENGINEERING EXPERTISE & DOMAIN FOCUS",
     aboutTitle: "Geospatial Engineering, Cadastral Intelligence (CUZK) & Direct ERP Integration.",
     aboutSub:
-      "We don't build superficial wrappers or pitch unrealistic promises. We combine proven engineering expertise in GIS, remote sensing (satellite imagery), land registry automation, and reliable enterprise ERP integrations. Built and maintained with direct personal accountability.",
+      "We don't build superficial wrappers or pitch unrealistic promises. We combine proven engineering expertise in GIS, remote sensing (satellite imagery), land registry automation, and reliable enterprise ERP integrations. Built and maintained with direct accountability.",
     aboutBizTitle: "ASSISTIVE AI & DOCUMENT WORKFLOWS",
     aboutBizRole: "PRIVATE RAG PIPELINES & VISION OCR",
     aboutBizDesc:
@@ -185,13 +185,13 @@ const dict = {
     aboutAiRole: "SPATIAL INTELLIGENCE · SATELLITE & CADASTRE",
     aboutAiDesc:
       "We specialize in high-throughput spatial datasets, national land registries (CUZK), GIS polygons, zoning plans, and satellite imagery. We engineer sub-second spatial querying pipelines that turn millions of unstructured geographical and cadastral records into actionable commercial decisions.",
-    aboutSweTitle: "DIRECT FOUNDER ACCESS WITHOUT MIDDLEMEN",
-    aboutSweRole: "ZERO INTERMEDIARIES · PETR ŽÁK (ID: 24016926)",
+    aboutSweTitle: "DIRECT ENGINEERING ACCESS WITHOUT MIDDLEMEN",
+    aboutSweRole: "ZERO INTERMEDIARIES · HANDS-ON DEVELOPERS",
     aboutSweDesc:
-      "From technical consultation to live deployment, you work directly with the founder and lead engineer designing and coding your system. Zero junior handoffs, zero account managers playing telephone. Every line of code is owned by an engineer accountable for operational reliability.",
+      "From technical consultation to live deployment, you work directly with the engineers designing and coding your system. Zero account managers playing telephone. Every line of code is owned by an engineer accountable for operational reliability.",
     aboutTrust1: "GIS, Remote Sensing & Cadastre (CUZK)",
     aboutTrust2: "Direct ERP Connectors (Helios, Abra, Pohoda, Mews)",
-    aboutTrust3: "Direct Founder Accountability (ID: 24016926)",
+    aboutTrust3: "Direct Access to System Engineers",
     aboutTrust4: "Private EU Cloud or On-Premise (GDPR)",
 
     thinkEyebrow: "06 · PRODUCTION DEPLOYMENTS & RETURNS",
@@ -586,10 +586,10 @@ const dict = {
     stackErpLabel: "PODPOROVANÁ ERP & PODNIKOVÉ SYSTÉMY",
     stackAiLabel: "AI, AUTOMATIZACE & INŽENÝRSKÁ INFRASTRUKTURA",
 
-    aboutEyebrow: "05 · KDO ZA TÍM STOJÍ & SPECIALIZACE",
+    aboutEyebrow: "05 · INŽENÝRSKÉ ZÁZEMÍ & SPECIALIZACE",
     aboutTitle: "Ověřená specializace na geodata, katastr (ČÚZK) a zakázkovou integraci do ERP.",
     aboutSub:
-      "Nestavíme povrchní no-code šablony v Make ani nerealistické sliby. Propojujeme reálnou inženýrskou praxi v GIS, dálkovém průzkumu Země (DPZ), katastru nemovitostí a integraci podnikových systémů. Za každý řádek kódu a bezpečnost dat ručíme osobně.",
+      "Nestavíme povrchní no-code šablony v Make ani nerealistické sliby. Propojujeme reálnou inženýrskou praxi v GIS, dálkovém průzkumu Země (DPZ), katastru nemovitostí a integraci podnikových systémů. Za každý řádek kódu a bezpečnost dat ručíme smluvně.",
     aboutBizTitle: "ASISTIVNÍ AI & AUTOMATIZACE PROCESŮ",
     aboutBizRole: "LOKÁLNÍ MODELY & DOKUMENTOVÉ RAG PIPELINE",
     aboutBizDesc:
@@ -598,13 +598,13 @@ const dict = {
     aboutAiRole: "GIS INŽENÝRSTVÍ · SATELITY, ÚZEMNÍ PLÁNY & WFS",
     aboutAiDesc:
       "Dlouhodobě se specializujeme na prostorová a polygonální data, dálkový průzkum Země (DPZ), katastr nemovitostí (ČÚZK API, WFS, RÚIAN) a územní plány. Dokážeme propojit prostorové dotazy a cenové mapy s rozsáhlými podnikovými databázemi do bleskových analytických pipeline s odezvou v milisekundách.",
-    aboutSweTitle: "PŘÍMÝ KONTAKT SE ZAKLADATELEM & VÝVOJÁŘEM",
-    aboutSweRole: "BEZ PROSTŘEDNÍKŮ · PETR ŽÁK (IČO: 24016926)",
+    aboutSweTitle: "PŘÍMÝ KONTAKT S VÝVOJÁŘI BEZ ZPROSTŘEDKOVATELŮ",
+    aboutSweRole: "BEZ PROSTŘEDNÍKŮ · PŘÍMÝ AUTOR KÓDU",
     aboutSweDesc:
-      "Od úvodní konzultace po nasazení jednáte přímo se zakladatelem a autorem systémové architektury. Žádní obchodníci ani přehazování na juniorní kodéry. Každé řešení má jasnou osobní garanci a transparentní smluvní podmínky.",
+      "Od úvodního technického auditu po nasazení do produkce jednáte přímo s lidmi, kteří váš systém navrhují a sami kódují. Žádní obchodníci přeposílající e-maily ani přeprodej cizích řešení. Každé řešení má transparentní smluvní podmínky a SLA.",
     aboutTrust1: "Specializace na GIS, DPZ a katastr ČÚZK",
     aboutTrust2: "Integrace do ERP (Helios, Abra, Pohoda, Mews)",
-    aboutTrust3: "Přímý kontakt se zakladatelem (IČO: 24016926)",
+    aboutTrust3: "Přímý kontakt s vývojáři bez obchodníků",
     aboutTrust4: "On-Premise nebo privátní EU Cloud (GDPR)",
 
     thinkEyebrow: "06 · PRODUKČNÍ PROJEKTY & VÝSLEDKY",

@@ -37,7 +37,7 @@ export default async function Home({
       {/* 03 // 4 specializované obory & měřitelný přínos s proklikem do ukázek */}
       <SectorsPreview t={t} />
       <SectionDivider />
-      {/* 04 // Zakladatel, inženýrská specializace (GIS, DPZ, ČÚZK, ERP) & osobní garance */}
+      {/* 04 // Inženýrské zázemí & doménová specializace (GIS, DPZ, ČÚZK, ERP) */}
       <AboutPeople t={t} />
       <SectionDivider />
       {/* 05 // Pozice vůči trhu & Kdy pro vás nejsme vhodný partner */}
