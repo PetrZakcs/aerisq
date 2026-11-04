@@ -84,7 +84,7 @@ const SECTOR_CONFIGS: Record<Lang, Record<SectorKey, SectorConfig>> = {
     },
     general: {
       key: "general",
-      label: "Back-office & Finance",
+      label: "Jiné odvětví / Firemní procesy",
       badge: "ENTERPRISE AUTOMATION · DIGITÁLNÍ ARCHITEKTURA",
       dbSector: "enterprise_audit",
       needQuestion: "Co chcete vyřešit jako první?",
@@ -161,7 +161,7 @@ const SECTOR_CONFIGS: Record<Lang, Record<SectorKey, SectorConfig>> = {
     },
     general: {
       key: "general",
-      label: "Back-office & Finance",
+      label: "Other Sector / Internal Operations",
       badge: "ENTERPRISE AUTOMATION · SYSTEM ARCHITECTURE",
       dbSector: "enterprise_audit",
       needQuestion: "What is your primary bottleneck?",
@@ -695,7 +695,7 @@ export default function AuditCta({ t, lang }: { t: ReturnType<typeof getDictiona
           }}
         >
           <span style={{ width: 6, height: 6, borderRadius: "50%", background: accent }} />
-          {isCs ? "11 · ONLINE AUDIT · 20 MINUT" : "11 · 20-MINUTE TECHNICAL AUDIT"}
+          {isCs ? "ONLINE AUDIT · 20 MINUT" : "20-MINUTE TECHNICAL AUDIT"}
         </div>
         <h2
           style={{

@@ -95,8 +95,7 @@ export default async function PrivacyPage({
             {isEn ? (
               <>
                 The controller of personal data on the aerisq.cz website is <strong>Petr Žák</strong>, ID (IČO): 24016926,
-                registered sole proprietor under the Czech Trade Licensing Act, operating in the Czech Republic and the European Union
-                (&quot;Controller&quot; or &quot;AerisQ&quot;).
+                operating under the Czech Trade Licensing Act (&quot;Controller&quot; or &quot;AerisQ&quot;).
                 <br />
                 Direct contact for privacy inquiries:{" "}
                 <a href="mailto:petr@aerisq.cz" style={{ color: "#34d399", textDecoration: "none" }}>
@@ -106,7 +105,7 @@ export default async function PrivacyPage({
             ) : (
               <>
                 Správcem osobních údajů prostřednictvím webového portálu aerisq.cz je <strong>Petr Žák</strong>,
-                IČO: 24016926, fyzická osoba podnikající dle živnostenského zákona se sídlem v České republice
+                IČO: 24016926, fyzická osoba podnikající dle živnostenského zákona
                 (dále jen „správce“ nebo „AerisQ“).
                 <br />
                 Přímý kontakt pro záležitosti ochrany osobních údajů:{" "}
@@ -138,6 +137,10 @@ export default async function PrivacyPage({
               {isEn ? "Company website, description of operational bottlenecks, software stack, and project requirements." : "Webová stránka, popis procesů k automatizaci, používané systémy a rozpočtový rámec."}
             </li>
             <li>
+              <strong>{isEn ? "Job applicant data (Careers):" : "Údaje uchazečů o spolupráci (Kariéra):"}</strong>{" "}
+              {isEn ? "Curriculum Vitae (CV), portfolio/code links (LinkedIn, GitHub), compensation expectations, and professional background submitted via the career form." : "Životopis (CV), profesní odkazy (LinkedIn, GitHub), platová očekávání a zpráva uchazeče odeslané prostřednictvím formuláře kariéry."}
+            </li>
+            <li>
               <strong>{isEn ? "Technical log data:" : "Technické provozní údaje:"}</strong>{" "}
               {isEn ? "IP address, browser type, and request timestamps strictly for server security and rate-limiting." : "IP adresa, typ prohlížeče a časové razítko požadavku výhradně pro zajištění síťové bezpečnosti a ochranu před zneužitím."}
             </li>
@@ -155,6 +158,10 @@ export default async function PrivacyPage({
               {isEn ? "Handling your inquiry, preparing feasibility analyses, and delivering agreed engineering services." : "Zpracování poptávky, příprava technického posouzení proveditelnosti a realizace pilotních projektů."}
             </li>
             <li>
+              <strong>{isEn ? "Recruitment & hiring (Art. 6(1)(b) & (a) GDPR):" : "Výběrová řízení a nábor (čl. 6 odst. 1 písm. b) a a) GDPR):"}</strong>{" "}
+              {isEn ? "Evaluating applications, reviewing portfolios, and conducting interview communication. Extended retention in talent database is based solely on voluntary consent." : "Posouzení vhodnosti uchazeče o otevřené pozice, vedení výběrového řízení a komunikace. Delší uchování v databázi talentů pro budoucí příležitosti probíhá výhradně se souhlasem uchazeče."}
+            </li>
+            <li>
               <strong>{isEn ? "Legitimate interest (Art. 6(1)(f) GDPR):" : "Oprávněný zájem správce (čl. 6 odst. 1 písm. f) GDPR):"}</strong>{" "}
               {isEn ? "Protecting web infrastructure against abuse, managing B2B communications, and basic service telemetry." : "Zajištění stability a bezpečnosti webových serverů, ochrana před zneužitím a běžná B2B komunikace."}
             </li>
@@ -165,10 +172,45 @@ export default async function PrivacyPage({
           </ul>
         </section>
 
-        {/* Section 4: Zero Retention */}
+        {/* Section 4: Data Recipients & Transfers */}
+        <section>
+          <h2 style={{ color: "#fafafa", fontSize: 19, fontWeight: 700, margin: "0 0 12px", letterSpacing: "-.01em" }}>
+            {isEn ? "4. Data Recipients & International Transfers (Art. 13 GDPR)" : "4. Příjemci osobních údajů a předávání do třetích zemí"}
+          </h2>
+          <p>
+            {isEn
+              ? "To ensure technical infrastructure, security, and communication, the Controller engages certified sub-processors:"
+              : "Správce pro zajištění běhu webu, bezpečnosti a komunikace využívá prověřené zpracovatele:"}
+          </p>
+          <ul style={{ paddingLeft: 20, margin: "10px 0" }}>
+            <li>
+              <strong>Vercel Inc.</strong> (USA / EU) — {isEn ? "Hosting platform, Edge computing, and web delivery." : "Platforma pro hosting webové aplikace, Edge compute a doručování obsahu."}
+            </li>
+            <li>
+              <strong>Supabase Inc.</strong> (AWS Frankfurt, EU) — {isEn ? "Relational database, secure authentication, and storage (EU Frankfurt region)." : "Databázové úložiště, správa autentizace a zabezpečené úložiště dat v regionu Frankfurt (Německo)."}
+            </li>
+            <li>
+              <strong>Google Ireland Ltd. / Google LLC</strong> (EU / USA) — {isEn ? "Google Analytics 4 for aggregated, pseudonymous usage measurement." : "Měření návštěvnosti a agregované telemetrie (Google Analytics 4)."}
+            </li>
+            <li>
+              <strong>Calendly LLC</strong> (USA) — {isEn ? "Interactive technical audit and consultation scheduling." : "Nástroj pro online rezervaci termínů technických konzultací a auditů."}
+            </li>
+            <li>
+              <strong>{isEn ? "Enterprise AI Providers (upon client agreement):" : "Poskytovatelé cloudových AI modelů (dle volby klienta):"}</strong>{" "}
+              {isEn ? "OpenAI LLC, Anthropic PBC, or Microsoft Azure EU (strictly dedicated zero-retention enterprise endpoints with no data training)." : "OpenAI LLC, Anthropic PBC nebo Microsoft Azure EU (výhradně dedikované firemní API endpointy bez ukládání dat a bez trénování modelů)."}
+            </li>
+          </ul>
+          <p style={{ fontSize: 13.5, color: "#a1a1aa", marginTop: 8 }}>
+            {isEn
+              ? "For data transfers to sub-processors based in the United States, compliance is ensured pursuant to the EU-U.S. Data Privacy Framework (DPF) adequacy decision and European Commission Standard Contractual Clauses (SCCs)."
+              : "Předávání osobních údajů zpracovatelům v USA je právně podloženo certifikací v rámci EU-U.S. Data Privacy Framework (DPF) nebo Standardními smluvními doložkami Evropské komise (SCC), které zaručují odpovídající úroveň ochrany."}
+          </p>
+        </section>
+
+        {/* Section 5: Zero Retention */}
         <section style={{ background: "rgba(52, 211, 153, 0.04)", border: "1px solid rgba(52, 211, 153, 0.2)", borderRadius: 8, padding: 20 }}>
           <h2 style={{ color: "#34d399", fontSize: 18, fontWeight: 700, margin: "0 0 10px" }}>
-            {isEn ? "4. Zero Data Retention & AI Inference Security" : "4. Zásada Zero Data Retention a bezpečnost AI"}
+            {isEn ? "5. Zero Data Retention & AI Inference Security" : "5. Zásada Zero Data Retention a ochrana firemních dat"}
           </h2>
           <p style={{ margin: 0 }}>
             {isEn ? (
@@ -183,22 +225,22 @@ export default async function PrivacyPage({
           </p>
         </section>
 
-        {/* Section 5 */}
-        <section>
-          <h2 style={{ color: "#fafafa", fontSize: 19, fontWeight: 700, margin: "0 0 12px", letterSpacing: "-.01em" }}>
-            {isEn ? "5. Data Retention Period" : "5. Doba uchovávání údajů"}
-          </h2>
-          <p>
-            {isEn
-              ? "Personal data from inquiries is retained for the duration of negotiations or for a maximum of 12 months if no engagement is initiated. In the event of contract execution, billing and project records are retained for the statutory period required by accounting and tax laws (typically 10 years). Technical access logs are purged within 30 days."
-              : "Osobní údaje z poptávkových formulářů uchováváme po dobu jednání o zakázce, nejdéle však 12 měsíců, nedojde-li k uzavření smlouvy. V případě realizace zakázky jsou smluvní a daňové doklady uchovávány po dobu stanovenou právními předpisy (zpravidla 10 let). Technické provozní logy jsou automaticky mazány do 30 dnů."}
-          </p>
-        </section>
-
         {/* Section 6 */}
         <section>
           <h2 style={{ color: "#fafafa", fontSize: 19, fontWeight: 700, margin: "0 0 12px", letterSpacing: "-.01em" }}>
-            {isEn ? "6. Your Rights Under GDPR" : "6. Vaše práva podle GDPR"}
+            {isEn ? "6. Data Retention Period" : "6. Doba uchovávání údajů"}
+          </h2>
+          <p>
+            {isEn
+              ? "Personal data from inquiries is retained for the duration of negotiations or for a maximum of 12 months if no engagement is initiated. Job applicant CVs are stored for the duration of the hiring process (up to 6 months after conclusion), unless explicit consent for extended retention is given. In the event of contract execution, billing and project records are retained for the statutory period required by accounting and tax laws (typically 10 years). Technical access logs are purged within 30 days."
+              : "Osobní údaje z poptávkových formulářů uchováváme po dobu jednání o zakázce, nejdéle však 12 měsíců, nedojde-li k uzavření smlouvy. Životopisy uchazečů o zaměstnání uchováváme po dobu výběrového řízení (nejdéle 6 měsíců od jeho skončení), pokud uchazeč neudělil souhlas s delším zařazením do databáze. V případě realizace zakázky jsou smluvní a daňové doklady uchovávány po dobu stanovenou právními předpisy (zpravidla 10 let). Technické provozní logy jsou automaticky mazány do 30 dnů."}
+          </p>
+        </section>
+
+        {/* Section 7 */}
+        <section>
+          <h2 style={{ color: "#fafafa", fontSize: 19, fontWeight: 700, margin: "0 0 12px", letterSpacing: "-.01em" }}>
+            {isEn ? "7. Your Rights Under GDPR" : "7. Vaše práva podle GDPR"}
           </h2>
           <p>
             {isEn
@@ -262,15 +304,15 @@ export default async function PrivacyPage({
           </p>
         </section>
 
-        {/* Section 7: Cookies */}
+        {/* Section 8: Cookies */}
         <section>
           <h2 style={{ color: "#fafafa", fontSize: 19, fontWeight: 700, margin: "0 0 12px", letterSpacing: "-.01em" }}>
-            {isEn ? "7. Cookies & Web Telemetry" : "7. Soubory cookies a telemetrie"}
+            {isEn ? "8. Cookies & Web Telemetry" : "8. Soubory cookies a telemetrie"}
           </h2>
           <p>
             {isEn ? (
               <>
-                Our website uses essential technical cookies for reliable operation and optional analytics cookies to measure visits anonymously.
+                Our website uses essential technical cookies for reliable operation and optional analytics cookies to measure visits in an aggregated and pseudonymous manner (Google Analytics 4).
                 You can review, modify, or revoke your consent at any time via{" "}
                 <CookieSettingsTrigger style={{ color: "#34d399", textDecoration: "underline", textUnderlineOffset: 3 }}>
                   Cookie Settings
@@ -282,7 +324,7 @@ export default async function PrivacyPage({
               </>
             ) : (
               <>
-                Web aerisq.cz využívá nezbytné technické cookies pro spolehlivé fungování rozhraní a volitelné analytické cookies pro anonymní měření návštěvnosti.
+                Web aerisq.cz využívá nezbytné technické cookies pro spolehlivé fungování rozhraní a volitelné analytické cookies pro agregované a pseudonymizované měření návštěvnosti (Google Analytics 4).
                 Svůj souhlas můžete kdykoliv změnit či odvolat v{" "}
                 <CookieSettingsTrigger style={{ color: "#34d399", textDecoration: "underline", textUnderlineOffset: 3 }}>
                   Nastavení cookies

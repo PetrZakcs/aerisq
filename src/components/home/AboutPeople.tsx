@@ -28,8 +28,8 @@ export default function AboutPeople({ t }: { t: ReturnType<typeof getDictionary>
         </svg>
       ),
       tags: isEn
-        ? ["CTU & Charles Univ (MFF UK)", "Local LLMs (Llama / DeepSeek)", "Multimodal Vision RAG", "Embedding Mathematics"]
-        : ["Zázemí ČVUT & MFF UK", "Lokální modely (Llama, DeepSeek)", "Multimodální Vision RAG", "Matematika embeddingů"],
+        ? ["Engineering Roots (CZU)", "Local Models & Private RAG", "Multimodal Vision OCR", "Deterministic Pipelines"]
+        : ["Inženýrské zázemí ČZU", "Lokální modely & privátní RAG", "Multimodální Vision OCR", "Deterministické pipeline"],
     },
     {
       title: t.aboutAiTitle,

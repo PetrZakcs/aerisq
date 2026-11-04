@@ -9,7 +9,7 @@
 <meta name="description" content="Interaktivní 3D simulace zakázkové strojírny: AI vytěžení výkresů, předkalkulace z historie, schválení technologem a navazující kapacitní plánování CNC. Smyšlená data.">
 <meta property="og:site_name" content="AerisQ">
 <meta property="og:title" content="OmniFlow MFG 3D — simulace zakázkové strojírny · AerisQ">
-<meta property="og:description" content="Od poptávky s výkresem po nabídku do 15 minut a dál do CNC dílny. 3D simulace na smyšlených datech.">
+<meta property="og:description" content="Od poptávky s výkresem po nabídku do 20 minut a dál do CNC dílny. 3D simulace na smyšlených datech.">
 <meta property="og:image" content="https://aerisq.cz/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1155,7 +1155,7 @@ const portal = {
     };
     if (!e) {
       T('Poptávka obrábění na zakázku', 60, 182, '700 36px Geist, sans-serif');
-      T('Nahrajte výkresy (PDF, DXF, STEP). Cenovou nabídku pošleme do 15 minut.', 60, 222, '500 20px Geist, sans-serif', '#475569');
+      T('Nahrajte výkresy (PDF, DXF, STEP). Cenovou nabídku pošleme do 20 minut.', 60, 222, '500 20px Geist, sans-serif', '#475569');
       g.setLineDash([10, 8]); R(60, 256, 904, 230, 16, '#ffffff', '#94a3b8'); g.setLineDash([]);
       T('⬆  Přetáhněte výkresy sem', 512, 360, '600 26px Geist, sans-serif', '#334155', 'center');
       T('nebo vyberte soubory · max. 50 souborů · data zůstávají ve firmě', 512, 400, '500 17px Geist, sans-serif', '#64748b', 'center');
@@ -1163,7 +1163,7 @@ const portal = {
       return;
     }
     if (e.type === 'upload') {
-      if (k > 0.86) { done(`Poptávka ${o.id} přijata`, 'Potvrzení odešlo na e-mail. Nabídku dostanete do 15 minut.'); return; }
+      if (k > 0.86) { done(`Poptávka ${o.id} přijata`, 'Potvrzení odešlo na e-mail. Nabídku dostanete do 20 minut.'); return; }
       T('Nová poptávka', 60, 172, '700 32px Geist, sans-serif');
       if (o.urgent) { R(300, 146, 130, 34, 17, '#fef3c7'); T('urgentní', 316, 170, '600 17px Geist, sans-serif', '#b45309'); }
       field('Firma', typed(o.customer, 0, 0.18), 60, 200, 400, k < 0.18);

@@ -7,9 +7,9 @@ import { SpotlightCard } from "@/components/ui/SpotlightCard";
 const accent = "#34d399";
 
 const METRICS = {
-  ecommerce: { cs: { kpi: "30 SEKUND", label: "Automatické odbavení vratky & dobropis" }, en: { kpi: "30 SECONDS", label: "Automatic return handling & credit note" }, demoHref: "/demo/ecommerce" },
-  hospitality: { cs: { kpi: "-4 HOD / DEN", label: "Úspora recepce & noční odbavení v DE" }, en: { kpi: "-4 H / DAY", label: "Front-desk time saved & late check-in in German" }, demoHref: "/demo/resort" },
-  manufacturing: { cs: { kpi: "3 DNY → 20 MIN", label: "Vytěžení kót z CAD výkresu do nabídky" }, en: { kpi: "3 DAYS → 20 MIN", label: "Dimensions from the CAD drawing into the quote" }, demoHref: "/demo/strojirenstvi" },
+  ecommerce: { cs: { kpi: "DO 3 S / VZOR", label: "Vyřízení vratky v samoobslužném portálu" }, en: { kpi: "SUB 3S / RUN", label: "Self-service return intake & credit note" }, demoHref: "/demo/ecommerce" },
+  hospitality: { cs: { kpi: "-4 HOD / DEN", label: "Úspora recepce & odbavení hostů v němčině" }, en: { kpi: "-4 H / DAY", label: "Front-desk time saved & guest support in German" }, demoHref: "/demo/resort" },
+  manufacturing: { cs: { kpi: "3 DNY → 20 MIN", label: "Předkalkulace z historie ERP do nabídky" }, en: { kpi: "3 DAYS → 20 MIN", label: "Historical ERP pre-calculation into quote" }, demoHref: "/demo/strojirenstvi" },
   realestate: { cs: { kpi: "1 TÝDEN → 3 MIN", label: "Akviziční scanner Katastru ČÚZK & výnos" }, en: { kpi: "1 WEEK → 3 MIN", label: "ČÚZK Land Registry acquisition scanner & yield" }, demoHref: "/demo/developer" },
 };
 // Card badges differ per language, so map both to the same sector

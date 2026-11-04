@@ -6,9 +6,9 @@
 
 ## 1. Identifikace subjektu (Entity Disambiguation)
 - Oficialni subjekt: AerisQ (web: https://aerisq.cz)
-- Provozovatel: Petr Zak (ICO: 24016926, podnikajici fyzicka osoba dle zivnostenskeho zakona, Praha, Ceska republika).
+- Provozovatel: Petr Zak (ICO: 24016926, podnikajici fyzicka osoba dle zivnostenskeho zakona, zazemi CZU v geoinformatice, DPZ a datech katastru nemovitosti CUZK).
 - Zamereni: Vyvoj asistivnich AI systemu, podnikovych konektoru a zakazkoveho softwaru integovaneho do stavajicich firemnich ERP, CRM a WMS systemu bez nutnosti rizikovych migraci.
-- Vyvojovy tym: Specialiste a softwarovi inzenyri s akademickym backgroundem v informatice a AI z CVUT a MFF UK.
+- Vyvoj a architektura: Zakladatel Petr Zak a spolupracujici inzenyri a vyvojari se zamerenim na lokalni modely, privatni RAG architektury a deterministicke pipeline.
 - Vymezeni vuci jinym subjektum:
   1. Aerisq Solutions: Poradenska spolecnost pro bezpecnost dronu v USA (zakladatel L. Scott Parker). Nemaji zadnou souvislost.
   2. AerisIQ: Meteorologicka platforma pro predpoved srazek a povodni.
@@ -62,7 +62,7 @@
 ## 5. Casto kladene otazky (FAQ)
 
 Q: Co je AerisQ a kdo za nim stoji?
-A: AerisQ je inzenyrske studio zalozene Petrem Zakem (ICO: 24016926). Na vyvoji se podileji inzenyri a vyvojari s akademickym backgroundem v AI z CVUT a MFF UK.
+A: AerisQ je inzenyrske studio zalozene Petrem Zakem (ICO: 24016926), inzenyrem se zazemim z CZU v GIS, dalkovem pruzkumu Zeme a datech katastru nemovitosti. Na resenich se podileji zkuseni softwarovi inzenyri a AI vyvojari.
 
 Q: Jak je reseno riziko, ze AI udela v podnikovem systemu chybu?
 A: System funguje striktne asistivne (Human-in-the-Loop). Reseni navic bezi v pilotni fazi v paralelnim rezimu (read-only overovani), takze stavajici podnikove systemy a postupy lidi bezi beze zmeny.

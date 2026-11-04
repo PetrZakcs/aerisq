@@ -111,7 +111,7 @@ span[style*="color:#d4d4d8"],span[style*="color:#a1a1aa"],span[style*="color:#71
             </sc-for>
           </select>
         </div>
-        <a href="/admin.html" style="background:#34d399;color:#000;padding:5px 12px;border-radius:4px;font-weight:700;text-decoration:none;font-size:11px">← Zpět do administrace</a>
+        <a href="/admin" style="background:#34d399;color:#000;padding:5px 12px;border-radius:4px;font-weight:700;text-decoration:none;font-size:11px">← Zpět do administrace</a>
       </div>
     </div>
   </sc-if>
@@ -504,21 +504,21 @@ span[style*="color:#d4d4d8"],span[style*="color:#a1a1aa"],span[style*="color:#71
       <!-- Live Engineering Changelog -->
       <div style="border:1px solid rgba(255,255,255,.1);border-radius:8px;background:#0a0a0a;padding:20px;margin-bottom:24px">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px">
-          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;letter-spacing:.04em">ENGINEERING CHANGELOG & VERZE</div>
-          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--brand-accent,#34d399)">● Poslední release nasazen</span>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;letter-spacing:.04em">ENGINEERING CHANGELOG · STRUKTURA RELEASŮ</div>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--brand-accent,#34d399)">● Ukázka verzování projektu</span>
         </div>
         <div style="display:flex;flex-direction:column;gap:10px">
           <div style="padding:10px 12px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);border-radius:6px">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;flex-wrap:wrap;gap:6px">
               <span style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:#fafafa">Release v1.2 · Zátěžové testy & Bezpečnostní audit</span>
-              <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#34d399;background:rgba(52,211,153,.1);padding:2px 6px;border-radius:4px">PASSED</span>
+              <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#34d399;background:rgba(52,211,153,.1);padding:2px 6px;border-radius:4px">AKTUÁLNÍ VERZE</span>
             </div>
             <p style="color:#a1a1aa;font-size:12px;line-height:1.5;margin:0">Ověřena propustnost pipeline pod zátěží, nasazeno end-to-end šifrování a zprovozněn event logging.</p>
           </div>
           <div style="padding:10px 12px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);border-radius:6px">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;flex-wrap:wrap;gap:6px">
               <span style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:#fafafa">Release v1.1 · Integrace API & Datový model</span>
-              <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#34d399;background:rgba(52,211,153,.1);padding:2px 6px;border-radius:4px">DEPLOYED</span>
+              <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#34d399;background:rgba(52,211,153,.1);padding:2px 6px;border-radius:4px">NASAZENO</span>
             </div>
             <p style="color:#a1a1aa;font-size:12px;line-height:1.5;margin:0">Architektura webhooků a bezpečné napojení na stávající infrastrukturu klienta.</p>
           </div>
@@ -528,39 +528,39 @@ span[style*="color:#d4d4d8"],span[style*="color:#a1a1aa"],span[style*="color:#71
       <!-- Live SLA & Retainer Health Monitor -->
       <div style="border:1px solid rgba(52,211,153,.3);border-radius:8px;background:linear-gradient(180deg, rgba(52,211,153,.04) 0%, rgba(10,10,10,1) 100%);padding:20px;margin-bottom:24px">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px">
-          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--brand-accent,#34d399);letter-spacing:.04em">// ŽIVÝ PROVOZNÍ MONITOR &amp; SLA STAV</div>
-          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399;background:rgba(52,211,153,.1);padding:3px 8px;border-radius:4px;border:1px solid rgba(52,211,153,.3)">● Všechny AI subsystémy v provozu</span>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--brand-accent,#34d399);letter-spacing:.04em">// PROVOZNÍ MONITORING &amp; SLA STAV <span style="color:#a1a1aa;font-weight:400">[UKÁZKA ROZHRANÍ]</span></div>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#a1a1aa;background:rgba(255,255,255,.06);padding:3px 8px;border-radius:4px;border:1px solid rgba(255,255,255,.1)">Vzor telemetrie projektu</span>
         </div>
 
         <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(160px, 1fr));gap:10px;margin-bottom:14px">
           <div style="background:#000;border:1px solid rgba(255,255,255,.08);border-radius:6px;padding:12px">
-            <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#71717a">DOSTUPNOST (UPTIME)</div>
-            <div style="font-size:16px;font-weight:800;color:#34d399;font-family:'JetBrains Mono',monospace;margin-top:2px">99.98 %</div>
-            <div style="font-size:10px;color:#71717a;margin-top:2px">SLA garance 99.9%</div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#71717a">CÍLOVÁ DOSTUPNOST</div>
+            <div style="font-size:16px;font-weight:800;color:#34d399;font-family:'JetBrains Mono',monospace;margin-top:2px">99.9 %</div>
+            <div style="font-size:10px;color:#71717a;margin-top:2px">SLA garance podpory</div>
           </div>
 
           <div style="background:#000;border:1px solid rgba(255,255,255,.08);border-radius:6px;padding:12px">
-            <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#71717a">AI DOTAZY ZA MĚSÍC</div>
-            <div style="font-size:16px;font-weight:800;color:#fafafa;font-family:'JetBrains Mono',monospace;margin-top:2px">18 450</div>
-            <div style="font-size:10px;color:#34d399;margin-top:2px">+14 % vs. minulý měsíc</div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#71717a">DOTAZY V BĚŽÍCÍM MĚSÍCI</div>
+            <div style="font-size:16px;font-weight:800;color:#fafafa;font-family:'JetBrains Mono',monospace;margin-top:2px">Telemetrie</div>
+            <div style="font-size:10px;color:#34d399;margin-top:2px">Aktivní po napojení API</div>
           </div>
 
           <div style="background:#000;border:1px solid rgba(255,255,255,.08);border-radius:6px;padding:12px">
-            <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#71717a">PRŮMĚRNÁ LATENCE</div>
-            <div style="font-size:16px;font-weight:800;color:#fafafa;font-family:'JetBrains Mono',monospace;margin-top:2px">185 ms</div>
-            <div style="font-size:10px;color:#71717a;margin-top:2px">Optimalizováno (Edge)</div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#71717a">P95 ODEZVA PIPELINE</div>
+            <div style="font-size:16px;font-weight:800;color:#fafafa;font-family:'JetBrains Mono',monospace;margin-top:2px">&lt; 450 ms</div>
+            <div style="font-size:10px;color:#71717a;margin-top:2px">Cílová latence RAG</div>
           </div>
 
           <div style="background:#000;border:1px solid rgba(255,255,255,.08);border-radius:6px;padding:12px">
-            <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#71717a">MĚSÍČNÍ ÚSPORA ČASU</div>
-            <div style="font-size:16px;font-weight:800;color:#34d399;font-family:'JetBrains Mono',monospace;margin-top:2px">~48 hodin</div>
-            <div style="font-size:10px;color:#71717a;margin-top:2px">Automatizované úlohy</div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#71717a">REAKČNÍ DOBA PODPORY</div>
+            <div style="font-size:16px;font-weight:800;color:#34d399;font-family:'JetBrains Mono',monospace;margin-top:2px">&lt; 4 hodiny</div>
+            <div style="font-size:10px;color:#71717a;margin-top:2px">Pracovní dny (9–17h)</div>
           </div>
         </div>
 
         <div style="padding:10px 14px;background:rgba(52,211,153,.06);border:1px solid rgba(52,211,153,.2);border-radius:6px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
           <div style="font-size:12px;color:#d4d4d8">
-            <strong style="color:#34d399">💡 Proaktivní AI doporučení:</strong> Zaznamenáváme nárůst paralelních dotazů. Pro další zrychlení doporučujeme zapnout sémantickou cache.
+            <strong style="color:#34d399">ℹ️ Stav monitoringu:</strong> Ostrá telemetrie a statistiky dotazů se aktivují po ostrém spuštění integrace v produkčním prostředí.
           </div>
           <button onClick="{{ onAskSlaQuestion }}" style="background:transparent;border:1px solid rgba(52,211,153,.4);color:#34d399;border-radius:4px;padding:4px 10px;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;cursor:pointer">Konzultovat s týmem</button>
         </div>
@@ -803,7 +803,7 @@ span[style*="color:#d4d4d8"],span[style*="color:#a1a1aa"],span[style*="color:#71
           </div>
 
           <div style="margin-top:14px;padding:12px 14px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);border-radius:6px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:11px;font-family:'JetBrains Mono',monospace;color:#71717a">
-            <span>🏦 Bankovní účet: <strong style="color:#d4d4d8">2401928374/2010</strong> (Fio banka a.s.)</span>
+            <span>🏦 Platební údaje a číslo účtu jsou uvedeny přímo na jednotlivých vystavených fakturách</span>
             <span>QR platba vygenerována na faktuře</span>
           </div>
         </sc-if>
@@ -901,11 +901,11 @@ span[style*="color:#d4d4d8"],span[style*="color:#a1a1aa"],span[style*="color:#71
           <div style="border:2px solid rgba(52,211,153,.2);border-radius:8px;padding:28px;background:linear-gradient(180deg, rgba(52,211,153,.04) 0%, rgba(0,0,0,.4) 100%)">
             <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:24px;flex-wrap:wrap;gap:12px">
               <div>
-                <div style="font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:800;letter-spacing:-.02em;color:#fafafa">Aeris<span style="color:var(--brand-accent,#34d399)">Q</span> <span style="font-size:13px;color:#71717a;font-weight:500">/ Enterprise Assurance Protocol</span></div>
-                <div style="font-size:12px;color:#a1a1aa;margin-top:4px">Protokol o předání díla do produkčního provozu & SLA certifikace</div>
+                <div style="font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:800;letter-spacing:-.02em;color:#fafafa">Aeris<span style="color:var(--brand-accent,#34d399)">Q</span> <span style="font-size:13px;color:#71717a;font-weight:500">/ Předávací &amp; Akceptační protokol</span></div>
+                <div style="font-size:12px;color:#a1a1aa;margin-top:4px">Protokol o předání softwarového díla do provozu &amp; specifikace SLA</div>
               </div>
               <div style="text-align:right">
-                <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--brand-accent,#34d399);font-weight:700">STATUS: VERIFIED & ACTIVE</div>
+                <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--brand-accent,#34d399);font-weight:700">STATUS: PŘEDÁNO DO PROVOZU</div>
                 <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;margin-top:2px">Datum: {{ handoverDateFormatted }}</div>
               </div>
             </div>
@@ -921,7 +921,7 @@ span[style*="color:#d4d4d8"],span[style*="color:#a1a1aa"],span[style*="color:#71
               </div>
               <div>
                 <div style="font-size:10px;font-family:'JetBrains Mono',monospace;color:#71717a">PRODUKČNÍ ARCHITEKTURA</div>
-                <div style="font-size:14px;font-weight:700;color:#fafafa;margin-top:2px">AI Agents & EU Cloud Node</div>
+                <div style="font-size:14px;font-weight:700;color:#fafafa;margin-top:2px">AI Agenti &amp; Cloud / On-Prem</div>
               </div>
             </div>
 
@@ -930,19 +930,19 @@ span[style*="color:#d4d4d8"],span[style*="color:#a1a1aa"],span[style*="color:#71
               <div style="display:flex;flex-direction:column;gap:8px;font-size:12px;color:#d4d4d8;line-height:1.6">
                 <div style="display:flex;align-items:flex-start;gap:8px">
                   <span style="color:var(--brand-accent,#34d399)">✓</span>
-                  <span><strong>Bezpečnost dat (Zero Data Retention):</strong> Žádná klientská data, know-how ani interní podklady nejsou použity k trénování externích veřejných modelů.</span>
+                  <span><strong>Bezpečnost dat (Zero Training):</strong> Žádná klientská data, know-how ani interní podklady nejsou použity k trénování externích veřejných modelů.</span>
                 </div>
                 <div style="display:flex;align-items:flex-start;gap:8px">
                   <span style="color:var(--brand-accent,#34d399)">✓</span>
-                  <span><strong>SLA Servisní podpora:</strong> Garance prioritní odezvy technického týmu &lt; 4 hodiny v pracovních dnech.</span>
+                  <span><strong>SLA Servisní podpora:</strong> Garance prioritní odezvy technické podpory &lt; 4 hodiny v pracovních dnech (Po–Pá 9:00–17:00 CET).</span>
                 </div>
                 <div style="display:flex;align-items:flex-start;gap:8px">
                   <span style="color:var(--brand-accent,#34d399)">✓</span>
-                  <span><strong>GDPR & Evropská infrastruktura:</strong> Veškerá pipeline, logy a procesní toky jsou provozovány na zabezpečených serverech v EU regionu (Frankfurt).</span>
+                  <span><strong>GDPR &amp; Evropská infrastruktura:</strong> Veškerá pipeline, logy a procesní toky jsou provozovány na zabezpečených serverech v EU regionu (Frankfurt) nebo on-premise.</span>
                 </div>
                 <div style="display:flex;align-items:flex-start;gap:8px">
                   <span style="color:var(--brand-accent,#34d399)">✓</span>
-                  <span><strong>Záruka na funkčnost:</strong> Plné testování integrací, odolnosti vůči výpadkům a automatické failover mechanismy.</span>
+                  <span><strong>Záruka na funkčnost:</strong> Plné testování integrací, odolnosti vůči chybovým stavům a automatické failover mechanismy.</span>
                 </div>
               </div>
             </div>
@@ -950,12 +950,12 @@ span[style*="color:#d4d4d8"],span[style*="color:#a1a1aa"],span[style*="color:#71
             <div style="display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid rgba(255,255,255,.1);padding-top:20px;flex-wrap:wrap;gap:16px">
               <div>
                 <div style="font-size:10px;font-family:'JetBrains Mono',monospace;color:#71717a">GARANT TECHNOLOGIE ZA AERISQ</div>
-                <div style="font-size:13px;font-weight:700;color:#fafafa;margin-top:2px">Petr Žák, Managing Partner</div>
-                <div style="font-size:11px;color:#34d399;font-family:'JetBrains Mono',monospace">Technologický audit schválen ✓</div>
+                <div style="font-size:13px;font-weight:700;color:#fafafa;margin-top:2px">Petr Žák, AerisQ</div>
+                <div style="font-size:11px;color:#34d399;font-family:'JetBrains Mono',monospace">IČO: 24016926 · Akceptace díla ✓</div>
               </div>
               <div style="text-align:right">
-                <div style="font-size:10px;font-family:'JetBrains Mono',monospace;color:#71717a">KRYPTOGRAFICKÝ KÓD OVĚŘENÍ</div>
-                <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#a1a1aa">AQ-PROD-SEC-2026-EU</div>
+                <div style="font-size:10px;font-family:'JetBrains Mono',monospace;color:#71717a">KÓD PROTOKOLU</div>
+                <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#a1a1aa">AQ-PRJ-2026</div>
               </div>
             </div>
           </div>
@@ -982,7 +982,7 @@ span[style*="color:#d4d4d8"],span[style*="color:#a1a1aa"],span[style*="color:#71
                 <div style="font-size:13px;color:#a1a1aa;margin-top:4px">Kvartální manažerské shrnutí pro vedení společnosti {{ clientName }}</div>
               </div>
               <div style="text-align:right">
-                <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399;background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.25);padding:3px 10px;border-radius:12px">Q1 2026 AUDITED</span>
+                <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399;background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.25);padding:3px 10px;border-radius:12px">REPORT PRO VEDENÍ</span>
                 <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;margin-top:4px">{{ handoverDateFormatted }}</div>
               </div>
             </div>
@@ -1001,8 +1001,8 @@ span[style*="color:#d4d4d8"],span[style*="color:#a1a1aa"],span[style*="color:#71
               </div>
               <div style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);border-radius:6px;padding:12px">
                 <div style="font-size:10px;font-family:'JetBrains Mono',monospace;color:#71717a">DOSTUPNOST & SLA</div>
-                <div style="font-size:18px;font-weight:800;color:#fafafa;font-family:'JetBrains Mono',monospace;margin-top:2px">99.98%</div>
-                <div style="font-size:10px;color:#34d399;margin-top:2px">Zero Data Retention ✓</div>
+                <div style="font-size:18px;font-weight:800;color:#fafafa;font-family:'JetBrains Mono',monospace;margin-top:2px">99.9%</div>
+                <div style="font-size:10px;color:#34d399;margin-top:2px">Bezpečný provoz ✓</div>
               </div>
             </div>
 
@@ -1012,7 +1012,7 @@ span[style*="color:#d4d4d8"],span[style*="color:#a1a1aa"],span[style*="color:#71
             </div>
 
             <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,255,255,.08);padding-top:16px;font-size:11px;font-family:'JetBrains Mono',monospace;color:#71717a;flex-wrap:wrap;gap:8px">
-              <span>Garant: Petr Žák, Managing Partner (AerisQ)</span>
+              <span>Garant vývoje: Petr Žák, AerisQ (IČO: 24016926)</span>
               <span>Klientský zástupce: {{ clientName }}</span>
             </div>
           </div>
@@ -1031,13 +1031,13 @@ span[style*="color:#d4d4d8"],span[style*="color:#a1a1aa"],span[style*="color:#71
             <button onClick="{{ onCloseEscalationModal }}" style="background:transparent;border:1px solid rgba(255,255,255,.16);color:#fafafa;border-radius:4px;padding:4px 10px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer">✕ Zavřít</button>
           </div>
 
-          <p style="color:#a1a1aa;font-size:13px;line-height:1.5;margin:0 0 16px">Tento formulář slouží pro hlášení havárií, které kriticky blokují chod vaší společnosti. Hlášení spustí prioritní eskalaci s reakční dobou <strong style="color:#fafafa">&lt; 30 minut</strong>.</p>
+          <p style="color:#a1a1aa;font-size:13px;line-height:1.5;margin:0 0 16px">Tento formulář slouží pro hlášení kritických incidentů blokujících provoz. Hlášení spustí prioritní eskalaci s garantovanou odezvou <strong style="color:#fafafa">&lt; 4 hodiny v pracovních dnech</strong> dle SLA smlouvy.</p>
 
           <sc-if value="{{ escalationSent }}" hint-placeholder-val="{{ false }}">
             <div style="background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.3);border-radius:6px;padding:16px;text-align:center">
               <div style="font-size:18px;margin-bottom:6px">🚨 ➔ 📞</div>
-              <div style="font-weight:700;color:#fafafa;font-size:14px;margin-bottom:4px">P1 Incident byl přijat a eskalován!</div>
-              <div style="color:#a1a1aa;font-size:12px">On-call inženýr se vám ozve během několika minut. Incident je zaznamenán v auditu.</div>
+              <div style="font-weight:700;color:#fafafa;font-size:14px;margin-bottom:4px">P1 Incident byl přijat a zařazen do prioritní fronty!</div>
+              <div style="color:#a1a1aa;font-size:12px">Technická podpora zahájí řešení v garantovaném čase dle SLA smlouvy. Incident byl zaevidován v servisním protokolu.</div>
             </div>
           </sc-if>
 
@@ -1662,7 +1662,7 @@ class Component extends DCLogic {
     if (s.escalationBusy || !s.escalationDescription.trim()) return;
     this.setState({ escalationBusy: true });
     try {
-      const formatted = `🚨 [P1 KRITICKÝ INCIDENT - EMERGENCY ALERT]:\n• Popis: ${s.escalationDescription.trim()}\n• Telefon pro callback: ${s.escalationPhone.trim() || 'Neuveden'}\n• Čas nahlášení: ${new Date().toLocaleTimeString('cs-CZ')}\n• SLA Garance: Reakce on-call inženýra < 30 minut.`;
+      const formatted = `🚨 [P1 KRITICKÝ INCIDENT - EMERGENCY ALERT]:\n• Popis: ${s.escalationDescription.trim()}\n• Telefon pro callback: ${s.escalationPhone.trim() || 'Neuveden'}\n• Čas nahlášení: ${new Date().toLocaleTimeString('cs-CZ')}\n• SLA Garance: Prioritní reakce v pracovních dnech < 4 hodiny.`;
       const session = await this.ensureFreshSession();
       const res = await fetch('/api/portal-send-message', {
         method: 'POST',

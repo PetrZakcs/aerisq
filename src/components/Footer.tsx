@@ -99,7 +99,7 @@ export default function Footer() {
                 boxShadow: `0 0 6px ${accent}`,
               }}
             />
-            <span>AERISQ // SYSTEM OPERATIONAL</span>
+            <span>{isEn ? "AERISQ // ENGINEERING STUDIO PRAGUE" : "AERISQ // INŽENÝRSKÉ STUDIO PRAHA"}</span>
           </div>
         </div>
 

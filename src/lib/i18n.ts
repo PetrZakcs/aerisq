@@ -74,7 +74,7 @@ const dict = {
         node2: "MULTIMODAL_LLM",
         node3: "ENTERPRISE ERP",
         lines: [
-          { pre: "[INPUT_PDF]", text: 'Ingested drawing: "Flange_V4_A3.pdf" (1.2 MB)' },
+          { pre: "[INPUT_PDF]", text: 'Ingested drawing: "Drive_shaft_42CrMo4.pdf" (1.2 MB)' },
           { pre: "[VISION/CAD]", text: "Extracted 14 dimensions, Ra 0.8, 42CrMo4 material" },
           { pre: "[BOM_PARSER]", text: "Assembled itemized Bill of Materials (0% error)" },
           { pre: "[ERP_SYNC]", text: "Matched inventory & drafted quote #2026-089 in ERP" },
@@ -138,13 +138,13 @@ const dict = {
     roiDisclaimer:
       "Conservative model assuming 35% routine automation. Full project payback is typically achieved in under 3 months.",
 
-    manifestoEyebrow: "01 · EXECUTIVE PRINCIPLES & ACCOUNTABILITY",
+    manifestoEyebrow: "EXECUTIVE PRINCIPLES & ACCOUNTABILITY",
     manifesto1: "Zero shelfware slide decks: You pay strictly for working production code.",
     manifesto2: "Measurable EBITDA impact and instant reduction in order turnaround time.",
     manifesto3: "Zero IT disruption: Secure API integration with no risky data migration.",
     manifesto4: "Guaranteed SLA & reliable support: Priority response under 4 hours and ongoing maintenance.",
 
-    servicesEyebrow: "02 · CORE ENTERPRISE CAPABILITIES",
+    servicesEyebrow: "CORE ENTERPRISE CAPABILITIES",
     servicesTitle: "What we engineer and deploy.",
     servicesSub:
       "No high-level strategy slides left to gather dust. We embed in your live operations, pinpoint manual cost drivers, connect your legacy software, and build dependable AI assistance — backed by guaranteed SLA response times.",
@@ -169,20 +169,20 @@ const dict = {
       },
     ],
 
-    stackEyebrow: "04 · ECOSYSTEM & INTEGRATION",
+    stackEyebrow: "ECOSYSTEM & INTEGRATION",
     stackTitle: "We connect directly to your existing systems. Zero migration.",
     stackSub: "No need to replace your ERP, CRM, or POS. We build an intelligent autonomous layer between your daily business software and cutting-edge AI infrastructure.",
     stackErpLabel: "SUPPORTED ERP & ENTERPRISE SYSTEMS",
     stackAiLabel: "AI, ORCHESTRATION & CODE INFRASTRUCTURE",
 
-    aboutEyebrow: "05 · ENGINEERING CREDENTIALS & TEAM",
-    aboutTitle: "Engineers from CTU & Charles University (MFF UK). Academic AI Background.",
+    aboutEyebrow: "ENGINEERING CREDENTIALS & TEAM",
+    aboutTitle: "Engineering roots in geospatial data and applied AI. No theoretical slide decks.",
     aboutSub:
-      "We don't build superficial wrappers or brittle no-code templates. Our development team brings academic foundations in machine learning and applied AI from CTU and Charles University (MFF UK), paired with years of spatial analysis, national cadastre (CUZK), and robust enterprise software delivery.",
-    aboutBizTitle: "ACADEMIC AI RESEARCH & MACHINE LEARNING",
-    aboutBizRole: "CTU / MFF UK · LOCAL LLMs & RAG PIPELINES",
+      "We don't build superficial wrappers or brittle no-code templates. AerisQ builds on strong engineering roots (CZU, GIS, remote sensing, and the Czech Cadastre CUZK), paired with years of data processing and custom enterprise software delivery.",
+    aboutBizTitle: "APPLIED MACHINE LEARNING & PRIVATE LLMs",
+    aboutBizRole: "CZU & APPLIED AI PIPELINES · PRIVATE MODELS",
     aboutBizDesc:
-      "Our team brings academic backgrounds in theoretical and applied AI from premier institutions (CTU, MFF UK). We understand transformer mathematics, fine-tuning of local open-weight models (Llama, DeepSeek), vector embedding spaces, and multimodal vision for technical blueprints. We build architectures that are mathematically sound and verifiable.",
+      "We specialize in the practical deployment of open-weight models, vector embeddings, RAG architectures, and multimodal data extraction from technical files. We build architectures that are mathematically sound, deterministic, and verifiable.",
     aboutAiTitle: "GEOSPATIAL DATA, REMOTE SENSING & CUZK",
     aboutAiRole: "SPATIAL INTELLIGENCE · SATELLITE & CADASTRE",
     aboutAiDesc:
@@ -191,12 +191,12 @@ const dict = {
     aboutSweRole: "ZERO INTERMEDIARIES · HANDS-ON DEVELOPERS",
     aboutSweDesc:
       "From technical consultation to live deployment, you work directly with the engineers designing and coding your system. Zero account managers playing telephone. Every line of code is owned by an engineer accountable for operational reliability.",
-    aboutTrust1: "Academic AI Background (CTU / MFF UK)",
+    aboutTrust1: "Engineering Roots (CZU, GIS, Remote Sensing)",
     aboutTrust2: "Geospatial Analytics & Cadastre (CUZK)",
     aboutTrust3: "Direct Access to System Engineers",
     aboutTrust4: "Private EU Cloud or On-Premise (GDPR)",
 
-    thinkEyebrow: "06 · PRODUCTION DEPLOYMENTS & RETURNS",
+    thinkEyebrow: "PRODUCTION DEPLOYMENTS & RETURNS",
     thinkTitle: "Production Deployments with Measurable Operating Returns.",
     thinkSub:
       "We don't deliver slide decks or theoretical experiments. Every system runs directly on live operational infrastructure, verified against hard business benchmarks — engineering hours saved, order throughput, and elimination of manual bottlenecks.",
@@ -209,50 +209,50 @@ const dict = {
       {
         kicker: "LIVE IN PRODUCTION · RESORT & HOSPITALITY",
         tag: "HOTELS & RESTAURANTS",
-        title: "End-to-End Operational AI Layer: From 24/7 Guest Inquiries to Kitchen Flow and Shifts",
+        title: "Operational AI Layer for Resort: Multilingual Inbox & Mobile Delivery OCR",
         subhead: "Deployed in live production for a resort hotel, restaurant, and wellness — saving 4 hours daily for front-desk staff.",
-        problem: "Front-desk spent 4+ hours daily manually typing reservations and translating emails. Restaurant staff struggled with miscommunicated floor orders, unknown ingredient levels, and staff shifts scheduled on gut-feeling.",
-        solution: "Multilingual AI concierge connected to PMS answers guests in 20+ languages while dynamically upselling spa and dining. Floor staff tablet communicates directly with the kitchen inventory, and shifts are forecast automatically based on projected occupancy.",
-        tagList: ["Boutique Resort", "Hotel PMS API", "Multilingual Concierge", "Shift Planning", "Kitchen Sync", "Invoice Extraction"],
+        problem: "Front-desk spent 4+ hours daily manually typing reservations and translating emails. Restaurant and kitchen staff manually re-entered paper delivery notes into stock systems at night.",
+        solution: "Multilingual AI concierge connected to PMS answers guests in 20+ languages with human-in-the-loop review. Kitchen staff snaps phone photos of delivery notes, logging stock into POS within 4 seconds.",
+        tagList: ["Boutique Resort", "Hotel PMS API", "Multilingual Concierge", "Delivery Note OCR", "POS Sync"],
         safeUrl: "/case-studies/resort?lang=en",
         demoUrl: "/demo/resort",
       },
       {
         kicker: "LIVE IN PRODUCTION",
         tag: "REAL ESTATE & DEVELOPMENT",
-        title: "Autonomous Cadastre Land Screening & Instant Acquisition Due-Diligence",
-        subhead: "A live production intelligence tool for an active real estate developer — cut due diligence from 1 week to 3 minutes.",
-        problem: "The developer relied on an expensive external scouting team to spot matching properties in Prague and North Bohemia, followed by days of manual title-deed and encumbrance checks in the registry.",
-        solution: "Continuous automated screening across listings, auctions, and distressed assets connected directly to the Czech Land Registry (ČÚZK) — instant acquisition dossiers with complete ownership trees, liens, and neighborhood price comps.",
-        tagList: ["Land Registry (ČÚZK)", "Ownership Tree", "Acquisition Dossier", "Price Benchmarks"],
+        title: "Cadastral Screening, Deal Dossiers & Renovation Tracking",
+        subhead: "A live production intelligence tool for an active real estate developer — cut due diligence from 1 week to 3 minutes, with a new renovation tracking module.",
+        problem: "The developer needed to track acquisition opportunities and check cadastral encumbrances across target regions, while lacking centralized tracking of ongoing renovation budgets.",
+        solution: "Continuous automated screening of listings and insolvency dockets (ISIR) connected to the Czech Land Registry (ČÚZK) via WSGP, with automated NOI models and renovation tracking.",
+        tagList: ["Land Registry (ČÚZK)", "Insolvency (ISIR)", "Acquisition Memo", "Renovation Tracking"],
         safeUrl: "/case-studies/developer?lang=en",
         demoUrl: "/demo/developer",
       },
       {
         kicker: "LIVE IN PRODUCTION",
         tag: "E-COMMERCE & LOGISTICS",
-        title: "Autonomous E-Commerce Back-Office: Returns, Payment Reconciliation & Supplier Feeds",
-        subhead: "Live deployment for an e-commerce operations brand — automated returns, bank reconciliation and carrier sync.",
-        problem: "Support agents spent entire mornings manually verifying damaged goods returns, while accountants hand-matched orphaned bank transfers and managers updated supplier price feeds manually.",
-        solution: "AI automation layer integrated into store and ERP: computer vision returns approval from photos, zero-touch bank reconciliation, and real-time nightly supplier feed sync with dynamic margin recalculation.",
-        tagList: ["E-Commerce & WMS Webhooks", "Returns Automation", "Payment Reconciliation", "Feed Sync"],
+        title: "E-Commerce Back-Office: Catalog Pipeline, Invoicing & Returns",
+        subhead: "Live deployment for an e-commerce brand — automated catalog copy, bank reconciliation in ERP, and self-service returns.",
+        problem: "Support agents spent entire mornings manually verifying returns, copywriters struggled with catalog copy for new products, and accountants hand-matched bank transfers.",
+        solution: "AI pipeline prepares product copy and photos for human approval (HITL), automates payment matching and invoicing in ERP, and powers a self-service customer return portal.",
+        tagList: ["Catalog AI Pipeline", "ERP Invoicing", "Payment Matching", "Self-Service Returns"],
         safeUrl: "/case-studies/ecommerce?lang=en",
         demoUrl: "/demo/ecommerce",
       },
       {
         kicker: "LIVE IN PRODUCTION",
         tag: "MANUFACTURING & ENGINEERING",
-        title: "Engineering Drawing Extraction, CNC Capacity Planning & Shift Scheduling",
-        subhead: "Live deployment for a precision metalworking company — quotation turn-around cut from 3 days to 20 minutes.",
-        problem: "Engineers manually extracted dimensions and tolerances from unstructured PDF blueprints into ERP spreadsheets, while planners hand-scheduled constrained CNC machinery and staffing rosters.",
-        solution: "Multimodal AI pipeline parses CAD/PDF blueprints into structured BOMs, checks raw stock and tooling in your ERP, generates instant quotes for review, and plans machine queue and staffing rosters.",
-        tagList: ["CAD/PDF Parsing", "Enterprise ERP Integration", "CNC Capacity Planning", "Shift Scheduling"],
+        title: "Historical ERP Job Quoting & Labor Standards in 20 Minutes",
+        subhead: "Live deployment for a precision metalworking company — quotation turn-around cut from 3 days to 20 minutes with human-in-the-loop sign-off.",
+        problem: "Estimators manually searched historical ERP orders to estimate machining hours and quote prices, taking an average of 3 days per request.",
+        solution: "AI model matches RFQ specifications against past jobs in ERP to propose accurate labor standards and machining times, reviewed by the engineer in 20 minutes.",
+        tagList: ["ERP Job History", "Labor Pre-calculation", "Human-in-the-Loop", "Quotes in 20 Min"],
         safeUrl: "/case-studies/strojirenstvi?lang=en",
         demoUrl: "/demo/strojirenstvi",
       },
     ],
 
-    roadmapEyebrow: "07 · METHODOLOGY & DELIVERY",
+    roadmapEyebrow: "METHODOLOGY & DELIVERY",
     roadmapTitle: "How we deploy AI systems into live operations.",
     roadmapBadge: "5 PHASES TO AUTONOMY",
     roadmapSub: "We do not build slide decks or shelfware prototypes. Every stage delivers measurable operational metrics, strict decision gates, and production-grade stability.",
@@ -284,7 +284,7 @@ const dict = {
     phase05Desc:
       "Your team owns full control of the workflows, but you never have to maintain them alone. We handle continuous accuracy fine-tuning, security patches, and guaranteed SLA response times. Through a flexible monthly retainer, we act as your on-demand AI engineering team for continuous automation development.",
 
-    compareEyebrow: "08 · WHERE OTHERS STOP",
+    compareEyebrow: "WHERE OTHERS STOP",
     compareTitle: "Engineering precision vs. generic consulting slide decks",
     compareSub:
       "A transparent comparison of approaches in the market: from generic advisory slides to custom systems engineering directly in your ERP.",
@@ -299,7 +299,7 @@ const dict = {
       { who: "AerisQ (Engineering Precision)", what: "Assistive AI layer over your ERP, tested on real data & 100% code ownership", where: "We build a reliable assistive layer over your existing ERP, deploy a functional pilot with written acceptance criteria, and guarantee stability under SLA.", isUs: true },
     ],
 
-    notForEveryoneEyebrow: "09 · FILTERING EXPECTATIONS",
+    notForEveryoneEyebrow: "FILTERING EXPECTATIONS",
     notForEveryoneTitle: "When we are NOT the right fit for you",
     notForEveryoneSub:
       "We respect your time and ours. An engagement only makes sense when we can deliver proven operational value and company leadership is actively involved.",
@@ -332,7 +332,7 @@ const dict = {
     workshopBannerCta: "Explore Keynote & Workshop Formats →",
     workshopBannerHref: "/services/team-training",
 
-    slaEyebrow: "09 · SECURITY & GUARANTEES",
+    slaEyebrow: "SECURITY & GUARANTEES",
     slaTitle: "Security, compliance & SLA guarantees.",
     gdprTitle: "ZERO DATA RETENTION & PRIVACY",
     gdprDesc: "Contractually guaranteed: Your business records, pricing, and IP are strictly protected. Zero model training, fully GDPR compliant, with full On-Premise air-gapped deployment available.",
@@ -347,7 +347,7 @@ const dict = {
 
     statusBarLine: "SYSTEM LIVE // DATA SECURED (GDPR) // ZERO-DOWNTIME DEPLOYMENT",
 
-    auditEyebrow: "11 · TECHNICAL ARCHITECTURE AUDIT",
+    auditEyebrow: "TECHNICAL ARCHITECTURE AUDIT",
     auditTitle: "Pinpoint where your operations leak margin. Get a custom blueprint.",
     auditScarcity: "Direct consultation with hands-on systems engineers · Limited monthly intake",
     estimateLabel: "PRELIMINARY ESTIMATE",
@@ -389,17 +389,17 @@ const dict = {
     newsletterCta: "Subscribe",
     newsletterConfirmed: "Subscribed — welcome aboard.",
 
-    homeFaqEyebrow: "10 · FREQUENTLY ASKED QUESTIONS",
+    homeFaqEyebrow: "FREQUENTLY ASKED QUESTIONS",
     homeFaqTitle: "Before you reach out, read this",
     homeFaqItems: [
       { q: "Why isn't a ready-made AI tool or no-code automation like Zapier or Make enough?", a: "Off-the-shelf tools work right up until they hit an exception — a different invoice format, an unusual request, a missing ERP field. In real operations, exceptions are most of the work. We write code tailored to your actual data and systems, not a generic template." },
       { q: "We've worked with an agency that disappeared after handing over the code. How is this different?", a: "That's why an SLA retainer is part of the offer. Once deployed, the system runs under our monitoring with a guaranteed incident response time — not just a GitHub repo and radio silence." },
       { q: "How does the initial feasibility audit work and is it really free?", a: "Yes, our initial 20-minute technical consultation and feasibility assessment are completely free of charge and non-binding. We honestly evaluate your current systems and tell you straightforwardly whether AI automation makes commercial sense. If we agree to proceed, we launch a 14-day production pilot with a fixed price and a 100% satisfaction guarantee based on written acceptance criteria." },
       { q: "How do you guarantee enterprise data privacy and ensure our proprietary data never trains public AI models?", a: "Contractually and architecturally across 3 layers: 1) Strict Zero Data Retention (ZDR) agreements — we use enterprise-tier infrastructure with binding DPA/GDPR terms that legally prohibit model training on customer payloads. 2) Network & storage isolation — end-to-end encryption (TLS 1.3, AES-256) with private vector stores and tenant isolation. 3) For strict confidentiality or high-security IP environments, we deploy open-weight foundation models (e.g. Llama) 100% on-premise on your bare-metal servers with zero external internet connectivity." },
-      { q: "Why choose a specialized AI engineering firm over a generalist consultancy or Big 4 agency?", a: "Traditional consulting firms sell lengthy theoretical slide decks drafted by junior analysts, outsourcing actual technical delivery. At AerisQ, you collaborate directly with engineers holding academic research backgrounds in machine learning from top universities (CTU, MFF UK), paired with hands-on enterprise ERP and geospatial experience. We engineer production code integrated directly into your ERP/CRM, backed by dedicated SLA support." },
+      { q: "Why choose a specialized AI engineering firm over a generalist consultancy or Big 4 agency?", a: "Traditional consulting firms sell lengthy theoretical slide decks drafted by junior analysts, outsourcing actual technical delivery. At AerisQ, you collaborate directly with founder Petr Žák (engineering background from CZU, spatial data analysis, remote sensing, and land cadastre) and hands-on developers. We engineer production code integrated directly into your ERP/CRM, backed by dedicated SLA support." },
     ],
 
-    sectorsHomeEyebrow: "03 · SECTOR VERTICALS",
+    sectorsHomeEyebrow: "SECTOR VERTICALS",
     sectorsHomeTitle: "Operations we understand from the inside.",
     oboryCards: [
       {
@@ -500,7 +500,7 @@ const dict = {
         node2: "MULTIMODAL_LLM",
         node3: "PODNIKOVÉ ERP",
         lines: [
-          { pre: "[INPUT_PDF]", text: 'Nahrán výkres: "Priruba_V4_A3.pdf" (1.2 MB)' },
+          { pre: "[INPUT_PDF]", text: 'Nahrán výkres: "Hridel_prevodovky_42CrMo4.pdf" (1.2 MB)' },
           { pre: "[VISION/CAD]", text: "Vytěženo 14 kót, tolerance Ra 0.8, materiál 42CrMo4" },
           { pre: "[BOM_PARSER]", text: "Sestaven položkový kusovník zakázky (BOM)" },
           { pre: "[ERP_SYNC]", text: "Ověřen sklad & vygenerována nabídka #2026-089 v ERP" },
@@ -563,13 +563,13 @@ const dict = {
     roiCta: "Získat nezávazný audit úspor & plán nasazení →",
     roiDisclaimer: "Konzervativní odhad počítá s automatizací 35 % rutinních úkolů. Návratnost investice (payback) obvykle dosahuje méně než 3 měsíců.",
 
-    manifestoEyebrow: "01 · MANAŽERSKÉ ZÁVAZKY & PRINCIPY",
+    manifestoEyebrow: "MANAŽERSKÉ ZÁVAZKY & PRINCIPY",
     manifesto1: "Nulové teoretické studie do šuplíku: Platíte výhradně za fungující produkční kód.",
     manifesto2: "Měřitelný dopad na EBITDA a okamžité zkrácení průběžné doby zakázek.",
     manifesto3: "Nulové riziko pro IT: Žádná migrace dat, napojujeme se bezpečně přes API.",
     manifesto4: "Garantované SLA a spolehlivá podpora: Reakční doba do 4 hodin v pracovní dny a trvalý dohled.",
 
-    servicesEyebrow: "02 · CO REÁLNĚ STAVÍME",
+    servicesEyebrow: "CO REÁLNĚ STAVÍME",
     servicesTitle: "Co reálně nasazujeme do provozu.",
     servicesSub:
       "Žádné studie do šuplíku. Vstoupíme do vašeho provozu, zmapujeme manuální rutinu, propojíme stávající firemní software a vybudujeme spolehlivou AI asistenci. Zůstáváme s vámi i po spuštění a garantujeme reakci pod SLA.",
@@ -578,7 +578,7 @@ const dict = {
         tag: "PILÍŘ 01",
         title: "Posouzení proveditelnosti & 14denní funkční pilot",
         desc: "Nezávazně a zdarma zmapujeme vaše toky dat, ERP rozhraní a manuální úzká hrdla. Do 14 pracovních dnů nasadíme asistivního agenta do reálného provozu s jasnými akceptačními kritérii a 100% garancí spokojenosti.",
-        items: ["Nezávazné zmapování manuálních procesů a ERP rozhraní", "Písemná specifikace akceptačních kritérií a kalkulace ROI", "14denní funkční pilot se 100% garancí spokojenosti"],
+        items: ["Nezávazné zmapování manuálních procesů a ERP rozhraní", "Písemná specifikace akceptačních kritérií a kalkulace ROI", "14denní funkční pilot se 100% garancí spokojenosti na implementaci"],
       },
       {
         tag: "PILÍŘ 02",
@@ -594,20 +594,20 @@ const dict = {
       },
     ],
 
-    stackEyebrow: "04 · EKOSYSTÉM & INTEGRACE",
+    stackEyebrow: "EKOSYSTÉM & INTEGRACE",
     stackTitle: "Propojíme se přímo s tím, co už ve firmě běží. Bez migrace dat.",
     stackSub: "Nenutíme vás měnit zavedené ERP, CRM ani pokladní systémy. Stavíme spolehlivou asistivní vrstvu mezi vaším stávajícím softwarem a moderní inženýrskou AI infrastrukturou.",
     stackErpLabel: "PODPOROVANÁ ERP & PODNIKOVÉ SYSTÉMY",
     stackAiLabel: "AI, AUTOMATIZACE & INŽENÝRSKÁ INFRASTRUKTURA",
 
-    aboutEyebrow: "05 · INŽENÝRSKÉ ZÁZEMÍ & VÝVOJOVÝ TÝM",
-    aboutTitle: "Lidé z ČVUT a MFF UK za vývojem. Zkušenosti s AI z akademického prostředí.",
+    aboutEyebrow: "INŽENÝRSKÉ ZÁZEMÍ & VÝVOJOVÝ TÝM",
+    aboutTitle: "Inženýrské zázemí v geodatech a aplikované AI. Žádné teoretické studie.",
     aboutSub:
-      "Nestavíme povrchní no-code šablony ani křehké integrace. Náš vývojový tým spojuje akademické zázemí v teoretické i aplikované AI z ČVUT a MFF UK, letité zkušenosti se zpracováním geoprostorových a katastrálních dat a nekompromisní produkční softwarový vývoj.",
-    aboutBizTitle: "AKADEMICKÝ VÝZKUM V AI & STROJOVÉM UČENÍ",
-    aboutBizRole: "ČVUT / MFF UK · LOKÁLNÍ MODELY & RAG",
+      "Nestavíme povrchní no-code šablony ani křehké integrace. AerisQ staví na pevném inženýrském zázemí (ČZU, GIS, DPZ a katastr nemovitostí ČÚZK), praktických zkušenostech s vývojem rozsáhlých datových pipeline a nekompromisním zakázkovém softwarovém inženýrství.",
+    aboutBizTitle: "APLIKOVANÉ STROJOVÉ UČENÍ & LOKÁLNÍ MODELY",
+    aboutBizRole: "ČZU & APLIKOVANÉ AI PIPELINE · PRIVÁTNÍ MODELY",
     aboutBizDesc:
-      "Máme univerzitní a akademický background v AI z ČVUT a MFF UK. Rozumíme matematice transformerů, trénování a fine-tuningu lokálních open-weight modelů (Llama, DeepSeek), embeddingovým prostorům i multimodálnímu vidění pro technické výkresy. Stavíme řešení, která jsou algoritmicky přesná a plně verifikovatelná.",
+      "Rozumíme reálnému nasazení lokálních open-weight modelů, embeddingovým prostorům, RAG architekturám i multimodálnímu vytěžování dat z nestrukturovaných podkladů. Stavíme řešení, která jsou algoritmicky robustní, verifikovatelná a bezpečně oddělená od veřejných cloudů.",
     aboutAiTitle: "GEOPROSTOROVÁ DATA, DPZ & KATASTR ČÚZK",
     aboutAiRole: "PROSTOROVÁ INTELIGENCE · SATELITY, ÚZEMNÍ PLÁNY & WFS",
     aboutAiDesc:
@@ -616,12 +616,12 @@ const dict = {
     aboutSweRole: "BEZ PROSTŘEDNÍKŮ · PŘÍMÝ AUTOR KÓDU",
     aboutSweDesc:
       "Od úvodního technického auditu po nasazení do produkce jednáte přímo s lidmi z vývoje, kteří váš systém navrhují a sami kódují. Žádní obchodníci přeposílající e-maily ani přeprodej cizích řešení. Každý náš řádek kódu má konkrétního autora, který ručí za stabilitu systému.",
-    aboutTrust1: "Zázemí v AI z ČVUT a MFF UK",
+    aboutTrust1: "Inženýrské zázemí (ČZU, GIS, DPZ)",
     aboutTrust2: "Geoprostorová analýza & katastr ČÚZK",
     aboutTrust3: "Přímý kontakt s vývojáři bez obchodníků",
     aboutTrust4: "On-Premise nebo privátní EU Cloud (GDPR)",
 
-    thinkEyebrow: "06 · PRODUKČNÍ PROJEKTY & VÝSLEDKY",
+    thinkEyebrow: "PRODUKČNÍ PROJEKTY & VÝSLEDKY",
     thinkTitle: "Produkční nasazení u klientů s měřitelnou návratností.",
     thinkSub:
       "Neukazujeme teoretické experimenty ani obecný hype. Každý náš systém běží přímo nad reálnými daty v ostrém provozu a jeho přínos kvantifikujeme podle tvrdých provozních metrik — úspory hodin technických týmů, propustnosti zakázek a eliminace manuální chybovosti.",
@@ -634,50 +634,50 @@ const dict = {
       {
         kicker: "V PROVOZU · HOTEL & RESORT",
         tag: "HOTELNICTVÍ & RESTAURACE",
-        title: "Komplexní provozní AI vrstva resortu: Od cizojazyčného hosta po koordinaci kuchyně a směn",
-        subhead: "Ostrý provoz pro hotelový resort, restauraci a wellness — úspora 4 hodin denně na recepci a automatické vytěžování dodacích listů.",
-        problem: "Recepce trávila 4+ hodin denně přepisem rezervací a cizojazyčných e-mailů. V restauraci vázla komunikace mezi placem a kuchyní (ztracené lístky, neznalost stavu surovin) a směny úklidu i wellness se plánovaly odhadem bez vazby na obsazenost.",
-        solution: "Multimodální AI concierge ve 20+ jazycích napojený na PMS odbavuje dotazy a dynamicky prodává volné wellness a stoly. Personál na place má tablet napojený přímo na sklad surovin v kuchyni a směny se automaticky rozvrhují dle predikované obsazenosti.",
-        tagList: ["Hotelový resort", "Hotelové PMS", "Multilingual Concierge", "Plánování směn", "Gastro POS / Kuchyně", "Vytěžování dodáků"],
+        title: "Provozní AI vrstva resortu: Vícejazyčná komunikace a mobilní OCR dodáků",
+        subhead: "Ostrý provoz pro hotelový resort a restauraci — úspora 4 hodin denně na recepci a okamžité načítání dodacích listů do pokladny.",
+        problem: "Recepce trávila 4+ hodin denně přepisem rezervací a cizojazyčných e-mailů. V restauraci a kuchyni personál po večerech ručně přepisoval papírové dodací listy do pokladního skladu.",
+        solution: "Multimodální AI concierge ve 20+ jazycích připravuje odpovědi ke schválení personálem (HITL). Kuchař vyfotí dodací list mobilem a příjemka se do 4 sekund zaeviduje do pokladního systému.",
+        tagList: ["Hotelový resort", "20+ jazyků", "Schválení personálem (HITL)", "Mobilní OCR dodáků", "Gastro POS"],
         safeUrl: "/case-studies/resort",
         demoUrl: "/demo/resort?lang=en",
       },
       {
         kicker: "V PROVOZU",
         tag: "REALITY & DEVELOPMENT",
-        title: "Autonomní screening akvizic z katastru a prověřování developerských příležitostí",
-        subhead: "Reálný, nasazený nástroj pro developerského klienta — zkrácení prověření pozemku z týdne na 3 minuty.",
-        problem: "Developer potřeboval průběžně sledovat trh v Praze a severních Čechách a najít nemovitosti podle investičních kritérií. Dříve na to najímal nákladný externí scouting tým a ruční prověřování v katastru trvalo dny.",
-        solution: "Nástroj nepřetržitě monitoruje realitní inzerci, dražby a insolvence, napojuje se na katastr nemovitostí (ČÚZK) a okamžitě generuje akviziční report s rozpadem vlastníků, podílů, břemen a cenových map lokality.",
-        tagList: ["Katastr nemovitostí (ČÚZK)", "Vlastnická struktura", "Investiční akviziční list", "Cenové mapy"],
+        title: "Screening akvizic z katastru, investiční modely a sledování rekonstrukcí",
+        subhead: "Reálný nástroj pro developera — zkrácení prověření katastru z týdne na 3 minuty a nová aplikace pro evidenci rekonstrukcí.",
+        problem: "Developer potřeboval průběžně sledovat trh a prověřovat nemovitosti podle investičních kritérií. Ruční lustrace listů vlastnictví v katastru trvala dny a chyběl jednotný přehled o rozpočtech rekonstrukcí.",
+        solution: "Systém monitoruje realitní trh a insolvenční rejstřík (ISIR), přes ČÚZK WSGP stahuje listy vlastnictví s rozpadem břemen a spoluvlastníků, počítá výnosový model a eviduje rozpočty rekonstrukcí.",
+        tagList: ["Katastr nemovitostí (ČÚZK)", "Insolvence (ISIR)", "Investiční kalkulace", "Sledování rekonstrukcí"],
         safeUrl: "/case-studies/developer",
         demoUrl: "/demo/developer?lang=en",
       },
       {
         kicker: "V PROVOZU",
         tag: "E-COMMERCE & LOGISTIKA",
-        title: "Autonomní back-office e-shopu: Expedice, vratky, párování plateb a dodavatelské feedy",
-        subhead: "Reálné nasazení pro e-commerce klienta — automatizace vratek, párování plateb a expedice.",
-        problem: "Zákaznická podpora a účtárna tráví hodiny ručním dohledáváním vratek, párováním plateb s chybným variabilním symbolem a nočním přepisováním ceníků z nestrukturovaných dodavatelských feedů.",
-        solution: "AI vrstva přímo napojená na e-shop a ERP: automatické posouzení vratek z fotky, automatické spárování plateb z bankovního výpisu a okamžitá synchronizace dodavatelských ceníků s dynamickým výpočtem marže.",
-        tagList: ["E-Commerce & WMS Webhooky", "Automatizace vratek", "Párování plateb", "Dynamické marže"],
+        title: "Katalogová AI pipeline, fakturace v ERP a samoobslužné vratky",
+        subhead: "Reálné nasazení pro e-commerce: produktové popisy a fotky se schválením, párování plateb a faktur v ERP a kanál vratek.",
+        problem: "Zákaznická podpora a účtárna trávily hodiny ručním dohledáváním vratek a párováním plateb. Copywriteři nestíhali generovat popisky pro stovky nových položek z dodavatelských feedů.",
+        solution: "AI pipeline připravuje produktové texty a fotky ke schválení (HITL), automaticky páruje platby a vystavuje faktury v ERP a samoobslužný vratkový kanál odbaví žádosti zákazníků online.",
+        tagList: ["Katalogová AI pipeline", "Fakturace v ERP", "Párování plateb", "Samoobslužné vratky"],
         safeUrl: "/case-studies/ecommerce",
         demoUrl: "/demo/ecommerce?lang=en",
       },
       {
         kicker: "V PROVOZU",
         tag: "STROJÍRENSTVÍ & ZAKÁZKOVÁ VÝROBA",
-        title: "Vytěžování technických výkresů, kapacitní plánování CNC strojů a rozpis směn",
-        subhead: "Reálný projekt pro kovoobráběcí firmu — zkrácení tvorby nabídky z 3 dnů na 20 minut.",
-        problem: "Technologové ručně přepisovali kótování a materiály z PDF výkresů do kalkulací a plánovači ručně skládali pořadí zakázek na CNC strojích a směny lidí podle aktuální docházky a zakázek.",
-        solution: "Multimodální pipeline čte PDF výkresy a CAD specifikace, sestaví položkový kusovník zakázky (BOM), ověří dostupnost tyčoviny a nástrojů ve vašem ERP, naplánuje optimální frontu na strojích a navrhne obsazení směn.",
-        tagList: ["CAD/PDF Vytěžování", "Integrace podnikového ERP", "Kapacitní plánování CNC", "Shift Scheduling"],
+        title: "Předkalkulace zakázek z historie v ERP: AI návrh norem a nabídky do 20 minut",
+        subhead: "Reálný projekt pro strojírenskou firmu — odhad cen a pracnosti z minulých zakázek se schválením technologem (zkrácení ze 3 dnů na 20 minut).",
+        problem: "Technologové ručně přepisovali kótování a materiály do tabulek a dohledávali historii podobných zakázek v ERP, což zdržovalo odeslání nabídek o několik dní.",
+        solution: "AI model vyhledá v historii ERP zakázek podobné díly a navrhne technologické časy i ceny. Technolog návrh zkontroluje (Human-in-the-Loop) a nabídka odchází do 20 minut.",
+        tagList: ["Historie zakázek v ERP", "Předkalkulace norem", "Human-in-the-Loop", "Nabídky do 20 min"],
         safeUrl: "/case-studies/strojirenstvi",
         demoUrl: "/demo/strojirenstvi?lang=en",
       },
     ],
 
-    roadmapEyebrow: "07 · METODIKA & INTEGRACE",
+    roadmapEyebrow: "METODIKA & INTEGRACE",
     roadmapTitle: "Jak nasazujeme AI systémy do ostrého provozu.",
     roadmapBadge: "5 FÁZÍ K AUTONOMII",
     roadmapSub: "Nestavíme teoretické studie do šuplíku. Každá etapa má přesně měřitelné metriky, garantovaný výstup a jasné rozhodovací milníky.",
@@ -709,7 +709,7 @@ const dict = {
     phase05Desc:
       "Váš tým má systém plně pod kontrolou, ale nezůstáváte na něj sami. Přebíráme kontinuální dohled, ladění přesnosti modelů, bezpečnostní aktualizace a garantované SLA. V rámci měsíčního partnerství fungujeme jako váš externí seniorní AI inženýrský tým pro další rozvoj automatizací.",
 
-    compareEyebrow: "08 · V ČEM JSME JINÍ",
+    compareEyebrow: "V ČEM JSME JINÍ",
     compareTitle: "Technologická preciznost vs. obecné poradenské studie",
     compareSub:
       "Přehledné srovnání přístupů na trhu: od obecných poradenských studií po funkční asistivní vrstvu přímo ve vašem ERP.",
@@ -724,7 +724,7 @@ const dict = {
       { who: "AerisQ (Inženýrská preciznost)", what: "Asistivní AI vrstva nad vaším ERP, odladění na reálných datech a 100% vlastnictví kódu", where: "Navrhneme funkční asistivní vrstvu nad vaším ERP, nasadíme funkční pilot s předem danými akceptačními kritérii a ručíme za stabilitu se smluvním SLA.", isUs: true },
     ],
 
-    notForEveryoneEyebrow: "09 · ROZUMNÁ OČEKÁVÁNÍ",
+    notForEveryoneEyebrow: "ROZUMNÁ OČEKÁVÁNÍ",
     notForEveryoneTitle: "Kdy pro vás nejsme vhodný partner",
     notForEveryoneSub:
       "Vážíme si vašeho i našeho času. Spolupráce dává smysl pouze tehdy, když dokážeme doručit prokazatelnou provozní hodnotu a vedení firmy je reálně zapojeno.",
@@ -757,7 +757,7 @@ const dict = {
     workshopBannerCta: "Zobrazit formáty přednášek & workshopů →",
     workshopBannerHref: "/nabidka/trenink-a-prednasky",
 
-    slaEyebrow: "09 · BEZPEČNOST & ZÁRUKY",
+    slaEyebrow: "BEZPEČNOST & ZÁRUKY",
     slaTitle: "Bezpečnost, SLA a checklist spolehlivosti.",
     gdprTitle: "ZERO DATA RETENTION & OCHRANA KNOW-HOW",
     gdprDesc: "Právně závazná garance: Žádná firemní data, ceníky ani smlouvy nejsou použity k trénování základních modelů. Plná compliance s GDPR a možnost 100% On-Premise izolace.",
@@ -772,7 +772,7 @@ const dict = {
 
     statusBarLine: "SYSTÉM V PROVOZU // ZABEZPEČENÁ DATA (GDPR) // NASAZENÍ BEZ VÝPADKU",
 
-    auditEyebrow: "11 · TECHNICKÝ AUDIT & STRATEGICKÝ BLUEPRINT",
+    auditEyebrow: "TECHNICKÝ AUDIT & STRATEGICKÝ BLUEPRINT",
     auditTitle: "Zjistěte přesně, kde vaše firma ztrácí marži. Získejte blueprint řešení.",
     auditScarcity: "Přímá technická konzultace s vývojáři · Limitovaná měsíční kapacita",
     estimateLabel: "PŘEDBĚŽNÝ ODHAD ÚSPOR",
@@ -814,17 +814,17 @@ const dict = {
     newsletterCta: "Odebírat",
     newsletterConfirmed: "Přihlášeno — vítejte na palubě.",
 
-    homeFaqEyebrow: "10 · ČASTÉ DOTAZY",
+    homeFaqEyebrow: "ČASTÉ DOTAZY",
     homeFaqTitle: "Než napíšete, přečtěte si tohle",
     homeFaqItems: [
       { q: "Proč nestačí koupit hotový AI nástroj nebo no-code automatizaci typu Zapier či Make?", a: "Hotové nástroje fungují, dokud nenarazí na výjimku — jiný formát dokladu, neobvyklý dotaz, chybějící pole v ERP. V reálném provozu tvoří výjimky většinu práce. Píšeme kód na míru vašim datům a systémům, ne univerzální šablonu." },
       { q: "Měli jsme agenturu, co po odevzdání kódu zmizela. Jak to řešíte vy?", a: "Proto je součástí nabídky i SLA retainer. Po nasazení systém běží pod naším dohledem s garantovanou reakční dobou na incidenty — ne jen předaný repozitář na GitHubu a konec komunikace." },
       { q: "Jak probíhá úvodní audit a je skutečně nezávazný?", a: "Ano, úvodní 20minutová technická konzultace a základní posouzení proveditelnosti jsou zcela bezplatné a nezávazné. Otevřeně zhodnotíme vaše systémy a řekneme na rovinu, zda pro vás má AI smysl. Pokud se dohodneme na realizaci, následuje 14denní pilot za fixní cenu s garancí splnění dohodnutých akceptačních kritérií." },
       { q: "Jak garantujete bezpečnost dat a vyloučení trénování veřejných AI modelů na našem know-how?", a: "Smluvně i technicky na 3 úrovních: 1) Smluvní garance Zero Data Retention (ZDR) — využíváme výhradně zabezpečená enterprise API s právně závazným zákazem ukládání a trénování na datech klienta (plná GDPR compliance). 2) Architektonická izolace — datové toky jsou šifrovány (AES-256 / TLS 1.3) a vektorové databáze běží v privátní podsíti. 3) Pro provozy s přísným bezpečnostním režimem a ochranou know-how nasazujeme open-weight modely (např. Llama) 100% On-Premise na vašem vlastním hardware za firewallem bez jakéhokoliv připojení do veřejného internetu." },
-      { q: "Proč zvolit specializovanou inženýrskou firmu místo generické velké poradenské agentury (Big 4)?", a: "Velké poradenské domy prodávají stostránkové PowerPoint studie zpracované juniorními analytiky, ale reálný vývoj a integraci outsourcují. V AerisQ jednáte od prvního dne přímo s vývojáři s akademickým zázemím v AI (ČVUT, MFF UK), praxí v analýze geodat a integraci podnikových ERP systémů. Nenavrhujeme teoretické roadmapy — stavíme přesný produkční kód přímo do vašeho ERP/CRM a ručíme za stabilitu systému se smluvním SLA." },
+      { q: "Proč zvolit specializovanou inženýrskou firmu místo generické velké poradenské agentury (Big 4)?", a: "Velké poradenské domy prodávají stostránkové PowerPoint studie zpracované juniorními analytiky, ale reálný vývoj a integraci outsourcují. V AerisQ jednáte od prvního dne přímo se zakladatelem Petrem Žákem (inženýrské zázemí ČZU v analýze geodat, DPZ a katastru nemovitostí) a našimi vývojáři. Nenavrhujeme teoretické roadmapy — stavíme přesný produkční kód přímo do vašeho ERP/CRM a ručíme za stabilitu systému se smluvním SLA." },
     ],
 
-    sectorsHomeEyebrow: "03 · SPECIALIZOVANÁ ODVĚTVÍ",
+    sectorsHomeEyebrow: "SPECIALIZOVANÁ ODVĚTVÍ",
     sectorsHomeTitle: "Provozy, kterým rozumíme zevnitř.",
     oboryCards: [
       {

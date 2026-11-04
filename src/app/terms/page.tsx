@@ -65,7 +65,7 @@ export default async function TermsPage({
               marginTop: 12,
             }}
           >
-            {isEn ? "Version 2.4 · Effective since October 2026 · Czech Commercial Code compliant" : "Verze 2.4 · Účinnost od října 2026 · V souladu se zákonem č. 89/2012 Sb. (občanský zákoník)"}
+            {isEn ? "Version 2.5 · Effective since November 2026 · Czech Commercial Code compliant" : "Verze 2.5 · Účinnost od listopadu 2026 · V souladu se zákonem č. 89/2012 Sb. (občanský zákoník)"}
           </p>
         </div>
 
@@ -93,8 +93,8 @@ export default async function TermsPage({
                 <>
                   These Terms of Service govern the delivery of software development, artificial intelligence systems integration,
                   feasibility audits, pilot deployments, and technical advisory provided by <strong>Petr Žák</strong> (operator of the
-                  AerisQ technology platform and engineering services, registered sole proprietor / independent contractor, ID: 24016926, based in the
-                  Czech Republic, email: <a href="mailto:petr@aerisq.cz" style={{ color: "#34d399", textDecoration: "none" }}>petr@aerisq.cz</a>,
+                  AerisQ technology platform and engineering services, registered sole proprietor / independent contractor under Czech law, ID (IČO): 24016926,
+                  email: <a href="mailto:petr@aerisq.cz" style={{ color: "#34d399", textDecoration: "none" }}>petr@aerisq.cz</a>,
                   hereinafter &quot;AerisQ&quot; or &quot;Provider&quot;) to corporate clients (&quot;Client&quot;).
                   AerisQ engages exclusively in B2B engineering services; our offerings are not directed at retail consumers.
                 </>
@@ -102,7 +102,7 @@ export default async function TermsPage({
                 <>
                   Tyto Všeobecné obchodní podmínky upravují poskytování softwarového vývoje, integrace systémů umělé inteligence,
                   posouzení proveditelnosti, pilotních implementací a technických konzultací poskytovaných <strong>Petrem Žákem</strong> (provozovatel
-                  technologické platformy a inženýrských služeb AerisQ, podnikající fyzická osoba zapsaná v živnostenském rejstříku, IČO: 24016926, se sídlem v České republice,
+                  technologické platformy a inženýrských služeb AerisQ, fyzická osoba podnikající dle živnostenského zákona, IČO: 24016926,
                   kontaktní e-mail: <a href="mailto:petr@aerisq.cz" style={{ color: "#34d399", textDecoration: "none" }}>petr@aerisq.cz</a>,
                   dále jen „AerisQ“ nebo „Poskytovatel“) firemním zákazníkům („Objednatel“).
                   Všechny smluvní vztahy jsou uzavírány výhradně v režimu B2B (mezi podnikateli).
@@ -114,21 +114,21 @@ export default async function TermsPage({
           {/* Section 2: Feasibility, Pilot & Guarantee */}
           <section style={{ background: "rgba(52, 211, 153, 0.04)", border: "1px solid rgba(52, 211, 153, 0.2)", borderRadius: 8, padding: 22 }}>
             <h2 style={{ color: "#34d399", fontSize: 18, fontWeight: 700, margin: "0 0 10px" }}>
-              {isEn ? "2. Feasibility Scoping, 14-Day Pilot Structure & Satisfaction Guarantee" : "2. Posouzení proveditelnosti, struktura 14denního pilotu a podmínky garance"}
+              {isEn ? "2. Feasibility Scoping, 14-Business-Day Pilot & Implementation Guarantee" : "2. Posouzení proveditelnosti, struktura pilotu (14 pracovních dnů) a garance na implementační část"}
             </h2>
             <div style={{ margin: 0, lineHeight: 1.6, display: "flex", flexDirection: "column", gap: 12 }}>
               {isEn ? (
                 <>
                   <p style={{ margin: 0 }}>
                     Initial technical consultation and basic feasibility review (checking ERP endpoints and workflow bottlenecks) are provided <strong>free of charge and without obligation</strong>.
-                    Upon mutual agreement, the engagement proceeds to a structured 14-day production pilot consisting of two distinct pricing components:
+                    Upon mutual agreement, the engagement proceeds to a structured 14-business-day production pilot consisting of two distinct pricing components:
                   </p>
                   <ul style={{ paddingLeft: 20, margin: 0 }}>
                     <li>
                       <strong>Infrastructure &amp; Setup Fee:</strong> Covers direct technical expenditure for configuring isolated environments, secure API bridges, and repository provisioning. This fee is fixed, non-refundable, and payable prior to project kickoff.
                     </li>
                     <li>
-                      <strong>Implementation Success Fee:</strong> Subject to our <strong>100% satisfaction guarantee</strong>. If the delivered pilot fails to demonstrate the agreed acceptance criteria within the 14-day evaluation window, the Client is not billed this fee.
+                      <strong>Implementation Success Fee:</strong> Subject to our <strong>implementation satisfaction guarantee</strong>. If the delivered pilot fails to demonstrate the agreed acceptance criteria within the 14-business-day evaluation window, the Client is not billed this implementation fee.
                     </li>
                   </ul>
                   <p style={{ margin: 0 }}>
@@ -145,18 +145,18 @@ export default async function TermsPage({
                 <>
                   <p style={{ margin: 0 }}>
                     Úvodní 20minutová technická konzultace a základní posouzení proveditelnosti (prověření rozhraní ERP, struktury dat a úzkých hrdel) probíhá <strong>zcela bezplatně a nezávazně</strong>.
-                    Při oboustranné shodě následuje 14denní funkční pilotní projekt rozdělený do dvou transparentních složek:
+                    Při oboustranné shodě následuje funkční pilotní projekt v délce 14 pracovních dnů rozdělený do dvou transparentních složek:
                   </p>
                   <ul style={{ paddingLeft: 20, margin: 0 }}>
                     <li>
                       <strong>Poplatek za přípravu infrastruktury (Setup Fee):</strong> Pokrývá přímé technické náklady na konfiguraci izolovaného běhového prostředí, zabezpečených API můstků a inicializaci repozitáře. Tento poplatek je fixní, nevratný a splatný před zahájením prací.
                     </li>
                     <li>
-                      <strong>Implementační poplatek za pilotní řešení (Success Fee):</strong> Podléhá naší <strong>100% garanci spokojenosti</strong>. Pokud pilot ve 14denní lhůtě neprokáže sjednaná akceptační kritéria, tato částka se Objednateli neúčtuje.
+                      <strong>Implementační poplatek za pilotní řešení (Success Fee):</strong> Podléhá naší <strong>garanci na implementační část</strong>. Pokud pilot ve lhůtě 14 pracovních dnů neprokáže sjednaná akceptační kritéria, tato implementační částka se Objednateli neúčtuje.
                     </li>
                   </ul>
                   <p style={{ margin: 0 }}>
-                    <strong>Podmínky platnosti garance spokojenosti:</strong>
+                    <strong>Podmínky platnosti garance na implementační část:</strong>
                     <br />
                     1. <em>Písemná akceptační kritéria:</em> Cílová kritéria (např. konkrétní zkrácení doby odbavení nebo parametry vytěžení) musí být exaktně měřitelná a oboustranně písemně odsouhlasena před zahájením prací.
                     <br />
@@ -208,12 +208,12 @@ export default async function TermsPage({
             </h2>
             <ul style={{ paddingLeft: 20, margin: "10px 0" }}>
               <li>
-                <strong>{isEn ? "Phase 1 — Feasibility Scoping & Acceptance Criteria (1–3 days):" : "Fáze 1 — Posouzení proveditelnosti a zadání (1–3 dny):"}</strong>{" "}
+                <strong>{isEn ? "Phase 1 — Feasibility Scoping & Acceptance Criteria (1–3 business days):" : "Fáze 1 — Posouzení proveditelnosti a zadání (1–3 pracovní dny):"}</strong>{" "}
                 {isEn ? "Free technical consultation, NDA execution, read-only ERP access validation, and definition of measurable acceptance criteria for the pilot." : "Bezplatná úvodní konzultace, podpis NDA, prověření read-only či testovacího přístupu do ERP a stanovení písemných akceptačních kritérií pilotu."}
               </li>
               <li>
-                <strong>{isEn ? "Phase 2 — Functional 14-Day Production Pilot (up to 14 business days):" : "Fáze 2 — Funkční produkční pilot (do 14 pracovních dnů):"}</strong>{" "}
-                {isEn ? "Deployment of the first assistive agent operating live over real data with human-in-the-loop validation, backed by our 100% satisfaction guarantee." : "Nasazení prvního asistivního agenta do ostrého provozu (v asistivním režimu s lidským schválením) za fixní cenu s garancí splnění dohodnutých kritérií."}
+                <strong>{isEn ? "Phase 2 — Functional Production Pilot (14 business days):" : "Fáze 2 — Funkční produkční pilot (14 pracovních dnů):"}</strong>{" "}
+                {isEn ? "Deployment of the first assistive agent operating live over real data with human-in-the-loop validation, backed by our implementation satisfaction guarantee." : "Nasazení prvního asistivního agenta do ostrého provozu (v asistivním režimu s lidským schválením) za fixní cenu s garancí splnění dohodnutých kritérií na implementační část."}
               </li>
               <li>
                 <strong>{isEn ? "Phase 3 — Full Scale Deployment, Code Handover & SLA:" : "Fáze 3 — Škálování, předání kódu a servisní podpora:"}</strong>{" "}
@@ -229,20 +229,64 @@ export default async function TermsPage({
             </h2>
             <p>
               {isEn
-                ? "Invoicing takes place based on agreed milestone completions with standard 14-day payment terms. Ongoing production maintenance and SLA coverage (including priority incident response under 4 hours for critical severity) are governed by dedicated Service Level Agreements tailored to the client's uptime requirements."
-                : "Fakturace probíhá na základě schválených milníků se standardní splatností 14 dnů. Následný provozní dohled, aktualizace a servisní podpora (SLA) jsou specifikovány v samostatné smlouvě o podpoře s garantovanou reakční dobou do 4 hodin u kritických incidentů."}
+                ? "Invoicing takes place based on agreed milestone completions with standard 14-day payment terms. Ongoing production maintenance and SLA coverage (including priority incident response under 4 hours during business days, Mon–Fri 9:00–17:00 CET, for critical severity) are governed by dedicated Service Level Agreements tailored to the client's uptime requirements."
+                : "Fakturace probíhá na základě schválených milníků se standardní splatností 14 dnů. Následný provozní dohled, aktualizace a servisní podpora (SLA) jsou specifikovány v samostatné smlouvě o podpoře s garantovanou reakční dobou do 4 hodin v pracovní dny (Po–Pá 9:00–17:00 CET) u kritických incidentů."}
             </p>
           </section>
 
-          {/* Section 7 */}
+          {/* Section 7: Limitation of Liability */}
+          <section style={{ background: "rgba(255, 255, 255, 0.03)", border: "1px solid rgba(255, 255, 255, 0.12)", borderRadius: 8, padding: 22 }}>
+            <h2 style={{ color: "#fafafa", fontSize: 19, fontWeight: 700, margin: "0 0 12px", letterSpacing: "-.01em" }}>
+              {isEn ? "7. Limitation of Liability" : "7. Omezení odpovědnosti za škodu"}
+            </h2>
+            <div style={{ margin: 0, lineHeight: 1.65, display: "flex", flexDirection: "column", gap: 10 }}>
+              {isEn ? (
+                <>
+                  <p style={{ margin: 0 }}>
+                    Given that bespoke software and AI components integrate with existing client enterprise infrastructures (ERP, CRM, WMS, PMS), the parties agree pursuant to Section 2898 of Act No. 89/2012 Coll. (Czech Civil Code) on the following explicit limitation of liability:
+                  </p>
+                  <ul style={{ paddingLeft: 20, margin: 0 }}>
+                    <li>
+                      <strong>Aggregate Financial Cap:</strong> The Provider&apos;s total aggregate liability for any damage, loss, or claims arising out of or related to the performance of services shall be strictly capped at the total amount actually paid by the Client to the Provider for the specific project milestone or pilot stage giving rise to the claim.
+                    </li>
+                    <li>
+                      <strong>Exclusion of Consequential Damages:</strong> The Provider shall under no circumstances be liable for lost profits, loss of business opportunities, operational interruptions, loss of data caused by third-party database corruption, or any indirect or consequential damages.
+                    </li>
+                    <li>
+                      <strong>Mandatory Statutory Exceptions:</strong> In accordance with mandatory provisions of Czech law, the limitation of liability does not apply to damage caused intentionally or through gross negligence.
+                    </li>
+                  </ul>
+                </>
+              ) : (
+                <>
+                  <p style={{ margin: 0 }}>
+                    Vzhledem k tomu, že zakázkový software a AI komponenty se integrují do stávající podnikové infrastruktury Objednatele (ERP, CRM, WMS, PMS), smluvní strany v souladu s § 2898 zákona č. 89/2012 Sb., občanský zákoník, sjednávají následující omezení odpovědnosti za škodu:
+                  </p>
+                  <ul style={{ paddingLeft: 20, margin: 0 }}>
+                    <li>
+                      <strong>Finanční limit odpovědnosti:</strong> Celková úhrnná odpovědnost Poskytovatele za veškeré škody a újmy vzniklé v souvislosti s poskytováním služeb či provozem softwaru je omezena maximální částkou odpovídající celkové odměně skutečně uhrazené Objednatelem Poskytovateli za konkrétní zakázku či pilotní fázi, v níž ke škodní události došlo.
+                    </li>
+                    <li>
+                      <strong>Vyloučení ušlého zisku a nepřímých škod:</strong> Poskytovatel neodpovídá za ušlý zisk, ztrátu obchodních příležitostí, přerušení provozu, poškození dobrého jména ani za jakékoliv nepřímé či následné škody.
+                    </li>
+                    <li>
+                      <strong>Zákonné výjimky:</strong> Omezení odpovědnosti se v souladu s kogentními ustanoveními právního řádu nevztahuje na škodu způsobenou úmyslně nebo z hrubé nedbalosti.
+                    </li>
+                  </ul>
+                </>
+              )}
+            </div>
+          </section>
+
+          {/* Section 8: Governing Law */}
           <section>
             <h2 style={{ color: "#fafafa", fontSize: 19, fontWeight: 700, margin: "0 0 12px", letterSpacing: "-.01em" }}>
-              {isEn ? "7. Governing Law & Dispute Resolution" : "7. Rozhodné právo a řešení sporů"}
+              {isEn ? "8. Governing Law & Dispute Resolution" : "8. Rozhodné právo a řešení sporů"}
             </h2>
             <p>
               {isEn
-                ? "All contractual relations between AerisQ and the Client are governed exclusively by the laws of the Czech Republic. The parties agree to resolve any disagreements primarily through amicable executive negotiation. Should mutual resolution not be reached, the competent courts of Prague, Czech Republic, hold exclusive jurisdiction."
-                : "Veškeré smluvní vztahy mezi AerisQ a Objednatelem se řídí právním řádem České republiky, zejména zákonem č. 89/2012 Sb., občanský zákoník. Případné spory budou přednostně řešeny smírným jednáním statutárních zástupců. Nedojde-li k dohodě, je příslušný věcně a místně příslušný soud v Praze."}
+                ? "All contractual relations between AerisQ and the Client are governed exclusively by the laws of the Czech Republic. The parties agree to resolve any disagreements primarily through amicable executive negotiation between authorized representatives of the parties. Should mutual resolution not be reached, the competent courts of Prague, Czech Republic, hold exclusive jurisdiction."
+                : "Veškeré smluvní vztahy mezi AerisQ a Objednatelem se řídí právním řádem České republiky, zejména zákonem č. 89/2012 Sb., občanský zákoník. Případné spory budou přednostně řešeny smírným jednáním oprávněných zástupců smluvních stran. Nedojde-li k dohodě, je věcně a místně příslušný obecný soud v Praze."}
             </p>
           </section>
         </div>

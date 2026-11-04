@@ -9,7 +9,7 @@ const accent = "#34d399";
 export const metadata = {
   title: "14denní produkční AI pilot — AerisQ",
   description:
-    "Funkční AI agent ve vašem provozu do 14 dnů. Bezpečné napojení na vaše ERP, žádná migrace systémů a garance návratnosti.",
+    "Funkční AI agent ve vašem provozu do 14 pracovních dnů. Bezpečné napojení na vaše ERP, žádná migrace systémů a garance na implementační část.",
 };
 
 export default async function PilotPage({
@@ -83,8 +83,8 @@ export default async function PilotPage({
     {
       title: isEn ? "100% Data Sovereignty in EU" : "100% bezpečnost a suverenita dat v EU",
       desc: isEn
-        ? "Your data never leaves the EU and is never used to train public models. We support on-premise deployments or dedicated private cloud VPCs."
-        : "Vaše firemní data nikdy neopouštějí EU a nepoužívají se k trénování cizích modelů. Podporujeme on-premise provoz na vašem železe i privátní cloud.",
+        ? "Your operational data is never used to train external public models. We deploy on dedicated European private infrastructure (Frankfurt) or on-premise on your own hardware."
+        : "Vaše firemní data se nikdy nepoužívají k trénování cizích veřejných modelů. Nasazujeme na zabezpečené evropské infrastruktuře (Frankfurt) nebo on-premise na vašem vlastním hardware.",
     },
     {
       title: isEn ? "Full Code & IP Ownership" : "Plné vlastnictví kódu a modelů",
@@ -150,7 +150,7 @@ export default async function PilotPage({
                 </>
               ) : (
                 <>
-                  Produkční pilot ve vaší firmě do 14 dnů.
+                  Produkční pilot ve vaší firmě do 14 pracovních dnů.
                 </>
               )}
             </h1>
@@ -166,8 +166,8 @@ export default async function PilotPage({
               }}
             >
               {isEn
-                ? "We don't start with endless theoretical workshops or ERP overhauls. Within two weeks, we integrate a dedicated AI pipeline into your live operational data and measure hard hours saved and EBITDA return."
-                : "Nezačínáme měsíčními teoretickými workshopy ani výměnou stávajících systémů. Do 14 dnů nasadíme 1 funkčního AI agenta na vaše reálná data v ERP a změříme přesný dopad na čas lidí i finanční návratnost."}
+                ? "We don't start with endless theoretical workshops or ERP overhauls. Within 14 business days, we integrate a dedicated AI pipeline into your live operational data and measure hard hours saved and EBITDA return."
+                : "Nezačínáme měsíčními teoretickými workshopy ani výměnou stávajících systémů. Do 14 pracovních dnů nasadíme 1 funkčního AI agenta na vaše reálná data v ERP a změříme přesný dopad na čas lidí i finanční návratnost."}
             </p>
 
             <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
@@ -198,7 +198,7 @@ export default async function PilotPage({
                   textDecoration: "none",
                 }}
               >
-                {isEn ? "View 14-Day Timeline ↓" : "14denní harmonogram sprintu ↓"}
+                {isEn ? "View 14-Day Timeline ↓" : "Harmonogram sprintu (14 prac. dnů) ↓"}
               </a>
             </div>
           </div>
@@ -214,8 +214,8 @@ export default async function PilotPage({
           >
             {[
               {
-                val: "14 dní",
-                valEn: "14 Days",
+                val: "14 prac. dnů",
+                valEn: "14 Work Days",
                 lbl: isEn ? "TIME TO LIVE DEPLOYMENT" : "ČAS K OSTRÉMU NASAZENÍ",
                 desc: isEn ? "From first technical call to live operational test" : "Od úvodního hovoru k ostrému testu na vašich datech",
               },

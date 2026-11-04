@@ -354,7 +354,7 @@ input[type=range]{width:100%;accent-color:#10b981;cursor:pointer}
             <svg class="cad-svg" viewBox="0 0 400 180" id="cad-preview"></svg>
             <div style="display:flex;justify-content:space-between;margin-top:10px;font-size:11px;color:#8b949e">
               <span id="draw-file">Soubor: Hridel_prevodovky_revB.pdf (4.2 MB)</span>
-              <span id="draw-stamp">Rohové razítko: ČKD / Zakázka #RFQ-0418</span>
+              <span id="draw-stamp">Rohové razítko: STROJTECH a.s. / Zakázka #RFQ-0418</span>
             </div>
           </div>
 
@@ -394,7 +394,7 @@ input[type=range]{width:100%;accent-color:#10b981;cursor:pointer}
               </div>
               <div style="background:var(--panel);padding:10px;border-radius:6px;border:1px solid var(--border);grid-column:1/-1">
                 <div style="font-size:10.5px;color:#71717a;text-transform:uppercase;font-family:'JetBrains Mono',monospace;margin-bottom:3px">Alokovaný materiál na sérii</div>
-                <div style="font-size:12.5px;color:#34d399;font-weight:600" id="res-mat-total">Tyčovina ⌀ 70 mm celkem 16.5 m (415 kg 42CrMo4, prořez 4.2 %)</div>
+                <div style="font-size:12.5px;color:#34d399;font-weight:600" id="res-mat-total">Tyčovina ⌀ 70 mm celkem 16.5 m (415 kg 42CrMo4, prořez 18.1 %)</div>
               </div>
             </div>
           </div>
@@ -442,7 +442,6 @@ input[type=range]{width:100%;accent-color:#10b981;cursor:pointer}
             <button type="button" class="aq-locked-cta" onclick="window.AerisQDemoAuth.showLockModal('Výpočet normohodin a ceny nabídky')">
               Domluvit 30min technický hovor →
             </button>
-            <a class="aq-admin-unlock-hint" href="/admin">Jste z AerisQ? Přihlaste se v administraci</a>
           </div>
 
           <div class="aq-blur-target" style="display:flex;flex-direction:column;gap:16px">
@@ -544,7 +543,7 @@ input[type=range]{width:100%;accent-color:#10b981;cursor:pointer}
               <div>
                 <div class="mono" style="color:#10b981">NABÍDKOVÁ CENA (BEZ DPH)</div>
                 <div style="font-family:'Unbounded',sans-serif;font-size:20px;font-weight:700" id="total-unit-price">1 264 CZK / ks</div>
-                <div class="muted" style="font-size:12px" id="total-batch-price">Celkem za sérii: 63 200 CZK (50 ks) · Dodání: 14 dní</div>
+                <div class="muted" style="font-size:12px" id="total-batch-price">Celkem za sérii: 63 200 CZK (50 ks) · Dodání: 14 pracovních dní</div>
               </div>
               <button type="button" class="btn primary" id="btn-approve" style="padding:12px 20px;font-size:14px">
                 Schválit nabídku →
@@ -573,11 +572,11 @@ input[type=range]{width:100%;accent-color:#10b981;cursor:pointer}
             </div>
             <div><b>Odběratel:</b> Zákazník #842 (Strojírenský závod ČR)</div>
             <div><b>Položka:</b> <span id="pdf-item">Hřídel převodovky 42CrMo4</span> (50 ks)</div>
-            <div><b>Jednotková cena:</b> <span id="pdf-unit">1 243 CZK bez DPH</span></div>
+            <div><b>Jednotková cena:</b> <span id="pdf-unit">1 264 CZK bez DPH</span></div>
             <div><b>Termín expedice:</b> 14 pracovních dní od potvrzení</div>
             <div style="margin-top:10px;padding-top:8px;border-top:1px solid #ddd;display:flex;justify-content:space-between;font-weight:700">
               <span>Cena celkem bez DPH:</span>
-              <span id="pdf-total">62 150 CZK</span>
+              <span id="pdf-total">63 200 CZK</span>
             </div>
           </div>
           <div style="margin-top:12px;display:flex;gap:8px">
@@ -769,7 +768,7 @@ const OCR_BOXES = {
     { top: '10%', left: '22%', width: '22%', height: '36%', cls: 'ocr-box-green', tag: 'Lícování: ⌀ 45 h6 (Broušení)' },
     { top: '22%', left: '48%', width: '16%', height: '34%', cls: 'ocr-box-blue', tag: 'Drážka: 12 P9 (DIN 6885)' },
     { top: '64%', left: '66%', width: '21%', height: '28%', cls: 'ocr-box-amber', tag: 'GD&T: ↗ 0.015 A (Házivost)' },
-    { top: '78%', left: '5%', width: '36%', height: '18%', cls: 'ocr-box-blue', tag: 'Razítko: 42CrMo4+QT / ČKD' }
+    { top: '78%', left: '5%', width: '36%', height: '18%', cls: 'ocr-box-blue', tag: 'Razítko: 42CrMo4+QT / STROJTECH' }
   ],
   flange: [
     { top: '10%', left: '38%', width: '28%', height: '34%', cls: 'ocr-box-green', tag: 'Rozteč: 8× ⌀ 14 H11 na ⌀ 130' },
@@ -826,7 +825,7 @@ const SCENARIOS = {
     matchMachine: 'Stroj: CNC soustruh Okuma LB3000 · Skutečný čas: 19.2 min / ks',
     matchTime: '18.5 min / ks',
     fileName: 'Soubor: Hridel_prevodovky_revB.pdf (4.2 MB)',
-    stamp: 'Rohové razítko: ČKD / Zakázka #RFQ-0418',
+    stamp: 'Rohové razítko: STROJTECH a.s. / Zakázka #RFQ-0418',
     itemText: 'Hřídel převodovky 42CrMo4'
   },
 
@@ -970,7 +969,7 @@ function updateCalculation() {
   document.getElementById('margin-val').textContent = marginPct + ' %';
   document.getElementById('calc-base').textContent = baseCost.toLocaleString('cs-CZ') + ' Kč / ks';
   document.getElementById('total-unit-price').textContent = price.toLocaleString('cs-CZ') + ' CZK / ks';
-  document.getElementById('total-batch-price').textContent = `Celkem za sérii: ${batchTotal.toLocaleString('cs-CZ')} CZK (${currentQty} ks) · Dodání: 14 dní`;
+  document.getElementById('total-batch-price').textContent = `Celkem za sérii: ${batchTotal.toLocaleString('cs-CZ')} CZK (${currentQty} ks) · Dodání: 14 pracovních dní`;
 
   // PDF Quote Preview
   document.getElementById('pdf-item').textContent = currentSc.itemText;

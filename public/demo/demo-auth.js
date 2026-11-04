@@ -627,9 +627,6 @@
           <a href="${caseStudyUrl}" style="color:#a1a1aa;font-size:11.5px;text-align:center;text-decoration:underline">
             ${isEn ? 'or fill in inquiry form in case study' : 'nebo přejít na podrobnou případovou studii'}
           </a>
-          <a href="/admin" style="color:#71717a;font-size:10.5px;text-align:center;text-decoration:underline;margin-top:4px">
-            ${isEn ? 'AerisQ team member? Sign in to Admin' : 'Jste z AerisQ? Přihlaste se v administraci'}
-          </a>
         </div>
       </div>
     `;

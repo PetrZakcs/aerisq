@@ -7,20 +7,20 @@ const accent = "#34d399";
 
 const CASE_METRICS: Record<string, Record<"cs" | "en", { kpi: string; label: string; payback: string }>> = {
   resort: {
-    cs: { kpi: "-4 HOD / DEN", label: "Úspora času recepce", payback: "Návratnost: 2.1 měsíce" },
-    en: { kpi: "-4 H / DAY", label: "Front-desk time saved", payback: "Payback: 2.1 months" },
+    cs: { kpi: "-4 HOD / DEN", label: "Úspora času recepce", payback: "Návratnost: 2 měsíce" },
+    en: { kpi: "-4 H / DAY", label: "Front-desk time saved", payback: "Payback: 2 months" },
   },
   developer: {
-    cs: { kpi: "1 TÝDEN → 3 MIN", label: "Due-diligence katastru", payback: "První nabídka před konkurencí" },
-    en: { kpi: "1 WEEK → 3 MIN", label: "Land Registry due diligence", payback: "First offer ahead of competitors" },
+    cs: { kpi: "1 TÝDEN → 3 MIN", label: "Due-diligence katastru", payback: "Návratnost: při 1. akvizici" },
+    en: { kpi: "1 WEEK → 3 MIN", label: "Land Registry due diligence", payback: "Payback: at 1st deal" },
   },
   ecommerce: {
-    cs: { kpi: "30 SEKUND", label: "Automatické odbavení vratky", payback: "0 ručních přepisů do ERP" },
-    en: { kpi: "30 SECONDS", label: "Automatic return handling", payback: "0 manual re-entries into the ERP" },
+    cs: { kpi: "DO 3 S / VZOR", label: "Vyřízení vratky v portálu", payback: "0 ručních přepisů do ERP" },
+    en: { kpi: "SUB 3S / RUN", label: "Return intake in portal", payback: "0 manual re-entries into ERP" },
   },
   strojirenstvi: {
-    cs: { kpi: "3 DNY → 20 MIN", label: "Kalkulace výkresu do nabídky", payback: "Návratnost: 2.4 měsíce" },
-    en: { kpi: "3 DAYS → 20 MIN", label: "Drawing costed into a quote", payback: "Payback: 2.4 months" },
+    cs: { kpi: "3 DNY → 20 MIN", label: "Kalkulace výkresu do nabídky", payback: "Návratnost: do 2 měsíců" },
+    en: { kpi: "3 DAYS → 20 MIN", label: "Drawing costed into a quote", payback: "Payback: within 2 months" },
   },
 };
 
