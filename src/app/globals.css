@@ -761,6 +761,8 @@ h6 {
 
   .mobile-nav-trigger {
     display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
   }
 }
 

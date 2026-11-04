@@ -426,6 +426,7 @@ export const manufacturingContent: ByLang<PgDetailContent> = {
       { title: "Start vývoje podle schváleného návrhu", desc: "Pilotní nasazení u vybraných kalkulantů pak jde podle harmonogramu z návrhu." },
     ],
     faq: [
+      { q: "Proč na čtení technických výkresů nestačí běžné ChatGPT nebo komerční OCR?", a: "Výrobní výkres není text — je to 2D geometrie, ISO tolerance (H7, h6, drsnosti Ra) a rozměrové vazby. Běžné modely pletou otočené kóty a halucinují čísla. Náš tým z ČVUT a MFF UK staví deterministické počítačové vidění s geometrickou validací: rozměrové řetězce se matematicky ověřují a co není 100% jisté, předá se technologovi ke schválení. Na CNC stroj se nikdy nedostane vymyšlený rozměr." },
       { q: "Musíme mít vlastní IT oddělení?", a: "Ne. Většina strojírenských firem interní IT programátory nemá — stavíme nástroje tak, aby je snadno ovládal technolog, kalkulant nebo vedoucí výroby." },
       { q: "Co když používáme starší nebo specifický ERP systém?", a: "To je naprosto standardní. Napojujeme se na váš stávající systém přes standardní API, SQL databázi nebo importní rozhraní — nemusíte nic měnit ani migrovat." },
       { q: "Jak je chráněno naše výrobní know-how a výkresy?", a: "Výkresy a výrobní postupy podléhají přísnému NDA a režimu Zero Data Retention. Data nikdy neslouží k trénování externích modelů. V závislosti na vašich bezpečnostních směrnicích běží vytěžování v privátním cloudu v EU nebo 100% On-Premise na vašem vlastním železe bez přístupu k internetu." },
@@ -475,6 +476,7 @@ export const manufacturingContent: ByLang<PgDetailContent> = {
       { title: "Development kickoff on the approved plan", desc: "Pilot deployment with select estimators follows the proposal's timeline." },
     ],
     faq: [
+      { q: "Why can't generic ChatGPT or standard OCR read technical blueprints?", a: "An engineering drawing is geometry, not text — it contains rotated leader lines, GD&T symbols, and strict ISO fits (H7, h6, Ra roughness). Generic models hallucinate numbers and confuse rotated dimensions. Our engineering team from CTU and Charles University built deterministic computer vision with mathematical dimensional chain validation. Any ambiguity is flagged for engineer review — ensuring bad parts are never cut on your CNCs." },
       { q: "Do we need our own internal IT team?", a: "No. Most manufacturing firms we partner with have no internal software team. We build tools meant for process engineers, estimators, and plant managers." },
       { q: "What if we use a legacy or custom ERP system?", a: "That is completely standard. We integrate with your existing setup via APIs, database views, or file exports — no migrations required." },
       { q: "How is our manufacturing IP and CAD data protected?", a: "Your data and drawings never leave your servers and are never used to train public models. Everything runs inside a strictly isolated private environment." },
@@ -1028,6 +1030,7 @@ export const hospitalityContent: ByLang<PgDetailContent> = {
       { title: "Spuštění ostrého pilota s garancí adopce", desc: "Nasazení přímo s personálem na recepci, v kuchyni i provozu." },
     ],
     faq: [
+      { q: "Proč pro hotel či restauraci nenasadit hotového chatbota z no-code platforem?", a: "Generičtí chatboti trpí halucinacemi a konverzačním driftem — snadno hostovi v němčině potvrdí neexistující pokoj, slevu 50 % nebo parkování zdarma, které hotel negarantuje. Náš systém stojí na lingvistických základech z MFF UK a striktních stavových automatech. Neimprovizuje: čte živá data z PMS, přesně dodržuje hotelová pravidla a personálu předkládá hotové koncepty odpovědí k 1-klikovému schválení (Human-in-the-Loop). Hotel má 100% kontrolu nad komunikací ve 20+ jazycích." },
       { q: "Musíme kvůli AI měnit náš stávající rezervační systém nebo pokladnu?", a: "V žádném případě. Stavíme AI agenty jako most nad vašimi stávajícími hotelovými a pokladními systémy přes API." },
       { q: "Jak funguje vytěžování dodacích listů v gastru?", a: "Personál vyfotí papírový dodací list mobilem. Multimodální OCR agent zkontroluje položky a během 4 vteřin zapíše příjemku do pokladního skladu." },
       { q: "Jak je zabezpečena komunikace a osobní údaje hostů dle GDPR?", a: "Veškerá data hostů jsou zpracována v souladu s GDPR, neběží ve veřejných trénovacích modelech a infrastruktura je v zabezpečeném EU cloudu." },
@@ -1075,6 +1078,7 @@ export const hospitalityContent: ByLang<PgDetailContent> = {
       { title: "Live pilot with guaranteed staff adoption", desc: "Deployed directly alongside front-desk and restaurant staff." },
     ],
     faq: [
+      { q: "Why not simply deploy an off-the-shelf chatbot from a no-code platform?", a: "Generic chatbots suffer from hallucination and conversational drift — they easily promise foreign guests unauthorized discounts, free perks, or confirm already-booked rooms. Our architecture is rooted in computational linguistics (Charles Univ) and strict finite-state automata (FSM). It never improvises: it pulls live availability from your PMS, strictly enforces hotel policies, and presents prepared responses to front-desk staff for 1-click review (Human-in-the-Loop). Complete control across 20+ languages." },
       { q: "Do we need to replace our current PMS or POS?", a: "Not at all. We build AI agents as a bridge directly on top of your existing hotel PMS and POS systems via standard APIs." },
       { q: "How does delivery note OCR work in practice?", a: "Staff simply snaps a photo of the paper delivery note on a phone. The OCR model extracts all line items and updates inventory within seconds." },
       { q: "Is guest data compliant with GDPR?", a: "Yes, fully GDPR-compliant with zero training on public models, hosted in private EU cloud infrastructure." },
@@ -1126,6 +1130,7 @@ export const realestateContent: ByLang<PgDetailContent> = {
       { title: "Start vývoje a dodávka pilotu", desc: "Spuštění vývoje podle schváleného harmonogramu s prvním použitelným výstupem do 14 dnů." },
     ],
     faq: [
+      { q: "Proč na analýzu parcel nestačí běžné webové scrapování nebo obecné mapové nástroje?", a: "Katastr nemovitostí (ČÚZK) a územní plánování nejsou jednoduché tabulky — jde o komplexní vektorové polygony, ochranná pásma, věcná břemena a prostorové regulativy. Náš zakladatel má inženýrské zázemí z ČZU v geoinformatice a dálkovém průzkumu Země (DPZ). Stavíme specializované prostorové pipeline napojené na WFS/WMS a RÚIAN, které dokáží v milisekundách zkombinovat geometrii parcely s cenovými mapami a územním plánem bez ručního klikání." },
       { q: "Zvládnou nástroj ovládat stavbyvedoucí v terénu i makléři?", a: "Ano. Rozhraní navrhujeme pro mobilní telefony — stačí namluvit hlasovou poznámku, nahrát fotku z telefonu nebo zadat parcelní číslo." },
       { q: "S jakými rozpočtovými a CRM programy se integrujete?", a: "Podporujeme rozpočtové formáty RTS, KROS, Aspe i vlastní Excel matice. U CRM a realitních systémů se napojujeme na Realman, Salesforce, Pipedrive i interní databáze." },
       { q: "Jak chráníte citlivé akviziční plány a ceny nemovitostí?", a: "Všechna data zůstávají ve vaší izolované infrastruktuře. Nepoužíváme klientská data k trénování žádných veřejných modelů — platí striktní Zero Retention politika." },
@@ -1174,6 +1179,7 @@ export const realestateContent: ByLang<PgDetailContent> = {
       { title: "Development kickoff & pilot deployment", desc: "Kickoff on agreed milestones with the first live operational module delivered within 14 business days." },
     ],
     faq: [
+      { q: "Why isn't generic web scraping or standard mapping enough for land due diligence?", a: "The national land registry (CUZK) and municipal zoning plans are not simple spreadsheets — they are complex spatial polygons, utility easements, and regulatory overlays. Our founder brings engineering roots from CZU in geoinformatics and satellite remote sensing. We engineer spatial pipelines connected directly to WFS/WMS and RUIAN, intersecting parcel geometry with zoning laws and valuation models in milliseconds." },
       { q: "Can site foremen and sales brokers easily use the software?", a: "Yes. The UI is built specifically for mobile phones in high-pressure environments — voice dictation, phone camera uploads, and 1-tap parcel searches." },
       { q: "Which estimating systems and CRMs do you integrate with?", a: "We support RTS, KROS, Aspe, and bespoke Excel formulas. For CRM, we connect via API to Realman, Salesforce, Pipedrive, and proprietary SQL systems." },
       { q: "How are confidential land deals and pricing models secured?", a: "All data lives exclusively in your isolated private environment. We enforce strict zero-retention rules — your business secrets are never used to train external AI models." },

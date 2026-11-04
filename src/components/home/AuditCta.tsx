@@ -287,8 +287,8 @@ const SECTOR_METRICS: Record<SectorKey, SectorMetricConfig> = {
         baseHours: 20,
         shortLabel: { cs: "Vratky & reklamace", en: "Returns portal" },
         focusHighlight: {
-          cs: "70 % vratek vyřešeno samoobslužně bez lidského zásahu",
-          en: "70% of returns resolved self-service without human touch",
+          cs: "Samoobslužné nahlášení vratky s kontrolou personálu (HITL)",
+          en: "Self-service returns portal with human-in-the-loop review",
         },
       },
       {

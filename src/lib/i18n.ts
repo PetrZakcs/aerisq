@@ -56,12 +56,12 @@ const dict = {
     clientPortal: "Client Portal",
 
     heroBadge: "OPERATIONAL AI AUTOMATION · PILOT LIVE IN 14 DAYS",
-    heroTitle1: "Assistive AI for business operations.",
-    heroTitle2: "Zero manual routines. Zero linear overhead.",
+    heroTitle1: "Operational AI automation.",
+    heroTitle2: "Zero ERP migration required.",
     heroSub:
-      "Assistive AI agents connected directly to your existing ERP. Automating routine paperwork, workflows, and communications — with a live pilot in 14 days.",
+      "We engineer assistive AI for manufacturing, hospitality, real estate, and e-commerce. Automating engineering drawings, delivery notes, and guest communication with human-in-the-loop review. Live production pilot on your data within 14 days.",
     ctaDeployAI: "Book 20-min free consultation",
-    ctaBuildMVP: "Explore sectors & demos ↓",
+    ctaBuildMVP: "Select your industry ↓",
     heroTrust1: "Production pilot live within 14 days",
     heroTrust2: "Zero migration: Direct API layer on your legacy ERP/CRM",
     heroTrust3: "Secure deployment: On-Premise or Private EU Cloud (GDPR)",
@@ -175,10 +175,10 @@ const dict = {
     stackErpLabel: "SUPPORTED ERP & ENTERPRISE SYSTEMS",
     stackAiLabel: "AI, ORCHESTRATION & CODE INFRASTRUCTURE",
 
-    aboutEyebrow: "ENGINEERING CREDENTIALS & TEAM",
-    aboutTitle: "Engineers from CTU & Charles University (MFF UK). Academic AI & Data Foundations.",
+    aboutEyebrow: "DEVELOPMENT TEAM & ENGINEERING CREDENTIALS",
+    aboutTitle: "Engineers, not salespeople. Direct access to the developers writing the code.",
     aboutSub:
-      "We don't build superficial wrappers or brittle no-code templates. Our development team brings academic foundations in machine learning and applied AI from CTU and Charles University (MFF UK), combined with founder expertise in geoinformatics (CZU), remote sensing, and national cadastral data (CUZK). The result is robust, deterministic code wired directly into your enterprise systems.",
+      "A specialized engineering team from CTU and Charles University focused on applied machine learning and enterprise integration. From initial scoping to production rollout, you work directly with the developers building your system.",
     aboutBizTitle: "APPLIED MACHINE LEARNING & PRIVATE LLMs",
     aboutBizRole: "CTU & CHARLES UNIV (MFF UK) · APPLIED AI · PRIVATE MODELS",
     aboutBizDesc:
@@ -317,8 +317,8 @@ const dict = {
         desc: "We consider complete core system replacement only after thoroughly analyzing its structural limits and true ROI. Primarily, we engineer an assistive layer directly over your existing software and databases, eliminating manual routine without multi-year migration risks.",
       },
       {
-        title: "You have no defined process bottleneck and want AI merely for marketing",
-        desc: "We do not deploy AI technologies for show or buzzwords. Every project must have a quantifiable metric — engineering hours saved, quote turnaround compressed, or error rate eliminated. If you do not have a defined bottleneck yet, we can embed directly in your operations for 7–14 days to audit real workflows and data friction. This in-depth discovery audit is paid, but 100% of its cost is credited toward the final project implementation upon kickoff.",
+        title: "You are looking for AI merely as marketing or a PR badge",
+        desc: "We do not build software for marketing hype, press releases, or superficial 'AI innovation' badges without tangible economic return. Every engagement must target a concrete operational bottleneck — saving technical hours, accelerating order turnaround, or eliminating errors. If you are only looking for an AI buzzword, we are not the right partner.",
       },
     ],
 
@@ -396,7 +396,7 @@ const dict = {
       { q: "We've worked with an agency that disappeared after handing over the code. How is this different?", a: "That's why an SLA retainer is part of the offer. Once deployed, the system runs under our monitoring with a guaranteed incident response time — not just a GitHub repo and radio silence." },
       { q: "How does the initial feasibility audit work and is it really free?", a: "Yes, our initial 20-minute technical consultation and feasibility assessment are completely free of charge and non-binding. We honestly evaluate your current systems and tell you straightforwardly whether AI automation makes commercial sense. If we agree to proceed, we launch a 14-day production pilot with a fixed price and a 100% satisfaction guarantee based on written acceptance criteria." },
       { q: "How do you guarantee enterprise data privacy and ensure our proprietary data never trains public AI models?", a: "Contractually and architecturally across 3 layers: 1) Strict Zero Data Retention (ZDR) agreements — we use enterprise-tier infrastructure with binding DPA/GDPR terms that legally prohibit model training on customer payloads. 2) Network & storage isolation — end-to-end encryption (TLS 1.3, AES-256) with private vector stores and tenant isolation. 3) For strict confidentiality or high-security IP environments, we deploy open-weight foundation models (e.g. Llama) 100% on-premise on your bare-metal servers with zero external internet connectivity." },
-      { q: "Why choose a specialized AI engineering firm over a generalist consultancy or Big 4 agency?", a: "Traditional consulting firms sell lengthy theoretical slide decks drafted by junior analysts, outsourcing actual technical delivery. At AerisQ, you collaborate directly with founder Petr Žák (engineering background from CZU in geoinformatics and cadastral analytics) alongside developers and machine learning engineers with academic AI foundations from CTU and Charles University (MFF UK). We engineer production code integrated directly into your ERP/CRM, backed by dedicated SLA support." },
+      { q: "Why choose an engineering team with academic foundations over a generic digital agency?", a: "Most digital agencies simply resell public APIs or glue together brittle no-code templates. The moment you hit an engineering drawing with rotated tolerances, a complex cadastral parcel polygon, or a custom ERP, their system breaks. At AerisQ, you collaborate directly with machine learning and computer vision engineers from CTU and Charles University (MFF UK) alongside geospatial domain expertise from CZU. We write deterministic production code tailored to your exact infrastructure, backed by strict SLAs and zero hallucinations." },
     ],
 
     sectorsHomeEyebrow: "SECTOR VERTICALS",
@@ -482,12 +482,12 @@ const dict = {
     clientPortal: "Klientský portál",
 
     heroBadge: "AI AUTOMATIZACE PROVOZU FIRMY · VÝSLEDKY DO 14 DNŮ",
-    heroTitle1: "Asistivní provoz vaší firmy.",
-    heroTitle2: "Bez manuální rutiny a zbytečných nákladů.",
+    heroTitle1: "AI automatizace firemních procesů.",
+    heroTitle2: "Bez výměny vašeho ERP.",
     heroSub:
-      "Asistivní AI agenti napojení přímo na vaše stávající ERP. Automatizujeme rutinní doklady, procesy i komunikaci — s funkčním pilotem do 14 dnů.",
+      "Stavíme asistivní AI pro strojírenství, hotelnictví, reality i e-commerce. Automatizujeme vytěžování výkresů, dokladů a zákaznické komunikace se schválením člověkem. Funkční pilot na vašich datech do 14 dnů.",
     ctaDeployAI: "Domluvit 20min nezávaznou konzultaci",
-    ctaBuildMVP: "Prozkoumat obory & demoverze ↓",
+    ctaBuildMVP: "Vybrat váš obor ↓",
     heroTrust1: "Produkční pilot v provozu do 14 dnů",
     heroTrust2: "Zero-migration: Přímé napojení na stávající ERP bez odstávky",
     heroTrust3: "Bezpečný provoz: On-Premise nebo privátní EU Cloud (GDPR)",
@@ -600,10 +600,10 @@ const dict = {
     stackErpLabel: "PODPOROVANÁ ERP & PODNIKOVÉ SYSTÉMY",
     stackAiLabel: "AI, AUTOMATIZACE & INŽENÝRSKÁ INFRASTRUKTURA",
 
-    aboutEyebrow: "INŽENÝRSKÉ ZÁZEMÍ & VÝVOJOVÝ TÝM",
-    aboutTitle: "Inženýři z ČVUT a MFF UK za vývojem. Akademické zázemí v AI & datech.",
+    aboutEyebrow: "VÝVOJOVÝ TÝM & INŽENÝRSKÉ ZÁZEMÍ",
+    aboutTitle: "Inženýři, ne obchodníci. Přímý kontakt s lidmi, kteří píší kód.",
     aboutSub:
-      "Nestavíme povrchní no-code šablony ani křehké integrace. Náš vývojový tým tvoří inženýři a vývojáři s akademickým zázemím v aplikované AI a informatice z ČVUT a MFF UK, doplněný expertizou zakladatele v geoinformatice (ČZU), dálkovém průzkumu a datech katastru nemovitostí (ČÚZK). Výsledkem je deterministický, robustní kód napojený přímo do vašich podnikových systémů.",
+      "Tým vývojářů z ČVUT a MFF UK se specializací na aplikované strojové učení a podnikovou integraci. Od úvodního auditu po nasazení jednáte přímo s lidmi, kteří váš systém staví.",
     aboutBizTitle: "APLIKOVANÉ STROJOVÉ UČENÍ & LOKÁLNÍ MODELY",
     aboutBizRole: "ČVUT & MFF UK · APLIKOVANÉ AI PIPELINE · PRIVÁTNÍ MODELY",
     aboutBizDesc:
@@ -742,8 +742,8 @@ const dict = {
         desc: "Kompletní výměnu stávajícího softwaru zvažujeme až po důkladné analýze jeho limitů a reálné návratnosti. Primárně stavíme asistivní vrstvu nad tím, co u vás už běží a funguje, abychom odstranili manuální rutinu bez zbytečných rizik a nákladů.",
       },
       {
-        title: "Nemáte jasný procesní problém a hledáte AI jen jako marketing",
-        desc: "Nenasazujeme AI technologie samoúčelně pro efekt. Každý náš projekt musí mít konkrétní měřitelné kritérium — ušetřené hodiny techniků, zkrácení doby nabídky nebo eliminaci chybovosti. Pokud přesné úzké hrdlo zatím neznáte, dokážeme přijít přímo k vám do firmy a na 7–14 dní zkoumat vaše reálné procesy i toky dat. Vše je placené, ale 100 % odečitatelné z celkové částky navazujícího projektu.",
+        title: "Hledáte AI jen jako marketing nebo PR nálepku",
+        desc: "Nestavíme software pro marketingový efekt, líbivé tiskové zprávy ani 'AI inovace' bez reálného ekonomického přínosu. Každý náš projekt musí stát na konkrétním provozním úzkém hrdle — úspoře hodin techniků, zrychlení zakázek nebo eliminaci chybovosti. Pokud hledáte jen AI buzzword pro web, nejsme pro vás správný partner.",
       },
     ],
 
@@ -821,7 +821,7 @@ const dict = {
       { q: "Měli jsme agenturu, co po odevzdání kódu zmizela. Jak to řešíte vy?", a: "Proto je součástí nabídky i SLA retainer. Po nasazení systém běží pod naším dohledem s garantovanou reakční dobou na incidenty — ne jen předaný repozitář na GitHubu a konec komunikace." },
       { q: "Jak probíhá úvodní audit a je skutečně nezávazný?", a: "Ano, úvodní 20minutová technická konzultace a základní posouzení proveditelnosti jsou zcela bezplatné a nezávazné. Otevřeně zhodnotíme vaše systémy a řekneme na rovinu, zda pro vás má AI smysl. Pokud se dohodneme na realizaci, následuje 14denní pilot za fixní cenu s garancí splnění dohodnutých akceptačních kritérií." },
       { q: "Jak garantujete bezpečnost dat a vyloučení trénování veřejných AI modelů na našem know-how?", a: "Smluvně i technicky na 3 úrovních: 1) Smluvní garance Zero Data Retention (ZDR) — využíváme výhradně zabezpečená enterprise API s právně závazným zákazem ukládání a trénování na datech klienta (plná GDPR compliance). 2) Architektonická izolace — datové toky jsou šifrovány (AES-256 / TLS 1.3) a vektorové databáze běží v privátní podsíti. 3) Pro provozy s přísným bezpečnostním režimem a ochranou know-how nasazujeme open-weight modely (např. Llama) 100% On-Premise na vašem vlastním hardware za firewallem bez jakéhokoliv připojení do veřejného internetu." },
-      { q: "Proč zvolit specializovanou inženýrskou firmu místo generické velké poradenské agentury (Big 4)?", a: "Velké poradenské domy prodávají stostránkové PowerPoint studie zpracované juniorními analytiky, ale reálný vývoj a integraci outsourcují. V AerisQ jednáte od prvního dne přímo se zakladatelem Petrem Žákem (inženýrské zázemí ČZU v analýze geodat a katastru nemovitostí) a vývojáři s akademickým AI zázemím z ČVUT a MFF UK. Nenavrhujeme teoretické roadmapy — stavíme přesný produkční kód přímo do vašeho ERP/CRM a ručíme za stabilitu systému se smluvním SLA." },
+      { q: "Proč inženýrský tým s akademickým zázemím místo generické digitální agentury?", a: "Většina digitálních agentur pouze přeprodává hotová API nebo lepí no-code šablony. Jakmile narazíte na technický výkres s otočenou kótou, nestandardní parcelu v katastru nebo specifické ERP, jejich řešení selže. V AerisQ pracujete přímo s vývojáři s akademickým zázemím v aplikované AI a computer vision z ČVUT a MFF UK a expertizou v geoinformatice z ČZU. Píšeme deterministický kód na míru vaší infrastruktuře, se smluvním SLA a garancí, že systém v reálném provozu nehalucinuje." },
     ],
 
     sectorsHomeEyebrow: "SPECIALIZOVANÁ ODVĚTVÍ",

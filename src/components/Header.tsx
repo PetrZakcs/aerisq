@@ -234,67 +234,11 @@ export default function Header() {
           className="nav-links-desktop"
           style={{ display: "flex", alignItems: "center", gap: "clamp(12px, 1.8vw, 24px)" }}
         >
-          <div style={{ position: "relative", display: "inline-block" }}>
-            <button
-              onClick={() => {
-                setOfferingsOpen((v) => !v);
-                setSectorsOpen(false);
-              }}
-              aria-expanded={offeringsOpen}
-              aria-haspopup="true"
-              style={navTriggerStyle}
-            >
-              {t.navOffering}
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ transition: "transform .2s", transform: offeringsOpen ? "rotate(180deg)" : "rotate(0deg)" }}>
-                <polyline points="6 9 12 15 18 9" />
-              </svg>
-            </button>
-            {offeringsOpen && (
-              <div className="nav-menu-panel" role="menu" style={menuPanelStyle}>
-                <Link
-                  role="menuitem"
-                  href="/pilot"
-                  onClick={() => setOfferingsOpen(false)}
-                  className="nav-menu-row"
-                  style={{
-                    ...menuRowStyle,
-                    background: "rgba(52,211,153,.08)",
-                    border: "1px solid rgba(52,211,153,.25)",
-                    marginBottom: 6,
-                  }}
-                >
-                  <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10, color: accent, fontWeight: 700 }}>
-                    PILOT
-                  </span>
-                  <span style={{ color: "#ffffff", fontWeight: 650, display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%" }}>
-                    <span>{lang === "cs" ? "14denní produkční pilot" : "14-Day Production Pilot"}</span>
-                    <span style={{ color: accent, fontSize: 12 }}>→</span>
-                  </span>
-                </Link>
-                {offerings.map((item) => (
-                  <Link key={item.key} role="menuitem" href={item.href} onClick={() => setOfferingsOpen(false)} className="nav-menu-row" style={menuRowStyle}>
-                    <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: accent }}>{item.idx}</span>
-                    <span style={{ color: "#fafafa" }}>{item.label}</span>
-                  </Link>
-                ))}
-                <div style={{ borderTop: "1px solid rgba(255,255,255,.08)", margin: "6px 0 0", paddingTop: 6 }}>
-                  <Link
-                    href="/nabidka"
-                    onClick={() => setOfferingsOpen(false)}
-                    className="nav-menu-all"
-                    style={{ width: "100%", textAlign: "left", background: "transparent", border: "none", borderRadius: 6, padding: "11px 10px", color: accent, fontFamily: "'Geist Mono', monospace", fontSize: 11.5, fontWeight: 700, letterSpacing: ".06em", textTransform: "uppercase", cursor: "pointer", display: "block", textDecoration: "none" }}
-                  >
-                    {t.navOfferingAll} →
-                  </Link>
-                </div>
-              </div>
-            )}
-          </div>
+          {/* 01 // Obory dropdown */}
           <div style={{ position: "relative", display: "inline-block" }}>
             <button
               onClick={() => {
                 setSectorsOpen((v) => !v);
-                setOfferingsOpen(false);
               }}
               aria-expanded={sectorsOpen}
               aria-haspopup="true"
@@ -312,11 +256,6 @@ export default function Header() {
                     <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: accent }}>{item.idx}</span>
                     <span style={{ display: "flex", alignItems: "center", gap: 8, color: "#fafafa" }}>
                       {item.label}
-                      {item.locked && (
-                        <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 9.5, letterSpacing: ".05em", textTransform: "uppercase", color: "#71717a", border: "1px solid rgba(255,255,255,.14)", borderRadius: 3, padding: "2px 5px" }}>
-                          {item.soonTag}
-                        </span>
-                      )}
                     </span>
                   </Link>
                 ))}
@@ -324,7 +263,7 @@ export default function Header() {
                   <Link
                     href="/obory"
                     onClick={() => setSectorsOpen(false)}
-                    style={{ width: "100%", textAlign: "left", background: "transparent", border: "none", padding: "10px 16px", color: "#71717a", fontFamily: "'Geist Mono', monospace", fontSize: 12, cursor: "pointer", display: "block", textDecoration: "none" }}
+                    style={{ width: "100%", textAlign: "left", background: "transparent", border: "none", padding: "10px 16px", color: accent, fontFamily: "'Geist Mono', monospace", fontSize: 11.5, fontWeight: 700, letterSpacing: ".05em", textTransform: "uppercase", cursor: "pointer", display: "block", textDecoration: "none" }}
                   >
                     {t.navSectorsAll} →
                   </Link>
@@ -332,12 +271,44 @@ export default function Header() {
               </div>
             )}
           </div>
+
+          {/* 02 // 14denní pilot */}
+          <Link
+            href="/pilot"
+            style={{
+              color: "#fafafa",
+              textDecoration: "none",
+              fontSize: 13.5,
+              cursor: "pointer",
+              fontFamily: "'Geist', sans-serif",
+              fontWeight: 600,
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 6,
+            }}
+          >
+            <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 9.5, color: accent, background: "rgba(52,211,153,.14)", border: "1px solid rgba(52,211,153,.3)", padding: "1px 6px", borderRadius: 4, fontWeight: 800 }}>PILOT</span>
+            <span>{lang === "cs" ? "14denní pilot" : "14-Day Pilot"}</span>
+          </Link>
+
+          {/* 03 // Případové studie */}
           <Link href="/case-studies" style={{ color: "#a1a1aa", textDecoration: "none", fontSize: 13.5, cursor: "pointer", fontFamily: "'Geist', sans-serif", fontWeight: 500 }}>
             {t.navCaseStudies}
           </Link>
-          <Link href="/careers" style={{ color: "#a1a1aa", textDecoration: "none", fontSize: 13.5, cursor: "pointer", fontFamily: "'Geist', sans-serif", fontWeight: 500 }}>
-            {t.navCareers}
-          </Link>
+
+          {/* 04 // Tým */}
+          <a
+            href="#about"
+            onClick={(e) => {
+              if (isHome) {
+                e.preventDefault();
+                document.querySelector('[data-parity="about"]')?.scrollIntoView({ behavior: "smooth" });
+              }
+            }}
+            style={{ color: "#a1a1aa", textDecoration: "none", fontSize: 13.5, cursor: "pointer", fontFamily: "'Geist', sans-serif", fontWeight: 500 }}
+          >
+            {lang === "cs" ? "Tým" : "Team"}
+          </a>
         </div>
 
         <div
@@ -470,52 +441,7 @@ export default function Header() {
               </button>
             </div>
 
-            <div style={{ borderBottom: "1px solid rgba(255,255,255,.08)", paddingBottom: 6, marginBottom: 6 }}>
-              <button
-                onClick={() => setMobileOfferingsOpen((v) => !v)}
-                aria-expanded={mobileOfferingsOpen}
-                style={{ width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between", background: "transparent", border: "none", color: "#fafafa", fontFamily: "'Geist', sans-serif", fontSize: 16, fontWeight: 600, padding: "14px 4px", cursor: "pointer", minHeight: 44 }}
-              >
-                {t.navOffering}
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ transition: "transform .2s", transform: mobileOfferingsOpen ? "rotate(180deg)" : "rotate(0deg)" }}>
-                  <polyline points="6 9 12 15 18 9" />
-                </svg>
-              </button>
-              {mobileOfferingsOpen && (
-                <div style={{ padding: "0 4px 10px" }}>
-                  <Link
-                    href="/pilot"
-                    onClick={closeMobileNav}
-                    style={{ width: "100%", textAlign: "left", background: "rgba(52,211,153,.08)", border: "1px solid rgba(52,211,153,.25)", borderRadius: 8, color: "#ffffff", fontFamily: "'Geist', sans-serif", fontSize: 14.5, fontWeight: 700, padding: "12px 10px", cursor: "pointer", minHeight: 44, boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "space-between", textDecoration: "none", marginBottom: 6 }}
-                  >
-                    <span style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                      <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10, color: accent, background: "rgba(52,211,153,.15)", padding: "2px 6px", borderRadius: 4 }}>PILOT</span>
-                      <span>{lang === "cs" ? "14denní produkční pilot" : "14-Day Production Pilot"}</span>
-                    </span>
-                    <span style={{ color: accent, fontSize: 13 }}>→</span>
-                  </Link>
-                  {offerings.map((item) => (
-                    <Link
-                      key={item.key}
-                      href={item.href}
-                      onClick={closeMobileNav}
-                      style={{ width: "100%", textAlign: "left", background: "transparent", border: "none", color: "#a1a1aa", fontFamily: "'Geist', sans-serif", fontSize: 14.5, fontWeight: 600, padding: "12px 8px", cursor: "pointer", minHeight: 44, boxSizing: "border-box", display: "flex", alignItems: "center", gap: 10, textDecoration: "none" }}
-                    >
-                      <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: accent }}>{item.idx}</span>
-                      {item.label}
-                    </Link>
-                  ))}
-                  <Link
-                    href="/nabidka"
-                    onClick={closeMobileNav}
-                    style={{ width: "100%", textAlign: "left", background: "transparent", border: "none", color: accent, fontFamily: "'Geist Mono', monospace", fontSize: 12, fontWeight: 700, letterSpacing: ".05em", textTransform: "uppercase", padding: "12px 8px", cursor: "pointer", minHeight: 44, boxSizing: "border-box", display: "block", textDecoration: "none" }}
-                  >
-                    {t.navOfferingAll} →
-                  </Link>
-                </div>
-              )}
-            </div>
-
+            {/* 01 // Obory */}
             <div style={{ borderBottom: "1px solid rgba(255,255,255,.08)", paddingBottom: 6, marginBottom: 6 }}>
               <button
                 onClick={() => setMobileSectorsOpen((v) => !v)}
@@ -543,7 +469,7 @@ export default function Header() {
                   <Link
                     href="/obory"
                     onClick={closeMobileNav}
-                    style={{ width: "100%", textAlign: "left", background: "transparent", border: "none", color: "#71717a", fontFamily: "'Geist Mono', monospace", fontSize: 12, padding: "12px 8px", cursor: "pointer", minHeight: 44, boxSizing: "border-box", display: "block", textDecoration: "none" }}
+                    style={{ width: "100%", textAlign: "left", background: "transparent", border: "none", color: accent, fontFamily: "'Geist Mono', monospace", fontSize: 12, fontWeight: 700, padding: "12px 8px", cursor: "pointer", minHeight: 44, boxSizing: "border-box", display: "block", textDecoration: "none" }}
                   >
                     {t.navSectorsAll} →
                   </Link>
@@ -551,22 +477,66 @@ export default function Header() {
               )}
             </div>
 
+            {/* 02 // 14denní pilot */}
+            <Link
+              href="/pilot"
+              onClick={closeMobileNav}
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                color: "#ffffff",
+                textDecoration: "none",
+                fontSize: 15,
+                fontWeight: 700,
+                fontFamily: "'Geist', sans-serif",
+                padding: "12px 10px",
+                background: "rgba(52,211,153,.08)",
+                border: "1px solid rgba(52,211,153,.25)",
+                borderRadius: 8,
+                margin: "8px 0",
+                minHeight: 44,
+                boxSizing: "border-box",
+              }}
+            >
+              <span style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10, color: accent, background: "rgba(52,211,153,.15)", padding: "2px 6px", borderRadius: 4, fontWeight: 800 }}>PILOT</span>
+                <span>{lang === "cs" ? "14denní produkční pilot" : "14-Day Production Pilot"}</span>
+              </span>
+              <span style={{ color: accent, fontSize: 14 }}>→</span>
+            </Link>
+
+            {/* 03 // Případové studie */}
             <Link href="/case-studies" onClick={closeMobileNav} style={{ display: "flex", alignItems: "center", color: "#fafafa", textDecoration: "none", fontSize: 16, fontWeight: 600, fontFamily: "'Geist', sans-serif", padding: "14px 4px", cursor: "pointer", borderBottom: "1px solid rgba(255,255,255,.08)", minHeight: 44, boxSizing: "border-box" }}>
               {t.navCaseStudies}
             </Link>
-            <Link href="/careers" onClick={closeMobileNav} style={{ display: "flex", alignItems: "center", color: "#fafafa", textDecoration: "none", fontSize: 16, fontWeight: 600, fontFamily: "'Geist', sans-serif", padding: "14px 4px", cursor: "pointer", borderBottom: "1px solid rgba(255,255,255,.08)", marginBottom: 20, minHeight: 44, boxSizing: "border-box" }}>
-              {t.navCareers}
-            </Link>
 
+            {/* 04 // Tým */}
+            <a
+              href="#about"
+              onClick={(e) => {
+                closeMobileNav();
+                if (isHome) {
+                  e.preventDefault();
+                  document.querySelector('[data-parity="about"]')?.scrollIntoView({ behavior: "smooth" });
+                }
+              }}
+              style={{ display: "flex", alignItems: "center", color: "#fafafa", textDecoration: "none", fontSize: 16, fontWeight: 600, fontFamily: "'Geist', sans-serif", padding: "14px 4px", cursor: "pointer", borderBottom: "1px solid rgba(255,255,255,.08)", marginBottom: 20, minHeight: 44, boxSizing: "border-box" }}
+            >
+              {lang === "cs" ? "Inženýrský tým" : "Engineering Team"}
+            </a>
+
+            {/* Language toggle */}
             <div role="group" aria-label="Language selection" style={{ display: "flex", alignItems: "center", border: "1px solid rgba(255,255,255,.1)", borderRadius: 6, overflow: "hidden", marginBottom: 16 }}>
               <button onClick={() => switchLang("cs")} aria-pressed={lang === "cs"} style={{ ...langBtnStyle(lang === "cs"), flex: 1, minHeight: 44, textAlign: "center", fontSize: 13 }}>
-                CS
+                Čeština
               </button>
               <button onClick={() => switchLang("en")} aria-pressed={lang === "en"} style={{ ...langBtnStyle(lang === "en"), flex: 1, minHeight: 44, textAlign: "center", fontSize: 13 }}>
-                EN
+                English
               </button>
             </div>
 
+            {/* CTA */}
             <Link
               href="/#audit"
               onClick={handleAuditClick}
@@ -576,18 +546,18 @@ export default function Header() {
                 justifyContent: "center",
                 gap: 6,
                 padding: 14,
-                border: "1px solid #ffffff",
-                color: "#08080a",
-                background: "#fafafa",
-                borderRadius: 6,
+                border: "none",
+                color: "#03170e",
+                background: "linear-gradient(135deg, #34d399 0%, #10b981 100%)",
+                borderRadius: 8,
                 textDecoration: "none",
                 fontSize: 14,
-                fontWeight: 700,
+                fontWeight: 750,
                 fontFamily: "'Geist', sans-serif",
                 cursor: "pointer",
                 minHeight: 44,
                 boxSizing: "border-box",
-                boxShadow: "0 2px 10px rgba(255,255,255,.16), inset 0 1px 0 rgba(255,255,255,.8)",
+                boxShadow: "0 4px 20px rgba(52,211,153,.35)",
               }}
             >
               {t.navAudit}
