@@ -1038,8 +1038,8 @@ export default function AuditCta({ t, lang }: { t: ReturnType<typeof getDictiona
                       ? "Odesílám…"
                       : "Submitting…"
                     : isCs
-                    ? "Rezervovat 20min technický audit →"
-                    : "Book 20-Min Technical Audit →"}
+                      ? "Rezervovat 20min technický audit →"
+                      : "Book 20-Min Technical Audit →"}
                 </button>
                 {errorMsg && <p className="aqx-err" role="alert">{errorMsg}</p>}
               </div>

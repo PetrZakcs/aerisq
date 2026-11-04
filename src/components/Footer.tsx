@@ -2,6 +2,7 @@
 
 import Link, { useLang } from "@/components/LangLink";
 import { getDictionary } from "@/lib/i18n";
+import CookieSettingsTrigger from "@/components/ui/CookieSettingsTrigger";
 
 const accent = "#34d399";
 
@@ -316,6 +317,12 @@ export default function Footer() {
           <Link href="/terms" style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11.5, color: "#71717a", textDecoration: "none" }}>
             {t.footerTerms}
           </Link>
+          <Link href="/cookies" style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11.5, color: "#71717a", textDecoration: "none" }}>
+            {t.footerCookies}
+          </Link>
+          <CookieSettingsTrigger style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11.5, color: "#71717a", textDecoration: "none", cursor: "pointer" }}>
+            {t.footerCookieSettings}
+          </CookieSettingsTrigger>
         </div>
       </div>
     </footer>

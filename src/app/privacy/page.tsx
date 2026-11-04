@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { resolveLang } from "@/lib/i18n";
+import CookieSettingsTrigger from "@/components/ui/CookieSettingsTrigger";
 
 export const metadata = {
   title: "Zásady ochrany osobních údajů — AerisQ",
@@ -256,6 +257,40 @@ export default async function PrivacyPage({
                 <a href="mailto:petr@aerisq.cz" style={{ color: "#34d399", textDecoration: "none" }}>
                   petr@aerisq.cz
                 </a>.
+              </>
+            )}
+          </p>
+        </section>
+
+        {/* Section 7: Cookies */}
+        <section>
+          <h2 style={{ color: "#fafafa", fontSize: 19, fontWeight: 700, margin: "0 0 12px", letterSpacing: "-.01em" }}>
+            {isEn ? "7. Cookies & Web Telemetry" : "7. Soubory cookies a telemetrie"}
+          </h2>
+          <p>
+            {isEn ? (
+              <>
+                Our website uses essential technical cookies for reliable operation and optional analytics cookies to measure visits anonymously.
+                You can review, modify, or revoke your consent at any time via{" "}
+                <CookieSettingsTrigger style={{ color: "#34d399", textDecoration: "underline", textUnderlineOffset: 3 }}>
+                  Cookie Settings
+                </CookieSettingsTrigger>{" "}
+                or read our comprehensive{" "}
+                <Link href={isEn ? "/cookies?lang=en" : "/cookies"} style={{ color: "#34d399", textDecoration: "underline", textUnderlineOffset: 3 }}>
+                  Cookie Policy
+                </Link>.
+              </>
+            ) : (
+              <>
+                Web aerisq.cz využívá nezbytné technické cookies pro spolehlivé fungování rozhraní a volitelné analytické cookies pro anonymní měření návštěvnosti.
+                Svůj souhlas můžete kdykoliv změnit či odvolat v{" "}
+                <CookieSettingsTrigger style={{ color: "#34d399", textDecoration: "underline", textUnderlineOffset: 3 }}>
+                  Nastavení cookies
+                </CookieSettingsTrigger>{" "}
+                nebo si přečíst podrobné informace v samostatných{" "}
+                <Link href={isEn ? "/cookies?lang=en" : "/cookies"} style={{ color: "#34d399", textDecoration: "underline", textUnderlineOffset: 3 }}>
+                  Zásadách souborů cookies
+                </Link>.
               </>
             )}
           </p>

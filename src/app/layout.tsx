@@ -4,6 +4,7 @@ import Header from "@/components/Header";
 import ScrollToTop from "@/components/ScrollToTop";
 import Footer from "@/components/Footer";
 import CursorGlow from "@/components/CursorGlow";
+import CookieConsent from "@/components/ui/CookieConsent";
 import "./globals.css";
 
 // Deliberately NOT using next/font/google here. next/font self-hosts a build-time-fetched
@@ -46,6 +47,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
           <Suspense fallback={null}>
             <Footer />
+          </Suspense>
+          <Suspense fallback={null}>
+            <CookieConsent />
           </Suspense>
         </CursorGlow>
       </body>
