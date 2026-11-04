@@ -832,7 +832,7 @@ export const offeringTrainingContent: ByLang<PgDetailContent> = {
       "Vedeme praktické workshopy a technické konzultace pro vedení firem i provozní týmy ve výrobě, logistice a službách. Žádný generický hype o ChatGPT — ukazujeme reálná čísla, fungování modelů, privátní bezpečnostní architektury a praktické ukázky z českého prostředí. Od inspirace managementu přes interaktivní workshopy až po funkční prototypy nad vašimi daty.",
     metrics: [
       { val: "Do 4 hod", lbl: "Funkční prototyp", sub: "Během odpoledne postavíme první funkční prototyp nad vašimi reálnými daty" },
-      { val: "100 %", lbl: "Praktické zaměření", sub: "Žádné obecné prezentace — práce s vašimi tabulkami, výkresy a procesy" },
+      { val: "100 %", lbl: "Praktické zaměření", sub: "Žádná suchá teorie — práce s vašimi reálnými tabulkami, výkresy a procesy" },
       { val: "GDPR", lbl: "Bezpečnost & ochrana know-how", sub: "Ukázka lokálních modelů a práce v privátním prostředí bez úniku dat" },
       { val: "100 %", lbl: "Záruka kreditu na vývoj", sub: "Cena discovery workshopu se v plné výši započítává do následné implementace" },
     ],
@@ -889,7 +889,7 @@ export const offeringTrainingContent: ByLang<PgDetailContent> = {
       "We deliver practical workshops and technical briefings for leadership and operational teams across manufacturing, logistics, and services. Zero generic ChatGPT hype — we present hard data, transformer mechanics, private deployment architectures, and real-world case studies. From executive alignment to hands-on discovery sprints and working prototypes built on your data.",
     metrics: [
       { val: "Under 4h", lbl: "Working Prototype", sub: "Build the first functional prototype over your real business data during the session" },
-      { val: "100%", lbl: "Hands-on Practical Focus", sub: "Zero generic slides — working directly with your spreadsheets, documents, and workflows" },
+      { val: "100%", lbl: "Hands-on Practical Focus", sub: "Zero abstract theory — working directly with your spreadsheets, documents, and workflows" },
       { val: "GDPR", lbl: "Security & IP Protection", sub: "Demonstration of local models operating inside a protected environment with zero leakage" },
       { val: "100%", lbl: "Implementation Credit", sub: "The full workshop fee is credited toward subsequent production engineering" },
     ],

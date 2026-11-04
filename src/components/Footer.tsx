@@ -168,6 +168,9 @@ export default function Footer() {
               <Link href={isEn ? "/services/onprem?lang=en" : "/nabidka/on-premise-ai"} style={{ color: "#d4d4d8", fontSize: 13, textDecoration: "none", fontFamily: "'Geist', sans-serif" }}>
                 {isEn ? "Security & On-Prem" : "Bezpečnost & On-Prem"}
               </Link>
+              <Link href={isEn ? "/services/training?lang=en" : "/nabidka/trenink-a-prednasky"} style={{ color: "#d4d4d8", fontSize: 13, textDecoration: "none", fontFamily: "'Geist', sans-serif" }}>
+                {isEn ? "Executive AI Keynotes" : "AI Prezentace & Workshopy"}
+              </Link>
               <Link href="/pilot" style={{ color: "#34d399", fontSize: 13, textDecoration: "none", fontFamily: "'Geist', sans-serif", fontWeight: 600 }}>
                 {isEn ? "14-Day Pilot Roadmap" : "14denní pilot"} →
               </Link>

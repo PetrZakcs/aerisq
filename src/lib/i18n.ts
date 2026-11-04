@@ -14,10 +14,10 @@ const dict = {
     caseFilterAi: "AI Integration",
     caseFilterMvp: "Rapid Prototyping",
     caseFilterEnterprise: "Enterprise Scalability",
-    offeringTrainingLabel: "Team Training",
-    offeringTrainingTitle: "Team Training & Handover",
+    offeringTrainingLabel: "AI Keynotes & Workshops",
+    offeringTrainingTitle: "Executive AI Keynotes & Team Training",
     offeringTrainingText:
-      "We deploy AI agents and tools directly into your operations — but without a trained team, they sit unused within a month. We teach the people who will actually use them daily: how to prompt effectively, when not to trust an AI output, and how to extend the tool on their own. After handover we stay available for consultations and changes, just at a smaller scale. No generic \"future of AI\" workshops — just hands-on work on your own data and your own processes.",
+      "Strategic briefings for executive leadership and hands-on operational workshops for teams. Zero generic ChatGPT hype — we unpack real token economics, on-premise governance, and build a working prototype live on your business files within 4 hours. 100% of the workshop fee is credited toward subsequent engineering.",
     offeringOnpremTitle: "On-Premise AI",
     offeringOnpremText:
       "The same AI agents and models deployed on your own hardware or private cloud — for data that can't leave the building. No round-trip to a public cloud, no lock-in to a single model vendor.",
@@ -317,10 +317,20 @@ const dict = {
         desc: "We consider complete core system replacement only after thoroughly analyzing its structural limits and true ROI. Primarily, we engineer an assistive layer directly over your existing software and databases, eliminating manual routine without multi-year migration risks.",
       },
       {
-        title: "You have no specific bottleneck and want AI as marketing",
-        desc: "We don't deploy technology for show. Every project must have a quantifiable outcome — engineering hours reclaimed or turnaround times compressed.",
+        title: "You have no defined process bottleneck and want AI merely for marketing",
+        desc: "We do not deploy AI technologies for show or buzzwords. Every project must have a quantifiable metric — engineering hours saved, quote turnaround compressed, or error rate eliminated. If you do not have a defined bottleneck yet, we can embed directly in your operations for 7–14 days to audit real workflows and data friction. This in-depth discovery audit is paid, but 100% of its cost is credited toward the final project implementation upon kickoff.",
       },
     ],
+
+    workshopBannerEyebrow: "EXECUTIVE BRIEFINGS & STRATEGIC ADOPTION",
+    workshopBannerTitle: "Looking to align your leadership team or train key operational personnel?",
+    workshopBannerSub:
+      "We deliver board-level keynotes and interactive workshops for leadership and technical staff. Zero generic hype — we unpack real token economics, on-premise governance, and build a working prototype live on your business files within 4 hours.",
+    workshopBannerItem1: "60–90 min Executive Keynote for Board & C-Level (token economics, NIS2, real data)",
+    workshopBannerItem2: "Hands-on workshop (6–10 participants) with live prototype built on your data within 4h",
+    workshopBannerItem3: "100% of the workshop investment is credited toward subsequent engineering",
+    workshopBannerCta: "Explore Keynote & Workshop Formats →",
+    workshopBannerHref: "/services/team-training",
 
     slaEyebrow: "09 · SECURITY & GUARANTEES",
     slaTitle: "Security, compliance & SLA guarantees.",
@@ -430,10 +440,10 @@ const dict = {
     caseFilterAi: "Integrace AI",
     caseFilterMvp: "Rychlé prototypování",
     caseFilterEnterprise: "Enterprise škálovatelnost",
-    offeringTrainingLabel: "Trénink týmu",
-    offeringTrainingTitle: "Trénink a předání týmu",
+    offeringTrainingLabel: "AI Prezentace & Workshopy",
+    offeringTrainingTitle: "Exekutivní AI prezentace & trénink týmů",
     offeringTrainingText:
-      "Nasazujeme AI agenty a nástroje přímo do vašeho provozu — ale bez zaškoleného týmu skončí za měsíc nepoužívané. Naučíme lidi, kteří s nimi budou pracovat každý den: jak promptovat, kdy AI výstupu nevěřit a jak nástroj rozšiřovat sami. Po předání zůstáváme dostupní na konzultace a úpravy, jen v menším rozsahu. Žádné obecné workshopy o „budoucnosti AI“ — jen praktická práce na vašich datech a vašich procesech.",
+      "Exekutivní přednášky pro představenstva a praktické workshopy pro provozní týmy. Žádný generický hype o ChatGPT — ukazujeme reálná čísla, fungování lokálních modelů a do 4 hodin společně postavíme funkční prototyp nad vašimi reálnými daty. 100 % ceny workshopu se v plné výši odečítá z následné realizace.",
     offeringOnpremTitle: "On-Premise AI",
     offeringOnpremText:
       "Stejní AI agenti a modely nasazení přímo na vašem hardwaru nebo ve vašem privátním cloudu — pro data, která nemohou opustit budovu. Žádná cesta do veřejného cloudu, žádná závislost na jednom modelovém dodavateli.",
@@ -554,7 +564,7 @@ const dict = {
     roiDisclaimer: "Konzervativní odhad počítá s automatizací 35 % rutinních úkolů. Návratnost investice (payback) obvykle dosahuje méně než 3 měsíců.",
 
     manifestoEyebrow: "01 · MANAŽERSKÉ ZÁVAZKY & PRINCIPY",
-    manifesto1: "Nulové teoretické prezentace: Platíte výhradně za fungující produkční kód.",
+    manifesto1: "Nulové teoretické studie do šuplíku: Platíte výhradně za fungující produkční kód.",
     manifesto2: "Měřitelný dopad na EBITDA a okamžité zkrácení průběžné doby zakázek.",
     manifesto3: "Nulové riziko pro IT: Žádná migrace dat, napojujeme se bezpečně přes API.",
     manifesto4: "Garantované SLA a spolehlivá podpora: Reakční doba do 4 hodin v pracovní dny a trvalý dohled.",
@@ -562,7 +572,7 @@ const dict = {
     servicesEyebrow: "02 · CO REÁLNĚ STAVÍME",
     servicesTitle: "Co reálně nasazujeme do provozu.",
     servicesSub:
-      "Žádné prezentace do šuplíku. Vstoupíme do vašeho provozu, zmapujeme manuální rutinu, propojíme stávající firemní software a vybudujeme spolehlivou AI asistenci. Zůstáváme s vámi i po spuštění a garantujeme reakci pod SLA.",
+      "Žádné studie do šuplíku. Vstoupíme do vašeho provozu, zmapujeme manuální rutinu, propojíme stávající firemní software a vybudujeme spolehlivou AI asistenci. Zůstáváme s vámi i po spuštění a garantujeme reakci pod SLA.",
     pillars: [
       {
         tag: "PILÍŘ 01",
@@ -614,7 +624,7 @@ const dict = {
     thinkEyebrow: "06 · PRODUKČNÍ PROJEKTY & VÝSLEDKY",
     thinkTitle: "Produkční nasazení u klientů s měřitelnou návratností.",
     thinkSub:
-      "Neukazujeme teoretické experimenty ani obecné prezentace. Každý náš systém běží přímo nad reálnými daty v ostrém provozu a jeho přínos kvantifikujeme podle tvrdých provozních metrik — úspory hodin technických týmů, propustnosti zakázek a eliminace manuální chybovosti.",
+      "Neukazujeme teoretické experimenty ani obecný hype. Každý náš systém běží přímo nad reálnými daty v ostrém provozu a jeho přínos kvantifikujeme podle tvrdých provozních metrik — úspory hodin technických týmů, propustnosti zakázek a eliminace manuální chybovosti.",
     problemLabel: "PROBLÉM",
     solutionLabel: "ŘEŠENÍ",
     inProgressLabel: "PRÁVĚ STAVÍME",
@@ -670,7 +680,7 @@ const dict = {
     roadmapEyebrow: "07 · METODIKA & INTEGRACE",
     roadmapTitle: "Jak nasazujeme AI systémy do ostrého provozu.",
     roadmapBadge: "5 FÁZÍ K AUTONOMII",
-    roadmapSub: "Nestavíme teoretické prezentace do šuplíku. Každá etapa má přesně měřitelné metriky, garantovaný výstup a jasné rozhodovací milníky.",
+    roadmapSub: "Nestavíme teoretické studie do šuplíku. Každá etapa má přesně měřitelné metriky, garantovaný výstup a jasné rozhodovací milníky.",
     processClosing: "Získáváte maximální flexibilitu pro cashflow: systém plně vlastníte a provozujete sami, ale v zádech máte stabilní inženýrský tým na bázi měsíčního partnerství. Žádné fixní závazky na interní vývojáře — platíte pouze za reálnou kapacitu a nepřetržitý dohled nad provozem.",
     phase01Tag: "01 · POSOUZENÍ & SCOPING",
     phase01Title: "Posouzení proveditelnosti & Scoping",
@@ -700,14 +710,14 @@ const dict = {
       "Váš tým má systém plně pod kontrolou, ale nezůstáváte na něj sami. Přebíráme kontinuální dohled, ladění přesnosti modelů, bezpečnostní aktualizace a garantované SLA. V rámci měsíčního partnerství fungujeme jako váš externí seniorní AI inženýrský tým pro další rozvoj automatizací.",
 
     compareEyebrow: "08 · V ČEM JSME JINÍ",
-    compareTitle: "Technologická preciznost vs. obecné poradenské prezentace",
+    compareTitle: "Technologická preciznost vs. obecné poradenské studie",
     compareSub:
       "Přehledné srovnání přístupů na trhu: od obecných poradenských studií po funkční asistivní vrstvu přímo ve vašem ERP.",
     compareColWho: "Typ partnera",
     compareColWhat: "Co vám dodají",
     compareColWhere: "Kde jejich práce končí",
     compareRows: [
-      { who: "Transformační poradci", what: "Analýzu kultury, workshopy a prezentace", where: "Řeší spíše organizační psychologii a návyky lidí v provozu. Chybí jim hluboké inženýrství — reálnou integraci do databází a kód musíte vyřešit jinde.", isUs: false },
+      { who: "Transformační poradci", what: "Kulturní analýzy a obecné studie", where: "Řeší spíše organizační psychologii a návyky lidí v provozu. Chybí jim hluboké inženýrství — reálnou integraci do databází a kód musíte vyřešit jinde.", isUs: false },
       { who: "Klasické vývojářské agentury", what: "Kód na zakázku podle striktního zadání", where: "Předají repozitář na GitHubu. Zda systém funguje v reálném provozu a tým ho v každodenní rutině spolehlivě používá, už neřeší.", isUs: false },
       { who: "Krabicové no-code AI nástroje", what: "Generické chatboty a šablony", where: "Vypadají hezky na demo. V ostrém provozu selhávají na výjimkách, nestrukturovaných datech a podnikové bezpečnosti.", isUs: false },
       { who: "Velké poradenské domy (Big 4)", what: "Strategické transformační roadmapy", where: "Předají stostránkovou studii a plány. Reálná softwarová stavba a integrace je samostatná, několikaletá a nákladná zakázka.", isUs: false },
@@ -733,9 +743,19 @@ const dict = {
       },
       {
         title: "Nemáte jasný procesní problém a hledáte AI jen jako marketing",
-        desc: "Nenasazujeme AI technologie samoúčelně pro efekt. Každý náš projekt musí mít konkrétní měřitelné kritérium — ušetřené hodiny techniků, zkrácení doby nabídky nebo eliminaci chybovosti.",
+        desc: "Nenasazujeme AI technologie samoúčelně pro efekt. Každý náš projekt musí mít konkrétní měřitelné kritérium — ušetřené hodiny techniků, zkrácení doby nabídky nebo eliminaci chybovosti. Pokud přesné úzké hrdlo zatím neznáte, dokážeme přijít přímo k vám do firmy a na 7–14 dní zkoumat vaše reálné procesy i toky dat. Vše je placené, ale 100 % odečitatelné z celkové částky navazujícího projektu.",
       },
     ],
+
+    workshopBannerEyebrow: "EXEKUTIVNÍ VZDĚLÁVÁNÍ & STRATEGICKÝ VSTUP",
+    workshopBannerTitle: "Hledáte nejprve inspiraci pro vedení nebo proškolení klíčového týmu?",
+    workshopBannerSub:
+      "Přednášíme pro představenstva a vedeme intenzivní hands-on workshopy pro management i provozní specialisty. Žádný generický hype — ukazujeme reálnou ekonomiku AI, fungování lokálních modelů a do 4 hodin společně postavíme funkční prototyp nad vašimi reálnými daty.",
+    workshopBannerItem1: "60–90 min Keynote pro Board & C-Level (ekonomika, NIS2, reálná čísla z ČR)",
+    workshopBannerItem2: "Hands-on workshop (6–10 lidí) se stavbou prototypu nad vašimi daty do 4 hodin",
+    workshopBannerItem3: "100 % ceny workshopu se v plné výši odečítá z následné realizace",
+    workshopBannerCta: "Zobrazit formáty přednášek & workshopů →",
+    workshopBannerHref: "/nabidka/trenink-a-prednasky",
 
     slaEyebrow: "09 · BEZPEČNOST & ZÁRUKY",
     slaTitle: "Bezpečnost, SLA a checklist spolehlivosti.",

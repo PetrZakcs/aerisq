@@ -1,3 +1,4 @@
+import Link from "@/components/LangLink";
 import type { getDictionary } from "@/lib/i18n";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
 
@@ -107,6 +108,103 @@ export default function CompareTable({ t }: { t: ReturnType<typeof getDictionary
               </SpotlightCard>
             ))}
           </div>
+
+          {/* Executive Keynote & Workshop Bridge */}
+          {t.workshopBannerTitle && (
+            <div
+              style={{
+                marginTop: 24,
+                border: "1px solid rgba(52, 211, 153, 0.3)",
+                borderRadius: 18,
+                background: "radial-gradient(100% 100% at 50% 0%, rgba(52, 211, 153, 0.08) 0%, rgba(14, 16, 20, 0.95) 75%, #080a0c 100%)",
+                backdropFilter: "blur(20px)",
+                WebkitBackdropFilter: "blur(20px)",
+                padding: "clamp(22px, 3vw, 32px)",
+                boxShadow: "0 20px 50px -15px rgba(0,0,0,0.8), 0 0 40px rgba(52,211,153,0.1), inset 0 1px 0 rgba(52,211,153,0.3)",
+                display: "flex",
+                flexDirection: "column",
+                gap: 16,
+                position: "relative",
+                overflow: "hidden",
+              }}
+            >
+              <div
+                aria-hidden="true"
+                style={{
+                  position: "absolute",
+                  top: 0,
+                  left: "20%",
+                  right: "20%",
+                  height: 1,
+                  background: "linear-gradient(90deg, transparent 0%, rgba(52,211,153,0.6) 50%, transparent 100%)",
+                }}
+              />
+
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: 16 }}>
+                <div style={{ maxWidth: 780 }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}>
+                    <span style={{ width: 6, height: 6, borderRadius: "50%", background: accent, boxShadow: `0 0 8px ${accent}` }} />
+                    <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: accent, letterSpacing: ".08em", textTransform: "uppercase", fontWeight: 700 }}>
+                      {t.workshopBannerEyebrow}
+                    </span>
+                  </div>
+                  <h3 style={{ fontFamily: "'Geist', -apple-system, sans-serif", fontSize: "clamp(19px, 2.2vw, 26px)", fontWeight: 800, color: "#fafafa", margin: "0 0 10px", lineHeight: 1.3, letterSpacing: "-.02em" }}>
+                    {t.workshopBannerTitle}
+                  </h3>
+                  <p style={{ fontFamily: "'Geist', sans-serif", fontSize: 14, color: "#a1a1aa", lineHeight: 1.6, margin: 0 }}>
+                    {t.workshopBannerSub}
+                  </p>
+                </div>
+
+                <Link
+                  href={t.workshopBannerHref || "/nabidka/trenink-a-prednasky"}
+                  className="attio-btn-primary"
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 8,
+                    padding: "12px 22px",
+                    fontSize: 13.5,
+                    fontWeight: 700,
+                    textDecoration: "none",
+                    whiteSpace: "nowrap",
+                    alignSelf: "flex-start",
+                    flexShrink: 0,
+                  }}
+                >
+                  <span>{t.workshopBannerCta}</span>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                    <polyline points="12 5 19 12 12 19" />
+                  </svg>
+                </Link>
+              </div>
+
+              {/* 3 Value Pillars Strip */}
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: "repeat(auto-fit, minmax(min(240px, 100%), 1fr))",
+                  gap: 12,
+                  paddingTop: 14,
+                  borderTop: "1px solid rgba(255, 255, 255, 0.08)",
+                }}
+              >
+                {[t.workshopBannerItem1, t.workshopBannerItem2, t.workshopBannerItem3].filter(Boolean).map((val, idx) => (
+                  <div key={idx} style={{ display: "flex", alignItems: "flex-start", gap: 9 }}>
+                    <span style={{ width: 18, height: 18, borderRadius: "50%", background: "rgba(52, 211, 153, 0.12)", border: "1px solid rgba(52, 211, 153, 0.3)", display: "inline-flex", alignItems: "center", justifyContent: "center", flexShrink: 0, marginTop: 2 }}>
+                      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke={accent} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                        <polyline points="20 6 9 17 4 12" />
+                      </svg>
+                    </span>
+                    <span style={{ fontFamily: "'Geist', sans-serif", fontSize: 13, color: "#d4d4d8", lineHeight: 1.5 }}>
+                      {val}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       )}
     </section>
