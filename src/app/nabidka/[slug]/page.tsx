@@ -7,13 +7,6 @@ import PgDetailTemplate from "@/components/pages/PgDetailTemplate";
 const SLUG_TO_KEY: Record<string, string> = {
   ...Object.fromEntries(Object.entries(OFFERING_SLUGS_CS).map(([k, v]) => [v, k])),
   ...Object.fromEntries(Object.entries(OFFERING_SLUGS_EN).map(([k, v]) => [v, k])),
-  "ai": "ai",
-  "ai-integrace": "ai",
-  "ai-integration": "ai",
-  "mvp": "mvp",
-  "mvp-engineering": "mvp",
-  "rychle-prototypovani": "mvp",
-  "rapid-prototyping": "mvp",
   "enterprise": "enterprise",
   "enterprise-software": "enterprise",
   "training": "training",
@@ -40,7 +33,7 @@ export default async function OfferingDetailPage({
   if (!data) notFound();
 
   const content = data[lang];
-  const relatedLinks = offeringMenuItems(t).filter((i) => i.key !== key);
+  const relatedLinks = offeringMenuItems(t, lang).filter((i) => i.key !== key);
 
   return (
     <PgDetailTemplate

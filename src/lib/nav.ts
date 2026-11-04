@@ -17,16 +17,12 @@ export const SECTOR_SLUGS_EN: Record<string, string> = {
 export const SECTOR_SLUGS = SECTOR_SLUGS_CS;
 
 export const OFFERING_SLUGS_CS: Record<string, string> = {
-  ai: "ai-integrace",
-  mvp: "mvp-engineering",
   enterprise: "enterprise-software",
   training: "trenink-a-prednasky",
   onprem: "on-premise-ai",
 };
 
 export const OFFERING_SLUGS_EN: Record<string, string> = {
-  ai: "ai-integration",
-  mvp: "mvp-engineering",
   enterprise: "enterprise-software",
   training: "team-training",
   onprem: "onprem",
@@ -57,11 +53,9 @@ export function sectorMenuItems(t: ReturnType<typeof getDictionary>, lang: Lang)
 export function offeringMenuItems(t: ReturnType<typeof getDictionary>, lang: Lang = "cs") {
   const isCs = lang === "cs";
   return [
-    { idx: "01", key: "ai", label: t.caseFilterAi },
-    { idx: "02", key: "mvp", label: t.caseFilterMvp },
-    { idx: "03", key: "enterprise", label: t.caseFilterEnterprise },
-    { idx: "04", key: "training", label: t.offeringTrainingLabel },
-    { idx: "05", key: "onprem", label: "On-Premise AI" },
+    { idx: "01", key: "enterprise", label: t.caseFilterEnterprise },
+    { idx: "02", key: "training", label: t.offeringTrainingLabel },
+    { idx: "03", key: "onprem", label: "On-Premise AI" },
   ].map((item) => ({
     ...item,
     href: isCs ? `/nabidka/${OFFERING_SLUGS_CS[item.key]}` : `/services/${OFFERING_SLUGS_EN[item.key]}`,

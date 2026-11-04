@@ -13,7 +13,7 @@ const dict = {
     navOfferingAll: "Full offering",
     caseFilterAi: "AI Integration",
     caseFilterMvp: "Rapid Prototyping",
-    caseFilterEnterprise: "Enterprise Scalability",
+    caseFilterEnterprise: "Enterprise Software & Architecture",
     offeringTrainingLabel: "AI Keynotes & Workshops",
     offeringTrainingTitle: "Executive AI Keynotes & Team Training",
     offeringTrainingText:
@@ -439,7 +439,7 @@ const dict = {
     navOfferingAll: "Celá nabídka",
     caseFilterAi: "Integrace AI",
     caseFilterMvp: "Rychlé prototypování",
-    caseFilterEnterprise: "Enterprise škálovatelnost",
+    caseFilterEnterprise: "Podnikový software & architektura",
     offeringTrainingLabel: "AI Prezentace & Workshopy",
     offeringTrainingTitle: "Exekutivní AI prezentace & trénink týmů",
     offeringTrainingText:

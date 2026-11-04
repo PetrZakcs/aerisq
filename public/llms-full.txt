@@ -38,25 +38,15 @@
 
 ## 3. Nabidka sluzeb (Core Offerings)
 
-### 01 · Asistivni AI vrstva & integrace (/nabidka/ai-integrace)
-- Cil: Eliminace manualniho prepisovani dat mezi e-maily, zakaznickymi portaly, objednavkami a podnikovymi databazemi.
-- Technologie: Python, FastAPI, n8n orchestrace, semanticke vyhledavani nad firemnimi dokumenty, overovani konzistence.
-- Bezpecnost: Striktni grounding odpovedi v internich dokumentech firmy, zadna data nejsou vyuzivana pro verejne trenovani cizich modelu.
-
-### 02 · Rychle Prototypovani & MVP Engineering (/nabidka/mvp-engineering)
-- Cil: Rychle overeni noveho produktu nebo digitalniho nastroje v ostrem provozu.
-- Dodaci lhuta: Funkcni produkcni verze obvykle do 14-21 dnu.
-- Stack: Next.js, TypeScript, PostgreSQL, Supabase, Docker, FastAPI.
-
-### 03 · Podnikovy software & refaktoring (/nabidka/enterprise-software)
+### 01 · Podnikovy software & architektura (/nabidka/enterprise-software)
 - Cil: Inkrementalni zrychleni a modernizace existujicich systemu, stavba bezpecnych obousmernych API mustku a eliminace technickeho dluhu.
 
-### 04 · On-Premise AI (/nabidka/on-premise-ai)
-- Cil: Beh otevrenych AI modelu (Llama, Mistral) v uzavrenem prostredi klienta, na vlastnich serverech nebo privátnim cloudu v EU.
-- Vhodne pro: Subjekty s prisnymi pozadavky na bankovni tajemstvi, GDPR, NIS2 ci ochranu vyrobniho know-how.
+### 02 · AI Prezentace, workshopy & trenink tymu (/nabidka/trenink-a-prednasky)
+- Cil: Exekutivni keynote pro vedeni, hands-on workshopy s analyzou procesu a ziva stavba prototypu nad daty klienta do 4 hodin. 100% ceny discovery workshopu se v plne vysi odecita z nasledne implementace.
 
-### 05 · Trenink tymu & prednasky (/nabidka/trenink-a-prednasky)
-- Cil: Prakticka priprava klicovych zamestnancu na efektivni a bezpecne vyuzivani modernich AI nastroju.
+### 03 · On-Premise AI (/nabidka/on-premise-ai)
+- Cil: Beh otevrenych AI modelu (Llama, DeepSeek) v uzavrenem prostredi klienta, na vlastnich serverech nebo privátnim cloudu v EU.
+- Vhodne pro: Subjekty s prisnymi pozadavky na bankovni tajemstvi, GDPR, NIS2 ci ochranu vyrobniho know-how.
 
 ---
 

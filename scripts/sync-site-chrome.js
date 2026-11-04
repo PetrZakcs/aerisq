@@ -15,16 +15,16 @@ const read = f => fs.readFileSync(path.join(DIR, f), 'utf8').trim();
 // form.sector is what /api/submit-demo-lead stores in demo_leads.sector
 const WHEN = ['Hned', 'Do 3 měsíců', 'Zatím se rozhlížím'];
 const PAGES = [
-  { file: 'case-studies/developer.html', self: '/case-studies/developer', cta: '#hovor', form: { sector: 'developer_case_study',
+  { file: 'public/case-studies/developer.html', self: '/case-studies/developer', cta: '#hovor', form: { sector: 'developer_case_study',
     needs: ['Hledání nabídek a výpočet marže', 'Náklady a průběh staveb', 'Nájemníci a platby', 'Financování a banka'],
     sizeQ: 'Kolik projektů vedete najednou?', sizes: ['1–2 projekty', '3–5 projektů', '6 a více'] } },
-  { file: 'case-studies/ecommerce.html', self: '/case-studies/ecommerce', cta: '#hovor', form: { sector: 'ecommerce_case_study',
+  { file: 'public/case-studies/ecommerce.html', self: '/case-studies/ecommerce', cta: '#hovor', form: { sector: 'ecommerce_case_study',
     needs: ['Produkty a fotky do e-shopu', 'Expedice, Balíkobot a sledování', 'Automatizace fakturace a plateb', 'Zákaznická podpora a hovory'],
     sizeQ: 'Kolik máte objednávek měsíčně?', sizes: ['Do 500', '500–2 500', 'Víc než 2 500'] } },
-  { file: 'case-studies/resort.html', self: '/case-studies/resort', cta: '#audit', form: { sector: 'hospitality_case_study',
+  { file: 'public/case-studies/resort.html', self: '/case-studies/resort', cta: '#audit', form: { sector: 'hospitality_case_study',
     needs: ['Pošta a dotazy hostů', 'Stoly, plac a kuchyň', 'Sklad a zásoby', 'Směny a brigádníci na sezonu'],
     sizeQ: 'Jak velký je váš provoz?', sizes: ['Jen restaurace', 'Do 40 pokojů', '40 a více pokojů'] } },
-  { file: 'case-studies/strojirenstvi.html', self: '/case-studies/strojirenstvi', cta: '#audit', form: { sector: 'manufacturing_case_study',
+  { file: 'public/case-studies/strojirenstvi.html', self: '/case-studies/strojirenstvi', cta: '#audit', form: { sector: 'manufacturing_case_study',
     needs: ['Rychlejší cenové nabídky', 'Čtení výkresů a materiálu', 'Předkalkulace z historie zakázek', 'Přehled poptávek na jednom místě'],
     sizeQ: 'Kolik poptávek měsíčně naceňujete?', sizes: ['Do 20', '20–60', 'Víc než 60'] } },
 ];
@@ -32,7 +32,7 @@ const PAGES = [
 const chev = n => `<svg width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>`;
 const arrow = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>';
 // Same items and order as offeringMenuItems / sectorMenuItems in index.html
-const OFFERINGS = [['Integrace AI', '/nabidka/ai-integrace'], ['Rychlé prototypování', '/nabidka/mvp-engineering'], ['Enterprise škálovatelnost', '/nabidka/enterprise-software'], ['Trénink týmů & přednášky', '/nabidka/trenink-a-prednasky']];
+const OFFERINGS = [['Podnikový software & architektura', '/nabidka/enterprise-software'], ['AI Prezentace & Workshopy', '/nabidka/trenink-a-prednasky'], ['On-Premise AI', '/nabidka/on-premise-ai']];
 const SECTORS = [['Hotelnictví & restaurace', '/obory/hotelnictvi-restaurace'], ['Reality & development', '/obory/reality-development'], ['E-commerce & Logistika', '/obory/ecommerce-logistika'], ['Strojírenství & Výroba', '/obory/strojirenstvi-vyroba']];
 const rows = list => list.map(([label, href], i) => `<a class="aqn-row" role="menuitem" href="${href}"><em>0${i + 1}</em><span>${label}</span>${arrow}</a>`).join('');
 

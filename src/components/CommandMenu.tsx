@@ -140,32 +140,18 @@ export default function CommandMenu({
 
     // Core Offerings
     {
-      id: "off-ai",
-      category: isCs ? "Služby" : "Services",
-      title: isCs ? "AI Integrace & Lokální modely" : "AI Integration & Local Models",
-      subtitle: isCs ? "Privátní RAG pipeline a asistivní AI agenti" : "Private RAG pipelines and assistive AI agents",
-      href: isCs ? "/nabidka/ai-integrace" : "/services/ai",
-    },
-    {
-      id: "off-mvp",
-      category: isCs ? "Služby" : "Services",
-      title: isCs ? "Rychlé prototypování (MVP)" : "Rapid Prototyping (MVP)",
-      subtitle: isCs ? "Funkční verze v produkci do 14 dnů" : "Working production prototype in 14 days",
-      href: isCs ? "/nabidka/rychle-prototypovani" : "/services/mvp",
-    },
-    {
       id: "off-ent",
       category: isCs ? "Služby" : "Services",
-      title: isCs ? "Enterprise Software & Tech dluh" : "Enterprise Software & Tech Debt",
+      title: isCs ? "Podnikový software & architektura" : "Enterprise Software & Architecture",
       subtitle: isCs ? "Refaktoring systémů a zero-trust architektura" : "Legacy refactoring and zero-trust architecture",
-      href: isCs ? "/nabidka/enterprise-software" : "/services/enterprise",
+      href: isCs ? "/nabidka/enterprise-software" : "/services/enterprise-software",
     },
     {
       id: "off-train",
       category: isCs ? "Služby" : "Services",
-      title: isCs ? "Exekutivní přednášky & Trénink týmů" : "Executive Keynotes & Team Training",
+      title: isCs ? "AI Prezentace & Workshopy" : "Executive Keynotes & Team Training",
       subtitle: isCs ? "Praktické workshopy pro management a zaškolení obsluhy" : "Practical leadership workshops and operator training",
-      href: isCs ? "/nabidka/trenink-a-prednasky" : "/services/training",
+      href: isCs ? "/nabidka/trenink-a-prednasky" : "/services/team-training",
     },
     {
       id: "off-onprem",

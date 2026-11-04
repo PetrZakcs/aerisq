@@ -157,7 +157,7 @@ export default function Header() {
     return () => document.removeEventListener("click", onClick);
   }, [offeringsOpen, sectorsOpen]);
 
-  const offerings = offeringMenuItems(t);
+  const offerings = offeringMenuItems(t, lang);
   const sectors = sectorMenuItems(t, lang);
 
   return (

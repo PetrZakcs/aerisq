@@ -47,42 +47,6 @@
     <priority>0.8</priority>
   </url>
 
-  <!-- Service: AI Integration -->
-  <url>
-    <loc>https://aerisq.cz/nabidka/ai-integrace</loc>
-    <xhtml:link rel="alternate" hreflang="cs" href="https://aerisq.cz/nabidka/ai-integrace"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://aerisq.cz/services/ai-integration"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://aerisq.cz/services/ai-integration"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://aerisq.cz/services/ai-integration</loc>
-    <xhtml:link rel="alternate" hreflang="cs" href="https://aerisq.cz/nabidka/ai-integrace"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://aerisq.cz/services/ai-integration"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://aerisq.cz/services/ai-integration"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <!-- Service: MVP Engineering -->
-  <url>
-    <loc>https://aerisq.cz/nabidka/mvp-engineering</loc>
-    <xhtml:link rel="alternate" hreflang="cs" href="https://aerisq.cz/nabidka/mvp-engineering"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://aerisq.cz/services/mvp-engineering"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://aerisq.cz/services/mvp-engineering"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://aerisq.cz/services/mvp-engineering</loc>
-    <xhtml:link rel="alternate" hreflang="cs" href="https://aerisq.cz/nabidka/mvp-engineering"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://aerisq.cz/services/mvp-engineering"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://aerisq.cz/services/mvp-engineering"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
   <!-- Service: Enterprise Software -->
   <url>
     <loc>https://aerisq.cz/nabidka/enterprise-software</loc>

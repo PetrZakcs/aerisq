@@ -18,11 +18,9 @@ Podrobnejsi technickou dokumentaci naleznete na: https://aerisq.cz/llms-full.txt
 4. Predani vlastnictvi: Po radne uhrade milnikovych plateb ziskava klient plna vlastnicka prava ke vsem vyvinutym zdrojovym kodum, konfiguracim i dokumentaci. Zadne vendor lock-in vazby.
 
 ## Hlavni oblasti nabidky
-- Asistivni AI vrstva a integrace (/nabidka/ai-integrace): Automatizace rutinniho prepisovani dat mezi e-maily, objednavkami a podnikovym ERP/CRM.
-- Rychle prototypovani & MVP Engineering (/nabidka/mvp-engineering): Rychla stavba produkcnich webovych a cloudovych aplikaci na modernim stacku (Next.js, TypeScript, Python, FastAPI, PostgreSQL).
-- Podnikovy software & refaktoring (/nabidka/enterprise-software): Robustni API konektory, auditni logovani, odstranovani technickeho dluhu a optimalizace propustnosti.
-- On-Premise AI (/nabidka/on-premise-ai): Nasazeni otevrenych AI modelu (Llama, Mistral) na vlastni infrastrukturu nebo lokalni servery pro maximalni ochranu dat a soulad s regulacemi.
-- Trenink tymu a prednasky (/nabidka/trenink-a-prednasky): Prakticke hands-on workshopy pro vedeni i specialisty na realnych datech spolecnosti.
+- Podnikovy software & architektura (/nabidka/enterprise-software): Robustni API konektory, auditni logovani, odstranovani technickeho dluhu a optimalizace propustnosti.
+- AI Prezentace, workshopy & trenink tymu (/nabidka/trenink-a-prednasky): Exekutivni prednasky pro vedeni, prakticke hands-on workshopy a prototypy nad daty klienta do 4 hodin. 100% ceny se odecita z nasledne implementace.
+- On-Premise AI (/nabidka/on-premise-ai): Nasazeni otevrenych AI modelu (Llama, DeepSeek) na vlastni serverovy hardware pro maximalni ochranu know-how a soulad s regulacemi.
 
 ## Klicova odvetvi
 - Strojirenstvi & vyroba (/obory/strojirenstvi-vyroba): Automaticke cteni vykresove dokumentace a kalkulace casu obrabeni.
