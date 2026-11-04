@@ -52,16 +52,14 @@ export default function AboutPeople({ t }: { t: ReturnType<typeof getDictionary>
       desc: t.aboutSweDesc,
       icon: (
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={accent} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
-          <line x1="8" y1="21" x2="16" y2="21" />
-          <line x1="12" y1="17" x2="12" y2="21" />
-          <polyline points="7 8 10 10.5 7 13" />
-          <line x1="12" y1="13" x2="16" y2="13" />
+          <line x1="18" y1="20" x2="18" y2="10" />
+          <line x1="12" y1="20" x2="12" y2="4" />
+          <line x1="6" y1="20" x2="6" y2="14" />
         </svg>
       ),
       tags: isEn
-        ? ["Direct Engineering Access", "Private EU Cloud / On-Premise", "Strict NDA & GDPR", "SLA Support"]
-        : ["Přímý kontakt s vývojáři", "Privátní EU Cloud / On-Premise", "Přísné NDA & GDPR", "Reakce do 4 h v pracovní dny"],
+        ? ["Real Operations Experience", "Quantifiable ROI Modeling", "Margin Optimization", "Business Before Code"]
+        : ["Zkušenosti z reálných provozů", "Kalkulace reálného ROI", "Ochrana firemních marží", "Byznys před technologií"],
     },
   ];
 

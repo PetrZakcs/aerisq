@@ -187,13 +187,13 @@ const dict = {
     aboutAiRole: "SPATIAL INTELLIGENCE · SATELLITE & CADASTRE",
     aboutAiDesc:
       "We specialize in high-throughput spatial datasets, national land registries (CUZK), GIS polygons, zoning plans, and satellite imagery. We engineer sub-second spatial querying pipelines that turn millions of unstructured geographical and cadastral records into actionable commercial decisions.",
-    aboutSweTitle: "DIRECT ENGINEERING ACCESS WITHOUT MIDDLEMEN",
-    aboutSweRole: "ZERO INTERMEDIARIES · HANDS-ON DEVELOPERS",
+    aboutSweTitle: "BUSINESS ACUMEN & QUANTIFIABLE ROI",
+    aboutSweRole: "BUSINESS DEVELOPMENT · REAL OPERATIONS & MARGINS",
     aboutSweDesc:
-      "From technical consultation to live deployment, you work directly with the engineers designing and coding your system. Zero account managers playing telephone. Every line of code is owned by an engineer accountable for operational reliability.",
+      "We don't build technology for technology's sake. Thanks to our dedicated business developer and hands-on experience in real-world operations, we understand business workflows, gross margins, and cash flow. Every automation is engineered to deliver measurable ROI and resolve genuine operational bottlenecks before writing a single line of code.",
     aboutTrust1: "Academic AI Foundations (CTU & Charles Univ)",
     aboutTrust2: "Geospatial Analytics & Cadastre CUZK (CZU)",
-    aboutTrust3: "Direct Access to System Engineers",
+    aboutTrust3: "Real Operations Experience & ROI Focus",
     aboutTrust4: "Private EU Cloud or On-Premise (GDPR)",
 
     thinkEyebrow: "PRODUCTION DEPLOYMENTS & RETURNS",
@@ -612,13 +612,13 @@ const dict = {
     aboutAiRole: "PROSTOROVÁ INTELIGENCE · SATELITY, ÚZEMNÍ PLÁNY & WFS",
     aboutAiDesc:
       "Dlouhodobě se specializujeme na prostorová a polygonální data, dálkový průzkum Země (DPZ), katastr nemovitostí (ČÚZK API, WFS, RÚIAN) a územní plány. Dokážeme propojit prostorové dotazy a cenové mapy s rozsáhlými podnikovými databázemi do bleskových analytických pipeline s odezvou v milisekundách.",
-    aboutSweTitle: "PŘÍMÝ KONTAKT S VÝVOJÁŘI BEZ ZPROSTŘEDKOVATELŮ",
-    aboutSweRole: "BEZ PROSTŘEDNÍKŮ · PŘÍMÝ AUTOR KÓDU",
+    aboutSweTitle: "BYZNYSOVÉ MYŠLENÍ & EKONOMICKÁ NÁVRATNOST",
+    aboutSweRole: "BUSINESS DEVELOPMENT · REÁLNÉ PROVOZY & MARŽE",
     aboutSweDesc:
-      "Od úvodního technického auditu po nasazení do produkce jednáte přímo s lidmi z vývoje, kteří váš systém navrhují a sami kódují. Žádní obchodníci přeposílající e-maily ani přeprodej cizích řešení. Každý náš řádek kódu má konkrétního autora, který ručí za stabilitu systému.",
+      "Nekódujeme samoúčelné technologické hračky. Díky našemu business developerovi a zkušenostem z reálných provozů chápeme fungování firem, marže i cash flow. Každou automatizaci navrhujeme tak, aby měla prokazatelnou návratnost a řešila skutečné úzké hrdlo vašeho podniku dřív, než napíšeme první řádek kódu.",
     aboutTrust1: "Akademické AI zázemí (ČVUT & MFF UK)",
     aboutTrust2: "Inženýrské kořeny v geodatech & ČÚZK (ČZU)",
-    aboutTrust3: "Přímý kontakt s vývojáři bez obchodníků",
+    aboutTrust3: "Zkušenosti z reálných provozů & důraz na ROI",
     aboutTrust4: "On-Premise nebo privátní EU Cloud (GDPR)",
 
     thinkEyebrow: "PRODUKČNÍ PROJEKTY & VÝSLEDKY",
