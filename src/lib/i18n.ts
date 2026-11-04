@@ -173,14 +173,14 @@ const dict = {
     stackErpLabel: "SUPPORTED ERP & ENTERPRISE SYSTEMS",
     stackAiLabel: "AI, ORCHESTRATION & CODE INFRASTRUCTURE",
 
-    aboutEyebrow: "05 · ENGINEERING EXPERTISE & DOMAIN FOCUS",
-    aboutTitle: "Geospatial Engineering, Cadastral Intelligence (CUZK) & Direct ERP Integration.",
+    aboutEyebrow: "05 · ENGINEERING CREDENTIALS & TEAM",
+    aboutTitle: "Engineers from CTU & Charles University (MFF UK). Academic AI Background.",
     aboutSub:
-      "We don't build superficial wrappers or pitch unrealistic promises. We combine proven engineering expertise in GIS, remote sensing (satellite imagery), land registry automation, and reliable enterprise ERP integrations. Built and maintained with direct accountability.",
-    aboutBizTitle: "ASSISTIVE AI & DOCUMENT WORKFLOWS",
-    aboutBizRole: "PRIVATE RAG PIPELINES & VISION OCR",
+      "We don't build superficial wrappers or brittle no-code templates. Our development team brings academic foundations in machine learning and applied AI from CTU and Charles University (MFF UK), paired with years of spatial analysis, national cadastre (CUZK), and robust enterprise software delivery.",
+    aboutBizTitle: "ACADEMIC AI RESEARCH & MACHINE LEARNING",
+    aboutBizRole: "CTU / MFF UK · LOCAL LLMs & RAG PIPELINES",
     aboutBizDesc:
-      "We build assistive AI systems grounded in verifiable business rules: computer vision for technical drawings and delivery notes, strict RAG over internal documentation, and ERP-connected assistants. Critical edge cases always escalate to human experts.",
+      "Our team brings academic backgrounds in theoretical and applied AI from premier institutions (CTU, MFF UK). We understand transformer mathematics, fine-tuning of local open-weight models (Llama, DeepSeek), vector embedding spaces, and multimodal vision for technical blueprints. We build architectures that are mathematically sound and verifiable.",
     aboutAiTitle: "GEOSPATIAL DATA, REMOTE SENSING & CUZK",
     aboutAiRole: "SPATIAL INTELLIGENCE · SATELLITE & CADASTRE",
     aboutAiDesc:
@@ -189,8 +189,8 @@ const dict = {
     aboutSweRole: "ZERO INTERMEDIARIES · HANDS-ON DEVELOPERS",
     aboutSweDesc:
       "From technical consultation to live deployment, you work directly with the engineers designing and coding your system. Zero account managers playing telephone. Every line of code is owned by an engineer accountable for operational reliability.",
-    aboutTrust1: "GIS, Remote Sensing & Cadastre (CUZK)",
-    aboutTrust2: "Direct ERP Connectors (Helios, Abra, Pohoda, Mews)",
+    aboutTrust1: "Academic AI Background (CTU / MFF UK)",
+    aboutTrust2: "Geospatial Analytics & Cadastre (CUZK)",
     aboutTrust3: "Direct Access to System Engineers",
     aboutTrust4: "Private EU Cloud or On-Premise (GDPR)",
 
@@ -205,13 +205,13 @@ const dict = {
     seekingClientsLabel: "SOLUTION BLUEPRINT",
     homeCaseStudies: [
       {
-        kicker: "LIVE IN PRODUCTION · HOTEL & MONASTERY ŽELIV",
+        kicker: "LIVE IN PRODUCTION · RESORT & HOSPITALITY",
         tag: "HOTELS & RESTAURANTS",
         title: "End-to-End Operational AI Layer: From 24/7 Guest Inquiries to Kitchen Flow and Shifts",
-        subhead: "Deployed in live production at Hotel & Monastery Želiv (hotel, restaurant, craft brewery & wellness) — saving 4 hours daily for front-desk staff.",
+        subhead: "Deployed in live production for a resort hotel, restaurant, and wellness — saving 4 hours daily for front-desk staff.",
         problem: "Front-desk spent 4+ hours daily manually typing reservations and translating emails. Restaurant staff struggled with miscommunicated floor orders, unknown ingredient levels, and staff shifts scheduled on gut-feeling.",
         solution: "Multilingual AI concierge connected to PMS answers guests in 20+ languages while dynamically upselling spa and dining. Floor staff tablet communicates directly with the kitchen inventory, and shifts are forecast automatically based on projected occupancy.",
-        tagList: ["Hotel & Monastery Želiv", "HotelTime / PMS", "Multilingual Concierge", "Shift Planning", "Kitchen Sync", "Invoice Extraction"],
+        tagList: ["Boutique Resort", "HotelTime / PMS", "Multilingual Concierge", "Shift Planning", "Kitchen Sync", "Invoice Extraction"],
         safeUrl: "/case-studies/resort?lang=en",
         demoUrl: "/demo/resort",
       },
@@ -384,7 +384,7 @@ const dict = {
       { q: "We've worked with an agency that disappeared after handing over the code. How is this different?", a: "That's why an SLA retainer is part of the offer. Once deployed, the system runs under our monitoring with a guaranteed incident response time — not just a GitHub repo and radio silence." },
       { q: "How does the initial feasibility audit work and is it really free?", a: "Yes, our initial 20-minute technical consultation and feasibility assessment are completely free of charge and non-binding. We honestly evaluate your current systems and tell you straightforwardly whether AI automation makes commercial sense. If we agree to proceed, we launch a 14-day production pilot with a fixed price and a 100% satisfaction guarantee based on written acceptance criteria." },
       { q: "How do you guarantee enterprise data privacy and ensure our proprietary data never trains public AI models?", a: "Contractually and architecturally across 3 layers: 1) Strict Zero Data Retention (ZDR) agreements — we use enterprise-tier infrastructure with binding DPA/GDPR terms that legally prohibit model training on customer payloads. 2) Network & storage isolation — end-to-end encryption (TLS 1.3, AES-256) with private vector stores and tenant isolation. 3) For strict confidentiality or high-security IP environments, we deploy open-weight foundation models (e.g. Llama) 100% on-premise on your bare-metal servers with zero external internet connectivity." },
-      { q: "Why choose a specialized AI engineering firm over a generalist consultancy or Big 4 agency?", a: "Traditional consulting firms sell lengthy theoretical slide decks drafted by junior analysts, outsourcing actual technical delivery. At AerisQ, you collaborate directly with the founder and lead engineers specializing in geospatial data, cadastral systems, and high-throughput ERP pipelines. We don't deliver slideware — we engineer production code integrated directly into your ERP/CRM, backed by dedicated SLA support." },
+      { q: "Why choose a specialized AI engineering firm over a generalist consultancy or Big 4 agency?", a: "Traditional consulting firms sell lengthy theoretical slide decks drafted by junior analysts, outsourcing actual technical delivery. At AerisQ, you collaborate directly with engineers holding academic research backgrounds in machine learning from top universities (CTU, MFF UK), paired with hands-on enterprise ERP and geospatial experience. We engineer production code integrated directly into your ERP/CRM, backed by dedicated SLA support." },
     ],
 
     sectorsHomeEyebrow: "03 · SECTOR VERTICALS",
@@ -400,7 +400,7 @@ const dict = {
       {
         badge: "Hotels & Hospitality",
         title: "Hotels & Hospitality",
-        text: "Instant multilingual guest messaging, automated check-in workflows, and daily POS reconciliation (live at Hotel & Monastery Želiv).",
+        text: "Instant multilingual guest messaging, automated check-in workflows, and daily POS reconciliation.",
         systems: "HotelTime · Mevis · Dotykačka · Storyous · Custom PMS",
         href: "/industries/hospitality-restaurants",
       },
@@ -586,24 +586,24 @@ const dict = {
     stackErpLabel: "PODPOROVANÁ ERP & PODNIKOVÉ SYSTÉMY",
     stackAiLabel: "AI, AUTOMATIZACE & INŽENÝRSKÁ INFRASTRUKTURA",
 
-    aboutEyebrow: "05 · INŽENÝRSKÉ ZÁZEMÍ & SPECIALIZACE",
-    aboutTitle: "Ověřená specializace na geodata, katastr (ČÚZK) a zakázkovou integraci do ERP.",
+    aboutEyebrow: "05 · INŽENÝRSKÉ ZÁZEMÍ & VÝVOJOVÝ TÝM",
+    aboutTitle: "Lidé z ČVUT a MFF UK za vývojem. Zkušenosti s AI z akademického prostředí.",
     aboutSub:
-      "Nestavíme povrchní no-code šablony v Make ani nerealistické sliby. Propojujeme reálnou inženýrskou praxi v GIS, dálkovém průzkumu Země (DPZ), katastru nemovitostí a integraci podnikových systémů. Za každý řádek kódu a bezpečnost dat ručíme smluvně.",
-    aboutBizTitle: "ASISTIVNÍ AI & AUTOMATIZACE PROCESŮ",
-    aboutBizRole: "LOKÁLNÍ MODELY & DOKUMENTOVÉ RAG PIPELINE",
+      "Nestavíme povrchní no-code šablony ani křehké integrace. Náš vývojový tým spojuje akademické zázemí v teoretické i aplikované AI z ČVUT a MFF UK, letité zkušenosti se zpracováním geoprostorových a katastrálních dat a nekompromisní produkční softwarový vývoj.",
+    aboutBizTitle: "AKADEMICKÝ VÝZKUM V AI & STROJOVÉM UČENÍ",
+    aboutBizRole: "ČVUT / MFF UK · LOKÁLNÍ MODELY & RAG",
     aboutBizDesc:
-      "Stavíme asistivní AI nástroje pro reálné provozy: Vision modely pro čtení technických výkresů a dodacích listů, přesné RAG pipeline nad interními směrnicemi a asistenty napojené na podnikovou databázi. Výsledky vždy verifikuje člověk (Human-in-the-Loop).",
+      "Máme univerzitní a akademický background v AI z ČVUT a MFF UK. Rozumíme matematice transformerů, trénování a fine-tuningu lokálních open-weight modelů (Llama, DeepSeek), embeddingovým prostorům i multimodálnímu vidění pro technické výkresy. Stavíme řešení, která jsou algoritmicky přesná a plně verifikovatelná.",
     aboutAiTitle: "GEOPROSTOROVÁ DATA, DPZ & KATASTR ČÚZK",
-    aboutAiRole: "GIS INŽENÝRSTVÍ · SATELITY, ÚZEMNÍ PLÁNY & WFS",
+    aboutAiRole: "PROSTOROVÁ INTELIGENCE · SATELITY, ÚZEMNÍ PLÁNY & WFS",
     aboutAiDesc:
       "Dlouhodobě se specializujeme na prostorová a polygonální data, dálkový průzkum Země (DPZ), katastr nemovitostí (ČÚZK API, WFS, RÚIAN) a územní plány. Dokážeme propojit prostorové dotazy a cenové mapy s rozsáhlými podnikovými databázemi do bleskových analytických pipeline s odezvou v milisekundách.",
     aboutSweTitle: "PŘÍMÝ KONTAKT S VÝVOJÁŘI BEZ ZPROSTŘEDKOVATELŮ",
     aboutSweRole: "BEZ PROSTŘEDNÍKŮ · PŘÍMÝ AUTOR KÓDU",
     aboutSweDesc:
-      "Od úvodního technického auditu po nasazení do produkce jednáte přímo s lidmi, kteří váš systém navrhují a sami kódují. Žádní obchodníci přeposílající e-maily ani přeprodej cizích řešení. Každé řešení má transparentní smluvní podmínky a SLA.",
-    aboutTrust1: "Specializace na GIS, DPZ a katastr ČÚZK",
-    aboutTrust2: "Integrace do ERP (Helios, Abra, Pohoda, Mews)",
+      "Od úvodního technického auditu po nasazení do produkce jednáte přímo s lidmi z vývoje, kteří váš systém navrhují a sami kódují. Žádní obchodníci přeposílající e-maily ani přeprodej cizích řešení. Každý náš řádek kódu má konkrétního autora, který ručí za stabilitu systému.",
+    aboutTrust1: "Zázemí v AI z ČVUT a MFF UK",
+    aboutTrust2: "Geoprostorová analýza & katastr ČÚZK",
     aboutTrust3: "Přímý kontakt s vývojáři bez obchodníků",
     aboutTrust4: "On-Premise nebo privátní EU Cloud (GDPR)",
 
@@ -618,13 +618,13 @@ const dict = {
     seekingClientsLabel: "UKÁZKOVÉ ŘEŠENÍ",
     homeCaseStudies: [
       {
-        kicker: "V PROVOZU · HOTEL & KLÁŠTER ŽELIV",
+        kicker: "V PROVOZU · HOTEL & RESORT",
         tag: "HOTELNICTVÍ & RESTAURACE",
         title: "Komplexní provozní AI vrstva resortu: Od cizojazyčného hosta po koordinaci kuchyně a směn",
-        subhead: "Ostrý provoz v Hotelu & Klášteře Želiv (hotel, restaurace, klášterní pivovar a wellness) — úspora 4 hodin denně na recepci a automatické vytěžování dodacích listů.",
+        subhead: "Ostrý provoz pro hotelový resort, restauraci a wellness — úspora 4 hodin denně na recepci a automatické vytěžování dodacích listů.",
         problem: "Recepce trávila 4+ hodin denně přepisem rezervací a cizojazyčných e-mailů. V restauraci vázla komunikace mezi placem a kuchyní (ztracené lístky, neznalost stavu surovin) a směny úklidu i wellness se plánovaly odhadem bez vazby na obsazenost.",
         solution: "Multimodální AI concierge ve 20+ jazycích napojený na PMS odbavuje dotazy a dynamicky prodává volné wellness a stoly. Personál na place má tablet napojený přímo na sklad surovin v kuchyni a směny se automaticky rozvrhují dle predikované obsazenosti.",
-        tagList: ["Hotel & Klášter Želiv", "HotelTime / PMS", "Multilingual Concierge", "Plánování směn", "Storyous / Kuchyně", "Vytěžování dodáků"],
+        tagList: ["Hotelový resort", "HotelTime / PMS", "Multilingual Concierge", "Plánování směn", "Storyous / Kuchyně", "Vytěžování dodáků"],
         safeUrl: "/case-studies/resort",
         demoUrl: "/demo/resort?lang=en",
       },
@@ -797,7 +797,7 @@ const dict = {
       { q: "Měli jsme agenturu, co po odevzdání kódu zmizela. Jak to řešíte vy?", a: "Proto je součástí nabídky i SLA retainer. Po nasazení systém běží pod naším dohledem s garantovanou reakční dobou na incidenty — ne jen předaný repozitář na GitHubu a konec komunikace." },
       { q: "Jak probíhá úvodní audit a je skutečně nezávazný?", a: "Ano, úvodní 20minutová technická konzultace a základní posouzení proveditelnosti jsou zcela bezplatné a nezávazné. Otevřeně zhodnotíme vaše systémy a řekneme na rovinu, zda pro vás má AI smysl. Pokud se dohodneme na realizaci, následuje 14denní pilot za fixní cenu s garancí splnění dohodnutých akceptačních kritérií." },
       { q: "Jak garantujete bezpečnost dat a vyloučení trénování veřejných AI modelů na našem know-how?", a: "Smluvně i technicky na 3 úrovních: 1) Smluvní garance Zero Data Retention (ZDR) — využíváme výhradně zabezpečená enterprise API s právně závazným zákazem ukládání a trénování na datech klienta (plná GDPR compliance). 2) Architektonická izolace — datové toky jsou šifrovány (AES-256 / TLS 1.3) a vektorové databáze běží v privátní podsíti. 3) Pro provozy s přísným bezpečnostním režimem a ochranou know-how nasazujeme open-weight modely (např. Llama) 100% On-Premise na vašem vlastním hardware za firewallem bez jakéhokoliv připojení do veřejného internetu." },
-      { q: "Proč zvolit specializovanou inženýrskou firmu místo generické velké poradenské agentury (Big 4)?", a: "Velké poradenské domy prodávají stostránkové PowerPoint studie zpracované juniorními analytiky, ale reálný vývoj a integraci outsourcují. V AerisQ jednáte od prvního dne přímo se zakladatelem a vývojáři se specializací na geodata, katastr nemovitostí a integraci podnikových ERP systémů. Nenavrhujeme teoretické roadmapy — stavíme přesný produkční kód přímo do vašeho ERP/CRM a ručíme za stabilitu systému se smluvním SLA." },
+      { q: "Proč zvolit specializovanou inženýrskou firmu místo generické velké poradenské agentury (Big 4)?", a: "Velké poradenské domy prodávají stostránkové PowerPoint studie zpracované juniorními analytiky, ale reálný vývoj a integraci outsourcují. V AerisQ jednáte od prvního dne přímo s vývojáři s akademickým zázemím v AI (ČVUT, MFF UK), praxí v analýze geodat a integraci podnikových ERP systémů. Nenavrhujeme teoretické roadmapy — stavíme přesný produkční kód přímo do vašeho ERP/CRM a ručíme za stabilitu systému se smluvním SLA." },
     ],
 
     sectorsHomeEyebrow: "03 · SPECIALIZOVANÁ ODVĚTVÍ",
@@ -813,7 +813,7 @@ const dict = {
       {
         badge: "Hotelnictví & Gastro",
         title: "Hotelnictví a gastro",
-        text: "Okamžité vícejazyčné odbavení rezervací, check-in komunikace a denní tržby (nasazeno: Hotel & Klášter Želiv).",
+        text: "Okamžité vícejazyčné odbavení rezervací, check-in komunikace a denní tržby.",
         systems: "HotelTime · Mevis · Dotykačka · Storyous · Vlastní PMS",
         href: "/obory/hotelnictvi-restaurace",
       },

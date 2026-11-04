@@ -11,21 +11,6 @@ export default function AboutPeople({ t }: { t: ReturnType<typeof getDictionary>
 
   const cards = [
     {
-      title: t.aboutAiTitle,
-      role: t.aboutAiRole,
-      desc: t.aboutAiDesc,
-      icon: (
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={accent} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <polygon points="12 2 2 7 12 12 22 7 12 2" />
-          <polyline points="2 17 12 22 22 17" />
-          <polyline points="2 12 12 17 22 12" />
-        </svg>
-      ),
-      tags: isEn
-        ? ["Land Registry (CUZK)", "GIS Polygon Operations", "Zoning & Satellite Maps", "Spatial Indexing"]
-        : ["Katastr nemovitostí (ČÚZK)", "GIS polygonální vrstvy", "Územní plány & satelity", "Prostorové indexování"],
-    },
-    {
       title: t.aboutBizTitle,
       role: t.aboutBizRole,
       desc: t.aboutBizDesc,
@@ -43,8 +28,23 @@ export default function AboutPeople({ t }: { t: ReturnType<typeof getDictionary>
         </svg>
       ),
       tags: isEn
-        ? ["Assistive Vision OCR", "Technical Blueprints", "Private Document RAG", "Human-in-the-Loop"]
-        : ["Asistivní Vision OCR", "Technické výkresy", "Privátní dokumentový RAG", "Human-in-the-Loop"],
+        ? ["CTU & Charles Univ (MFF UK)", "Local LLMs (Llama / DeepSeek)", "Multimodal Vision RAG", "Embedding Mathematics"]
+        : ["Zázemí ČVUT & MFF UK", "Lokální modely (Llama, DeepSeek)", "Multimodální Vision RAG", "Matematika embeddingů"],
+    },
+    {
+      title: t.aboutAiTitle,
+      role: t.aboutAiRole,
+      desc: t.aboutAiDesc,
+      icon: (
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={accent} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <polygon points="12 2 2 7 12 12 22 7 12 2" />
+          <polyline points="2 17 12 22 22 17" />
+          <polyline points="2 12 12 17 22 12" />
+        </svg>
+      ),
+      tags: isEn
+        ? ["Land Registry (CUZK)", "GIS Polygon Operations", "Zoning & Satellite Maps", "Spatial Indexing"]
+        : ["Katastr nemovitostí (ČÚZK)", "GIS polygonální vrstvy", "Územní plány & satelity", "Prostorové indexování"],
     },
     {
       title: t.aboutSweTitle,

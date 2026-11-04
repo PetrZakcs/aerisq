@@ -1063,9 +1063,9 @@ export const hospitalityContent: ByLang<PgDetailContent> = {
     heroSub:
       "Zmapujeme provoz recepce, housekeepingu, kuchyně i obsluhy a nasadíme AI agenty přímo do vašich systémů (Mews, Previo, Storyous, Dotykačka) — od 24/7 vícejazyčného concierge a automatického plánování směn po vytěžování dodacích listů do skladu a predikci zaplněnosti stolů.",
     caseStudy: {
-      kicker: "PRODUKČNÍ NASAZENÍ · HOTEL & KLÁŠTER ŽELIV",
+      kicker: "PRODUKČNÍ NASAZENÍ · RESORT & GASTRO",
       title: "Asistivní AI provoz resortu: Recepce, hotelová pošta, F&B i pivovar",
-      desc: "AI agent na hotelovou poštu s kontrolou personálu (HITL), automatická příjemka z fotky dodacího listu a propojení napříč hotelem, restaurací a klášterním pivovarem.",
+      desc: "AI agent na hotelovou poštu s kontrolou personálu (HITL), automatická příjemka z fotky dodacího listu a propojení napříč hotelem, restaurací a pivovarem.",
       kpi: "-4 HOD / DEN",
       kpiLabel: "Úspora času recepce a personálu",
       problem: "Recepce trávila 4+ hodin denně přepisem rezervací a cizojazyčných e-mailů. V restauraci vázla komunikace mezi placem a kuchyní (ztracené lístky, neznalost stavu surovin) a směny úklidu i wellness se plánovaly odhadem bez vazby na obsazenost.",
@@ -1110,9 +1110,9 @@ export const hospitalityContent: ByLang<PgDetailContent> = {
     heroSub:
       "We map front-desk, housekeeping, and kitchen workflows, then deploy AI directly into your systems (Mews, Previo, Storyous, Dotykačka) — from a 24/7 multilingual guest concierge and automated shift scheduling to mobile delivery-note OCR into inventory and table-turn prediction.",
     caseStudy: {
-      kicker: "LIVE PRODUCTION · HOTEL & MONASTERY ŽELIV",
+      kicker: "LIVE PRODUCTION · RESORT & HOSPITALITY",
       title: "Assistive AI Operations for Resort: Front Desk, Guest Inbox, F&B & Brewery",
-      desc: "AI guest email assistant with human-in-the-loop reception review, mobile delivery note OCR into inventory, and unified management across hotel, dining, and craft monastery brewery.",
+      desc: "AI guest email assistant with human-in-the-loop reception review, mobile delivery note OCR into inventory, and unified management across hotel, dining, and craft brewery.",
       kpi: "-4 HRS / DAY",
       kpiLabel: "Front-desk and administrative labor saved",
       problem: "Front-desk staff spent 4+ hours daily answering repetitive booking queries in different languages, while the kitchen lacked real-time stock sync and shift scheduling was manual guesswork.",
