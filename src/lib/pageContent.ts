@@ -103,7 +103,7 @@ export const serviceCaseStudyHighlights: ByLang<PgCaseStudyHighlight[]> = {
       techStack: ["Hotelové PMS API", "Next.js 16 App Router", "WhatsApp Cloud API", "Whisper STT", "Supabase PostgreSQL"],
       beforeAfter: [
         { before: "Recepční tráví 15 minut odbavováním nočních příjezdů a volání v cizích jazycích", after: "Digitální PIN do pokoje a AI asistent v 15 jazycích s bleskovou odezvou 1,2 s" },
-        { before: "Rezervační systém a personál zahlcený rutinními dotazy na wellness a parkování", after: "100 % běžných požadavků vyřešeno autonomně bez zapojení živého recepčního" },
+        { before: "Rezervační systém a personál zahlcený rutinními dotazy na wellness a parkování", after: "80–85 % běžných požadavků vyřešeno bez prodlevy, personál schvaluje výjimky" },
       ],
       ctaUrl: "/case-studies/resort",
       demoUrl: "/demo/resort",
@@ -203,7 +203,7 @@ export const serviceCaseStudyHighlights: ByLang<PgCaseStudyHighlight[]> = {
       techStack: ["Hotel PMS API", "Next.js 16 App Router", "WhatsApp Cloud API", "Whisper STT", "Supabase PostgreSQL"],
       beforeAfter: [
         { before: "Front-desk staff spent 15 minutes checking in late arrivals and taking foreign calls", after: "Contactless digital door PIN and multi-lingual AI concierge responding in 1.2 seconds" },
-        { before: "Staff tied up answering repetitive questions regarding spa hours and parking", after: "100% of standard guest queries resolved autonomously without front-desk overhead" },
+        { before: "Staff tied up answering repetitive questions regarding spa hours and parking", after: "80–85% of standard guest queries resolved instantly, with staff reviewing exceptions" },
       ],
       ctaUrl: "/case-studies/resort",
       demoUrl: "/demo/resort",

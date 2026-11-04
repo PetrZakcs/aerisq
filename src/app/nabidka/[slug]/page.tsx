@@ -12,11 +12,16 @@ const SLUG_TO_KEY: Record<string, string> = {
   "ai-integration": "ai",
   "mvp": "mvp",
   "mvp-engineering": "mvp",
+  "rychle-prototypovani": "mvp",
+  "rapid-prototyping": "mvp",
   "enterprise": "enterprise",
   "enterprise-software": "enterprise",
   "training": "training",
   "trenink-a-prednasky": "training",
   "team-training": "training",
+  "onprem": "onprem",
+  "on-premise": "onprem",
+  "on-premise-ai": "onprem",
 };
 
 export default async function OfferingDetailPage({

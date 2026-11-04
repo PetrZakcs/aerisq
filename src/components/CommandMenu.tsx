@@ -160,6 +160,20 @@ export default function CommandMenu({
       subtitle: isCs ? "Refaktoring systémů a zero-trust architektura" : "Legacy refactoring and zero-trust architecture",
       href: isCs ? "/nabidka/enterprise-software" : "/services/enterprise",
     },
+    {
+      id: "off-train",
+      category: isCs ? "Služby" : "Services",
+      title: isCs ? "Exekutivní přednášky & Trénink týmů" : "Executive Keynotes & Team Training",
+      subtitle: isCs ? "Praktické workshopy pro management a zaškolení obsluhy" : "Practical leadership workshops and operator training",
+      href: isCs ? "/nabidka/trenink-a-prednasky" : "/services/training",
+    },
+    {
+      id: "off-onprem",
+      category: isCs ? "Služby" : "Services",
+      title: isCs ? "On-Premise AI & Bezpečnost" : "On-Premise AI & Data Sovereignty",
+      subtitle: isCs ? "Lokální běh modelů bez přístupu k internetu" : "Air-gapped private model deployment on your hardware",
+      href: isCs ? "/nabidka/on-premise-ai" : "/services/onprem",
+    },
 
     // Case Studies & Careers
     {
@@ -175,6 +189,27 @@ export default function CommandMenu({
       title: isCs ? "Kariéra v AerisQ" : "Careers at AerisQ",
       subtitle: isCs ? "Hledáme technické architekty a AI inženýry" : "We are hiring technical architects and engineers",
       href: isCs ? "/careers" : "/careers?lang=en",
+    },
+    {
+      id: "legal-terms",
+      category: isCs ? "Právní dokumentace" : "Legal Documentation",
+      title: isCs ? "Obchodní podmínky (VOP)" : "Terms of Service",
+      subtitle: isCs ? "Práva k duševnímu vlastnictví, pilot a podmínky garance" : "IP ownership, pilot structure and guarantee conditions",
+      href: isCs ? "/terms" : "/terms?lang=en",
+    },
+    {
+      id: "legal-privacy",
+      category: isCs ? "Právní dokumentace" : "Legal Documentation",
+      title: isCs ? "Zásady ochrany osobních údajů" : "Privacy Policy",
+      subtitle: isCs ? "GDPR, Zero Data Retention a ochrana klientských dat" : "GDPR compliance, Zero Data Retention and IP sovereignty",
+      href: isCs ? "/privacy" : "/privacy?lang=en",
+    },
+    {
+      id: "legal-cookies",
+      category: isCs ? "Právní dokumentace" : "Legal Documentation",
+      title: isCs ? "Zásady souborů cookies" : "Cookie Policy",
+      subtitle: isCs ? "Přehled technických a analytických cookies a správa souhlasu" : "Overview of technical and analytics cookies and consent",
+      href: isCs ? "/cookies" : "/cookies?lang=en",
     },
   ];
 

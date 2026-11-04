@@ -118,3 +118,4 @@ export function openCookieSettings(): void {
     window.dispatchEvent(new CustomEvent(COOKIE_OPEN_SETTINGS_EVENT));
   }
 }
+

@@ -21,6 +21,7 @@ export const OFFERING_SLUGS_CS: Record<string, string> = {
   mvp: "mvp-engineering",
   enterprise: "enterprise-software",
   training: "trenink-a-prednasky",
+  onprem: "on-premise-ai",
 };
 
 export const OFFERING_SLUGS_EN: Record<string, string> = {
@@ -28,6 +29,7 @@ export const OFFERING_SLUGS_EN: Record<string, string> = {
   mvp: "mvp-engineering",
   enterprise: "enterprise-software",
   training: "team-training",
+  onprem: "onprem",
 };
 
 export const OFFERING_SLUGS = OFFERING_SLUGS_CS;
@@ -59,6 +61,7 @@ export function offeringMenuItems(t: ReturnType<typeof getDictionary>, lang: Lan
     { idx: "02", key: "mvp", label: t.caseFilterMvp },
     { idx: "03", key: "enterprise", label: t.caseFilterEnterprise },
     { idx: "04", key: "training", label: t.offeringTrainingLabel },
+    { idx: "05", key: "onprem", label: "On-Premise AI" },
   ].map((item) => ({
     ...item,
     href: isCs ? `/nabidka/${OFFERING_SLUGS_CS[item.key]}` : `/services/${OFFERING_SLUGS_EN[item.key]}`,

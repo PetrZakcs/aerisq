@@ -335,3 +335,4 @@ export default async function CookiesPage({
     </main>
   );
 }
+

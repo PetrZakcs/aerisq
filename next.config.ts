@@ -22,7 +22,6 @@ const nextConfig: NextConfig = {
       { source: "/obory/vyroba", destination: "/obory/strojirenstvi-vyroba", permanent: true },
       { source: "/industries/manufacturing", destination: "/industries/machining-manufacturing", permanent: true },
       { source: "/nabidka/trenink-tymu", destination: "/nabidka/trenink-a-prednasky", permanent: true },
-      { source: "/nabidka/on-premise-ai", destination: "/nabidka", permanent: true },
       { source: "/sectors", destination: "/industries", permanent: true },
       { source: "/sectors/:slug", destination: "/industries/:slug", permanent: true },
       { source: "/offering", destination: "/services", permanent: true },

@@ -34,23 +34,27 @@ export async function POST(request: Request) {
   }
 
   try {
-    await insertRow('audit_requests', {
-      name: data.name,
-      email: data.email,
-      company: data.company,
-      phone: data.phone,
-      website: data.website,
-      problem: data.problem,
-      focus: data.focus,
-      budget: data.budget,
-      lang: data.lang,
-      qualification: data.qualification,
-      roi_employees: data.roiEmployees,
-      roi_hours_per_week: data.roiHoursPerWeek,
-      roi_saved_hours_monthly: data.roiSavedHoursMonthly,
-      roi_saved_yearly: data.roiSavedYearly,
-      roi_currency: data.roiCurrency,
-    });
+    try {
+      await insertRow('audit_requests', {
+        name: data.name,
+        email: data.email,
+        company: data.company,
+        phone: data.phone,
+        website: data.website,
+        problem: data.problem,
+        focus: data.focus,
+        budget: data.budget,
+        lang: data.lang,
+        qualification: data.qualification,
+        roi_employees: data.roiEmployees,
+        roi_hours_per_week: data.roiHoursPerWeek,
+        roi_saved_hours_monthly: data.roiSavedHoursMonthly,
+        roi_saved_yearly: data.roiSavedYearly,
+        roi_currency: data.roiCurrency,
+      });
+    } catch (dbErr) {
+      console.warn('[submit-audit] DB insert skipped or failed, continuing with email & sheets:', dbErr);
+    }
 
     // Mirror to Google Sheets if GOOGLE_SHEETS_WEBHOOK_URL is set
     syncLeadToGoogleSheets({

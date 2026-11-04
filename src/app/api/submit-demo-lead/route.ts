@@ -54,18 +54,22 @@ export async function POST(request: Request) {
       roi_context: data.roiContext,
     };
 
-    if (data.details) {
-      try {
-        await insertRow('demo_leads', { ...row, details: data.details });
-      } catch (err) {
-        console.warn('[submit-demo-lead] details column fallback:', err);
-        await insertRow('demo_leads', {
-          ...row,
-          roi_context: (data.roiContext ? `${data.roiContext} | ` : '') + data.details.slice(0, 300),
-        });
+    try {
+      if (data.details) {
+        try {
+          await insertRow('demo_leads', { ...row, details: data.details });
+        } catch (err) {
+          console.warn('[submit-demo-lead] details column fallback:', err);
+          await insertRow('demo_leads', {
+            ...row,
+            roi_context: (data.roiContext ? `${data.roiContext} | ` : '') + data.details.slice(0, 300),
+          });
+        }
+      } else {
+        await insertRow('demo_leads', row);
       }
-    } else {
-      await insertRow('demo_leads', row);
+    } catch (dbErr) {
+      console.warn('[submit-demo-lead] DB insert skipped or failed, continuing with email & sheets:', dbErr);
     }
 
     // Mirror to Google Sheets if GOOGLE_SHEETS_WEBHOOK_URL is set

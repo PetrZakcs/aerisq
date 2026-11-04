@@ -33,7 +33,7 @@ const dict = {
     pgFaqTitle: "Before you reach out",
     pgClosingTitle: "Want to see where you’re actually losing time?",
     pgClosingSub:
-      "A 20-minute strategy call and paid discovery audit (100% credited toward the final project price upon sign-off) — we map the real flow and tell you straight whether an AI agent makes sense.",
+      "A 20-minute consultation and preliminary feasibility review (free & non-binding) — we map the real flow and tell you straight whether AI automation makes commercial sense.",
     pgRelatedEyebrow: "OTHER SECTORS",
     pgRelatedOfferingEyebrow: "OTHER OFFERINGS",
     navCaseStudies: "Case Studies",
@@ -449,7 +449,7 @@ const dict = {
     pgFaqTitle: "Než napíšete zprávu",
     pgClosingTitle: "Chcete vidět, kde konkrétně u vás mizí čas?",
     pgClosingSub:
-      "Krátký 20min strategický hovor a placený discovery audit (100 % se odečítá z ceny finální realizace) — zmapujeme reálný tok a řekneme na rovinu, jestli má AI agent smysl.",
+      "Krátká 20min konzultace a posouzení proveditelnosti (nezávazně a zdarma) — zmapujeme reálný tok a řekneme na rovinu, zda a jak má AI automatizace smysl.",
     pgRelatedEyebrow: "DALŠÍ ODVĚTVÍ",
     pgRelatedOfferingEyebrow: "DALŠÍ NABÍDKA",
     navCaseStudies: "Případové studie",
