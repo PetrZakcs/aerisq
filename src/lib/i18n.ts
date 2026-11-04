@@ -175,10 +175,10 @@ const dict = {
     stackErpLabel: "SUPPORTED ERP & ENTERPRISE SYSTEMS",
     stackAiLabel: "AI, ORCHESTRATION & CODE INFRASTRUCTURE",
 
-    aboutEyebrow: "DEVELOPMENT TEAM & ENGINEERING CREDENTIALS",
-    aboutTitle: "Engineers, not salespeople. Direct access to the developers writing the code.",
+    aboutEyebrow: "THE TEAM BEHIND AERISQ",
+    aboutTitle: "Deep technical expertise paired with real-world business acumen.",
     aboutSub:
-      "A specialized engineering team from CTU and Charles University focused on applied machine learning and enterprise integration. From initial scoping to production rollout, you work directly with the developers building your system.",
+      "We don't put layers of intermediaries between you and the solution. You work directly with a team combining applied machine learning, engineering foundations, and a practical understanding of commercial operations.",
     aboutBizTitle: "APPLIED MACHINE LEARNING & PRIVATE LLMs",
     aboutBizRole: "CTU & CHARLES UNIV (MFF UK) · APPLIED AI · PRIVATE MODELS",
     aboutBizDesc:
@@ -600,10 +600,10 @@ const dict = {
     stackErpLabel: "PODPOROVANÁ ERP & PODNIKOVÉ SYSTÉMY",
     stackAiLabel: "AI, AUTOMATIZACE & INŽENÝRSKÁ INFRASTRUKTURA",
 
-    aboutEyebrow: "VÝVOJOVÝ TÝM & INŽENÝRSKÉ ZÁZEMÍ",
-    aboutTitle: "Inženýři, ne obchodníci. Přímý kontakt s lidmi, kteří píší kód.",
+    aboutEyebrow: "LIDÉ ZA AERISQ",
+    aboutTitle: "Technologická expertíza propojená s reálným byznysem.",
     aboutSub:
-      "Tým vývojářů z ČVUT a MFF UK se specializací na aplikované strojové učení a podnikovou integraci. Od úvodního auditu po nasazení jednáte přímo s lidmi, kteří váš systém staví.",
+      "Nestavíme mezi vás a řešení vrstvy zprostředkovatelů. Jednáte přímo s týmem, který kombinuje aplikované strojové učení, inženýrské zázemí a praktické porozumění chodu firem.",
     aboutBizTitle: "APLIKOVANÉ STROJOVÉ UČENÍ & LOKÁLNÍ MODELY",
     aboutBizRole: "ČVUT & MFF UK · APLIKOVANÉ AI PIPELINE · PRIVÁTNÍ MODELY",
     aboutBizDesc:
