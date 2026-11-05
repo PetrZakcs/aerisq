@@ -287,8 +287,8 @@ span[style*="color:#d4d4d8"],span[style*="color:#a1a1aa"],span[style*="color:#71
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:16px">
           <div style="background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.08);border-radius:6px;padding:14px">
             <div style="color:#71717a;font-size:11px;font-family:'JetBrains Mono',monospace;margin-bottom:4px">⚡ RYCHLOST A PROPUSTNOST</div>
-            <div style="font-size:18px;color:#fafafa;font-weight:800;font-family:'JetBrains Mono',monospace">+3.4× <span style="color:var(--brand-accent,#34d399);font-size:13px;font-weight:500">rychlejší odbavení</span></div>
-            <div style="color:#71717a;font-size:11px;margin-top:2px">Automatizace kritických cest</div>
+            <div style="font-size:18px;color:#fafafa;font-weight:800;font-family:'JetBrains Mono',monospace">Asistivní běh <span style="color:var(--brand-accent,#34d399);font-size:13px;font-weight:500">(HITL)</span></div>
+            <div style="color:#71717a;font-size:11px;margin-top:2px">Předvyplnění &amp; schválení člověkem</div>
           </div>
           <div style="background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.08);border-radius:6px;padding:14px">
             <div style="color:#71717a;font-size:11px;font-family:'JetBrains Mono',monospace;margin-bottom:4px">⏱️ ÚSPORA ČASU TÝMU</div>
@@ -397,7 +397,7 @@ span[style*="color:#d4d4d8"],span[style*="color:#a1a1aa"],span[style*="color:#71
       <div style="border:1px solid rgba(255,255,255,.1);border-radius:8px;background:#0a0a0a;padding:20px;margin-bottom:24px">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px">
           <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;letter-spacing:.04em">// SYSTÉMOVÁ ARCHITEKTURA & KONEKTORY</div>
-          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399">● Uptime 99.98% · Latence 340ms</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399">● Aktivní integrace</span>
         </div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:14px">
           <div style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);border-radius:6px;padding:12px;position:relative">
@@ -457,14 +457,14 @@ span[style*="color:#d4d4d8"],span[style*="color:#a1a1aa"],span[style*="color:#71
           <button onClick="{{ onRunSandboxTest }}" disabled="{{ isSandboxRunning }}" style="background:var(--brand-accent,#34d399);color:#000;border:none;border-radius:4px;padding:9px 18px;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px">
             <span>⚡</span> {{ sandboxRunBtnLabel }}
           </button>
-          <span style="font-size:11px;color:#71717a;font-family:'JetBrains Mono',monospace">Odezva: &lt; 400ms · Frankfurt AI Node</span>
+          <span style="font-size:11px;color:#71717a;font-family:'JetBrains Mono',monospace">Privátní testovací endpoint (EU)</span>
         </div>
 
         <sc-if value="{{ hasSandboxResult }}" hint-placeholder-val="{{ false }}">
           <div style="background:#09090b;border:1px solid rgba(52,211,153,.25);border-radius:6px;padding:14px;font-family:'JetBrains Mono',monospace">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid rgba(255,255,255,.06)">
               <span style="font-size:11px;color:#34d399">✓ PIPELINE EXECUTION COMPLETED (200 OK)</span>
-              <span style="font-size:10px;color:#71717a">Confidence: 99.4% · Tokens: 420</span>
+              <span style="font-size:10px;color:#71717a">Výsledek testovací pipeline</span>
             </div>
             <div style="color:#d4d4d8;font-size:12px;line-height:1.6;white-space:pre-wrap">{{ sandboxOutputText }}</div>
           </div>
@@ -854,8 +854,8 @@ span[style*="color:#d4d4d8"],span[style*="color:#a1a1aa"],span[style*="color:#71
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px">
           <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;letter-spacing:.04em">PŘÍMÁ KOMUNIKACE S TÝMEM</div>
           <div style="display:flex;align-items:center;gap:6px;font-size:11px;font-family:'JetBrains Mono',monospace;color:var(--brand-accent,#34d399)">
-            <span style="width:6px;height:6px;border-radius:50%;background:var(--brand-accent,#34d399);animation:pulseDot 1.6s ease-in-out infinite"></span>
-            Tým je online · Odezva &lt; 4h
+            <span style="width:6px;height:6px;border-radius:50%;background:var(--brand-accent,#34d399)"></span>
+            Podpora: Po–Pá 9:00–17:00 · Odezva dle SLA
           </div>
         </div>
         <div style="max-height:320px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;margin-bottom:14px">
@@ -881,7 +881,7 @@ span[style*="color:#d4d4d8"],span[style*="color:#a1a1aa"],span[style*="color:#71
     <div style="margin-top:48px;border-top:1px solid rgba(255,255,255,.08);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;color:#71717a;font-size:12px;font-family:'JetBrains Mono',monospace">
       <div style="display:flex;align-items:center;gap:8px">
         <span style="color:var(--brand-accent,#34d399)">🔒</span>
-        <span>Zabezpečení: Zero Data Retention · EU Cloud Hosting · GDPR & ISO standardy</span>
+        <span>Zabezpečení: Zero Data Retention · Privátní cloud v EU · GDPR compliance</span>
       </div>
       <div>AerisQ Secure Client Portal</div>
     </div>
@@ -942,7 +942,7 @@ span[style*="color:#d4d4d8"],span[style*="color:#a1a1aa"],span[style*="color:#71
                 </div>
                 <div style="display:flex;align-items:flex-start;gap:8px">
                   <span style="color:var(--brand-accent,#34d399)">✓</span>
-                  <span><strong>Záruka na funkčnost:</strong> Plné testování integrací, odolnosti vůči chybovým stavům a automatické failover mechanismy.</span>
+                  <span><strong>Záruka na funkčnost:</strong> Plné testování integrací, ošetření chybových stavů a logování výjimek dle akceptačních kritérií.</span>
                 </div>
               </div>
             </div>
