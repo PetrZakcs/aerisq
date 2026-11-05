@@ -84,8 +84,8 @@ export default async function PilotPage({
       title: isEn ? "Live Production Testing Alongside Your Team" : "Ostrý zkušební provoz po boku vašeho týmu",
       badge: isEn ? "LIVE VERIFICATION" : "PRODUKČNÍ VERIFIKACE",
       desc: isEn
-        ? "The AI agent runs live on active incoming jobs alongside your key technologist or dispatcher. Every decision is logged, edge cases escalate cleanly to human operators, and AerisQ engineers tune parameters daily."
-        : "AI asistent běží na živých zakázkách po boku vašeho klíčového technologa, dispečera nebo operátora. Systém loguje každou operaci, sporné případy bezpečně předává lidem a inženýři AerisQ průběžně ladí hraniční stavy.",
+        ? "The AI agent runs live on active incoming jobs alongside your key technologist or dispatcher. Every decision is logged, edge cases escalate cleanly to human operators, and we tune parameters daily."
+        : "AI asistent běží na živých zakázkách po boku vašeho klíčového technologa, dispečera nebo operátora. Systém loguje každou operaci, sporné případy bezpečně předává lidem a hraniční stavy průběžně ladíme.",
       deliverable: isEn
         ? "Deliverable: Verified operations on live production jobs with zero downtime."
         : "Výstup: Ověřený provoz na reálných zakázkách bez zásahu do stávajícího chodu firmy.",
@@ -124,10 +124,10 @@ export default async function PilotPage({
         : "Po zaplacení dohodnutých milníků přechází veškeré konektory, integrační skripty a promptní šablony do vašeho výhradního vlastnictví. Žádný vendor lock-in.",
     },
     {
-      title: isEn ? "Direct Access to Senior Engineers" : "Přímé jednání se systémovými inženýry",
+      title: isEn ? "Direct Access to the Engineer" : "Přímé jednání s inženýrem",
       desc: isEn
-        ? "You work directly with the senior system architects building your solution — no sales reps, account middlemen, or abstract slides."
-        : "Jednáte přímo se systémovými architekty, kteří software staví a nasazují do produkce — žádní obchodníci, zprostředkovatelé ani obecné prezentace.",
+        ? "You work directly with the engineer building your solution — no sales reps, account middlemen, or abstract slides."
+        : "Jednáte přímo s inženýrem, který software staví a nasazuje do produkce — žádní obchodníci, zprostředkovatelé ani obecné prezentace.",
     },
   ];
 

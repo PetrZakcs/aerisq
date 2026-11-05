@@ -214,8 +214,8 @@ export default function AuditModal({
               </h2>
               <p style={{ color: "#a1a1aa", fontSize: 13.5, lineHeight: 1.55, margin: 0, fontFamily: "'Geist', sans-serif" }}>
                 {isEn
-                  ? "Enter your details and immediately pick a 20-minute calendar slot. You talk directly with senior systems engineers, not sales reps."
-                  : "Zadejte kontakt a obratem si níže vyberete termín 20minutového hovoru. Mluvíte přímo se seniorními architekty, ne s obchodníky."}
+                  ? "Enter your details and immediately pick a 20-minute calendar slot. You talk directly with the engineer who builds the system, not a sales rep."
+                  : "Zadejte kontakt a obratem si níže vyberete termín 20minutového hovoru. Mluvíte přímo s inženýrem, který systém staví, ne s obchodníkem."}
               </p>
             </div>
 
@@ -427,7 +427,7 @@ export default function AuditModal({
               </h2>
               <p style={{ color: "#a1a1aa", fontSize: 13, lineHeight: 1.5, margin: 0, fontFamily: "'Geist', sans-serif" }}>
                 {isEn
-                  ? `Your inquiry is saved in our system. Pick a date below to reserve a 20-minute slot with our senior engineers.`
+                  ? `Your inquiry is saved in our system. Pick a date below to reserve a 20-minute slot.`
                   : `Vaše poptávka je zaevidována v administraci. Níže si prosím vyberte čas 20minutové konzultace, který vám nejlépe vyhovuje.`}
               </p>
             </div>

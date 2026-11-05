@@ -3,7 +3,6 @@ import { getDictionary, resolveLang } from "@/lib/i18n";
 import Hero from "@/components/home/Hero";
 import TechMarquee from "@/components/home/TechMarquee";
 import SectorsPreview from "@/components/home/SectorsPreview";
-import AboutPeople from "@/components/home/AboutPeople";
 import CompareTable from "@/components/home/CompareTable";
 import HomeFaq from "@/components/home/HomeFaq";
 import AuditCta from "@/components/home/AuditCta";
@@ -76,9 +75,6 @@ export default async function Home({
       <SectionDivider />
       {/* 03 // 4 specializované obory & měřitelný přínos s proklikem do ukázek */}
       <SectorsPreview t={t} />
-      <SectionDivider />
-      {/* Inženýrský přístup, specializace na aplikované AI a propojení s byznysem */}
-      <AboutPeople t={t} />
       <SectionDivider />
       {/* 05 // Pozice vůči trhu & Kdy pro vás nejsme vhodný partner */}
       <CompareTable t={t} />

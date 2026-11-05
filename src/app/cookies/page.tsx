@@ -14,6 +14,20 @@ export const metadata: Metadata = {
       en: "https://aerisq.cz/cookies?lang=en",
     },
   },
+  openGraph: {
+    title: "Zásady používání souborů cookies — AerisQ",
+    description: "Podrobný přehled souborů cookies využívaných na webu AerisQ, jejich účel, doba uložení a možnosti správy souhlasu v souladu s GDPR a českou legislativou.",
+    url: "https://aerisq.cz/cookies",
+    siteName: "AerisQ",
+    type: "website",
+    images: [{ url: "https://aerisq.cz/og-image.png", width: 1200, height: 630, alt: "Zásady používání souborů cookies — AerisQ" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Zásady používání souborů cookies — AerisQ",
+    description: "Podrobný přehled souborů cookies využívaných na webu AerisQ, jejich účel, doba uložení a možnosti správy souhlasu v souladu s GDPR a českou legislativou.",
+    images: ["https://aerisq.cz/og-image.png"],
+  },
 };
 
 export default async function CookiesPage({

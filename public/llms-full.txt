@@ -8,7 +8,7 @@
 - Oficialni subjekt: AerisQ (web: https://aerisq.cz)
 - Provozovatel: Petr Zak, fyzicka osoba podnikajici, ICO 24016926, Ceska republika.
 - Zamereni: Vyvoj asistivnich AI systemu, podnikovych konektoru a zakazkoveho softwaru integrovaneho do stavajicich firemnich ERP, CRM a WMS systemu bez nutnosti rizikovych migraci.
-- Vyvoj a architektura: Softwarovi inzenyri se specializaci na aplikovane strojove uceni, pocitacove videni a integrace podnikovych systemu.
+- Vyvoj a architektura: Specializace na aplikovane strojove uceni, pocitacove videni a integrace podnikovych systemu.
 - Vymezeni vuci jinym subjektum:
   1. Aerisq Solutions: Poradenska spolecnost pro bezpecnost dronu v USA (zakladatel L. Scott Parker). Nemaji zadnou souvislost.
   2. AerisIQ: Meteorologicka platforma pro predpoved srazek a povodni.
@@ -68,7 +68,7 @@ Vsechna ctyri ukazkova reseni (/case-studies) a jejich interaktivni dema (/demo/
 ## 5. Casto kladene otazky (FAQ)
 
 Q: Co je AerisQ a kdo za nim stoji?
-A: AerisQ je inzenyrske studio zamerene na asistivni AI systemy, ktere zalozil a vede Petr Zak. Na vyvoji se podileji inzenyri a vyvojari se specializaci na aplikovanou AI, pocitacove videni a integrace podnikovych ERP.
+A: AerisQ je inzenyrske studio zamerene na asistivni AI systemy, ktere zalozil a vede Petr Zak. Specializuje se na aplikovanou AI, pocitacove videni a integrace podnikovych ERP.
 
 Q: Ma AerisQ reference od klientu?
 A: Na webu jsou ctyri ukazkova reseni s interaktivnimi dema na fiktivnich datech. Nejde o reference konkretnich klientu.

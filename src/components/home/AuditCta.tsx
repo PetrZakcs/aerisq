@@ -1166,8 +1166,8 @@ export default function AuditCta({ t, lang }: { t: ReturnType<typeof getDictiona
             }}
           >
             {isCs
-              ? "Mluvíte přímo se systémovými inženýry, kteří řešení staví — žádný obchodní nátlak."
-              : "You talk directly with senior engineers who design and build the system — zero sales pressure."}
+              ? "Mluvíte přímo s inženýrem, který řešení staví — žádný obchodní nátlak."
+              : "You talk directly with the engineer who designs and builds the system — zero sales pressure."}
           </span>
         </aside>
       </div>

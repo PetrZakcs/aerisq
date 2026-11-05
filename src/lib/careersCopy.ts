@@ -2,11 +2,11 @@ export type Track = { title: string; stack: string };
 
 export const CAREERS_COPY = {
   cs: {
-    metaTitle: "Kariéra v AerisQ — Připoj se k inženýrskému týmu",
+    metaTitle: "Kariéra v AerisQ — Přidejte se k nám",
     metaDesc: "Hledáme šikovné inženýry a vývojáře pro zakázkové AI projekty. Otevřené pozice a přihláška.",
     eyebrow: "KARIÉRA",
     title: "Nabíráme — přidejte se k nám.",
-    sub: "Hledáme inženýry a vývojáře pro zakázkové AI projekty. Náš tým spojuje pokročilou expertízu v aplikovaném strojovém učení a zkušenosti z reálných provozů. Podívejte se na otevřené směry níže, napište nám o sobě a ozveme se.",
+    sub: "Hledáme inženýry a vývojáře pro zakázkové AI projekty. Podívejte se na otevřené směry níže, napište nám o sobě a ozveme se.",
     tracksLabel: "OTEVŘENÉ SMĚRY",
     formTitle: "Napište nám o sobě",
     roleLabel: "Jaká pozice vám sedí nejlépe?",
@@ -31,11 +31,11 @@ export const CAREERS_COPY = {
     privacy: "Odesláním souhlasíte se zpracováním údajů pro účely výběrového řízení.",
   },
   en: {
-    metaTitle: "Careers at AerisQ — Join Our Engineering Team",
+    metaTitle: "Careers at AerisQ — Join Us",
     metaDesc: "We're looking for talented engineers and developers for custom AI projects. Open roles and application.",
     eyebrow: "CAREERS",
     title: "We're hiring — join AerisQ.",
-    sub: "We're looking for talented engineers and developers for custom AI projects. Our team combines advanced applied machine learning expertise with production engineering. Check the open tracks below, tell us about yourself, and we'll get back to you.",
+    sub: "We're looking for talented engineers and developers for custom AI projects. Check the open tracks below, tell us about yourself, and we'll get back to you.",
     tracksLabel: "OPEN ROLES",
     formTitle: "Tell us about yourself",
     roleLabel: "Which track fits you best?",

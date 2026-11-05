@@ -13,6 +13,20 @@ export const metadata: Metadata = {
       en: "https://aerisq.cz/terms?lang=en",
     },
   },
+  openGraph: {
+    title: "Obchodní podmínky — AerisQ",
+    description: "Všeobecné obchodní podmínky pro poskytování inženýrských služeb, vývoje softwaru a procesních AI auditů AerisQ.",
+    url: "https://aerisq.cz/terms",
+    siteName: "AerisQ",
+    type: "website",
+    images: [{ url: "https://aerisq.cz/og-image.png", width: 1200, height: 630, alt: "Obchodní podmínky — AerisQ" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Obchodní podmínky — AerisQ",
+    description: "Všeobecné obchodní podmínky pro poskytování inženýrských služeb, vývoje softwaru a procesních AI auditů AerisQ.",
+    images: ["https://aerisq.cz/og-image.png"],
+  },
 };
 
 export default async function TermsPage({

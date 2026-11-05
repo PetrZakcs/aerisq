@@ -173,7 +173,7 @@ export default function CommandMenu({
       id: "careers",
       category: isCs ? "Další stránky" : "Other Pages",
       title: isCs ? "Kariéra v AerisQ" : "Careers at AerisQ",
-      subtitle: isCs ? "Hledáme technické architekty a AI inženýry" : "We are hiring technical architects and engineers",
+      subtitle: isCs ? "Otevřené pozice a přihláška" : "Open roles and application",
       href: isCs ? "/careers" : "/careers?lang=en",
     },
     {

@@ -14,6 +14,20 @@ export const metadata: Metadata = {
       en: "https://aerisq.cz/privacy?lang=en",
     },
   },
+  openGraph: {
+    title: "Zásady ochrany osobních údajů — AerisQ",
+    description: "Zásady zpracování a ochrany osobních údajů AerisQ v souladu s nařízením GDPR a platnými právními předpisy ČR.",
+    url: "https://aerisq.cz/privacy",
+    siteName: "AerisQ",
+    type: "website",
+    images: [{ url: "https://aerisq.cz/og-image.png", width: 1200, height: 630, alt: "Zásady ochrany osobních údajů — AerisQ" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Zásady ochrany osobních údajů — AerisQ",
+    description: "Zásady zpracování a ochrany osobních údajů AerisQ v souladu s nařízením GDPR a platnými právními předpisy ČR.",
+    images: ["https://aerisq.cz/og-image.png"],
+  },
 };
 
 export default async function PrivacyPage({
