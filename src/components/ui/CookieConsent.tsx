@@ -232,7 +232,7 @@ export default function CookieConsent() {
                 >
                   {isEn ? (
                     <>
-                      We use essential technical cookies to ensure our site operates reliably and optional analytics cookies to measure visits anonymously. We enforce strict Zero Data Retention — your data is never used to train public AI models. Read our{" "}
+                      We use essential technical cookies to ensure our site operates reliably and optional analytics cookies to measure visits anonymously. Read our{" "}
                       <Link
                         href={cookiesUrl}
                         style={{ color: "#34d399", textDecoration: "underline", textUnderlineOffset: 3 }}
@@ -249,7 +249,7 @@ export default function CookieConsent() {
                     </>
                   ) : (
                     <>
-                      Tento web využívá nezbytné technické cookies pro spolehlivý chod rozhraní a volitelné analytické cookies pro pseudonymizované měření návštěvnosti. Striktně dodržujeme zásadu Zero Data Retention — data nikdy nepředáváme k trénování AI. Více v{" "}
+                      Tento web využívá nezbytné technické cookies pro spolehlivý chod rozhraní a volitelné analytické cookies pro pseudonymizované měření návštěvnosti. Více v{" "}
                       <Link
                         href={cookiesUrl}
                         style={{ color: "#34d399", textDecoration: "underline", textUnderlineOffset: 3 }}

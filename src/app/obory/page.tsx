@@ -57,10 +57,10 @@ const accent = "#34d399";
 const CARD_LINKS: Record<string, { cs: string; en: string }> = {
   "E-Commerce & Logistika": { cs: `/obory/${SECTOR_SLUGS_CS.ecommerce}`, en: `/industries/${SECTOR_SLUGS_EN.ecommerce}` },
   "E-Commerce & Logistics": { cs: `/obory/${SECTOR_SLUGS_CS.ecommerce}`, en: `/industries/${SECTOR_SLUGS_EN.ecommerce}` },
-  "Hotelnictví & Gastro": { cs: `/obory/${SECTOR_SLUGS_CS.hospitality}`, en: `/industries/${SECTOR_SLUGS_EN.hospitality}` },
-  "Hotels & Hospitality": { cs: `/obory/${SECTOR_SLUGS_CS.hospitality}`, en: `/industries/${SECTOR_SLUGS_EN.hospitality}` },
+  "Hotelnictví & Restaurace": { cs: `/obory/${SECTOR_SLUGS_CS.hospitality}`, en: `/industries/${SECTOR_SLUGS_EN.hospitality}` },
+  "Hotels & Restaurants": { cs: `/obory/${SECTOR_SLUGS_CS.hospitality}`, en: `/industries/${SECTOR_SLUGS_EN.hospitality}` },
   "Strojírenství & Výroba": { cs: `/obory/${SECTOR_SLUGS_CS.manufacturing}`, en: `/industries/${SECTOR_SLUGS_EN.manufacturing}` },
-  "Mechanical & Manufacturing": { cs: `/obory/${SECTOR_SLUGS_CS.manufacturing}`, en: `/industries/${SECTOR_SLUGS_EN.manufacturing}` },
+  "Machining & Manufacturing": { cs: `/obory/${SECTOR_SLUGS_CS.manufacturing}`, en: `/industries/${SECTOR_SLUGS_EN.manufacturing}` },
   "Reality, Development & Stavby": { cs: `/obory/${SECTOR_SLUGS_CS.realestate}`, en: `/industries/${SECTOR_SLUGS_EN.realestate}` },
   "Real Estate, Development & Construction": { cs: `/obory/${SECTOR_SLUGS_CS.realestate}`, en: `/industries/${SECTOR_SLUGS_EN.realestate}` },
   "Developeři & Reality": { cs: `/obory/${SECTOR_SLUGS_CS.realestate}`, en: `/industries/${SECTOR_SLUGS_EN.realestate}` },

@@ -150,7 +150,7 @@ export default async function PrivacyPage({
             </li>
             <li>
               <strong>{isEn ? "Technical log data:" : "Technické provozní údaje:"}</strong>{" "}
-              {isEn ? "IP address, browser type, and request timestamps strictly for server security and rate-limiting." : "IP adresa, typ prohlížeče a časové razítko požadavku výhradně pro zajištění síťové bezpečnosti a ochranu před zneužitím."}
+              {isEn ? "IP address, approximate location derived from it (city, region, country), browser type, and request timestamps. Used for server security and rate-limiting; for submitted forms, the IP address and approximate location are also attached to the inquiry so we can assess it." : "IP adresa, z ní odvozená přibližná lokalita (město, region, země), typ prohlížeče a časové razítko požadavku. Slouží k zajištění síťové bezpečnosti a ochraně před zneužitím; u odeslaných formulářů připojujeme IP adresu a přibližnou lokalitu k poptávce pro její posouzení."}
             </li>
           </ul>
         </section>
@@ -171,7 +171,7 @@ export default async function PrivacyPage({
             </li>
             <li>
               <strong>{isEn ? "Legitimate interest (Art. 6(1)(f) GDPR):" : "Oprávněný zájem správce (čl. 6 odst. 1 písm. f) GDPR):"}</strong>{" "}
-              {isEn ? "Protecting web infrastructure against abuse, managing B2B communications, and basic service telemetry." : "Zajištění stability a bezpečnosti webových serverů, ochrana před zneužitím a běžná B2B komunikace."}
+              {isEn ? "Protecting web infrastructure against abuse, managing B2B communications, assessing inquiries (including the IP address and approximate location of the submitter), and basic service telemetry." : "Zajištění stability a bezpečnosti webových serverů, ochrana před zneužitím, posouzení poptávek (včetně IP adresy a přibližné lokality odesílatele) a běžná B2B komunikace."}
             </li>
             <li>
               <strong>{isEn ? "Legal compliance (Art. 6(1)(c) GDPR):" : "Plnění právních povinností (čl. 6 odst. 1 písm. c) GDPR):"}</strong>{" "}
@@ -199,6 +199,12 @@ export default async function PrivacyPage({
             </li>
             <li>
               <strong>Google Ireland Ltd. / Google LLC</strong> (EU / USA) — {isEn ? "Google Analytics 4 for aggregated, pseudonymous usage measurement." : "Měření návštěvnosti a agregované telemetrie (Google Analytics 4)."}
+            </li>
+            <li>
+              <strong>Resend, Inc.</strong> (USA) — {isEn ? "Delivery of transactional and notification e-mails." : "Doručování transakčních a notifikačních e-mailů."}
+            </li>
+            <li>
+              <strong>Google Ireland Ltd. / Google LLC</strong> (EU / USA) — {isEn ? "Google Sheets for internal lead records." : "Google Sheets pro interní evidenci poptávek."}
             </li>
             <li>
               <strong>Calendly LLC</strong> (USA) — {isEn ? "Interactive technical audit and consultation scheduling." : "Nástroj pro online rezervaci termínů technických konzultací a auditů."}

@@ -7,16 +7,16 @@ import { SpotlightCard } from "@/components/ui/SpotlightCard";
 const accent = "#34d399";
 
 const METRICS = {
-  ecommerce: { cs: { kpi: "DO 3 S / VZOR", label: "Vyřízení vratky v samoobslužném portálu" }, en: { kpi: "SUB 3S / RUN", label: "Self-service return intake & credit note" }, demoHref: "/demo/ecommerce" },
-  hospitality: { cs: { kpi: "-4 HOD / DEN", label: "Úspora recepce & odbavení hostů v němčině" }, en: { kpi: "-4 H / DAY", label: "Front-desk time saved & guest support in German" }, demoHref: "/demo/resort" },
-  manufacturing: { cs: { kpi: "3 DNY → 20 MIN", label: "Předkalkulace z historie ERP do nabídky" }, en: { kpi: "3 DAYS → 20 MIN", label: "Historical ERP pre-calculation into quote" }, demoHref: "/demo/strojirenstvi" },
-  realestate: { cs: { kpi: "1 TÝDEN → 3 MIN", label: "Akviziční scanner Katastru ČÚZK & výnos" }, en: { kpi: "1 WEEK → 3 MIN", label: "ČÚZK Land Registry acquisition scanner & yield" }, demoHref: "/demo/developer" },
+  ecommerce: { cs: { kpi: "DO 3 S / VRATKA", label: "Cíl: příjem vratky v samoobslužném portálu" }, en: { kpi: "UNDER 3 S / RETURN", label: "Target: self-service return intake & credit note" }, demoHref: "/demo/ecommerce" },
+  hospitality: { cs: { kpi: "-4 HOD / DEN", label: "Cíl: úspora recepce & odpovědi hostům v němčině" }, en: { kpi: "-4 H / DAY", label: "Target: front-desk time saved & guest replies in German" }, demoHref: "/demo/resort" },
+  manufacturing: { cs: { kpi: "3 DNY → 20 MIN", label: "Cíl: předkalkulace z historie ERP do nabídky" }, en: { kpi: "3 DAYS → 20 MIN", label: "Target: historical ERP pre-calculation into quote" }, demoHref: "/demo/strojirenstvi" },
+  realestate: { cs: { kpi: "1 TÝDEN → 3 MIN", label: "Cíl: akviziční scanner katastru ČÚZK & výnos" }, en: { kpi: "1 WEEK → 3 MIN", label: "Target: ČÚZK Land Registry acquisition scanner & yield" }, demoHref: "/demo/developer" },
 };
 // Card badges differ per language, so map both to the same sector
 const BADGE_SECTOR: Record<string, keyof typeof METRICS> = {
   "E-Commerce & Logistika": "ecommerce", "E-Commerce & Logistics": "ecommerce",
-  "Hotelnictví & Gastro": "hospitality", "Hotels & Hospitality": "hospitality",
-  "Strojírenství & Výroba": "manufacturing", "Manufacturing & Industry": "manufacturing",
+  "Hotelnictví & Restaurace": "hospitality", "Hotels & Restaurants": "hospitality",
+  "Strojírenství & Výroba": "manufacturing", "Machining & Manufacturing": "manufacturing",
   "Reality, Development & Stavby": "realestate", "Real Estate, Development & Construction": "realestate",
   "Developeři & Reality": "realestate", "Real Estate & Land": "realestate",
   "Realizace & Stavby": "realestate", "Construction & Delivery": "realestate",

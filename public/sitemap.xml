@@ -214,4 +214,59 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
+  <!-- Pilot & on-premise offering -->
+  <url>
+    <loc>https://aerisq.cz/pilot</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://aerisq.cz/pilot"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aerisq.cz/pilot?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aerisq.cz/pilot"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://aerisq.cz/pilot?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://aerisq.cz/pilot"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aerisq.cz/pilot?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aerisq.cz/pilot"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://aerisq.cz/nabidka/on-premise-ai</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://aerisq.cz/nabidka/on-premise-ai"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aerisq.cz/services/onprem"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aerisq.cz/nabidka/on-premise-ai"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://aerisq.cz/services/onprem</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://aerisq.cz/nabidka/on-premise-ai"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aerisq.cz/services/onprem"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aerisq.cz/nabidka/on-premise-ai"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <!-- Legal -->
+  <url>
+    <loc>https://aerisq.cz/terms</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://aerisq.cz/terms"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aerisq.cz/terms?lang=en"/>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://aerisq.cz/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://aerisq.cz/privacy"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aerisq.cz/privacy?lang=en"/>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://aerisq.cz/cookies</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://aerisq.cz/cookies"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aerisq.cz/cookies?lang=en"/>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
 </urlset>

@@ -334,7 +334,7 @@ body.hide-panels:not(.has-sel) #insp{display:none}
     <span class="pm">Simulace na smyšlených datech · plnou verzi stavíme nad vašimi výkresy a ERP</span>
     <span class="sp">
       <a href="/demo/strojirenstvi">← <span class="hide-m">2D </span>ukázka</a>
-      <a class="hide-m" href="/case-studies/strojirenstvi">Případová studie</a>
+      <a class="hide-m" href="/case-studies/strojirenstvi">Popis řešení</a>
       <a class="cta" href="/case-studies/strojirenstvi#audit">Domluvit hovor</a>
     </span>
   </div>
@@ -1611,7 +1611,7 @@ const erp = {
       kind: 'Modul 04 · ERP můstek', title: `Zápis do ERP · ${erpLabel()}`, sub: 'Nabídky a potvrzené zakázky přes API nebo staging tabulky',
       badge: ['Ve vývoji', 'warn'],
       rows: [['Zakázky dnes', nf.format(S.confirmedToday)], ['Poslední zakázka', rfqs.find(o => o.zak)?.zak || '—'], ['Režim', 'staging tabulky'], ['Napojení', 'ověříme v discovery']],
-      note: 'Zápis do ERP je v případové studii <b>ve vývoji</b>. Konkrétní napojení na podnikový ERP systém ověřujeme v úvodním posouzení proveditelnosti.',
+      note: 'Zápis do ERP je v ukázkovém řešení <b>navazující krok</b>. Konkrétní napojení na podnikový ERP systém ověřujeme v úvodním posouzení proveditelnosti.',
     };
   },
 };
@@ -1873,7 +1873,7 @@ const board = {
       kind: 'Navazující krok · kapacitní plánování', title: 'Kapacitní plán CNC', sub: 'Potvrzené zakázky se řadí na stroj s nejkratší frontou',
       badge: ['Koncept', 'info'],
       rows: [['Zakázek ve frontě', queued], ['Stroje v provozu', `${machines.filter(m => !m.down).length}/5`], ['Pravidlo', 'typ stroje + nejkratší fronta', 'w'], ['Seřízení', 'stejný díl po sobě = −60 %', 'w']],
-      note: 'V případové studii je kapacitní plánování <b>navazující krok</b> po automatizaci nabídek. Tady ukazujeme, jak by na ni plynule navázal.',
+      note: 'V ukázkovém řešení je kapacitní plánování <b>navazující krok</b> po automatizaci nabídek. Tady ukazujeme, jak by na ni plynule navázal.',
     };
   },
 };
@@ -2540,7 +2540,7 @@ function overviewHTML() {
       <div class="w"><dt>Scénář</dt><dd class="txt">${esc(S.scen.label)}</dd></div>
     </dl>
     <div class="legend">${items.map(([l, v, c], k) => `<button data-ov="${k}"><i style="background:${c}"></i>${esc(l)}<span>${esc(v)}</span></button>`).join('')}</div>
-    <p class="note"><b>Jádro případové studie</b> je poptávková kancelář: AI vytěžení, předkalkulace, schválení technologem a PDF nabídka. Výroba vzadu ukazuje <b>navazující krok</b>, kapacitní plánování.</p>`;
+    <p class="note"><b>Jádro ukázkového řešení</b> je poptávková kancelář: AI vytěžení, předkalkulace, schválení technologem a PDF nabídka. Výroba vzadu ukazuje <b>navazující krok</b>, kapacitní plánování.</p>`;
 }
 $('#insp').addEventListener('click', e => {
   const b = e.target.closest('[data-act],[data-ov]');

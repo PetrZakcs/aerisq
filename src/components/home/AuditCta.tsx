@@ -255,8 +255,8 @@ const SECTOR_METRICS: Record<SectorKey, SectorMetricConfig> = {
         baseHours: 22,
         shortLabel: { cs: "24/7 AI concierge", en: "Guest concierge" },
         focusHighlight: {
-          cs: "Odpovědi hostům ve 30+ jazycích do 30 vteřin",
-          en: "Guest inquiries answered in 30+ languages under 30 seconds",
+          cs: "Návrhy odpovědí hostům ve 20+ jazycích do 30 sekund",
+          en: "Guest reply drafts in 20+ languages in under 30 seconds",
         },
       },
       {
@@ -391,8 +391,8 @@ const SECTOR_METRICS: Record<SectorKey, SectorMetricConfig> = {
         baseHours: 16,
         shortLabel: { cs: "Zakázkový software", en: "Bespoke software" },
         focusHighlight: {
-          cs: "Software na míru s garantovaným SLA a 100% vlastnictvím kódu",
-          en: "Custom-tailored software with dedicated SLA and 100% code ownership",
+          cs: "Software na míru, volitelné SLA a 100% vlastnictví kódu po zaplacení milníků",
+          en: "Custom-tailored software, optional SLA, and 100% code ownership on milestone payment",
         },
       },
     ],
@@ -451,8 +451,7 @@ function computeForecast(
 
   const pilotCost = isCs ? cfg.pilotCostCzk[safeSize] : cfg.pilotCostEur[safeSize];
   const dailySavings = monthlySavings / 30.5;
-  const rawPayback = Math.round(pilotCost / dailySavings);
-  const paybackDays = Math.max(16, Math.min(60, rawPayback));
+  const paybackDays = Math.round(pilotCost / dailySavings);
 
   const primaryIdx = selectedIndices[0];
   const primaryItem = cfg.needs[primaryIdx] || cfg.needs[0];
@@ -465,7 +464,7 @@ function computeForecast(
   const annualFinancialText = isCs
     ? `~${Math.round(annualSavings / 1000).toLocaleString("cs-CZ")} tis. Kč / rok`
     : `~€${Math.round(annualSavings).toLocaleString("en-US")} / yr`;
-  const paybackText = isCs ? `do ${paybackDays} dní` : `within ${paybackDays} days`;
+  const paybackText = isCs ? `~${paybackDays} dní` : `~${paybackDays} days`;
 
   return {
     hasSelection: true,
@@ -498,7 +497,7 @@ const SECTOR_AUDIT_FOCUS: Record<
     ecommerce: {
       demo: "Samoobslužný vratkový portál, tisk ZPL štítků do 1.2 s a AI operátor řešící stav objednávek a sklad.",
       metric: "Vyčíslíme eliminaci chyb ve vratkách a úsporu nachozených tras skladníků při expedici.",
-      takeaway: "Konkrétní plán API propojení s vaším e-shopem, skladem a ERP s garantovanou návratností do 30 dní.",
+      takeaway: "Konkrétní plán API propojení s vaším e-shopem, skladem a ERP a modelový výpočet návratnosti.",
     },
     realestate: {
       demo: "Automatická lustrace parcely na ČÚZK, čtení faktur subdodavatelů staveb a investiční cash-flow model.",
@@ -508,7 +507,7 @@ const SECTOR_AUDIT_FOCUS: Record<
     general: {
       demo: "Privátní RAG asistent nad interními smlouvami/PDF a orchestrace manuálních tabulkových procesů.",
       metric: "Zmapujeme 1 vaše největší administrativní úzké hrdlo a přesnou finanční úsporu týmu.",
-      takeaway: "Přesná specifikace pilotu, garance bezpečnosti dat (on-premise / privátní cloud) a SLA garance.",
+      takeaway: "Přesná specifikace pilotu, způsob ochrany dat (on-premise / privátní cloud) a možnosti servisní smlouvy (SLA).",
     },
   },
   en: {
@@ -525,7 +524,7 @@ const SECTOR_AUDIT_FOCUS: Record<
     ecommerce: {
       demo: "Self-service returns portal, 1.2s Zebra ZPL shipping label printing, and 24/7 AI tracking & customer copilot.",
       metric: "Measure error rate reduction in returns and warehouse walking distance saved during order fulfillment.",
-      takeaway: "Direct API integration plan with your e-commerce store, WMS, and ERP with payback guaranteed within 30 days.",
+      takeaway: "Direct API integration plan with your e-commerce store, WMS, and ERP, plus a modelled payback calculation.",
     },
     realestate: {
       demo: "Automated Land Registry (CUZK) parcel due diligence, subcontractor invoice OCR, and cash-flow forecast.",
@@ -535,7 +534,7 @@ const SECTOR_AUDIT_FOCUS: Record<
     general: {
       demo: "Private on-premise RAG assistant over company contracts/PDFs and automated multi-system workflow pipelines.",
       metric: "Identify and quantify your primary administrative bottleneck with a clear team cost-reduction model.",
-      takeaway: "Concrete pilot scope, strict enterprise data privacy compliance (on-prem / enterprise cloud), and SLA commitments.",
+      takeaway: "Concrete pilot scope, the data-protection setup (on-prem / enterprise cloud), and optional support agreement (SLA) terms.",
     },
   },
 };
@@ -987,13 +986,13 @@ export default function AuditCta({ t, lang }: { t: ReturnType<typeof getDictiona
                   {/* Metric 3: Payback period */}
                   <div style={{ borderLeft: "1px solid rgba(255,255,255,0.08)", paddingLeft: 12 }}>
                     <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10, color: "#a1a1aa", textTransform: "uppercase", letterSpacing: ".04em", marginBottom: 3 }}>
-                      {isCs ? "Plná návratnost" : "Full Payback"}
+                      {isCs ? "Modelová návratnost" : "Modelled Payback"}
                     </div>
                     <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 17, fontWeight: 800, color: "#38bdf8", letterSpacing: "-.02em" }}>
                       {roiForecast.paybackText}
                     </div>
                     <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 11, color: "#71717a", marginTop: 2 }}>
-                      {isCs ? "od nasazení pilotu" : "from pilot go-live"}
+                      {isCs ? "ceny pilotu, ne garance" : "of pilot cost, not guaranteed"}
                     </div>
                   </div>
                 </div>

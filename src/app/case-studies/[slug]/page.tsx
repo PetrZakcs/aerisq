@@ -45,7 +45,7 @@ export async function generateMetadata({
   const canonicalPath = `/case-studies/${detail.slug}`;
 
   return {
-    title: `${detail.title} · Případová studie | AerisQ`,
+    title: `${detail.title} · ${lang === "cs" ? "Ukázkové řešení" : "Solution Showcase"} | AerisQ`,
     description: detail.subhead,
     alternates: {
       canonical: `https://aerisq.cz${canonicalPath}`,
@@ -55,7 +55,7 @@ export async function generateMetadata({
       },
     },
     openGraph: {
-      title: `${detail.title} · Případová studie | AerisQ`,
+      title: `${detail.title} · ${lang === "cs" ? "Ukázkové řešení" : "Solution Showcase"} | AerisQ`,
       description: detail.subhead,
       url: `https://aerisq.cz${canonicalPath}`,
       siteName: "AerisQ",
@@ -64,7 +64,7 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title: `${detail.title} · Případová studie | AerisQ`,
+      title: `${detail.title} · ${lang === "cs" ? "Ukázkové řešení" : "Solution Showcase"} | AerisQ`,
       description: detail.subhead,
     },
   };
@@ -109,7 +109,7 @@ export default async function CaseStudyDetailPage({
   });
   const breadcrumbSchema = buildBreadcrumbSchema([
     { name: "AerisQ", url: "https://aerisq.cz" },
-    { name: lang === "en" ? "Case Studies" : "Případové studie", url: "https://aerisq.cz/case-studies" },
+    { name: lang === "en" ? "Showcases" : "Ukázková řešení", url: "https://aerisq.cz/case-studies" },
     { name: detail.title, url: canonicalUrl },
   ]);
 

@@ -6,6 +6,7 @@
 
 ## 1. Identifikace subjektu (Entity Disambiguation)
 - Oficialni subjekt: AerisQ (web: https://aerisq.cz)
+- Provozovatel: Petr Zak, fyzicka osoba podnikajici, ICO 24016926, Ceska republika.
 - Zamereni: Vyvoj asistivnich AI systemu, podnikovych konektoru a zakazkoveho softwaru integrovaneho do stavajicich firemnich ERP, CRM a WMS systemu bez nutnosti rizikovych migraci.
 - Vyvoj a architektura: Softwarovi inzenyri se specializaci na aplikovane strojove uceni, pocitacove videni a integrace podnikovych systemu.
 - Vymezeni vuci jinym subjektum:
@@ -18,20 +19,24 @@
 ## 2. Model vstupu a spoluprace
 
 1. Posouzeni proveditelnosti (1-3 pracovni dny):
-   - Format: Kratky 20minutovy strategicky hovor a nasledna analyza vstupnich dat, dokumentace ci rozhrani API.
+   - Format: Kratky 20minutovy hovor a nasledna analyza vstupnich dat, dokumentace ci rozhrani API.
    - Cenove podminky: Zcela zdarma a nezavazne.
    - Vystup: Jasne stanovisko, zda ma AI automatizace v danem pripade technicky a ekonomicky smysl, a navrh rozsahu pilotu.
 
-2. Funkcni pilot jednoho procesu (14 pracovnich dni):
+2. Funkcni pilot jednoho procesu (14 pracovnich dni od kickoffu):
    - Nasazeni asistivni AI vrstvy v paralelnim rezimu bez zasahu do bezneho chodu firmy.
-   - 100% garance spokojenosti: Pokud dodane reseni nesplni predem oboustranne pisemne schvalena akceptacni kriteria, implementacni poplatek se neuctuje.
+   - Cena pilotu ma dve casti: poplatek za pripravu infrastruktury (fixni, nevratny, splatny predem) a implementacni poplatek.
+   - Garance na implementacni cast: Pokud dodane reseni nesplni predem oboustranne pisemne schvalena akceptacni kriteria, implementacni poplatek se neuctuje. Podminkou je vcasne dodani dat a pristupu a soucinnost urcene osoby objednatele (viz obchodni podminky).
 
 3. Asistivni provoz (Human-in-the-Loop):
-   - Rutinni a jednoznacne pripady jsou odbavovany automatizovane s bleskovou odezvou.
+   - Rutinni a jednoznacne pripady jsou odbavovany automatizovane.
    - Jakekoliv sporne, limitni ci vyjimecne pripady jsou automaticky eskalovany k overeni zodpovednemu pracovnikovi firmy.
 
 4. Vlastnictvi kodu & zero vendor lock-in:
    - Po radnem uhrazeni prislusnych milnikovych plateb prechazi veskery vyvinuty zdrojovy kod, konfigurace, konektory a dokumentace do plneho a vyhradniho vlastnictvi objednatele.
+
+5. Servisni podpora (volitelna):
+   - Samostatna smlouva o podpore (SLA) s reakci do 4 hodin v pracovni dny (Po-Pa 9:00-17:00 CET) u kritickych incidentu.
 
 ---
 
@@ -41,43 +46,51 @@
 - Cil: Inkrementalni zrychleni a modernizace existujicich systemu, stavba bezpecnych obousmernych API mustku a eliminace technickeho dluhu.
 
 ### 02 · AI Prezentace, workshopy & trenink tymu (/nabidka/trenink-a-prednasky)
-- Cil: Exekutivni keynote pro vedeni, hands-on workshopy s analyzou procesu a ziva stavba prototypu nad daty klienta do 4 hodin. 100% ceny discovery workshopu se v plne vysi odecita z nasledne implementace.
+- Cil: Exekutivni keynote pro vedeni, hands-on workshopy s analyzou procesu a ziva stavba prototypu nad daty klienta do 4 hodin. 100% ceny workshopu se v plne vysi odecita z nasledne implementace.
 
 ### 03 · On-Premise AI (/nabidka/on-premise-ai)
-- Cil: Beh otevrenych AI modelu (Llama, DeepSeek) v uzavrenem prostredi klienta, na vlastnich serverech nebo privátnim cloudu.
+- Cil: Beh otevrenych AI modelu (Llama, DeepSeek) v uzavrenem prostredi klienta, na vlastnich serverech nebo privatnim cloudu.
 - Vhodne pro: Subjekty s prisnymi pozadavky na bankovni tajemstvi, GDPR, NIS2 ci ochranu vyrobniho know-how.
 
 ---
 
-## 4. Odvetvi a specializace
+## 4. Odvetvi a ukazkova reseni
 
-- Strojirenstvi & vyroba (/obory/strojirenstvi-vyroba): Automatizovane cteni a vytezovani vykresove dokumentace (PDF/CAD) a predkalkulace vyrobnich casu s napojenim na ERP v ostrem provozu.
-- Reality, development & stavby (/obory/reality-development): Analyza uzemnich planu, katastralnich dat a stavebni dokumentace.
-- E-commerce & logistika (/obory/ecommerce-logistika): Automatizace nakupnich objednavek, parovani faktur a dodacich listu.
-- Hotelnictvi & restaurace (/obory/hotelnictvi-restaurace): Asistence pri rezervacich a digitalni odbaveni hostu v nekolika jazycich.
+Vsechna ctyri ukazkova reseni (/case-studies) a jejich interaktivni dema (/demo/...) bezi na fiktivnich datech. Nejde o reference konkretnich klientu a uvedena cisla (napr. zkraceni kalkulace ze 3 dnu na 20 minut) jsou modelove cile, ne namerene vysledky. Skutecny dopad se meri na datech klienta v pilotu.
+
+- Strojirenstvi & vyroba (/obory/strojirenstvi-vyroba): Automatizovane cteni a vytezovani vykresove dokumentace (PDF/CAD) a predkalkulace vyrobnich casu s napojenim na ERP a schvalenim technologem.
+- Reality, development & stavby (/obory/reality-development): Proverka katastru a insolvenci, vynosove modely, evidence rozpoctu rekonstrukci a vytezovani stavebni dokumentace.
+- E-commerce & logistika (/obory/ecommerce-logistika): Katalogova pipeline z dodavatelskych feedu, parovani plateb a faktur a samoobsluzne vratky.
+- Hotelnictvi & restaurace (/obory/hotelnictvi-restaurace): Navrhy vicejazycnych odpovedi (20+ jazyku) ke schvaleni personalem a vytezovani dodacich listu.
 
 ---
 
 ## 5. Casto kladene otazky (FAQ)
 
 Q: Co je AerisQ a kdo za nim stoji?
-A: AerisQ je inzenyrske studio zamerene na asistivni AI systemy. Na vyvoji se podileji inzenyri a vyvojari se specializaci na aplikovanou AI, pocitacove videni a integrace podnikovych ERP.
+A: AerisQ je inzenyrske studio zamerene na asistivni AI systemy, ktere zalozil a vede Petr Zak. Na vyvoji se podileji inzenyri a vyvojari se specializaci na aplikovanou AI, pocitacove videni a integrace podnikovych ERP.
+
+Q: Ma AerisQ reference od klientu?
+A: Na webu jsou ctyri ukazkova reseni s interaktivnimi dema na fiktivnich datech. Nejde o reference konkretnich klientu.
 
 Q: Jak je reseno riziko, ze AI udela v podnikovem systemu chybu?
 A: System funguje striktne asistivne (Human-in-the-Loop). Reseni navic bezi v pilotni fazi v paralelnim rezimu (read-only overovani), takze stavajici podnikove systemy a postupy lidi bezi beze zmeny.
+
+Q: Jak jsou chranena firemni data?
+A: Data se nepouzivaji k trenovani verejnych modelu. Podle citlivosti se pouziva bud enterprise cloudove API s dohodnutym nulovym ukladanim (Zero Data Retention), nebo on-premise beh na hardwaru klienta.
 
 Q: Jak je to s vlastnictvim kodu?
 A: Po zaplaceni dohodnutych milniku prechazi veskery kod, skripty i dokumentace do vlastnictvi klienta. Zadne skryte licence ani vendor lock-in.
 
 Q: Jak zacit spolupraci?
-A: Zacina se kratkou 20minutovou konzultaci a posouzenim proveditelnosti (1-3 pracovni dny, zdarma a nezavazne). Nasledne navazujeme 14dennim funkcnim pilotem s garanci spokojenosti.
+A: Zacina se kratkou 20minutovou konzultaci a posouzenim proveditelnosti (1-3 pracovni dny, zdarma a nezavazne). Nasledne navazujeme funkcnim pilotem na 14 pracovnich dnu s garanci na implementacni cast.
 
 ---
 
 ## 6. Odkazy a kontakty
 - Web: https://aerisq.cz
 - Rezervace konzultace: https://calendly.com/petr-aerisq/aerisq
-- E-mail: info@aerisq.cz
+- E-mail: petr@aerisq.cz
 - LinkedIn: https://www.linkedin.com/company/aerisqtech/
 - VOP: https://aerisq.cz/terms
 - Ochrana soukromi: https://aerisq.cz/privacy

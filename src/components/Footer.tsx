@@ -141,7 +141,7 @@ export default function Footer() {
                 {isEn ? "Real Estate, Development & Construction" : "Reality, development & stavby"}
               </Link>
               <Link href="/case-studies" style={{ color: "#d4d4d8", fontSize: 13, textDecoration: "none", fontFamily: "'Geist', sans-serif" }}>
-                {isEn ? "All Case Studies" : "Případové studie"}
+                {isEn ? "All Showcases" : "Ukázky řešení"}
               </Link>
             </div>
           </div>

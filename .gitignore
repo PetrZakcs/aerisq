@@ -6,9 +6,3 @@ node_modules/
 *.tsbuildinfo
 .env
 .env.local
-web-next/node_modules/
-web-next/.next/
-web-next/.env*
-web-next/*.tsbuildinfo
-web-next/next-env.d.ts
-web-next/scripts/visual-parity/out/

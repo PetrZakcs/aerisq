@@ -26,15 +26,11 @@ jobs:
           node-version: '20'
           cache: 'npm'
 
-      - name: Install root dependencies
-        run: npm ci || npm install
+      - name: Install dependencies
+        run: npm ci
 
       - name: Verify HTML templates & sync
         run: npm run verify
 
-      - name: Install web-next dependencies
-        run: npm --prefix web-next ci || npm --prefix web-next install
-
       - name: Build Next.js app
-        run: npm run build:next
-
+        run: npm run build

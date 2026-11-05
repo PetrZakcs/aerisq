@@ -45,7 +45,7 @@ export default function CommandMenu({
       category: isCs ? "Doporučené akce" : "Quick Actions",
       title: isCs ? "Prediktivní ROI kalkulačka" : "Predictive ROI Calculator",
       subtitle: isCs ? "Interaktivní výpočet úspory nákladů a hodin" : "Interactive calculation of hours and labor savings",
-      href: isCs ? "/#kalkulacka" : "/en#kalkulacka",
+      href: isCs ? "/#audit" : "/en#audit",
       tag: "ROI",
     },
 
@@ -105,9 +105,9 @@ export default function CommandMenu({
     {
       id: "sec-mfg",
       category: isCs ? "Sektory & Odvětví" : "Industry Sectors",
-      title: isCs ? "Strojírenství & Výroba" : "Mechanical & Manufacturing",
-      subtitle: isCs ? "Podstránka s případovou studií a architekturou" : "Sector overview with case study and architecture",
-      href: isCs ? "/obory/strojirenstvi-vyroba" : "/industries/manufacturing",
+      title: isCs ? "Strojírenství & Výroba" : "Machining & Manufacturing",
+      subtitle: isCs ? "Podstránka s ukázkovým řešením a architekturou" : "Sector overview with showcase and architecture",
+      href: isCs ? "/obory/strojirenstvi-vyroba" : "/industries/machining-manufacturing",
     },
     {
       id: "sec-ecom",
@@ -165,8 +165,8 @@ export default function CommandMenu({
     {
       id: "cs-all",
       category: isCs ? "Další stránky" : "Other Pages",
-      title: isCs ? "Všechny případové studie" : "All Case Studies",
-      subtitle: isCs ? "Přehled nasazených řešení a výsledků" : "Overview of production deployments and KPIs",
+      title: isCs ? "Všechna ukázková řešení" : "All Showcases",
+      subtitle: isCs ? "Přehled ukázek a interaktivních dem" : "Overview of showcases and interactive demos",
       href: isCs ? "/case-studies" : "/case-studies?lang=en",
     },
     {

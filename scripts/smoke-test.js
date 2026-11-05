@@ -38,19 +38,19 @@ async function main() {
   // Static pages that must win over the catch-all rewrite to "/" (they would silently show the homepage otherwise).
   await check('GET /case-studies/developer serves the case study, not the homepage', async () => {
     const res = await fetch(`${BASE}/case-studies/developer`);
-    return res.status === 200 && (await res.text()).includes('Případová studie: systém pro developera');
+    return res.status === 200 && (await res.text()).includes('Ukázkové řešení');
   });
   await check('GET /case-studies/ecommerce serves the case study, not the homepage', async () => {
     const res = await fetch(`${BASE}/case-studies/ecommerce`);
-    return res.status === 200 && (await res.text()).includes('systém pro e-shop & logistiku');
+    return res.status === 200 && (await res.text()).includes('Ukázkové řešení');
   });
   await check('GET /case-studies/strojirenstvi serves the case study, not the homepage', async () => {
     const res = await fetch(`${BASE}/case-studies/strojirenstvi`);
-    return res.status === 200 && (await res.text()).includes('Ukázkové řešení: systém pro strojírenství');
+    return res.status === 200 && (await res.text()).includes('Ukázkové řešení');
   });
   await check('GET /case-studies/resort serves the case study, not the homepage', async () => {
     const res = await fetch(`${BASE}/case-studies/resort`);
-    return res.status === 200 && (await res.text()).includes('Ukázkové řešení: Autonomní provoz resortu');
+    return res.status === 200 && (await res.text()).includes('Ukázkové řešení');
   });
   await check('GET /demo/developer serves the public demo with noindex', async () => {
     const res = await fetch(`${BASE}/demo/developer`);

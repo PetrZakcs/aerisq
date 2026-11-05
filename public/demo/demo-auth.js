@@ -625,7 +625,7 @@
             ${isEn ? 'Book 20-min technical call →' : 'Domluvit 20min online technický hovor →'}
           </a>
           <a href="${caseStudyUrl}" style="color:#a1a1aa;font-size:11.5px;text-align:center;text-decoration:underline">
-            ${isEn ? 'or fill in inquiry form in case study' : 'nebo přejít na podrobnou případovou studii'}
+            ${isEn ? 'or see the detailed showcase' : 'nebo přejít na podrobný popis řešení'}
           </a>
         </div>
       </div>

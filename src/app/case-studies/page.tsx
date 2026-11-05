@@ -13,10 +13,10 @@ export async function generateMetadata({
   const isCs = lang === "cs";
 
   return {
-    title: isCs ? "Případové studie & Reálné výsledky v provozu · AerisQ" : "Case Studies & Production Results · AerisQ",
+    title: isCs ? "Ukázková řešení · Interaktivní dema AerisQ" : "Solution Showcases · AerisQ Interactive Demos",
     description: isCs
-      ? "Reálné případové studie a provozní simulace nasazení asistivních AI agentů do ERP, WMS, PMS a katastrálních systémů."
-      : "Production case studies and live operational simulations of assistive AI integrations across ERP, WMS, and PMS systems.",
+      ? "Čtyři ukázky asistivních AI systémů nad ERP, WMS, PMS a katastrem, s interaktivními dema na fiktivních datech."
+      : "Four showcases of assistive AI systems over ERP, WMS, and PMS, with interactive demos on fictional data.",
     alternates: {
       canonical: isCs ? "https://aerisq.cz/case-studies" : "https://aerisq.cz/case-studies?lang=en",
       languages: {
@@ -25,10 +25,10 @@ export async function generateMetadata({
       },
     },
     openGraph: {
-      title: isCs ? "Případové studie & Reálné výsledky v provozu · AerisQ" : "Case Studies & Production Results · AerisQ",
+      title: isCs ? "Ukázková řešení · Interaktivní dema AerisQ" : "Solution Showcases · AerisQ Interactive Demos",
       description: isCs
-        ? "Reálné případové studie a provozní simulace nasazení asistivních AI agentů."
-        : "Production case studies and live operational simulations of assistive AI integrations.",
+        ? "Čtyři ukázky asistivních AI systémů s interaktivními dema na fiktivních datech."
+        : "Four showcases of assistive AI systems with interactive demos on fictional data.",
       url: "https://aerisq.cz/case-studies",
       siteName: "AerisQ",
       type: "website",
@@ -37,16 +37,16 @@ export async function generateMetadata({
           url: "https://aerisq.cz/og-image.png",
           width: 1200,
           height: 630,
-          alt: "Případové studie AerisQ",
+          alt: "Ukázková řešení AerisQ",
         },
       ],
     },
     twitter: {
       card: "summary_large_image",
-      title: isCs ? "Případové studie & Reálné výsledky v provozu · AerisQ" : "Case Studies & Production Results · AerisQ",
+      title: isCs ? "Ukázková řešení · Interaktivní dema AerisQ" : "Solution Showcases · AerisQ Interactive Demos",
       description: isCs
-        ? "Reálné případové studie a provozní simulace nasazení asistivních AI agentů."
-        : "Production case studies and live operational simulations of assistive AI integrations.",
+        ? "Čtyři ukázky asistivních AI systémů s interaktivními dema na fiktivních datech."
+        : "Four showcases of assistive AI systems with interactive demos on fictional data.",
       images: ["https://aerisq.cz/og-image.png"],
     },
   };
@@ -56,20 +56,20 @@ const accent = "#34d399";
 
 const CASE_METRICS: Record<string, Record<"cs" | "en", { kpi: string; label: string; payback: string }>> = {
   resort: {
-    cs: { kpi: "-4 HOD / DEN", label: "Úspora času recepce", payback: "Návratnost: 2 měsíce" },
-    en: { kpi: "-4 H / DAY", label: "Front-desk time saved", payback: "Payback: 2 months" },
+    cs: { kpi: "-4 HOD / DEN", label: "Cíl: úspora času recepce", payback: "Návratnost spočítáme v pilotu" },
+    en: { kpi: "-4 H / DAY", label: "Target: front-desk time saved", payback: "Payback calculated in the pilot" },
   },
   developer: {
-    cs: { kpi: "1 TÝDEN → 3 MIN", label: "Due-diligence katastru", payback: "Návratnost: při 1. akvizici" },
-    en: { kpi: "1 WEEK → 3 MIN", label: "Land Registry due diligence", payback: "Payback: at 1st deal" },
+    cs: { kpi: "1 TÝDEN → 3 MIN", label: "Cíl: due-diligence katastru", payback: "Návratnost spočítáme v pilotu" },
+    en: { kpi: "1 WEEK → 3 MIN", label: "Target: Land Registry due diligence", payback: "Payback calculated in the pilot" },
   },
   ecommerce: {
-    cs: { kpi: "DO 3 S / VZOR", label: "Vyřízení vratky v portálu", payback: "0 ručních přepisů do ERP" },
-    en: { kpi: "SUB 3S / RUN", label: "Return intake in portal", payback: "0 manual re-entries into ERP" },
+    cs: { kpi: "DO 3 S / VRATKA", label: "Cíl: příjem vratky v portálu", payback: "Návratnost spočítáme v pilotu" },
+    en: { kpi: "UNDER 3 S / RETURN", label: "Target: return intake in portal", payback: "Payback calculated in the pilot" },
   },
   strojirenstvi: {
-    cs: { kpi: "3 DNY → 20 MIN", label: "Kalkulace výkresu do nabídky", payback: "Návratnost: do 2 měsíců" },
-    en: { kpi: "3 DAYS → 20 MIN", label: "Drawing costed into a quote", payback: "Payback: within 2 months" },
+    cs: { kpi: "3 DNY → 20 MIN", label: "Cíl: kalkulace výkresu do nabídky", payback: "Návratnost spočítáme v pilotu" },
+    en: { kpi: "3 DAYS → 20 MIN", label: "Target: drawing costed into a quote", payback: "Payback calculated in the pilot" },
   },
 };
 
@@ -231,7 +231,7 @@ export default async function CaseStudiesPage({
                           boxShadow: "0 2px 14px rgba(52,211,153,.25)",
                         }}
                       >
-                        {t.readCaseStudyCta || "Přečíst případovou studii →"}
+                        {t.readCaseStudyCta}
                       </Link>
                     )}
                     {"demoUrl" in cs && cs.demoUrl && (
@@ -255,7 +255,7 @@ export default async function CaseStudiesPage({
                         }}
                       >
                         <span style={{ width: 6, height: 6, borderRadius: "50%", background: accent, boxShadow: `0 0 6px ${accent}` }} />
-                        <span>{t.liveDemoCta || "Spustit demo →"}</span>
+                        <span>{t.liveDemoCta}</span>
                       </Link>
                     )}
                   </div>

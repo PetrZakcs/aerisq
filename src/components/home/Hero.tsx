@@ -47,13 +47,13 @@ const WORKFLOW_DETAILS: Record<TabKey, WorkflowConfig> = {
     outputTag: "INTEGRACE DO PODNIKOVÉHO ERP",
     outputTarget: "Podnikové ERP / Výrobní systém",
     outputAction: "Ověřen skladový polotovar & vytvořen návrh nabídky ke schválení",
-    outcome: "Zkrácení kalkulace z 3 dnů na 20 minut · Uvolněný technolog pro dílnu",
+    outcome: "Cíl: zkrácení kalkulace z 3 dnů na 20 minut · Uvolněný technolog pro dílnu",
     caseStudyUrl: "/case-studies/strojirenstvi",
     demoUrl: "/demo/strojirenstvi",
   },
   hosp: {
     index: "02",
-    tabLabel: "Hotelnictví & Gastro",
+    tabLabel: "Hotelnictví & Restaurace",
     industryBadge: "HOTELOVÉ REZORTY & GASTRO SKUPINY",
     inputTag: "ZPRÁVA HOSTA Z BOOKINGU / WEBU",
     inputTitle: "Dotaz hosta v němčině: „Pozdní příjezd po 22:00 + wellness?”",
@@ -63,13 +63,13 @@ const WORKFLOW_DETAILS: Record<TabKey, WorkflowConfig> = {
     agentDetails: [
       "Přirozená odpověď v němčině · Ověřena historie hosta v PMS",
       "Vygenerován PIN k nočnímu zámku pokoje",
-      "Automaticky rezervován volný slot wellness (+1 650 Kč upsell)",
+      "Navržen volný slot wellness ke schválení recepcí (+1 650 Kč)",
     ],
     latency: "24 s",
     outputTag: "INTEGRACE HOTELOVÉHO SYSTÉMU",
     outputTarget: "Hotelové PMS / Rezervační systém",
     outputAction: "Zápis do rezervace & odeslání německé odpovědi hostu",
-    outcome: "Úspora 4 h denně na recepci · Noční odbavení bez personálu · Okamžitý upsell",
+    outcome: "Cíl: úspora 4 h denně na recepci · Noční dotazy připravené ke schválení · Nabídka wellness",
     caseStudyUrl: "/case-studies/resort",
     demoUrl: "/demo/resort",
   },
@@ -91,7 +91,7 @@ const WORKFLOW_DETAILS: Record<TabKey, WorkflowConfig> = {
     outputTag: "INTEGRACE E-SHOPU & ÚČETNICTVÍ",
     outputTarget: "Skladový systém (WMS) & Účetní ERP",
     outputAction: "Vystaven dobropis, spárována banka & odeslána refundace",
-    outcome: "Odbavení vratky do 30 vteřin · Nulové manuální přepisování na podpoře",
+    outcome: "Cíl: příjem vratky do 3 sekund · Nulové ruční přepisování na podpoře",
     caseStudyUrl: "/case-studies/ecommerce",
     demoUrl: "/demo/ecommerce",
   },
@@ -113,7 +113,7 @@ const WORKFLOW_DETAILS: Record<TabKey, WorkflowConfig> = {
     outputTag: "INTEGRACE REALITNÍHO CRM",
     outputTarget: "Realman CRM / Slack Alert",
     outputAction: "Kompletní akviziční list a investiční memo odesláno vedení",
-    outcome: "Zkrácení prověrky z 1 týdne na 3 minuty · Nabídka dříve než konkurence",
+    outcome: "Cíl: zkrácení prověrky z 1 týdne na 3 minuty · Nabídka dříve než konkurence",
     caseStudyUrl: "/case-studies/developer",
     demoUrl: "/demo/developer",
   },
@@ -138,13 +138,13 @@ const WORKFLOW_DETAILS_EN: Record<TabKey, WorkflowConfig> = {
     outputTag: "ENTERPRISE ERP INTEGRATION",
     outputTarget: "Enterprise ERP / Production Database",
     outputAction: "Stock blank verified & formal quote draft created for review",
-    outcome: "Quoting cycle cut from 3 days to 20 minutes · Estimator freed for workshop",
+    outcome: "Target: quoting cycle cut from 3 days to 20 minutes · Estimator freed for workshop",
     caseStudyUrl: "/case-studies/strojirenstvi",
     demoUrl: "/demo/strojirenstvi?lang=en",
   },
   hosp: {
     index: "02",
-    tabLabel: "Hotels & Hospitality",
+    tabLabel: "Hotels & Restaurants",
     industryBadge: "HOTEL RESORTS & RESTAURANT GROUPS",
     inputTag: "BOOKING & WEB GUEST MESSAGE",
     inputTitle: "Request in German: “Late arrival after 22:00 + spa?”",
@@ -154,13 +154,13 @@ const WORKFLOW_DETAILS_EN: Record<TabKey, WorkflowConfig> = {
     agentDetails: [
       "Natural reply in German · Guest history verified in the PMS",
       "Night door-lock PIN generated",
-      "Free wellness slot booked automatically (+1,650 CZK upsell)",
+      "Free wellness slot proposed for front-desk approval (+1,650 CZK)",
     ],
     latency: "24s",
     outputTag: "HOTEL SYSTEM INTEGRATION",
     outputTarget: "Hospitality PMS / Booking Engine",
     outputAction: "Booking updated & German reply sent to the guest",
-    outcome: "Front desk saves 4 h a day · Night requests answered · Instant upsell",
+    outcome: "Target: front desk saves 4 h a day · Night requests drafted for approval · Wellness offer",
     caseStudyUrl: "/case-studies/resort",
     demoUrl: "/demo/resort?lang=en",
   },
@@ -182,7 +182,7 @@ const WORKFLOW_DETAILS_EN: Record<TabKey, WorkflowConfig> = {
     outputTag: "STORE & ACCOUNTING INTEGRATION",
     outputTarget: "Warehouse WMS & Accounting ERP",
     outputAction: "Credit note issued, matched at the bank & refund sent",
-    outcome: "Return handled in 30 seconds · No manual retyping in support",
+    outcome: "Target: return intake in 3 seconds · No manual retyping in support",
     caseStudyUrl: "/case-studies/ecommerce",
     demoUrl: "/demo/ecommerce?lang=en",
   },
@@ -204,7 +204,7 @@ const WORKFLOW_DETAILS_EN: Record<TabKey, WorkflowConfig> = {
     outputTag: "REAL ESTATE CRM INTEGRATION",
     outputTarget: "Realman CRM / Slack Alert",
     outputAction: "Full acquisition sheet and investment memo sent to management",
-    outcome: "Due diligence cut from 1 week to 3 minutes · An offer ahead of competitors",
+    outcome: "Target: due diligence cut from 1 week to 3 minutes · An offer ahead of competitors",
     caseStudyUrl: "/case-studies/developer",
     demoUrl: "/demo/developer?lang=en",
   },
@@ -648,7 +648,7 @@ export default function Hero({ t }: { t: ReturnType<typeof getDictionary> }) {
                       </svg>
                       <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: "#a1a1aa", lineHeight: 1.4, textAlign: "right" }}>
                         <div style={{ color: "#fafafa" }}>OBJ-88219 · DPD</div>
-                        <div style={{ color: accent }}>{isEn ? "Damage 99.4% verified" : "Poškození ověřeno 99.4%"}</div>
+                        <div style={{ color: accent }}>{isEn ? "Damage flagged for review" : "Poškození ke kontrole"}</div>
                       </div>
                     </div>
                   )}
@@ -940,7 +940,7 @@ export default function Hero({ t }: { t: ReturnType<typeof getDictionary> }) {
                   transition: "all 0.15s ease",
                 }}
               >
-                {isEn ? "Detailed case study →" : "Detailní případová studie →"}
+                {isEn ? "Explore the showcase →" : "Prozkoumat ukázkové řešení →"}
               </Link>
             </div>
           </div>

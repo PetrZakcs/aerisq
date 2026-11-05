@@ -8,6 +8,10 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/roadmap", destination: "/pilot", permanent: false },
+      { source: "/case-studies/developer.html", destination: "/case-studies/developer", permanent: true },
+      { source: "/case-studies/ecommerce.html", destination: "/case-studies/ecommerce", permanent: true },
+      { source: "/case-studies/resort.html", destination: "/case-studies/resort", permanent: true },
+      { source: "/case-studies/strojirenstvi.html", destination: "/case-studies/strojirenstvi", permanent: true },
       { source: "/14-denni-pilot", destination: "/pilot", permanent: true },
       { source: "/14-day-pilot", destination: "/pilot?lang=en", permanent: true },
       { source: "/obory/reality", destination: "/obory/reality-development", permanent: true },

@@ -73,7 +73,7 @@ export default async function TermsPage({
               marginTop: 12,
             }}
           >
-            {isEn ? "Version 2.5 · Effective since November 2026 · Czech Commercial Code compliant" : "Verze 2.5 · Účinnost od listopadu 2026 · V souladu se zákonem č. 89/2012 Sb. (občanský zákoník)"}
+            {isEn ? "Version 2.5 · Effective since November 2026 · Governed by Act No. 89/2012 Coll. (Czech Civil Code)" : "Verze 2.5 · Účinnost od listopadu 2026 · V souladu se zákonem č. 89/2012 Sb. (občanský zákoník)"}
           </p>
         </div>
 
@@ -136,7 +136,7 @@ export default async function TermsPage({
                       <strong>Infrastructure &amp; Setup Fee:</strong> Covers direct technical expenditure for configuring isolated environments, secure API bridges, and repository provisioning. This fee is fixed, non-refundable, and payable prior to project kickoff.
                     </li>
                     <li>
-                      <strong>Implementation Success Fee:</strong> Subject to our <strong>implementation satisfaction guarantee</strong>. If the delivered pilot fails to demonstrate the agreed acceptance criteria within the 14-business-day evaluation window, the Client is not billed this implementation fee.
+                      <strong>Implementation Success Fee:</strong> Subject to our <strong>guarantee on the implementation fee</strong>. If the delivered pilot fails to demonstrate the agreed acceptance criteria within the 14-business-day evaluation window, the Client is not billed this implementation fee.
                     </li>
                   </ul>
                   <p style={{ margin: 0 }}>
@@ -146,7 +146,7 @@ export default async function TermsPage({
                     <br />
                     2. <em>Timely Data &amp; Credentials:</em> The Client undertakes to provide test files, schema documentation, and read-only / staging API credentials within 3 business days of kickoff.
                     <br />
-                    3. <em>Designated Validator:</em> The Client appoints a dedicated specialist (production engineer, tech lead, or operations manager) available for iterative feedback. Lack of timely client cooperation voids the satisfaction guarantee.
+                    3. <em>Designated Validator:</em> The Client appoints a dedicated specialist (production engineer, tech lead, or operations manager) available for iterative feedback. Lack of timely client cooperation voids the guarantee.
                   </p>
                 </>
               ) : (
@@ -221,11 +221,11 @@ export default async function TermsPage({
               </li>
               <li>
                 <strong>{isEn ? "Phase 2 — Functional Production Pilot (14 business days):" : "Fáze 2 — Funkční produkční pilot (14 pracovních dnů):"}</strong>{" "}
-                {isEn ? "Deployment of the first assistive agent operating live over real data with human-in-the-loop validation, backed by our implementation satisfaction guarantee." : "Nasazení prvního asistivního agenta do ostrého provozu (v asistivním režimu s lidským schválením) za fixní cenu s garancí splnění dohodnutých kritérií na implementační část."}
+                {isEn ? "Deployment of the first assistive agent operating live over real data with human-in-the-loop validation, at a fixed price, with the guarantee on the implementation fee described in Section 2." : "Nasazení prvního asistivního agenta do ostrého provozu (v asistivním režimu s lidským schválením) za fixní cenu s garancí splnění dohodnutých kritérií na implementační část."}
               </li>
               <li>
                 <strong>{isEn ? "Phase 3 — Full Scale Deployment, Code Handover & SLA:" : "Fáze 3 — Škálování, předání kódu a servisní podpora:"}</strong>{" "}
-                {isEn ? "Full operational deployment, 100% source code transfer, end-to-end integration testing, team onboarding, and dedicated SLA coverage." : "Kompletní nasazení systému, předání 100 % zdrojového kódu a dokumentace, zaškolení pracovníků a volitelná servisní smlouva (SLA)."}
+                {isEn ? "Full operational deployment, 100% source code transfer, end-to-end integration testing, team onboarding, and an optional support agreement (SLA)." : "Kompletní nasazení systému, předání 100 % zdrojového kódu a dokumentace, zaškolení pracovníků a volitelná servisní smlouva (SLA)."}
               </li>
             </ul>
           </section>

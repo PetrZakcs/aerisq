@@ -1,18 +1,18 @@
 import type { Metadata } from "next";
 import { getDictionary, resolveLang } from "@/lib/i18n";
-import StatusBar from "@/components/StatusBar";
 import Hero from "@/components/home/Hero";
 import TechMarquee from "@/components/home/TechMarquee";
 import SectorsPreview from "@/components/home/SectorsPreview";
 import AboutPeople from "@/components/home/AboutPeople";
 import CompareTable from "@/components/home/CompareTable";
+import HomeFaq from "@/components/home/HomeFaq";
 import AuditCta from "@/components/home/AuditCta";
 import { JsonLd, buildFaqPageSchema } from "@/components/seo/JsonLd";
 
 export const metadata: Metadata = {
   title: "AerisQ — Asistivní AI pro firemní provoz & Integrace do ERP",
   description:
-    "AI automatizace firemních procesů bez výměny vašeho ERP. Asistivní AI agenti pro výrobu, e-commerce, reality a hotelnictví s garancí funkčního pilota do 14 pracovních dnů.",
+    "AI automatizace firemních procesů bez výměny vašeho ERP. Asistivní AI agenti pro výrobu, e-commerce, reality a hotelnictví s funkčním pilotem do 14 pracovních dnů.",
   alternates: {
     canonical: "https://aerisq.cz",
     languages: {
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "AerisQ — Asistivní AI pro firemní provoz & Integrace do ERP",
     description:
-      "AI automatizace firemních procesů bez výměny vašeho ERP. Asistivní AI agenti pro výrobu, e-commerce, reality a hotelnictví s garancí funkčního pilota do 14 pracovních dnů.",
+      "AI automatizace firemních procesů bez výměny vašeho ERP. Asistivní AI agenti pro výrobu, e-commerce, reality a hotelnictví s funkčním pilotem do 14 pracovních dnů.",
     url: "https://aerisq.cz",
     siteName: "AerisQ",
     type: "website",
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "AerisQ — Asistivní AI pro firemní provoz & Integrace do ERP",
     description:
-      "AI automatizace firemních procesů bez výměny vašeho ERP. Asistivní AI agenti pro výrobu, e-commerce, reality a hotelnictví s garancí funkčního pilota do 14 pracovních dnů.",
+      "AI automatizace firemních procesů bez výměny vašeho ERP. Asistivní AI agenti pro výrobu, e-commerce, reality a hotelnictví s funkčním pilotem do 14 pracovních dnů.",
     images: ["https://aerisq.cz/og-image.png"],
   },
 };
@@ -68,7 +68,6 @@ export default async function Home({
   return (
     <main className="attio-grid-bg">
       {faqSchema && <JsonLd data={faqSchema} />}
-      <StatusBar t={t} />
       {/* 01 // Hlavní message: Hero & interaktivní 3-kroková pipeline pro 4 obory */}
       <Hero t={t} />
       <SectionDivider />
@@ -83,6 +82,9 @@ export default async function Home({
       <SectionDivider />
       {/* 05 // Pozice vůči trhu & Kdy pro vás nejsme vhodný partner */}
       <CompareTable t={t} />
+      <SectionDivider />
+      {/* FAQPage JSON-LD above must match what visitors can read */}
+      <HomeFaq t={t} />
       <SectionDivider />
       {/* 06 // Konverzní blok: domluvení hovoru / technický audit */}
       <AuditCta t={t} lang={lang} />

@@ -61,7 +61,7 @@ export default function CaseStudyDetailTemplate({
               transition: "color .15s ease",
             }}
           >
-            ← {isCs ? "Všechny případové studie" : "All Case Studies"}
+            ← {isCs ? "Všechna ukázková řešení" : "All Showcases"}
           </Link>
           <span style={{ color: "#52525b" }}>/</span>
           <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 12, color: accent }}>
@@ -104,6 +104,25 @@ export default function CaseStudyDetailTemplate({
           >
             {detail.title}
           </h1>
+
+          <p
+            style={{
+              fontFamily: "'Geist Mono', monospace",
+              fontSize: 12,
+              lineHeight: 1.55,
+              color: "#a1a1aa",
+              border: "1px solid rgba(255,255,255,0.1)",
+              borderRadius: 10,
+              background: "rgba(255,255,255,0.02)",
+              padding: "10px 14px",
+              margin: "0 0 16px",
+              maxWidth: 820,
+            }}
+          >
+            {isCs
+              ? "Ukázka toho, co umíme postavit. Běží na fiktivních datech a nejde o referenci konkrétního klienta; uvedená čísla jsou modelové cíle."
+              : "A showcase of what we can build. It runs on fictional data and is not a reference from a specific client; the figures shown are modelled targets."}
+          </p>
 
           <p
             style={{
@@ -158,7 +177,7 @@ export default function CaseStudyDetailTemplate({
                 {detail.payback}
               </div>
               <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#71717a", letterSpacing: ".04em", textTransform: "uppercase" }}>
-                {isCs ? "Ekonomická návratnost" : "Economic Payback"}
+                {isCs ? "Návratnost" : "Payback"}
               </div>
             </div>
 
@@ -178,7 +197,7 @@ export default function CaseStudyDetailTemplate({
                 </span>
               </div>
               <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#71717a", letterSpacing: ".04em", textTransform: "uppercase" }}>
-                {isCs ? "Stav nasazení" : "Deployment Status"}
+                {isCs ? "Stav" : "Status"}
               </div>
             </div>
 
@@ -428,10 +447,10 @@ export default function CaseStudyDetailTemplate({
         <section style={{ marginBottom: 48 }}>
           <div style={{ marginBottom: 20 }}>
             <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11.5, color: accent, letterSpacing: ".08em", textTransform: "uppercase", marginBottom: 6 }}>
-              {isCs ? "03 · MĚŘITELNÉ VÝSLEDKY V ČÍSLECH" : "03 · MEASURABLE BUSINESS IMPACT"}
+              {isCs ? "03 · CÍLOVÉ PARAMETRY ŘEŠENÍ" : "03 · TARGET PARAMETERS"}
             </div>
             <h2 style={{ fontFamily: "'Geist', -apple-system, sans-serif", fontSize: "clamp(22px, 2.5vw, 32px)", fontWeight: 800, letterSpacing: "-.02em", color: "#fafafa", margin: 0 }}>
-              {isCs ? "Konkrétní provozní dopad po nasazení" : "Operational Impact in Numbers"}
+              {isCs ? "Modelové hodnoty, skutečný dopad změříme na vašich datech v pilotu" : "Modelled values; actual impact is measured on your data in the pilot"}
             </h2>
           </div>
 
@@ -482,7 +501,7 @@ export default function CaseStudyDetailTemplate({
             >
               <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 14, flexWrap: "wrap" }}>
                 <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: accent, letterSpacing: ".08em", textTransform: "uppercase", fontWeight: 700 }}>
-                  {isCs ? "OVĚŘENÁ REFERENCE Z PROVOZU" : "VERIFIED PRODUCTION REFERENCE"}
+                  {isCs ? "REFERENCE KLIENTA" : "CLIENT REFERENCE"}
                 </span>
                 {detail.clientName && (
                   <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: "#d4d4d8", border: "1px solid rgba(255,255,255,0.12)", background: "rgba(255,255,255,0.04)", padding: "2px 8px", borderRadius: 4 }}>
@@ -516,7 +535,7 @@ export default function CaseStudyDetailTemplate({
         <section style={{ marginBottom: 48, padding: "20px 24px", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 14, background: "rgba(255,255,255,0.02)" }}>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 12 }}>
             <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#71717a", textTransform: "uppercase", letterSpacing: ".06em", fontWeight: 700 }}>
-              {isCs ? "PROVĚŘENÝ TECHNOLOGICKÝ STACK:" : "VERIFIED TECH STACK:"}
+              {isCs ? "TECHNOLOGICKÝ STACK:" : "TECH STACK:"}
             </span>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
               {detail.techStack.map((tech) => (
@@ -544,10 +563,10 @@ export default function CaseStudyDetailTemplate({
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", flexWrap: "wrap", gap: 12, marginBottom: 18 }}>
             <div>
               <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: accent, letterSpacing: ".08em", textTransform: "uppercase", marginBottom: 4 }}>
-                {isCs ? "04 · DALŠÍ PŘÍPADOVÉ STUDIE" : "04 · OTHER CASE STUDIES"}
+                {isCs ? "04 · DALŠÍ UKÁZKOVÁ ŘEŠENÍ" : "04 · OTHER SHOWCASES"}
               </div>
               <h2 style={{ fontFamily: "'Geist', -apple-system, sans-serif", fontSize: 22, fontWeight: 800, color: "#fafafa", margin: 0 }}>
-                {isCs ? "Další nasazená řešení v českých firmách" : "Other Real-World Implementations"}
+                {isCs ? "Co umíme postavit v dalších oborech" : "What we can build in other sectors"}
               </h2>
             </div>
             <Link
@@ -560,7 +579,7 @@ export default function CaseStudyDetailTemplate({
                 fontWeight: 700,
               }}
             >
-              {isCs ? "Všechny případové studie →" : "All Case Studies →"}
+              {isCs ? "Všechna ukázková řešení →" : "All Showcases →"}
             </Link>
           </div>
 
@@ -597,7 +616,7 @@ export default function CaseStudyDetailTemplate({
                   {rc.title}
                 </div>
                 <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: accent }}>
-                  {isCs ? "Přečíst studii →" : "Read study →"}
+                  {isCs ? "Prozkoumat ukázku →" : "Explore showcase →"}
                 </div>
               </Link>
             ))}

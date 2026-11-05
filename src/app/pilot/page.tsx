@@ -8,7 +8,7 @@ import { SpotlightCard } from "@/components/ui/SpotlightCard";
 const accent = "#34d399";
 
 export const metadata: Metadata = {
-  title: "14denní produkční AI pilot — AerisQ",
+  title: "Produkční AI pilot do 14 pracovních dnů — AerisQ",
   description:
     "Funkční AI agent ve vašem provozu do 14 pracovních dnů. Bezpečné napojení na vaše ERP, žádná migrace systémů a garance na implementační část.",
   alternates: {
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "14denní produkční AI pilot — AerisQ",
+    title: "Produkční AI pilot do 14 pracovních dnů — AerisQ",
     description:
       "Funkční AI agent ve vašem provozu do 14 pracovních dnů. Bezpečné napojení na vaše ERP, žádná migrace systémů a garance na implementační část.",
     url: "https://aerisq.cz/pilot",
@@ -30,13 +30,13 @@ export const metadata: Metadata = {
         url: "https://aerisq.cz/og-image.png",
         width: 1200,
         height: 630,
-        alt: "14denní produkční AI pilot AerisQ",
+        alt: "Produkční AI pilot AerisQ do 14 pracovních dnů",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "14denní produkční AI pilot — AerisQ",
+    title: "Produkční AI pilot do 14 pracovních dnů — AerisQ",
     description:
       "Funkční AI agent ve vašem provozu do 14 pracovních dnů. Bezpečné napojení na vaše ERP, žádná migrace systémů a garance na implementační část.",
     images: ["https://aerisq.cz/og-image.png"],
@@ -57,23 +57,23 @@ export default async function PilotPage({
     {
       step: "01",
       days: isEn ? "Days 1–3" : "Dny 1–3",
-      title: isEn ? "Technical Discovery & API Connectors" : "Technický audit & napojení rozhraní",
+      title: isEn ? "Technical Setup & API Connectors" : "Technická příprava & napojení rozhraní",
       badge: isEn ? "INTEGRATION" : "ARCHITEKTURA & DATA",
       desc: isEn
-        ? "We review 1 specific bottleneck (RFQ quoting, CAD drawings, delivery notes, or cadastral analysis). We establish read-only API connectors to your ERP, execute mutual NDA, and configure secure enterprise cloud or on-premise execution."
-        : "Společně vybereme 1 konkrétní proces s největší časovou ztrátou (naceňování výkresů, vratky, digitalizace dodacích listů nebo katastrální prověrka). Prověříme read-only API vašeho ERP, podepíšeme vzájemné NDA a nastavíme zabezpečenou podnikovou infrastrukturu (cloud nebo on-premise).",
+        ? "We start on the 1 process agreed during the free feasibility review (RFQ quoting, CAD drawings, delivery notes, or cadastral analysis). We establish read-only API connectors to your ERP and configure secure enterprise cloud or on-premise execution."
+        : "Začínáme na 1 procesu dohodnutém při bezplatném posouzení proveditelnosti (naceňování výkresů, vratky, digitalizace dodacích listů nebo katastrální prověrka). Napojíme read-only API vašeho ERP a nastavíme zabezpečenou podnikovou infrastrukturu (cloud nebo on-premise).",
       deliverable: isEn
-        ? "Deliverable: Signed technical specification & active secure data pipeline."
-        : "Výstup: Schválená technická specifikace a funkční read-only konektor.",
+        ? "Deliverable: Working read-only connector & active secure data pipeline."
+        : "Výstup: Funkční read-only konektor a zabezpečený datový tok.",
     },
     {
       step: "02",
       days: isEn ? "Days 4–9" : "Dny 4–9",
-      title: isEn ? "Model Training & Calibration on Real Samples" : "Trénink pipeline & kalibrace na reálných datech",
+      title: isEn ? "Pipeline Configuration & Calibration on Real Samples" : "Nastavení pipeline & kalibrace na reálných datech",
       badge: isEn ? "CALIBRATION" : "MODELING & VALIDACE",
       desc: isEn
         ? "We calibrate the extraction and reasoning pipeline against 50–100 samples of your real historical files. We encode company-specific validation rules and tolerances, and spin up an internal operator dashboard for 1-click approvals."
-        : "Nakonfigurujeme AI pipeline a natrénujeme ji na vzorku 50–100 vašich reálných historických zakázek, smluv či dokladů. Nastavíme validační pravidla podle vašich norem a zprovozníme interní webové rozhraní pro kontrolu operátorem na 1 klik.",
+        : "Nakonfigurujeme AI pipeline a zkalibrujeme ji na vzorku 50–100 vašich reálných historických zakázek, smluv či dokladů. Nastavíme validační pravidla podle vašich norem a zprovozníme interní webové rozhraní pro kontrolu operátorem na 1 klik.",
       deliverable: isEn
         ? "Deliverable: Functional agent pipeline with P95 latency under 4s and operator interface."
         : "Výstup: Funkční agent s P95 latencí pod 4 sekundy a rozhraním pro operátory.",
@@ -114,14 +114,14 @@ export default async function PilotPage({
     {
       title: isEn ? "Enterprise Infrastructure & Data Privacy" : "Podniková infrastruktura a ochrana dat",
       desc: isEn
-        ? "Your operational data is never used to train public models. We deploy on dedicated secure cloud infrastructure or on-premise on your own hardware, with contracted zero-retention enterprise endpoints."
-        : "Vaše firemní data se nikdy nepoužívají k trénování cizích veřejných modelů. Nasazujeme na zabezpečené podnikové cloudové infrastruktuře nebo on-premise na vašem vlastním hardware se smluvní garancí Zero Data Retention.",
+        ? "Your operational data is never used to train public models. We deploy on secure enterprise cloud infrastructure with agreed zero data retention, or on-premise on your own hardware."
+        : "Vaše firemní data se nikdy nepoužívají k trénování cizích veřejných modelů. Nasazujeme na zabezpečené podnikové cloudové infrastruktuře s dohodnutým nulovým ukládáním (Zero Data Retention), nebo on-premise na vašem vlastním hardwaru.",
     },
     {
-      title: isEn ? "Full Code & IP Ownership" : "Plné vlastnictví kódu a modelů",
+      title: isEn ? "Full Code & IP Ownership" : "Plné vlastnictví kódu",
       desc: isEn
-        ? "All connectors, system documentation, and prompt architectures become your exclusive intellectual property. Zero proprietary vendor lock-in."
-        : "Veškeré vytvořené konektory, integrační skripty a promptní šablony zůstávají vaším majetkem. Žádný proprietární vendor lock-in.",
+        ? "Once the agreed milestones are paid, all connectors, system documentation, and prompt architectures become your exclusive property. Zero proprietary vendor lock-in."
+        : "Po zaplacení dohodnutých milníků přechází veškeré konektory, integrační skripty a promptní šablony do vašeho výhradního vlastnictví. Žádný vendor lock-in.",
     },
     {
       title: isEn ? "Direct Access to Senior Engineers" : "Přímé jednání se systémovými inženýry",
@@ -160,7 +160,7 @@ export default async function PilotPage({
           <div style={{ maxWidth: 880, marginBottom: 40 }}>
             <div style={{ display: "inline-flex", marginBottom: 14 }}>
               <Badge variant="live">
-                {isEn ? "14-DAY PRODUCTION PILOT · TRANSPARENT TERMS" : "14-DENNÍ PRODUKČNÍ PILOT · SMLUVNÍ PODMÍNKY"}
+                {isEn ? "14-BUSINESS-DAY PILOT · TRANSPARENT TERMS" : "PILOT NA 14 PRACOVNÍCH DNŮ · SMLUVNÍ PODMÍNKY"}
               </Badge>
             </div>
 
@@ -177,7 +177,7 @@ export default async function PilotPage({
             >
               {isEn ? (
                 <>
-                  Production AI Pilot in Your Operations Within 14 Days.
+                  Production AI Pilot in Your Operations Within 14 Business Days.
                 </>
               ) : (
                 <>
@@ -229,7 +229,7 @@ export default async function PilotPage({
                   textDecoration: "none",
                 }}
               >
-                {isEn ? "View 14-Day Timeline ↓" : "Harmonogram sprintu (14 prac. dnů) ↓"}
+                {isEn ? "View 14-Business-Day Timeline ↓" : "Harmonogram sprintu (14 prac. dnů) ↓"}
               </a>
             </div>
           </div>
@@ -248,7 +248,7 @@ export default async function PilotPage({
                 val: "14 prac. dnů",
                 valEn: "14 Work Days",
                 lbl: isEn ? "TIME TO LIVE DEPLOYMENT" : "ČAS K OSTRÉMU NASAZENÍ",
-                desc: isEn ? "From first technical call to live operational test" : "Od úvodního hovoru k ostrému testu na vašich datech",
+                desc: isEn ? "From kickoff (with acceptance criteria signed) to a live test on your data" : "Od kickoffu (s podepsanými akceptačními kritérii) k ostrému testu na vašich datech",
               },
               {
                 val: "0 změn",
@@ -263,10 +263,10 @@ export default async function PilotPage({
                 desc: isEn ? "Accuracy measured on your drawings in pilot; edge cases verified by staff" : "Přesnost změříme na vašich výkresech v pilotu, sporné kóty kontroluje technolog",
               },
               {
-                val: "100%",
-                valEn: "100%",
-                lbl: isEn ? "IMPLEMENTATION SLA" : "GARANCE NA IMPLEMENTACI",
-                desc: isEn ? "Implementation fee is settled only upon fulfilling pre-agreed acceptance criteria" : "Doplatek za implementaci hradíte pouze při splnění dohodnutých akceptačních kritérií",
+                val: "Garance",
+                valEn: "Guarantee",
+                lbl: isEn ? "ON THE IMPLEMENTATION FEE" : "NA IMPLEMENTAČNÍ POPLATEK",
+                desc: isEn ? "The implementation fee is billed only if the pre-agreed acceptance criteria are met. The setup fee is non-refundable." : "Implementační poplatek hradíte pouze při splnění dohodnutých akceptačních kritérií. Poplatek za přípravu infrastruktury je nevratný.",
               },
             ].map((m, idx) => (
               <SpotlightCard
@@ -447,7 +447,7 @@ export default async function PilotPage({
                   margin: "0 0 10px",
                 }}
               >
-                {isEn ? "Why a 14-day pilot is completely risk-free" : "Proč do 14denního pilotu jít bez obav"}
+                {isEn ? "How the 14-business-day pilot limits your risk" : "Jak pilot na 14 pracovních dnů omezuje vaše riziko"}
               </h2>
             </div>
 

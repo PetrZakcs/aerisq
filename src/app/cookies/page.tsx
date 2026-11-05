@@ -201,7 +201,7 @@ export default async function CookiesPage({
               <p style={{ margin: 0, fontSize: 13.5, color: "#d4d4d8", lineHeight: 1.6 }}>
                 {isEn
                   ? "Used to gauge the effectiveness of educational content and campaigns. AerisQ currently runs zero external advertising retargeting pixels (e.g. Meta Pixel, TikTok). Any future marketing integrations remain strictly opt-in."
-                  : "Slouží k vyhodnocení dosahu a efektivity odborných článků a případových studií. Na webu aerisq.cz v současné době neprovozujeme žádné sledovací reklamní sítě třetích stran (Meta Pixel apod.). Tyto cookies jsou ukládány pouze s vaším souhlasem."}
+                  : "Slouží k vyhodnocení dosahu a efektivity odborných článků a ukázkových řešení. Na webu aerisq.cz v současné době neprovozujeme žádné sledovací reklamní sítě třetích stran (Meta Pixel apod.). Tyto cookies jsou ukládány pouze s vaším souhlasem."}
               </p>
             </div>
           </div>

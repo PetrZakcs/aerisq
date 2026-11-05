@@ -25,6 +25,7 @@ const SLUG_TO_KEY: Record<string, string> = {
   "realizace-stavby": "realestate",
   "construction": "realestate",
   "reality": "realestate",
+  "realestate": "realestate",
   "hotelnictvi": "hospitality",
   "hotelnictvi-gastro": "hospitality",
   "hotelnictvi-restaurace": "hospitality",
@@ -61,7 +62,7 @@ export async function generateMetadata({
     : `/industries/${SECTOR_SLUGS_EN[key] || slug}`;
 
   return {
-    title: `${content.title} · Asistivní AI řešení | AerisQ`,
+    title: `${content.title} · ${lang === "cs" ? "Asistivní AI řešení" : "Assistive AI Solutions"} | AerisQ`,
     description: content.heroSub,
     alternates: {
       canonical: `https://aerisq.cz${canonicalPath}`,
@@ -71,7 +72,7 @@ export async function generateMetadata({
       },
     },
     openGraph: {
-      title: `${content.title} · Asistivní AI řešení | AerisQ`,
+      title: `${content.title} · ${lang === "cs" ? "Asistivní AI řešení" : "Assistive AI Solutions"} | AerisQ`,
       description: content.heroSub,
       url: `https://aerisq.cz${canonicalPath}`,
       siteName: "AerisQ",
@@ -80,7 +81,7 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title: `${content.title} · Asistivní AI řešení | AerisQ`,
+      title: `${content.title} · ${lang === "cs" ? "Asistivní AI řešení" : "Assistive AI Solutions"} | AerisQ`,
       description: content.heroSub,
     },
   };
