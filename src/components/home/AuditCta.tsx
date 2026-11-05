@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import Link from "@/components/LangLink";
 import type { getDictionary, Lang } from "@/lib/i18n";
 import { captureUtm, postToApi, trackEvent } from "@/lib/auditFunnel";
@@ -39,7 +39,7 @@ const SECTOR_CONFIGS: Record<Lang, Record<SectorKey, SectorConfig>> = {
     },
     hospitality: {
       key: "hospitality",
-      label: "Hotelnictví & Rezorty",
+      label: "Hotelnictví & Restaurace",
       badge: "HOTELNICTVÍ & REZORTY · PROVOZNÍ AUTOMATIZACE",
       dbSector: "hospitality_case_study",
       needQuestion: "Co chcete vyřešit jako první?",
@@ -116,7 +116,7 @@ const SECTOR_CONFIGS: Record<Lang, Record<SectorKey, SectorConfig>> = {
     },
     hospitality: {
       key: "hospitality",
-      label: "Hospitality & Resorts",
+      label: "Hotels & Restaurants",
       badge: "HOSPITALITY & RESORTS · OPERATIONS COPILOT",
       dbSector: "hospitality_case_study",
       needQuestion: "What is your primary bottleneck?",
@@ -560,6 +560,16 @@ export default function AuditCta({ t, lang }: { t: ReturnType<typeof getDictiona
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
+  // Phones walk through the form in steps (see .aqx-form[data-current] in globals.css); wider screens show it whole.
+  const [step, setStep] = useState(1);
+  const [sideOpen, setSideOpen] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
+
+  const goToStep = (next: number) => {
+    setStep(next);
+    setErrorMsg("");
+    requestAnimationFrame(() => formRef.current?.scrollIntoView({ block: "start" }));
+  };
 
   const currentCfg = sectors[activeSector];
   const sizeIdx = currentCfg.sizes.indexOf(selectedSize);
@@ -581,6 +591,7 @@ export default function AuditCta({ t, lang }: { t: ReturnType<typeof getDictiona
     setSelectedNeeds([cfg.needs[0], cfg.needs[1]]);
     setSelectedSize(cfg.sizes[1] || cfg.sizes[0]);
     setErrorMsg("");
+    setStep(1);
   };
 
   const toggleNeed = (need: string) => {
@@ -606,6 +617,7 @@ export default function AuditCta({ t, lang }: { t: ReturnType<typeof getDictiona
     if (!okMail) missing.push(isCs ? "platný e-mail" : "valid email");
 
     if (missing.length) {
+      setStep(!selectedNeeds.length ? 1 : !selectedSize || !selectedWhen ? 2 : 3);
       setErrorMsg(
         isCs
           ? `Doplňte prosím: ${missing.join(", ")}.`
@@ -694,7 +706,7 @@ export default function AuditCta({ t, lang }: { t: ReturnType<typeof getDictiona
           }}
         >
           <span style={{ width: 6, height: 6, borderRadius: "50%", background: accent }} />
-          {isCs ? "ONLINE AUDIT · 20 MINUT" : "20-MINUTE TECHNICAL AUDIT"}
+          {isCs ? "ONLINE AUDIT · 60 MINUT" : "60-MINUTE TECHNICAL AUDIT"}
         </div>
         <h2
           style={{
@@ -711,8 +723,8 @@ export default function AuditCta({ t, lang }: { t: ReturnType<typeof getDictiona
         </h2>
         <p style={{ color: "#a1a1aa", fontSize: 14, lineHeight: 1.55, margin: 0, maxWidth: 680 }}>
           {isCs
-            ? "Tři klepnutí a kontakt, hned potom si vyberete termín 20minutového auditu. Připravíme ho přesně na to, co řešíte vy."
-            : "Answer three quick questions, leave your contact, and pick a calendar slot. We tailor the 20-minute audit strictly to your workflows."}
+            ? "Tři klepnutí a kontakt, hned potom si vyberete termín 60minutového auditu. Připravíme ho přesně na to, co řešíte vy."
+            : "Answer three quick questions, leave your contact, and pick a calendar slot. We tailor the 60-minute audit strictly to your workflows."}
         </p>
       </div>
 
@@ -730,7 +742,7 @@ export default function AuditCta({ t, lang }: { t: ReturnType<typeof getDictiona
         >
           {isCs ? "Vyberte odvětví vašeho provozu:" : "Select your industry:"}
         </div>
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+        <div className="aqx-sectors" style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
           {sectorKeys.map((sKey) => {
             const isActive = activeSector === sKey;
             return (
@@ -762,9 +774,10 @@ export default function AuditCta({ t, lang }: { t: ReturnType<typeof getDictiona
         {/* Exact Case Study Form (.aqx) */}
         <div className="aqx" data-sector={currentCfg.dbSector} data-later={isCs ? "Zatím se rozhlížím" : "Just exploring for now"}>
           {!submitted ? (
-            <form className="aqx-form" onSubmit={handleSubmit} noValidate>
+            <form ref={formRef} className="aqx-form" data-current={step} onSubmit={handleSubmit} noValidate>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 8 }}>
                 <span className="aqx-time">{isCs ? "Zabere asi 30 vteřin" : "Takes about 30 seconds"}</span>
+                <span className="aqx-progress">{isCs ? `Krok ${step} ze 3` : `Step ${step} of 3`}</span>
                 <span
                   style={{
                     fontFamily: "'Geist Mono', monospace",
@@ -782,7 +795,7 @@ export default function AuditCta({ t, lang }: { t: ReturnType<typeof getDictiona
               </div>
 
               {/* Question 1: Needs (Multi-select) */}
-              <fieldset className="aqx-q">
+              <fieldset className="aqx-q" data-step="1">
                 <legend>
                   {currentCfg.needQuestion} <small>({isCs ? "můžete víc" : "select all that apply"})</small>
                 </legend>
@@ -806,7 +819,7 @@ export default function AuditCta({ t, lang }: { t: ReturnType<typeof getDictiona
               </fieldset>
 
               {/* Question 2: Size (Single-select) */}
-              <fieldset className="aqx-q">
+              <fieldset className="aqx-q" data-step="2">
                 <legend>{currentCfg.sizeQuestion}</legend>
                 <div className="aqx-opts">
                   {currentCfg.sizes.map((sz) => {
@@ -831,7 +844,7 @@ export default function AuditCta({ t, lang }: { t: ReturnType<typeof getDictiona
               </fieldset>
 
               {/* Question 3: Timeline (Single-select) */}
-              <fieldset className="aqx-q">
+              <fieldset className="aqx-q" data-step="2">
                 <legend>{isCs ? "Kdy byste chtěli začít?" : "When would you like to start?"}</legend>
                 <div className="aqx-opts">
                   {WHEN_OPTIONS[lang].map((opt) => {
@@ -856,7 +869,7 @@ export default function AuditCta({ t, lang }: { t: ReturnType<typeof getDictiona
               </fieldset>
 
               {/* Contact Grid: Name, Work Email, Phone */}
-              <div className="aqx-grid">
+              <div className="aqx-grid" data-step="3">
                 <label className="aqx-f">
                   <span>{isCs ? "Jméno" : "Full Name"}</span>
                   <input
@@ -915,6 +928,7 @@ export default function AuditCta({ t, lang }: { t: ReturnType<typeof getDictiona
 
               {/* Dynamic Real-time Predictive ROI Calculation Card */}
               <div
+                data-step="3"
                 style={{
                   margin: "18px 0 10px",
                   border: "1px solid rgba(52, 211, 153, 0.3)",
@@ -999,7 +1013,7 @@ export default function AuditCta({ t, lang }: { t: ReturnType<typeof getDictiona
 
                 {/* Itemized breakdown chips */}
                 {roiForecast.breakdowns.length > 0 && (
-                  <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 6 }}>
+                  <div className="aqx-roi-chips" style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 6 }}>
                     <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10, color: "#71717a", textTransform: "uppercase", marginRight: 4 }}>
                       {isCs ? "Položkový rozklad:" : "Breakdown:"}
                     </span>
@@ -1030,28 +1044,52 @@ export default function AuditCta({ t, lang }: { t: ReturnType<typeof getDictiona
                 </div>
               </div>
 
-              <div className="aqx-foot">
+              <div className="aqx-stepnav">
+                {step > 1 && (
+                  <button type="button" className="aqx-stepback" onClick={() => goToStep(step - 1)}>
+                    {isCs ? "← Zpět" : "← Back"}
+                  </button>
+                )}
+                {step < 3 && (
+                  <button
+                    type="button"
+                    className="aqx-btn"
+                    onClick={() => {
+                      if (step === 1 && !selectedNeeds.length) {
+                        setErrorMsg(isCs ? "Vyberte prosím alespoň jednu možnost." : "Please select at least one option.");
+                        return;
+                      }
+                      goToStep(step + 1);
+                    }}
+                  >
+                    {isCs ? "Pokračovat →" : "Continue →"}
+                  </button>
+                )}
+              </div>
+              {step < 3 && errorMsg && <p className="aqx-err aqx-err-step" role="alert">{errorMsg}</p>}
+
+              <div className="aqx-foot" data-step="3">
                 <button className="aqx-btn" type="submit" disabled={submitting}>
                   {submitting
                     ? isCs
                       ? "Odesílám…"
                       : "Submitting…"
                     : isCs
-                      ? "Rezervovat 20min technický audit →"
-                      : "Book 20-Min Technical Audit →"}
+                      ? "Rezervovat 60min technický audit →"
+                      : "Book 60-Min Technical Audit →"}
                 </button>
                 {errorMsg && <p className="aqx-err" role="alert">{errorMsg}</p>}
               </div>
 
-              <p className="aqx-guarantee">
+              <p className="aqx-guarantee" data-step="3">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" style={{ display: "inline-block", verticalAlign: "-2px", marginRight: 6 }}>
                   <polyline points="20 6 9 17 4 12" />
                 </svg>
                 {isCs
-                  ? "20 minut, nezávazně · Podíváme se na 1 váš konkrétní proces a řekneme na rovinu, zda má smysl ho automatizovat a za kolik."
-                  : "20 minutes, non-binding · We will review 1 of your specific processes and tell you upfront whether and for how much it makes sense to automate."}
+                  ? "60 minut, nezávazně · Podíváme se na 1 váš konkrétní proces a řekneme na rovinu, zda má smysl ho automatizovat a za kolik."
+                  : "60 minutes, non-binding · We will review 1 of your specific processes and tell you upfront whether and for how much it makes sense to automate."}
               </p>
-              <p className="aqx-note">
+              <p className="aqx-note" data-step="3">
                 {isCs ? (
                   <>
                     Odesláním souhlasíte se zpracováním údajů kvůli domluvě auditu.{" "}
@@ -1103,8 +1141,8 @@ export default function AuditCta({ t, lang }: { t: ReturnType<typeof getDictiona
               </h3>
               <p>
                 {isCs
-                  ? `Hovor trvá 20 minut a připravíme ho na to, co jste vybrali. Potvrzení vám přijde na ${email}.`
-                  : `The consultation takes 20 minutes and is strictly tailored to your selection. Confirmation has been sent to ${email}.`}
+                  ? `Hovor trvá 60 minut a připravíme ho na to, co jste vybrali. Potvrzení vám přijde na ${email}.`
+                  : `The consultation takes 60 minutes and is strictly tailored to your selection. Confirmation has been sent to ${email}.`}
               </p>
               <iframe
                 className="aqx-cal"
@@ -1117,10 +1155,19 @@ export default function AuditCta({ t, lang }: { t: ReturnType<typeof getDictiona
         </div>
 
         {/* Dynamic Sector Side Card */}
-        <aside className="side-card">
+        <button
+          type="button"
+          className="side-card-toggle"
+          aria-expanded={sideOpen}
+          onClick={() => setSideOpen((open) => !open)}
+        >
+          <span>{isCs ? "Co na auditu probereme" : "What the audit covers"}</span>
+          <span aria-hidden="true">{sideOpen ? "−" : "+"}</span>
+        </button>
+        <aside className={sideOpen ? "side-card is-open" : "side-card"}>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 6 }}>
             <span className="eyebrow" style={{ margin: 0 }}>
-              {isCs ? "NA 20MIN AUDITU" : "ON THE 20-MIN AUDIT"}
+              {isCs ? "NA 60MIN AUDITU" : "ON THE 60-MIN AUDIT"}
             </span>
             <span
               style={{

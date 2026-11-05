@@ -13,7 +13,7 @@
 Podrobnejsi technickou dokumentaci naleznete na: https://aerisq.cz/llms-full.txt
 
 ## Jak probiha spoluprace
-1. Uvodni konzultace a posouzeni proveditelnosti (1-3 pracovni dny): Kratky 20minutovy hovor a analyza vstupnich dat ci API (zdarma a nezavazne). Overime realnou proveditelnost a navrhneme presny rozsah pilotu.
+1. Uvodni konzultace a posouzeni proveditelnosti (1-3 pracovni dny): 60minutovy hovor a analyza vstupnich dat ci API (zdarma a nezavazne). Overime realnou proveditelnost a navrhneme presny rozsah pilotu.
 2. Funkcni pilot jednoho procesu (14 pracovnich dni od kickoffu): Nasazeni asistivni AI vrstvy paralelne ke stavajicim systemum bez zasahu do bezneho provozu. Implementacni poplatek se neuctuje, pokud reseni nesplni predem pisemne dohodnuta akceptacni kriteria.
 3. Asistivni provoz & dohled (Human-in-the-Loop): Reseni zpracovava rutinni ukony, zatimco sporne ci nestandardni pripady vzdy schvaluje zodpovedny clovek.
 4. Predani vlastnictvi: Po radne uhrade milnikovych plateb ziskava klient plna vlastnicka prava ke vsem vyvinutym zdrojovym kodum, konfiguracim i dokumentaci. Volitelne servisni smlouva (SLA) s reakci do 4 hodin v pracovni dny u kritickych incidentu.

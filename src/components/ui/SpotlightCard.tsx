@@ -7,6 +7,7 @@ export interface SpotlightCardProps extends React.HTMLAttributes<HTMLDivElement>
   spotlightColor?: string;
   borderColor?: string;
   className?: string;
+  contentStyle?: React.CSSProperties;
 }
 
 export function SpotlightCard({
@@ -14,6 +15,7 @@ export function SpotlightCard({
   spotlightColor = "rgba(52, 211, 153, 0.12)",
   borderColor = "rgba(52, 211, 153, 0.4)",
   className = "",
+  contentStyle,
   style,
   ...props
 }: SpotlightCardProps) {
@@ -74,7 +76,7 @@ export function SpotlightCard({
           }}
         />
       )}
-      <div style={{ position: "relative", zIndex: 2, height: "100%" }}>
+      <div style={{ position: "relative", zIndex: 2, height: "100%", ...contentStyle }}>
         {children}
       </div>
     </div>

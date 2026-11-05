@@ -132,7 +132,7 @@ export default function Footer() {
                 {isEn ? "Manufacturing & CNC" : "Strojírenství & CNC"}
               </Link>
               <Link href="/obory/hotelnictvi-restaurace" style={{ color: "#d4d4d8", fontSize: 13, textDecoration: "none", fontFamily: "'Geist', sans-serif" }}>
-                {isEn ? "Hospitality & Resorts" : "Hotelnictví & Rezorty"}
+                {isEn ? "Hotels & Restaurants" : "Hotelnictví & Restaurace"}
               </Link>
               <Link href="/obory/ecommerce-logistika" style={{ color: "#d4d4d8", fontSize: 13, textDecoration: "none", fontFamily: "'Geist', sans-serif" }}>
                 {isEn ? "E-Commerce & Logistics" : "E-commerce & Logistika"}

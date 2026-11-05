@@ -314,8 +314,9 @@ export default function CaseStudyDetailTemplate({
         </div>
 
         {/* Problem vs Solution Comparison */}
-        <section style={{ marginBottom: 48 }}>
+        <section className="m-frame" style={{ marginBottom: 48 }}>
           <div
+            className="m-swipe"
             style={{
               display: "grid",
               gridTemplateColumns: "repeat(auto-fit, minmax(min(420px, 100%), 1fr))",
@@ -380,7 +381,7 @@ export default function CaseStudyDetailTemplate({
         </section>
 
         {/* Step-by-Step Architecture Pipeline */}
-        <section style={{ marginBottom: 48 }}>
+        <section className="m-frame" style={{ marginBottom: 48 }}>
           <div style={{ marginBottom: 20 }}>
             <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11.5, color: accent, letterSpacing: ".08em", textTransform: "uppercase", marginBottom: 6 }}>
               {isCs ? "02 · TECHNICKÁ ARCHITEKTURA" : "02 · TECHNICAL ARCHITECTURE"}
@@ -391,6 +392,7 @@ export default function CaseStudyDetailTemplate({
           </div>
 
           <div
+            className="m-swipe"
             style={{
               display: "grid",
               gridTemplateColumns: "repeat(auto-fit, minmax(min(260px, 100%), 1fr))",
@@ -444,7 +446,7 @@ export default function CaseStudyDetailTemplate({
         </section>
 
         {/* Business Impact Metrics */}
-        <section style={{ marginBottom: 48 }}>
+        <section className="m-frame" style={{ marginBottom: 48 }}>
           <div style={{ marginBottom: 20 }}>
             <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11.5, color: accent, letterSpacing: ".08em", textTransform: "uppercase", marginBottom: 6 }}>
               {isCs ? "03 · CÍLOVÉ PARAMETRY ŘEŠENÍ" : "03 · TARGET PARAMETERS"}
@@ -455,6 +457,7 @@ export default function CaseStudyDetailTemplate({
           </div>
 
           <div
+            className="m-swipe"
             style={{
               display: "grid",
               gridTemplateColumns: "repeat(auto-fit, minmax(min(240px, 100%), 1fr))",
@@ -489,7 +492,7 @@ export default function CaseStudyDetailTemplate({
 
         {/* Testimonial & Client Reference Card (if provided) */}
         {detail.testimonial && (
-          <section style={{ marginBottom: 48 }}>
+          <section className="m-frame" style={{ marginBottom: 48 }}>
             <SpotlightCard
               style={{
                 border: "1px solid rgba(52,211,153,0.35)",
@@ -559,7 +562,7 @@ export default function CaseStudyDetailTemplate({
         </section>
 
         {/* Related Case Studies */}
-        <section style={{ marginBottom: 48 }}>
+        <section className="m-frame" style={{ marginBottom: 48 }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", flexWrap: "wrap", gap: 12, marginBottom: 18 }}>
             <div>
               <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: accent, letterSpacing: ".08em", textTransform: "uppercase", marginBottom: 4 }}>
@@ -584,6 +587,7 @@ export default function CaseStudyDetailTemplate({
           </div>
 
           <div
+            className="m-swipe"
             style={{
               display: "grid",
               gridTemplateColumns: "repeat(auto-fit, minmax(min(280px, 100%), 1fr))",
@@ -646,8 +650,8 @@ export default function CaseStudyDetailTemplate({
           </h2>
           <p style={{ fontFamily: "'Geist', sans-serif", fontSize: 15, color: "#a1a1aa", lineHeight: 1.6, maxWidth: 640, margin: "0 auto 24px" }}>
             {isCs
-              ? "Během 20minutového technického auditu zmapujeme 1 váš konkrétní proces a řekneme na rovinu, zda má smysl ho automatizovat a za kolik."
-              : "In a 20-minute technical audit, we review 1 of your specific processes and tell you upfront whether and for how much it makes sense to automate."}
+              ? "Během 60minutového technického auditu zmapujeme 1 váš konkrétní proces a řekneme na rovinu, zda má smysl ho automatizovat a za kolik."
+              : "In a 60-minute technical audit, we review 1 of your specific processes and tell you upfront whether and for how much it makes sense to automate."}
           </p>
           <button
             type="button"
@@ -661,7 +665,7 @@ export default function CaseStudyDetailTemplate({
               border: "none",
             }}
           >
-            <span>{isCs ? "Rezervovat 20min technický audit →" : "Book 20-Min Technical Audit →"}</span>
+            <span>{isCs ? "Rezervovat 60min technický audit →" : "Book 60-Min Technical Audit →"}</span>
           </button>
         </section>
       </div>

@@ -39,7 +39,7 @@ export default async function PrivacyPage({
   const isEn = lang === "en";
 
   return (
-    <main style={{ maxWidth: 860, margin: "0 auto", padding: "40px 24px 80px", width: "100%" }}>
+    <main style={{ maxWidth: 860, margin: "0 auto", padding: "40px 24px 80px", width: "100%", boxSizing: "border-box" }}>
       <div style={{ marginBottom: 32 }}>
         <Link
           href={isEn ? "/?lang=en" : "/"}

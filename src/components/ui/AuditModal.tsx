@@ -183,7 +183,7 @@ export default function AuditModal({
                   <span style={{ position: "relative", width: 6, height: 6, borderRadius: "50%", background: accent }} />
                 </span>
                 <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: accent, letterSpacing: ".08em", textTransform: "uppercase", fontWeight: 700 }}>
-                  {isEn ? "20-MINUTE TECHNICAL AUDIT" : "20MINUTOVÝ TECHNICKÝ AUDIT"}
+                  {isEn ? "60-MINUTE TECHNICAL AUDIT" : "60MINUTOVÝ TECHNICKÝ AUDIT"}
                 </span>
                 <span
                   style={{
@@ -214,8 +214,8 @@ export default function AuditModal({
               </h2>
               <p style={{ color: "#a1a1aa", fontSize: 13.5, lineHeight: 1.55, margin: 0, fontFamily: "'Geist', sans-serif" }}>
                 {isEn
-                  ? "Enter your details and immediately pick a 20-minute calendar slot. You talk directly with the engineer who builds the system, not a sales rep."
-                  : "Zadejte kontakt a obratem si níže vyberete termín 20minutového hovoru. Mluvíte přímo s inženýrem, který systém staví, ne s obchodníkem."}
+                  ? "Enter your details and immediately pick a 60-minute calendar slot. You talk directly with the engineer who builds the system, not a sales rep."
+                  : "Zadejte kontakt a obratem si níže vyberete termín 60minutového hovoru. Mluvíte přímo s inženýrem, který systém staví, ne s obchodníkem."}
               </p>
             </div>
 
@@ -423,12 +423,12 @@ export default function AuditModal({
                   margin: "0 0 6px",
                 }}
               >
-                {isEn ? `Thank you, ${firstName}! Pick your 20-min slot.` : `Díky, ${firstName}! Vyberte si termín hovoru.`}
+                {isEn ? `Thank you, ${firstName}! Pick your 60-min slot.` : `Díky, ${firstName}! Vyberte si termín hovoru.`}
               </h2>
               <p style={{ color: "#a1a1aa", fontSize: 13, lineHeight: 1.5, margin: 0, fontFamily: "'Geist', sans-serif" }}>
                 {isEn
-                  ? `Your inquiry is saved in our system. Pick a date below to reserve a 20-minute slot.`
-                  : `Vaše poptávka je zaevidována v administraci. Níže si prosím vyberte čas 20minutové konzultace, který vám nejlépe vyhovuje.`}
+                  ? `Your inquiry is saved in our system. Pick a date below to reserve a 60-minute slot.`
+                  : `Vaše poptávka je zaevidována v administraci. Níže si prosím vyberte čas 60minutové konzultace, který vám nejlépe vyhovuje.`}
               </p>
             </div>
 

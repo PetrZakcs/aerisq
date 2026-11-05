@@ -334,7 +334,8 @@ export default function Hero({ t }: { t: ReturnType<typeof getDictionary> }) {
         </div>
 
         {/* 4 Executive Trust Guarantees */}
-        <div style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+        <div
+          className="m-swipe m-swipe-page hero-trust" style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
           {[t.heroTrust1, t.heroTrust2, t.heroTrust3, t.heroTrust4].map((trust, idx) => {
             if (idx === 0) {
               return (
@@ -523,6 +524,7 @@ export default function Hero({ t }: { t: ReturnType<typeof getDictionary> }) {
             }}
           >
             <div
+              className="m-swipe hero-nodes"
               style={{
                 display: "grid",
                 gridTemplateColumns: "repeat(auto-fit, minmax(min(280px, 100%), 1fr))",

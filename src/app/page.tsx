@@ -5,6 +5,7 @@ import TechMarquee from "@/components/home/TechMarquee";
 import SectorsPreview from "@/components/home/SectorsPreview";
 import CompareTable from "@/components/home/CompareTable";
 import HomeFaq from "@/components/home/HomeFaq";
+import AboutPeople from "@/components/home/AboutPeople";
 import AuditCta from "@/components/home/AuditCta";
 import { JsonLd, buildFaqPageSchema } from "@/components/seo/JsonLd";
 
@@ -75,6 +76,9 @@ export default async function Home({
       <SectionDivider />
       {/* 03 // 4 specializované obory & měřitelný přínos s proklikem do ukázek */}
       <SectorsPreview t={t} />
+      <SectionDivider />
+      {/* 04 // Inženýrská expertíza & provozní praxe */}
+      <AboutPeople t={t} />
       <SectionDivider />
       {/* 05 // Pozice vůči trhu & Kdy pro vás nejsme vhodný partner */}
       <CompareTable t={t} />

@@ -245,6 +245,7 @@ export default function PgDetailTemplate({
 
                 {content.caseStudy.kpi && (
                   <div
+                    className="pg-kpi"
                     style={{
                       border: "1px solid rgba(52,211,153,0.35)",
                       background: "rgba(52,211,153,0.06)",

@@ -214,7 +214,7 @@ export default async function PilotPage({
                   gap: 8,
                 }}
               >
-                <span>{isEn ? "Schedule 20-Min Planning Call" : "Domluvit 20min plánovací hovor"}</span>
+                <span>{isEn ? "Schedule 60-Min Planning Call" : "Domluvit 60min plánovací hovor"}</span>
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                   <line x1="5" y1="12" x2="19" y2="12" />
                   <polyline points="12 5 19 12 12 19" />
@@ -236,6 +236,7 @@ export default async function PilotPage({
 
           {/* 4 Big Numbers Metric Strip */}
           <div
+            className="m-swipe m-swipe-page"
             style={{
               display: "grid",
               gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
@@ -311,7 +312,7 @@ export default async function PilotPage({
           </div>
 
           {/* 14-Day Timeline Section */}
-          <section id="harmonogram" style={{ marginBottom: 64, scrollMarginTop: 80 }}>
+          <section id="harmonogram" className="m-frame" style={{ marginBottom: 64, scrollMarginTop: 80 }}>
             <div style={{ maxWidth: 780, marginBottom: 28 }}>
               <div
                 style={{
@@ -344,7 +345,7 @@ export default async function PilotPage({
               </p>
             </div>
 
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(270px, 1fr))", gap: 18 }}>
+            <div className="m-swipe" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(270px, 1fr))", gap: 18 }}>
               {steps.map((st) => (
                 <SpotlightCard
                   key={st.step}
@@ -423,7 +424,7 @@ export default async function PilotPage({
           </section>
 
           {/* 4 Guarantees Grid */}
-          <section style={{ marginBottom: 64 }}>
+          <section className="m-frame" style={{ marginBottom: 64 }}>
             <div style={{ maxWidth: 780, marginBottom: 24 }}>
               <div
                 style={{
@@ -451,7 +452,7 @@ export default async function PilotPage({
               </h2>
             </div>
 
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 16 }}>
+            <div className="m-swipe" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 16 }}>
               {guarantees.map((g, idx) => (
                 <div
                   key={idx}

@@ -63,6 +63,7 @@ export default function CompareTable({ t }: { t: ReturnType<typeof getDictionary
           </p>
 
           <div
+            className="m-swipe"
             style={{
               display: "grid",
               gridTemplateColumns: "repeat(auto-fit, minmax(min(280px, 100%), 1fr))",

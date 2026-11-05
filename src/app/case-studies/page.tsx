@@ -86,7 +86,7 @@ export default async function CaseStudiesPage({
       {/* Ambient Top Glow */}
       <div className="attio-mesh-glow" aria-hidden="true" />
 
-      <div style={{ position: "relative", zIndex: 1, maxWidth: 1240, margin: "0 auto", padding: "clamp(36px,5vw,60px) clamp(20px,4vw,48px) clamp(48px,6vw,72px)" }}>
+      <div style={{ position: "relative", zIndex: 1, maxWidth: 1280, margin: "0 auto", padding: "clamp(36px,5vw,60px) clamp(20px,4vw,48px) clamp(48px,6vw,72px)" }}>
         {/* Header section */}
         <section style={{ marginBottom: 36, maxWidth: 840 }}>
           <div style={{ display: "inline-flex", marginBottom: 14 }}>
@@ -104,7 +104,7 @@ export default async function CaseStudiesPage({
 
         {/* Grid of Case Studies */}
         <section>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(360px,100%),1fr))", gap: 24 }}>
+          <div className="m-swipe m-swipe-page" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(250px,100%),1fr))", gap: 16 }}>
           {t.homeCaseStudies.map((cs) => {
             const slug = cs.safeUrl?.split("?")[0]?.replace("/case-studies/", "") || "strojirenstvi";
             const metric = (CASE_METRICS[slug] || CASE_METRICS.strojirenstvi)[lang];
@@ -115,19 +115,16 @@ export default async function CaseStudiesPage({
                 className="case-study-card"
                 style={{
                   border: "1px solid rgba(255,255,255,.09)",
-                  borderRadius: 12,
+                  borderRadius: 18,
                   background: "linear-gradient(180deg, rgba(20,20,25,0.6) 0%, rgba(8,8,10,0.95) 100%)",
-                  padding: "clamp(24px,3vw,36px)",
-                  display: "flex",
-                  flexDirection: "column",
-                  justifyContent: "space-between",
-                  gap: 22,
+                  padding: 20,
                 }}
+                contentStyle={{ display: "flex", flexDirection: "column", justifyContent: "space-between", gap: 18 }}
               >
                 <div>
                   {/* Top Bar: Sector & Operational KPI */}
-                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 10, marginBottom: 16 }}>
-                    <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                  <div style={{ display: "flex", flexDirection: "column", gap: 10, marginBottom: 16 }}>
+                    <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 6 }}>
                       <span
                         style={{
                           display: "inline-flex",
@@ -142,7 +139,6 @@ export default async function CaseStudiesPage({
                           borderRadius: 3,
                           padding: "2px 7px",
                           textTransform: "uppercase",
-                          whiteSpace: "nowrap",
                         }}
                       >
                         {cs.kicker}
@@ -152,20 +148,20 @@ export default async function CaseStudiesPage({
                       </span>
                     </div>
 
-                    <div style={{ textAlign: "right" }}>
+                    <div>
                       <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 13, fontWeight: 700, color: "#fafafa" }}>
                         {metric.kpi}
                       </div>
-                      <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 9.5, color: "#71717a" }}>
+                      <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: "#71717a" }}>
                         {metric.label}
                       </div>
                     </div>
                   </div>
 
-                  <h2 style={{ fontFamily: "'Unbounded', sans-serif", fontSize: 19, fontWeight: 700, margin: "0 0 10px", lineHeight: 1.35, letterSpacing: "-.01em", color: "#fafafa" }}>
+                  <h2 style={{ fontFamily: "'Geist', -apple-system, sans-serif", fontSize: 18, fontWeight: 700, margin: "0 0 10px", lineHeight: 1.35, letterSpacing: "-.02em", color: "#fafafa" }}>
                     {cs.title}
                   </h2>
-                  <div style={{ fontSize: 13.5, color: accent, fontFamily: "'Geist Mono', monospace", marginBottom: 22, lineHeight: 1.45 }}>
+                  <div style={{ fontSize: 12, color: accent, fontFamily: "'Geist Mono', monospace", marginBottom: 18, lineHeight: 1.5 }}>
                     {cs.subhead}
                   </div>
 
@@ -175,7 +171,7 @@ export default async function CaseStudiesPage({
                       <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: "#71717a", marginBottom: 4, textTransform: "uppercase", letterSpacing: ".04em" }}>
                         {t.problemLabel}
                       </div>
-                      <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 13.5, color: "#a1a1aa", lineHeight: 1.6 }}>
+                      <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 13, color: "#a1a1aa", lineHeight: 1.55 }}>
                         {cs.problem}
                       </div>
                     </div>
@@ -183,7 +179,7 @@ export default async function CaseStudiesPage({
                       <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: accent, marginBottom: 4, textTransform: "uppercase", letterSpacing: ".04em" }}>
                         {t.solutionLabel}
                       </div>
-                      <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 13.5, color: "#e4e4e7", lineHeight: 1.6 }}>
+                      <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 13, color: "#e4e4e7", lineHeight: 1.55 }}>
                         {cs.solution}
                       </div>
                     </div>
@@ -192,7 +188,7 @@ export default async function CaseStudiesPage({
 
                 <div>
                   {cs.tagList.length > 0 && (
-                    <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginBottom: 22, paddingTop: 16, borderTop: "1px solid rgba(255,255,255,.06)" }}>
+                    <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginBottom: 18, paddingTop: 14, borderTop: "1px solid rgba(255,255,255,.06)" }}>
                       {cs.tagList.map((tag) => (
                         <span
                           key={tag}
@@ -212,20 +208,21 @@ export default async function CaseStudiesPage({
                     </div>
                   )}
 
-                  <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
                     {"safeUrl" in cs && cs.safeUrl && (
                       <Link
                         href={cs.safeUrl as string}
+                        className="card-link"
                         style={{
                           display: "inline-flex",
                           alignItems: "center",
                           gap: 8,
-                          padding: "11px 18px",
+                          padding: "9px 12px",
                           borderRadius: 6,
                           background: accent,
                           color: "#04261b",
                           fontWeight: 700,
-                          fontSize: 13.5,
+                          fontSize: 12.5,
                           textDecoration: "none",
                           fontFamily: "'Geist', sans-serif",
                           boxShadow: "0 2px 14px rgba(52,211,153,.25)",
@@ -237,17 +234,18 @@ export default async function CaseStudiesPage({
                     {"demoUrl" in cs && cs.demoUrl && (
                       <Link
                         href={cs.demoUrl as string}
+                        className="card-link-above"
                         style={{
                           display: "inline-flex",
                           alignItems: "center",
                           gap: 8,
-                          padding: "11px 18px",
+                          padding: "9px 12px",
                           borderRadius: 6,
                           background: "rgba(52,211,153,.08)",
                           border: "1px solid rgba(52,211,153,.35)",
                           color: accent,
                           fontWeight: 700,
-                          fontSize: 13.5,
+                          fontSize: 12.5,
                           textDecoration: "none",
                           fontFamily: "'Geist', sans-serif",
                           boxShadow: "0 0 16px rgba(52,211,153,.15)",

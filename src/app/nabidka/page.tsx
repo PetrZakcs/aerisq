@@ -103,8 +103,8 @@ export default async function OfferingHubPage({
           </h1>
           <p style={{ color: "#a1a1aa", fontSize: 15, lineHeight: 1.6, maxWidth: 660, margin: 0, fontFamily: "'Geist', sans-serif" }}>
             {isCs
-              ? "Od posouzení proveditelnosti a 14denního funkčního pilotu až po škálování a systémovou integraci s garantovaným SLA."
-              : "From initial feasibility assessment and a 14-day functional pilot to scaling and system integration with dedicated SLA."}
+              ? "Od posouzení proveditelnosti a 14denního funkčního pilotu až po škálování a systémovou integraci s volitelným SLA."
+              : "From initial feasibility assessment and a 14-day functional pilot to scaling and system integration with an optional SLA."}
           </p>
         </div>
 
@@ -188,7 +188,7 @@ export default async function OfferingHubPage({
                       {content?.strip?.[0]?.k || (isCs ? "Discovery → Pilot → Provoz" : "Discovery → Pilot → Live")}
                     </span>
                     <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10, color: "#71717a" }}>
-                      {isCs ? "14 DNÍ DO PRODUKCE" : "14-DAY PILOT"}
+                      {isCs ? "PILOT: 14 PRAC. DNŮ" : "PILOT: 14 BUSINESS DAYS"}
                     </span>
                   </div>
                 </SpotlightCard>

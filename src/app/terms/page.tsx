@@ -38,7 +38,7 @@ export default async function TermsPage({
   const isEn = lang === "en";
 
   return (
-    <main style={{ maxWidth: 860, margin: "0 auto", padding: "40px 24px 80px", width: "100%" }}>
+    <main style={{ maxWidth: 860, margin: "0 auto", padding: "40px 24px 80px", width: "100%", boxSizing: "border-box" }}>
         <div style={{ marginBottom: 32 }}>
           <Link
             href={isEn ? "/?lang=en" : "/"}
@@ -166,7 +166,7 @@ export default async function TermsPage({
               ) : (
                 <>
                   <p style={{ margin: 0 }}>
-                    Úvodní 20minutová technická konzultace a základní posouzení proveditelnosti (prověření rozhraní ERP, struktury dat a úzkých hrdel) probíhá <strong>zcela bezplatně a nezávazně</strong>.
+                    Úvodní 60minutová technická konzultace a základní posouzení proveditelnosti (prověření rozhraní ERP, struktury dat a úzkých hrdel) probíhá <strong>zcela bezplatně a nezávazně</strong>.
                     Při oboustranné shodě následuje funkční pilotní projekt v délce 14 pracovních dnů rozdělený do dvou transparentních složek:
                   </p>
                   <ul style={{ paddingLeft: 20, margin: 0 }}>

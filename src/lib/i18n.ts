@@ -23,7 +23,7 @@ const dict = {
     pgFaqTitle: "Before you reach out",
     pgClosingTitle: "Want to see where you’re actually losing time?",
     pgClosingSub:
-      "A 20-minute consultation and preliminary feasibility review (free & non-binding) — we map the real flow and tell you straight whether AI automation makes commercial sense.",
+      "A 60-minute consultation and preliminary feasibility review (free & non-binding) — we map the real flow and tell you straight whether AI automation makes commercial sense.",
     pgRelatedOfferingEyebrow: "OTHER OFFERINGS",
     navCaseStudies: "Showcases",
     navCareers: "Careers",
@@ -45,7 +45,7 @@ const dict = {
     heroTitle2: "Zero ERP migration required.",
     heroSub:
       "We engineer assistive AI for manufacturing, hospitality, real estate, and e-commerce. Automating engineering drawings, delivery notes, and guest communication with human-in-the-loop review. Live production pilot on your data within 14 business days.",
-    ctaDeployAI: "Book 20-min free consultation",
+    ctaDeployAI: "Book 60-min free consultation",
     ctaBuildMVP: "Select your industry ↓",
     heroTrust1: "Production pilot live within 14 business days",
     heroTrust2: "Zero migration: Direct API layer on your legacy ERP/CRM",
@@ -56,6 +56,28 @@ const dict = {
     stackSub: "No need to replace your ERP, CRM, or POS. We build an intelligent autonomous layer between your daily business software and cutting-edge AI infrastructure.",
     stackErpLabel: "SUPPORTED ERP & ENTERPRISE SYSTEMS",
     stackAiLabel: "AI, ORCHESTRATION & CODE INFRASTRUCTURE",
+
+    aboutEyebrow: "ABOUT US",
+    aboutTitle: "The Engineering Expertise Behind AerisQ.",
+    aboutSub:
+      "We don't put layers of intermediaries between you and the solution. You work directly with the engineer who architectures, integrates, and guarantees system reliability in live production.",
+    aboutBizTitle: "APPLIED MACHINE LEARNING & PRIVATE LLMs",
+    aboutBizRole: "APPLIED MACHINE LEARNING · PRIVATE MODELS & EMBEDDINGS",
+    aboutBizDesc:
+      "We specialize in the practical deployment of open-weight models, vector embeddings, RAG architectures, and multimodal data extraction from technical blueprints and documents. We build architectures that are mathematically sound, deterministic, and verifiable.",
+    aboutAiTitle: "GEOSPATIAL DATA, REMOTE SENSING & CUZK",
+    aboutAiRole: "SPATIAL INTELLIGENCE · SATELLITE & CADASTRE",
+    aboutAiDesc:
+      "We specialize in high-throughput spatial datasets, national land registries (CUZK), GIS polygons, zoning plans, and satellite imagery. We engineer sub-second spatial querying pipelines that turn millions of unstructured geographical and cadastral records into actionable commercial decisions.",
+    aboutSweTitle: "BUSINESS ACUMEN & REAL-WORLD OPERATIONS",
+    aboutSweRole: "OPERATIONS & BUSINESS · MEASURABLE ROI",
+    aboutSweDesc:
+      "We don't build useless tools or shelfware. Hands-on experience across commercial operations gives us the clarity to ask the right questions, uncovering what your team genuinely needs and where workflows break down. Every solution is engineered to eliminate a real bottleneck and deliver immediate, quantifiable time and cost savings.",
+    aboutTrust1: "Applied Machine Learning Specialization",
+    aboutTrust2: "Geospatial Analytics & Cadastre Expertise",
+    aboutTrust3: "Real Operations Experience & ROI Focus",
+    aboutTrust4: "Private Cloud or On-Premise (GDPR)",
+
 
     problemLabel: "PROBLEM",
     solutionLabel: "SOLUTION",
@@ -158,7 +180,7 @@ const dict = {
     homeFaqItems: [
       { q: "Why isn't a ready-made AI tool or no-code automation like Zapier or Make enough?", a: "Off-the-shelf tools work right up until they hit an exception — a different invoice format, an unusual request, a missing ERP field. In real operations, exceptions are most of the work. We write code tailored to your actual data and systems, not a generic template." },
       { q: "We've worked with an agency that disappeared after handing over the code. How is this different?", a: "That's why we offer an optional support agreement (SLA) after handover: monitoring, updates, and a response within 4 hours on business days for critical incidents — not just a GitHub repo and radio silence." },
-      { q: "How does the initial feasibility audit work and is it really free?", a: "Yes, our initial 20-minute technical consultation and feasibility assessment are completely free of charge and non-binding. We honestly evaluate your current systems and tell you straightforwardly whether AI automation makes commercial sense. If we agree to proceed, we launch a 14-business-day pilot at a fixed price. The implementation fee is only billed if the pilot meets the written acceptance criteria; the infrastructure setup fee is non-refundable (see Terms)." },
+      { q: "How does the initial feasibility audit work and is it really free?", a: "Yes, our initial 60-minute technical consultation and feasibility assessment are completely free of charge and non-binding. We honestly evaluate your current systems and tell you straightforwardly whether AI automation makes commercial sense. If we agree to proceed, we launch a 14-business-day pilot at a fixed price. The implementation fee is only billed if the pilot meets the written acceptance criteria; the infrastructure setup fee is non-refundable (see Terms)." },
       { q: "How do you guarantee enterprise data privacy and ensure our proprietary data never trains public AI models?", a: "Depending on how sensitive the data is, across 3 levels: 1) Enterprise cloud APIs with binding terms (DPA/GDPR) that prohibit training on your data; zero data retention is set up where agreed. 2) Network and storage isolation — encryption in transit and at rest, with private vector stores. 3) For the most sensitive know-how, open-weight models (e.g. Llama) run on-premise on your own hardware, with no connection to the public internet." },
       { q: "Why choose a specialized engineering studio over a generic digital agency?", a: "Most digital agencies simply resell public APIs or glue together brittle no-code templates. The moment you hit an engineering drawing with rotated tolerances, a complex cadastral parcel polygon, or a custom ERP, their system breaks. At AerisQ, you work directly with a software engineer specialized in applied AI, computer vision, and geospatial data analysis. We write production code tailored to your infrastructure: answers are grounded in your data, uncertain cases go to a person for approval, and accuracy is measured on your data in the pilot. No model is hallucination-free, which is why a human stays in the loop." },
     ],
@@ -214,7 +236,7 @@ const dict = {
     pgFaqTitle: "Než napíšete zprávu",
     pgClosingTitle: "Chcete vidět, kde konkrétně u vás mizí čas?",
     pgClosingSub:
-      "Krátká 20min konzultace a posouzení proveditelnosti (nezávazně a zdarma) — zmapujeme reálný tok a řekneme na rovinu, zda a jak má AI automatizace smysl.",
+      "60minutová konzultace a posouzení proveditelnosti (nezávazně a zdarma) — zmapujeme reálný tok a řekneme na rovinu, zda a jak má AI automatizace smysl.",
     pgRelatedOfferingEyebrow: "DALŠÍ NABÍDKA",
     navCaseStudies: "Ukázky řešení",
     navCareers: "Kariéra",
@@ -236,7 +258,7 @@ const dict = {
     heroTitle2: "Bez výměny vašeho ERP.",
     heroSub:
       "Stavíme asistivní AI pro strojírenství, hotelnictví, reality i e-commerce. Automatizujeme vytěžování výkresů, dokladů a zákaznické komunikace se schválením člověkem. Funkční pilot na vašich datech do 14 pracovních dnů.",
-    ctaDeployAI: "Domluvit 20min nezávaznou konzultaci",
+    ctaDeployAI: "Domluvit 60min nezávaznou konzultaci",
     ctaBuildMVP: "Vybrat váš obor ↓",
     heroTrust1: "Produkční pilot v provozu do 14 pracovních dnů",
     heroTrust2: "Zero-migration: Přímé napojení na stávající ERP bez odstávky",
@@ -247,6 +269,28 @@ const dict = {
     stackSub: "Nenutíme vás měnit zavedené ERP, CRM ani pokladní systémy. Stavíme spolehlivou asistivní vrstvu mezi vaším stávajícím softwarem a moderní inženýrskou AI infrastrukturou.",
     stackErpLabel: "PODPOROVANÁ ERP & PODNIKOVÉ SYSTÉMY",
     stackAiLabel: "AI, AUTOMATIZACE & INŽENÝRSKÁ INFRASTRUKTURA",
+
+    aboutEyebrow: "O NÁS",
+    aboutTitle: "Inženýrská expertíza za AerisQ.",
+    aboutSub:
+      "Nestavíme mezi vás a řešení vrstvy zprostředkovatelů. Jednáte přímo s člověkem, který systém navrhuje, integruje a ručí za jeho stabilitu v provozu.",
+    aboutBizTitle: "APLIKOVANÉ STROJOVÉ UČENÍ & LOKÁLNÍ MODELY",
+    aboutBizRole: "APLIKOVANÉ STROJOVÉ UČENÍ · PRIVÁTNÍ MODELY & EMBEDDINGY",
+    aboutBizDesc:
+      "Rozumíme reálnému nasazení lokálních open-weight modelů, embeddingovým prostorům, RAG architekturám i multimodálnímu vytěžování dat z technické a výkresové dokumentace. Stavíme řešení, která jsou algoritmicky robustní, verifikovatelná a bezpečně oddělená od veřejných cloudů.",
+    aboutAiTitle: "GEOPROSTOROVÁ DATA, DPZ & KATASTR ČÚZK",
+    aboutAiRole: "PROSTOROVÁ INTELIGENCE · SATELITY, ÚZEMNÍ PLÁNY & WFS",
+    aboutAiDesc:
+      "Dlouhodobě se specializujeme na prostorová a polygonální data, dálkový průzkum Země (DPZ), katastr nemovitostí (ČÚZK API, WFS, RÚIAN) a územní plány. Dokážeme propojit prostorové dotazy a cenové mapy s rozsáhlými podnikovými databázemi do bleskových analytických pipeline s odezvou v milisekundách.",
+    aboutSweTitle: "BYZNYSOVÝ VHLED & PROVOZNÍ PRAXE",
+    aboutSweRole: "BYZNYS & PROVOZ FIRMY · REÁLNÁ NÁVRATNOST",
+    aboutSweDesc:
+      "Nevytváříme zbytečné nástroje ani software do šuplíku. Díky zkušenostem z reálných provozů víme, jak se správně ptát, abychom zjistili, co v praxi skutečně potřebujete a kde vás procesně tlačí bota. Každé řešení navrhujeme tak, aby odstranilo skutečné úzké hrdlo a přineslo okamžitou, měřitelnou úsporu času i nákladů.",
+    aboutTrust1: "Specializace na aplikované strojové učení",
+    aboutTrust2: "Expertíza v geodatech & katastru nemovitostí",
+    aboutTrust3: "Zkušenosti z reálných provozů & důraz na ROI",
+    aboutTrust4: "On-Premise nebo privátní cloud (GDPR)",
+
 
     problemLabel: "PROBLÉM",
     solutionLabel: "ŘEŠENÍ",
@@ -349,7 +393,7 @@ const dict = {
     homeFaqItems: [
       { q: "Proč nestačí koupit hotový AI nástroj nebo no-code automatizaci typu Zapier či Make?", a: "Hotové nástroje fungují, dokud nenarazí na výjimku — jiný formát dokladu, neobvyklý dotaz, chybějící pole v ERP. V reálném provozu tvoří výjimky většinu práce. Píšeme kód na míru vašim datům a systémům, ne univerzální šablonu." },
       { q: "Měli jsme agenturu, co po odevzdání kódu zmizela. Jak to řešíte vy?", a: "Proto po předání nabízíme volitelnou servisní smlouvu (SLA): dohled, aktualizace a reakci do 4 hodin v pracovní dny u kritických incidentů — ne jen předaný repozitář na GitHubu a konec komunikace." },
-      { q: "Jak probíhá úvodní audit a je skutečně nezávazný?", a: "Ano, úvodní 20minutová technická konzultace a základní posouzení proveditelnosti jsou zcela bezplatné a nezávazné. Otevřeně zhodnotíme vaše systémy a řekneme na rovinu, zda pro vás má AI smysl. Pokud se dohodneme na realizaci, následuje pilot na 14 pracovních dnů za fixní cenu. Implementační poplatek účtujeme jen při splnění písemných akceptačních kritérií; poplatek za přípravu infrastruktury je nevratný (viz obchodní podmínky)." },
+      { q: "Jak probíhá úvodní audit a je skutečně nezávazný?", a: "Ano, úvodní 60minutová technická konzultace a základní posouzení proveditelnosti jsou zcela bezplatné a nezávazné. Otevřeně zhodnotíme vaše systémy a řekneme na rovinu, zda pro vás má AI smysl. Pokud se dohodneme na realizaci, následuje pilot na 14 pracovních dnů za fixní cenu. Implementační poplatek účtujeme jen při splnění písemných akceptačních kritérií; poplatek za přípravu infrastruktury je nevratný (viz obchodní podmínky)." },
       { q: "Jak garantujete bezpečnost dat a vyloučení trénování veřejných AI modelů na našem know-how?", a: "Podle citlivosti dat na 3 úrovních: 1) Enterprise cloudová API se závazným smluvním zákazem trénování na vašich datech (DPA/GDPR); nulové ukládání (Zero Data Retention) nastavujeme tam, kde je dohodnuté. 2) Izolace sítě a úložišť — šifrování přenosu i dat a vektorové databáze v privátní podsíti. 3) Pro nejcitlivější know-how běží open-weight modely (např. Llama) on-premise na vašem vlastním hardwaru bez připojení do veřejného internetu." },
       { q: "Proč specializované inženýrské studio místo generické digitální agentury?", a: "Většina digitálních agentur pouze přeprodává hotová API nebo lepí no-code šablony. Jakmile narazíte na technický výkres s otočenou kótou, nestandardní parcelu v katastru nebo specifické ERP, jejich řešení selže. V AerisQ jednáte přímo s inženýrem se specializací na aplikovanou AI, computer vision a prostorovou analýzu geodat. Píšeme kód na míru vaší infrastruktuře: odpovědi vážeme na vaše data, nejisté případy schvaluje člověk a přesnost měříme na vašich datech v pilotu. Žádný model není bez halucinací, proto v procesu zůstává člověk." },
     ],

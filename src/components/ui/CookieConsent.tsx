@@ -181,6 +181,7 @@ export default function CookieConsent() {
         {!showDetails ? (
           /* CONCISE BANNER MODE */
           <div
+            className="cookie-concise"
             style={{
               display: "flex",
               flexDirection: "column",
@@ -270,6 +271,7 @@ export default function CookieConsent() {
 
               {/* Action Buttons */}
               <div
+                className="cookie-actions"
                 style={{
                   display: "flex",
                   alignItems: "center",

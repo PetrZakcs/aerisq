@@ -63,7 +63,7 @@ export default function SectorsPreview({ t }: { t: ReturnType<typeof getDictiona
         </Link>
       </div>
 
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(280px,100%),1fr))", gap: 16 }}>
+      <div className="m-swipe" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(280px,100%),1fr))", gap: 16 }}>
         {t.oboryCards.map((card, idx) => {
           const m = METRICS[BADGE_SECTOR[card.badge] || "realestate"];
           const metric = { ...m[lang], demoHref: m.demoHref };
@@ -84,11 +84,12 @@ export default function SectorsPreview({ t }: { t: ReturnType<typeof getDictiona
                 minHeight: 250,
                 position: "relative",
               }}
+              contentStyle={{ display: "flex", flexDirection: "column", justifyContent: "space-between" }}
             >
               <div>
                 <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 10, marginBottom: 16, flexWrap: "wrap" }}>
                   <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-                    <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 9.5, color: "#71717a", letterSpacing: ".06em" }}>
+                    <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: "#71717a", letterSpacing: ".06em" }}>
                       SEC_0{idx + 1} {"// DOMAIN"}
                     </span>
                     <span
@@ -126,7 +127,7 @@ export default function SectorsPreview({ t }: { t: ReturnType<typeof getDictiona
                     >
                       {metric.kpi}
                     </div>
-                    <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 9.5, color: "#71717a", marginTop: 4 }}>
+                    <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: "#71717a", marginTop: 4 }}>
                       {metric.label}
                     </div>
                   </div>
@@ -142,7 +143,7 @@ export default function SectorsPreview({ t }: { t: ReturnType<typeof getDictiona
 
               <div>
                 <div style={{ paddingTop: 14, borderTop: "1px solid rgba(255,255,255,.06)", marginBottom: 16 }}>
-                  <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 9.5, color: "#71717a", letterSpacing: ".05em", textTransform: "uppercase", marginBottom: 6 }}>
+                  <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: "#71717a", letterSpacing: ".05em", textTransform: "uppercase", marginBottom: 6 }}>
                     INTEGROVANÉ SYSTÉMY:
                   </div>
                   <div style={{ display: "flex", flexWrap: "wrap", gap: 5 }}>
@@ -168,6 +169,7 @@ export default function SectorsPreview({ t }: { t: ReturnType<typeof getDictiona
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
                   <Link
                     href={card.href || "/obory"}
+                    className="card-link"
                     style={{
                       fontFamily: "'Geist Mono', monospace",
                       fontSize: 12,
@@ -183,6 +185,7 @@ export default function SectorsPreview({ t }: { t: ReturnType<typeof getDictiona
                   </Link>
                   <Link
                     href={`${metric.demoHref}${lang === "en" ? "?lang=en" : ""}`}
+                    className="card-link-above"
                     style={{
                       fontFamily: "'Geist Mono', monospace",
                       fontSize: 11,

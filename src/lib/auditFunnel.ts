@@ -42,7 +42,7 @@ export const FOCUS_LABEL_MAP: Record<Lang, Record<FocusKey, string>> = {
   cs: {
     mfg: "Strojírenství & Výroba",
     realestate: "Reality & Investice",
-    hospitality: "Hotelnictví & Rezorty",
+    hospitality: "Hotelnictví & Restaurace",
     gastro: "Gastro & Restaurace",
     ecommerce: "E-commerce & Logistika",
     ops: "Jiné odvětví / Firemní procesy",
@@ -50,7 +50,7 @@ export const FOCUS_LABEL_MAP: Record<Lang, Record<FocusKey, string>> = {
   en: {
     mfg: "Manufacturing & Engineering",
     realestate: "Real Estate & Investments",
-    hospitality: "Hotels & Resorts",
+    hospitality: "Hotels & Restaurants",
     gastro: "Restaurants & F&B",
     ecommerce: "E-commerce & Logistics",
     ops: "Other Sector / Internal Operations",

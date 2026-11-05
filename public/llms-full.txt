@@ -19,7 +19,7 @@
 ## 2. Model vstupu a spoluprace
 
 1. Posouzeni proveditelnosti (1-3 pracovni dny):
-   - Format: Kratky 20minutovy hovor a nasledna analyza vstupnich dat, dokumentace ci rozhrani API.
+   - Format: 60minutovy hovor a nasledna analyza vstupnich dat, dokumentace ci rozhrani API.
    - Cenove podminky: Zcela zdarma a nezavazne.
    - Vystup: Jasne stanovisko, zda ma AI automatizace v danem pripade technicky a ekonomicky smysl, a navrh rozsahu pilotu.
 
@@ -83,7 +83,7 @@ Q: Jak je to s vlastnictvim kodu?
 A: Po zaplaceni dohodnutych milniku prechazi veskery kod, skripty i dokumentace do vlastnictvi klienta. Zadne skryte licence ani vendor lock-in.
 
 Q: Jak zacit spolupraci?
-A: Zacina se kratkou 20minutovou konzultaci a posouzenim proveditelnosti (1-3 pracovni dny, zdarma a nezavazne). Nasledne navazujeme funkcnim pilotem na 14 pracovnich dnu s garanci na implementacni cast.
+A: Zacina se 60minutovou konzultaci a posouzenim proveditelnosti (1-3 pracovni dny, zdarma a nezavazne). Nasledne navazujeme funkcnim pilotem na 14 pracovnich dnu s garanci na implementacni cast.
 
 ---
 

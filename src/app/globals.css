@@ -1855,3 +1855,357 @@ h6 {
 
 
 
+
+/* Whole card clicks through to the primary link; secondary actions stay on top.
+   The overlay reaches past the card's padding and the card clips it. */
+.card-link::after {
+  content: "";
+  position: absolute;
+  inset: -48px;
+  z-index: 1;
+}
+.card-link-above {
+  position: relative;
+  z-index: 2;
+}
+
+/* Anchors land below the fixed header */
+[id] {
+  scroll-margin-top: 96px;
+}
+
+/* ---------- Phones: every section is its own frame, card lists swipe ---------- */
+@media (max-width: 640px) {
+  .attio-divider-wrap {
+    display: none;
+  }
+
+  /* Section frames */
+  [data-parity="stack"],
+  [data-parity="sectors-preview"],
+  [data-parity="about"],
+  [data-parity="compare"],
+  [data-parity="faq"],
+  [data-parity="audit"],
+  footer,
+  .pg-strip,
+  .m-frame,
+  .pg-section {
+    border: 1px solid rgba(255, 255, 255, 0.09) !important;
+    border-radius: 20px !important;
+    background: rgba(14, 14, 18, 0.72);
+    padding: 20px 16px !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+
+  [data-parity="stack"],
+  [data-parity="sectors-preview"],
+  [data-parity="about"],
+  [data-parity="compare"],
+  [data-parity="faq"],
+  [data-parity="audit"],
+  footer {
+    margin: 12px !important;
+    max-width: none !important;
+  }
+
+  .pg-strip {
+    margin: 12px;
+  }
+
+  .m-frame,
+  .pg-section {
+    margin: 0 0 12px !important;
+  }
+
+  /* Frames inside a frame stay light */
+  [data-parity] .spotlight-card,
+  .pg-section .spotlight-card,
+  .m-frame .spotlight-card {
+    padding: 16px !important;
+    border-radius: 14px !important;
+    box-shadow: none !important;
+  }
+
+  [data-parity="compare"] > div {
+    padding: 0 !important;
+    margin: 0 0 20px !important;
+  }
+
+  [data-parity="compare"] > div:last-child {
+    margin-bottom: 0 !important;
+  }
+
+  /* Swipeable rows: the next card peeks in to show there is more */
+  .m-swipe,
+  .compare-grid,
+  .pg-pillars,
+  .pg-process,
+  .pg-deliv-grid,
+  .pg-related {
+    --bleed: 16px;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    justify-content: flex-start !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    margin-inline: calc(var(--bleed) * -1);
+    padding-inline: var(--bleed);
+    scroll-padding-inline: var(--bleed);
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .m-swipe-page {
+    --bleed: 20px;
+  }
+
+  .m-swipe::-webkit-scrollbar,
+  .compare-grid::-webkit-scrollbar,
+  .pg-pillars::-webkit-scrollbar,
+  .pg-process::-webkit-scrollbar,
+  .pg-deliv-grid::-webkit-scrollbar,
+  .pg-related::-webkit-scrollbar {
+    display: none;
+  }
+
+  .m-swipe > *,
+  .compare-grid > .compare-row,
+  .pg-pillars > *,
+  .pg-process > *,
+  .pg-deliv-grid > *,
+  .pg-related > * {
+    flex: 0 0 86%;
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+
+  .compare-grid {
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: none !important;
+  }
+
+  .compare-grid > .compare-row {
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  .compare-grid > .compare-row.is-us {
+    order: -1;
+    border-color: rgba(52, 211, 153, 0.4);
+  }
+
+  .compare-grid > .compare-head {
+    display: none;
+  }
+
+  .pg-pillars > *,
+  .pg-process > *,
+  .pg-deliv-grid > *,
+  .pg-related > * {
+    border: 1px solid rgba(255, 255, 255, 0.09) !important;
+    border-radius: 14px !important;
+    padding: 16px !important;
+    display: block;
+  }
+
+  .pg-pillars,
+  .pg-process,
+  .pg-deliv-grid,
+  .pg-related {
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: none !important;
+    overflow-y: hidden;
+  }
+
+  .pg-deliv {
+    border: 0 !important;
+    background: none !important;
+    padding: 0 !important;
+  }
+
+  /* Hero: trust points and pipeline nodes swipe instead of stacking */
+  .hero-trust > * {
+    flex-basis: 78%;
+  }
+
+  .hero-nodes > * {
+    flex-basis: 88%;
+  }
+
+  /* Audit form: one step at a time */
+  .aqx-sectors {
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    margin-inline: -16px;
+    padding-inline: 16px;
+    scrollbar-width: none;
+  }
+
+  .aqx-sectors::-webkit-scrollbar {
+    display: none;
+  }
+
+  .aqx-sectors button {
+    flex: 0 0 auto;
+    min-height: 40px;
+    white-space: nowrap;
+  }
+
+  .aqx-form {
+    scroll-margin-top: 96px;
+  }
+
+  .aqx-form[data-current="1"] [data-step]:not([data-step="1"]),
+  .aqx-form[data-current="2"] [data-step]:not([data-step="2"]),
+  .aqx-form[data-current="3"] [data-step]:not([data-step="3"]) {
+    display: none !important;
+  }
+
+  .aqx-progress {
+    display: inline;
+  }
+
+  .aqx-time {
+    display: none;
+  }
+
+  .aqx-stepnav {
+    display: flex;
+  }
+
+  .aqx-stepnav .aqx-btn {
+    flex: 1;
+    margin: 0;
+  }
+
+  .aqx-roi-chips {
+    display: none !important;
+  }
+
+  .side-card-toggle {
+    display: flex;
+  }
+
+  .side-card:not(.is-open) {
+    display: none !important;
+  }
+
+  /* Numbers box no longer pushes past the card edge */
+  .pg-kpi {
+    flex: 1 1 100% !important;
+    text-align: left !important;
+    min-width: 0;
+  }
+
+  .pg-kpi * {
+    white-space: normal !important;
+  }
+
+  /* Touch targets */
+  a.card-link,
+  a.card-link-above,
+  .hide-scrollbar button {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  /* Cookie banner keeps the page visible */
+  div:has(> .cookie-concise) {
+    padding: 12px 14px !important;
+  }
+
+  .cookie-concise {
+    gap: 10px !important;
+    font-size: 12.5px;
+  }
+
+  .cookie-concise > div:first-child > div > div:last-child {
+    font-size: 12.5px !important;
+    line-height: 1.45 !important;
+  }
+
+  .cookie-actions {
+    flex-wrap: nowrap !important;
+    gap: 6px !important;
+    width: 100%;
+  }
+
+  .cookie-actions button {
+    flex: 1 1 0;
+    min-height: 40px;
+    padding: 8px 4px !important;
+    font-size: 11.5px !important;
+    white-space: nowrap;
+  }
+}
+
+/* Step controls exist only for the phone layout */
+.aqx-progress,
+.aqx-stepnav,
+.aqx-err-step,
+.side-card-toggle {
+  display: none;
+}
+
+.aqx-progress {
+  font-family: 'Geist Mono', monospace;
+  font-size: 11.5px;
+  color: #a1a1aa;
+}
+
+.aqx-stepnav {
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.aqx-stepback {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  background: transparent;
+  color: #d4d4d8;
+  font: 600 13.5px 'Geist', sans-serif;
+  cursor: pointer;
+}
+
+.side-card-toggle {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 12px;
+  padding: 0 14px;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  color: #fafafa;
+  font: 600 13.5px 'Geist', sans-serif;
+  cursor: pointer;
+}
+
+@media (max-width: 640px) {
+  .aqx-progress {
+    display: inline;
+  }
+
+  .aqx-stepnav {
+    display: flex;
+  }
+
+  .aqx-err-step {
+    display: block;
+  }
+
+  .side-card-toggle {
+    display: flex;
+  }
+}
