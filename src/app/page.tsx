@@ -37,7 +37,7 @@ export default async function Home({
       {/* 03 // 4 specializované obory & měřitelný přínos s proklikem do ukázek */}
       <SectorsPreview t={t} />
       <SectionDivider />
-      {/* Inženýrský tým s akademickým AI backgroundem (ČVUT / MFF UK) a inženýrským zázemím ČZU */}
+      {/* Inženýrský přístup, specializace na aplikované AI a propojení s byznysem */}
       <AboutPeople t={t} />
       <SectionDivider />
       {/* 05 // Pozice vůči trhu & Kdy pro vás nejsme vhodný partner */}

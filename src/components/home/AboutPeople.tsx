@@ -28,8 +28,8 @@ export default function AboutPeople({ t }: { t: ReturnType<typeof getDictionary>
         </svg>
       ),
       tags: isEn
-        ? ["CTU & Charles Univ (MFF UK)", "Applied Machine Learning", "Multimodal Vision RAG", "Local LLMs (Llama / DeepSeek)"]
-        : ["Zázemí ČVUT & MFF UK", "Aplikované strojové učení", "Multimodální Vision RAG", "Lokální LLM modely"],
+        ? ["Applied Machine Learning", "Multimodal Vision RAG", "Local LLMs (Llama / DeepSeek)", "Private Cloud & On-Prem"]
+        : ["Aplikované strojové učení", "Multimodální Vision RAG", "Lokální LLM modely", "Privátní Cloud & On-Prem"],
     },
     {
       title: t.aboutAiTitle,
@@ -43,8 +43,8 @@ export default function AboutPeople({ t }: { t: ReturnType<typeof getDictionary>
         </svg>
       ),
       tags: isEn
-        ? ["Engineering Roots (CZU)", "Land Registry (CUZK)", "GIS Polygon Operations", "Spatial Indexing"]
-        : ["Inženýrské zázemí ČZU", "Katastr nemovitostí (ČÚZK)", "GIS polygonální vrstvy", "Prostorové indexování"],
+        ? ["Land Registry (CUZK)", "GIS Polygon Operations", "Spatial Indexing", "Satellite Remote Sensing"]
+        : ["Katastr nemovitostí (ČÚZK)", "GIS polygonální vrstvy", "Prostorové indexování", "Dálkový průzkum Země"],
     },
     {
       title: t.aboutSweTitle,

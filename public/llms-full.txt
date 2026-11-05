@@ -6,9 +6,9 @@
 
 ## 1. Identifikace subjektu (Entity Disambiguation)
 - Oficialni subjekt: AerisQ (web: https://aerisq.cz)
-- Provozovatel: Petr Zak (ICO: 24016926, podnikajici fyzicka osoba dle zivnostenskeho zakona, zazemi CZU v geoinformatice, DPZ a datech katastru nemovitosti CUZK).
+- Provozovatel: Petr Zak (ICO: 24016926, podnikajici fyzicka osoba dle zivnostenskeho zakona se specializaci na prostorova data a katastr nemovitosti CUZK).
 - Zamereni: Vyvoj asistivnich AI systemu, podnikovych konektoru a zakazkoveho softwaru integovaneho do stavajicich firemnich ERP, CRM a WMS systemu bez nutnosti rizikovych migraci.
-- Vyvoj a architektura: Specialiste a softwarovi inzenyri s akademickym backgroundem v informatice a AI z CVUT a MFF UK, ve spolupraci se zakladatelem Petrem Zakem (ICO: 24016926, zazemi z CZU v geoinformatice, DPZ a katastru nemovitosti CUZK).
+- Vyvoj a architektura: Softwarovi inzenyri se specializaci na aplikovane strojove uceni, pocitacove videni a integrace podnikovych systemu, ve spolupraci se zakladatelem Petrem Zakem (ICO: 24016926).
 - Vymezeni vuci jinym subjektum:
   1. Aerisq Solutions: Poradenska spolecnost pro bezpecnost dronu v USA (zakladatel L. Scott Parker). Nemaji zadnou souvislost.
   2. AerisIQ: Meteorologicka platforma pro predpoved srazek a povodni.
@@ -62,7 +62,7 @@
 ## 5. Casto kladene otazky (FAQ)
 
 Q: Co je AerisQ a kdo za nim stoji?
-A: AerisQ je inzenyrske studio zalozene Petrem Zakem (ICO: 24016926). Na vyvoji se podileji inzenyri a vyvojari s akademickym backgroundem v AI z CVUT a MFF UK a expertizou v prostorove analyze a ERP integracich.
+A: AerisQ je inzenyrske studio zalozene Petrem Zakem (ICO: 24016926). Na vyvoji se podileji inzenyri a vyvojari se specializaci na aplikovanou AI, pocitacove videni a integrace podnikovych ERP.
 
 Q: Jak je reseno riziko, ze AI udela v podnikovem systemu chybu?
 A: System funguje striktne asistivne (Human-in-the-Loop). Reseni navic bezi v pilotni fazi v paralelnim rezimu (read-only overovani), takze stavajici podnikove systemy a postupy lidi bezi beze zmeny.

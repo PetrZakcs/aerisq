@@ -389,9 +389,9 @@ export const manufacturingContent: ByLang<PgDetailContent> = {
     heroSub:
       "Zmapujeme, jak dnes technologové zpracovávají poptávky, výkresy a kusovníky (BOM), a nasadíme AI přímo do toho provozu s napojením na váš stávající ERP software. Podporu neukončujeme dřív, než nový způsob práce nahradí ruční přepisování a chyby v objednávkách materiálu.",
     caseStudy: {
-      kicker: "V OSTRÉM PROVOZU · STROJÍRENSTVÍ & VÝROBA",
+      kicker: "PILOTNÍ PROVOZ · STROJÍRENSTVÍ & VÝROBA",
       title: "Akviziční poptávkový kanál: Vytěžování výkresů, AI předkalkulace a nabídky do 20 minut",
-      desc: "Nasazené řešení pro zakázkovou strojírenskou výrobu: automatické čtení a vytěžování výkresů, návrh normohodin na soustruhu a CNC frézce, schvalovací panel pro technologa a odeslání nabídky zákazníkovi bez prostojů. Navazující krok: kapacitní plánování CNC strojů.",
+      desc: "Pilotní řešení pro zakázkovou strojírenskou výrobu: automatické čtení a vytěžování výkresů, návrh normohodin na soustruhu a CNC frézce, schvalovací panel pro technologa a odeslání nabídky zákazníkovi bez prostojů. Navazující krok: kapacitní plánování CNC strojů.",
       kpi: "3 DNY → 20 MIN",
       kpiLabel: "Kalkulace výkresu do závazné nabídky",
       problem: "Technologové ručně přepisovali kótování a materiály z PDF výkresů do kalkulací a plánovači ručně skládali pořadí zakázek na CNC strojích a směny lidí podle aktuální docházky a zakázek.",
@@ -426,7 +426,7 @@ export const manufacturingContent: ByLang<PgDetailContent> = {
       { title: "Start vývoje podle schváleného návrhu", desc: "Pilotní nasazení u vybraných kalkulantů pak jde podle harmonogramu z návrhu." },
     ],
     faq: [
-      { q: "Proč na čtení technických výkresů nestačí běžné ChatGPT nebo komerční OCR?", a: "Výrobní výkres není text — je to 2D geometrie, ISO tolerance (H7, h6, drsnosti Ra) a rozměrové vazby. Běžné modely pletou otočené kóty a halucinují čísla. Náš tým z ČVUT a MFF UK staví deterministické počítačové vidění s geometrickou validací: rozměrové řetězce se matematicky ověřují a co není 100% jisté, předá se technologovi ke schválení. Na CNC stroj se nikdy nedostane vymyšlený rozměr." },
+      { q: "Proč na čtení technických výkresů nestačí běžné ChatGPT nebo komerční OCR?", a: "Výrobní výkres není text — je to 2D geometrie, ISO tolerance (H7, h6, drsnosti Ra) a rozměrové vazby. Běžné modely pletou otočené kóty a halucinují čísla. Stavíme deterministické počítačové vidění s geometrickou validací: rozměrové řetězce se matematicky ověřují a co není 100% jisté, předá se technologovi ke schválení. Na CNC stroj se nikdy nedostane vymyšlený rozměr." },
       { q: "Musíme mít vlastní IT oddělení?", a: "Ne. Většina strojírenských firem interní IT programátory nemá — stavíme nástroje tak, aby je snadno ovládal technolog, kalkulant nebo vedoucí výroby." },
       { q: "Co když používáme starší nebo specifický ERP systém?", a: "To je naprosto standardní. Napojujeme se na váš stávající systém přes standardní API, SQL databázi nebo importní rozhraní — nemusíte nic měnit ani migrovat." },
       { q: "Jak je chráněno naše výrobní know-how a výkresy?", a: "Výkresy a výrobní postupy podléhají přísnému NDA a režimu Zero Data Retention. Data nikdy neslouží k trénování externích modelů. V závislosti na vašich bezpečnostních směrnicích běží vytěžování v privátním cloudu v EU nebo 100% On-Premise na vašem vlastním železe bez přístupu k internetu." },
@@ -439,9 +439,9 @@ export const manufacturingContent: ByLang<PgDetailContent> = {
     heroSub:
       "We map how your engineers actually process RFQs, drawings, and BOMs today, then deploy AI directly into that workflow, wired into your enterprise ERP. Our support doesn't end until the new way of working replaces manual data entry and ordering errors for good.",
     caseStudy: {
-      kicker: "LIVE PRODUCTION · MANUFACTURING & MACHINING",
+      kicker: "PILOT DEPLOYMENT · MANUFACTURING & MACHINING",
       title: "Automated RFQ Intake: Engineering Drawing Extraction, AI Estimation & Quotes in 20 Minutes",
-      desc: "Production solution for custom CNC machining: automated technical drawing parsing, machine cycle time estimation, technologist approval dashboard, and instant PDF quote dispatch. Next step: capacity planning.",
+      desc: "Pilot solution for custom CNC machining: automated technical drawing parsing, machine cycle time estimation, technologist approval dashboard, and instant PDF quote dispatch. Next step: capacity planning.",
       kpi: "3 DAYS → 20 MIN",
       kpiLabel: "Drawing costed into an executive quote",
       problem: "Engineers manually extracted dimensions and tolerances from unstructured PDF blueprints into ERP spreadsheets, while planners hand-scheduled constrained CNC machinery and staffing rosters.",
@@ -476,7 +476,7 @@ export const manufacturingContent: ByLang<PgDetailContent> = {
       { title: "Development kickoff on the approved plan", desc: "Pilot deployment with select estimators follows the proposal's timeline." },
     ],
     faq: [
-      { q: "Why can't generic ChatGPT or standard OCR read technical blueprints?", a: "An engineering drawing is geometry, not text — it contains rotated leader lines, GD&T symbols, and strict ISO fits (H7, h6, Ra roughness). Generic models hallucinate numbers and confuse rotated dimensions. Our engineering team from CTU and Charles University built deterministic computer vision with mathematical dimensional chain validation. Any ambiguity is flagged for engineer review — ensuring bad parts are never cut on your CNCs." },
+      { q: "Why can't generic ChatGPT or standard OCR read technical blueprints?", a: "An engineering drawing is geometry, not text — it contains rotated leader lines, GD&T symbols, and strict ISO fits (H7, h6, Ra roughness). Generic models hallucinate numbers and confuse rotated dimensions. We build deterministic computer vision with mathematical dimensional chain validation. Any ambiguity is flagged for engineer review — ensuring bad parts are never cut on your CNCs." },
       { q: "Do we need our own internal IT team?", a: "No. Most manufacturing firms we partner with have no internal software team. We build tools meant for process engineers, estimators, and plant managers." },
       { q: "What if we use a legacy or custom ERP system?", a: "That is completely standard. We integrate with your existing setup via APIs, database views, or file exports — no migrations required." },
       { q: "How is our manufacturing IP and CAD data protected?", a: "Your data and drawings never leave your servers and are never used to train public models. Everything runs inside a strictly isolated private environment." },
@@ -993,16 +993,16 @@ export const hospitalityContent: ByLang<PgDetailContent> = {
     eyebrow: "ODVĚTVÍ · HOTELNICTVÍ & RESTAURACE",
     title: "Hotelnictví & Restaurace",
     heroSub:
-      "Zmapujeme provoz recepce, housekeepingu, kuchyně i obsluhy a nasadíme AI agenty přímo do vašich hotelových a restauračních systémů (PMS, POS) — od 24/7 vícejazyčného concierge a automatického plánování směn po vytěžování dodacích listů do skladu a predikci zaplněnosti stolů.",
+      "Zmapujeme provoz recepce, placu, kuchyně i skladu a nasadíme asistivní AI vrstvu přímo do vašich hotelových a restauračních systémů (PMS, POS) — od 24/7 vícejazyčné komunikace a analýzy obslužnosti přes prediktivní plánování personálních směn až po mobilní OCR dodacích listů a koordinaci kuchyně se skladem.",
     caseStudy: {
       kicker: "PRODUKČNÍ NASAZENÍ · RESORT & GASTRO",
-      title: "Asistivní AI provoz resortu: Recepce, hotelová pošta a sklad F&B",
-      desc: "AI asistent na hotelovou poštu s kontrolou personálu (HITL), automatická příjemka z fotky dodacího listu a propojení hotelu s restaurací.",
+      title: "Asistivní AI provoz: Recepce, plánování směn, analýza obslužnosti a sklad",
+      desc: "AI asistent na hotelovou poštu (HITL), automatická příjemka z fotky dodacího listu, analýza rychlosti obsluhy a koordinace kuchyně se skladem surovin.",
       kpi: "-4 HOD / DEN",
       kpiLabel: "Úspora času recepce a personálu",
       problem: "Recepce trávila 4+ hodin denně přepisem rezervací a cizojazyčných e-mailů. V restauraci vázla komunikace mezi placem a kuchyní (ztracené lístky, neznalost stavu surovin) a papírové dodáky zeleniny a masa se přepisovaly po večerech do pokladního skladu.",
-      solution: "Multimodální AI concierge ve 20+ jazycích napojený na PMS připravuje koncepty odpovědí ke schválení personálem (Human-in-the-Loop) a pomáhá s rezervací wellness. Kuchař vyfotí dodací list mobilem a příjemka se do 4 sekund zaeviduje do pokladního skladu.",
-      tags: ["Hotelové PMS", "Multilingual Concierge", "Sklad F&B", "Kuchyňský POS", "Vytěžování dodáků"],
+      solution: "Multimodální AI concierge ve 20+ jazycích napojený na PMS připravuje koncepty odpovědí ke schválení personálem (Human-in-the-Loop). Systém vyhodnocuje obslužnost stolů, pomáhá s plánováním směn podle rezervací a koordinuje kuchyň se skladem — kuchař vyfotí dodací list mobilem a příjemka se do 4 sekund zaeviduje do pokladního skladu.",
+      tags: ["Hotelové PMS", "Plánování směn", "Analýza obslužnosti", "Koordinace kuchyně & skladu", "Vytěžování dodáků"],
       ctaText: "Přečíst případovou studii resortu →",
       ctaUrl: "/case-studies/resort",
       demoText: "Spustit demo resortu →",
@@ -1010,13 +1010,13 @@ export const hospitalityContent: ByLang<PgDetailContent> = {
     },
     strip: [
       { k: "24/7 AI Concierge", pre: "Odpovědi hostům ve 20+ jazycích do 30 vteřin → ", bold: "nulové zpoždění na recepci" },
-      { k: "Sklad & Dodací listy", pre: "Vytěžení papírového dodáku z fotky mobilem → ", bold: "příjemka v pokladně za 4 s" },
-      { k: "Obsazenost & Gastro", pre: "Přehled o obsazenosti z kalendáře rezervací → ", bold: "efektivnější využití personálu" },
+      { k: "Plánování směn", pre: "Rozpisy směn dle potvrzené obsazenosti → ", bold: "optimální využití personálu" },
+      { k: "Kuchyň & Sklad", pre: "Mobilní OCR dodáků a okamžitý odpis surovin → ", bold: "dokonalá koordinace provozu" },
     ],
     pillars: [
-      { tag: "Recepce & Komunikace", title: "24/7 vícejazyčný concierge a hotelová pošta", desc: "AI asistent připravuje odpovědi na rutinní dotazy z Bookingu, e-mailu i WhatsAppu ve 20+ jazycích. Zná přesná pravidla hotelu a citlivé rezervace předává recepci ke schválení.", items: ["Okamžité odpovědi na parkování, check-in a služby", "Chytrý upselling wellness a degustací před příjezdem", "Předání personálu v režimu Human-in-the-Loop"] },
-      { tag: "Sklad & Dodací listy", title: "Okamžité vytěžení dodáků z fotky do pokladny", desc: "Kuchař nebo provozní vyfotí papírový dodací list mobilem. AI automaticky vytěží suroviny, jednotkové ceny a DPH a zapíše příjemku do skladového modulu.", items: ["Multimodální OCR přímo z mobilního telefonu", "Spárování položek se skladovým ceníkem", "Napojení na restaurační pokladny a hotelové systémy"] },
-      { tag: "Sklad & Obsazenost", title: "Přehled o obsazenosti a skladové hospodářství", desc: "Přehled o potvrzených rezervacích pomáhá kuchyni a provozu lépe plánovat nákupy surovin i kapacity personálu.", items: ["Přehled vytíženosti bez zbytečných prostojů", "Sledování stavu skladu v reálném čase", "Minimalizace potravinových ztrát a odpisů"] },
+      { tag: "Recepce & Obslužnost", title: "24/7 concierge a analýza obslužnosti", desc: "AI asistent připravuje odpovědi na dotazy z Bookingu a e-mailů ve 20+ jazycích ke schválení personálem (HITL). Systém zároveň sleduje obrátku stolů, vytíženost směn a rychlost odbavení požadavků hostů.", items: ["Okamžité koncepty odpovědí ve 20+ jazycích", "Měření doby odezvy a analýza vytížení personálu", "Chytrá asistence pro rezervace wellness a stolů"] },
+      { tag: "Kuchyň & Sklad", title: "Koordinace kuchyně se skladem & mobilní OCR dodáků", desc: "Kuchař nebo provozní vyfotí papírový dodací list mobilem. AI automaticky vytěží suroviny, jednotkové ceny a DPH a zapíše příjemku do skladového modulu. Plac má v reálném čase přehled o stavu surovin.", items: ["Vytěžení papírového dodáku mobilem do 4 sekund", "Spárování položek se skladem a jídelním lístkem", "Okamžitá koordinace kuchyně a obsluhy na place"] },
+      { tag: "Personál & Kapacity", title: "Prediktivní plánování směn a personální kapacity", desc: "Přehled o potvrzených rezervacích hotelu, akcích a obsazenosti restaurace pomáhá manažerům sestavovat vyvážené rozpisy směn pro obsluhu, kuchyň i úklid.", items: ["Rozpisy směn navržené podle reálné obsazenosti", "Předcházení přetížení personálu v provozních špičkách", "Minimalizace prostojů a mzdových nákladů v hluchých časech"] },
     ],
     process: [
       { phase: "FÁZE 01", time: "1–3 pracovní dny", title: "Posouzení proveditelnosti a procesů v resortu", desc: "Zmapujeme toky hostů, rezervací, směn a skladového hospodářství s konkrétním vyčíslením úspor.", pill: "Nezávazně zdarma" },
@@ -1041,16 +1041,16 @@ export const hospitalityContent: ByLang<PgDetailContent> = {
     eyebrow: "SECTOR · HOTELS & RESTAURANTS",
     title: "Hotels & Restaurants",
     heroSub:
-      "We map front-desk, housekeeping, and kitchen workflows, then deploy AI directly into your hospitality and restaurant systems (PMS, POS) — from a 24/7 multilingual guest concierge and automated shift scheduling to mobile delivery-note OCR into inventory and table-turn prediction.",
+      "We map front-desk, dining floor, kitchen, and inventory workflows, then deploy an assistive AI layer directly into your PMS and POS — from 24/7 multilingual guest communication and service analytics to predictive shift scheduling, mobile delivery-note OCR, and seamless kitchen-to-inventory coordination.",
     caseStudy: {
       kicker: "LIVE PRODUCTION · RESORT & HOSPITALITY",
-      title: "Assistive AI Operations for Resort: Front Desk, Guest Inbox & F&B Stock",
-      desc: "AI guest email assistant with human-in-the-loop reception review, mobile delivery note OCR into POS inventory, and unified management across hotel and dining.",
+      title: "Assistive AI Operations: Front Desk, Shift Scheduling, Service Analytics & F&B Stock",
+      desc: "AI guest communication assistant (HITL), mobile delivery note OCR, dining service turnaround analytics, and kitchen-to-stock coordination.",
       kpi: "-4 HRS / DAY",
       kpiLabel: "Front-desk and administrative labor saved",
       problem: "Front-desk staff spent 4+ hours daily answering repetitive booking queries in different languages, while the kitchen lacked real-time stock sync and paper delivery notes were manually keyed into POS at night.",
-      solution: "Multimodal AI concierge in 20+ languages connects to PMS, preparing response drafts for 1-click staff approval (Human-in-the-Loop) and assisting with spa bookings. Kitchen staff snaps delivery notes on mobile to log stock in 4 seconds.",
-      tags: ["Hotel PMS", "Multilingual Concierge", "F&B Stock", "Delivery Note OCR"],
+      solution: "Multimodal AI concierge in 20+ languages connects to PMS, preparing response drafts for 1-click staff review (Human-in-the-Loop). The system evaluates floor service speed, optimizes staff shift scheduling based on booking volume, and coordinates kitchen with inventory stock via 4-second mobile delivery OCR.",
+      tags: ["Hotel PMS", "Shift Scheduling", "Service Analytics", "Kitchen & Stock Coordination", "Delivery OCR"],
       ctaText: "Read Resort Case Study →",
       ctaUrl: "/case-studies/resort?lang=en",
       demoText: "Explore Live Resort Preview →",
@@ -1058,13 +1058,13 @@ export const hospitalityContent: ByLang<PgDetailContent> = {
     },
     strip: [
       { k: "24/7 AI Concierge", pre: "Guest answers in 20+ languages in under 30 seconds → ", bold: "zero front-desk lag" },
-      { k: "Inventory & OCR", pre: "Paper delivery note photographed via mobile → ", bold: "logged into POS in 4s" },
-      { k: "Occupancy & Dining", pre: "Occupancy overview from reservation calendar → ", bold: "efficient team allocation" },
+      { k: "Shift Scheduling", pre: "Balanced staff rosters based on occupancy → ", bold: "optimized team allocation" },
+      { k: "Kitchen & Inventory", pre: "Mobile OCR delivery intake in 4 seconds → ", bold: "seamless floor-to-stock sync" },
     ],
     pillars: [
-      { tag: "Front Desk & Comms", title: "24/7 Multilingual Guest Concierge & Inbox", desc: "AI assistant drafts responses to routine inquiries from Booking, email, and WhatsApp in 20+ languages with strict human-in-the-loop review.", items: ["Instant responses on parking, check-in & amenities", "Smart ancillary upselling for spa and dining", "Human-in-the-loop escalation to hotel staff"] },
-      { tag: "Inventory & OCR", title: "Instant Delivery Note Extraction to Inventory", desc: "Kitchen staff snaps a photo of a paper delivery note. AI reconciles items, unit prices, and VAT, writing the intake receipt directly into POS.", items: ["Multimodal OCR straight from mobile cameras", "Automatic SKU and inventory mapping", "Direct API sync with hotel PMS and POS systems"] },
-      { tag: "Stock & Occupancy", title: "Occupancy Overview & Inventory Planning", desc: "Reservation calendar visibility helps kitchen and management plan ingredient purchasing and staff capacities without waste.", items: ["Occupancy visibility with zero idle time", "Real-time inventory and delivery tracking", "Reduced food waste and balanced purchasing"] },
+      { tag: "Front Desk & Service", title: "24/7 Concierge & Floor Service Analytics", desc: "AI assistant drafts responses to routine inquiries from Booking and email in 20+ languages for 1-click staff sign-off. The system tracks table turnaround, shift workload, and guest request fulfillment speed.", items: ["Instant 20+ language response drafts (HITL)", "Response time tracking and front-of-house analytics", "Smart assistance for dining and spa bookings"] },
+      { tag: "Kitchen & Stock", title: "Kitchen-to-Stock Coordination & Mobile Delivery OCR", desc: "Kitchen staff snaps a photo of a paper delivery note on a phone. AI reconciles items, unit prices, and VAT into POS inventory in 4s. Floor staff has instant visibility on kitchen ingredient readiness.", items: ["Paper delivery note mobile extraction in 4 seconds", "Automated stock and menu recipe reconciliation", "Real-time sync between dining floor and kitchen"] },
+      { tag: "Staffing & Roster", title: "Predictive Shift Scheduling & Capacity Planning", desc: "Occupancy forecasts from confirmed room reservations and dining bookings help managers assemble balanced shift rosters for waitstaff, kitchen, and housekeeping.", items: ["Shift rosters matched to projected guest volume", "Prevention of staff burnout during operational surges", "Elimination of idle staffing hours during lull periods"] },
     ],
     process: [
       { phase: "PHASE 01", time: "1–3 business days", title: "Hospitality feasibility review & process scoping", desc: "We map guest, reservation, shift, and inventory flows with concrete time and cost savings.", pill: "Free & Non-binding" },
@@ -1130,7 +1130,7 @@ export const realestateContent: ByLang<PgDetailContent> = {
       { title: "Start vývoje a dodávka pilotu", desc: "Spuštění vývoje podle schváleného harmonogramu s prvním použitelným výstupem do 14 dnů." },
     ],
     faq: [
-      { q: "Proč na analýzu parcel nestačí běžné webové scrapování nebo obecné mapové nástroje?", a: "Katastr nemovitostí (ČÚZK) a územní plánování nejsou jednoduché tabulky — jde o komplexní vektorové polygony, ochranná pásma, věcná břemena a prostorové regulativy. Náš zakladatel má inženýrské zázemí z ČZU v geoinformatice a dálkovém průzkumu Země (DPZ). Stavíme specializované prostorové pipeline napojené na WFS/WMS a RÚIAN, které dokáží v milisekundách zkombinovat geometrii parcely s cenovými mapami a územním plánem bez ručního klikání." },
+      { q: "Proč na analýzu parcel nestačí běžné webové scrapování nebo obecné mapové nástroje?", a: "Katastr nemovitostí (ČÚZK) a územní plánování nejsou jednoduché tabulky — jde o komplexní vektorové polygony, ochranná pásma, věcná břemena a prostorové regulativy. Dlouhodobě se specializujeme na geoinformatiku a dálkový průzkum Země (DPZ). Stavíme specializované prostorové pipeline napojené na WFS/WMS a RÚIAN, které dokáží v milisekundách zkombinovat geometrii parcely s cenovými mapami a územním plánem bez ručního klikání." },
       { q: "Zvládnou nástroj ovládat stavbyvedoucí v terénu i makléři?", a: "Ano. Rozhraní navrhujeme pro mobilní telefony — stačí namluvit hlasovou poznámku, nahrát fotku z telefonu nebo zadat parcelní číslo." },
       { q: "S jakými rozpočtovými a CRM programy se integrujete?", a: "Podporujeme rozpočtové formáty RTS, KROS, Aspe i vlastní Excel matice. U CRM a realitních systémů se napojujeme na Realman, Salesforce, Pipedrive i interní databáze." },
       { q: "Jak chráníte citlivé akviziční plány a ceny nemovitostí?", a: "Všechna data zůstávají ve vaší izolované infrastruktuře. Nepoužíváme klientská data k trénování žádných veřejných modelů — platí striktní Zero Retention politika." },
@@ -1179,7 +1179,7 @@ export const realestateContent: ByLang<PgDetailContent> = {
       { title: "Development kickoff & pilot deployment", desc: "Kickoff on agreed milestones with the first live operational module delivered within 14 business days." },
     ],
     faq: [
-      { q: "Why isn't generic web scraping or standard mapping enough for land due diligence?", a: "The national land registry (CUZK) and municipal zoning plans are not simple spreadsheets — they are complex spatial polygons, utility easements, and regulatory overlays. Our founder brings engineering roots from CZU in geoinformatics and satellite remote sensing. We engineer spatial pipelines connected directly to WFS/WMS and RUIAN, intersecting parcel geometry with zoning laws and valuation models in milliseconds." },
+      { q: "Why isn't generic web scraping or standard mapping enough for land due diligence?", a: "The national land registry (CUZK) and municipal zoning plans are not simple spreadsheets — they are complex spatial polygons, utility easements, and regulatory overlays. We bring deep engineering expertise in geoinformatics and satellite remote sensing. We engineer spatial pipelines connected directly to WFS/WMS and RUIAN, intersecting parcel geometry with zoning laws and valuation models in milliseconds." },
       { q: "Can site foremen and sales brokers easily use the software?", a: "Yes. The UI is built specifically for mobile phones in high-pressure environments — voice dictation, phone camera uploads, and 1-tap parcel searches." },
       { q: "Which estimating systems and CRMs do you integrate with?", a: "We support RTS, KROS, Aspe, and bespoke Excel formulas. For CRM, we connect via API to Realman, Salesforce, Pipedrive, and proprietary SQL systems." },
       { q: "How are confidential land deals and pricing models secured?", a: "All data lives exclusively in your isolated private environment. We enforce strict zero-retention rules — your business secrets are never used to train external AI models." },
