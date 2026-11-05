@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { getDictionary, resolveLang } from "@/lib/i18n";
 import StatusBar from "@/components/StatusBar";
 import Hero from "@/components/home/Hero";
@@ -6,6 +7,16 @@ import SectorsPreview from "@/components/home/SectorsPreview";
 import AboutPeople from "@/components/home/AboutPeople";
 import CompareTable from "@/components/home/CompareTable";
 import AuditCta from "@/components/home/AuditCta";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "https://aerisq.cz",
+    languages: {
+      cs: "https://aerisq.cz",
+      en: "https://aerisq.cz/?lang=en",
+    },
+  },
+};
 
 function SectionDivider() {
   return (

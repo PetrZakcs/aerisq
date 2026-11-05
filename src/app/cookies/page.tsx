@@ -1,11 +1,19 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { resolveLang } from "@/lib/i18n";
 import CookieSettingsTrigger from "@/components/ui/CookieSettingsTrigger";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Zásady používání souborů cookies — AerisQ",
   description:
     "Podrobný přehled souborů cookies využívaných na webu AerisQ, jejich účel, doba uložení a možnosti správy souhlasu v souladu s GDPR a českou legislativou.",
+  alternates: {
+    canonical: "https://aerisq.cz/cookies",
+    languages: {
+      cs: "https://aerisq.cz/cookies",
+      en: "https://aerisq.cz/cookies?lang=en",
+    },
+  },
 };
 
 export default async function CookiesPage({

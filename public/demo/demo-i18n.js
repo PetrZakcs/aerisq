@@ -1006,7 +1006,7 @@
     "Včera, 15:10": "Yesterday, 15:10",
     "Včera, 16:00": "Yesterday, 16:00",
     "Včera, 16:20": "Yesterday, 16:20",
-    "Vše probíhá v privátním EU cloudu v souladu s GDPR. Během hovoru běží živý přepis řeči s rozlišením mluvčích.": "Everything runs in a private EU cloud in full GDPR compliance. Live speech transcription with speaker diarization runs during call.",
+    "Vše probíhá v zabezpečeném prostředí v plném souladu s GDPR. Během hovoru běží živý přepis řeči s rozlišením mluvčích.": "Everything runs in a secure environment in full GDPR compliance. Live speech transcription with speaker diarization runs during call.",
     "Všechna data v souladu s GDPR. Žádná osobní jména v přepisu.": "All data compliant with GDPR. No personal names in transcripts.",
     "Všechny produkty byly schváleny a odeslány na e-shop!": "All products approved and published to storefront!",
     "Web AerisQ": "AerisQ Website",

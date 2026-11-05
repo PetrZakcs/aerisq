@@ -8,7 +8,17 @@ const accent = "#34d399";
 
 export async function generateMetadata({ searchParams }: { searchParams: Promise<{ [key: string]: string | string[] | undefined }> }): Promise<Metadata> {
   const c = CAREERS_COPY[resolveLang((await searchParams).lang)];
-  return { title: c.metaTitle, description: c.metaDesc };
+  return {
+    title: c.metaTitle,
+    description: c.metaDesc,
+    alternates: {
+      canonical: "https://aerisq.cz/careers",
+      languages: {
+        cs: "https://aerisq.cz/careers",
+        en: "https://aerisq.cz/careers?lang=en",
+      },
+    },
+  };
 }
 
 const DEFAULT_TRACKS: Record<"cs" | "en", Track[]> = {

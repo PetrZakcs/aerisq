@@ -348,7 +348,7 @@ export default function ImpactMetrics({ lang: propLang }: { lang?: Lang }) {
             <span>·</span>
             <span>{isEn ? "Direct Senior Engineers" : "Senior Inženýři bez account managerů"}</span>
             <span>·</span>
-            <span style={{ color: accent }}>100% EU Cloud & On-Premise</span>
+            <span style={{ color: accent }}>{isEn ? "Enterprise Cloud & On-Premise" : "Privátní Cloud & On-Premise"}</span>
           </div>
         </div>
 

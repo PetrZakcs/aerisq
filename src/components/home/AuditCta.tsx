@@ -535,7 +535,7 @@ const SECTOR_AUDIT_FOCUS: Record<
     general: {
       demo: "Private on-premise RAG assistant over company contracts/PDFs and automated multi-system workflow pipelines.",
       metric: "Identify and quantify your primary administrative bottleneck with a clear team cost-reduction model.",
-      takeaway: "Concrete pilot scope, strict enterprise data privacy compliance (on-prem / EU cloud), and SLA commitments.",
+      takeaway: "Concrete pilot scope, strict enterprise data privacy compliance (on-prem / enterprise cloud), and SLA commitments.",
     },
   },
 };

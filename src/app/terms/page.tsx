@@ -1,10 +1,18 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { resolveLang } from "@/lib/i18n";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Obchodní podmínky — AerisQ",
   description:
     "Všeobecné obchodní podmínky pro poskytování inženýrských služeb, vývoje softwaru a procesních AI auditů AerisQ.",
+  alternates: {
+    canonical: "https://aerisq.cz/terms",
+    languages: {
+      cs: "https://aerisq.cz/terms",
+      en: "https://aerisq.cz/terms?lang=en",
+    },
+  },
 };
 
 export default async function TermsPage({

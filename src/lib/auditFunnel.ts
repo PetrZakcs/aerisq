@@ -106,7 +106,7 @@ export const FOCUS_QUALIFY_QUESTIONS: Record<Lang, Record<FocusKey, { key: strin
     ops: [
       { key: "ops_docs", question: "Kde dnes probíhá nejvíce manuálního přepisu dokumentů?", options: ["Smlouvy, dodatky, plné moci & právní dokumenty", "Faktury, objednávky, ISDOC & účetní doklady", "Zákaznická podpora, e-maily a tickety", "Slučování dat a reporting z více systémů"] },
       { key: "ops_data", question: "Kde se nachází vaše provozní data?", options: ["ERP a relační SQL databáze", "Cloudové disky (Google Drive, OneDrive, SharePoint)", "E-mailové schránky a sdílené složky", "Mix oddělených systémů a lokálních souborů"] },
-      { key: "ops_deployment", question: "Jaké jsou vaše bezpečnostní požadavky na nasazení?", options: ["Zabezpečený privátní EU cloud (GDPR, SOC2)", "Plně izolovaný On-Premise na vlastním firemním HW", "Dle doporučení technického auditu"] },
+      { key: "ops_deployment", question: "Jaké jsou vaše bezpečnostní požadavky na nasazení?", options: ["Zabezpečený privátní cloud (GDPR, SOC2)", "Plně izolovaný On-Premise na vlastním firemním HW", "Dle doporučení technického auditu"] },
     ],
   },
   en: {
@@ -138,7 +138,7 @@ export const FOCUS_QUALIFY_QUESTIONS: Record<Lang, Record<FocusKey, { key: strin
     ops: [
       { key: "ops_docs", question: "Where does most manual data transcription happen?", options: ["Contracts, addenda & legal documents", "Invoices, purchase orders & accounting", "Customer support, email & ticketing", "Cross-system reporting & data consolidation"] },
       { key: "ops_data", question: "Where does your operational data live?", options: ["ERP / CRM databases", "Cloud drives (Google Drive, OneDrive, SharePoint)", "Email inboxes & shared folders", "Scattered across separate tools"] },
-      { key: "ops_deployment", question: "Preferred deployment architecture?", options: ["Secure private EU Cloud (GDPR, SOC2)", "Fully isolated On-Premise on own hardware", "Based on technical audit recommendation"] },
+      { key: "ops_deployment", question: "Preferred deployment architecture?", options: ["Secure private Cloud (GDPR, SOC2)", "Fully isolated On-Premise on own hardware", "Based on technical audit recommendation"] },
     ],
   },
 };

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "@/components/LangLink";
 import { getDictionary, resolveLang } from "@/lib/i18n";
 import AuditCta from "@/components/home/AuditCta";
@@ -6,10 +7,17 @@ import { SpotlightCard } from "@/components/ui/SpotlightCard";
 
 const accent = "#34d399";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "14denní produkční AI pilot — AerisQ",
   description:
     "Funkční AI agent ve vašem provozu do 14 pracovních dnů. Bezpečné napojení na vaše ERP, žádná migrace systémů a garance na implementační část.",
+  alternates: {
+    canonical: "https://aerisq.cz/pilot",
+    languages: {
+      cs: "https://aerisq.cz/pilot",
+      en: "https://aerisq.cz/pilot?lang=en",
+    },
+  },
 };
 
 export default async function PilotPage({
@@ -29,8 +37,8 @@ export default async function PilotPage({
       title: isEn ? "Technical Discovery & API Connectors" : "Technický audit & napojení rozhraní",
       badge: isEn ? "INTEGRATION" : "ARCHITEKTURA & DATA",
       desc: isEn
-        ? "We review 1 specific bottleneck (RFQ quoting, CAD drawings, delivery notes, or cadastral analysis). We establish read-only API connectors to your ERP, execute mutual NDA, and configure EU private cloud or on-premise execution."
-        : "Společně vybereme 1 konkrétní proces s největší časovou ztrátou (naceňování výkresů, vratky, digitalizace dodacích listů nebo katastrální prověrka). Prověříme read-only API vašeho ERP, podepíšeme vzájemné NDA a nastavíme zabezpečenou infrastrukturu v EU nebo on-premise.",
+        ? "We review 1 specific bottleneck (RFQ quoting, CAD drawings, delivery notes, or cadastral analysis). We establish read-only API connectors to your ERP, execute mutual NDA, and configure secure enterprise cloud or on-premise execution."
+        : "Společně vybereme 1 konkrétní proces s největší časovou ztrátou (naceňování výkresů, vratky, digitalizace dodacích listů nebo katastrální prověrka). Prověříme read-only API vašeho ERP, podepíšeme vzájemné NDA a nastavíme zabezpečenou podnikovou infrastrukturu (cloud nebo on-premise).",
       deliverable: isEn
         ? "Deliverable: Signed technical specification & active secure data pipeline."
         : "Výstup: Schválená technická specifikace a funkční read-only konektor.",
@@ -81,10 +89,10 @@ export default async function PilotPage({
         : "Pilot běží paralelně jako asistivní vrstva. Vaše stávající ERP, účetnictví i denní práce lidí pokračují beze změny a bez rizika výpadku provozu.",
     },
     {
-      title: isEn ? "EU Private Infrastructure & Data Privacy" : "Privátní EU infrastruktura a ochrana dat",
+      title: isEn ? "Enterprise Infrastructure & Data Privacy" : "Podniková infrastruktura a ochrana dat",
       desc: isEn
-        ? "Your operational data is never used to train public models. We deploy on dedicated European private infrastructure or on-premise on your own hardware, with contracted zero-retention enterprise endpoints."
-        : "Vaše firemní data se nikdy nepoužívají k trénování cizích veřejných modelů. Nasazujeme na zabezpečené evropské privátní infrastruktuře nebo on-premise na vašem vlastním hardware se smluvní garancí Zero Data Retention.",
+        ? "Your operational data is never used to train public models. We deploy on dedicated secure cloud infrastructure or on-premise on your own hardware, with contracted zero-retention enterprise endpoints."
+        : "Vaše firemní data se nikdy nepoužívají k trénování cizích veřejných modelů. Nasazujeme na zabezpečené podnikové cloudové infrastruktuře nebo on-premise na vašem vlastním hardware se smluvní garancí Zero Data Retention.",
     },
     {
       title: isEn ? "Full Code & IP Ownership" : "Plné vlastnictví kódu a modelů",

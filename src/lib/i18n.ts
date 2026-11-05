@@ -64,7 +64,7 @@ const dict = {
     ctaBuildMVP: "Select your industry ↓",
     heroTrust1: "Production pilot live within 14 business days",
     heroTrust2: "Zero migration: Direct API layer on your legacy ERP/CRM",
-    heroTrust3: "Secure deployment: On-Premise or Private EU Cloud (GDPR)",
+    heroTrust3: "Secure deployment: On-Premise or Private Cloud (GDPR)",
     heroTrust4: "Free & non-binding: Honest feasibility check for your workflow",
     heroPipelines: {
       mfg: {
@@ -164,7 +164,7 @@ const dict = {
       {
         tag: "PILLAR 03",
         title: "Enterprise Security: On-Premise or Private Cloud",
-        desc: "Enterprise infrastructure tailored to strict compliance: from fully isolated On-Premise instances on your bare metal to private EU cloud setups. Zero data leakage, strict GDPR compliance, and proprietary company data is never used to train public models.",
+        desc: "Enterprise infrastructure tailored to strict compliance: from fully isolated On-Premise instances on your bare metal to secure private cloud setups. Zero data leakage, strict GDPR compliance, and proprietary company data is never used to train public models.",
         items: ["Isolated On-Premise or EU Sovereign Cloud hosting", "Zero Data Retention: absolute privacy of company know-how", "Custom connectors for your ERP, accounting, and SQL databases"],
       },
     ],
@@ -194,7 +194,7 @@ const dict = {
     aboutTrust1: "Applied Machine Learning Specialization",
     aboutTrust2: "Geospatial Analytics & Cadastre Expertise",
     aboutTrust3: "Real Operations Experience & ROI Focus",
-    aboutTrust4: "Private EU Cloud or On-Premise (GDPR)",
+    aboutTrust4: "Private Cloud or On-Premise (GDPR)",
 
     thinkEyebrow: "PRODUCTION DEPLOYMENTS & RETURNS",
     thinkTitle: "Production Deployments with Measurable Operating Returns.",
@@ -267,7 +267,7 @@ const dict = {
     phase02Title: "System Architecture & Connectors",
     phase02Time: "ZERO-MIGRATION INTEGRATION",
     phase02Desc:
-      "We engineer secure data pipelines and direct API connectors to your existing databases. We enforce strict data privacy boundaries, select optimal model tiers (EU Cloud vs. On-Premise), and establish rules for human-in-the-loop review.",
+      "We engineer secure data pipelines and direct API connectors to your existing databases. We enforce strict data privacy boundaries, select optimal model tiers (Cloud vs. On-Premise), and establish rules for human-in-the-loop review.",
     phase03Tag: "03 · BUILD & PILOT",
     phase03Title: "Production Build & Live MVP",
     phase03Time: "FIRST VERSION WITHIN 14 DAYS",
@@ -490,7 +490,7 @@ const dict = {
     ctaBuildMVP: "Vybrat váš obor ↓",
     heroTrust1: "Produkční pilot v provozu do 14 pracovních dnů",
     heroTrust2: "Zero-migration: Přímé napojení na stávající ERP bez odstávky",
-    heroTrust3: "Bezpečný provoz: On-Premise nebo privátní EU Cloud (GDPR)",
+    heroTrust3: "Bezpečný provoz: On-Premise nebo privátní cloud (GDPR)",
     heroTrust4: "Nezávazně a zdarma: Řekneme na rovinu, zda má AI smysl",
     heroPipelines: {
       mfg: {
@@ -590,7 +590,7 @@ const dict = {
         tag: "PILÍŘ 03",
         title: "Enterprise zabezpečení: On-Premise nebo Private Cloud",
         desc: "Architektura splňující nejpřísnější bezpečnostní a regulatorní standardy (GDPR, ISO). Vaše firemní know-how, ceníky ani smlouvy nikdy netrénují veřejné jazykové modely. Možnost 100% izolovaného On-Premise běhu na vašich vlastních serverech.",
-        items: ["Volba On-Premise nebo privátního EU cloudu", "Zero Data Retention: Nulový únik firemních dat", "Zakázkové API konektory pro vaše ERP, účetnictví a SQL databáze"],
+        items: ["Volba On-Premise nebo privátního cloudu", "Zero Data Retention: Nulový únik firemních dat", "Zakázkové API konektory pro vaše ERP, účetnictví a SQL databáze"],
       },
     ],
 
@@ -619,7 +619,7 @@ const dict = {
     aboutTrust1: "Specializace na aplikované strojové učení",
     aboutTrust2: "Expertíza v geodatech & katastru nemovitostí",
     aboutTrust3: "Zkušenosti z reálných provozů & důraz na ROI",
-    aboutTrust4: "On-Premise nebo privátní EU Cloud (GDPR)",
+    aboutTrust4: "On-Premise nebo privátní cloud (GDPR)",
 
     thinkEyebrow: "PRODUKČNÍ PROJEKTY & VÝSLEDKY",
     thinkTitle: "Produkční nasazení u klientů s měřitelnou návratností.",

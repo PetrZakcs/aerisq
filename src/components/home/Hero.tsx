@@ -257,7 +257,7 @@ export default function Hero({ t }: { t: ReturnType<typeof getDictionary> }) {
       />
 
       {/* Top Header & Executive Value Proposition */}
-      <div style={{ position: "relative", zIndex: 1, maxWidth: 920, margin: "0 auto 32px", textAlign: "center" }}>
+      <div style={{ position: "relative", zIndex: 1, maxWidth: 1120, margin: "0 auto 32px", textAlign: "center" }}>
         <div style={{ display: "inline-flex", marginBottom: 14 }}>
           <Link href="/pilot" style={{ textDecoration: "none" }}>
             <Badge variant="live" style={{ cursor: "pointer" }}>
@@ -269,19 +269,19 @@ export default function Hero({ t }: { t: ReturnType<typeof getDictionary> }) {
         <h1
           style={{
             fontFamily: "'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
-            fontSize: "clamp(27px, 4.4vw, 56px)",
+            fontSize: "clamp(26px, 4.1vw, 52px)",
             fontWeight: 800,
-            lineHeight: 1.08,
-            letterSpacing: "-0.04em",
+            lineHeight: 1.15,
+            letterSpacing: "-0.035em",
             margin: "0 0 16px",
             color: "#ffffff",
           }}
         >
-          <span>{t.heroTitle1}</span>
+          <span style={{ display: "block" }}>{t.heroTitle1}</span>
           <span
             style={{
               display: "block",
-              marginTop: 6,
+              marginTop: 8,
               background: "linear-gradient(180deg, #ffffff 30%, #94a3b8 100%)",
               WebkitBackgroundClip: "text",
               WebkitTextFillColor: "transparent",

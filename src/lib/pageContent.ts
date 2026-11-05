@@ -119,7 +119,7 @@ export const serviceCaseStudyHighlights: ByLang<PgCaseStudyHighlight[]> = {
       metrics: [
         { val: "45 s", lbl: "Čas výpočtu kusovníku BOM z CAD" },
         { val: "Ověříme v pilotu", lbl: "Přesnost kót na vašich datech" },
-        { val: "0 B", lbl: "Únik dat (Lokální běh / EU Cloud)" },
+        { val: "0 B", lbl: "Únik dat (Lokální běh / Zero Retention)" },
         { val: "20 min", lbl: "Kalkulace nabídky z výkresu" },
       ],
       problemPill: "Ruční měření kót z PDF a zpoždění cenových nabídek o 3–4 dny",
@@ -219,7 +219,7 @@ export const serviceCaseStudyHighlights: ByLang<PgCaseStudyHighlight[]> = {
       metrics: [
         { val: "45s", lbl: "BOM calculation from drawing" },
         { val: "Tested in pilot", lbl: "Drawing precision on your data" },
-        { val: "0 B", lbl: "Data leakage (Local / EU Cloud)" },
+        { val: "0 B", lbl: "Data leakage (Local / Zero Retention)" },
         { val: "20 min", lbl: "Quote preparation from blueprint" },
       ],
       problemPill: "Manual blueprint measuring delaying RFQ quote delivery by 3–4 days",
@@ -429,7 +429,7 @@ export const manufacturingContent: ByLang<PgDetailContent> = {
       { q: "Proč na čtení technických výkresů nestačí běžné ChatGPT nebo komerční OCR?", a: "Výrobní výkres není běžný dokument — obsahuje geometrické tolerance, drsnosti povrchu (Ra), ISO lícování a otočené kóty. Běžné modely pletou textové popisky a halucinují čísla. Naše pipeline proto kombinuje specializované OCR s asistivním rozhraním (Human-in-the-Loop): vytěžená data z výkresu i předkalkulaci normohodin předvyplní do schvalovacího panelu, kde technolog hodnoty na jeden klik zkontroluje nebo upraví. Do ERP ani do výroby tak neprojde žádná nekontrolovaná hodnota." },
       { q: "Musíme mít vlastní IT oddělení?", a: "Ne. Většina strojírenských firem interní IT programátory nemá — stavíme nástroje tak, aby je snadno ovládal technolog, kalkulant nebo vedoucí výroby." },
       { q: "Co když používáme starší nebo specifický ERP systém?", a: "To je naprosto standardní. Napojujeme se na váš stávající systém přes standardní API, SQL databázi nebo importní rozhraní — nemusíte nic měnit ani migrovat." },
-      { q: "Jak je chráněno naše výrobní know-how a výkresy?", a: "Výkresy a výrobní postupy podléhají přísnému NDA a režimu Zero Data Retention. Data nikdy neslouží k trénování externích modelů. V závislosti na vašich bezpečnostních směrnicích běží vytěžování v privátním cloudu v EU nebo 100% On-Premise na vašem vlastním železe bez přístupu k internetu." },
+      { q: "Jak je chráněno naše výrobní know-how a výkresy?", a: "Výkresy a výrobní postupy podléhají přísnému NDA a režimu Zero Data Retention. Data nikdy neslouží k trénování externích modelů. V závislosti na vašich bezpečnostních směrnicích běží vytěžování přes šifrované enterprise API v režimu Zero Data Retention nebo 100% On-Premise na vašem vlastním železe bez přístupu k internetu." },
       { q: "Nahradí AI našeho technologa?", a: "Rozhodně ne. AI technologovi pouze ušetří 30 minut mechanického přepisování rozměrů a položek do tabulky. Stanovení postupu, řezných podmínek a finální ceny zůstává plně v rukou odborníka." },
     ],
   },
@@ -538,7 +538,7 @@ export const offeringAiContent: ByLang<PgDetailContent> = {
     faq: [
       { q: "Musíme mít data předem dokonale strukturovaná?", a: "Ne. Naše RAG pipeline si poradí s běžnými nestrukturovanými PDF smlouvami, oskenovanými dokumenty, tabulkami v Excelu i databázemi. Během úvodního posouzení a pilotu data zmapujeme a vyčistíme." },
       { q: "Kolik stojí provoz AI agenta ve srovnání s člověkem?", a: "Při využití enterprise API činí náklad na jeden zpracovaný dotaz přibližně 0,02 Kč až 0,10 Kč. Vyřešení stejného úkolu člověkem zabere 10–15 minut s průměrným nákladem 80–120 Kč. Návratnost investice se obvykle pohybuje mezi 2 a 5 měsíci." },
-      { q: "Kam se naše firemní data fyzicky posílají?", a: "Podle vašich bezpečnostních směrnic: buď přes šifrované enterprise API bez ukládání a trénování (zero data retention v EU cloudu), nebo 100% lokálně na vašich vlastních serverech bez přístupu k internetu." },
+      { q: "Kam se naše firemní data fyzicky posílají?", a: "Podle vašich bezpečnostních směrnic: buď přes šifrované enterprise API bez ukládání a trénování (režim Zero Data Retention), nebo 100% lokálně na vašich vlastních serverech bez přístupu k internetu." },
       { q: "Jak garantujete, že model nebude halucinovat nepravdy?", a: "Model má striktně zakázáno odpovídat z obecných internetových vah. Pokud odpověď nenalezne v indexovaných interních dokumentech, explicitně to nahlásí a požadavek předá lidskému operátorovi." },
     ],
   },
@@ -943,7 +943,7 @@ export const offeringOnpremContent: ByLang<PgDetailContent> = {
     faq: [
       { q: "Kolik reálně stojí pořízení vlastního serveru na AI?", a: "Základní server pro firemní RAG a menší modely (1× GPU s 24GB VRAM) začíná od cca 120 000 Kč jednorázově, případně v pronajatém privátním racku od 12 000 Kč měsíčně. Špičkový cluster se 2× GPU pro větší modely vychází na 350 000 až 550 000 Kč. Při zátěži nad 30 000 dotazů denně je provoz vlastního HW výrazně levnější než platby za cloudové tokeny." },
       { q: "Musíme mít v budově vybudované vlastní datacentrum?", a: "Ne. Server může stát v dobře větrané běžné serverovně přímo u vás, nebo ho umístíme do dedikovaného privátního racku v certifikovaném českém datacentru (např. TTC Praha), ke kterému budete mít přístup přes šifrovanou VPN." },
-      { q: "Dosahuje otevřený lokální model stejné kvality jako ChatGPT?", a: "Moderní otevřené open-weight modely (např. Llama nebo DeepSeek) dosahují na specifických firemních úlohách (čtení smluv, extrakce z výkresů, interní RAG rešerše) srovnatelné nebo i vyšší přesnosti než veřejné modely — a navíc máte 100% jistotu, že vaše know-how nikam neunikne." },
+      { q: "Dosahuje otevřený lokální model srovnatelné kvality jako komerční modely?", a: "Moderní otevřené open-weight modely (např. Llama nebo DeepSeek) dosahují na specifických firemních úlohách (čtení smluv, extrakce z výkresů, interní RAG rešerše) vysoké přesnosti srovnatelné s komerčními API — s tou výhodou, že veškeré výpočty i data zůstávají pod vaší plnou kontrolou v privátním perimetru." },
       { q: "Můžeme v budoucnu systém přepnout na komerční API, pokud budeme chtít?", a: "Ano. Architektura používá standardizované rozhraní kompatibilní s OpenAI API formátem. Přepnutí mezi lokálním modelem a externím API je otázkou změny jedné konfigurační proměnné." },
     ],
   },
@@ -964,7 +964,7 @@ export const offeringOnpremContent: ByLang<PgDetailContent> = {
       { k: "Data Governance", pre: "Full operational control over infrastructure → ", bold: "100% Local Control" },
     ],
     pillars: [
-      { tag: "Dedicated HW", title: "Dedicated hardware inside your own server room", desc: "Physical server on-site or inside a private dedicated rack in the EU — zero multi-tenant public cloud infrastructure, zero internet dependency.", items: ["Hardware architecture sizing (1–4× NVIDIA GPUs, 48–192 GB VRAM)", "Engineered to match your concurrent request throughput", "100% physical sovereignty over where data is stored and computed"] },
+      { tag: "Dedicated HW", title: "Dedicated hardware inside your own server room", desc: "Physical server on-site or inside a private dedicated rack — zero multi-tenant public cloud infrastructure, zero internet dependency.", items: ["Hardware architecture sizing (1–4× NVIDIA GPUs, 48–192 GB VRAM)", "Engineered to match your concurrent request throughput", "100% physical sovereignty over where data is stored and computed"] },
       { tag: "Open Models", title: "State-of-the-art open models with zero vendor lock-in", desc: "Open-weight models (Llama, DeepSeek, Qwen) and specialized OCR models optimized for local execution — freedom to swap models without rewriting applications.", items: ["Optimized quantization enabling high-speed local inference", "Deployment choice: 100% air-gapped mode or hybrid architecture", "Zero recurring per-token subscription fees to third-party providers"] },
       { tag: "Air-Gapped", title: "Air-gapped security aligned with enterprise data governance", desc: "Processing can run entirely within your protected enterprise network — data is never ingested to train external commercial models.", items: ["Air-gapped deployment mode with zero internet connectivity", "Cryptographically signed audit logs for every model interaction", "Architecture aligned with internal corporate security standards"] },
     ],
@@ -982,7 +982,7 @@ export const offeringOnpremContent: ByLang<PgDetailContent> = {
     faq: [
       { q: "How expensive is running a dedicated on-premise AI server?", a: "An entry-level server for document RAG (1× GPU with 24GB VRAM) starts around €4,800 one-time, or €500/month for a leased private rack. A dual-GPU cluster running larger models ranges from €14,000 to €22,000. At high volume, owning hardware is dramatically cheaper than recurring cloud token bills." },
       { q: "Do we need our own climate-controlled data centre facility?", a: "No. The server can operate inside a standard ventilated office server room, or inside a private dedicated rack at an ISO-certified EU data centre (e.g. in Frankfurt or Prague) accessed via encrypted private VPN." },
-      { q: "Can an open-source model match the performance of commercial APIs?", a: "Yes. On domain-specific enterprise tasks (reading blueprints, internal policy retrieval, custom classification), modern open models match or outperform commercial models — while giving you 100% data sovereignty." },
+      { q: "Can an open-source model match the performance of commercial APIs?", a: "Yes. On domain-specific enterprise tasks (reading blueprints, internal policy retrieval, custom classification), modern open-weight models achieve high accuracy comparable to commercial APIs — while giving you direct operational control over data and models." },
       { q: "Can we switch between local models and commercial APIs in the future?", a: "Yes. Our architecture exposes a standardized OpenAI-compatible API interface. Switching between your local cluster and external cloud APIs requires changing a single environment variable." },
     ],
   },
@@ -1033,7 +1033,7 @@ export const hospitalityContent: ByLang<PgDetailContent> = {
       { q: "Proč pro hotel či restauraci nenasadit hotového chatbota z no-code platforem?", a: "Generičtí chatboti trpí halucinacemi a konverzačním driftem — snadno hostovi v němčině potvrdí neexistující pokoj, slevu 50 % nebo parkování zdarma, které hotel negarantuje. Náš systém stojí na deterministických stavových automatech a ověřených promptovacích pipeline. Neimprovizuje: čte živá data z PMS, přesně dodržuje hotelová pravidla a personálu předkládá hotové koncepty odpovědí k 1-klikovému schválení (Human-in-the-Loop). Hotel má 100% kontrolu nad komunikací ve 20+ jazycích." },
       { q: "Musíme kvůli AI měnit náš stávající rezervační systém nebo pokladnu?", a: "V žádném případě. Stavíme AI agenty jako most nad vašimi stávajícími hotelovými a pokladními systémy přes API." },
       { q: "Jak funguje vytěžování dodacích listů v gastru?", a: "Personál vyfotí papírový dodací list mobilem. Multimodální OCR agent zkontroluje položky a během 4 vteřin zapíše příjemku do pokladního skladu." },
-      { q: "Jak je zabezpečena komunikace a osobní údaje hostů dle GDPR?", a: "Veškerá data hostů jsou zpracována v souladu s GDPR, neběží ve veřejných trénovacích modelech a infrastruktura je v zabezpečeném EU cloudu." },
+      { q: "Jak je zabezpečena komunikace a osobní údaje hostů dle GDPR?", a: "Veškerá data hostů jsou zpracována v souladu s GDPR, nepoužívají se k trénování veřejných modelů a infrastruktura funguje v režimu Zero Data Retention." },
       { q: "Jak AI pomáhá s doplňkovými službami?", a: "AI asistent před příjezdem hosta automaticky nabízí volné kapacity wellness, masáží a degustací v jeho rodném jazyce a usnadňuje rezervaci bez zátěže recepce." },
     ],
   },
@@ -1081,7 +1081,7 @@ export const hospitalityContent: ByLang<PgDetailContent> = {
       { q: "Why not simply deploy an off-the-shelf chatbot from a no-code platform?", a: "Generic chatbots suffer from hallucination and conversational drift — they easily promise foreign guests unauthorized discounts, free perks, or confirm already-booked rooms. Our architecture is rooted in deterministic state machines and verified prompting pipelines. It never improvises: it pulls live availability from your PMS, strictly enforces hotel policies, and presents prepared responses to front-desk staff for 1-click review (Human-in-the-Loop). Complete control across 20+ languages." },
       { q: "Do we need to replace our current PMS or POS?", a: "Not at all. We build AI agents as a bridge directly on top of your existing hotel PMS and POS systems via standard APIs." },
       { q: "How does delivery note OCR work in practice?", a: "Staff simply snaps a photo of the paper delivery note on a phone. The OCR model extracts all line items and updates inventory within seconds." },
-      { q: "Is guest data compliant with GDPR?", a: "Yes, fully GDPR-compliant with zero training on public models, hosted in private EU cloud infrastructure." },
+      { q: "Is guest data compliant with GDPR?", a: "Yes, fully GDPR-compliant with zero training on public models, operating with strict Zero Data Retention." },
       { q: "How does AI support ancillary bookings?", a: "The AI assistant proactively presents available spa, wellness, and dining options in the guest's native language before arrival, enabling direct bookings without front-desk overhead." },
     ],
   },
@@ -1195,11 +1195,11 @@ export const ecommerceContent: ByLang<PgDetailContent> = {
     heroSub:
       "Zmapujeme vaše objednávkové a skladové toky a nasadíme AI agenty přímo nad váš e-shop a účetní ERP — automatizovaná správa produktového katalogu z feedů, bezobslužná fakturace, párování plateb z banky a samoobslužné vratky pro zákazníky. Jako navazující blueprint nabízíme chytrou expedici a wave picking.",
     caseStudy: {
-      kicker: "UKÁZKOVÉ ŘEŠENÍ · E-COMMERCE & SKLAD",
+      kicker: "UKÁZKOVÉ ŘEŠENÍ & BLUEPRINT · E-COMMERCE & LOGISTIKA",
       title: "Systém pro e-shop: Katalogová AI pipeline, bezobslužná fakturace, párování plateb a portál vratek",
-      desc: "Příprava na sezónní špičky: automatické čištění produktových fotek i textů z dodavatelských feedů, bezobslužná fakturace a párování plateb z banky (> 99 % úspěšnost) a samoobslužný portál vratek. Navazující blueprint: optimalizace expedice přes Balíkobot.",
-      kpi: "1.2 S TISK / HITL",
-      kpiLabel: "Okamžitý tisk štítků a schválení podkladů člověkem",
+      desc: "Příprava na sezónní špičky: automatické čištění produktových fotek i textů z dodavatelských feedů, bezobslužná fakturace, spolehlivé párování plateb z banky a samoobslužný portál vratek. Navazující blueprint: optimalizace expedice přes Balíkobot.",
+      kpi: "DO 3 S / VZOR",
+      kpiLabel: "Vyřízení vratky a příprava dokladů pro ERP",
       problem: "Při sezónních špičkách tým nestíhal ruční nahazování stovek položek z dodavatelských ceníků, párování plateb z banky a zdlouhavé vyřizování e-mailů s vratkami a dobropisy.",
       solution: "AI pipeline automatizuje přepis a úpravu katalogu z feedů, páruje platby s účetním ERP a poskytuje zákazníkům samoobslužný portál vratek. Pro balírnu navrhujeme blueprint zrychlené expedice.",
       tags: ["Katalogová pipeline", "E-Commerce platforma", "Párování plateb", "Samoobslužné vratky", "Účetní ERP sync"],
@@ -1217,7 +1217,7 @@ export const ecommerceContent: ByLang<PgDetailContent> = {
     ],
     pillars: [
       { tag: "Katalog & Produkty", title: "Automatizovaná katalogová pipeline a čištění dat", desc: "AI agent zpracuje dodavatelské feedy, vyčistí produktové fotografie a sjednotí parametry zboží přímo do vašeho e-shopu bez ručního přepisování.", items: ["Zpracování dodavatelských dat a ceníků z XML/CSV feedů", "Automatická úprava a vyčištění produktových fotografií", "Sjednocení parametrů a popisů zboží pro SEO"] },
-      { tag: "Fakturace & Platby", title: "Bezobslužná fakturace a párování plateb v ERP", desc: "Automatické párování bankovních pohybů a platebních bran (Stripe, Comgate) s vystavenými fakturami v účetním ERP. Okamžitá identifikace nespárovaných položek.", items: ["Spolehlivé párování plateb k fakturám v ERP (> 99 %)", "Automatické vystavování dokladů a daňových přehledů", "Webhook napojení na e-shopové platformy a bankovní API"] },
+      { tag: "Fakturace & Platby", title: "Bezobslužná fakturace a párování plateb v ERP", desc: "Automatické párování bankovních pohybů a platebních bran (Stripe, Comgate) s vystavenými fakturami v účetním ERP. Okamžitá identifikace nespárovaných položek.", items: ["Spolehlivé párování plateb k fakturám v ERP (HITL kontrola výjimek)", "Automatické vystavování dokladů a daňových přehledů", "Webhook napojení na e-shopové platformy a bankovní API"] },
       { tag: "Vratky & Expedice", title: "Samoobslužný portál vratek & Blueprint expedice", desc: "Zákazník nahlásí vratku online, systém vystaví vratkový štítek a připraví dobropis ke schválení. Pro balírnu a sklad nabízíme architektonický blueprint chytrého wave pickingu.", items: ["Samoobslužný webový formulář pro rychlé hlášení vratek", "Automatická příprava podkladů pro dobropisy (HITL)", "Architektonický blueprint pro zkrácení pochůzkových tras ve skladu"] },
     ],
     process: [
@@ -1244,11 +1244,11 @@ export const ecommerceContent: ByLang<PgDetailContent> = {
     heroSub:
       "We analyze your order and catalog workflows, deploying assistive AI agents directly over your e-commerce store and accounting ERP — automated product catalog enrichment, zero-touch invoicing, bank payment matching, and self-service customer returns. As an architectural blueprint, we also design intelligent warehouse wave picking.",
     caseStudy: {
-      kicker: "SOLUTION BLUEPRINT · E-COMMERCE & FULFILLMENT",
+      kicker: "SOLUTION BLUEPRINT · E-COMMERCE & LOGISTICS",
       title: "Operating System for E-Commerce: Catalog AI Pipeline, Zero-Touch Invoicing, Payment Sync & Returns Portal",
-      desc: "Peak season preparation for retail operations: automated catalog ingestion from supplier feeds, studio photo enhancement, zero-touch bank reconciliation (> 99% accuracy), and self-service returns. Architectural blueprint: courier wave picking via Balíkobot.",
-      kpi: "1.2S PRINT / HITL",
-      kpiLabel: "Instant label printing and human-in-the-loop review",
+      desc: "Peak season preparation for retail operations: automated catalog ingestion from supplier feeds, studio photo enhancement, zero-touch bank reconciliation, and self-service returns. Architectural blueprint: courier wave picking via Balíkobot.",
+      kpi: "< 3 S / RECORD",
+      kpiLabel: "Returns intake & credit memo prep for ERP",
       problem: "During seasonal peaks, store teams struggled to keep pace with manual entry of supplier price feeds, manual bank matching, and endless customer emails regarding returns and credit notes.",
       solution: "AI pipeline automates catalog data extraction from supplier feeds, reconciles bank payments with ERP, and delivers an intuitive self-service portal for returns. For warehouses, we design high-velocity dispatch blueprints.",
       tags: ["Catalog Pipeline", "E-Commerce Platform", "Payment Reconciliation", "Self-Service Returns", "Accounting ERP Sync"],
@@ -1266,7 +1266,7 @@ export const ecommerceContent: ByLang<PgDetailContent> = {
     ],
     pillars: [
       { tag: "Catalog & Products", title: "Automated Catalog Pipeline & Data Cleansing", desc: "AI agent ingests supplier feeds (XML/CSV), enhances product photography, and normalizes specifications directly into your e-commerce catalog without manual entry.", items: ["Automated feed ingestion from supplier XML/CSV", "Product photography cleanup and background removal", "SEO-optimized attribute normalization"] },
-      { tag: "Invoicing & Payments", title: "Zero-Touch Invoicing & Bank Reconciliation in ERP", desc: "Automated matching of bank statement entries and payment gateways (Stripe, Comgate) against issued invoices in accounting ERP with instant unmapped alerts.", items: ["High-accuracy invoice-to-payment matching (> 99%)", "Automated invoicing and tax reporting drafts", "Native webhooks for e-commerce platforms and banks"] },
+      { tag: "Invoicing & Payments", title: "Zero-Touch Invoicing & Bank Reconciliation in ERP", desc: "Automated matching of bank statement entries and payment gateways (Stripe, Comgate) against issued invoices in accounting ERP with instant unmapped alerts.", items: ["High-accuracy invoice-to-payment matching (HITL exception handling)", "Automated invoicing and tax reporting drafts", "Native webhooks for e-commerce platforms and banks"] },
       { tag: "Returns & Dispatch", title: "Self-Service Returns Portal & Dispatch Blueprint", desc: "Customers lodge return requests online; the system generates return labels and prepares credit notes for staff sign-off. For the warehouse, we provide an architectural blueprint for wave picking.", items: ["Self-service web form for customer returns and exchanges", "Automated credit memo drafts for staff approval (HITL)", "Architectural blueprint for optimized warehouse pick paths"] },
     ],
     process: [

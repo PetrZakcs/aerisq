@@ -1,11 +1,19 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { resolveLang } from "@/lib/i18n";
 import CookieSettingsTrigger from "@/components/ui/CookieSettingsTrigger";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Zásady ochrany osobních údajů — AerisQ",
   description:
     "Zásady zpracování a ochrany osobních údajů AerisQ v souladu s nařízením GDPR a platnými právními předpisy ČR.",
+  alternates: {
+    canonical: "https://aerisq.cz/privacy",
+    languages: {
+      cs: "https://aerisq.cz/privacy",
+      en: "https://aerisq.cz/privacy?lang=en",
+    },
+  },
 };
 
 export default async function PrivacyPage({

@@ -45,7 +45,7 @@
 - Cil: Exekutivni keynote pro vedeni, hands-on workshopy s analyzou procesu a ziva stavba prototypu nad daty klienta do 4 hodin. 100% ceny discovery workshopu se v plne vysi odecita z nasledne implementace.
 
 ### 03 · On-Premise AI (/nabidka/on-premise-ai)
-- Cil: Beh otevrenych AI modelu (Llama, DeepSeek) v uzavrenem prostredi klienta, na vlastnich serverech nebo privátnim cloudu v EU.
+- Cil: Beh otevrenych AI modelu (Llama, DeepSeek) v uzavrenem prostredi klienta, na vlastnich serverech nebo privátnim cloudu.
 - Vhodne pro: Subjekty s prisnymi pozadavky na bankovni tajemstvi, GDPR, NIS2 ci ochranu vyrobniho know-how.
 
 ---

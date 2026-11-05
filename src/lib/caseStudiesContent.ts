@@ -111,7 +111,7 @@ export const caseStudyDetails: Record<string, ByLang<CaseStudyDetail>> = {
       impactMetrics: [
         { value: "Z 3 dnů na 20 min", label: "Zkrácení času na kalkulaci", sub: "Vytěžování výkresů & historie zakázek" },
         { value: "100 %", label: "Kontrola technologem (HITL)", sub: "Žádná nabídka neodchází bez schválení" },
-        { value: "+28 %", label: "Vyšší konverze nabídek", sub: "Rychlejší nabídka rozhoduje o zisku zakázky" },
+        { value: "1-klik", label: "Autorizace technologem", sub: "Schválení kalkulace a normohodin v HITL panelu" },
         { value: "< 1 s", label: "Odezva interní pipeline", sub: "Běh na privátní infrastruktuře" },
       ],
       demo2dTitle: "Spustit 2D kalkulační cockpit →",
@@ -178,7 +178,7 @@ export const caseStudyDetails: Record<string, ByLang<CaseStudyDetail>> = {
       impactMetrics: [
         { value: "3 days → 20 min", label: "Quoting turnaround cut", sub: "Drawing extraction & ERP matching" },
         { value: "100%", label: "Technologist sign-off (HITL)", sub: "No quote dispatched without review" },
-        { value: "+28%", label: "Higher quote win-rate", sub: "Same-day quote turnaround wins the job" },
+        { value: "1-click", label: "Engineer authorization", sub: "Quote and norm-hours approved in HITL cockpit" },
         { value: "< 1 s", label: "Pipeline retrieval latency", sub: "100% private infrastructure" },
       ],
       demo2dTitle: "Launch 2D Quoting Cockpit →",
@@ -194,7 +194,7 @@ export const caseStudyDetails: Record<string, ByLang<CaseStudyDetail>> = {
       sectorKey: "ecommerce",
       sectorLabel: "E-commerce & Logistika",
       sectorHref: "/obory/ecommerce-logistika",
-      kicker: "PRODUKČNÍ NASAZENÍ & BLUEPRINT · E-COMMERCE",
+      kicker: "UKÁZKOVÉ ŘEŠENÍ & BLUEPRINT · E-COMMERCE & LOGISTIKA",
       title: "AI provoz e-shopu: Katalogová pipeline, fakturace v ERP a samoobslužné vratky",
       subhead: "Reálně nasazené řešení: generování produktových popisů a fotografií s lidským schválením (HITL), bezobslužná fakturace a kanál vratek. Architektonický blueprint: wave picking na skladě a expedice přes Balíkobot.",
       kpi: "DO 3 S / VZOR",
@@ -247,7 +247,7 @@ export const caseStudyDetails: Record<string, ByLang<CaseStudyDetail>> = {
       impactMetrics: [
         { value: "100 %", label: "Schválení člověkem (HITL)", sub: "Kontrola popisků a fotek před publikací" },
         { value: "Do 3 s", label: "Zpracování vratky v portálu", sub: "Samoobslužné zadání a dobropis" },
-        { value: "> 99 %", label: "Úspěšnost párování plateb", sub: "Automatické párování plateb k fakturám v ERP" },
+        { value: "Spolehlivě", label: "Párování plateb v ERP", sub: "Automatické párování k fakturám (HITL výjimky)" },
         { value: "1.2 s", label: "Generování štítků (Blueprint)", sub: "Příprava instrukce přes Balíkobot" },
       ],
       demo2dTitle: "Spustit 2D demo expedice →",
@@ -260,7 +260,7 @@ export const caseStudyDetails: Record<string, ByLang<CaseStudyDetail>> = {
       sectorKey: "ecommerce",
       sectorLabel: "E-Commerce & Logistics",
       sectorHref: "/industries/ecommerce",
-      kicker: "LIVE PRODUCTION & BLUEPRINT · E-COMMERCE",
+      kicker: "SOLUTION BLUEPRINT · E-COMMERCE & LOGISTICS",
       title: "E-Commerce Operations: Catalog AI Pipeline, Invoicing & Self-Service Returns",
       subhead: "Live production system: product description and photo generation with human-in-the-loop review, automated ERP invoicing, and self-service returns. Architectural blueprint: warehouse wave picking and Balíkobot dispatch.",
       kpi: "SUB 3S / RUN",
@@ -313,7 +313,7 @@ export const caseStudyDetails: Record<string, ByLang<CaseStudyDetail>> = {
       impactMetrics: [
         { value: "100%", label: "Human-in-the-Loop review", sub: "Catalog copy approved before publishing" },
         { value: "Under 3s", label: "Self-service return intake", sub: "Automated return code and credit note" },
-        { value: "> 99%", label: "Payment match rate", sub: "Automated invoice and transfer matching in ERP" },
+        { value: "Automated", label: "Payment reconciliation", sub: "Invoice matching in ERP with HITL exceptions" },
         { value: "1.2s", label: "Label generation (Blueprint)", sub: "Direct courier middleware stream" },
       ],
       demo2dTitle: "Launch 2D Dispatch Cockpit →",
