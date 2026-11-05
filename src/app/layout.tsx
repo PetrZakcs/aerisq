@@ -5,6 +5,8 @@ import ScrollToTop from "@/components/ScrollToTop";
 import Footer from "@/components/Footer";
 import CursorGlow from "@/components/CursorGlow";
 import CookieConsent from "@/components/ui/CookieConsent";
+import { JsonLd, buildOrganizationSchema, buildWebSiteSchema } from "@/components/seo/JsonLd";
+import GeoTracker from "@/components/seo/GeoTracker";
 import "./globals.css";
 
 // Deliberately NOT using next/font/google here. next/font self-hosts a build-time-fetched
@@ -18,6 +20,30 @@ export const metadata: Metadata = {
   title: "AerisQ — Asistivní AI pro firemní provoz & Integrace do ERP",
   description:
     "AerisQ staví asistivní AI agenty napojené přímo na vaše firemní ERP, CRM a interní databáze. Zkracujeme manuální rutinu a garantujeme funkční pilot do 14 pracovních dnů s předem danými akceptačními kritérii.",
+  openGraph: {
+    type: "website",
+    locale: "cs_CZ",
+    url: "https://aerisq.cz",
+    siteName: "AerisQ",
+    title: "AerisQ — Asistivní AI pro firemní provoz & Integrace do ERP",
+    description:
+      "AerisQ staví asistivní AI agenty napojené přímo na vaše firemní ERP, CRM a interní databáze. Zkracujeme manuální rutinu a garantujeme funkční pilot do 14 pracovních dnů.",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "AerisQ — Asistivní AI pro firemní provoz & Integrace do ERP",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "AerisQ — Asistivní AI pro firemní provoz & Integrace do ERP",
+    description:
+      "AerisQ staví asistivní AI agenty napojené přímo na vaše firemní ERP, CRM a interní databáze. Zkracujeme manuální rutinu a garantujeme funkční pilot do 14 pracovních dnů.",
+    images: ["/og-image.png"],
+  },
   icons: {
     icon: [
       { url: "/favicon.png", type: "image/png" },
@@ -29,6 +55,9 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
+  const orgSchema = buildOrganizationSchema();
+  const websiteSchema = buildWebSiteSchema();
+
   return (
     <html lang="cs">
       <head>
@@ -38,6 +67,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600;700&family=Unbounded:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
           rel="stylesheet"
         />
+        <JsonLd data={[orgSchema, websiteSchema]} />
       </head>
       <body>
         <CursorGlow>
@@ -51,6 +81,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </Suspense>
           <Suspense fallback={null}>
             <CookieConsent />
+          </Suspense>
+          <Suspense fallback={null}>
+            <GeoTracker />
           </Suspense>
         </CursorGlow>
       </body>

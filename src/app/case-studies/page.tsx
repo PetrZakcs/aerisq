@@ -32,6 +32,22 @@ export async function generateMetadata({
       url: "https://aerisq.cz/case-studies",
       siteName: "AerisQ",
       type: "website",
+      images: [
+        {
+          url: "https://aerisq.cz/og-image.png",
+          width: 1200,
+          height: 630,
+          alt: "Případové studie AerisQ",
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: isCs ? "Případové studie & Reálné výsledky v provozu · AerisQ" : "Case Studies & Production Results · AerisQ",
+      description: isCs
+        ? "Reálné případové studie a provozní simulace nasazení asistivních AI agentů."
+        : "Production case studies and live operational simulations of assistive AI integrations.",
+      images: ["https://aerisq.cz/og-image.png"],
     },
   };
 }

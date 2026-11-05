@@ -4,6 +4,12 @@ import { getDictionary, resolveLang } from "@/lib/i18n";
 import { offeringMenuItems, OFFERING_SLUGS_CS, OFFERING_SLUGS_EN } from "@/lib/nav";
 import { offeringPages } from "@/lib/pageContent";
 import PgDetailTemplate from "@/components/pages/PgDetailTemplate";
+import {
+  JsonLd,
+  buildServiceSchema,
+  buildFaqPageSchema,
+  buildBreadcrumbSchema,
+} from "@/components/seo/JsonLd";
 
 const SLUG_TO_KEY: Record<string, string> = {
   ...Object.fromEntries(Object.entries(OFFERING_SLUGS_CS).map(([k, v]) => [v, k])),
@@ -85,15 +91,38 @@ export default async function OfferingDetailPage({
   const content = data[lang];
   const relatedLinks = offeringMenuItems(t, lang).filter((i) => i.key !== key);
 
+  const canonicalPath = lang === "cs"
+    ? `/nabidka/${OFFERING_SLUGS_CS[key] || slug}`
+    : `/services/${OFFERING_SLUGS_EN[key] || slug}`;
+  const canonicalUrl = `https://aerisq.cz${canonicalPath}`;
+
+  const serviceSchema = buildServiceSchema({
+    name: content.title,
+    description: content.heroSub,
+    url: canonicalUrl,
+    serviceType: "Podnikový software, AI architektura & konzultace",
+  });
+  const faqSchema = buildFaqPageSchema(content.faq);
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    { name: "AerisQ", url: "https://aerisq.cz" },
+    { name: lang === "en" ? "Services" : "Nabídka", url: `https://aerisq.cz/${lang === "en" ? "services" : "nabidka"}` },
+    { name: content.title, url: canonicalUrl },
+  ]);
+
+  const pageSchemas = [serviceSchema, faqSchema, breadcrumbSchema].filter(Boolean) as Record<string, unknown>[];
+
   return (
-    <PgDetailTemplate
-      t={t}
-      lang={lang}
-      content={content}
-      relatedLabel={t.navOffering}
-      relatedEyebrow={t.pgRelatedOfferingEyebrow}
-      relatedLinks={relatedLinks}
-      auditHref="/#audit"
-    />
+    <>
+      <JsonLd data={pageSchemas} />
+      <PgDetailTemplate
+        t={t}
+        lang={lang}
+        content={content}
+        relatedLabel={t.navOffering}
+        relatedEyebrow={t.pgRelatedOfferingEyebrow}
+        relatedLinks={relatedLinks}
+        auditHref="/#audit"
+      />
+    </>
   );
 }

@@ -18,6 +18,29 @@ export const metadata: Metadata = {
       en: "https://aerisq.cz/pilot?lang=en",
     },
   },
+  openGraph: {
+    title: "14denní produkční AI pilot — AerisQ",
+    description:
+      "Funkční AI agent ve vašem provozu do 14 pracovních dnů. Bezpečné napojení na vaše ERP, žádná migrace systémů a garance na implementační část.",
+    url: "https://aerisq.cz/pilot",
+    siteName: "AerisQ",
+    type: "website",
+    images: [
+      {
+        url: "https://aerisq.cz/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "14denní produkční AI pilot AerisQ",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "14denní produkční AI pilot — AerisQ",
+    description:
+      "Funkční AI agent ve vašem provozu do 14 pracovních dnů. Bezpečné napojení na vaše ERP, žádná migrace systémů a garance na implementační část.",
+    images: ["https://aerisq.cz/og-image.png"],
+  },
 };
 
 export default async function PilotPage({

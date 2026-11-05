@@ -3,6 +3,11 @@ import { notFound } from "next/navigation";
 import { getDictionary, resolveLang } from "@/lib/i18n";
 import { caseStudyDetails } from "@/lib/caseStudiesContent";
 import CaseStudyDetailTemplate from "@/components/pages/CaseStudyDetailTemplate";
+import {
+  JsonLd,
+  buildCaseStudySchema,
+  buildBreadcrumbSchema,
+} from "@/components/seo/JsonLd";
 
 const SLUG_ALIASES: Record<string, string> = {
   strojirenstvi: "strojirenstvi",
@@ -96,12 +101,27 @@ export default async function CaseStudyDetailPage({
       };
     });
 
+  const canonicalUrl = `https://aerisq.cz/case-studies/${detail.slug}`;
+  const caseStudySchema = buildCaseStudySchema({
+    title: detail.title,
+    description: detail.subhead,
+    url: canonicalUrl,
+  });
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    { name: "AerisQ", url: "https://aerisq.cz" },
+    { name: lang === "en" ? "Case Studies" : "Případové studie", url: "https://aerisq.cz/case-studies" },
+    { name: detail.title, url: canonicalUrl },
+  ]);
+
   return (
-    <CaseStudyDetailTemplate
-      t={t}
-      lang={lang}
-      detail={detail}
-      relatedCaseStudies={related}
-    />
+    <>
+      <JsonLd data={[caseStudySchema, breadcrumbSchema]} />
+      <CaseStudyDetailTemplate
+        t={t}
+        lang={lang}
+        detail={detail}
+        relatedCaseStudies={related}
+      />
+    </>
   );
 }

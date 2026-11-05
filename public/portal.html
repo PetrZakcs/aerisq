@@ -362,7 +362,7 @@ span[style*="color:#d4d4d8"],span[style*="color:#a1a1aa"],span[style*="color:#71
           <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--brand-accent,#34d399);letter-spacing:.04em">// LIVE STAGING & TESTOVACÍ SANDBOX</div>
           <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399;background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.25);border-radius:12px;padding:2px 10px;display:inline-flex;align-items:center;gap:6px">
             <span style="width:6px;height:6px;border-radius:50%;background:#34d399;animation:pulseDot 1.6s ease-in-out infinite"></span>
-            STAGING ONLINE (EU-Central)
+            STAGING ONLINE
           </span>
         </div>
         <p style="color:#a1a1aa;font-size:13px;line-height:1.6;margin:0 0 16px">Aktuální vývojová verze vašeho řešení je živě nasazena na zabezpečeném staging prostředí. Zde můžete testovat nové funkce v reálném čase ještě před nasazením do ostrého provozu.</p>
@@ -457,7 +457,7 @@ span[style*="color:#d4d4d8"],span[style*="color:#a1a1aa"],span[style*="color:#71
           <button onClick="{{ onRunSandboxTest }}" disabled="{{ isSandboxRunning }}" style="background:var(--brand-accent,#34d399);color:#000;border:none;border-radius:4px;padding:9px 18px;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px">
             <span>⚡</span> {{ sandboxRunBtnLabel }}
           </button>
-          <span style="font-size:11px;color:#71717a;font-family:'JetBrains Mono',monospace">Privátní testovací endpoint (EU)</span>
+          <span style="font-size:11px;color:#71717a;font-family:'JetBrains Mono',monospace">Privátní testovací endpoint</span>
         </div>
 
         <sc-if value="{{ hasSandboxResult }}" hint-placeholder-val="{{ false }}">
@@ -1706,7 +1706,7 @@ class Component extends DCLogic {
       if (s.sandboxPreset === 'lead') {
         output = '{\n  "status": "CLASSIFIED",\n  "intent": "high_intent_enterprise_lead",\n  "estimated_volume_monthly": 500,\n  "target_system": "CRM_PIPELINE",\n  "sentiment": "positive",\n  "priority": "P1_URGENT",\n  "recommended_action": "Auto-schedule technical discovery call with solutions architect"\n}';
       } else if (s.sandboxPreset === 'custom') {
-        output = `{\n  "status": "PROCESSED",\n  "input_length": ${s.sandboxInputPrompt.length},\n  "guardrails_check": "PASSED_ZERO_RETENTION",\n  "inference_latency_ms": 342,\n  "structured_insights": "Vstupní zadání bylo úspěšně zvalidováno a zpracováno přes Frankfurt AI Node."\n}`;
+        output = `{\n  "status": "PROCESSED",\n  "input_length": ${s.sandboxInputPrompt.length},\n  "guardrails_check": "PASSED_ZERO_RETENTION",\n  "inference_latency_ms": 342,\n  "structured_insights": "Vstupní zadání bylo úspěšně zvalidováno a zpracováno."\n}`;
       } else {
         output = '{\n  "status": "VALIDATED",\n  "document_type": "invoice",\n  "invoice_number": "2026-0041",\n  "counterparty": "ACME s.r.o.",\n  "total_amount": 145000,\n  "currency": "CZK",\n  "due_days": 14,\n  "items": [\n    {"name": "Implementace AI agenta a API integrace", "tax_rate": 21}\n  ],\n  "erp_routing": "SYNC_READY_ERP_CONNECTOR"\n}';
       }

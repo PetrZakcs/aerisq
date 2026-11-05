@@ -23,7 +23,7 @@ const dict = {
       "The same AI agents and models deployed on your own hardware or private cloud — for data that can't leave the building. No round-trip to a public cloud, no lock-in to a single model vendor.",
     bookCallBtn: "Book a call",
     pgApproachEyebrow: "APPROACH",
-    pgApproachTitle: "Three things we actually deploy — not three slides in a strategy deck",
+    pgApproachTitle: "What we actually deploy — not slides in a strategy deck",
     pgApproachSub: "We pick one pain point we can fix in weeks, not quarters, and connect it to what already works in your business.",
     pgProcessEyebrow: "HOW IT PLAYS OUT",
     pgProcessTitle: "What working together looks like",
@@ -229,7 +229,7 @@ const dict = {
         demoUrl: "/demo/developer",
       },
       {
-        kicker: "LIVE IN PRODUCTION",
+        kicker: "LIVE IN PRODUCTION & BLUEPRINT",
         tag: "E-COMMERCE & LOGISTICS",
         title: "E-Commerce Back-Office: Catalog Pipeline, Invoicing & Returns",
         subhead: "Live deployment for an e-commerce brand — automated catalog copy, bank reconciliation in ERP, and self-service returns.",
@@ -443,13 +443,13 @@ const dict = {
     offeringTrainingLabel: "AI Prezentace & Workshopy",
     offeringTrainingTitle: "Exekutivní AI prezentace & trénink týmů",
     offeringTrainingText:
-      "Exekutivní přednášky pro představenstva a praktické workshopy pro provozní týmy. Žádný generický hype o ChatGPT — ukazujeme reálná čísla, fungování lokálních modelů a do 4 hodin společně postavíme funkční prototyp nad vašimi reálnými daty. 100 % ceny workshopu se v plné výši odečítá z následné realizace.",
+      "Přednášky pro vedení a praktické workshopy pro provozní týmy. Žádný generický hype o ChatGPT — ukazujeme reálná čísla, fungování lokálních modelů a do 4 hodin společně postavíme funkční prototyp nad vašimi reálnými daty. 100 % ceny workshopu se v plné výši odečítá z následné realizace.",
     offeringOnpremTitle: "On-Premise AI",
     offeringOnpremText:
       "Stejní AI agenti a modely nasazení přímo na vašem hardwaru nebo ve vašem privátním cloudu — pro data, která nemohou opustit budovu. Žádná cesta do veřejného cloudu, žádná závislost na jednom modelovém dodavateli.",
     bookCallBtn: "Domluvit hovor",
     pgApproachEyebrow: "PŘÍSTUP",
-    pgApproachTitle: "Tři věci, které skutečně nasadíme — ne tři slidy ve strategii",
+    pgApproachTitle: "Co skutečně nasadíme — ne slidy ve strategii",
     pgApproachSub: "Vybíráme jednu bolest, kterou umíme vyřešit za týdny, ne kvartály, a napojíme ji na to, co už ve firmě funguje.",
     pgProcessEyebrow: "PRŮBĚH",
     pgProcessTitle: "Jak vypadá spolupráce v čase",
@@ -654,7 +654,7 @@ const dict = {
         demoUrl: "/demo/developer?lang=en",
       },
       {
-        kicker: "V PROVOZU",
+        kicker: "V PROVOZU & BLUEPRINT",
         tag: "E-COMMERCE & LOGISTIKA",
         title: "Katalogová AI pipeline, fakturace v ERP a samoobslužné vratky",
         subhead: "Reálné nasazení pro e-commerce: produktové popisy a fotky se schválením, párování plateb a faktur v ERP a kanál vratek.",
@@ -750,7 +750,7 @@ const dict = {
     workshopBannerEyebrow: "EXEKUTIVNÍ VZDĚLÁVÁNÍ & STRATEGICKÝ VSTUP",
     workshopBannerTitle: "Hledáte nejprve inspiraci pro vedení nebo proškolení klíčového týmu?",
     workshopBannerSub:
-      "Přednášíme pro představenstva a vedeme intenzivní hands-on workshopy pro management i provozní specialisty. Žádný generický hype — ukazujeme reálnou ekonomiku AI, fungování lokálních modelů a do 4 hodin společně postavíme funkční prototyp nad vašimi reálnými daty.",
+      "Připravíme přednášku pro vedení a vedeme intenzivní hands-on workshopy pro management i provozní specialisty. Žádný generický hype — ukazujeme reálnou ekonomiku AI, fungování lokálních modelů a do 4 hodin společně postavíme funkční prototyp nad vašimi reálnými daty.",
     workshopBannerItem1: "60–90 min Keynote pro Board & C-Level (ekonomika AI, bezpečnost dat, reálná čísla z provozu firem)",
     workshopBannerItem2: "Hands-on workshop (6–10 lidí) se stavbou prototypu nad vašimi daty do 4 hodin",
     workshopBannerItem3: "100 % ceny workshopu se v plné výši odečítá z následné realizace",

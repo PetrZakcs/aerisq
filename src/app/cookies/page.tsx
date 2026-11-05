@@ -251,7 +251,7 @@ export default async function CookiesPage({
                   <td style={{ padding: "10px 12px" }}>{isEn ? "Analytics" : "Analytické"}</td>
                   <td style={{ padding: "10px 12px" }}>Google Analytics</td>
                   <td style={{ padding: "10px 12px" }}>{isEn ? "24h – 2 years" : "24 h – 2 roky"}</td>
-                  <td style={{ padding: "10px 12px" }}>{isEn ? "Anonymous traffic volume measurement (opt-in only)" : "Anonymizované měření návštěvnosti (pouze při souhlasu)"}</td>
+                  <td style={{ padding: "10px 12px" }}>{isEn ? "Pseudonymous traffic volume measurement (opt-in only)" : "Pseudonymizované měření návštěvnosti (pouze při souhlasu)"}</td>
                 </tr>
               </tbody>
             </table>

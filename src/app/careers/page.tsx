@@ -18,6 +18,27 @@ export async function generateMetadata({ searchParams }: { searchParams: Promise
         en: "https://aerisq.cz/careers?lang=en",
       },
     },
+    openGraph: {
+      title: c.metaTitle,
+      description: c.metaDesc,
+      url: "https://aerisq.cz/careers",
+      siteName: "AerisQ",
+      type: "website",
+      images: [
+        {
+          url: "https://aerisq.cz/og-image.png",
+          width: 1200,
+          height: 630,
+          alt: "Kariéra v AerisQ",
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: c.metaTitle,
+      description: c.metaDesc,
+      images: ["https://aerisq.cz/og-image.png"],
+    },
   };
 }
 

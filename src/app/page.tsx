@@ -7,14 +7,42 @@ import SectorsPreview from "@/components/home/SectorsPreview";
 import AboutPeople from "@/components/home/AboutPeople";
 import CompareTable from "@/components/home/CompareTable";
 import AuditCta from "@/components/home/AuditCta";
+import { JsonLd, buildFaqPageSchema } from "@/components/seo/JsonLd";
 
 export const metadata: Metadata = {
+  title: "AerisQ — Asistivní AI pro firemní provoz & Integrace do ERP",
+  description:
+    "AI automatizace firemních procesů bez výměny vašeho ERP. Asistivní AI agenti pro výrobu, e-commerce, reality a hotelnictví s garancí funkčního pilota do 14 pracovních dnů.",
   alternates: {
     canonical: "https://aerisq.cz",
     languages: {
       cs: "https://aerisq.cz",
       en: "https://aerisq.cz/?lang=en",
     },
+  },
+  openGraph: {
+    title: "AerisQ — Asistivní AI pro firemní provoz & Integrace do ERP",
+    description:
+      "AI automatizace firemních procesů bez výměny vašeho ERP. Asistivní AI agenti pro výrobu, e-commerce, reality a hotelnictví s garancí funkčního pilota do 14 pracovních dnů.",
+    url: "https://aerisq.cz",
+    siteName: "AerisQ",
+    type: "website",
+    locale: "cs_CZ",
+    images: [
+      {
+        url: "https://aerisq.cz/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "AerisQ — Asistivní AI pro firemní provoz",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "AerisQ — Asistivní AI pro firemní provoz & Integrace do ERP",
+    description:
+      "AI automatizace firemních procesů bez výměny vašeho ERP. Asistivní AI agenti pro výrobu, e-commerce, reality a hotelnictví s garancí funkčního pilota do 14 pracovních dnů.",
+    images: ["https://aerisq.cz/og-image.png"],
   },
 };
 
@@ -35,9 +63,11 @@ export default async function Home({
 }) {
   const lang = resolveLang((await searchParams).lang);
   const t = getDictionary(lang);
+  const faqSchema = buildFaqPageSchema(t.homeFaqItems);
 
   return (
     <main className="attio-grid-bg">
+      {faqSchema && <JsonLd data={faqSchema} />}
       <StatusBar t={t} />
       {/* 01 // Hlavní message: Hero & interaktivní 3-kroková pipeline pro 4 obory */}
       <Hero t={t} />

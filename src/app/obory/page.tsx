@@ -32,6 +32,22 @@ export async function generateMetadata({
       url: isCs ? "https://aerisq.cz/obory" : "https://aerisq.cz/industries",
       siteName: "AerisQ",
       type: "website",
+      images: [
+        {
+          url: "https://aerisq.cz/og-image.png",
+          width: 1200,
+          height: 630,
+          alt: "Specializovaná odvětví AerisQ",
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: isCs ? "Specializovaná odvětví & Oborová řešení · AerisQ" : "Specialized Industry Verticals · AerisQ",
+      description: isCs
+        ? "AI agenti a systémová integrace nasazená přímo do vašeho oborového provozu."
+        : "Specialized AI agents and automated workflow layers deployed directly into your production ERP.",
+      images: ["https://aerisq.cz/og-image.png"],
     },
   };
 }

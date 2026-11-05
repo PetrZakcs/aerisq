@@ -33,6 +33,22 @@ export async function generateMetadata({
       url: isCs ? "https://aerisq.cz/nabidka" : "https://aerisq.cz/services",
       siteName: "AerisQ",
       type: "website",
+      images: [
+        {
+          url: "https://aerisq.cz/og-image.png",
+          width: 1200,
+          height: 630,
+          alt: "Nabídka služeb AerisQ",
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: isCs ? "Nabídka služeb & Inženýrské modely · AerisQ" : "Services & Engineering Solutions · AerisQ",
+      description: isCs
+        ? "Asistivní AI vrstva nad podnikovým ERP, on-premise nasazení a workshopy."
+        : "Assistive AI layers over enterprise ERP, on-premise deployment and masterclasses.",
+      images: ["https://aerisq.cz/og-image.png"],
     },
   };
 }

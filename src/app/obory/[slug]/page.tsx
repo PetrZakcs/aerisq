@@ -4,6 +4,12 @@ import { getDictionary, resolveLang } from "@/lib/i18n";
 import { sectorMenuItems, SECTOR_SLUGS_CS, SECTOR_SLUGS_EN } from "@/lib/nav";
 import { sectorPages } from "@/lib/pageContent";
 import PgDetailTemplate from "@/components/pages/PgDetailTemplate";
+import {
+  JsonLd,
+  buildServiceSchema,
+  buildFaqPageSchema,
+  buildBreadcrumbSchema,
+} from "@/components/seo/JsonLd";
 
 const SLUG_TO_KEY: Record<string, string> = {
   ...Object.fromEntries(Object.entries(SECTOR_SLUGS_CS).map(([k, v]) => [v, k])),
@@ -98,16 +104,39 @@ export default async function SectorDetailPage({
   const content = data[lang];
   const relatedLinks = sectorMenuItems(t, lang).filter((i) => i.key !== key);
 
+  const canonicalPath = lang === "cs"
+    ? `/obory/${SECTOR_SLUGS_CS[key] || slug}`
+    : `/industries/${SECTOR_SLUGS_EN[key] || slug}`;
+  const canonicalUrl = `https://aerisq.cz${canonicalPath}`;
+
+  const serviceSchema = buildServiceSchema({
+    name: content.title,
+    description: content.heroSub,
+    url: canonicalUrl,
+    serviceType: "Asistivní AI & Enterprise ERP Integrace",
+  });
+  const faqSchema = buildFaqPageSchema(content.faq);
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    { name: "AerisQ", url: "https://aerisq.cz" },
+    { name: lang === "en" ? "Industries" : "Obory", url: `https://aerisq.cz/${lang === "en" ? "industries" : "obory"}` },
+    { name: content.title, url: canonicalUrl },
+  ]);
+
+  const pageSchemas = [serviceSchema, faqSchema, breadcrumbSchema].filter(Boolean) as Record<string, unknown>[];
+
   return (
-    <PgDetailTemplate
-      t={t}
-      lang={lang}
-      content={content}
-      relatedLabel={t.navSectors}
-      relatedEyebrow={lang === "en" ? "03 · SECTORS" : "03 · ODVĚTVÍ"}
-      relatedLinks={relatedLinks}
-      auditHref="/#audit"
-    />
+    <>
+      <JsonLd data={pageSchemas} />
+      <PgDetailTemplate
+        t={t}
+        lang={lang}
+        content={content}
+        relatedLabel={t.navSectors}
+        relatedEyebrow={lang === "en" ? "03 · SECTORS" : "03 · ODVĚTVÍ"}
+        relatedLinks={relatedLinks}
+        auditHref="/#audit"
+      />
+    </>
   );
 }
 

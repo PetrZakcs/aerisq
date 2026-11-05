@@ -861,7 +861,7 @@ export const offeringTrainingContent: ByLang<PgDetailContent> = {
     faq: [
       { q: "Jaký je rozdíl mezi exekutivní přednáškou a tréninkovým workshopem?", a: "Exekutivní přednáška (Keynote, 60–90 min) je určena pro vedení firem, představenstva a strategické porady — jejím cílem je otevřít oči, ukázat tvrdá čísla z trhu, rozebrat ekonomiku a bezpečnost AI a nastavit strategii. Tréninkový workshop (půlden až 2 dny) je naopak praktická práce v malých skupinách u počítačů, kde s vašimi lidmi stavíme prototypy a učíme je nástroje ovládat." },
       { q: "Musíme mít AI nástroj už nasazený?", a: "Vůbec ne — nemusíte mít předem připravený žádný nástroj. Přímo během workshopů s vaším týmem prozkoumáme vaše každodenní procesy a společně postavíme první funkční prototyp nebo AI agenta přímo nad vašimi reálnými daty (tabulky, smlouvy, výkresy, CRM). Váš tým si nástroj okamžitě osahá v praxi, uvidíte měřitelný přínos i úsporu času a následně vám pomůžeme řešení překlopit do plnohodnotného produkčního provozu a dlouhodobé integrace." },
-      { q: "Kolik lidí se může přednášky či workshopu zúčastnit?", a: "Přednášíme pro vedení, management i celé týmy firem. U praktických hands-on workshopů doporučujeme menší skupiny po 6 až 10 účastnících, aby se inženýr mohl věnovat každému u jeho obrazovky." },
+      { q: "Kolik lidí se může přednášky či workshopu zúčastnit?", a: "Připravujeme přednášky pro vedení, management i celé týmy firem. U praktických hands-on workshopů doporučujeme menší skupiny po 6 až 10 účastnících, aby se inženýr mohl věnovat každému u jeho obrazovky." },
       { q: "Jak probíhá navazující spolupráce po přednášce?", a: "100 % částky zaplacené za úvodní workshop nebo audit se v plné výši započítává jako kredit na následný ostrý vývoj a nasazení systému. Pokud se rozhodnete ve vývoji pokračovat, máte workshop de facto zdarma." },
     ],
   },
@@ -1127,7 +1127,7 @@ export const realestateContent: ByLang<PgDetailContent> = {
       { title: "Analýza vašeho provozu a toku dat", desc: "Detailní mapa procesů mezi akvizicí, kalkulacemi, stavbou a prodejem s identifikací úzkých hrdel." },
       { title: "Kalkulace úspory hodin a marže", desc: "Konkrétní vyčíslení úspory kalkulantů a zrychlení akvizičního cyklu z vašich reálných čísel." },
       { title: "Architektura technického řešení", desc: "Návrh napojení na ČÚZK, rozpočtový software (RTS/KROS) a vaše CRM s garancí bezpečnosti dat." },
-      { title: "Start vývoje a dodávka pilotu", desc: "Spuštění vývoje podle schváleného harmonogramu s prvním použitelným výstupem do 14 dnů." },
+      { title: "Start vývoje a dodávka pilotu", desc: "Spuštění vývoje podle schváleného harmonogramu s prvním použitelným výstupem do 14 pracovních dnů." },
     ],
     faq: [
       { q: "Proč na analýzu parcel nestačí běžné webové scrapování nebo obecné mapové nástroje?", a: "Katastr nemovitostí (ČÚZK) a územní plánování nejsou jednoduché tabulky — jde o komplexní vektorové polygony, ochranná pásma, věcná břemena a prostorové regulativy. Dlouhodobě se specializujeme na geoinformatiku a dálkový průzkum Země (DPZ). Stavíme specializované prostorové pipeline napojené na WFS/WMS a RÚIAN, které dokáží v milisekundách zkombinovat geometrii parcely s cenovými mapami a územním plánem bez ručního klikání." },
@@ -1195,7 +1195,7 @@ export const ecommerceContent: ByLang<PgDetailContent> = {
     heroSub:
       "Zmapujeme vaše objednávkové a skladové toky a nasadíme AI agenty přímo nad váš e-shop a účetní ERP — automatizovaná správa produktového katalogu z feedů, bezobslužná fakturace, párování plateb z banky a samoobslužné vratky pro zákazníky. Jako navazující blueprint nabízíme chytrou expedici a wave picking.",
     caseStudy: {
-      kicker: "UKÁZKOVÉ ŘEŠENÍ & BLUEPRINT · E-COMMERCE & LOGISTIKA",
+      kicker: "V PROVOZU & BLUEPRINT · E-COMMERCE & LOGISTIKA",
       title: "Systém pro e-shop: Katalogová AI pipeline, bezobslužná fakturace, párování plateb a portál vratek",
       desc: "Příprava na sezónní špičky: automatické čištění produktových fotek i textů z dodavatelských feedů, bezobslužná fakturace, spolehlivé párování plateb z banky a samoobslužný portál vratek. Navazující blueprint: optimalizace expedice přes Balíkobot.",
       kpi: "DO 3 S / VZOR",
@@ -1244,7 +1244,7 @@ export const ecommerceContent: ByLang<PgDetailContent> = {
     heroSub:
       "We analyze your order and catalog workflows, deploying assistive AI agents directly over your e-commerce store and accounting ERP — automated product catalog enrichment, zero-touch invoicing, bank payment matching, and self-service customer returns. As an architectural blueprint, we also design intelligent warehouse wave picking.",
     caseStudy: {
-      kicker: "SOLUTION BLUEPRINT · E-COMMERCE & LOGISTICS",
+      kicker: "LIVE IN PRODUCTION & BLUEPRINT · E-COMMERCE & LOGISTICS",
       title: "Operating System for E-Commerce: Catalog AI Pipeline, Zero-Touch Invoicing, Payment Sync & Returns Portal",
       desc: "Peak season preparation for retail operations: automated catalog ingestion from supplier feeds, studio photo enhancement, zero-touch bank reconciliation, and self-service returns. Architectural blueprint: courier wave picking via Balíkobot.",
       kpi: "< 3 S / RECORD",

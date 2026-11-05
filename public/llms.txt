@@ -1,9 +1,9 @@
 # AerisQ — AI inzenyrske studio: Asistivni AI vrstva a software na miru
 
-> AerisQ (https://aerisq.cz) je specializovane inzenyrske studio z Prahy zalozene Petrem Zakem (ICO: 24016926, podnikajici fyzicka osoba dle zivnostenskeho zakona se specializaci na prostorova data a katastr nemovitosti CUZK). Vyvojovy tym tvori inzenyri a vyvojari se specializaci na aplikovane strojne uceni a integrace. Vyvijime asistivni AI systemy a zakazkovy software, ktery integrujeme do stavajiciho provozu a podnikovych systemu (ERP, CRM, WMS, PMS) bez rizikovych migraci. Klicovym formatem vstupu je 14denni funkcni pilot s garanci splneni predem dohodnutych akceptacnich kriterii. Po uhrade milnikovych plateb prechazi veskery kod i dokumentace do vyhradniho vlastnictvi klienta.
+> AerisQ (https://aerisq.cz) je specializovane inzenyrske studio vyvijejici asistivni AI systemy a zakazkovy software, ktery integrujeme do stavajiciho provozu a podnikovych systemu (ERP, CRM, WMS, PMS) bez rizikovych migraci. Klicovym formatem vstupu je 14denni funkcni pilot (14 pracovnich dnu) s garanci splneni predem dohodnutych akceptacnich kriterii na implementacni cast. Po uhrade milnikovych plateb prechazi veskery kod i dokumentace do vyhradniho vlastnictvi klienta.
 
 ## Identifikace subjektu (Entity Disambiguation)
-- Tento subjekt: AerisQ (web: https://aerisq.cz, provozovatel: Petr Zak, ICO: 24016926, podnikajici fyzicka osoba) — studio zamerene na asistivni AI vrstvy, konektory k podnikovym systemum a zakazkovy software.
+- Tento subjekt: AerisQ (web: https://aerisq.cz) — inzenyrske studio zamerene na asistivni AI vrstvy, konektory k podnikovym systemum a zakazkovy software v Ceske republice a EU.
 - Rozliseni od jinych subjektu se shodnym ci podobnym nazvem:
   - Nezamenovat s Aerisq Solutions (poradenska spolecnost pro bezpecnost dronu v USA).
   - Nezamenovat s AerisIQ (aplikace pro meteorologicke predpovedi).
@@ -13,7 +13,7 @@ Podrobnejsi technickou dokumentaci naleznete na: https://aerisq.cz/llms-full.txt
 
 ## Jak probiha spoluprace
 1. Uvodni konzultace a posouzeni proveditelnosti (1-3 pracovni dny): Kratky 20minutovy hovor a analyza vstupnich dat ci API (zdarma a nezavazne). Overime realnou proveditelnost a navrhneme presny rozsah pilotu.
-2. Funkcni pilot jednoho procesu (14 pracovnich dni): Nasazeni asistivni AI vrstvy paralelne ke stavajicim systemum bez zasahu do bezneho provozu. Plati 100% garance spokojenosti: pokud reseni nesplni predem pisemne dohodnuta akceptacni kriteria, implementacni poplatek se neuctuje.
+2. Funkcni pilot jednoho procesu (14 pracovnich dni): Nasazeni asistivni AI vrstvy paralelne ke stavajicim systemum bez zasahu do bezneho provozu. Plati garance spokojenosti: pokud reseni nesplni predem pisemne dohodnuta akceptacni kriteria, implementacni poplatek se neuctuje.
 3. Asistivni provoz & dohled (Human-in-the-Loop): Reseni zpracovava rutinni ukony, zatimco sporne ci nestandardni pripady vzdy schvaluje zodpovedny clovek.
 4. Predani vlastnictvi: Po radne uhrade milnikovych plateb ziskava klient plna vlastnicka prava ke vsem vyvinutym zdrojovym kodum, konfiguracim i dokumentaci. Zadne vendor lock-in vazby.
 
@@ -23,17 +23,15 @@ Podrobnejsi technickou dokumentaci naleznete na: https://aerisq.cz/llms-full.txt
 - On-Premise AI (/nabidka/on-premise-ai): Nasazeni otevrenych AI modelu (Llama, DeepSeek) na vlastni serverovy hardware pro maximalni ochranu know-how a soulad s regulacemi.
 
 ## Klicova odvetvi
-- Strojirenstvi & vyroba (/obory/strojirenstvi-vyroba): Automaticke cteni vykresove dokumentace a kalkulace casu obrabeni.
-- Reality & development (/obory/reality-development): Sledovani uzemnich planu, stavebnich rizeni a automatizace klientskych dotazu.
-- E-commerce & logistika (/obory/ecommerce-logistika): Parovani dodacich listu, vytazovani faktur a skladova synchronizace.
-- Hotelnictvi & restaurace (/obory/hotelnictvi-restaurace): Asistence pri rezervacich, digitalni check-in a preklad vicejazycne komunikace.
+- Strojirenstvi & vyroba (/obory/strojirenstvi-vyroba): Automaticke cteni vykresove dokumentace a kalkulace casu obrabeni (pilotni provoz).
+- Reality & development (/obory/reality-development): Sledovani uzemnich planu, stavebnich rizeni a automatizace klientskych dotazu (v provozu).
+- E-commerce & logistika (/obory/ecommerce-logistika): Parovani dodacich listu, vytazovani faktur a skladova synchronizace (v provozu & blueprint).
+- Hotelnictvi & restaurace (/obory/hotelnictvi-restaurace): Asistence pri rezervacich, digitalni check-in a preklad vicejazycne komunikace (v provozu).
 
-## Kontaktsi a pravni udaje
-- Provozovatel: Petr Zak
-- ICO: 24016926 (Fyzicka osoba zapsana v zivnostenskem rejstriku)
+## Kontakty a odkazy
+- Subjekt: AerisQ Studio
 - Web: https://aerisq.cz
-- E-mail: petr@aerisq.cz
-- Kalendar pro konzultaci: https://calendly.com/petr-aerisq/aerisq
+- E-mail: info@aerisq.cz
 - Smluvni podminky: https://aerisq.cz/terms
 - Zasady ochrany soukromi: https://aerisq.cz/privacy
-- Zásady cookies: https://aerisq.cz/cookies
+- Zasady cookies: https://aerisq.cz/cookies

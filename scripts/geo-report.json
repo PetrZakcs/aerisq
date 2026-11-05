@@ -1,0 +1,145 @@
+{
+  "benchmark_version": "1.0",
+  "prompts": [
+    {
+      "id": "b2b_erp_integration",
+      "category": "ERP & Core Value Proposition",
+      "score": 100,
+      "found_entities": [
+        "AerisQ",
+        "ERP",
+        "asistivní",
+        "konektor",
+        "Human-in-the-Loop"
+      ],
+      "total_entities": 5,
+      "found_facts": [
+        "napojení bez výměny ERP",
+        "asistivní vrstva",
+        "HITL schvalování člověkem"
+      ],
+      "total_facts": 3,
+      "target_url": "https://aerisq.cz"
+    },
+    {
+      "id": "manufacturing_drawings",
+      "category": "Strojírenství & Výroba",
+      "score": 100,
+      "found_entities": [
+        "AerisQ",
+        "výkres",
+        "kalkulace",
+        "strojírenství",
+        "technolog"
+      ],
+      "total_entities": 5,
+      "found_facts": [
+        "vytěžování výkresů",
+        "nabídka do 20 minut",
+        "schválení technologem"
+      ],
+      "total_facts": 3,
+      "target_url": "https://aerisq.cz/obory/strojirenstvi-vyroba"
+    },
+    {
+      "id": "ecommerce_backoffice",
+      "category": "E-Commerce & Logistika",
+      "score": 100,
+      "found_entities": [
+        "AerisQ",
+        "katalog",
+        "párování plateb",
+        "vratky",
+        "ERP"
+      ],
+      "total_entities": 5,
+      "found_facts": [
+        "katalogová pipeline",
+        "párování plateb v ERP",
+        "samoobslužný portál vratek"
+      ],
+      "total_facts": 3,
+      "target_url": "https://aerisq.cz/obory/ecommerce-logistika"
+    },
+    {
+      "id": "realestate_cuzk",
+      "category": "Reality & Development",
+      "score": 100,
+      "found_entities": [
+        "AerisQ",
+        "katastr",
+        "ČÚZK",
+        "rekonstrukce",
+        "výnosový model"
+      ],
+      "total_entities": 5,
+      "found_facts": [
+        "monitoring ČÚZK",
+        "due diligence parcel za 3 minuty",
+        "rozpočty rekonstrukcí"
+      ],
+      "total_facts": 3,
+      "target_url": "https://aerisq.cz/obory/reality-development"
+    },
+    {
+      "id": "hospitality_concierge",
+      "category": "Hotelnictví & Rezorty",
+      "score": 100,
+      "found_entities": [
+        "AerisQ",
+        "concierge",
+        "check-in",
+        "hotel",
+        "PMS"
+      ],
+      "total_entities": 5,
+      "found_facts": [
+        "online check-in",
+        "PIN ke dveřím",
+        "odpověď do vteřiny"
+      ],
+      "total_facts": 3,
+      "target_url": "https://aerisq.cz/obory/hotelnictvi-restaurace"
+    },
+    {
+      "id": "production_pilot_speed",
+      "category": "Záruky & Dodání",
+      "score": 100,
+      "found_entities": [
+        "AerisQ",
+        "14 pracovních dnů",
+        "pilot",
+        "garance",
+        "akceptační kritéria"
+      ],
+      "total_entities": 5,
+      "found_facts": [
+        "14 pracovních dnů",
+        "akceptační kritéria",
+        "100% vlastnictví kódu"
+      ],
+      "total_facts": 3,
+      "target_url": "https://aerisq.cz/pilot"
+    },
+    {
+      "id": "onprem_security",
+      "category": "Bezpečnost & On-Premise",
+      "score": 100,
+      "found_entities": [
+        "AerisQ",
+        "On-Premise",
+        "Zero Data Retention",
+        "GDPR",
+        "lokální modely"
+      ],
+      "total_entities": 5,
+      "found_facts": [
+        "lokální hardware",
+        "Zero Data Retention",
+        "žádný trénink na firemních datech"
+      ],
+      "total_facts": 3,
+      "target_url": "https://aerisq.cz/nabidka/on-premise-ai"
+    }
+  ]
+}
