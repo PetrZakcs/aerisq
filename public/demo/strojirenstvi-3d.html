@@ -1198,7 +1198,7 @@ const portal = {
     }
     // quote / accept
     T(`Cenová nabídka ${o.quoteNo}`, 60, 170, '700 30px Geist, sans-serif');
-    T(`k poptávce ${o.id} · platnost 14 dní · termín dodání ${o.delivery}`, 60, 202, '500 18px Geist, sans-serif', '#475569');
+    T(`k poptávce ${o.id} · platnost 14 pracovních dní · termín dodání ${o.delivery}`, 60, 202, '500 18px Geist, sans-serif', '#475569');
     R(60, 222, 904, 44, 8, '#e2e8f0');
     [['Položka', 76], ['Materiál', 420], ['Ks', 640], ['Cena / ks', 760], ['Celkem', 948]].forEach(([s, x], i) => T(s, x, 251, '600 15px Geist, sans-serif', '#475569', i > 1 ? 'right' : 'left'));
     o.items.forEach((it, i) => {

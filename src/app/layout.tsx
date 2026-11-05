@@ -16,7 +16,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "AerisQ — Asistivní AI pro firemní provoz & Integrace do ERP",
   description:
-    "AerisQ staví asistivní AI agenty napojené přímo na vaše firemní ERP, CRM a interní databáze. Zkracujeme manuální rutinu a garantujeme funkční pilot do 14 dnů s předem danými akceptačními kritérii.",
+    "AerisQ staví asistivní AI agenty napojené přímo na vaše firemní ERP, CRM a interní databáze. Zkracujeme manuální rutinu a garantujeme funkční pilot do 14 pracovních dnů s předem danými akceptačními kritérii.",
   icons: {
     icon: [
       { url: "/favicon.png", type: "image/png" },

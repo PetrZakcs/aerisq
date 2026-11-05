@@ -81,10 +81,10 @@ export default async function PilotPage({
         : "Pilot běží paralelně jako asistivní vrstva. Vaše stávající ERP, účetnictví i denní práce lidí pokračují beze změny a bez rizika výpadku provozu.",
     },
     {
-      title: isEn ? "100% Data Sovereignty in EU" : "100% bezpečnost a suverenita dat v EU",
+      title: isEn ? "EU Private Infrastructure & Data Privacy" : "Privátní EU infrastruktura a ochrana dat",
       desc: isEn
-        ? "Your operational data is never used to train external public models. We deploy on dedicated European private infrastructure (Frankfurt) or on-premise on your own hardware."
-        : "Vaše firemní data se nikdy nepoužívají k trénování cizích veřejných modelů. Nasazujeme na zabezpečené evropské infrastruktuře (Frankfurt) nebo on-premise na vašem vlastním hardware.",
+        ? "Your operational data is never used to train public models. We deploy on dedicated European private infrastructure or on-premise on your own hardware, with contracted zero-retention enterprise endpoints."
+        : "Vaše firemní data se nikdy nepoužívají k trénování cizích veřejných modelů. Nasazujeme na zabezpečené evropské privátní infrastruktuře nebo on-premise na vašem vlastním hardware se smluvní garancí Zero Data Retention.",
     },
     {
       title: isEn ? "Full Code & IP Ownership" : "Plné vlastnictví kódu a modelů",
@@ -129,7 +129,7 @@ export default async function PilotPage({
           <div style={{ maxWidth: 880, marginBottom: 40 }}>
             <div style={{ display: "inline-flex", marginBottom: 14 }}>
               <Badge variant="live">
-                {isEn ? "14-DAY PRODUCTION PILOT · RISK-FREE" : "14-DENNÍ PRODUKČNÍ PILOT · BEZ RIZIKA"}
+                {isEn ? "14-DAY PRODUCTION PILOT · TRANSPARENT TERMS" : "14-DENNÍ PRODUKČNÍ PILOT · SMLUVNÍ PODMÍNKY"}
               </Badge>
             </div>
 
@@ -234,8 +234,8 @@ export default async function PilotPage({
               {
                 val: "100%",
                 valEn: "100%",
-                lbl: isEn ? "VALUE SLA GUARANTEE" : "GARANCE SPOKOJENOSTI",
-                desc: isEn ? "Pay implementation fee only if target ROI is proven" : "Platba vázaná na prokázání očekávané časové úspory",
+                lbl: isEn ? "IMPLEMENTATION SLA" : "GARANCE NA IMPLEMENTACI",
+                desc: isEn ? "Implementation fee is settled only upon fulfilling pre-agreed acceptance criteria" : "Doplatek za implementaci hradíte pouze při splnění dohodnutých akceptačních kritérií",
               },
             ].map((m, idx) => (
               <SpotlightCard

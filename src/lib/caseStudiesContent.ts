@@ -111,7 +111,7 @@ export const caseStudyDetails: Record<string, ByLang<CaseStudyDetail>> = {
       impactMetrics: [
         { value: "Z 3 dnů na 20 min", label: "Zkrácení času na kalkulaci", sub: "Vytěžování výkresů & historie zakázek" },
         { value: "100 %", label: "Kontrola technologem (HITL)", sub: "Žádná nabídka neodchází bez schválení" },
-        { value: "+22 %", label: "Vyšší rychlost reakce", sub: "Odeslání nabídky v den poptávky" },
+        { value: "+28 %", label: "Vyšší konverze nabídek", sub: "Rychlejší nabídka rozhoduje o zisku zakázky" },
         { value: "< 1 s", label: "Odezva interní pipeline", sub: "Běh na privátní infrastruktuře" },
       ],
       demo2dTitle: "Spustit 2D kalkulační cockpit →",
@@ -178,7 +178,7 @@ export const caseStudyDetails: Record<string, ByLang<CaseStudyDetail>> = {
       impactMetrics: [
         { value: "3 days → 20 min", label: "Quoting turnaround cut", sub: "Drawing extraction & ERP matching" },
         { value: "100%", label: "Technologist sign-off (HITL)", sub: "No quote dispatched without review" },
-        { value: "+22%", label: "Faster quote turnaround", sub: "Same-day quote delivery to buyers" },
+        { value: "+28%", label: "Higher quote win-rate", sub: "Same-day quote turnaround wins the job" },
         { value: "< 1 s", label: "Pipeline retrieval latency", sub: "100% private infrastructure" },
       ],
       demo2dTitle: "Launch 2D Quoting Cockpit →",
@@ -247,7 +247,7 @@ export const caseStudyDetails: Record<string, ByLang<CaseStudyDetail>> = {
       impactMetrics: [
         { value: "100 %", label: "Schválení člověkem (HITL)", sub: "Kontrola popisků a fotek před publikací" },
         { value: "Do 3 s", label: "Zpracování vratky v portálu", sub: "Samoobslužné zadání a dobropis" },
-        { value: "Bez chyb", label: "Párování plateb v ERP", sub: "Automatické párování plateb k fakturám" },
+        { value: "> 99 %", label: "Úspěšnost párování plateb", sub: "Automatické párování plateb k fakturám v ERP" },
         { value: "1.2 s", label: "Generování štítků (Blueprint)", sub: "Příprava instrukce přes Balíkobot" },
       ],
       demo2dTitle: "Spustit 2D demo expedice →",
@@ -313,7 +313,7 @@ export const caseStudyDetails: Record<string, ByLang<CaseStudyDetail>> = {
       impactMetrics: [
         { value: "100%", label: "Human-in-the-Loop review", sub: "Catalog copy approved before publishing" },
         { value: "Under 3s", label: "Self-service return intake", sub: "Automated return code and credit note" },
-        { value: "Zero errors", label: "In ERP bank reconciliation", sub: "Automated payment matching" },
+        { value: "> 99%", label: "Payment match rate", sub: "Automated invoice and transfer matching in ERP" },
         { value: "1.2s", label: "Label generation (Blueprint)", sub: "Direct courier middleware stream" },
       ],
       demo2dTitle: "Launch 2D Dispatch Cockpit →",
@@ -345,7 +345,7 @@ export const caseStudyDetails: Record<string, ByLang<CaseStudyDetail>> = {
         "Plánování směn personálu a nákupu surovin probíhalo odhadem s vysokými odpisy",
       ],
       solutionTitle: "Řešení a architektura s AerisQ",
-      solutionDesc: "Multimodální 24/7 AI concierge ve 20+ jazycích napojený na PMS odbavuje dotazy a nabízí doplňkové služby. Kuchař vyfotí dodací list mobilem a příjemka se do 4 sekund zapíše do pokladního systému.",
+      solutionDesc: "Asistivní AI concierge ve 20+ jazycích napojený na PMS připravuje koncepty odpovědí ke schválení personálem (Human-in-the-Loop) a usnadňuje rezervace wellness. Kuchař vyfotí dodací list mobilem a příjemka se do 4 sekund zaeviduje do pokladního skladu.",
       solutionPoints: [
         "24/7 vícejazyčný concierge s eskalací citlivých požadavků na personál (Human-in-the-Loop)",
         "Okamžité vytěžení papírového dodáku z fotky mobilním telefonem přímo do pokladního a skladového systému",
@@ -357,7 +357,7 @@ export const caseStudyDetails: Record<string, ByLang<CaseStudyDetail>> = {
         {
           step: "KROK 01",
           title: "24/7 Hotelová pošta",
-          desc: "Příchozí dotazy z Bookingu, e-mailu i WhatsAppu jsou analyzovány RAG agentem. Rutinní dotazy zodpoví do 30 vteřin, nestandardní předá recepci.",
+          desc: "Příchozí dotazy z Bookingu, e-mailu i WhatsAppu analyzuje RAG agent. Do 30 vteřin připraví personálu recepce koncept odpovědi ve 20+ jazycích ke schválení jedním klikem (Human-in-the-Loop).",
           tag: "AI CONCIERGE",
         },
         {
@@ -421,7 +421,7 @@ export const caseStudyDetails: Record<string, ByLang<CaseStudyDetail>> = {
         {
           step: "STEP 01",
           title: "24/7 Guest Communication",
-          desc: "Inbound messages from Booking, email, and WhatsApp are processed via RAG. Routine questions answered in 30s; special requests routed to staff.",
+          desc: "Inbound messages from Booking, email, and WhatsApp are processed via RAG. Draft replies prepared for 1-click staff review in < 30s (Human-in-the-Loop).",
           tag: "AI CONCIERGE",
         },
         {
@@ -494,7 +494,7 @@ export const caseStudyDetails: Record<string, ByLang<CaseStudyDetail>> = {
         {
           step: "KROK 02",
           title: "Prověrka Katastru (ČÚZK)",
-          desc: "Přes WSGP API systém stáhne list vlastnictví, prověří věcná břemena, zástavní práva a územní plán stavebního úřadu.",
+          desc: "Přes WSGP API systém stáhne list vlastnictví, prověří věcná břemena a zástavní práva; územní plán napojuje přes mapové WMS/WFS služby měst.",
           tag: "ČÚZK DILIGENCE",
         },
         {
@@ -558,7 +558,7 @@ export const caseStudyDetails: Record<string, ByLang<CaseStudyDetail>> = {
         {
           step: "STEP 02",
           title: "Land Registry (ČÚZK) Diligence",
-          desc: "Direct API sync pulls title deeds, easements, mortgages, and municipal zoning codes directly from the national registry.",
+          desc: "Direct API sync pulls title deeds, easements, and liens via WSGP, cross-referencing zoning overlays via municipal spatial GIS services.",
           tag: "ČÚZK DILIGENCE",
         },
         {

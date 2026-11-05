@@ -67,8 +67,8 @@ export default async function PrivacyPage({
           }}
         >
           {isEn
-            ? "Last updated: October 2026 · Valid for EU & EEA operations"
-            : "Poslední aktualizace: Říjen 2026 · Platné pro EU a ČR"}
+            ? "Last updated: November 2026 · Valid for EU & EEA operations"
+            : "Poslední aktualizace: Listopad 2026 · Platné pro EU a ČR"}
         </p>
       </div>
 
@@ -197,7 +197,7 @@ export default async function PrivacyPage({
             </li>
             <li>
               <strong>{isEn ? "Enterprise AI Providers (upon client agreement):" : "Poskytovatelé cloudových AI modelů (dle volby klienta):"}</strong>{" "}
-              {isEn ? "OpenAI LLC, Anthropic PBC, or Microsoft Azure EU (strictly dedicated zero-retention enterprise endpoints with no data training)." : "OpenAI LLC, Anthropic PBC nebo Microsoft Azure EU (výhradně dedikované firemní API endpointy bez ukládání dat a bez trénování modelů)."}
+              {isEn ? "OpenAI LLC, Anthropic PBC, or Microsoft Azure EU (with contracted Zero Data Retention on enterprise accounts, or deployment of local open-weight models on client infrastructure; standard commercial APIs with 30-day logging are not used without prior client approval). No client data is ever used for model training." : "OpenAI LLC, Anthropic PBC nebo Microsoft Azure EU (se smluvně aktivovanou Zero Data Retention na enterprise účtu, případně běh lokálních open-source modelů na infrastruktuře klienta; standardní komerční API s 30denní retencí nepoužíváme bez předchozího souhlasu). Klientská data nikdy neslouží k trénování modelů."}
             </li>
           </ul>
           <p style={{ fontSize: 13.5, color: "#a1a1aa", marginTop: 8 }}>

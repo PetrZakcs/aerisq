@@ -67,8 +67,8 @@ export default async function CookiesPage({
           }}
         >
           {isEn
-            ? "Last updated: October 2026 · Valid for EU & EEA operations"
-            : "Poslední aktualizace: Říjen 2026 · Platné pro EU a ČR"}
+            ? "Last updated: November 2026 · Valid for EU & EEA operations"
+            : "Poslední aktualizace: Listopad 2026 · Platné pro EU a ČR"}
         </p>
       </div>
 
