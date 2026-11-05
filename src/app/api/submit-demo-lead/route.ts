@@ -5,6 +5,7 @@ import { insertRow } from '@/server/supabase';
 import { sendEmail } from '@/server/resend';
 import { escapeHtml, formatTableRow } from '@/server/text';
 import { syncLeadToGoogleSheets } from '@/server/googleSheets';
+import { extractGeoLocation } from '@/server/geo';
 
 export async function POST(request: Request) {
   if (!(await checkRateLimit(request, 'submit-demo-lead'))) {
@@ -103,6 +104,8 @@ export async function POST(request: Request) {
       .filter(Boolean)
       .join(' / ');
 
+    const geo = extractGeoLocation(request);
+
     const rows = [
       formatTableRow(
         'Jméno / Firma',
@@ -113,6 +116,7 @@ export async function POST(request: Request) {
         data.email ? `<a href="mailto:${e(data.email)}">${e(data.email)}</a>` : '–'
       ),
       formatTableRow('Telefon', phoneClean ? `<a href="tel:${e(phoneClean)}">${e(phoneClean)}</a>` : '–'),
+      formatTableRow('Lokalita / IP', `<strong>${e(geo.geoDisplay)}</strong>`),
       formatTableRow('Sektor / Demo', `<strong>${e(data.sector)}</strong> (${e(data.scenario)})`),
       platform ? formatTableRow('Platforma e-shopu', e(platform)) : '',
       data.roiContext ? formatTableRow('Kontext z kalkulačky', e(data.roiContext)) : '',

@@ -5,6 +5,7 @@ import { insertRow } from '@/server/supabase';
 import { sendEmail } from '@/server/resend';
 import { escapeHtml, formatTableRow } from '@/server/text';
 import { syncLeadToGoogleSheets } from '@/server/googleSheets';
+import { extractGeoLocation } from '@/server/geo';
 
 export async function POST(request: Request) {
   if (!(await checkRateLimit(request, 'submit-audit'))) {
@@ -81,6 +82,8 @@ export async function POST(request: Request) {
       ? `<a href="${e(webUrl)}">${e(webUrl)}</a>`
       : e(webUrl);
 
+    const geo = extractGeoLocation(request);
+
     const rows = [
       formatTableRow(
         'Jméno / Firma',
@@ -88,6 +91,7 @@ export async function POST(request: Request) {
       ),
       formatTableRow('E-mail', `<a href="mailto:${e(data.email)}">${e(data.email)}</a>`),
       formatTableRow('Telefon', phone ? `<a href="tel:${e(phone)}">${e(phone)}</a>` : '–'),
+      formatTableRow('Lokalita / IP', `<strong>${e(geo.geoDisplay)}</strong>`),
       formatTableRow('Web', webLink),
       formatTableRow('Zaměření', `<strong>${e(data.focus || '–')}</strong>`),
       formatTableRow('Popis problému', e(data.problem || '–').replace(/\n/g, '<br>')),
