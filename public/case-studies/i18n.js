@@ -268,7 +268,7 @@
 
     ecommerce: {
       cs: {
-        metaTitle: 'Ukázkové řešení: systém pro e-shop & logistiku — AerisQ',
+        metaTitle: 'V provozu & blueprint: systém pro e-shop & logistiku — AerisQ',
         metaDesc: 'Příprava na sezónu — automatická tvorba produktů i studiových fotek, expedice přes Balíkobot, bezobslužná fakturace přes API a AI zákaznická podpora.',
         crumbCurrent: 'Systém pro e-shop & logistiku',
         heroBadge: 'V PROVOZU & BLUEPRINT · E-COMMERCE & LOGISTIKA',
@@ -419,7 +419,7 @@
         finalCta: 'Rezervovat úvodní hovor →'
       },
       en: {
-        metaTitle: 'Solution Blueprint: Automation System for E-Commerce & Logistics — AerisQ',
+        metaTitle: 'Live in Production & Blueprint: Automation System for E-Commerce & Logistics — AerisQ',
         metaDesc: 'Peak season preparation — AI catalog onboarding and studio photo cleanup, Balíkobot courier dispatch, zero-touch invoicing via API, and AI support.',
         crumbCurrent: 'E-Commerce & Logistics System',
         heroBadge: 'LIVE IN PRODUCTION & BLUEPRINT · E-COMMERCE & LOGISTICS',

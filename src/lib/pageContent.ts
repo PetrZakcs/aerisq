@@ -89,8 +89,8 @@ export const serviceCaseStudyHighlights: ByLang<PgCaseStudyHighlight[]> = {
       kicker: "HOTELNICTVÍ & REZORTY",
       badge: "14 DNŮ MVP · ONLINE CHECK-IN",
       title: "Automatický AI Concierge, WhatsApp & online check-in v hotelovém PMS",
-      desc: "Plně funkční produkční webapp nasazená do 14 dnů. Hosté provedou check-in v mobilu, obdrží PIN ke dveřím a veškeré dotazy v 15 jazycích vyřídí AI concierge do 1,2 s.",
-      primaryKpi: "14 DNŮ",
+      desc: "Plně funkční produkční webapp nasazená do 14 pracovních dnů. Hosté provedou check-in v mobilu, obdrží PIN ke dveřím a veškeré dotazy v 15 jazycích vyřídí AI concierge do 1,2 s.",
+      primaryKpi: "14 PRAC. DNŮ",
       primaryKpiLabel: "Od návrhu po ostrý provoz s hosty",
       metrics: [
         { val: "1,2 s", lbl: "Odezva AI concierge" },
@@ -605,9 +605,9 @@ export const offeringMvpContent: ByLang<PgDetailContent> = {
     eyebrow: "NABÍDKA · RYCHLÉ PROTOTYPOVÁNÍ",
     title: "Rychlé prototypování",
     heroSub:
-      "Když transformace potřebuje nový interní nástroj, ne jen napojení na existující systémy, postavíme ho rychle — na stacku Next.js 16, React 19, TypeScript, Python a Supabase. První funkční verze v provozu do 14 dnů, s dvoutýdenními deployment review, a podporu neukončujeme dřív, než ji tým reálně používá.",
+      "Když transformace potřebuje nový interní nástroj, ne jen napojení na existující systémy, postavíme ho rychle — na stacku Next.js 16, React 19, TypeScript, Python a Supabase. První funkční verze v provozu do 14 pracovních dnů, s dvoutýdenními deployment review, a podporu neukončujeme dřív, než ji tým reálně používá.",
     metrics: [
-      { val: "14 dnů", lbl: "Od kickoffu k funkční v1", sub: "Plnohodnotný klikatelný nástroj nasazený na produkčním stagingu Vercel" },
+      { val: "14 prac. dnů", lbl: "Od kickoffu k funkční v1", sub: "Plnohodnotný klikatelný nástroj nasazený na produkčním stagingu Vercel" },
       { val: "2 týdny", lbl: "Sprintový cyklus reviews", sub: "Pravidelné nasazení nových verzí s možností okamžité úpravy směru" },
       { val: "-60 %", lbl: "Zkrácení time-to-market", sub: "Oproti tradičnímu 4–6měsíčnímu cyklu klasických softwarových agentur" },
       { val: "100 %", lbl: "Vlastnictví repozitáře", sub: "Plné vlastnictví kódu a dokumentace po zaplacení milníků bez vendor lock-inu" },

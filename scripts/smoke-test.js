@@ -42,7 +42,7 @@ async function main() {
   });
   await check('GET /case-studies/ecommerce serves the case study, not the homepage', async () => {
     const res = await fetch(`${BASE}/case-studies/ecommerce`);
-    return res.status === 200 && (await res.text()).includes('Ukázkové řešení: systém pro e-shop');
+    return res.status === 200 && (await res.text()).includes('systém pro e-shop & logistiku');
   });
   await check('GET /case-studies/strojirenstvi serves the case study, not the homepage', async () => {
     const res = await fetch(`${BASE}/case-studies/strojirenstvi`);

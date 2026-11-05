@@ -175,10 +175,17 @@ const dict = {
     stackErpLabel: "SUPPORTED ERP & ENTERPRISE SYSTEMS",
     stackAiLabel: "AI, ORCHESTRATION & CODE INFRASTRUCTURE",
 
-    aboutEyebrow: "ENGINEERING EXPERTISE",
-    aboutTitle: "Deep technical expertise paired with real-world business acumen.",
+    aboutEyebrow: "ABOUT US & LEADERSHIP",
+    aboutTitle: "The Engineering Leadership Behind AerisQ.",
     aboutSub:
-      "We don't put layers of intermediaries between you and the solution. You work directly with a team combining applied machine learning, engineering foundations, and a practical understanding of commercial operations.",
+      "We don't put layers of intermediaries between you and the solution. You work directly with the engineer who architectures, integrates, and guarantees system reliability in live production.",
+    aboutFounderBadge: "FOUNDER & LEAD ENGINEER",
+    aboutFounderName: "Petr Žák",
+    aboutFounderRole: "Founder & Lead Systems Integration Engineer",
+    aboutFounderBio:
+      "I engineer practical automation and AI systems for companies that need to eliminate tens of hours of manual overhead without risky experiments. I handle project scoping and system architecture directly with leadership, without intermediary sales layers.",
+    aboutFounderPill1: "Direct Engineering Access",
+    aboutFounderPill2: "Prague, CZ · EU Coverage (CET)",
     aboutBizTitle: "APPLIED MACHINE LEARNING & PRIVATE LLMs",
     aboutBizRole: "APPLIED MACHINE LEARNING · PRIVATE MODELS & EMBEDDINGS",
     aboutBizDesc:
@@ -600,10 +607,17 @@ const dict = {
     stackErpLabel: "PODPOROVANÁ ERP & PODNIKOVÉ SYSTÉMY",
     stackAiLabel: "AI, AUTOMATIZACE & INŽENÝRSKÁ INFRASTRUKTURA",
 
-    aboutEyebrow: "INŽENÝRSKÁ EXPERTÍZA",
-    aboutTitle: "Technologická expertíza propojená s reálným byznysem.",
+    aboutEyebrow: "O NÁS & VEDENÍ",
+    aboutTitle: "Lidé a inženýrská expertíza za AerisQ.",
     aboutSub:
-      "Nestavíme mezi vás a řešení vrstvy zprostředkovatelů. Jednáte přímo s týmem, který kombinuje aplikované strojové učení, inženýrské zázemí a praktické porozumění chodu firem.",
+      "Nestavíme mezi vás a řešení vrstvy zprostředkovatelů. Jednáte přímo s člověkem, který systém navrhuje, integruje a ručí za jeho stabilitu v provozu.",
+    aboutFounderBadge: "ZAKLADATEL & LEAD INŽENÝR",
+    aboutFounderName: "Petr Žák",
+    aboutFounderRole: "Zakladatel & Inženýr systémové integrace",
+    aboutFounderBio:
+      "Stavím funkční automatizace a AI systémy pro firmy, které nechtějí zkoušet experimenty, ale potřebují reálně ušetřit desítky hodin manuální práce měsíčně. Se zákazníky řeším zadání i technickou architekturu přímo bez obchodních mezičlánků.",
+    aboutFounderPill1: "Přímé inženýrské jednání bez obchodníků",
+    aboutFounderPill2: "Praha, ČR · Působnost v celé EU (CET)",
     aboutBizTitle: "APLIKOVANÉ STROJOVÉ UČENÍ & LOKÁLNÍ MODELY",
     aboutBizRole: "APLIKOVANÉ STROJOVÉ UČENÍ · PRIVÁTNÍ MODELY & EMBEDDINGY",
     aboutBizDesc:

@@ -249,7 +249,7 @@ export default function CookieConsent() {
                     </>
                   ) : (
                     <>
-                      Tento web využívá nezbytné technické cookies pro spolehlivý chod rozhraní a volitelné analytické cookies pro anonymní měření návštěvnosti. Striktně dodržujeme zásadu Zero Data Retention — data nikdy nepředáváme k trénování AI. Více v{" "}
+                      Tento web využívá nezbytné technické cookies pro spolehlivý chod rozhraní a volitelné analytické cookies pro pseudonymizované měření návštěvnosti. Striktně dodržujeme zásadu Zero Data Retention — data nikdy nepředáváme k trénování AI. Více v{" "}
                       <Link
                         href={cookiesUrl}
                         style={{ color: "#34d399", textDecoration: "underline", textUnderlineOffset: 3 }}

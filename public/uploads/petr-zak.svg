@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#141a17" />
+      <stop offset="50%" stop-color="#0a0c0e" />
+      <stop offset="100%" stop-color="#050607" />
+    </linearGradient>
+    <linearGradient id="emeraldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34d399" />
+      <stop offset="100%" stop-color="#059669" />
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="40%" r="50%">
+      <stop offset="0%" stop-color="rgba(52, 211, 153, 0.25)" />
+      <stop offset="100%" stop-color="rgba(52, 211, 153, 0)" />
+    </radialGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="160" height="160" rx="80" fill="url(#bgGrad)" />
+  <circle cx="80" cy="80" r="78" fill="none" stroke="rgba(52, 211, 153, 0.3)" stroke-width="2" />
+  <circle cx="80" cy="70" r="55" fill="url(#glow)" />
+
+  <!-- Stylized Engineer Head Silhouette -->
+  <!-- Head -->
+  <circle cx="80" cy="62" r="28" fill="#27272a" stroke="rgba(255,255,255,0.1)" stroke-width="1.5" />
+  
+  <!-- Hair / Glasses / Modern outline -->
+  <path d="M56 58 C56 42, 66 32, 80 32 C94 32, 104 42, 104 58 C100 48, 90 44, 80 44 C70 44, 60 48, 56 58 Z" fill="#3f3f46" />
+  
+  <!-- Modern Glasses frame in brand accent -->
+  <rect x="62" y="56" width="14" height="9" rx="2" fill="none" stroke="#34d399" stroke-width="1.8" />
+  <rect x="84" y="56" width="14" height="9" rx="2" fill="none" stroke="#34d399" stroke-width="1.8" />
+  <line x1="76" y1="60" x2="84" y2="60" stroke="#34d399" stroke-width="1.8" />
+
+  <!-- Shoulders / Torso -->
+  <path d="M38 136 C38 106, 56 98, 80 98 C104 98, 122 106, 122 136 Z" fill="#18181b" stroke="rgba(255,255,255,0.08)" stroke-width="1.5" />
+  <!-- Collar accent -->
+  <path d="M72 98 L80 114 L88 98" fill="none" stroke="#34d399" stroke-width="1.5" stroke-linecap="round" />
+</svg>
