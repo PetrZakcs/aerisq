@@ -14,9 +14,17 @@ import "./globals.css";
 // "same" font. Pixel fidelity with legacy is the hard requirement here, so this reproduces
 // legacy's exact font-loading mechanism instead of using the Next.js-recommended approach.
 export const metadata: Metadata = {
+  metadataBase: new URL("https://aerisq.cz"),
   title: "AerisQ — Asistivní AI pro firemní provoz & Integrace do ERP",
   description:
     "AerisQ staví asistivní AI agenty napojené přímo na vaše firemní ERP, CRM a interní databáze. Zkracujeme manuální rutinu a garantujeme funkční pilot do 14 pracovních dnů s předem danými akceptačními kritérii.",
+  alternates: {
+    canonical: "https://aerisq.cz",
+    languages: {
+      "cs": "https://aerisq.cz",
+      "en": "https://aerisq.cz/?lang=en",
+    },
+  },
   icons: {
     icon: [
       { url: "/favicon.png", type: "image/png" },

@@ -1,7 +1,40 @@
+import type { Metadata } from "next";
 import Link from "@/components/LangLink";
 import { getDictionary, resolveLang } from "@/lib/i18n";
 import { SECTOR_SLUGS_CS, SECTOR_SLUGS_EN } from "@/lib/nav";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
+
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+}): Promise<Metadata> {
+  const lang = resolveLang((await searchParams).lang);
+  const isCs = lang === "cs";
+
+  return {
+    title: isCs ? "Specializovaná odvětví & Oborová řešení · AerisQ" : "Specialized Industry Verticals · AerisQ",
+    description: isCs
+      ? "AI agenti a systémová integrace nasazená přímo do vašeho oborového provozu — bez zdlouhavých migrací a bez výměny zaběhnutých ERP systémů."
+      : "Specialized AI agents and automated workflow layers deployed directly into your production ERP and operational software.",
+    alternates: {
+      canonical: isCs ? "https://aerisq.cz/obory" : "https://aerisq.cz/industries",
+      languages: {
+        "cs": "https://aerisq.cz/obory",
+        "en": "https://aerisq.cz/industries",
+      },
+    },
+    openGraph: {
+      title: isCs ? "Specializovaná odvětví & Oborová řešení · AerisQ" : "Specialized Industry Verticals · AerisQ",
+      description: isCs
+        ? "AI agenti a systémová integrace nasazená přímo do vašeho oborového provozu."
+        : "Specialized AI agents and automated workflow layers deployed directly into your production ERP.",
+      url: isCs ? "https://aerisq.cz/obory" : "https://aerisq.cz/industries",
+      siteName: "AerisQ",
+      type: "website",
+    },
+  };
+}
 
 const accent = "#34d399";
 

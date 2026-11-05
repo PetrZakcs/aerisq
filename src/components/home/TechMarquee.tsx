@@ -120,7 +120,7 @@ const tier1: Chip[] = [
 
 const tier2: Chip[] = [
   { img: "https://cdn.simpleicons.org/anthropic", label: "Anthropic Claude" },
-  { img: "https://cdn.simpleicons.org/openai", label: "OpenAI GPT-4o" },
+  { img: "https://cdn.simpleicons.org/openai", label: "OpenAI & Azure AI" },
   { img: "https://cdn.simpleicons.org/python", label: "Python" },
   { img: "https://cdn.simpleicons.org/n8n", label: "n8n Orchestration" },
   { img: "https://cdn.simpleicons.org/langchain", label: "LangChain & RAG" },

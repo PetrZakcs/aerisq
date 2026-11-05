@@ -292,7 +292,7 @@ const dict = {
     compareColWhat: "What they deliver",
     compareColWhere: "Where they stop",
     compareRows: [
-      { who: "Transformation consultancies", what: "Culture workshops & habit change frameworks", where: "They focus on organizational psychology and employee habit coaching. But they lack deep engineering — real ERP pipelines and production code are left out.", isUs: false },
+      { who: "General management consultancies", what: "Slide decks & organizational studies", where: "They focus on high-level frameworks and slide presentations. But they lack deep engineering — real ERP pipelines and production code are left out.", isUs: false },
       { who: "Classic dev agencies", what: "Custom software to rigid spec", where: "They hand over a Git repo. Whether employees adopt it in daily routines under real transaction volume is not their responsibility.", isUs: false },
       { who: "No-code AI tools", what: "Generic out-of-the-box chatbots", where: "They work for neat demos. In production, they fail on complex business logic, enterprise security, and messy documents.", isUs: false },
       { who: "Big 4 consultancies", what: "Strategic transformation roadmaps", where: "They deliver theoretical roadmaps and slide decks. Actually engineering the systems requires a separate, multi-year engagement.", isUs: false },
@@ -405,7 +405,7 @@ const dict = {
       {
         badge: "E-Commerce & Logistics",
         title: "E-commerce & Logistics",
-        text: "Automation of fulfillment, returns, payment reconciliation, and supplier feeds.",
+        text: "Automated customer returns, bank payment reconciliation, and supplier catalog feeds; architectural blueprint for warehouse wave picking.",
         systems: "E-Commerce Platforms · WMS · Logistics APIs · Custom ERP",
         href: "/industries/ecommerce-logistics",
       },
@@ -426,8 +426,8 @@ const dict = {
       {
         badge: "Real Estate, Development & Construction",
         title: "Real Estate, Development & Construction",
-        text: "Cadastre parcel acquisition, client 3D WebGL configurators, automated site logs, and subcontractor budget tracking.",
-        systems: "CUZK Land Registry · Realman · Poski Real · Stavario · Eurocalc · Custom ERP",
+        text: "Investment parcel screening from the land registry (CUZK), automated financial yield models, and renovation costing for acquisition teams.",
+        systems: "CUZK Land Registry · RUIAN · Real Estate CRM · Investment Financial Models",
         href: "/industries/real-estate-development",
       },
     ],
@@ -717,7 +717,7 @@ const dict = {
     compareColWhat: "Co vám dodají",
     compareColWhere: "Kde jejich práce končí",
     compareRows: [
-      { who: "Transformační poradci", what: "Kulturní analýzy a obecné studie", where: "Řeší spíše organizační psychologii a návyky lidí v provozu. Chybí jim hluboké inženýrství — reálnou integraci do databází a kód musíte vyřešit jinde.", isUs: false },
+      { who: "Obecné manažerské poradenství", what: "Strategické prezentace a organizační studie", where: "Analyzují organizační strukturu a procesní mapy na papíře. Chybí jim softwarové inženýrství — technickou integraci do vašich databází a API musíte vyřešit jinde.", isUs: false },
       { who: "Klasické vývojářské agentury", what: "Kód na zakázku podle striktního zadání", where: "Předají repozitář na GitHubu. Zda systém funguje v reálném provozu a tým ho v každodenní rutině spolehlivě používá, už neřeší.", isUs: false },
       { who: "Krabicové no-code AI nástroje", what: "Generické chatboty a šablony", where: "Vypadají hezky na demo. V ostrém provozu selhávají na výjimkách, nestrukturovaných datech a podnikové bezpečnosti.", isUs: false },
       { who: "Velké poradenské domy (Big 4)", what: "Strategické transformační roadmapy", where: "Předají stostránkovou studii a plány. Reálná softwarová stavba a integrace je samostatná, několikaletá a nákladná zakázka.", isUs: false },
@@ -830,7 +830,7 @@ const dict = {
       {
         badge: "E-Commerce & Logistika",
         title: "E-commerce & Logistika",
-        text: "Automatizace expedice, vratek, párování plateb a dodavatelských ceníků.",
+        text: "Automatizace vratek, párování plateb z banky a dodavatelských feedů; architektonický blueprint pro chytrou expedici.",
         systems: "E-Commerce platformy · WMS · Dopravci · Vlastní ERP",
         href: "/obory/ecommerce-logistika",
       },
@@ -851,8 +851,8 @@ const dict = {
       {
         badge: "Reality, Development & Stavby",
         title: "Reality, Development & Stavby",
-        text: "Akvizice parcel z katastru ČÚZK, klientské 3D modely, automatický stavební deník a hlídání rozpočtů subdodavatelů.",
-        systems: "Katastr ČÚZK · Realitní CRM · Stavební systémy · Vlastní ERP",
+        text: "Screening investičních parcel z katastru ČÚZK, automatické výnosové modely a kalkulace rekonstrukcí pro akviziční týmy.",
+        systems: "Katastr ČÚZK · RÚIAN · Realitní CRM · Investiční Excel modely",
         href: "/obory/reality-development",
       },
     ],

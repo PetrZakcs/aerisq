@@ -1009,9 +1009,9 @@ export const hospitalityContent: ByLang<PgDetailContent> = {
       demoUrl: "/demo/resort",
     },
     strip: [
-      { k: "24/7 AI Concierge", pre: "Odpovědi hostům ve 20+ jazycích do 30 vteřin → ", bold: "nulové zpoždění na recepci" },
+      { k: "24/7 AI Concierge", pre: "Koncepty odpovědí ve 20+ jazycích do 30 vteřin → ", bold: "odbavení bez čekání ve frontě" },
       { k: "Plánování směn", pre: "Rozpisy směn dle potvrzené obsazenosti → ", bold: "optimální využití personálu" },
-      { k: "Kuchyň & Sklad", pre: "Mobilní OCR dodáků a okamžitý odpis surovin → ", bold: "dokonalá koordinace provozu" },
+      { k: "Kuchyň & Sklad", pre: "Mobilní OCR dodáků a okamžitý odpis surovin → ", bold: "přesná evidence surovin a výdeje" },
     ],
     pillars: [
       { tag: "Recepce & Obslužnost", title: "24/7 concierge a analýza obslužnosti", desc: "AI asistent připravuje odpovědi na dotazy z Bookingu a e-mailů ve 20+ jazycích ke schválení personálem (HITL). Systém zároveň sleduje obrátku stolů, vytíženost směn a rychlost odbavení požadavků hostů.", items: ["Okamžité koncepty odpovědí ve 20+ jazycích", "Měření doby odezvy a analýza vytížení personálu", "Chytrá asistence pro rezervace wellness a stolů"] },
@@ -1057,9 +1057,9 @@ export const hospitalityContent: ByLang<PgDetailContent> = {
       demoUrl: "/demo/resort?lang=en",
     },
     strip: [
-      { k: "24/7 AI Concierge", pre: "Guest answers in 20+ languages in under 30 seconds → ", bold: "zero front-desk lag" },
+      { k: "24/7 AI Concierge", pre: "Draft guest replies in 20+ languages in under 30 seconds → ", bold: "rapid inquiry turnaround" },
       { k: "Shift Scheduling", pre: "Balanced staff rosters based on occupancy → ", bold: "optimized team allocation" },
-      { k: "Kitchen & Inventory", pre: "Mobile OCR delivery intake in 4 seconds → ", bold: "seamless floor-to-stock sync" },
+      { k: "Kitchen & Inventory", pre: "Mobile OCR delivery intake in 4 seconds → ", bold: "accurate stock and ingredient tracking" },
     ],
     pillars: [
       { tag: "Front Desk & Service", title: "24/7 Concierge & Floor Service Analytics", desc: "AI assistant drafts responses to routine inquiries from Booking and email in 20+ languages for 1-click staff sign-off. The system tracks table turnaround, shift workload, and guest request fulfillment speed.", items: ["Instant 20+ language response drafts (HITL)", "Response time tracking and front-of-house analytics", "Smart assistance for dining and spa bookings"] },

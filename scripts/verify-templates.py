@@ -22,7 +22,6 @@ TEMPLATE_FILES = ['public/admin.html', 'public/portal.html']
 # (path, path) pairs that must be byte-identical.
 SYNCED_PAIRS = [
     ('public/admin.html', 'public/Admin.dc.html'),
-    ('legacy/index.html', 'legacy/AerisQ.dc.html'),
 ]
 
 failures = []

@@ -1,7 +1,40 @@
+import type { Metadata } from "next";
 import Link from "@/components/LangLink";
 import { getDictionary, resolveLang } from "@/lib/i18n";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import { Badge } from "@/components/ui/Badge";
+
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+}): Promise<Metadata> {
+  const lang = resolveLang((await searchParams).lang);
+  const isCs = lang === "cs";
+
+  return {
+    title: isCs ? "Případové studie & Reálné výsledky v provozu · AerisQ" : "Case Studies & Production Results · AerisQ",
+    description: isCs
+      ? "Reálné případové studie a provozní simulace nasazení asistivních AI agentů do ERP, WMS, PMS a katastrálních systémů."
+      : "Production case studies and live operational simulations of assistive AI integrations across ERP, WMS, and PMS systems.",
+    alternates: {
+      canonical: isCs ? "https://aerisq.cz/case-studies" : "https://aerisq.cz/case-studies?lang=en",
+      languages: {
+        "cs": "https://aerisq.cz/case-studies",
+        "en": "https://aerisq.cz/case-studies?lang=en",
+      },
+    },
+    openGraph: {
+      title: isCs ? "Případové studie & Reálné výsledky v provozu · AerisQ" : "Case Studies & Production Results · AerisQ",
+      description: isCs
+        ? "Reálné případové studie a provozní simulace nasazení asistivních AI agentů."
+        : "Production case studies and live operational simulations of assistive AI integrations.",
+      url: "https://aerisq.cz/case-studies",
+      siteName: "AerisQ",
+      type: "website",
+    },
+  };
+}
 
 const accent = "#34d399";
 

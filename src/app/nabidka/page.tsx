@@ -1,8 +1,41 @@
+import type { Metadata } from "next";
 import Link from "@/components/LangLink";
 import { getDictionary, resolveLang } from "@/lib/i18n";
 import { offeringMenuItems } from "@/lib/nav";
 import { offeringPages } from "@/lib/pageContent";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
+
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+}): Promise<Metadata> {
+  const lang = resolveLang((await searchParams).lang);
+  const isCs = lang === "cs";
+
+  return {
+    title: isCs ? "Nabídka služeb & Inženýrské modely · AerisQ" : "Services & Engineering Solutions · AerisQ",
+    description: isCs
+      ? "Asistivní AI vrstva nad podnikovým ERP, on-premise nasazení na vlastním hardwaru a specializované AI workshopy pro management."
+      : "Assistive AI layers over enterprise ERP, on-premise deployment on private hardware, and executive AI masterclasses.",
+    alternates: {
+      canonical: isCs ? "https://aerisq.cz/nabidka" : "https://aerisq.cz/services",
+      languages: {
+        "cs": "https://aerisq.cz/nabidka",
+        "en": "https://aerisq.cz/services",
+      },
+    },
+    openGraph: {
+      title: isCs ? "Nabídka služeb & Inženýrské modely · AerisQ" : "Services & Engineering Solutions · AerisQ",
+      description: isCs
+        ? "Asistivní AI vrstva nad podnikovým ERP, on-premise nasazení a workshopy."
+        : "Assistive AI layers over enterprise ERP, on-premise deployment and masterclasses.",
+      url: isCs ? "https://aerisq.cz/nabidka" : "https://aerisq.cz/services",
+      siteName: "AerisQ",
+      type: "website",
+    },
+  };
+}
 
 const accent = "#34d399";
 

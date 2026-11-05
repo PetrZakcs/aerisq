@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getDictionary, resolveLang } from "@/lib/i18n";
 import { caseStudyDetails } from "@/lib/caseStudiesContent";
@@ -16,6 +17,53 @@ const SLUG_ALIASES: Record<string, string> = {
   ecommerce: "ecommerce",
   "ecommerce-logistika": "ecommerce",
 };
+
+export async function generateStaticParams() {
+  const slugs = Object.keys(SLUG_ALIASES);
+  return slugs.map((slug) => ({ slug }));
+}
+
+export async function generateMetadata({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ slug: string }>;
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const lang = resolveLang((await searchParams).lang);
+  const key = SLUG_ALIASES[slug];
+  const item = key ? caseStudyDetails[key] : undefined;
+  if (!item) return {};
+
+  const detail = item[lang];
+  const canonicalPath = `/case-studies/${detail.slug}`;
+
+  return {
+    title: `${detail.title} · Případová studie | AerisQ`,
+    description: detail.subhead,
+    alternates: {
+      canonical: `https://aerisq.cz${canonicalPath}`,
+      languages: {
+        "cs": `https://aerisq.cz/case-studies/${detail.slug}`,
+        "en": `https://aerisq.cz/case-studies/${detail.slug}?lang=en`,
+      },
+    },
+    openGraph: {
+      title: `${detail.title} · Případová studie | AerisQ`,
+      description: detail.subhead,
+      url: `https://aerisq.cz${canonicalPath}`,
+      siteName: "AerisQ",
+      type: "article",
+      locale: lang === "cs" ? "cs_CZ" : "en_US",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${detail.title} · Případová studie | AerisQ`,
+      description: detail.subhead,
+    },
+  };
+}
 
 export default async function CaseStudyDetailPage({
   params,

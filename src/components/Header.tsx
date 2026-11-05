@@ -296,7 +296,7 @@ export default function Header() {
             {t.navCaseStudies}
           </Link>
 
-          {/* 04 // Tým */}
+          {/* 04 // O nás */}
           <a
             href="#about"
             onClick={(e) => {
@@ -307,7 +307,7 @@ export default function Header() {
             }}
             style={{ color: "#a1a1aa", textDecoration: "none", fontSize: 13.5, cursor: "pointer", fontFamily: "'Geist', sans-serif", fontWeight: 500 }}
           >
-            {lang === "cs" ? "Tým" : "Team"}
+            {lang === "cs" ? "O nás" : "About"}
           </a>
         </div>
 
@@ -511,7 +511,7 @@ export default function Header() {
               {t.navCaseStudies}
             </Link>
 
-            {/* 04 // Tým */}
+            {/* 04 // O nás */}
             <a
               href="#about"
               onClick={(e) => {
@@ -523,7 +523,7 @@ export default function Header() {
               }}
               style={{ display: "flex", alignItems: "center", color: "#fafafa", textDecoration: "none", fontSize: 16, fontWeight: 600, fontFamily: "'Geist', sans-serif", padding: "14px 4px", cursor: "pointer", borderBottom: "1px solid rgba(255,255,255,.08)", marginBottom: 20, minHeight: 44, boxSizing: "border-box" }}
             >
-              {lang === "cs" ? "Inženýrský tým" : "Engineering Team"}
+              {lang === "cs" ? "O nás" : "About"}
             </a>
 
             {/* Language toggle */}
