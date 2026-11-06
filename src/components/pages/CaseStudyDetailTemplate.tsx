@@ -6,6 +6,14 @@ import type { getDictionary, Lang } from "@/lib/i18n";
 import type { CaseStudyDetail } from "@/lib/caseStudiesContent";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import AuditModal from "@/components/ui/AuditModal";
+import SectorDemo, { type DemoSector } from "@/components/SectorDemo";
+
+const DEMO_BY_SLUG: Record<string, DemoSector> = {
+  strojirenstvi: "mfg",
+  resort: "hosp",
+  ecommerce: "ecom",
+  developer: "real",
+};
 
 const accent = "#34d399";
 
@@ -305,6 +313,12 @@ export default function CaseStudyDetailTemplate({
             )}
           </div>
         </section>
+
+        {DEMO_BY_SLUG[detail.slug] && (
+          <div className="pg-demo">
+            <SectorDemo sector={DEMO_BY_SLUG[detail.slug]} />
+          </div>
+        )}
 
         {/* Section Divider with Crosshairs */}
         <div className="attio-divider-wrap" style={{ margin: "40px auto" }} aria-hidden="true">

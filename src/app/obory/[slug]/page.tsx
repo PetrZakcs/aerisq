@@ -4,12 +4,20 @@ import { getDictionary, resolveLang } from "@/lib/i18n";
 import { sectorMenuItems, SECTOR_SLUGS_CS, SECTOR_SLUGS_EN } from "@/lib/nav";
 import { sectorPages } from "@/lib/pageContent";
 import PgDetailTemplate from "@/components/pages/PgDetailTemplate";
+import type { DemoSector } from "@/components/SectorDemo";
 import {
   JsonLd,
   buildServiceSchema,
   buildFaqPageSchema,
   buildBreadcrumbSchema,
 } from "@/components/seo/JsonLd";
+
+const DEMO_FOR_SECTOR: Record<string, DemoSector> = {
+  manufacturing: "mfg",
+  hospitality: "hosp",
+  ecommerce: "ecom",
+  realestate: "real",
+};
 
 const SLUG_TO_KEY: Record<string, string> = {
   ...Object.fromEntries(Object.entries(SECTOR_SLUGS_CS).map(([k, v]) => [v, k])),
@@ -136,6 +144,7 @@ export default async function SectorDetailPage({
         relatedEyebrow={lang === "en" ? "03 · SECTORS" : "03 · ODVĚTVÍ"}
         relatedLinks={relatedLinks}
         auditHref="/#audit"
+        demoSector={DEMO_FOR_SECTOR[key]}
       />
     </>
   );

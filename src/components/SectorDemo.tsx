@@ -1,0 +1,546 @@
+"use client";
+
+import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
+import Link, { useLang } from "@/components/LangLink";
+
+export type DemoSector = "mfg" | "hosp" | "ecom" | "real";
+
+const SECTOR_ORDER: DemoSector[] = ["mfg", "hosp", "ecom", "real"];
+
+interface Field {
+  key: string;
+  cs: string;
+  en: string;
+  value: string;
+  valueEn?: string;
+  /** The one item a person has to confirm before anything is written back. */
+  flag?: { cs: string; en: string };
+}
+
+interface SectorConfig {
+  tab: { cs: string; en: string };
+  source: { cs: string; en: string };
+  fields: Field[];
+  working: { cs: string; en: string };
+  result: { cs: string; en: string };
+  resultMeta: { cs: string; en: string };
+  approved: { cs: string; en: string };
+  outcome: { cs: string; en: string };
+  demoUrl: string;
+  caseUrl: string;
+}
+
+const SECTORS: Record<DemoSector, SectorConfig> = {
+  mfg: {
+    tab: { cs: "Strojírenství & Výroba", en: "Machining & Manufacturing" },
+    source: { cs: "Priruba_V4_A3.pdf", en: "Flange_V4_A3.pdf" },
+    fields: [
+      { key: "od", cs: "Vnější průměr", en: "Outer diameter", value: "⌀140 ±0,05", valueEn: "⌀140 ±0.05" },
+      { key: "holes", cs: "Otvory", en: "Holes", value: "4× ⌀12 H7" },
+      { key: "thick", cs: "Tloušťka příruby", en: "Flange thickness", value: "18 mm" },
+      { key: "hub", cs: "Náboj", en: "Hub", value: "⌀72 h6" },
+      { key: "ra", cs: "Drsnost", en: "Surface finish", value: "Ra 0,8", valueEn: "Ra 0.8", flag: { cs: "Symbol drsnosti je špatně čitelný", en: "Surface symbol is hard to read" } },
+      { key: "mat", cs: "Materiál", en: "Material", value: "42CrMo4" },
+    ],
+    working: { cs: "Čtu výkres", en: "Reading the drawing" },
+    result: { cs: "Návrh nabídky #2026-089", en: "Quote draft #2026-089" },
+    resultMeta: { cs: "4 operace · 38 min strojního času", en: "4 operations · 38 min machine time" },
+    approved: { cs: "Schváleno technologem · připraveno k zápisu do ERP", en: "Approved by the engineer · ready to write to ERP" },
+    outcome: { cs: "Cíl: návrh kalkulace běžného dílu ke kontrole do 20 minut", en: "Target: cost draft of a typical part ready for review in 20 minutes" },
+    demoUrl: "/demo/strojirenstvi",
+    caseUrl: "/case-studies/strojirenstvi",
+  },
+  hosp: {
+    tab: { cs: "Hotelnictví & Restaurace", en: "Hotels & Restaurants" },
+    source: { cs: "Booking.com · #302", en: "Booking.com · #302" },
+    fields: [
+      { key: "lang", cs: "Jazyk hosta", en: "Guest language", value: "Němčina", valueEn: "German" },
+      { key: "arrival", cs: "Příjezd", en: "Arrival", value: "po 22:00", valueEn: "after 22:00" },
+      { key: "res", cs: "Rezervace", en: "Booking", value: "Deluxe #302" },
+      { key: "access", cs: "Noční vstup", en: "Night access", value: "PIN připraven", valueEn: "PIN ready" },
+      { key: "spa", cs: "Wellness", en: "Wellness", value: "zítra 8:30", valueEn: "tomorrow 8:30", flag: { cs: "Termín v 8:30 potvrzuje recepce", en: "Front desk confirms the 8:30 slot" } },
+      { key: "draft", cs: "Návrh odpovědi", en: "Reply draft", value: "do 30 s", valueEn: "under 30 s" },
+    ],
+    working: { cs: "Čtu zprávu a rezervaci", en: "Reading message and booking" },
+    result: { cs: "Odpověď hostovi v němčině", en: "Reply to the guest in German" },
+    resultMeta: { cs: "Z PMS, přístupů a wellness kalendáře", en: "From PMS, door access and spa calendar" },
+    approved: { cs: "Schváleno recepcí · odesláno hostovi", en: "Approved by front desk · sent to the guest" },
+    outcome: { cs: "Cíl: návrh odpovědi do 30 s, recepce jen schvaluje", en: "Target: reply draft in 30 s, the front desk only approves" },
+    demoUrl: "/demo/resort",
+    caseUrl: "/case-studies/resort",
+  },
+  ecom: {
+    tab: { cs: "E-Commerce & Logistika", en: "E-Commerce & Logistics" },
+    source: { cs: "OBJ-88219", en: "ORD-88219" },
+    fields: [
+      { key: "order", cs: "Objednávka", en: "Order", value: "OBJ-88219", valueEn: "ORD-88219" },
+      { key: "item", cs: "Položka", en: "Item", value: "Bunda, vel. M", valueEn: "Jacket, size M" },
+      { key: "reason", cs: "Důvod", en: "Reason", value: "Nesedí velikost", valueEn: "Wrong size" },
+      { key: "window", cs: "Lhůta", en: "Return window", value: "Den 6 ze 14", valueEn: "Day 6 of 14" },
+      { key: "serial", cs: "Sériové číslo", en: "Serial number", value: "Ověřeno", valueEn: "Verified" },
+      { key: "credit", cs: "Dobropis", en: "Credit note", value: "2 490 Kč", valueEn: "€99", flag: { cs: "Zákazník zmiňuje výměnu, rozhodne operátor", en: "Customer mentions an exchange, operator decides" } },
+    ],
+    working: { cs: "Kontroluji vratku", en: "Checking the return" },
+    result: { cs: "Dobropis k objednávce OBJ-88219", en: "Credit note for ORD-88219" },
+    resultMeta: { cs: "Předvyplněno v ERP", en: "Drafted in ERP" },
+    approved: { cs: "Schváleno operátorem · dobropis připraven k zaúčtování", en: "Approved by the operator · credit note ready to post" },
+    outcome: { cs: "Cíl: vratka zkontrolovaná a dobropis připravený bez ručního dohledávání", en: "Target: return checked and credit note prepared without manual lookups" },
+    demoUrl: "/demo/ecommerce",
+    caseUrl: "/case-studies/ecommerce",
+  },
+  real: {
+    tab: { cs: "Reality & Stavby", en: "Real Estate & Construction" },
+    source: { cs: "LV 1842 · 2217/5", en: "Title 1842 · 2217/5" },
+    fields: [
+      { key: "plot", cs: "Parcela", en: "Plot", value: "2217/5 · 1 240 m²", valueEn: "2217/5 · 1,240 m²" },
+      { key: "owners", cs: "Vlastníci", en: "Owners", value: "2 (po 1/2)", valueEn: "2 (1/2 each)" },
+      { key: "easement", cs: "Věcné břemeno", en: "Easement", value: "Sítě · pás 6 m", valueEn: "Utilities · 6 m strip", flag: { cs: "Sítě vedou přes parcelu, posoudí člověk", en: "Utilities cross the plot, a person reviews" } },
+      { key: "buildable", cs: "Zastavitelná plocha", en: "Buildable area", value: "540 m²" },
+      { key: "clean", cs: "Zástavy a insolvence", en: "Liens and insolvency", value: "Bez záznamu", valueEn: "No record" },
+      { key: "yield", cs: "Čistý výnos", en: "Net yield", value: "6,84 %", valueEn: "6.84%" },
+    ],
+    working: { cs: "Prověřuji katastr", en: "Checking the land registry" },
+    result: { cs: "Akviziční list · parcela 2217/5", en: "Acquisition memo · plot 2217/5" },
+    resultMeta: { cs: "Bez zástav · výnos 6,84 %", en: "No liens · 6.84% yield" },
+    approved: { cs: "Posouzeno akvizičním týmem · uloženo do CRM", en: "Reviewed by the acquisition team · saved to CRM" },
+    outcome: { cs: "Cíl: první přehled o parcele do několika minut, právní posouzení dělá člověk", en: "Target: first plot overview in minutes, a person does the legal review" },
+    demoUrl: "/demo/developer",
+    caseUrl: "/case-studies/developer",
+  },
+};
+
+type On = (key: string) => string;
+
+function DrawingScene({ on, isEn }: { on: On; isEn: boolean }) {
+  return (
+    <svg viewBox="0 0 560 430" role="img" aria-label={isEn ? "Flange drawing with extracted dimensions" : "Výkres příruby s vytěženými kótami"}>
+      <rect className="d-hl" x="6" y="6" width="548" height="418" />
+      <path className="d-hl" d="M336 384H554M336 384V424M436 384V424M500 384V424" />
+      <text className="sc-tb" x="344" y="400">{isEn ? "FLANGE V4" : "PŘÍRUBA V4"}</text>
+      <text className="sc-tb" x="344" y="415">A3 · 1:2</text>
+      <text className="sc-tb" x="506" y="400">{isEn ? "SHEET" : "LIST"}</text>
+      <text className="sc-tb" x="506" y="415">1/1</text>
+      <g className={on("mat")}>
+        <text className="d-txt sc-tb-value" x="442" y="409">42CrMo4</text>
+      </g>
+      <line className="d-ctr" x1="40" y1="205" x2="340" y2="205" />
+      <line className="d-ctr" x1="190" y1="55" x2="190" y2="355" />
+      <circle className="d-ln" cx="190" cy="205" r="120" />
+      <circle className="d-ln" cx="190" cy="205" r="46" />
+      <circle className="d-hl" cx="190" cy="205" r="58" />
+      <circle className="d-ctr" cx="190" cy="205" r="88" />
+      <circle className="d-ln" cx="190" cy="117" r="10" />
+      <circle className="d-ln" cx="190" cy="293" r="10" />
+      <circle className="d-ln" cx="102" cy="205" r="10" />
+      <circle className="d-ln" cx="278" cy="205" r="10" />
+      <line className="d-ctr" x1="372" y1="205" x2="530" y2="205" />
+      <rect className="d-ln" x="392" y="85" width="34" height="240" />
+      <rect className="d-ln" x="426" y="147" width="66" height="116" />
+      <path className="d-hl" d="M392 159h100M392 251h100M392 107h34M392 127h34M392 283h34M392 303h34" />
+      <g className={on("od")}>
+        <path className="d-dim" d="M70 205V372M310 205V372M70 364H310M70 364l9-3v6zM310 364l-9-3v6z" />
+        <text className="d-txt" x="148" y="357">⌀140 ±0,05</text>
+      </g>
+      <g className={on("holes")}>
+        <path className="d-dim" d="M226 172 262 82H344" />
+        <text className="d-txt" x="268" y="76">4× ⌀12 H7</text>
+      </g>
+      <g className={on("thick")}>
+        <path className="d-dim" d="M392 78V40M426 78V40M380 48h58M392 48l-9-3v6zM426 48l9-3v6z" />
+        <text className="d-txt" x="442" y="53">18</text>
+      </g>
+      <g className={on("hub")}>
+        <path className="d-dim" d="M492 205h34M509 147v116M509 147l-3 9h6zM509 263l-3-9h6z" />
+        <text className="d-txt" x="462" y="284">⌀72 h6</text>
+      </g>
+      <g className={on("ra")}>
+        <path className="d-dim" d="M403 325v24l12-10" />
+        <text className="d-txt" x="420" y="358">Ra 0,8</text>
+      </g>
+    </svg>
+  );
+}
+
+function InboxScene({ on, isEn }: { on: On; isEn: boolean }) {
+  const slots = [
+    { time: "7:30", free: false },
+    { time: "8:00", free: false },
+    { time: "8:30", free: true },
+    { time: "9:00", free: false },
+  ];
+  return (
+    <div className="sc-inbox">
+      <div className="sc-guest">
+        <span className="sc-avatar" aria-hidden="true">KW</span>
+        <div>
+          <b>Klaus Weber</b>
+          <span>Booking.com · {isEn ? "today 18:42" : "dnes 18:42"}</span>
+        </div>
+        <span className={`sc-chip ${on("lang")}`}>DE</span>
+      </div>
+      <div className="sc-bubble">
+        <p lang="de">
+          Guten Abend, wir kommen erst <mark className={on("arrival")}>nach 22 Uhr</mark> an. Wie kommen wir ins Zimmer? Und ist das{" "}
+          <mark className={on("spa")}>Spa</mark> morgen früh noch frei?
+        </p>
+        <p className={`sc-gloss ${on("lang")}`}>
+          {isEn
+            ? "We won't arrive until after 10 pm. How do we get to the room? And is the spa free tomorrow morning?"
+            : "Přijedeme až po 22. hodině. Jak se dostaneme na pokoj? A je zítra ráno volné wellness?"}
+        </p>
+      </div>
+      <div className="sc-sources">
+        <div className="sc-src">
+          <span className="sc-src-label">PMS</span>
+          <div className={on("res")}>
+            <b>Deluxe #302</b>
+            <span>{isEn ? "2 nights · arrives today" : "2 noci · příjezd dnes"}</span>
+          </div>
+        </div>
+        <div className="sc-src">
+          <span className="sc-src-label">{isEn ? "Door access" : "Přístupy"}</span>
+          <div className={on("access")}>
+            <b>{isEn ? "Night PIN" : "Noční PIN"}</b>
+            <span>{isEn ? "Sent before arrival" : "Odejde před příjezdem"}</span>
+          </div>
+        </div>
+        <div className="sc-src">
+          <span className="sc-src-label">{isEn ? "Spa" : "Wellness"}</span>
+          <div className={`sc-slots ${on("spa")}`}>
+            {slots.map((slot) => (
+              <span key={slot.time} className={slot.free ? "is-free" : ""}>
+                {slot.time}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+      <div className="sc-reply">
+        <span className="sc-reply-label">{isEn ? "Reply draft in German" : "Návrh odpovědi v němčině"}</span>
+        <div className={on("draft")}>
+          <p lang="de">
+            Guten Abend, kein Problem. Ihren <mark className={on("access")}>Türcode</mark> senden wir Ihnen vor der Anreise. Für das Spa halten wir morgen um 8:30 einen Platz frei.
+          </p>
+          <p className="sc-gloss sc-gloss-reply">
+            {isEn
+              ? "No problem. We'll send your door code before arrival and hold a spa spot at 8:30."
+              : "Žádný problém. Kód ke dveřím pošleme před příjezdem, ve wellness držíme místo v 8:30."}
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ReturnScene({ on, isEn }: { on: On; isEn: boolean }) {
+  const checks = [
+    { key: "order", cs: "Objednávka nalezena", en: "Order found", source: "e-shop" },
+    { key: "window", cs: "Vratka je ve lhůtě, den 6 ze 14", en: "Within the window, day 6 of 14", source: "e-shop" },
+    { key: "serial", cs: "Sériové číslo odpovídá", en: "Serial number matches", source: "WMS" },
+    { key: "credit", cs: "Dobropis předvyplněn", en: "Credit note drafted", source: "ERP" },
+  ];
+  return (
+    <div className="sc-return">
+      <div className={`sc-product ${on("item")}`}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/assets/ecommerce/jacket-studio.jpg" alt="" width={112} height={112} loading="lazy" />
+        <div>
+          <b>{isEn ? "Softshell jacket" : "Softshellová bunda"}</b>
+          <span>{isEn ? "Size M · 1 pc · ORD-88219" : "Velikost M · 1 ks · OBJ-88219"}</span>
+          <span className={`sc-reason ${on("reason")}`}>{isEn ? "“Too small, please exchange”" : "„Malá, prosím o výměnu“"}</span>
+        </div>
+      </div>
+      <ul className="sc-checks">
+        {checks.map((check) => (
+          <li key={check.key} className={on(check.key)}>
+            <span className="sc-tick" aria-hidden="true">✓</span>
+            <span className="sc-check-label">{isEn ? check.en : check.cs}</span>
+            <span className="sc-source">{check.source}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function ParcelScene({ on, isEn }: { on: On; isEn: boolean }) {
+  const plot = "M110 110 360 75 400 320 145 345Z";
+  return (
+    <svg viewBox="0 0 480 430" role="img" aria-label={isEn ? "Map of the checked plot with the utilities strip and buildable area" : "Mapa prověřené parcely s pásem sítí a zastavitelnou plochou"}>
+      <defs>
+        <pattern id="sc-furrows" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-8)">
+          <line x1="0" y1="4" x2="9" y2="4" className="sc-furrow" />
+        </pattern>
+      </defs>
+      {/* The map runs past the viewBox on purpose, so it fills wide panes and crops on phones */}
+      <path className="sc-road" d="M-260 420C-100 404 160 398 320 420 400 428 560 396 760 404" />
+      <path className="sc-road-mid" d="M-260 420C-100 404 160 398 320 420 400 428 560 396 760 404" />
+      <path className="d-hl" d="M-260 150 0 130M-120 0-90 140M-60 145-48 402M-260 300-60 280M480 95 760 118M600 0 590 108M580 104 572 398M480 310 760 330" />
+      <path className="sc-furrow-area" d="M-260 300-60 280-48 402-260 416ZM580 104 760 118 760 330 576 317Z" />
+      <rect className="sc-house" x="-190" y="60" width="62" height="38" transform="rotate(-5 -159 79)" />
+      <rect className="sc-house" x="-170" y="196" width="48" height="36" transform="rotate(-5 -146 214)" />
+      <rect className="sc-house" x="640" y="34" width="64" height="40" transform="rotate(5 672 54)" />
+      <circle className="sc-tree" cx="-30" cy="60" r="7" />
+      <circle className="sc-tree" cx="-12" cy="84" r="5" />
+      <circle className="sc-tree" cx="520" cy="360" r="7" />
+      <circle className="sc-tree" cx="546" cy="344" r="5" />
+      <text className="sc-nb" x="-172" y="118">2215/4</text>
+      <text className="sc-nb" x="-210" y="356">2219/3</text>
+      <text className="sc-nb" x="640" y="230">2222</text>
+      <text className="sc-nb" x="496" y="50">2217/7</text>
+      <text className="sc-nb" x="16" y="426">{isEn ? "Field road" : "Polní cesta"}</text>
+      <path className="d-hl" d="M0 130 110 110M235 92 225 0M360 75 480 95M400 320 480 310M145 345 0 360M145 345 135 396M400 320 410 392" />
+      <rect className="sc-house" x="24" y="165" width="50" height="34" transform="rotate(-6 49 182)" />
+      <rect className="sc-house" x="418" y="178" width="46" height="36" transform="rotate(5 441 196)" />
+      <rect className="sc-house" x="245" y="18" width="56" height="28" transform="rotate(-6 273 32)" />
+      <circle className="sc-tree" cx="438" cy="282" r="6" />
+      <circle className="sc-tree" cx="456" cy="266" r="5" />
+      <circle className="sc-tree" cx="52" cy="290" r="6" />
+      <circle className="sc-tree" cx="74" cy="306" r="5" />
+      <text className="sc-nb" x="24" y="222">2218/1</text>
+      <text className="sc-nb" x="415" y="234">2217/6</text>
+      <text className="sc-nb" x="245" y="62">2216/2</text>
+      <text className="sc-nb" x="24" y="344">2219</text>
+      <path className="sc-field" d={plot} />
+      <g className={on("plot")}>
+        <path className="sc-plot" d={plot} />
+        <text className="d-txt sc-big" x="205" y="244">2217/5</text>
+        <text className="sc-area" x="205" y="264">1 240 m²</text>
+      </g>
+      <g className={on("buildable")}>
+        <path className="sc-buildable" d="M150 208 370 176 383 300 160 322Z" />
+        <text className="d-txt" x="172" y="303">{isEn ? "Buildable 540 m²" : "Zastavitelné 540 m²"}</text>
+      </g>
+      <g className={on("easement")}>
+        <path className="sc-zone" d="M116 150 366.500 115 373 157 122 192Z" />
+        <path className="d-dim sc-dash" d="M119 171 388 133" />
+        <text className="d-txt" x="392" y="138">{isEn ? "Easement" : "Břemeno"}</text>
+        <text className="sc-nb" x="392" y="156">{isEn ? "6 m strip" : "pás 6 m"}</text>
+      </g>
+      <g className={on("owners")}>
+        <path className="d-dim" d="M270 333V368H462" />
+        <text className="d-txt" x="276" y="361">{isEn ? "2 owners · 1/2 each" : "2 vlastníci · po 1/2"}</text>
+      </g>
+      <path className="d-hl" d="M16 382h70M16 378v8M86 378v8" />
+      <text className="sc-nb" x="92" y="386">10 m</text>
+      <g className={on("clean")}>
+        <rect className="sc-tag" x="10" y="14" width="172" height="28" rx="6" />
+        <text className="d-txt" x="22" y="33">{isEn ? "Liens: none" : "Zástavy: žádné"}</text>
+        <rect className="sc-tag" x="10" y="48" width="172" height="28" rx="6" />
+        <text className="d-txt" x="22" y="67">ISIR: {isEn ? "no record" : "bez záznamu"}</text>
+      </g>
+      <g className={on("yield")}>
+        <rect className="sc-tag" x="350" y="14" width="122" height="52" rx="6" />
+        <text className="d-txt sc-tb-value" x="362" y="33">{isEn ? "Net yield" : "Čistý výnos"}</text>
+        <text className="d-txt sc-big" x="362" y="56">{isEn ? "6.84%" : "6,84 %"}</text>
+      </g>
+    </svg>
+  );
+}
+
+const SCENES: Record<DemoSector, (props: { on: On; isEn: boolean }) => ReactNode> = {
+  mfg: DrawingScene,
+  hosp: InboxScene,
+  ecom: ReturnScene,
+  real: ParcelScene,
+};
+
+const STEP_MS = 680;
+const APPROVAL_PAUSE_MS = 2200;
+const HOLD_BEFORE_NEXT_MS = 3400;
+const HOLD_LOOP_MS = 5200;
+
+/**
+ * Self-playing product demo: source, what was read, the item a person has to confirm, approval.
+ * Without `sector` it rotates through all fields and lets the visitor pick theirs; with `sector`
+ * (sector and ad landing pages) it stays on that field.
+ */
+export default function SectorDemo({ sector: fixedSector, showTabs = true }: { sector?: DemoSector; showTabs?: boolean }) {
+  const isEn = useLang() === "en";
+  const [sector, setSector] = useState<DemoSector>(fixedSector ?? "mfg");
+  const [autoRotate, setAutoRotate] = useState(!fixedSector);
+  const config = SECTORS[sector];
+  const total = config.fields.length;
+  const approvedStep = total + 1;
+  // Starts complete so the server-rendered and no-JS state shows the finished result.
+  const [step, setStep] = useState(approvedStep);
+  const [hot, setHot] = useState<string | null>(null);
+  const [inView, setInView] = useState(false);
+  const [pointerInside, setPointerInside] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const tabsRef = useRef<HTMLDivElement>(null);
+  const hasPlayed = useRef(false);
+
+  const done = step >= total;
+  const approved = step >= approvedStep;
+
+  useEffect(() => {
+    if (!rootRef.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: 0.3 });
+    observer.observe(rootRef.current);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!inView || hot) return;
+    const firstRun = !hasPlayed.current;
+    // Whoever is reading the finished result keeps it on screen until the pointer leaves.
+    if (approved && !firstRun && pointerInside) return;
+    let delay = STEP_MS;
+    if (step === total) delay = APPROVAL_PAUSE_MS;
+    if (approved) delay = firstRun ? 400 : autoRotate ? HOLD_BEFORE_NEXT_MS : HOLD_LOOP_MS;
+    const timer = window.setTimeout(() => {
+      hasPlayed.current = true;
+      if (!approved) {
+        setStep(step + 1);
+      } else {
+        if (!firstRun && autoRotate) {
+          setSector((current) => SECTOR_ORDER[(SECTOR_ORDER.indexOf(current) + 1) % SECTOR_ORDER.length]);
+        }
+        setStep(0);
+      }
+    }, delay);
+    return () => window.clearTimeout(timer);
+  }, [inView, hot, step, total, approved, autoRotate, pointerInside]);
+
+  // On phones the tabs scroll sideways, keep the current one visible while the demo rotates.
+  useEffect(() => {
+    const tabs = tabsRef.current;
+    const active = tabs?.querySelector<HTMLElement>(".is-active");
+    if (tabs && active) tabs.scrollTo({ left: active.offsetLeft - tabs.offsetLeft - 8, behavior: "smooth" });
+  }, [sector]);
+
+  const pick = (next: DemoSector) => {
+    setAutoRotate(false);
+    setSector(next);
+    setHot(null);
+    hasPlayed.current = true;
+    setStep(window.matchMedia("(prefers-reduced-motion: reduce)").matches ? SECTORS[next].fields.length + 1 : 0);
+  };
+
+  const latestKey = !done ? config.fields[step - 1]?.key : undefined;
+  const flagged = config.fields.find((field) => field.flag);
+  const indexOf = (key: string) => config.fields.findIndex((field) => field.key === key);
+  const on: On = (key) => {
+    const classes = ["d-g"];
+    if (step > indexOf(key) || hot === key) classes.push("is-on");
+    if (hot === key) classes.push("is-hot");
+    if (latestKey === key) classes.push("is-new");
+    if (flagged?.key === key && !approved) classes.push("is-flag");
+    return classes.join(" ");
+  };
+  const Scene = SCENES[sector];
+  const showScan = !done && (sector === "mfg" || sector === "real");
+  const withLang = (url: string) => (isEn ? `${url}?lang=en` : url);
+  const text = (value: { cs: string; en: string }) => (isEn ? value.en : value.cs);
+  // Cursor spotlight, same as the panel on the live site; CSS variables avoid re-rendering the demo.
+  const trackCursor = (e: MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+    e.currentTarget.style.setProperty("--my", `${e.clientY - rect.top}px`);
+  };
+
+  return (
+    <div
+      ref={rootRef}
+      className="sd"
+      data-sector={sector}
+      onMouseMove={trackCursor}
+      onPointerEnter={(e) => e.pointerType === "mouse" && setPointerInside(true)}
+      onPointerLeave={(e) => e.pointerType === "mouse" && setPointerInside(false)}
+    >
+      <div className="sd-window">
+        <div className="sd-bar">
+          {showTabs && !fixedSector ? (
+            <div ref={tabsRef} className="sd-tabs hide-scrollbar" role="tablist" aria-label={isEn ? "Pick your sector" : "Vyberte svůj obor"}>
+              {SECTOR_ORDER.map((key) => {
+                const active = key === sector;
+                return (
+                  <button key={key} type="button" role="tab" aria-selected={active} className={active ? "is-active" : ""} onClick={() => pick(key)}>
+                    <span>{text(SECTORS[key].tab)}</span>
+                    {active && <span className="sd-tab-bar" style={{ transform: `scaleX(${Math.min(step / total, 1)})` }} aria-hidden="true" />}
+                  </button>
+                );
+              })}
+            </div>
+          ) : (
+            <span className="sd-bar-title">{text(config.tab)}</span>
+          )}
+        </div>
+        <div className="sd-body">
+          <div className="sd-source">
+            <div className="sd-pane-head">
+              <span className="sd-file">{text(config.source)}</span>
+              <span className="sd-sample">{isEn ? "Sample · fictional data" : "Ukázka · fiktivní data"}</span>
+            </div>
+            <div className="sd-scene" key={sector}>
+              {showScan && <span className="sd-scan" aria-hidden="true" style={{ top: `${6 + (step / total) * 88}%` }} />}
+              <Scene on={on} isEn={isEn} />
+            </div>
+          </div>
+          <div className="sd-fields">
+            <div className="sd-pane-head" role="status">
+              <span className={done ? "sd-working is-done" : "sd-working"}>
+                <span className="sd-dot" aria-hidden="true" />
+                {done ? (isEn ? "Read" : "Přečteno") : text(config.working)}
+              </span>
+              <span>
+                {Math.min(step, total)}/{total}
+              </span>
+            </div>
+            <ul key={sector}>
+              {config.fields.map((field, index) => {
+                const shown = step > index || hot === field.key;
+                const needsCheck = Boolean(field.flag) && shown && !approved;
+                return (
+                  <li key={field.key}>
+                    <button
+                      type="button"
+                      className={[hot === field.key && "is-hot", latestKey === field.key && "is-new"].filter(Boolean).join(" ")}
+                      onMouseEnter={() => setHot(field.key)}
+                      onMouseLeave={() => setHot(null)}
+                      onFocus={() => setHot(field.key)}
+                      onBlur={() => setHot(null)}
+                    >
+                      <span>{text(field)}</span>
+                      {shown ? <b className={needsCheck ? "is-flag" : ""}>{isEn ? field.valueEn ?? field.value : field.value}</b> : <i aria-hidden="true" />}
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+            <div className={`sd-result${done ? " is-ready" : ""}${approved ? " is-approved" : ""}`}>
+              <b>{text(config.result)}</b>
+              <span className="sd-result-meta">{text(config.resultMeta)}</span>
+              {approved ? (
+                <p className="sd-result-note is-done">
+                  <span aria-hidden="true">✓</span> {text(config.approved)}
+                </p>
+              ) : (
+                <>
+                  <p className="sd-result-note">
+                    {done && flagged?.flag ? text(flagged.flag) : isEn ? "Waiting for the read to finish" : "Čeká na dokončení čtení"}
+                  </p>
+                  <button type="button" className="sd-approve" disabled={!done} onClick={() => setStep(approvedStep)}>
+                    {isEn ? "Approve" : "Schválit"}
+                  </button>
+                </>
+              )}
+            </div>
+          </div>
+        </div>
+        <div className="sd-foot">
+          <p className="sd-outcome">{text(config.outcome)}</p>
+          <div className="sd-actions">
+            <Link href={withLang(config.demoUrl)} className="sd-link">
+              {isEn ? "Open the live demo →" : "Otevřít živou ukázku →"}
+            </Link>
+            <Link href={withLang(config.caseUrl)} className="sd-link is-accent">
+              {isEn ? "Explore the showcase →" : "Prozkoumat ukázkové řešení →"}
+            </Link>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

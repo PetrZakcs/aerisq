@@ -5,6 +5,7 @@ import Link from "@/components/LangLink";
 import type { getDictionary, Lang } from "@/lib/i18n";
 import type { PgDetailContent } from "@/lib/pageContent";
 import AuditModal from "@/components/ui/AuditModal";
+import SectorDemo, { type DemoSector } from "@/components/SectorDemo";
 
 const accent = "#34d399";
 
@@ -16,6 +17,7 @@ export default function PgDetailTemplate({
   relatedEyebrow,
   relatedLinks,
   auditHref,
+  demoSector,
 }: {
   t: ReturnType<typeof getDictionary>;
   lang: Lang;
@@ -24,6 +26,7 @@ export default function PgDetailTemplate({
   relatedEyebrow: string;
   relatedLinks: { key: string; label: string; href: string }[];
   auditHref: string;
+  demoSector?: DemoSector;
 }) {
   const [auditModalOpen, setAuditModalOpen] = useState(false);
 
@@ -96,6 +99,11 @@ export default function PgDetailTemplate({
               </button>
             </div>
           </section>
+          {demoSector && (
+            <div className="pg-demo">
+              <SectorDemo sector={demoSector} />
+            </div>
+          )}
         </div>
 
         <div className="attio-divider-wrap" aria-hidden="true">
