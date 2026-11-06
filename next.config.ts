@@ -44,27 +44,34 @@ const nextConfig: NextConfig = {
       { source: "/blog", destination: "/", permanent: false },
       { source: "/blog/:path*", destination: "/", permanent: false },
       { source: "/clients", destination: "/portal", permanent: true },
-      { source: "/clients/:path*", destination: "/portal/:path*", permanent: true },
+      { source: "/clients/:path*", destination: "/portal", permanent: true },
+      // The portal is a single page; deeper paths would load it with broken relative template URLs.
+      { source: "/portal/:path+", destination: "/portal", permanent: false },
     ];
   },
   async rewrites() {
-    return [
-      {
-        source: "/",
-        has: [{ type: "host", value: "(?<subdomain>portal)\\.aerisq\\.(?:cz|tech)" }],
-        destination: "/portal.html",
-      },
-      { source: "/en", destination: "/?lang=en" },
-      { source: "/admin", destination: "/admin.html" },
-      { source: "/portal", destination: "/portal.html" },
-      { source: "/portal/:path*", destination: "/portal.html" },
-      { source: "/offer", destination: "/offer.html" },
-      { source: "/demo/:slug", destination: "/demo/:slug.html" },
-      { source: "/industries", destination: "/obory?lang=en" },
-      { source: "/services", destination: "/nabidka?lang=en" },
-      { source: "/services/:slug", destination: "/nabidka/:slug?lang=en" },
-      { source: "/industries/:slug", destination: "/obory/:slug?lang=en" },
-    ];
+    return {
+      // Must run before the filesystem, otherwise the homepage wins on portal.aerisq.cz/
+      beforeFiles: [
+        {
+          source: "/",
+          has: [{ type: "host", value: "(?<subdomain>portal)\\.aerisq\\.(?:cz|tech)" }],
+          destination: "/portal.html",
+        },
+      ],
+      afterFiles: [
+        { source: "/en", destination: "/?lang=en" },
+        { source: "/admin", destination: "/admin.html" },
+        { source: "/portal", destination: "/portal.html" },
+        { source: "/offer", destination: "/offer.html" },
+        { source: "/demo/:slug", destination: "/demo/:slug.html" },
+        { source: "/industries", destination: "/obory?lang=en" },
+        { source: "/services", destination: "/nabidka?lang=en" },
+        { source: "/services/:slug", destination: "/nabidka/:slug?lang=en" },
+        { source: "/industries/:slug", destination: "/obory/:slug?lang=en" },
+      ],
+      fallback: [],
+    };
   },
 };
 

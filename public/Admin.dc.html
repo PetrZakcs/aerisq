@@ -1932,7 +1932,7 @@
                         <span style="color:#71717a">Náhled v portálu:</span>
                         <span style="color:#fafafa;font-weight:700">Aeris<span style="color:{{ client.brandColorDraft }}">Q</span></span>
                         <span style="color:#52525b">×</span>
-                        <img src="{{ client.logoUrlDraft }}" alt="Logo" style="height:16px;max-width:80px;object-fit:contain;vertical-align:middle" />
+                        <img sc-camel-src="{{ client.logoUrlDraft }}" alt="Logo" style="height:16px;max-width:80px;object-fit:contain;vertical-align:middle" />
                         <span style="color:{{ client.brandColorDraft }};font-weight:600">{{ client.company }}</span>
                       </div>
                     </sc-if>
@@ -2026,7 +2026,7 @@
                       <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px">
                         <sc-for list="{{ project.teamMembers }}" as="tm" hint-placeholder-count="2">
                           <div style="display:flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:4px 10px 4px 4px">
-                            <img src="{{ tm.photoUrl }}" alt="{{ tm.name }}" style="width:28px;height:28px;border-radius:50%;object-fit:cover;background:#222" />
+                            <img sc-camel-src="{{ tm.photoUrl }}" alt="{{ tm.name }}" style="width:28px;height:28px;border-radius:50%;object-fit:cover;background:#222" />
                             <span style="font-size:12px;color:#fafafa">{{ tm.name }}</span>
                             <span style="font-size:10px;color:#71717a;font-family:'JetBrains Mono',monospace">{{ tm.role_label }}</span>
                             <button onClick="{{ tm.onDelete }}" aria-label="Odebrat člena týmu {{ tm.name }}" style="background:none;border:none;color:#52525b;cursor:pointer;font-size:11px">✕</button>
@@ -2564,7 +2564,7 @@
 
           <sc-if value="{{ isMfaEnrolling }}" hint-placeholder-val="{{ false }}">
             <p style="color:#a1a1aa;font-size:12px;margin:0 0 10px">Naskenujte QR kód v aplikaci (Google Authenticator, Authy...), nebo zadejte kód ručně:</p>
-            <img class="readonly-exempt" src="{{ mfaQrDataUri }}" alt="QR kód pro nastavení dvoufázového ověření v autentizační aplikaci" style="width:160px;height:160px;background:#fff;padding:8px;border-radius:6px;margin-bottom:10px" />
+            <img class="readonly-exempt" sc-camel-src="{{ mfaQrDataUri }}" alt="QR kód pro nastavení dvoufázového ověření v autentizační aplikaci" style="width:160px;height:160px;background:#fff;padding:8px;border-radius:6px;margin-bottom:10px" />
             <div style="color:#71717a;font-size:11px;font-family:'JetBrains Mono',monospace;margin-bottom:14px;word-break:break-all">{{ mfaSecret }}</div>
             <input class="readonly-exempt" placeholder="6místný kód z aplikace" value="{{ mfaCodeDraft }}" onChange="{{ onMfaCodeChange }}" style="{{ inputStyle }};margin-bottom:10px" />
             <div style="display:flex;gap:8px">
