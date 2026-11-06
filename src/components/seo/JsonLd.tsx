@@ -5,10 +5,17 @@ export function JsonLd({
 }: {
   data: Record<string, unknown> | Array<Record<string, unknown>>;
 }) {
+  const payload = Array.isArray(data)
+    ? {
+        "@context": "https://schema.org",
+        "@graph": data.map((item) => Object.fromEntries(Object.entries(item).filter(([key]) => key !== "@context"))),
+      }
+    : data;
+
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(payload) }}
     />
   );
 }
