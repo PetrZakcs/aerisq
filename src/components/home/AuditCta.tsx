@@ -189,33 +189,25 @@ interface NeedMetric {
 }
 
 interface SectorMetricConfig {
-  hourlyRateCzk: number;
-  hourlyRateEur: number;
-  pilotCostCzk: [number, number, number];
-  pilotCostEur: [number, number, number];
   needs: NeedMetric[];
 }
 
 const SECTOR_METRICS: Record<SectorKey, SectorMetricConfig> = {
   mfg: {
-    hourlyRateCzk: 550,
-    hourlyRateEur: 22,
-    pilotCostCzk: [45000, 65000, 95000],
-    pilotCostEur: [1800, 2600, 3800],
     needs: [
       {
         baseHours: 18,
         shortLabel: { cs: "Příprava nabídek", en: "RFQ Quoting" },
         focusHighlight: {
-          cs: "Kalkulace výkresu do 20 min místo 3 dnů",
-          en: "Quote drawings in 20 min instead of 3 days",
+          cs: "Návrh kalkulace běžného dílu ke kontrole technologem do 20 minut",
+          en: "Cost draft of a typical part ready for engineer review in 20 minutes",
         },
       },
       {
         baseHours: 16,
         shortLabel: { cs: "Čtení výkresů & CAD", en: "CAD/BOM OCR" },
         focusHighlight: {
-          cs: "Automatická extrakce kusovníku (BOM) z PDF a DWG",
+          cs: "Kusovník z výkresu v PDF nebo DWG bez ručního přepisování",
           en: "Automated BOM extraction from PDF & DWG drawings",
         },
       },
@@ -223,7 +215,7 @@ const SECTOR_METRICS: Record<SectorKey, SectorMetricConfig> = {
         baseHours: 14,
         shortLabel: { cs: "Kalkulace z historie", en: "Historical costing" },
         focusHighlight: {
-          cs: "Okamžité dohledání podobných dílů a reálných marží",
+          cs: "Rychlé dohledání podobných dílů a jejich marží",
           en: "Instant lookup of similar parts and past production margins",
         },
       },
@@ -238,22 +230,18 @@ const SECTOR_METRICS: Record<SectorKey, SectorMetricConfig> = {
     ],
   },
   hospitality: {
-    hourlyRateCzk: 420,
-    hourlyRateEur: 17,
-    pilotCostCzk: [39000, 59000, 85000],
-    pilotCostEur: [1600, 2400, 3400],
     needs: [
       {
         baseHours: 16,
         shortLabel: { cs: "Přímé rezervace", en: "Direct bookings" },
         focusHighlight: {
-          cs: "Rezervace na webu bez 18% provize Bookingu",
-          en: "Direct bookings eliminating 18% OTA commission fees",
+          cs: "Více přímých rezervací přes vlastní web",
+          en: "More direct bookings through your own website",
         },
       },
       {
         baseHours: 22,
-        shortLabel: { cs: "24/7 AI concierge", en: "Guest concierge" },
+        shortLabel: { cs: "Odpovědi hostům", en: "Guest replies" },
         focusHighlight: {
           cs: "Návrhy odpovědí hostům ve 20+ jazycích do 30 sekund",
           en: "Guest reply drafts in 20+ languages in under 30 seconds",
@@ -263,72 +251,64 @@ const SECTOR_METRICS: Record<SectorKey, SectorMetricConfig> = {
         baseHours: 14,
         shortLabel: { cs: "OCR dodáků & sklad", en: "Delivery OCR" },
         focusHighlight: {
-          cs: "Příjemka z papírového dodáku do pokladny za 4 sekundy",
-          en: "Delivery note photo parsed into POS inventory in 4s",
+          cs: "Příjemka z papírového dodáku během několika sekund",
+          en: "Stock receipt from a delivery note photo within seconds",
         },
       },
       {
         baseHours: 12,
         shortLabel: { cs: "Manažerský reporting", en: "Daily reporting" },
         focusHighlight: {
-          cs: "Automatický denní night-audit a manažerský reporting",
+          cs: "Denní přehled tržeb pro vedení bez ručního skládání",
           en: "Automated daily night-audit and manager revenue dashboard",
         },
       },
     ],
   },
   ecommerce: {
-    hourlyRateCzk: 460,
-    hourlyRateEur: 18,
-    pilotCostCzk: [42000, 62000, 89000],
-    pilotCostEur: [1700, 2500, 3600],
     needs: [
       {
         baseHours: 20,
         shortLabel: { cs: "Vratky & reklamace", en: "Returns portal" },
         focusHighlight: {
-          cs: "Samoobslužné nahlášení vratky s kontrolou personálu (HITL)",
+          cs: "Samoobslužné nahlášení vratky s kontrolou personálu",
           en: "Self-service returns portal with human-in-the-loop review",
         },
       },
       {
         baseHours: 24,
-        shortLabel: { cs: "24/7 AI podpora", en: "Customer care" },
+        shortLabel: { cs: "Zákaznická podpora", en: "Customer care" },
         focusHighlight: {
-          cs: "Okamžité odpovědi na stav zásilky, sklad a tracking",
-          en: "Instant answers on order status, stock availability & tracking",
+          cs: "Návrhy odpovědí na stav zásilky a dostupnost zboží",
+          en: "Reply drafts on order status and stock availability",
         },
       },
       {
         baseHours: 14,
         shortLabel: { cs: "Predikce zásob", en: "Stock forecast" },
         focusHighlight: {
-          cs: "Prediktivní nákup a eliminace ležáků na skladě",
-          en: "Predictive purchasing and elimination of dead inventory stock",
+          cs: "Podklady pro nákup a přehled ležáků na skladě",
+          en: "Purchasing input and an overview of slow-moving stock",
         },
       },
       {
         baseHours: 12,
         shortLabel: { cs: "ERP & e-shop synchro", en: "ERP integration" },
         focusHighlight: {
-          cs: "Okamžitý ZPL tisk štítků do 1.2 s a obousměrná synchronizace",
-          en: "1.2s Zebra ZPL label print & real-time bidirectional sync",
+          cs: "Tisk štítků a synchronizace e-shopu se skladem a ERP",
+          en: "Label printing and store, warehouse and ERP sync",
         },
       },
     ],
   },
   realestate: {
-    hourlyRateCzk: 600,
-    hourlyRateEur: 24,
-    pilotCostCzk: [48000, 68000, 98000],
-    pilotCostEur: [1900, 2700, 3900],
     needs: [
       {
         baseHours: 18,
         shortLabel: { cs: "Lustrace & akvizice", en: "Deal analysis" },
         focusHighlight: {
-          cs: "Prověření katastru (ČÚZK) a bezdlužnosti do 3 minut",
-          en: "Land Registry (CUZK) due diligence & title check in 3 minutes",
+          cs: "První přehled o parcele z katastru a ISIR během několika minut",
+          en: "First plot overview from the land registry and ISIR in minutes",
         },
       },
       {
@@ -351,31 +331,27 @@ const SECTOR_METRICS: Record<SectorKey, SectorMetricConfig> = {
         baseHours: 12,
         shortLabel: { cs: "Cash-flow & banka", en: "Bank cashflow" },
         focusHighlight: {
-          cs: "Prediktivní model čerpání úvěrů a projektové cash-flow",
+          cs: "Přehled čerpání úvěru a cash-flow projektu",
           en: "Loan drawdown schedule and real-time project cash-flow",
         },
       },
     ],
   },
   general: {
-    hourlyRateCzk: 500,
-    hourlyRateEur: 20,
-    pilotCostCzk: [45000, 65000, 95000],
-    pilotCostEur: [1800, 2600, 3800],
     needs: [
       {
         baseHours: 18,
         shortLabel: { cs: "Automatizace rutiny", en: "Workflow automation" },
         focusHighlight: {
-          cs: "Konec mechanického přepisování a ručních tabulek",
-          en: "End of manual spreadsheets and repetitive data entry",
+          cs: "Méně ručního přepisování a tabulek",
+          en: "Less manual data entry and fewer spreadsheets",
         },
       },
       {
         baseHours: 20,
         shortLabel: { cs: "AI firemní asistent", en: "Private RAG" },
         focusHighlight: {
-          cs: "Vlastní privátní RAG agent nad interními smlouvami",
+          cs: "Vyhledávání nad interními smlouvami v privátním prostředí",
           en: "Private on-premise RAG assistant over company contracts",
         },
       },
@@ -383,7 +359,7 @@ const SECTOR_METRICS: Record<SectorKey, SectorMetricConfig> = {
         baseHours: 14,
         shortLabel: { cs: "Integrace systémů", en: "API integration" },
         focusHighlight: {
-          cs: "Komplexní API orchestrace a automatický přenos dat",
+          cs: "Automatický přenos dat mezi vašimi systémy",
           en: "Enterprise API orchestration and automated data pipelines",
         },
       },
@@ -415,9 +391,6 @@ function computeForecast(
     return {
       hasSelection: false,
       hoursText: isCs ? "0 h / měs" : "0 hrs / mo",
-      monthlyFinancialText: isCs ? "0 Kč / měs" : "€0 / mo",
-      annualFinancialText: isCs ? "0 Kč / rok" : "€0 / yr",
-      paybackText: "—",
       highlight: isCs
         ? "Zaškrtněte alespoň jednu oblast výše pro výpočet odhadu"
         : "Check at least one focus area above to compute forecast",
@@ -445,34 +418,15 @@ function computeForecast(
   const minHours = Math.round(totalHours * 0.88);
   const maxHours = Math.round(totalHours * 1.15);
 
-  const hourlyRate = isCs ? cfg.hourlyRateCzk : cfg.hourlyRateEur;
-  const monthlySavings = totalHours * hourlyRate;
-  const annualSavings = monthlySavings * 12;
-
-  const pilotCost = isCs ? cfg.pilotCostCzk[safeSize] : cfg.pilotCostEur[safeSize];
-  const dailySavings = monthlySavings / 30.5;
-  const paybackDays = Math.round(pilotCost / dailySavings);
-
   const primaryIdx = selectedIndices[0];
   const primaryItem = cfg.needs[primaryIdx] || cfg.needs[0];
   const highlight = isCs ? primaryItem.focusHighlight.cs : primaryItem.focusHighlight.en;
 
   const hoursText = isCs ? `${minHours}–${maxHours} h / měs` : `${minHours}–${maxHours} hrs / mo`;
-  const monthlyFinancialText = isCs
-    ? `~${monthlySavings.toLocaleString("cs-CZ")} Kč / měs`
-    : `~€${monthlySavings.toLocaleString("en-US")} / mo`;
-  const annualFinancialText = isCs
-    ? `~${Math.round(annualSavings / 1000).toLocaleString("cs-CZ")} tis. Kč / rok`
-    : `~€${Math.round(annualSavings).toLocaleString("en-US")} / yr`;
-  const paybackText = isCs ? `~${paybackDays} dní` : `~${paybackDays} days`;
 
   return {
     hasSelection: true,
     hoursText,
-    monthlyFinancialText,
-    annualFinancialText,
-    paybackDays,
-    paybackText,
     highlight,
     breakdowns,
     totalHours,
@@ -485,55 +439,55 @@ const SECTOR_AUDIT_FOCUS: Record<
 > = {
   cs: {
     mfg: {
-      demo: "OCR výkresů (PDF/DWG), automatická kalkulace materiálu a export hotové cenové nabídky do PDF.",
-      metric: "Změříme přesný čas vašich technologů na 1 nabídku a ukážeme potenciál zkrácení z dnů na 20 minut.",
+      demo: "Čtení výkresů (PDF/DWG), návrh kalkulace materiálu a nabídka v PDF ke kontrole.",
+      metric: "Probereme, kolik času dnes technologům zabere 1 nabídka a kolik z toho se dá ušetřit.",
       takeaway: "Doporučení architektury: napojení na vaše stávající podnikové ERP a pilotní harmonogram.",
     },
     hospitality: {
-      demo: "24/7 vícejazyčný AI concierge pro hosty na WhatsAppu, čtení papírových dodáků do POS a synchro obsazenosti.",
-      metric: "Spočítáme úsporu na OTA provizích a čas personálu recepce i restaurace strávený rutinní administrativou.",
+      demo: "Návrhy odpovědí hostům v jejich jazyce ke schválení recepcí a čtení papírových dodáků do pokladny.",
+      metric: "Spočítáme čas recepce i restaurace strávený rutinní administrativou.",
       takeaway: "Návrh integrace na váš stávající PMS bez zásahu do každodenního provozu hostů.",
     },
     ecommerce: {
-      demo: "Samoobslužný vratkový portál, tisk ZPL štítků do 1.2 s a AI operátor řešící stav objednávek a sklad.",
-      metric: "Vyčíslíme eliminaci chyb ve vratkách a úsporu nachozených tras skladníků při expedici.",
-      takeaway: "Konkrétní plán API propojení s vaším e-shopem, skladem a ERP a modelový výpočet návratnosti.",
+      demo: "Samoobslužný portál vratek, tisk štítků a návrhy odpovědí na stav objednávek.",
+      metric: "Probereme, kde ve vratkách a expedici nejvíc ztrácíte čas a kde vznikají chyby.",
+      takeaway: "Konkrétní plán propojení s vaším e-shopem, skladem a ERP a orientační odhad úspory času.",
     },
     realestate: {
-      demo: "Automatická lustrace parcely na ČÚZK, čtení faktur subdodavatelů staveb a investiční cash-flow model.",
-      metric: "Spočítáme ušetřený čas akvizičních analytiků a eliminaci prodlení v bankovním čerpání.",
+      demo: "První přehled o parcele z ČÚZK, čtení faktur subdodavatelů a model cash-flow.",
+      metric: "Spočítáme čas, který akviziční tým stráví dohledáváním podkladů.",
       takeaway: "Architektura jednotného systému pro stavby, nájemní smlouvy a reporting pro investory.",
     },
     general: {
       demo: "Privátní RAG asistent nad interními smlouvami/PDF a orchestrace manuálních tabulkových procesů.",
-      metric: "Zmapujeme 1 vaše největší administrativní úzké hrdlo a přesnou finanční úsporu týmu.",
+      metric: "Najdeme místo, kde administrativa zdržuje nejvíc, a odhadneme úsporu času.",
       takeaway: "Přesná specifikace pilotu, způsob ochrany dat (on-premise / privátní cloud) a možnosti servisní smlouvy (SLA).",
     },
   },
   en: {
     mfg: {
       demo: "CAD/PDF drawing OCR, automated material cost calculation, and 1-click quotation PDF generation.",
-      metric: "Measure technologist hours spent per quote and demonstrate time reduction from 3 days to 20 minutes.",
+      metric: "Review how long one quote takes your engineers today and how much of that can be saved.",
       takeaway: "Architecture roadmap: seamless integration with your existing enterprise ERP and pilot milestones.",
     },
     hospitality: {
-      demo: "24/7 multilingual guest concierge on WhatsApp, paper delivery note OCR to POS, and direct booking engine.",
-      metric: "Quantify commission savings bypassing OTAs and staff hours saved across reception and F&B operations.",
+      demo: "Guest reply drafts in their language for front-desk approval, and paper delivery note reading into POS.",
+      metric: "Estimate staff hours spent on routine admin across reception and F&B.",
       takeaway: "PMS integration blueprint for your existing property system with zero disruption to daily guest experiences.",
     },
     ecommerce: {
-      demo: "Self-service returns portal, 1.2s Zebra ZPL shipping label printing, and 24/7 AI tracking & customer copilot.",
-      metric: "Measure error rate reduction in returns and warehouse walking distance saved during order fulfillment.",
-      takeaway: "Direct API integration plan with your e-commerce store, WMS, and ERP, plus a modelled payback calculation.",
+      demo: "Self-service returns portal, label printing, and reply drafts on order status.",
+      metric: "Review where returns and fulfillment lose the most time and where errors arise.",
+      takeaway: "Direct API integration plan with your e-commerce store, WMS, and ERP, plus a rough time-saving estimate.",
     },
     realestate: {
       demo: "Automated Land Registry (CUZK) parcel due diligence, subcontractor invoice OCR, and cash-flow forecast.",
-      metric: "Calculate hours saved by acquisition analysts and risk reduction in milestone-based bank drawdowns.",
+      metric: "Estimate the time your acquisition team spends gathering documents.",
       takeaway: "Unified operating architecture covering development, lease agreements, and investor reporting.",
     },
     general: {
       demo: "Private on-premise RAG assistant over company contracts/PDFs and automated multi-system workflow pipelines.",
-      metric: "Identify and quantify your primary administrative bottleneck with a clear team cost-reduction model.",
+      metric: "Find where admin slows you down the most and estimate the time saved.",
       takeaway: "Concrete pilot scope, the data-protection setup (on-prem / enterprise cloud), and optional support agreement (SLA) terms.",
     },
   },
@@ -946,17 +900,14 @@ export default function AuditCta({ t, lang }: { t: ReturnType<typeof getDictiona
                   <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
                     <span style={{ width: 7, height: 7, borderRadius: "50%", background: "#34d399", boxShadow: "0 0 10px #34d399" }} />
                     <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#34d399", letterSpacing: ".06em", textTransform: "uppercase", fontWeight: 700 }}>
-                      {isCs ? "Dynamická kalkulace návratnosti pro váš provoz" : "Live Predictive ROI Calculation"}
+                      {isCs ? "Orientační odhad úspory času" : "Rough time-saving estimate"}
                     </span>
                   </div>
-                  <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: "#71717a", textTransform: "uppercase", letterSpacing: ".04em" }}>
-                    {isCs ? "Přepočet v reálném čase" : "Real-time interactive forecast"}
-                  </span>
                 </div>
 
                 {/* Focus highlight line */}
                 <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 13.5, color: "#e4e4e7", lineHeight: 1.45 }}>
-                  <strong style={{ color: "#ffffff", fontWeight: 600 }}>{isCs ? "Klíčový dopad:" : "Primary impact:"}</strong>{" "}
+                  <strong style={{ color: "#ffffff", fontWeight: 600 }}>{isCs ? "Na co se zaměřit:" : "Focus:"}</strong>{" "}
                   {roiForecast.highlight}
                 </div>
 
@@ -974,39 +925,13 @@ export default function AuditCta({ t, lang }: { t: ReturnType<typeof getDictiona
                   {/* Metric 1: Capacity Hours */}
                   <div>
                     <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10, color: "#a1a1aa", textTransform: "uppercase", letterSpacing: ".04em", marginBottom: 3 }}>
-                      {isCs ? "Úspora kapacity" : "Capacity Saved"}
+                      {isCs ? "Možná úspora času" : "Possible time saved"}
                     </div>
                     <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 17, fontWeight: 800, color: "#34d399", letterSpacing: "-.02em" }}>
                       ~{roiForecast.hoursText}
                     </div>
                     <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 11, color: "#71717a", marginTop: 2 }}>
-                      {isCs ? "kapacita klíčových lidí" : "specialist hours unlocked"}
-                    </div>
-                  </div>
-
-                  {/* Metric 2: Financial EBITDA impact */}
-                  <div style={{ borderLeft: "1px solid rgba(255,255,255,0.08)", paddingLeft: 12 }}>
-                    <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10, color: "#a1a1aa", textTransform: "uppercase", letterSpacing: ".04em", marginBottom: 3 }}>
-                      {isCs ? "Finanční přínos" : "Financial Impact"}
-                    </div>
-                    <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 17, fontWeight: 800, color: "#ffffff", letterSpacing: "-.02em" }}>
-                      {roiForecast.monthlyFinancialText}
-                    </div>
-                    <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 11, color: "#34d399", marginTop: 2 }}>
-                      {roiForecast.annualFinancialText}
-                    </div>
-                  </div>
-
-                  {/* Metric 3: Payback period */}
-                  <div style={{ borderLeft: "1px solid rgba(255,255,255,0.08)", paddingLeft: 12 }}>
-                    <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10, color: "#a1a1aa", textTransform: "uppercase", letterSpacing: ".04em", marginBottom: 3 }}>
-                      {isCs ? "Modelová návratnost" : "Modelled Payback"}
-                    </div>
-                    <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 17, fontWeight: 800, color: "#38bdf8", letterSpacing: "-.02em" }}>
-                      {roiForecast.paybackText}
-                    </div>
-                    <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 11, color: "#71717a", marginTop: 2 }}>
-                      {isCs ? "ceny pilotu, ne garance" : "of pilot cost, not guaranteed"}
+                      {isCs ? "podle vašich odpovědí" : "based on your answers"}
                     </div>
                   </div>
                 </div>
@@ -1015,7 +940,7 @@ export default function AuditCta({ t, lang }: { t: ReturnType<typeof getDictiona
                 {roiForecast.breakdowns.length > 0 && (
                   <div className="aqx-roi-chips" style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 6 }}>
                     <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10, color: "#71717a", textTransform: "uppercase", marginRight: 4 }}>
-                      {isCs ? "Položkový rozklad:" : "Breakdown:"}
+                      {isCs ? "Rozklad:" : "Breakdown:"}
                     </span>
                     {roiForecast.breakdowns.map((b, idx) => (
                       <span
@@ -1030,7 +955,7 @@ export default function AuditCta({ t, lang }: { t: ReturnType<typeof getDictiona
                           borderRadius: 6,
                         }}
                       >
-                        +{b.hours} h/měs · {b.label}
+                        +{b.hours} {isCs ? "h/měs" : "hrs/mo"} · {b.label}
                       </span>
                     ))}
                   </div>
@@ -1039,8 +964,8 @@ export default function AuditCta({ t, lang }: { t: ReturnType<typeof getDictiona
                 {/* Methodology footnote */}
                 <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 11, color: "#71717a", lineHeight: 1.4 }}>
                   {isCs
-                    ? "* Modelový odhad, přesné číslo spočítáme na auditu."
-                    : "* Model estimate; exact figures are calculated during the audit."}
+                    ? "* Orientační model, ne závazek ani změřený výsledek. Skutečnou úsporu změříme na vašich datech."
+                    : "* Rough model, not a commitment or a measured result. Actual savings are measured on your data."}
                 </div>
               </div>
 

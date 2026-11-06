@@ -29,7 +29,7 @@ export default function AboutPeople({ t }: { t: ReturnType<typeof getDictionary>
       ),
       tags: isEn
         ? ["Applied Machine Learning", "Multimodal Vision RAG", "Local LLMs (Llama / DeepSeek)", "Private Cloud & On-Prem"]
-        : ["Aplikované strojové učení", "Multimodální Vision RAG", "Lokální LLM modely", "Privátní Cloud & On-Prem"],
+        : ["Strojové učení v praxi", "Čtení výkresů a dokumentů", "Lokální LLM modely", "Privátní cloud nebo vlastní server"],
     },
     {
       title: t.aboutAiTitle,
@@ -143,15 +143,6 @@ export default function AboutPeople({ t }: { t: ReturnType<typeof getDictionary>
                     {tag}
                   </span>
                 ))}
-              </div>
-
-              <div style={{ paddingTop: 12, borderTop: "1px solid rgba(255,255,255,0.06)", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-                <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: accent, letterSpacing: ".05em", fontWeight: 600 }}>
-                  {isEn ? "VERIFIED ENGINEERING CREDENTIALS" : "OVĚŘENÉ INŽENÝRSKÉ STANDARDY"}
-                </span>
-                <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10, color: "#71717a" }}>
-                  AERISQ // CORE
-                </span>
               </div>
             </div>
           </SpotlightCard>

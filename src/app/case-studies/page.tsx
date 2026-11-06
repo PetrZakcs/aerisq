@@ -56,20 +56,20 @@ const accent = "#34d399";
 
 const CASE_METRICS: Record<string, Record<"cs" | "en", { kpi: string; label: string; payback: string }>> = {
   resort: {
-    cs: { kpi: "-4 HOD / DEN", label: "Cíl: úspora času recepce", payback: "Návratnost spočítáme v pilotu" },
-    en: { kpi: "-4 H / DAY", label: "Target: front-desk time saved", payback: "Payback calculated in the pilot" },
+    cs: { kpi: "NÁVRH DO 30 S", label: "Cíl: odpověď hostovi ke schválení recepcí", payback: "Návratnost spočítáme v pilotu" },
+    en: { kpi: "DRAFT IN 30 S", label: "Target: guest reply for front-desk approval", payback: "Payback calculated in the pilot" },
   },
   developer: {
-    cs: { kpi: "1 TÝDEN → 3 MIN", label: "Cíl: due-diligence katastru", payback: "Návratnost spočítáme v pilotu" },
-    en: { kpi: "1 WEEK → 3 MIN", label: "Target: Land Registry due diligence", payback: "Payback calculated in the pilot" },
+    cs: { kpi: "PŘEHLED V MINUTÁCH", label: "Cíl: první přehled o parcele", payback: "Návratnost spočítáme v pilotu" },
+    en: { kpi: "OVERVIEW IN MINUTES", label: "Target: first plot overview", payback: "Payback calculated in the pilot" },
   },
   ecommerce: {
-    cs: { kpi: "DO 3 S / VRATKA", label: "Cíl: příjem vratky v portálu", payback: "Návratnost spočítáme v pilotu" },
-    en: { kpi: "UNDER 3 S / RETURN", label: "Target: return intake in portal", payback: "Payback calculated in the pilot" },
+    cs: { kpi: "VRATKA KE SCHVÁLENÍ", label: "Cíl: vratka zkontrolovaná, dobropis připravený", payback: "Návratnost spočítáme v pilotu" },
+    en: { kpi: "RETURN FOR APPROVAL", label: "Target: return checked, credit note prepared", payback: "Payback calculated in the pilot" },
   },
   strojirenstvi: {
-    cs: { kpi: "3 DNY → 20 MIN", label: "Cíl: kalkulace výkresu do nabídky", payback: "Návratnost spočítáme v pilotu" },
-    en: { kpi: "3 DAYS → 20 MIN", label: "Target: drawing costed into a quote", payback: "Payback calculated in the pilot" },
+    cs: { kpi: "NÁVRH DO 20 MIN", label: "Cíl: kalkulace běžného dílu ke kontrole", payback: "Návratnost spočítáme v pilotu" },
+    en: { kpi: "DRAFT IN 20 MIN", label: "Target: cost draft of a typical part for review", payback: "Payback calculated in the pilot" },
   },
 };
 

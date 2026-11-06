@@ -234,7 +234,7 @@ export default async function TermsPage({
                 {isEn ? "Free technical consultation, NDA execution, read-only ERP access validation, and definition of measurable acceptance criteria for the pilot." : "Bezplatná úvodní konzultace, podpis NDA, prověření read-only či testovacího přístupu do ERP a stanovení písemných akceptačních kritérií pilotu."}
               </li>
               <li>
-                <strong>{isEn ? "Phase 2 — Functional Production Pilot (14 business days):" : "Fáze 2 — Funkční produkční pilot (14 pracovních dnů):"}</strong>{" "}
+                <strong>{isEn ? "Phase 2 — Functional Pilot (14 business days):" : "Fáze 2 — Funkční pilot (14 pracovních dnů):"}</strong>{" "}
                 {isEn ? "Deployment of the first assistive agent operating live over real data with human-in-the-loop validation, at a fixed price, with the guarantee on the implementation fee described in Section 2." : "Nasazení prvního asistivního agenta do ostrého provozu (v asistivním režimu s lidským schválením) za fixní cenu s garancí splnění dohodnutých kritérií na implementační část."}
               </li>
               <li>
@@ -251,8 +251,8 @@ export default async function TermsPage({
             </h2>
             <p>
               {isEn
-                ? "Invoicing takes place based on agreed milestone completions with standard 14-day payment terms. Ongoing production maintenance and SLA coverage (including priority incident response under 4 hours during business days, Mon–Fri 9:00–17:00 CET, for critical severity) are governed by dedicated Service Level Agreements tailored to the client's uptime requirements."
-                : "Fakturace probíhá na základě schválených milníků se standardní splatností 14 dnů. Následný provozní dohled, aktualizace a servisní podpora (SLA) jsou specifikovány v samostatné smlouvě o podpoře s garantovanou reakční dobou do 4 hodin v pracovní dny (Po–Pá 9:00–17:00 CET) u kritických incidentů."}
+                ? "Invoicing takes place based on agreed milestone completions with standard 14-day payment terms. Ongoing production maintenance and SLA coverage are governed by a dedicated Service Level Agreement, including the agreed response times."
+                : "Fakturace probíhá na základě schválených milníků se standardní splatností 14 dnů. Následný provozní dohled, aktualizace a servisní podpora (SLA) jsou specifikovány v samostatné smlouvě o podpoře, včetně sjednaných reakčních dob."}
             </p>
           </section>
 

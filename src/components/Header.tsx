@@ -501,7 +501,7 @@ export default function Header() {
             >
               <span style={{ display: "flex", alignItems: "center", gap: 10 }}>
                 <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10, color: accent, background: "rgba(52,211,153,.15)", padding: "2px 6px", borderRadius: 4, fontWeight: 800 }}>PILOT</span>
-                <span>{lang === "cs" ? "14denní produkční pilot" : "14-Day Production Pilot"}</span>
+                <span>{lang === "cs" ? "14denní funkční pilot" : "14-Day Working Pilot"}</span>
               </span>
               <span style={{ color: accent, fontSize: 14 }}>→</span>
             </Link>

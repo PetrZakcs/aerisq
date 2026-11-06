@@ -175,7 +175,7 @@ export default function Footer() {
                 {isEn ? "14-Day Pilot Roadmap" : "14denní pilot"} →
               </Link>
               <Link href="/#audit" style={{ color: "#d4d4d8", fontSize: 13, textDecoration: "none", fontFamily: "'Geist', sans-serif" }}>
-                {isEn ? "EBITDA Calculator" : "Kalkulačka návratnosti"}
+                {isEn ? "Time-Saving Estimate" : "Odhad úspory času"}
               </Link>
               <Link href="/careers" style={{ color: "#d4d4d8", fontSize: 13, textDecoration: "none", fontFamily: "'Geist', sans-serif" }}>
                 {t.navCareers}

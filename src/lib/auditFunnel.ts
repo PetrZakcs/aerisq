@@ -23,7 +23,7 @@ export const FOCUS_META: Record<Lang, { key: FocusKey; label: string }[]> = {
   cs: [
     { key: "mfg", label: "Strojírenství & Výroba (Vytěžování výkresů, poptávky, kusovníky BOM)" },
     { key: "realestate", label: "Reality & Investiční development (Screening trhu, čistá výnosnost Yield)" },
-    { key: "hospitality", label: "Hotelnictví, Rezorty & Wellness (24/7 concierge, plánování směn, PMS)" },
+    { key: "hospitality", label: "Hotelnictví, Rezorty & Wellness (odpovědi hostům, plánování směn, PMS)" },
     { key: "gastro", label: "Gastro & Restaurace (Vytěžování dodáků z fotky, směny, stoly, sklad)" },
     { key: "ecommerce", label: "E-commerce & Logistika (synchronizace skladů, automatizace vratek, WMS)" },
     { key: "ops", label: "Back-office, Finance & Právo (Vytěžování smluv, fakturace, reporting)" },
@@ -31,7 +31,7 @@ export const FOCUS_META: Record<Lang, { key: FocusKey; label: string }[]> = {
   en: [
     { key: "mfg", label: "Manufacturing & Engineering (CAD/PDF Drawings, RFQs, BOM)" },
     { key: "realestate", label: "Real Estate & Investments (Market Screening, Net Yield / NOI)" },
-    { key: "hospitality", label: "Hotels, Resorts & Wellness (24/7 Concierge, Shift Scheduling, PMS)" },
+    { key: "hospitality", label: "Hotels, Resorts & Wellness (Guest Replies, Shift Scheduling, PMS)" },
     { key: "gastro", label: "Restaurants & F&B (Delivery Note OCR, Table Flow, Inventory)" },
     { key: "ecommerce", label: "E-commerce & Logistics (Warehouse Sync, Automated Returns, WMS)" },
     { key: "ops", label: "Back-office, Finance & Legal (Contracts, Invoices, Reporting)" },
@@ -85,12 +85,12 @@ export const FOCUS_QUALIFY_QUESTIONS: Record<Lang, Record<FocusKey, { key: strin
     ],
     realestate: [
       { key: "re_sources", question: "Kde dnes sbíráte nabídky a monitorujete trh?", options: ["Realitní portály (Sreality, Bezrealitky…)", "Katastr nemovitostí & cenové mapy", "Aukce, insolvence & neveřejný trh", "Mix portálů a interní databáze"] },
-      { key: "re_goal", question: "Co je primárním cílem automatizace?", options: ["Okamžitý screening & výpočet čisté výnosnosti (Yield pod 3 min)", "Vytěžování nájemních smluv, listů vlastnictví (LV) a katastru", "Automatická komunikace se zájemci a nájemníky", "Analýza cenových anomálií a investičních rizik"] },
+      { key: "re_goal", question: "Co je primárním cílem automatizace?", options: ["Rychlý screening a výpočet čisté výnosnosti", "Vytěžování nájemních smluv, listů vlastnictví (LV) a katastru", "Automatická komunikace se zájemci a nájemníky", "Analýza cenových anomálií a investičních rizik"] },
       { key: "re_portfolio", question: "Jaký investiční objem / počet jednotek spravujete či plánujete?", options: ["Do 20 jednotek", "20–100 jednotek", "100–500 jednotek", "500+ jednotek / institucionální fond"] },
     ],
     hospitality: [
       { key: "hosp_pms", question: "Jaký PMS / rezervační systém provozujete?", options: ["Moderní cloudové PMS", "Tradiční hotelový systém", "Mezinárodní řetězcový systém", "Vlastní rezervační řešení"] },
-      { key: "hosp_priority", question: "Co potřebujete primárně vyřešit?", options: ["24/7 vícejazyčný concierge & online check-in", "Automatické plánování směn personálu a housekeepingu", "Dynamický upselling wellness, gastra a doplňkových služeb", "Propojení rezervačních kanálů a prevence overbookingu"] },
+      { key: "hosp_priority", question: "Co potřebujete primárně vyřešit?", options: ["Vícejazyčné odpovědi hostům a online check-in", "Automatické plánování směn personálu a housekeepingu", "Dynamický upselling wellness, gastra a doplňkových služeb", "Propojení rezervačních kanálů a prevence overbookingu"] },
       { key: "hosp_capacity", question: "Jaká je kapacita vašeho hotelu či resortu?", options: ["Do 30 pokojů / boutique hotel", "30–80 pokojů", "80–200 pokojů", "200+ pokojů / hotelový řetězec"] },
     ],
     gastro: [
@@ -117,12 +117,12 @@ export const FOCUS_QUALIFY_QUESTIONS: Record<Lang, Record<FocusKey, { key: strin
     ],
     realestate: [
       { key: "re_sources", question: "Where do you source property listings today?", options: ["Real estate portals & aggregators", "Land registries & price maps", "Auctions & off-market deals", "Mixed sources & internal DB"] },
-      { key: "re_goal", question: "Primary goal of automation?", options: ["Autonomous screening & real-time Net Yield under 3 min", "Lease contract & land registry parsing", "Automated buyer/tenant communications", "Market anomaly & risk analytics"] },
+      { key: "re_goal", question: "Primary goal of automation?", options: ["Fast screening and Net Yield calculation", "Lease contract & land registry parsing", "Automated buyer/tenant communications", "Market anomaly & risk analytics"] },
       { key: "re_portfolio", question: "Target portfolio / asset count?", options: ["Up to 20 units", "20–100 units", "100–500 units", "500+ units / fund"] },
     ],
     hospitality: [
       { key: "hosp_pms", question: "Which PMS / booking engine do you use?", options: ["Modern cloud PMS", "Traditional hotel property management", "Global chain reservation system", "Custom booking software"] },
-      { key: "hosp_priority", question: "Top operational priority?", options: ["24/7 multilingual concierge & mobile check-in", "Automated staff shift scheduling & housekeeping", "Dynamic wellness & ancillary upselling", "Channel manager sync & overbooking prevention"] },
+      { key: "hosp_priority", question: "Top operational priority?", options: ["Multilingual guest replies & mobile check-in", "Automated staff shift scheduling & housekeeping", "Dynamic wellness & ancillary upselling", "Channel manager sync & overbooking prevention"] },
       { key: "hosp_capacity", question: "Property or resort capacity?", options: ["Up to 30 rooms / boutique", "30–80 rooms", "80–200 rooms", "200+ rooms / hotel chain"] },
     ],
     gastro: [
@@ -198,56 +198,17 @@ export function estimateFor(
   roiState: { employees: number; hoursPerDay: number; roiCurrency: "EUR" | "GBP" }
 ) {
   const cs = lang === "cs";
-  const { fteSaved, savedYearly } = computeRoiNumbers({ ...roiState, lang });
-  const yearlyFormatted = savedYearly.toLocaleString(cs ? "cs-CZ" : "en-US");
-  const currencyStr = cs ? "Kč" : roiState.roiCurrency === "GBP" ? "£" : "€";
-
-  if (focus === "mfg") {
-    return {
-      headline: cs ? `Odhad: Zkrácení tvorby nabídek o 80 % (~${fteSaved} FTE)` : `Estimate: 80% faster quote generation (~${fteSaved} FTE)`,
-      subline: cs
-        ? `Multimodální čtení výkresů & zápis BOM do ERP (potenciál úspory ~${yearlyFormatted} ${currencyStr}/rok)`
-        : `Multimodal drawing parsing & direct BOM sync to ERP (~${currencyStr}${yearlyFormatted}/yr potential)`,
-    };
-  }
-  if (focus === "realestate") {
-    return {
-      headline: cs ? `Odhad: Screening trhu & Net Yield pod 3 min (~${fteSaved} FTE)` : `Estimate: Under 3-min deal screening & Net Yield (~${fteSaved} FTE)`,
-      subline: cs
-        ? `Automatizovaný screening Sreality/katastru & parsing smluv (~${yearlyFormatted} ${currencyStr}/rok)`
-        : `Automated market screening & lease contract parsing (~${currencyStr}${yearlyFormatted}/yr)`,
-    };
-  }
-  if (focus === "hospitality") {
-    return {
-      headline: cs ? `Odhad: 90 %+ rutinních dotazů bez recepce + 15–20 % tržeb` : `Estimate: 90%+ routine inquiries automated + 15–20% ancillary bump`,
-      subline: cs
-        ? `24/7 vícejazyčný concierge, optimální směny & PMS integrace (~${yearlyFormatted} ${currencyStr}/rok)`
-        : `24/7 multilingual concierge, shift rosters & PMS sync (~${currencyStr}${yearlyFormatted}/yr)`,
-    };
-  }
-  if (focus === "gastro") {
-    return {
-      headline: cs ? `Odhad: -25 % odpisů surovin & dodáky do skladu za 1 s` : `Estimate: 25% lower food waste & instant delivery note OCR`,
-      subline: cs
-        ? `Optimalizace směn, obrátka stolů & napojení na pokladnu (~${fteSaved} FTE)`
-        : `Shift optimization, table turn analytics & POS integration (~${fteSaved} FTE)`,
-    };
-  }
-  if (focus === "ecommerce") {
-    return {
-      headline: cs ? `Odhad: 3× rychlejší expedice & 70 % vratek bez zásahu` : `Estimate: 3x faster fulfillment & 70% automated returns`,
-      subline: cs
-        ? `Synchronizace skladů, zákaznický support & integrace e-shopu a ERP (~${yearlyFormatted} ${currencyStr}/rok)`
-        : `Warehouse sync, customer support & e-commerce/ERP integrations (~${currencyStr}${yearlyFormatted}/yr)`,
-    };
-  }
-  return {
-    headline: cs ? `Odhad: Úspora ~${fteSaved} FTE (~${yearlyFormatted} ${currencyStr}/rok)` : `Estimate: ~${fteSaved} FTE saved (~${currencyStr}${yearlyFormatted}/yr)`,
-    subline: cs
-      ? "Eliminace manuálního přepisu dat a rutinní administrativy napříč systémy"
-      : "Elimination of manual data entry and routine admin across systems",
+  const { savedHoursMonthly } = computeRoiNumbers({ ...roiState, lang });
+  const headline = cs ? `Orientační odhad: ~${savedHoursMonthly} h měsíčně` : `Rough estimate: ~${savedHoursMonthly} hours a month`;
+  const sublines: Record<FocusKey, { cs: string; en: string }> = {
+    mfg: { cs: "Čtení výkresů a návrh kalkulace ke kontrole technologem", en: "Drawing reading and cost drafts for engineer review" },
+    realestate: { cs: "První přehled o parcelách z katastru a ISIR", en: "First plot overview from the land registry and ISIR" },
+    hospitality: { cs: "Návrhy odpovědí hostům ke schválení recepcí", en: "Guest reply drafts for front-desk approval" },
+    gastro: { cs: "Dodací listy z fotky a přehled skladu", en: "Delivery notes from photos and a stock overview" },
+    ecommerce: { cs: "Vratky, zákaznická podpora a propojení e-shopu s ERP", en: "Returns, customer support, and store-to-ERP connection" },
+    ops: { cs: "Méně ručního přepisování a rutinní administrativy", en: "Less manual data entry and routine admin" },
   };
+  return { headline, subline: sublines[focus ?? "ops"][cs ? "cs" : "en"] };
 }
 
 export function captureUtm(): { source: string; medium: string; campaign: string } {

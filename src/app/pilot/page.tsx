@@ -8,9 +8,9 @@ import { SpotlightCard } from "@/components/ui/SpotlightCard";
 const accent = "#34d399";
 
 export const metadata: Metadata = {
-  title: "Produkční AI pilot do 14 pracovních dnů — AerisQ",
+  title: "Funkční AI pilot do 14 pracovních dnů | AerisQ",
   description:
-    "Funkční AI agent ve vašem provozu do 14 pracovních dnů. Bezpečné napojení na vaše ERP, žádná migrace systémů a garance na implementační část.",
+    "Funkční AI asistent na vašich datech do 14 pracovních dnů. Napojení na vaše ERP bez migrace systémů a garance na implementační část.",
   alternates: {
     canonical: "https://aerisq.cz/pilot",
     languages: {
@@ -19,9 +19,9 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Produkční AI pilot do 14 pracovních dnů — AerisQ",
+    title: "Funkční AI pilot do 14 pracovních dnů | AerisQ",
     description:
-      "Funkční AI agent ve vašem provozu do 14 pracovních dnů. Bezpečné napojení na vaše ERP, žádná migrace systémů a garance na implementační část.",
+      "Funkční AI asistent na vašich datech do 14 pracovních dnů. Napojení na vaše ERP bez migrace systémů a garance na implementační část.",
     url: "https://aerisq.cz/pilot",
     siteName: "AerisQ",
     type: "website",
@@ -30,15 +30,15 @@ export const metadata: Metadata = {
         url: "https://aerisq.cz/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Produkční AI pilot AerisQ do 14 pracovních dnů",
+        alt: "Funkční AI pilot AerisQ do 14 pracovních dnů",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Produkční AI pilot do 14 pracovních dnů — AerisQ",
+    title: "Funkční AI pilot do 14 pracovních dnů | AerisQ",
     description:
-      "Funkční AI agent ve vašem provozu do 14 pracovních dnů. Bezpečné napojení na vaše ERP, žádná migrace systémů a garance na implementační část.",
+      "Funkční AI asistent na vašich datech do 14 pracovních dnů. Napojení na vaše ERP bez migrace systémů a garance na implementační část.",
     images: ["https://aerisq.cz/og-image.png"],
   },
 };
@@ -69,20 +69,20 @@ export default async function PilotPage({
     {
       step: "02",
       days: isEn ? "Days 4–9" : "Dny 4–9",
-      title: isEn ? "Pipeline Configuration & Calibration on Real Samples" : "Nastavení pipeline & kalibrace na reálných datech",
-      badge: isEn ? "CALIBRATION" : "MODELING & VALIDACE",
+      title: isEn ? "Pipeline Configuration & Calibration on Real Samples" : "Nastavení a vyladění na vašich datech",
+      badge: isEn ? "CALIBRATION" : "NASTAVENÍ A OVĚŘENÍ",
       desc: isEn
         ? "We calibrate the extraction and reasoning pipeline against 50–100 samples of your real historical files. We encode company-specific validation rules and tolerances, and spin up an internal operator dashboard for 1-click approvals."
-        : "Nakonfigurujeme AI pipeline a zkalibrujeme ji na vzorku 50–100 vašich reálných historických zakázek, smluv či dokladů. Nastavíme validační pravidla podle vašich norem a zprovozníme interní webové rozhraní pro kontrolu operátorem na 1 klik.",
+        : "Nastavíme AI a vyladíme ji na vzorku 50–100 vašich historických zakázek, smluv či dokladů. Nastavíme validační pravidla podle vašich norem a zprovozníme interní webové rozhraní pro kontrolu operátorem na 1 klik.",
       deliverable: isEn
-        ? "Deliverable: Functional agent pipeline with P95 latency under 4s and operator interface."
-        : "Výstup: Funkční agent s P95 latencí pod 4 sekundy a rozhraním pro operátory.",
+        ? "Deliverable: Working assistant and an operator review interface."
+        : "Výstup: Funkční asistent a rozhraní pro kontrolu operátorem.",
     },
     {
       step: "03",
       days: isEn ? "Days 10–13" : "Dny 10–13",
       title: isEn ? "Live Production Testing Alongside Your Team" : "Ostrý zkušební provoz po boku vašeho týmu",
-      badge: isEn ? "LIVE VERIFICATION" : "PRODUKČNÍ VERIFIKACE",
+      badge: isEn ? "LIVE VERIFICATION" : "OVĚŘENÍ V PROVOZU",
       desc: isEn
         ? "The AI agent runs live on active incoming jobs alongside your key technologist or dispatcher. Every decision is logged, edge cases escalate cleanly to human operators, and we tune parameters daily."
         : "AI asistent běží na živých zakázkách po boku vašeho klíčového technologa, dispečera nebo operátora. Systém loguje každou operaci, sporné případy bezpečně předává lidem a hraniční stavy průběžně ladíme.",
@@ -93,14 +93,14 @@ export default async function PilotPage({
     {
       step: "04",
       days: isEn ? "Day 14" : "Den 14",
-      title: isEn ? "ROI Quantification & Production Decision" : "Kvantifikace výsledků, ROI report & rozhodnutí",
-      badge: isEn ? "ROI AUDIT" : "VYHODNOCENÍ & SLA",
+      title: isEn ? "Results & Decision on Next Steps" : "Vyhodnocení výsledků a rozhodnutí",
+      badge: isEn ? "RESULTS" : "VYHODNOCENÍ",
       desc: isEn
-        ? "We review hard telemetry: exact hours saved per technician, response speed improvement, and financial EBITDA payback. You decide whether to transition into ongoing production under SLA, or conclude with zero further commitments."
-        : "Společně projdeme naměřená telemetrická data: přesný počet ušetřených hodin specialistů, zkrácení doby odezvy a finanční dopad na EBITDA. Na základě tvrdých čísel se rozhodnete, zda systém překlopíme do trvalého provozu se SLA garancí, nebo spolupráci ukončíme bez dalších závazků.",
+        ? "We review the measured results against the acceptance criteria: time per task and output quality on the sample. From that we estimate the payback. You decide whether to continue into production, or conclude with no further commitments."
+        : "Společně projdeme naměřené výsledky proti akceptačním kritériím: čas na úkol a kvalitu výstupů na vzorku. Z nich odhadneme návratnost. Potom se rozhodnete, zda pokračovat do trvalého provozu, nebo spolupráci ukončit bez dalších závazků.",
       deliverable: isEn
-        ? "Deliverable: Comprehensive audit report, architecture documentation & ROI calculation."
-        : "Výstup: Kompletní auditní zpráva, dokumentace architektury a kalkulace návratnosti.",
+        ? "Deliverable: Results report, architecture documentation & payback estimate."
+        : "Výstup: Zpráva s výsledky, dokumentace architektury a odhad návratnosti.",
     },
   ];
 
@@ -112,10 +112,10 @@ export default async function PilotPage({
         : "Pilot běží paralelně jako asistivní vrstva. Vaše stávající ERP, účetnictví i denní práce lidí pokračují beze změny a bez rizika výpadku provozu.",
     },
     {
-      title: isEn ? "Enterprise Infrastructure & Data Privacy" : "Podniková infrastruktura a ochrana dat",
+      title: isEn ? "Secure Infrastructure & Data Privacy" : "Bezpečná infrastruktura a ochrana dat",
       desc: isEn
         ? "Your operational data is never used to train public models. We deploy on secure enterprise cloud infrastructure with agreed zero data retention, or on-premise on your own hardware."
-        : "Vaše firemní data se nikdy nepoužívají k trénování cizích veřejných modelů. Nasazujeme na zabezpečené podnikové cloudové infrastruktuře s dohodnutým nulovým ukládáním (Zero Data Retention), nebo on-premise na vašem vlastním hardwaru.",
+        : "Vaše firemní data se nepoužívají k trénování veřejných modelů. Nasazujeme v zabezpečeném cloudu s dohodnutým nulovým ukládáním, nebo přímo na vašem hardwaru.",
     },
     {
       title: isEn ? "Full Code & IP Ownership" : "Plné vlastnictví kódu",
@@ -127,7 +127,7 @@ export default async function PilotPage({
       title: isEn ? "Direct Access to the Engineer" : "Přímé jednání s inženýrem",
       desc: isEn
         ? "You work directly with the engineer building your solution — no sales reps, account middlemen, or abstract slides."
-        : "Jednáte přímo s inženýrem, který software staví a nasazuje do produkce — žádní obchodníci, zprostředkovatelé ani obecné prezentace.",
+        : "Jednáte přímo s inženýrem, který software staví a nasazuje. Žádní obchodníci ani zprostředkovatelé.",
     },
   ];
 
@@ -177,11 +177,11 @@ export default async function PilotPage({
             >
               {isEn ? (
                 <>
-                  Production AI Pilot in Your Operations Within 14 Business Days.
+                  Working AI Pilot in Your Operations Within 14 Business Days.
                 </>
               ) : (
                 <>
-                  Produkční pilot ve vaší firmě do 14 pracovních dnů.
+                  Funkční pilot ve vaší firmě do 14 pracovních dnů.
                 </>
               )}
             </h1>
@@ -197,8 +197,8 @@ export default async function PilotPage({
               }}
             >
               {isEn
-                ? "We don't start with endless theoretical workshops or ERP overhauls. Within 14 business days, we integrate a dedicated AI pipeline into your live operational data and measure hard hours saved and EBITDA return."
-                : "Nezačínáme měsíčními teoretickými workshopy ani výměnou stávajících systémů. Do 14 pracovních dnů nasadíme 1 funkčního AI agenta na vaše reálná data v ERP a změříme přesný dopad na čas lidí i finanční návratnost."}
+                ? "We don't start with endless workshops or ERP overhauls. Within 14 business days, we deploy one working AI assistant on your real data and measure time per task and output quality."
+                : "Nezačínáme měsíčními workshopy ani výměnou stávajících systémů. Do 14 pracovních dnů nasadíme 1 funkčního AI asistenta na vaše skutečná data a změříme čas na úkol i kvalitu výstupů."}
             </p>
 
             <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
@@ -248,7 +248,7 @@ export default async function PilotPage({
               {
                 val: "14 prac. dnů",
                 valEn: "14 Work Days",
-                lbl: isEn ? "TIME TO LIVE DEPLOYMENT" : "ČAS K OSTRÉMU NASAZENÍ",
+                lbl: isEn ? "TIME TO A WORKING PILOT" : "ČAS DO FUNKČNÍHO PILOTU",
                 desc: isEn ? "From kickoff (with acceptance criteria signed) to a live test on your data" : "Od kickoffu (s podepsanými akceptačními kritérii) k ostrému testu na vašich datech",
               },
               {
@@ -341,7 +341,7 @@ export default async function PilotPage({
               <p style={{ fontFamily: "'Geist', sans-serif", fontSize: 15, color: "#a1a1aa", lineHeight: 1.55, margin: 0 }}>
                 {isEn
                   ? "A structured, transparent engineering sprint. No hidden black boxes. Every milestone has a concrete deliverable verified by your team."
-                  : "Strukturovaný, transparentní inženýrský sprint bez černé skříňky. Každá fáze má jasně definovaný a ověřitelný výstup."}
+                  : "Každá fáze má jasný výstup, který si můžete ověřit."}
               </p>
             </div>
 

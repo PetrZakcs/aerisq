@@ -7,10 +7,10 @@ import { SpotlightCard } from "@/components/ui/SpotlightCard";
 const accent = "#34d399";
 
 const METRICS = {
-  ecommerce: { cs: { kpi: "DO 3 S / VRATKA", label: "Cíl: příjem vratky v samoobslužném portálu" }, en: { kpi: "UNDER 3 S / RETURN", label: "Target: self-service return intake & credit note" }, demoHref: "/demo/ecommerce" },
-  hospitality: { cs: { kpi: "-4 HOD / DEN", label: "Cíl: úspora recepce & odpovědi hostům v němčině" }, en: { kpi: "-4 H / DAY", label: "Target: front-desk time saved & guest replies in German" }, demoHref: "/demo/resort" },
-  manufacturing: { cs: { kpi: "3 DNY → 20 MIN", label: "Cíl: předkalkulace z historie ERP do nabídky" }, en: { kpi: "3 DAYS → 20 MIN", label: "Target: historical ERP pre-calculation into quote" }, demoHref: "/demo/strojirenstvi" },
-  realestate: { cs: { kpi: "1 TÝDEN → 3 MIN", label: "Cíl: akviziční scanner katastru ČÚZK & výnos" }, en: { kpi: "1 WEEK → 3 MIN", label: "Target: ČÚZK Land Registry acquisition scanner & yield" }, demoHref: "/demo/developer" },
+  ecommerce: { cs: { kpi: "VRATKA KE SCHVÁLENÍ", label: "Cíl: vratka zkontrolovaná a dobropis připravený" }, en: { kpi: "RETURN FOR APPROVAL", label: "Target: return checked and credit note prepared" }, demoHref: "/demo/ecommerce" },
+  hospitality: { cs: { kpi: "NÁVRH DO 30 S", label: "Cíl: odpověď hostovi připravená ke schválení recepcí" }, en: { kpi: "DRAFT IN 30 S", label: "Target: guest reply ready for front-desk approval" }, demoHref: "/demo/resort" },
+  manufacturing: { cs: { kpi: "NÁVRH DO 20 MIN", label: "Cíl: kalkulace běžného dílu ke kontrole technologem" }, en: { kpi: "DRAFT IN 20 MIN", label: "Target: cost draft of a typical part for engineer review" }, demoHref: "/demo/strojirenstvi" },
+  realestate: { cs: { kpi: "PŘEHLED V MINUTÁCH", label: "Cíl: první přehled o parcele, právní posouzení dělá člověk" }, en: { kpi: "OVERVIEW IN MINUTES", label: "Target: first plot overview, a person does the legal review" }, demoHref: "/demo/developer" },
 };
 // Card badges differ per language, so map both to the same sector
 const BADGE_SECTOR: Record<string, keyof typeof METRICS> = {
@@ -64,7 +64,7 @@ export default function SectorsPreview({ t }: { t: ReturnType<typeof getDictiona
       </div>
 
       <div className="m-swipe" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(280px,100%),1fr))", gap: 16 }}>
-        {t.oboryCards.map((card, idx) => {
+        {t.oboryCards.map((card) => {
           const m = METRICS[BADGE_SECTOR[card.badge] || "realestate"];
           const metric = { ...m[lang], demoHref: m.demoHref };
           const systems = card.systems.split(/·|,/).map((s) => s.trim()).filter(Boolean);
@@ -89,9 +89,6 @@ export default function SectorsPreview({ t }: { t: ReturnType<typeof getDictiona
               <div>
                 <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 10, marginBottom: 16, flexWrap: "wrap" }}>
                   <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-                    <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: "#71717a", letterSpacing: ".06em" }}>
-                      SEC_0{idx + 1} {"// DOMAIN"}
-                    </span>
                     <span
                       style={{
                         fontFamily: "'Geist Mono', monospace",
@@ -144,7 +141,7 @@ export default function SectorsPreview({ t }: { t: ReturnType<typeof getDictiona
               <div>
                 <div style={{ paddingTop: 14, borderTop: "1px solid rgba(255,255,255,.06)", marginBottom: 16 }}>
                   <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: "#71717a", letterSpacing: ".05em", textTransform: "uppercase", marginBottom: 6 }}>
-                    INTEGROVANÉ SYSTÉMY:
+                    {lang === "en" ? "SYSTEMS:" : "SYSTÉMY:"}
                   </div>
                   <div style={{ display: "flex", flexWrap: "wrap", gap: 5 }}>
                     {systems.map((sys) => (
