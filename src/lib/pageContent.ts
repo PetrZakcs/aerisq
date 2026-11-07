@@ -96,7 +96,7 @@ export const manufacturingContent: ByLang<PgDetailContent> = {
       { tag: "Dokumentace & RAG", title: "Privátní AI asistent nad technickou dokumentací", desc: "Lokální RAG nad normami ČSN/ISO, technickými listy a servisní historií strojů. Může běžet v privátním prostředí, aby výrobní know-how zůstalo ve firmě.", items: ["Vyhledávání ve výkresech a technických normách", "Evidence revizí a servisních protokolů", "Běh na vlastním serveru, data neopouštějí firmu"] },
     ],
     process: [
-      { phase: "FÁZE 01", time: "1–3 pracovní dny", title: "Posouzení proveditelnosti a scoping výkresů", desc: "Zmapujeme, kde v přípravě výroby reálně mizí čas — v ručním přepisu poptávek, dohledávání norem nebo v chybách v kusovnících.", pill: "Nezávazně zdarma" },
+      { phase: "FÁZE 01", time: "1–3 pracovní dny", title: "Posouzení proveditelnosti a scoping výkresů", desc: "Zmapujeme, kde v přípravě výroby reálně mizí čas — v ručním přepisu poptávek, dohledávání norem nebo v chybách v kusovnících.", pill: "Placená fáze" },
       { phase: "FÁZE 02", time: "14 pracovních dnů", title: "Pilotní nasazení na reálných datech", desc: "Nasazení parseru poptávek nebo AI asistenta na reálné zakázky — technolog dostane funkční nástroj přímo do svého workflow.", pill: "Funkční pilot" },
       { phase: "FÁZE 03", time: "Dle rozsahu", title: "Napojení na ERP a zaškolení týmu", desc: "Plná integrace s vaším stávajícím ERP systémem, předání dokumentace a zaškolení technologů i nákupčích.", pill: "Plná podpora" },
     ],
@@ -146,7 +146,7 @@ export const manufacturingContent: ByLang<PgDetailContent> = {
       { tag: "Documentation & RAG", title: "Private AI Assistant over Technical Docs", desc: "Private on-premise RAG over ISO/DIN standards, technical sheets, and machine maintenance history. Can run privately to keep your manufacturing IP in-house.", items: ["Instant semantic search across drawings & standards", "Full revision & maintenance log tracking", "Runs on your own server, data stays in the company"] },
     ],
     process: [
-      { phase: "PHASE 01", time: "1–3 business days", title: "Feasibility review & drawing intake scoping", desc: "Not a generic 'digitalization' report. We map where your engineers actually lose time — manual data entry, searching standards, or BOM errors.", pill: "Free & Non-binding" },
+      { phase: "PHASE 01", time: "1–3 business days", title: "Feasibility review & drawing intake scoping", desc: "Not a generic 'digitalization' report. We map where your engineers actually lose time — manual data entry, searching standards, or BOM errors.", pill: "Paid phase" },
       { phase: "PHASE 02", time: "14 business days", title: "Live pilot on your actual files", desc: "Not a meeting-room demo. The RFQ parser or documentation assistant deployed on live orders — your engineers get a working tool directly in their workflow.", pill: "Working pilot" },
       { phase: "PHASE 03", time: "Scope-dependent", title: "Full ERP integration & training", desc: "Connecting the pipeline to your live ERP/MES, handing over complete documentation, and training your team.", pill: "Full support" },
     ],
@@ -205,7 +205,7 @@ export const offeringEnterpriseContent: ByLang<PgDetailContent> = {
       { tag: "Infrastruktura", title: "Cloudová a on-premise infrastruktura s auto-scalingem", desc: "Infrastruktura dimenzovaná na dynamickou zátěž s automatickým škálováním a efektivním využitím zdrojů.", items: ["Automatické škálování podle reálného vytížení CPU a paměti", "Zabezpečená síťová architektura a šifrování mezi službami", "Integrovaný dohled a reakční doba sjednaná v SLA"] },
     ],
     process: [
-      { phase: "FÁZE 01", time: "1–3 pracovní dny", title: "Posouzení proveditelnosti, stávajícího stacku a rizik", desc: "Zmapujeme technický dluh, bezpečnostní zranitelnosti a databázová úzká hrdla. Předložíme prioritizovaný plán s milníky a návrhem SLA.", pill: "Nezávazně zdarma" },
+      { phase: "FÁZE 01", time: "1–3 pracovní dny", title: "Posouzení proveditelnosti, stávajícího stacku a rizik", desc: "Zmapujeme technický dluh, bezpečnostní zranitelnosti a databázová úzká hrdla. Předložíme prioritizovaný plán s milníky a návrhem SLA.", pill: "Placená fáze" },
       { phase: "FÁZE 02", time: "Podle rozsahu", title: "Postupný refaktoring nejvíce kritického modulu", desc: "Inkrementální nasazení optimalizované komponenty za provozu s canary přepínáním provozu a srovnáním latence v reálném čase.", pill: "Postupný refaktoring" },
       { phase: "FÁZE 03", time: "Průběžně", title: "Dlouhodobá správa, monitoring a SLA", desc: "Nastavení spolehlivého dohledu, metriky P95 a P99 latence, postupné předávání znalostí internímu technickému týmu.", pill: "Volitelné SLA" },
     ],
@@ -260,7 +260,7 @@ export const offeringEnterpriseContent: ByLang<PgDetailContent> = {
       { tag: "Infrastructure", title: "Cloud & on-premise infrastructure with auto-scaling", desc: "Infrastructure engineered for dynamic loads with auto-scaling on demand while reducing idle cloud costs.", items: ["Horizontal pod auto-scaling based on CPU, RAM, and queue depth", "Secured network architecture and encryption between services", "Integrated observability and alerting with response times agreed in the SLA"] },
     ],
     process: [
-      { phase: "PHASE 01", time: "1–3 business days", title: "Feasibility review, stack audit, and bottleneck profiling", desc: "We map tech debt, security vulnerabilities, and database locks. We deliver a prioritized roadmap with milestones and an SLA proposal.", pill: "Free & Non-binding" },
+      { phase: "PHASE 01", time: "1–3 business days", title: "Feasibility review, stack audit, and bottleneck profiling", desc: "We map tech debt, security vulnerabilities, and database locks. We deliver a prioritized roadmap with milestones and an SLA proposal.", pill: "Paid phase" },
       { phase: "PHASE 02", time: "Scope-based", title: "Incremental refactoring of highest-risk module", desc: "Live deployment of the modernized component using canary releases (5% → 25% → 100%) and real-time latency verification.", pill: "Incremental Refactor" },
       { phase: "PHASE 03", time: "Ongoing", title: "Continuous monitoring, SLA support, and internal handover", desc: "Setting up observability dashboards, P95/P99 latency tracking, and training your internal technical personnel.", pill: "Optional SLA" },
     ],
@@ -385,7 +385,7 @@ export const offeringOnpremContent: ByLang<PgDetailContent> = {
       { tag: "Air-Gapped", title: "Air-gapped bezpečnost v souladu s požadavky na ochranu dat", desc: "Zpracování může probíhat výhradně uvnitř vaší podnikové sítě — data se nikdy nepoužijí k trénování modelů třetích stran a máte nad nimi plnou kontrolu.", items: ["Režim bez připojení k vnějšímu internetu (air-gapped)", "Kryptograficky podepsaný auditní log každého AI požadavku", "Architektura navržená s ohledem na interní bezpečnostní politiky"] },
     ],
     process: [
-      { phase: "FÁZE 01", time: "1–3 pracovní dny", title: "Posouzení proveditelnosti, hardwarových nároků a compliance", desc: "Zmapujeme citlivost dat, zátěž a stávající serverovou infrastrukturu. Navrhneme optimální GPU sizing a srovnání nákladů na nákup vs. pronájem.", pill: "Nezávazně zdarma" },
+      { phase: "FÁZE 01", time: "1–3 pracovní dny", title: "Posouzení proveditelnosti, hardwarových nároků a compliance", desc: "Zmapujeme citlivost dat, zátěž a stávající serverovou infrastrukturu. Navrhneme optimální GPU sizing a srovnání nákladů na nákup vs. pronájem.", pill: "Placená fáze" },
       { phase: "FÁZE 02", time: "14 pracovních dnů", title: "Instalace clusteru a nasazení testovacího modelu", desc: "Fyzické nebo vzdálené zprovoznění serveru, instalace vLLM inference enginu a otestování na reálných firemních datech s měřením latence.", pill: "Funkční pilot" },
       { phase: "FÁZE 03", time: "Dle rozsahu", title: "Plný ostrý provoz, monitoring a předání", desc: "Napojení na firemní sítě, konfigurace lokální vektorové databáze Qdrant, nastavení zálohování a předání kompletní dokumentace.", pill: "Plná podpora" },
     ],
@@ -424,7 +424,7 @@ export const offeringOnpremContent: ByLang<PgDetailContent> = {
       { tag: "Air-Gapped", title: "Air-gapped security aligned with enterprise data governance", desc: "Processing can run entirely within your protected enterprise network — data is never ingested to train external commercial models.", items: ["Air-gapped deployment mode with zero internet connectivity", "Cryptographically signed audit logs for every model interaction", "Architecture aligned with internal corporate security standards"] },
     ],
     process: [
-      { phase: "PHASE 01", time: "1–3 business days", title: "Feasibility review, hardware sizing, and TCO model", desc: "We audit data classifications, concurrent user load, and existing hardware. We present a clear purchase vs. lease TCO comparison.", pill: "Free & Non-binding" },
+      { phase: "PHASE 01", time: "1–3 business days", title: "Feasibility review, hardware sizing, and TCO model", desc: "We audit data classifications, concurrent user load, and existing hardware. We present a clear purchase vs. lease TCO comparison.", pill: "Paid phase" },
       { phase: "PHASE 02", time: "14 business days", title: "Cluster provisioning and model deployment under load", desc: "Physical or remote server setup, installing the vLLM high-throughput inference engine, and benchmarking with your actual internal files.", pill: "Working pilot" },
       { phase: "PHASE 03", time: "Scope-dependent", title: "Production rollout, monitoring, and full handover", desc: "Network integration, local Qdrant vector database configuration, automated backup routines, and technical training for your IT team.", pill: "Full Support" },
     ],
@@ -452,12 +452,12 @@ export const hospitalityContent: ByLang<PgDetailContent> = {
     caseStudy: {
       kicker: "UKÁZKOVÉ ŘEŠENÍ · HOTEL & RESORT",
       title: "Recepce, kuchyň a wellness v jednom systému: resort bez nočního přepisování",
-      desc: "AI asistent na hotelovou poštu, automatická příjemka z fotky dodacího listu, analýza rychlosti obsluhy a koordinace kuchyně se skladem surovin.",
+      desc: "Odpověď hostovi v jeho jazyce s termínem ověřeným v PMS, příjemka do skladu z fotky dodacího listu a podklad pro směny i nákup podle rezervací. Odesílá a rozhoduje váš personál.",
       kpi: "NÁVRH DO 30 S",
       kpiLabel: "Cíl: odpověď hostovi připravená ke schválení recepcí",
-      problem: "Recepce může trávit hodiny přepisem rezervací a cizojazyčných e-mailů. V restauraci často vázne komunikace mezi placem a kuchyní (ztracené lístky, neznalost stavu surovin) a papírové dodáky zeleniny a masa se po večerech přepisují do pokladního skladu.",
-      solution: "Asistent napojený na PMS připravuje odpovědi v jazyce hosta ke schválení personálem. Systém vyhodnocuje obslužnost stolů, pomáhá s plánováním směn podle rezervací a koordinuje kuchyň se skladem — kuchař vyfotí dodací list mobilem a příjemka se během několika sekund připraví v pokladním skladu.",
-      tags: ["Hotelové PMS", "Plánování směn", "Analýza obslužnosti", "Koordinace kuchyně & skladu", "Dodací listy z fotky"],
+      problem: "Recepce tráví hodiny odpověďmi na stejné dotazy v několika jazycích a noční zprávy čekají do rána. Kuchař po zavírací době přepisuje papírové dodací listy do skladu a směny i nákup se plánují odhadem.",
+      solution: "Systém sbírá zprávy z Bookingu, e-mailu i WhatsAppu, ověří termín v PMS a připraví odpověď v jazyce hosta, kterou recepce zkontroluje a odešle. Kuchyň vyfotí dodací list a příjemka čeká ve skladu ke kontrole. Reklamace a slevy předá vedoucí recepce.",
+      tags: ["Hotelový PMS", "Odpovědi v jazyce hosta", "Dodací listy z fotky", "Směny podle rezervací"],
       ctaText: "Prozkoumat ukázku pro resort →",
       ctaUrl: "/case-studies/resort",
       demoText: "Spustit demo resortu →",
@@ -474,7 +474,7 @@ export const hospitalityContent: ByLang<PgDetailContent> = {
       { tag: "Personál & Kapacity", title: "Plánování směn a personální kapacity", desc: "Přehled o potvrzených rezervacích hotelu, akcích a obsazenosti restaurace pomáhá manažerům sestavovat vyvážené rozpisy směn pro obsluhu, kuchyň i úklid.", items: ["Rozpisy směn navržené podle reálné obsazenosti", "Předcházení přetížení personálu v provozních špičkách", "Méně prostojů v hluchých časech"] },
     ],
     process: [
-      { phase: "FÁZE 01", time: "1–3 pracovní dny", title: "Posouzení proveditelnosti a procesů v resortu", desc: "Zmapujeme toky hostů, rezervací, směn a skladového hospodářství s odhadem úspor.", pill: "Nezávazně zdarma" },
+      { phase: "FÁZE 01", time: "1–3 pracovní dny", title: "Posouzení proveditelnosti a procesů v resortu", desc: "Zmapujeme toky hostů, rezervací, směn a skladového hospodářství s odhadem úspor.", pill: "Placená fáze" },
       { phase: "FÁZE 02", time: "14 pracovních dnů", title: "Pilotní nasazení v ostrém provozu", desc: "Návrhy odpovědí hostům nebo vytěžování dodáků přímo na recepci a v kuchyni.", pill: "Funkční pilot" },
       { phase: "FÁZE 03", time: "Dle rozsahu", title: "Plná integrace s PMS/POS a podpora", desc: "Napojení na stávající rezervační systém a zaškolení recepčních, manažerů i obsluhy.", pill: "Plná podpora" },
     ],
@@ -500,12 +500,12 @@ export const hospitalityContent: ByLang<PgDetailContent> = {
     caseStudy: {
       kicker: "SOLUTION SHOWCASE · HOTEL & RESORT",
       title: "Front Desk, Kitchen and Spa in One System: A Resort Without Late-Night Retyping",
-      desc: "AI guest communication assistant (HITL), mobile delivery note OCR, dining service turnaround analytics, and kitchen-to-stock coordination.",
+      desc: "A reply in the guest's language with dates checked in the PMS, a stock receipt from a delivery-note photo, and a basis for shifts and purchasing from bookings. Your staff send and decide.",
       kpi: "DRAFT IN 30 S",
       kpiLabel: "Target: guest reply ready for front-desk approval",
-      problem: "Front-desk staff can spend hours answering repetitive booking queries in different languages, while the kitchen lacks real-time stock sync and paper delivery notes are keyed into POS at night.",
-      solution: "An assistant connected to the PMS drafts replies in the guest's language for 1-click staff review. The system evaluates floor service speed, optimizes staff shift scheduling based on booking volume, and coordinates kitchen with inventory via delivery notes from phone photos.",
-      tags: ["Hotel PMS", "Shift Scheduling", "Service Analytics", "Kitchen & Stock Coordination", "Delivery OCR"],
+      problem: "The front desk spends hours answering the same questions in several languages and night messages wait until morning. After closing, the chef retypes paper delivery notes into stock, and shifts and purchasing are planned by guesswork.",
+      solution: "The system collects messages from Booking, email and WhatsApp, checks dates in the PMS and drafts a reply in the guest's language for the front desk to review and send. The kitchen photographs a delivery note and the receipt waits in stock for review. Complaints and discounts go to the front-desk manager.",
+      tags: ["Hotel PMS", "Replies in the guest's language", "Delivery notes from photos", "Shifts from bookings"],
       ctaText: "Explore Resort Showcase →",
       ctaUrl: "/case-studies/resort?lang=en",
       demoText: "Explore Live Resort Preview →",
@@ -522,7 +522,7 @@ export const hospitalityContent: ByLang<PgDetailContent> = {
       { tag: "Staffing & Roster", title: "Shift Scheduling & Capacity Planning", desc: "Occupancy forecasts from confirmed room reservations and dining bookings help managers assemble balanced shift rosters for waitstaff, kitchen, and housekeeping.", items: ["Shift rosters matched to projected guest volume", "Prevention of staff burnout during operational surges", "Fewer idle hours during quiet periods"] },
     ],
     process: [
-      { phase: "PHASE 01", time: "1–3 business days", title: "Hospitality feasibility review & process scoping", desc: "We map guest, reservation, shift, and inventory flows with concrete time and cost savings.", pill: "Free & Non-binding" },
+      { phase: "PHASE 01", time: "1–3 business days", title: "Hospitality feasibility review & process scoping", desc: "We map guest, reservation, shift, and inventory flows with concrete time and cost savings.", pill: "Paid phase" },
       { phase: "PHASE 02", time: "14 business days", title: "Live operational pilot", desc: "Deploying guest reply drafts or delivery OCR directly at the front desk and kitchen.", pill: "Working pilot" },
       { phase: "PHASE 03", time: "Ongoing", title: "Full PMS/POS integration & training", desc: "Full connection to your PMS/POS with staff training and ongoing technical support.", pill: "Full support" },
     ],
@@ -574,7 +574,7 @@ export const realestateContent: ByLang<PgDetailContent> = {
       { tag: "Dokumentace a právo", title: "AI agent nad projektovou a smluvní dokumentací", desc: "Sémantické vyhledávání ve smlouvách o dílo, stavebních povoleních a kolaudačních rozhodnutích. Právní i technický tým rychleji najde potřebné klauzule.", items: ["Vyhledávání ve smlouvách a stavebních povoleních", "Technické listy jednotek a subdodávek na jednom místě", "Historie verzí, dodatků a schvalovacích protokolů"] },
     ],
     process: [
-      { phase: "FÁZE 01", time: "1–3 pracovní dny", title: "Posouzení proveditelnosti akvizic a stavebních procesů", desc: "Zmapujeme, kde vznikají prodlevy v kalkulacích, kde se ztrácí zájemci a kde stavební dokumentace žije jen v e-mailech.", pill: "Nezávazně zdarma" },
+      { phase: "FÁZE 01", time: "1–3 pracovní dny", title: "Posouzení proveditelnosti akvizic a stavebních procesů", desc: "Zmapujeme, kde vznikají prodlevy v kalkulacích, kde se ztrácí zájemci a kde stavební dokumentace žije jen v e-mailech.", pill: "Placená fáze" },
       { phase: "FÁZE 02", time: "14 pracovních dnů", title: "Pilotní nasazení naostro na reálném projektu", desc: "Jeden modul (katastrální screening, rozpočtový parser nebo hlasový deník) nasazený do ostrého provozu pro váš tým.", pill: "Funkční pilot" },
       { phase: "FÁZE 03", time: "Dle rozsahu", title: "Celofiremní integrace a napojení ERP", desc: "Rozšíření napříč projekty a stavbami. Veškerý kód, databáze i dokumentace přechází po zaplacení milníků do vašeho výhradního vlastnictví.", pill: "100% vlastnictví kódu" },
     ],
@@ -623,7 +623,7 @@ export const realestateContent: ByLang<PgDetailContent> = {
       { tag: "Legal & Engineering", title: "Semantic Search Across Permits & Contracts", desc: "Instant RAG querying over building permits, contractor master agreements, and technical data sheets. Legal and project teams retrieve clauses without delaying site engineers.", items: ["Semantic retrieval across permits, contracts, and addenda", "Unified repository of unit technical spec sheets", "Comprehensive version history and change audit trails"] },
     ],
     process: [
-      { phase: "PHASE 01", time: "1–3 business days", title: "Preliminary feasibility review & workflow scoping", desc: "We map where inquiries drop, where estimating bottlenecks arise, and where documentation lives only in personal mailboxes.", pill: "Free & Non-binding" },
+      { phase: "PHASE 01", time: "1–3 business days", title: "Preliminary feasibility review & workflow scoping", desc: "We map where inquiries drop, where estimating bottlenecks arise, and where documentation lives only in personal mailboxes.", pill: "Paid phase" },
       { phase: "PHASE 02", time: "14 business days", title: "Live operational pilot on a real project", desc: "One high-impact module (cadastral screening, estimate parser, or mobile site log) deployed into production for your team.", pill: "Working pilot" },
       { phase: "PHASE 03", time: "Scope-dependent", title: "Company-wide rollout & ERP integration", desc: "Expansion across ongoing projects. All code, databases, and architectural docs transfer 100% to your proprietary property upon milestone payment.", pill: "100% code ownership" },
     ],
@@ -676,7 +676,7 @@ export const ecommerceContent: ByLang<PgDetailContent> = {
       { tag: "Vratky & Expedice", title: "Samoobslužný portál vratek a návrh expedice", desc: "Zákazník nahlásí vratku online, systém vystaví vratkový štítek a připraví dobropis ke schválení. Pro balírnu a sklad můžeme navrhnout chytrý wave picking.", items: ["Samoobslužný webový formulář pro rychlé hlášení vratek", "Automatická příprava podkladů pro dobropisy", "Návrh zkrácení pochůzkových tras ve skladu"] },
     ],
     process: [
-      { phase: "FÁZE 01", time: "1–3 pracovní dny", title: "Posouzení proveditelnosti katalogu a procesů", desc: "Zmapujeme, kde v katalogu, fakturaci nebo vratkách vznikají největší manuální zdržení.", pill: "Nezávazně zdarma" },
+      { phase: "FÁZE 01", time: "1–3 pracovní dny", title: "Posouzení proveditelnosti katalogu a procesů", desc: "Zmapujeme, kde v katalogu, fakturaci nebo vratkách vznikají největší manuální zdržení.", pill: "Placená fáze" },
       { phase: "FÁZE 02", time: "14 pracovních dnů", title: "Pilotní nasazení na vybraném procesu", desc: "Katalogový parser, párování plateb nebo portál vratek nasazený na reálná data e-shopu.", pill: "Funkční pilot" },
       { phase: "FÁZE 03", time: "Průběžně", title: "Plné napojení na ERP a dopravce", desc: "Kompletní propojení e-shopu, skladu, účetnictví a dopravců s technickou podporou.", pill: "Plná integrace" },
     ],
@@ -725,7 +725,7 @@ export const ecommerceContent: ByLang<PgDetailContent> = {
       { tag: "Returns & Dispatch", title: "Self-Service Returns Portal & Dispatch Blueprint", desc: "Customers lodge return requests online; the system generates return labels and prepares credit notes for staff sign-off. For the warehouse, we provide an architectural blueprint for wave picking.", items: ["Self-service web form for customer returns and exchanges", "Automated credit memo drafts for staff approval (HITL)", "Architectural blueprint for optimized warehouse pick paths"] },
     ],
     process: [
-      { phase: "PHASE 01", time: "1–3 business days", title: "Order-to-fulfillment feasibility review", desc: "We map bottlenecks across catalog intake, invoicing, and return workflows.", pill: "Free & Non-binding" },
+      { phase: "PHASE 01", time: "1–3 business days", title: "Order-to-fulfillment feasibility review", desc: "We map bottlenecks across catalog intake, invoicing, and return workflows.", pill: "Paid phase" },
       { phase: "PHASE 02", time: "14 business days", title: "Live operational pilot", desc: "Deploying catalog parsing, payment matching, or return portal directly on live store data.", pill: "Working pilot" },
       { phase: "PHASE 03", time: "Ongoing", title: "Full ERP, WMS & carrier integration", desc: "End-to-end integration across e-commerce, ERP, and courier logistics.", pill: "Full integration" },
     ],

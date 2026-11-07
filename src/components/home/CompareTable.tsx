@@ -159,7 +159,7 @@ export default function CompareTable({ t }: { t: ReturnType<typeof getDictionary
 
                 <Link
                   href={t.workshopBannerHref || "/nabidka/trenink-a-prednasky"}
-                  className="attio-btn-primary"
+                  className="attio-btn-primary no-glow"
                   style={{
                     display: "inline-flex",
                     alignItems: "center",

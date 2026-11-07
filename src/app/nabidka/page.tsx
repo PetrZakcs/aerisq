@@ -103,8 +103,8 @@ export default async function OfferingHubPage({
           </h1>
           <p style={{ color: "#a1a1aa", fontSize: 15, lineHeight: 1.6, maxWidth: 660, margin: 0, fontFamily: "'Geist', sans-serif" }}>
             {isCs
-              ? "Od posouzení proveditelnosti přes funkční pilot do 14 pracovních dnů až po škálování a systémovou integraci s volitelným SLA."
-              : "From an initial feasibility assessment and a working pilot within 14 business days to scaling and system integration with an optional SLA."}
+              ? "Od posouzení proveditelnosti přes 14denní pilot až po škálování a systémovou integraci s volitelným SLA."
+              : "From an initial feasibility assessment and the 14-Day Pilot to scaling and system integration with an optional SLA."}
           </p>
         </div>
 

@@ -61,8 +61,8 @@ export default async function PilotPage({
       title: isEn ? "Technical Setup & API Connectors" : "Technická příprava & napojení rozhraní",
       badge: isEn ? "INTEGRATION" : "ARCHITEKTURA & DATA",
       desc: isEn
-        ? "We start on the 1 process agreed during the free feasibility review (RFQ quoting, CAD drawings, delivery notes, or cadastral analysis). We establish read-only API connectors to your ERP and configure secure enterprise cloud or on-premise execution."
-        : "Začínáme na 1 procesu dohodnutém při bezplatném posouzení proveditelnosti (naceňování výkresů, vratky, digitalizace dodacích listů nebo katastrální prověrka). Napojíme read-only API vašeho ERP a nastavíme zabezpečenou podnikovou infrastrukturu (cloud nebo on-premise).",
+        ? "We start on the 1 process agreed in the discovery phase (RFQ quoting, CAD drawings, delivery notes, or cadastral analysis). We establish read-only API connectors to your ERP and configure secure enterprise cloud or on-premise execution."
+        : "Začínáme na 1 procesu dohodnutém v discovery fázi (naceňování výkresů, vratky, digitalizace dodacích listů nebo katastrální prověrka). Napojíme read-only API vašeho ERP a nastavíme zabezpečenou podnikovou infrastrukturu (cloud nebo on-premise).",
       deliverable: isEn
         ? "Deliverable: Working read-only connector & active secure data pipeline."
         : "Výstup: Funkční read-only konektor a zabezpečený datový tok.",
@@ -235,7 +235,7 @@ export default async function PilotPage({
                   textDecoration: "none",
                 }}
               >
-                {isEn ? "View 14-Business-Day Timeline ↓" : "Harmonogram sprintu (14 prac. dnů) ↓"}
+                {isEn ? "How the 14-Day Pilot runs ↓" : "Jak probíhá 14denní pilot ↓"}
               </a>
             </div>
           </div>
@@ -427,7 +427,7 @@ export default async function PilotPage({
                   margin: "0 0 12px",
                 }}
               >
-                {isEn ? "What happens during the 14 business days" : "Jak probíhá pilot během 14 pracovních dnů"}
+                {isEn ? "How the 14-Day Pilot runs" : "Jak probíhá 14denní pilot"}
               </h2>
               <p style={{ fontFamily: "'Geist', sans-serif", fontSize: 15, color: "#a1a1aa", lineHeight: 1.55, margin: 0 }}>
                 {isEn
@@ -539,7 +539,7 @@ export default async function PilotPage({
                   margin: "0 0 10px",
                 }}
               >
-                {isEn ? "How the 14-business-day pilot limits your risk" : "Jak pilot na 14 pracovních dnů omezuje vaše riziko"}
+                {isEn ? "How the 14-Day Pilot limits your risk" : "Jak 14denní pilot omezuje vaše riziko"}
               </h2>
             </div>
 

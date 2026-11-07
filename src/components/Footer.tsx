@@ -172,7 +172,7 @@ export default function Footer() {
                 {isEn ? "Executive AI Keynotes" : "AI Prezentace & Workshopy"}
               </Link>
               <Link href="/pilot" style={{ color: "#34d399", fontSize: 13, textDecoration: "none", fontFamily: "'Geist', sans-serif", fontWeight: 600 }}>
-                {isEn ? "14-Business-Day Pilot" : "Pilot do 14 pracovních dnů"} →
+                {isEn ? "14-Day Pilot" : "14denní pilot"} →
               </Link>
               <Link href="/#audit" style={{ color: "#d4d4d8", fontSize: 13, textDecoration: "none", fontFamily: "'Geist', sans-serif" }}>
                 {isEn ? "Time-Saving Estimate" : "Odhad úspory času"}
@@ -201,6 +201,7 @@ export default function Footer() {
             <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
               <Link
                 href="/#audit"
+                className="cta-glow"
                 style={{
                   display: "inline-flex",
                   alignItems: "center",
@@ -214,6 +215,7 @@ export default function Footer() {
                   fontWeight: 700,
                   textDecoration: "none",
                   width: "fit-content",
+                  whiteSpace: "nowrap",
                   boxShadow: "0 2px 10px rgba(52, 211, 153, 0.25)",
                 }}
               >

@@ -142,7 +142,7 @@ export default async function TermsPage({
               {isEn ? (
                 <>
                   <p style={{ margin: 0 }}>
-                    Initial technical consultation and basic feasibility review (checking ERP endpoints and workflow bottlenecks) are provided <strong>free of charge and without obligation</strong>.
+                    The initial 60-minute technical consultation is provided <strong>free of charge and without obligation</strong>. The follow-up discovery phase (detailed feasibility review, checking ERP endpoints, data structure and workflow bottlenecks) is paid according to a quote agreed in advance.
                     Upon mutual agreement, the engagement proceeds to a structured 14-business-day production pilot consisting of two distinct pricing components:
                   </p>
                   <ul style={{ paddingLeft: 20, margin: 0 }}>
@@ -166,7 +166,7 @@ export default async function TermsPage({
               ) : (
                 <>
                   <p style={{ margin: 0 }}>
-                    Úvodní 60minutová technická konzultace a základní posouzení proveditelnosti (prověření rozhraní ERP, struktury dat a úzkých hrdel) probíhá <strong>zcela bezplatně a nezávazně</strong>.
+                    Úvodní 60minutová technická konzultace probíhá <strong>zcela bezplatně a nezávazně</strong>. Navazující discovery fáze (podrobné posouzení proveditelnosti, prověření rozhraní ERP, struktury dat a úzkých hrdel) je placená podle předem odsouhlasené nabídky.
                     Při oboustranné shodě následuje funkční pilotní projekt v délce 14 pracovních dnů rozdělený do dvou transparentních složek:
                   </p>
                   <ul style={{ paddingLeft: 20, margin: 0 }}>
@@ -231,7 +231,7 @@ export default async function TermsPage({
             <ul style={{ paddingLeft: 20, margin: "10px 0" }}>
               <li>
                 <strong>{isEn ? "Phase 1 — Feasibility Scoping & Acceptance Criteria (1–3 business days):" : "Fáze 1 — Posouzení proveditelnosti a zadání (1–3 pracovní dny):"}</strong>{" "}
-                {isEn ? "Free technical consultation, NDA execution, read-only ERP access validation, and definition of measurable acceptance criteria for the pilot." : "Bezplatná úvodní konzultace, podpis NDA, prověření read-only či testovacího přístupu do ERP a stanovení písemných akceptačních kritérií pilotu."}
+                {isEn ? "Paid discovery phase under a quote agreed in advance: NDA execution, read-only ERP access validation, and definition of measurable acceptance criteria for the pilot." : "Placená discovery fáze podle předem odsouhlasené nabídky: podpis NDA, prověření read-only či testovacího přístupu do ERP a stanovení písemných akceptačních kritérií pilotu."}
               </li>
               <li>
                 <strong>{isEn ? "Phase 2 — Functional Pilot (14 business days):" : "Fáze 2 — Funkční pilot (14 pracovních dnů):"}</strong>{" "}

@@ -282,8 +282,8 @@ export default function Header() {
               gap: 6,
             }}
           >
-            <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 9.5, color: accent, background: "rgba(52,211,153,.14)", border: "1px solid rgba(52,211,153,.3)", padding: "1px 6px", borderRadius: 4, fontWeight: 800 }}>PILOT</span>
-            <span>{lang === "cs" ? "Pilot do 14 prac. dnů" : "14-Business-Day Pilot"}</span>
+            <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: accent, background: "rgba(52,211,153,.14)", border: "1px solid rgba(52,211,153,.3)", padding: "1px 6px", borderRadius: 4, fontWeight: 800 }}>PILOT</span>
+            <span>{lang === "cs" ? "14denní pilot" : "14-Day Pilot"}</span>
           </Link>
 
           {/* 03 // Případové studie */}
@@ -332,6 +332,7 @@ export default function Header() {
           <Link
             href="/#audit"
             onClick={handleAuditClick}
+            className="cta-glow"
             style={{
               display: "inline-flex",
               alignItems: "center",
@@ -359,6 +360,7 @@ export default function Header() {
           <Link
             href="/#audit"
             onClick={handleAuditClick}
+            className="cta-glow"
             style={{
               display: "inline-flex",
               alignItems: "center",
@@ -496,7 +498,7 @@ export default function Header() {
             >
               <span style={{ display: "flex", alignItems: "center", gap: 10 }}>
                 <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10, color: accent, background: "rgba(52,211,153,.15)", padding: "2px 6px", borderRadius: 4, fontWeight: 800 }}>PILOT</span>
-                <span>{lang === "cs" ? "Funkční pilot do 14 pracovních dnů" : "Working pilot in 14 business days"}</span>
+                <span>{lang === "cs" ? "14denní pilot" : "14-Day Pilot"}</span>
               </span>
               <span style={{ color: accent, fontSize: 14 }}>→</span>
             </Link>
@@ -535,6 +537,7 @@ export default function Header() {
             <Link
               href="/#audit"
               onClick={handleAuditClick}
+              className="cta-glow"
               style={{
                 display: "flex",
                 alignItems: "center",

@@ -1000,7 +1000,7 @@ export default function AuditCta({ t, lang }: { t: ReturnType<typeof getDictiona
               {step < 3 && errorMsg && <p className="aqx-err aqx-err-step" role="alert">{errorMsg}</p>}
 
               <div className="aqx-foot" data-step="3">
-                <button className="aqx-btn" type="submit" disabled={submitting}>
+                <button className="aqx-btn cta-glow" type="submit" disabled={submitting}>
                   {submitting
                     ? isCs
                       ? "Odesílám…"

@@ -11,7 +11,7 @@ const dict = {
     navOffering: "Offering",
     caseFilterEnterprise: "Enterprise Software & Architecture",
     offeringTrainingLabel: "AI Keynotes & Workshops",
-    bookCallBtn: "Book a call",
+    bookCallBtn: "Book a consultation",
     pgApproachEyebrow: "APPROACH",
     pgApproachTitle: "What we actually deploy — not slides in a strategy deck",
     pgApproachSub: "We pick one pain point we can fix in weeks, not quarters, and connect it to what already works in your business.",
@@ -23,7 +23,7 @@ const dict = {
     pgFaqTitle: "Before you reach out",
     pgClosingTitle: "Want to see where you’re actually losing time?",
     pgClosingSub:
-      "A 60-minute consultation and preliminary feasibility review (free & non-binding) — we map the real flow and tell you straight whether AI automation makes commercial sense.",
+      "A free, non-binding 60-minute consultation — we look at the real flow and tell you straight whether AI automation makes commercial sense.",
     pgRelatedOfferingEyebrow: "OTHER OFFERINGS",
     navCaseStudies: "Showcases",
     navCareers: "Careers",
@@ -180,7 +180,7 @@ const dict = {
     homeFaqItems: [
       { q: "Why isn't a ready-made AI tool or no-code automation like Zapier or Make enough?", a: "Off-the-shelf tools work right up until they hit an exception — a different invoice format, an unusual request, a missing ERP field. In real operations, exceptions are most of the work. We write code tailored to your actual data and systems, not a generic template." },
       { q: "We've worked with an agency that disappeared after handing over the code. How is this different?", a: "After handover we offer an optional support agreement: monitoring, updates, and a response time we agree in the contract. It does not have to end with a handed-over repository." },
-      { q: "How does the initial consultation work and is it really free?", a: "Yes, our initial 60-minute technical consultation and feasibility assessment are completely free of charge and non-binding. We honestly evaluate your current systems and tell you straightforwardly whether AI automation makes commercial sense. If we agree to proceed, we launch a 14-business-day pilot at a fixed price. The implementation fee is only billed if the pilot meets the written acceptance criteria; the infrastructure setup fee is non-refundable (see Terms)." },
+      { q: "How does the initial consultation work and is it really free?", a: "Yes, the initial 60-minute technical consultation is completely free of charge and non-binding. We honestly evaluate your current systems and tell you straightforwardly whether AI automation makes commercial sense. If it does, a paid discovery phase follows under a quote agreed in advance, where we map the process and data in detail and set the acceptance criteria. Then we launch a 14-business-day pilot at a fixed price. The implementation fee is only billed if the pilot meets the written acceptance criteria; the infrastructure setup fee is non-refundable (see Terms)." },
       { q: "How do you guarantee enterprise data privacy and ensure our proprietary data never trains public AI models?", a: "Depending on how sensitive the data is, across 3 levels: 1) Enterprise cloud APIs with binding terms (DPA/GDPR) that prohibit training on your data; zero data retention is set up where agreed. 2) Network and storage isolation — encryption in transit and at rest, with private vector stores. 3) For the most sensitive know-how, open-weight models (e.g. Llama) run on-premise on your own hardware, with no connection to the public internet." },
       { q: "Why choose a specialized engineering studio over a generic digital agency?", a: "Most digital agencies simply resell public APIs or glue together brittle no-code templates. The moment you hit an engineering drawing with rotated tolerances, a complex cadastral parcel polygon, or a custom ERP, their system breaks. At AerisQ, you work directly with a software engineer specialized in applied AI, computer vision, and geospatial data analysis. We write production code tailored to your infrastructure: answers are grounded in your data, uncertain cases go to a person for approval, and accuracy is measured on your data in the pilot. No model is hallucination-free, which is why a human stays in the loop." },
     ],
@@ -224,7 +224,7 @@ const dict = {
     navOffering: "Nabídka",
     caseFilterEnterprise: "Podnikový software & architektura",
     offeringTrainingLabel: "AI Prezentace & Workshopy",
-    bookCallBtn: "Domluvit hovor",
+    bookCallBtn: "Domluvit konzultaci",
     pgApproachEyebrow: "PŘÍSTUP",
     pgApproachTitle: "Co skutečně nasadíme — ne slidy ve strategii",
     pgApproachSub: "Vybíráme jednu bolest, kterou umíme vyřešit za týdny, ne kvartály, a napojíme ji na to, co už ve firmě funguje.",
@@ -236,7 +236,7 @@ const dict = {
     pgFaqTitle: "Než napíšete zprávu",
     pgClosingTitle: "Chcete vidět, kde konkrétně u vás mizí čas?",
     pgClosingSub:
-      "60minutová konzultace a posouzení proveditelnosti (nezávazně a zdarma) — zmapujeme reálný tok a řekneme na rovinu, zda a jak má AI automatizace smysl.",
+      "60minutová konzultace zdarma a nezávazně — podíváme se na reálný tok a řekneme na rovinu, zda a jak má AI automatizace smysl.",
     pgRelatedOfferingEyebrow: "DALŠÍ NABÍDKA",
     navCaseStudies: "Ukázky řešení",
     navCareers: "Kariéra",
@@ -393,7 +393,7 @@ const dict = {
     homeFaqItems: [
       { q: "Proč nestačí koupit hotový AI nástroj nebo no-code automatizaci typu Zapier či Make?", a: "Hotové nástroje fungují, dokud nenarazí na výjimku — jiný formát dokladu, neobvyklý dotaz, chybějící pole v ERP. V reálném provozu tvoří výjimky většinu práce. Píšeme kód na míru vašim datům a systémům, ne univerzální šablonu." },
       { q: "Měli jsme agenturu, co po odevzdání kódu zmizela. Jak to řešíte vy?", a: "Po předání nabízíme volitelnou servisní smlouvu: dohled, aktualizace a reakční dobu, kterou si ve smlouvě sjednáme. Předáním repozitáře to nemusí končit." },
-      { q: "Jak probíhá úvodní konzultace a je skutečně nezávazná?", a: "Ano, úvodní 60minutová technická konzultace a základní posouzení proveditelnosti jsou zcela bezplatné a nezávazné. Otevřeně zhodnotíme vaše systémy a řekneme na rovinu, zda pro vás má AI smysl. Pokud se dohodneme na realizaci, následuje pilot na 14 pracovních dnů za fixní cenu. Implementační poplatek účtujeme jen při splnění písemných akceptačních kritérií; poplatek za přípravu infrastruktury je nevratný (viz obchodní podmínky)." },
+      { q: "Jak probíhá úvodní konzultace a je skutečně nezávazná?", a: "Ano, úvodní 60minutová technická konzultace je zcela bezplatná a nezávazná. Otevřeně zhodnotíme vaše systémy a řekneme na rovinu, zda pro vás má AI smysl. Pokud ano, navazuje placená discovery fáze podle předem odsouhlasené nabídky, ve které podrobně zmapujeme proces a data a stanovíme akceptační kritéria. Poté následuje pilot na 14 pracovních dnů za fixní cenu. Implementační poplatek účtujeme jen při splnění písemných akceptačních kritérií; poplatek za přípravu infrastruktury je nevratný (viz obchodní podmínky)." },
       { q: "Jak chráníte naše data a zajistíte, že se na nich nebudou trénovat veřejné modely?", a: "Podle citlivosti dat na 3 úrovních: 1) Cloudová API pro firmy se smluvním zákazem trénování na vašich datech (DPA/GDPR); nulové ukládání nastavujeme tam, kde je dohodnuté. 2) Oddělená síť a úložiště se šifrováním přenosu i dat. 3) Pro nejcitlivější know-how běží otevřené modely (např. Llama) přímo na vašem hardwaru bez připojení do veřejného internetu." },
       { q: "Čím se lišíte od běžné digitální agentury?", a: "Jakmile narazíte na výkres s otočenou kótou, nestandardní parcelu v katastru nebo specifické ERP, hotová šablona přestane stačit. U nás jednáte přímo s inženýrem, který se věnuje aplikované AI, počítačovému vidění a geodatům. Píšeme kód na míru vašim systémům: odpovědi vážeme na vaše data, nejisté případy schvaluje člověk a přesnost měříme v pilotu. Žádný model není bez chyb, proto v procesu zůstává člověk." },
     ],

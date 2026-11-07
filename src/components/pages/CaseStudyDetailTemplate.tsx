@@ -444,7 +444,7 @@ export default function CaseStudyDetailTemplate({
                     <span
                       style={{
                         fontFamily: "'Geist Mono', monospace",
-                        fontSize: 9.5,
+                        fontSize: 10.5,
                         color: accent,
                         background: `${accent}12`,
                         border: `1px solid ${accent}33`,
