@@ -70,6 +70,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           rel="stylesheet"
         />
         <JsonLd data={[orgSchema, websiteSchema]} />
+        {/* Consent Mode v2: everything denied until the visitor chooses; SiteAnalytics loads the Google tag only after analytics consent */}
+        <script
+          id="gtag-consent-default"
+          dangerouslySetInnerHTML={{
+            __html:
+              "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}" +
+              "gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});" +
+              "gtag('set','ads_data_redaction',true);",
+          }}
+        />
       </head>
       <body>
         <CursorGlow>

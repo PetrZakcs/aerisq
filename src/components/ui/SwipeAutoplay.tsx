@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 
 // Same list as the swipeable rows in globals.css, which only exist at this width.
-const ROW_SELECTOR = ".m-swipe, .compare-grid, .pg-pillars, .pg-process, .pg-deliv-grid, .pg-related";
+const ROW_SELECTOR = ".m-swipe, .pg-pillars, .pg-related";
 const MOBILE_QUERY = "(max-width: 640px)";
 const STEP_MS = 3800;
 const RESUME_AFTER_TOUCH_MS = 8000;

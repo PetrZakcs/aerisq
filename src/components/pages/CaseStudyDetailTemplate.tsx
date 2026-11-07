@@ -339,7 +339,7 @@ export default function CaseStudyDetailTemplate({
         {/* Problem vs Solution Comparison */}
         <section className="m-frame" style={{ marginBottom: 48 }}>
           <div
-            className="m-swipe"
+            className="m-stack"
             style={{
               display: "grid",
               gridTemplateColumns: "repeat(auto-fit, minmax(min(420px, 100%), 1fr))",
@@ -415,7 +415,7 @@ export default function CaseStudyDetailTemplate({
           </div>
 
           <div
-            className="m-swipe"
+            className="m-stack"
             style={{
               display: "grid",
               gridTemplateColumns: "repeat(auto-fit, minmax(min(260px, 100%), 1fr))",

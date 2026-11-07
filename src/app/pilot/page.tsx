@@ -436,7 +436,7 @@ export default async function PilotPage({
               </p>
             </div>
 
-            <div className="m-swipe" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(270px, 1fr))", gap: 18 }}>
+            <div className="m-stack" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(270px, 1fr))", gap: 18 }}>
               {steps.map((st) => (
                 <SpotlightCard
                   key={st.step}
@@ -543,7 +543,7 @@ export default async function PilotPage({
               </h2>
             </div>
 
-            <div className="m-swipe" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 16 }}>
+            <div className="m-stack" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 16 }}>
               {guarantees.map((g, idx) => (
                 <div
                   key={idx}

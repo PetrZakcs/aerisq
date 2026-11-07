@@ -1977,10 +1977,7 @@ h6 {
 
   /* Swipeable rows: the next card peeks in to show there is more */
   .m-swipe,
-  .compare-grid,
   .pg-pillars,
-  .pg-process,
-  .pg-deliv-grid,
   .pg-related {
     --bleed: 16px;
     display: flex !important;
@@ -2003,23 +2000,31 @@ h6 {
   }
 
   .m-swipe::-webkit-scrollbar,
-  .compare-grid::-webkit-scrollbar,
   .pg-pillars::-webkit-scrollbar,
-  .pg-process::-webkit-scrollbar,
-  .pg-deliv-grid::-webkit-scrollbar,
   .pg-related::-webkit-scrollbar {
     display: none;
   }
 
   .m-swipe > *,
-  .compare-grid > .compare-row,
   .pg-pillars > *,
-  .pg-process > *,
-  .pg-deliv-grid > *,
   .pg-related > * {
     flex: 0 0 86%;
     min-width: 0;
     scroll-snap-align: start;
+  }
+
+  /* What is read in order or compared (steps, comparisons, checklists) stacks instead of swiping */
+  .m-stack,
+  .compare-grid,
+  .pg-process,
+  .pg-deliv-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+  }
+
+  .m-stack > * {
+    min-width: 0;
   }
 
   .compare-grid {
