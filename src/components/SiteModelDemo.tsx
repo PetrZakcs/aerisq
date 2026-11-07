@@ -100,6 +100,8 @@ const PROJECTS: Project[] = [
 ];
 
 const ROTATE_MS = 12000;
+/** With no download progress by then, the visitor gets a retry instead of an endless 0 %. */
+const STALL_MS = 15000;
 
 export default function SiteModelDemo({ lang }: { lang: Lang }) {
   const isEn = lang === "en";
@@ -110,7 +112,11 @@ export default function SiteModelDemo({ lang }: { lang: Lang }) {
   const [visible, setVisible] = useState(false);
   const [libraryReady, setLibraryReady] = useState(false);
   const [loaded, setLoaded] = useState<{ key: string; share: number }>({ key: "", share: 0 });
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const project = PROJECTS[index];
+  const share = loaded.key === project.key ? loaded.share : 0;
+  const ready = share >= 1;
 
   // The viewer and its three.js weigh several hundred kB, so they load only near the section
   useEffect(() => {
@@ -124,30 +130,46 @@ export default function SiteModelDemo({ lang }: { lang: Lang }) {
   useEffect(() => {
     if (!visible || libraryReady) return;
     let cancelled = false;
-    import("@google/model-viewer").then(() => {
-      if (!cancelled) setLibraryReady(true);
-    });
+    import("@google/model-viewer")
+      .then(() => {
+        if (!cancelled) setLibraryReady(true);
+      })
+      .catch(() => {
+        if (!cancelled) setFailed(true);
+      });
     return () => {
       cancelled = true;
     };
-  }, [visible, libraryReady]);
+  }, [visible, libraryReady, attempt]);
 
   useEffect(() => {
     const viewer = viewerRef.current;
     if (!viewer) return;
     const key = project.key;
     const onProgress = (event: Event) => setLoaded({ key, share: (event as CustomEvent<{ totalProgress: number }>).detail.totalProgress });
+    const onError = () => setFailed(true);
     viewer.addEventListener("progress", onProgress);
-    return () => viewer.removeEventListener("progress", onProgress);
-  }, [libraryReady, project.key]);
+    viewer.addEventListener("error", onError);
+    return () => {
+      viewer.removeEventListener("progress", onProgress);
+      viewer.removeEventListener("error", onError);
+    };
+  }, [libraryReady, project.key, attempt]);
 
   useEffect(() => {
-    if (touched || !visible || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const timer = window.setInterval(() => {
+    if (!visible || ready || failed || share > 0) return;
+    const timer = window.setTimeout(() => setFailed(true), STALL_MS);
+    return () => window.clearTimeout(timer);
+  }, [visible, ready, failed, share, project.key, attempt]);
+
+  // Moves on only once the current model is shown, so a slow connection never restarts a download
+  useEffect(() => {
+    if (touched || !visible || !ready || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = window.setTimeout(() => {
       if (!document.hidden) setIndex((current) => (current + 1) % PROJECTS.length);
     }, ROTATE_MS);
-    return () => window.clearInterval(timer);
-  }, [touched, visible]);
+    return () => window.clearTimeout(timer);
+  }, [touched, visible, ready, index]);
 
   // On phones the list is a horizontal row; keep the selected item in view without moving the page
   useEffect(() => {
@@ -159,12 +181,18 @@ export default function SiteModelDemo({ lang }: { lang: Lang }) {
 
   const pick = (next: number) => {
     setTouched(true);
+    setFailed(false);
     setIndex(next);
   };
 
+  const retry = () => {
+    setTouched(true);
+    setFailed(false);
+    setLoaded({ key: "", share: 0 });
+    setAttempt((current) => current + 1);
+  };
+
   const text = (value: { cs: string; en: string }) => (isEn ? value.en : value.cs);
-  const share = loaded.key === project.key ? loaded.share : 0;
-  const ready = share >= 1;
 
   return (
     <div className="sd sm" ref={rootRef}>
@@ -194,17 +222,24 @@ export default function SiteModelDemo({ lang }: { lang: Lang }) {
           </div>
           <div className="sm-view" onPointerDown={() => setTouched(true)}>
             <div className="sm-overlay">
-              <span className={ready ? "sm-state is-ready" : "sm-state"}>
+              <span className={ready ? "sm-state is-ready" : failed ? "sm-state is-failed" : "sm-state"} role="status">
                 <i aria-hidden="true" />
                 {ready
                   ? isEn ? "Model up to date · drag to rotate" : "Model je aktuální · tažením otočíte"
-                  : `${isEn ? "Loading the model" : "Načítám model"} ${Math.round(share * 100)} %`}
+                  : failed
+                    ? isEn ? "The model did not load" : "Model se nepodařilo načíst"
+                    : `${isEn ? "Loading the model" : "Načítám model"} ${Math.round(share * 100)} %`}
               </span>
+              {failed && !ready && (
+                <button type="button" className="sm-retry" onClick={retry}>
+                  {isEn ? "Try again" : "Zkusit znovu"}
+                </button>
+              )}
             </div>
             {libraryReady ? (
               <model-viewer
                 ref={viewerRef}
-                key={project.key}
+                key={`${project.key}-${attempt}`}
                 className="sm-model-viewer"
                 src={project.model}
                 alt={isEn ? `3D scan shown for ${project.name}` : `3D sken zobrazený u projektu ${project.name}`}

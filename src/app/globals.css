@@ -3622,6 +3622,31 @@ mark.d-g,
   animation: none;
 }
 
+.sm-state.is-failed {
+  color: #fca5a5;
+}
+
+.sm-state.is-failed i {
+  background: #f87171;
+  animation: none;
+}
+
+.sm-retry {
+  pointer-events: auto;
+  padding: 5px 12px;
+  border: 1px solid var(--hair-strong);
+  border-radius: 999px;
+  background: rgba(8, 8, 10, 0.85);
+  font-family: "Geist Mono", monospace;
+  font-size: 11px;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.sm-retry:hover {
+  border-color: var(--signal);
+}
+
 @keyframes sm-blink {
   to { opacity: 0.3; }
 }
