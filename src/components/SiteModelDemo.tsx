@@ -99,6 +99,9 @@ const PROJECTS: Project[] = [
   },
 ];
 
+/** The scans are meshopt-compressed; model-viewer decodes them once this script has loaded. */
+const MESHOPT_READY_SCRIPT = "/models/meshopt-ready.js";
+
 const ROTATE_MS = 12000;
 /** With no download progress by then, the visitor gets a retry instead of an endless 0 %. */
 const STALL_MS = 15000;
@@ -122,7 +125,7 @@ export default function SiteModelDemo({ lang }: { lang: Lang }) {
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return;
-    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { rootMargin: "300px 0px" });
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { rootMargin: "600px 0px" });
     observer.observe(root);
     return () => observer.disconnect();
   }, []);
@@ -130,6 +133,10 @@ export default function SiteModelDemo({ lang }: { lang: Lang }) {
   useEffect(() => {
     if (!visible || libraryReady) return;
     let cancelled = false;
+    const w = window as unknown as { ModelViewerElement?: Record<string, unknown> };
+    w.ModelViewerElement = { ...w.ModelViewerElement, meshoptDecoderLocation: MESHOPT_READY_SCRIPT };
+    // The first model downloads while the viewer library loads; the viewer then gets it from the cache
+    fetch(PROJECTS[0].model).catch(() => undefined);
     import("@google/model-viewer")
       .then(() => {
         if (!cancelled) setLibraryReady(true);
