@@ -35,10 +35,10 @@ export default function CommandMenu({
     {
       id: "audit",
       category: isCs ? "Doporučené akce" : "Quick Actions",
-      title: isCs ? "Rezervovat 60min technický audit" : "Book 60-Min Technical Audit",
+      title: isCs ? "Domluvit 60min konzultaci" : "Book a 60-min consultation",
       subtitle: isCs ? "Nezávazná analýza 1 vašeho provozního procesu" : "Non-binding review of 1 specific process",
       href: isCs ? "/#audit" : "/en#audit",
-      tag: "AUDIT",
+      tag: isCs ? "KONZULTACE" : "CONSULTATION",
     },
     {
       id: "roi",
@@ -335,8 +335,8 @@ export default function CommandMenu({
             onChange={(e) => setQuery(e.target.value)}
             placeholder={
               isCs
-                ? "Hledat audit, 2D demo, 3D dvojče, obor, ROI..."
-                : "Search audit, 2D demo, 3D twin, sector, ROI..."
+                ? "Hledat konzultaci, 2D demo, 3D dvojče, obor, ROI..."
+                : "Search consultation, 2D demo, 3D twin, sector, ROI..."
             }
             style={{
               flex: 1,

@@ -206,7 +206,7 @@ export default async function PrivacyPage({
           </p>
           <ul style={{ paddingLeft: 20, margin: "10px 0" }}>
             <li>
-              <strong>Vercel Inc.</strong> (USA / EU) — {isEn ? "Hosting platform, Edge computing, and web delivery." : "Platforma pro hosting webové aplikace, Edge compute a doručování obsahu."}
+              <strong>Vercel Inc.</strong> (USA / EU) — {isEn ? "Hosting platform, Edge computing, web delivery, and, with your consent, aggregated traffic measurement without cookies (Vercel Web Analytics)." : "Platforma pro hosting webové aplikace, Edge compute, doručování obsahu a se souhlasem souhrnné měření návštěvnosti bez cookies (Vercel Web Analytics)."}
             </li>
             <li>
               <strong>Supabase Inc.</strong> (AWS Frankfurt, EU) — {isEn ? "Relational database, secure authentication, and storage (EU Frankfurt region)." : "Databázové úložiště, správa autentizace a zabezpečené úložiště dat v regionu Frankfurt (Německo)."}
@@ -221,7 +221,7 @@ export default async function PrivacyPage({
               <strong>Google Ireland Ltd. / Google LLC</strong> (EU / USA) — {isEn ? "Google Sheets for internal lead records." : "Google Sheets pro interní evidenci poptávek."}
             </li>
             <li>
-              <strong>Calendly LLC</strong> (USA) — {isEn ? "Interactive technical audit and consultation scheduling." : "Nástroj pro online rezervaci termínů technických konzultací a auditů."}
+              <strong>Calendly LLC</strong> (USA) — {isEn ? "Consultation scheduling." : "Nástroj pro online rezervaci termínů technických konzultací a auditů."}
             </li>
             <li>
               <strong>{isEn ? "Enterprise AI Providers (solely per client agreement & specification):" : "Poskytovatelé cloudových AI modelů (výhradně dle konkrétního zadání klienta):"}</strong>{" "}

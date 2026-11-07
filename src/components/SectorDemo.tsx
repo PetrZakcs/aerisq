@@ -97,13 +97,14 @@ const SECTORS: Record<DemoSector, SectorConfig> = {
       { key: "easement", cs: "Věcné břemeno", en: "Easement", value: "Sítě · pás 6 m", valueEn: "Utilities · 6 m strip", flag: { cs: "Sítě vedou přes parcelu, posoudí člověk", en: "Utilities cross the plot, a person reviews" } },
       { key: "buildable", cs: "Zastavitelná plocha", en: "Buildable area", value: "540 m²" },
       { key: "clean", cs: "Zástavy a insolvence", en: "Liens and insolvency", value: "Bez záznamu", valueEn: "No record" },
-      { key: "yield", cs: "Čistý výnos", en: "Net yield", value: "6,84 %", valueEn: "6.84%" },
+      { key: "flood", cs: "Záplavy · PhasQ", en: "Flood zone · PhasQ", value: "Mimo · sklon 4 %", valueEn: "Outside · 4% slope" },
+      { key: "fit", cs: "Vhodnost · PhasQ", en: "Suitability · PhasQ", value: "Vhodný ke stavbě", valueEn: "Suitable to build" },
     ],
     working: { cs: "Prověřuji katastr", en: "Checking the land registry" },
     result: { cs: "Akviziční list · parcela 2217/5", en: "Acquisition memo · plot 2217/5" },
-    resultMeta: { cs: "Bez zástav · výnos 6,84 %", en: "No liens · 6.84% yield" },
-    approved: { cs: "Posouzeno akvizičním týmem · uloženo do CRM", en: "Reviewed by the acquisition team · saved to CRM" },
-    outcome: { cs: "Cíl: první přehled o parcele do několika minut, právní posouzení dělá člověk", en: "Target: first plot overview in minutes, a person does the legal review" },
+    resultMeta: { cs: "Bez zástav · mimo záplavy · vhodný ke stavbě", en: "No liens · no flood zone · suitable to build" },
+    approved: { cs: "Posouzeno stavebním inženýrem · uloženo do CRM", en: "Reviewed by a civil engineer · saved to CRM" },
+    outcome: { cs: "Cíl: katastr, záplavy a terén parcely v jednom přehledu, rozhoduje člověk", en: "Target: cadastre, flood risk and terrain of a plot in one overview; a person decides" },
     demoUrl: "/demo/developer",
     caseUrl: "/case-studies/developer",
   },
@@ -266,11 +267,14 @@ function ReturnScene({ on, isEn }: { on: On; isEn: boolean }) {
 function ParcelScene({ on, isEn }: { on: On; isEn: boolean }) {
   const plot = "M110 110 360 75 400 320 145 345Z";
   return (
-    <svg viewBox="0 0 480 430" role="img" aria-label={isEn ? "Map of the checked plot with the utilities strip and buildable area" : "Mapa prověřené parcely s pásem sítí a zastavitelnou plochou"}>
+    <svg viewBox="0 0 480 430" role="img" aria-label={isEn ? "Map of the checked plot with the utilities strip, buildable area and terrain" : "Mapa prověřené parcely s pásem sítí, zastavitelnou plochou a terénem"}>
       <defs>
         <pattern id="sc-furrows" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-8)">
           <line x1="0" y1="4" x2="9" y2="4" className="sc-furrow" />
         </pattern>
+        <clipPath id="sc-plot-clip">
+          <path d={plot} />
+        </clipPath>
       </defs>
       {/* The map runs past the viewBox on purpose, so it fills wide panes and crops on phones */}
       <path className="sc-road" d="M-260 420C-100 404 160 398 320 420 400 428 560 396 760 404" />
@@ -329,10 +333,16 @@ function ParcelScene({ on, isEn }: { on: On; isEn: boolean }) {
         <rect className="sc-tag" x="10" y="48" width="172" height="28" rx="6" />
         <text className="d-txt" x="22" y="67">ISIR: {isEn ? "no record" : "bez záznamu"}</text>
       </g>
-      <g className={on("yield")}>
-        <rect className="sc-tag" x="350" y="14" width="122" height="52" rx="6" />
-        <text className="d-txt sc-tb-value" x="362" y="33">{isEn ? "Net yield" : "Čistý výnos"}</text>
-        <text className="d-txt sc-big" x="362" y="56">{isEn ? "6.84%" : "6,84 %"}</text>
+      <g className={on("flood")}>
+        {/* Terrain contours, kept inside the plot so they read as its relief */}
+        <path className="sc-contour" clipPath="url(#sc-plot-clip)" d="M80 150C190 128 300 116 430 96M90 230C200 206 320 192 440 172M100 300C220 284 330 268 450 250" />
+        <rect className="sc-tag" x="306" y="14" width="166" height="52" rx="6" />
+        <text className="d-txt" x="318" y="33">{isEn ? "PhasQ · flood: no" : "PhasQ · záplavy: ne"}</text>
+        <text className="d-txt" x="318" y="56">{isEn ? "Terrain slope: 4%" : "Sklon terénu: 4 %"}</text>
+      </g>
+      <g className={on("fit")}>
+        <rect className="sc-tag sc-tag-ok" x="306" y="72" width="166" height="28" rx="6" />
+        <text className="d-txt sc-ok" x="318" y="91">{isEn ? "✓ Suitable to build" : "✓ Vhodný ke stavbě"}</text>
       </g>
     </svg>
   );

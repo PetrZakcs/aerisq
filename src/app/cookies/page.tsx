@@ -203,8 +203,8 @@ export default async function CookiesPage({
               </div>
               <p style={{ margin: 0, fontSize: 13.5, color: "#d4d4d8", lineHeight: 1.6 }}>
                 {isEn
-                  ? "Help us measure traffic volume, session duration, and page responsiveness in an aggregated, pseudonymous manner (Google Analytics 4). They allow us to optimize server rendering speed, fix layout issues, and improve technical documentation. They are stored only if you grant explicit consent."
-                  : "Pomáhají nám agregovaně a pseudonymizovaně měřit návštěvnost, dobu zobrazení a odezvu stránek (Google Analytics 4). Slouží k technické optimalizaci rychlosti načítání a ergonomie rozhraní. Tyto cookies jsou ukládány výhradně na základě vašeho výslovného souhlasu."}
+                  ? "Help us measure traffic volume, session duration, and page responsiveness in an aggregated, pseudonymous manner (Vercel Web Analytics, Google Analytics 4). They allow us to optimize server rendering speed, fix layout issues, and improve technical documentation. They are stored only if you grant explicit consent."
+                  : "Pomáhají nám agregovaně a pseudonymizovaně měřit návštěvnost, dobu zobrazení a odezvu stránek (Vercel Web Analytics, Google Analytics 4). Slouží k technické optimalizaci rychlosti načítání a ergonomie rozhraní. Tyto cookies jsou ukládány výhradně na základě vašeho výslovného souhlasu."}
               </p>
             </div>
 

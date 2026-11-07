@@ -172,7 +172,7 @@ export default function Footer() {
                 {isEn ? "Executive AI Keynotes" : "AI Prezentace & Workshopy"}
               </Link>
               <Link href="/pilot" style={{ color: "#34d399", fontSize: 13, textDecoration: "none", fontFamily: "'Geist', sans-serif", fontWeight: 600 }}>
-                {isEn ? "14-Day Pilot Roadmap" : "14denní pilot"} →
+                {isEn ? "14-Business-Day Pilot" : "Pilot do 14 pracovních dnů"} →
               </Link>
               <Link href="/#audit" style={{ color: "#d4d4d8", fontSize: 13, textDecoration: "none", fontFamily: "'Geist', sans-serif" }}>
                 {isEn ? "Time-Saving Estimate" : "Odhad úspory času"}

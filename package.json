@@ -10,11 +10,13 @@
     "verify": "python3 scripts/verify-templates.py"
   },
   "dependencies": {
+    "@google/model-viewer": "4.3.1",
     "@vercel/analytics": "^2.0.1",
     "@vercel/functions": "^3.9.5",
     "next": "16.4.2",
     "react": "19.3.0",
     "react-dom": "19.3.0",
+    "three": "0.183.0",
     "zod": "^3.23.8"
   },
   "devDependencies": {

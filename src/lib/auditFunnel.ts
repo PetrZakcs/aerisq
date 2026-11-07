@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import type { Lang } from "@/lib/i18n";
+import { getStoredConsent } from "@/lib/cookies";
 
 export const CALENDLY_URL = "https://calendly.com/petr-aerisq/aerisq";
 
@@ -211,25 +212,55 @@ export function estimateFor(
   return { headline, subline: sublines[focus ?? "ops"][cs ? "cs" : "en"] };
 }
 
-export function captureUtm(): { source: string; medium: string; campaign: string } {
-  if (typeof window === "undefined") return { source: "", medium: "", campaign: "" };
-  try {
-    const stored = sessionStorage.getItem("aerisq_utm");
-    if (stored) return JSON.parse(stored);
-  } catch {
-    // sessionStorage unavailable (private mode etc.) — fall through
-  }
-  const p = new URLSearchParams(window.location.search);
-  const utm = { source: p.get("utm_source") || "", medium: p.get("utm_medium") || "", campaign: p.get("utm_campaign") || "" };
-  try {
-    if (utm.source || utm.medium || utm.campaign) sessionStorage.setItem("aerisq_utm", JSON.stringify(utm));
-  } catch {
-    // ignore
-  }
-  return utm;
+export interface Attribution {
+  source: string;
+  medium: string;
+  campaign: string;
+  gclid: string;
+  landing: string;
 }
 
-export function trackEvent(name: string, data?: Record<string, unknown>) {
+/** Remembers where the visit came from for this tab, so moving between pages does not lose it. */
+export function captureUtm(): Attribution {
+  const empty: Attribution = { source: "", medium: "", campaign: "", gclid: "", landing: "" };
+  if (typeof window === "undefined") return empty;
+  const p = new URLSearchParams(window.location.search);
+  const fresh: Attribution = {
+    source: p.get("utm_source") || "",
+    medium: p.get("utm_medium") || "",
+    campaign: p.get("utm_campaign") || "",
+    gclid: p.get("gclid") || "",
+    landing: window.location.pathname,
+  };
+  const fromAd = Boolean(fresh.source || fresh.medium || fresh.campaign || fresh.gclid);
+  try {
+    const stored = sessionStorage.getItem("aerisq_utm");
+    if (stored && !fromAd) return { ...empty, ...JSON.parse(stored) };
+    sessionStorage.setItem("aerisq_utm", JSON.stringify(fresh));
+  } catch {
+    // sessionStorage unavailable (private mode etc.) — use what the URL says
+  }
+  return fresh;
+}
+
+/** Text added to a lead. The ad click id only leaves the browser with marketing consent. */
+export function attributionNote(utm: Attribution): string {
+  const parts: string[] = [];
+  if (utm.landing) parts.push(`Vstup: ${utm.landing}`);
+  if (utm.gclid && getStoredConsent()?.marketing) parts.push(`gclid: ${utm.gclid}`);
+  return parts.join(" | ");
+}
+
+/** Calls back when a visitor books a slot in the embedded Calendly calendar. Returns a cleanup. */
+export function onCalendlyBooked(callback: () => void) {
+  const handler = (e: MessageEvent) => {
+    if (e.origin === "https://calendly.com" && e.data?.event === "calendly.event_scheduled") callback();
+  };
+  window.addEventListener("message", handler);
+  return () => window.removeEventListener("message", handler);
+}
+
+export function trackEvent(name: string, data?: Record<string, string | number | boolean>) {
   try {
     const w = window as unknown as { va?: (...args: unknown[]) => void };
     if (w.va) w.va("event", data ? { name, data } : { name });

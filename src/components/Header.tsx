@@ -105,18 +105,12 @@ export default function Header() {
   const isHome = pathname === "/" || pathname === "/en" || pathname === "" || pathname === null;
 
   const handleAuditClick = (e: React.MouseEvent) => {
-    if (!isHome) {
-      e.preventDefault();
-      setAuditModalOpen(true);
-      closeMobileNav();
-    } else {
-      closeMobileNav();
-      const el = document.getElementById("audit");
-      if (el) {
-        e.preventDefault();
-        el.scrollIntoView({ behavior: "smooth" });
-      }
-    }
+    closeMobileNav();
+    e.preventDefault();
+    // Pages with the form on them scroll to it, the rest open it in a dialog.
+    const el = document.getElementById("audit");
+    if (el) el.scrollIntoView({ behavior: "smooth" });
+    else setAuditModalOpen(true);
   };
 
   useEffect(() => {
@@ -171,6 +165,7 @@ export default function Header() {
         right: 0,
         zIndex: 900,
         width: "100%",
+        boxSizing: "border-box",
         padding: "0 clamp(16px, 3vw, 36px)",
         pointerEvents: "none",
         transition: "top 0.2s ease",
@@ -288,7 +283,7 @@ export default function Header() {
             }}
           >
             <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 9.5, color: accent, background: "rgba(52,211,153,.14)", border: "1px solid rgba(52,211,153,.3)", padding: "1px 6px", borderRadius: 4, fontWeight: 800 }}>PILOT</span>
-            <span>{lang === "cs" ? "14denní pilot" : "14-Day Pilot"}</span>
+            <span>{lang === "cs" ? "Pilot do 14 prac. dnů" : "14-Business-Day Pilot"}</span>
           </Link>
 
           {/* 03 // Případové studie */}
@@ -501,7 +496,7 @@ export default function Header() {
             >
               <span style={{ display: "flex", alignItems: "center", gap: 10 }}>
                 <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10, color: accent, background: "rgba(52,211,153,.15)", padding: "2px 6px", borderRadius: 4, fontWeight: 800 }}>PILOT</span>
-                <span>{lang === "cs" ? "14denní funkční pilot" : "14-Day Working Pilot"}</span>
+                <span>{lang === "cs" ? "Funkční pilot do 14 pracovních dnů" : "Working pilot in 14 business days"}</span>
               </span>
               <span style={{ color: accent, fontSize: 14 }}>→</span>
             </Link>
@@ -573,7 +568,7 @@ export default function Header() {
         isOpen={auditModalOpen}
         onClose={() => setAuditModalOpen(false)}
         lang={lang}
-        serviceTitle={lang === "en" ? "Technical Audit & Systems Architecture" : "Technický audit & architektura systémů"}
+        serviceTitle={lang === "en" ? "Consultation & Systems Architecture" : "Konzultace & architektura systémů"}
         sourceContext="header_nav"
       />
     </>

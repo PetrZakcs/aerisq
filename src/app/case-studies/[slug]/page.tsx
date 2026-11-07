@@ -43,9 +43,13 @@ export async function generateMetadata({
 
   const detail = item[lang];
   const canonicalPath = `/case-studies/${detail.slug}`;
+  const kind = detail.live
+    ? (lang === "cs" ? "Případová studie" : "Case Study")
+    : (lang === "cs" ? "Ukázkové řešení" : "Solution Showcase");
+  const pageTitle = `${detail.title} · ${kind} | AerisQ`;
 
   return {
-    title: `${detail.title} · ${lang === "cs" ? "Ukázkové řešení" : "Solution Showcase"} | AerisQ`,
+    title: pageTitle,
     description: detail.subhead,
     alternates: {
       canonical: `https://aerisq.cz${canonicalPath}`,
@@ -55,7 +59,7 @@ export async function generateMetadata({
       },
     },
     openGraph: {
-      title: `${detail.title} · ${lang === "cs" ? "Ukázkové řešení" : "Solution Showcase"} | AerisQ`,
+      title: pageTitle,
       description: detail.subhead,
       url: `https://aerisq.cz${canonicalPath}`,
       siteName: "AerisQ",
@@ -64,7 +68,7 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title: `${detail.title} · ${lang === "cs" ? "Ukázkové řešení" : "Solution Showcase"} | AerisQ`,
+      title: pageTitle,
       description: detail.subhead,
     },
   };

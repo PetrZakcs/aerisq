@@ -4,6 +4,7 @@ import { getDictionary, resolveLang } from "@/lib/i18n";
 import AuditCta from "@/components/home/AuditCta";
 import { Badge } from "@/components/ui/Badge";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
+import { caseStudyDetails } from "@/lib/caseStudiesContent";
 
 const accent = "#34d399";
 
@@ -131,6 +132,11 @@ export default async function PilotPage({
     },
   ];
 
+  // Every case study, live ones first, so a new one shows up here without touching this page
+  const builtSystems = Object.values(caseStudyDetails)
+    .map((item) => item[lang])
+    .sort((a, b) => Number(Boolean(b.live)) - Number(Boolean(a.live)));
+
   return (
     <main className="attio-grid-bg" style={{ minHeight: "100vh", position: "relative" }}>
       {/* Ambient Top Glow */}
@@ -214,7 +220,7 @@ export default async function PilotPage({
                   gap: 8,
                 }}
               >
-                <span>{isEn ? "Schedule 60-Min Planning Call" : "Domluvit 60min plánovací hovor"}</span>
+                <span>{isEn ? "Book a 60-min consultation" : "Domluvit 60min konzultaci"}</span>
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                   <line x1="5" y1="12" x2="19" y2="12" />
                   <polyline points="12 5 19 12 12 19" />
@@ -260,8 +266,8 @@ export default async function PilotPage({
               {
                 val: "Asistivní AI",
                 valEn: "Assistive AI",
-                lbl: isEn ? "ENGINEER VALIDATION" : "KONTROLA TECHNOLOGEM",
-                desc: isEn ? "Accuracy measured on your drawings in pilot; edge cases verified by staff" : "Přesnost změříme na vašich výkresech v pilotu, sporné kóty kontroluje technolog",
+                lbl: isEn ? "A PERSON APPROVES" : "SCHVALUJE ČLOVĚK",
+                desc: isEn ? "Accuracy measured on your data in the pilot; unclear cases go to your staff" : "Přesnost změříme na vašich datech v pilotu, sporné případy rozhoduje váš člověk",
               },
               {
                 val: "Garance",
@@ -311,6 +317,91 @@ export default async function PilotPage({
             ))}
           </div>
 
+          {/* What we have built: one card per case study */}
+          <section className="m-frame" style={{ marginBottom: 64 }}>
+            <div style={{ maxWidth: 780, marginBottom: 24 }}>
+              <div
+                style={{
+                  fontFamily: "'Geist Mono', monospace",
+                  fontSize: 11.5,
+                  color: accent,
+                  letterSpacing: ".08em",
+                  textTransform: "uppercase",
+                  marginBottom: 8,
+                }}
+              >
+                {isEn ? "WHAT WE HAVE BUILT" : "CO JSME UŽ POSTAVILI"}
+              </div>
+              <h2
+                style={{
+                  fontFamily: "'Geist', sans-serif",
+                  fontSize: "clamp(24px, 3.2vw, 36px)",
+                  fontWeight: 800,
+                  letterSpacing: "-.03em",
+                  color: "#fafafa",
+                  margin: "0 0 12px",
+                }}
+              >
+                {isEn ? "Systems you can open and try before we talk" : "Systémy, které si můžete prohlédnout ještě před hovorem"}
+              </h2>
+              <p style={{ fontFamily: "'Geist', sans-serif", fontSize: 15, color: "#a1a1aa", lineHeight: 1.55, margin: 0 }}>
+                {isEn
+                  ? "Each one shows the problem, how the system works and what a person still decides. A system marked live runs at a client on real data; the others are working showcases on fictional data that you can try right away."
+                  : "U každého uvidíte problém, jak systém funguje a co dál rozhoduje člověk. Systém označený jako spuštěný běží u klienta na ostrých datech, ostatní jsou funkční ukázky na fiktivních datech, které si hned vyzkoušíte."}
+              </p>
+            </div>
+
+            <div className="m-swipe" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(270px, 100%), 1fr))", gap: 16 }}>
+              {builtSystems.map((cs) => (
+                <SpotlightCard
+                  key={cs.slug}
+                  style={{
+                    padding: "22px 22px 20px",
+                    background: cs.live ? "linear-gradient(180deg, rgba(52,211,153,0.07) 0%, rgba(10,14,12,0.85) 100%)" : "rgba(14, 14, 18, 0.75)",
+                    border: cs.live ? "1px solid rgba(52,211,153,0.3)" : "1px solid rgba(255,255,255,0.08)",
+                    borderRadius: 16,
+                  }}
+                  contentStyle={{ display: "flex", flexDirection: "column", gap: 14 }}
+                >
+                  <div style={{ display: "flex", alignItems: "center", gap: 8, fontFamily: "'Geist Mono', monospace", fontSize: 10.5, letterSpacing: ".05em", textTransform: "uppercase", color: cs.live ? accent : "#71717a" }}>
+                    {cs.live ? <span className="cs-live-dot" aria-hidden="true" /> : <span aria-hidden="true" style={{ width: 7, height: 7, borderRadius: "50%", border: "1px solid #71717a" }} />}
+                    {cs.status}
+                  </div>
+                  <div>
+                    <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: accent, textTransform: "uppercase", letterSpacing: ".05em", fontWeight: 700, marginBottom: 6 }}>
+                      {cs.sectorLabel}
+                    </div>
+                    <h3 style={{ fontFamily: "'Geist', sans-serif", fontSize: 16, fontWeight: 700, color: "#ffffff", margin: 0, lineHeight: 1.35 }}>
+                      {cs.title}
+                    </h3>
+                  </div>
+                  <div style={{ padding: "10px 12px", borderRadius: 10, background: "rgba(0,0,0,0.3)", border: "1px solid rgba(255,255,255,0.06)" }}>
+                    <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 13, fontWeight: 800, color: accent, marginBottom: 2 }}>{cs.kpi}</div>
+                    <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 12, color: "#a1a1aa", lineHeight: 1.4 }}>{cs.kpiLabel}</div>
+                  </div>
+                  <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 7, flex: 1 }}>
+                    {cs.solutionPoints.slice(0, 3).map((point) => (
+                      <li key={point} style={{ display: "flex", gap: 8, fontFamily: "'Geist', sans-serif", fontSize: 13, color: "#d4d4d8", lineHeight: 1.45 }}>
+                        <span style={{ color: accent, flexShrink: 0 }} aria-hidden="true">✓</span>
+                        {point}
+                      </li>
+                    ))}
+                  </ul>
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: "8px 16px", paddingTop: 12, borderTop: "1px solid rgba(255,255,255,0.08)", fontFamily: "'Geist Mono', monospace", fontSize: 11.5, fontWeight: 700 }}>
+                    <Link href={`/case-studies/${cs.slug}`} style={{ color: "#fafafa", textDecoration: "none" }}>
+                      {isEn ? "See the solution →" : "Prohlédnout řešení →"}
+                    </Link>
+                    {cs.demo2dUrl && (
+                      <Link href={cs.demo2dUrl} style={{ color: accent, textDecoration: "none" }}>
+                        {isEn ? "Try the demo →" : "Vyzkoušet demo →"}
+                      </Link>
+                    )}
+                  </div>
+                </SpotlightCard>
+              ))}
+            </div>
+          </section>
+
           {/* 14-Day Timeline Section */}
           <section id="harmonogram" className="m-frame" style={{ marginBottom: 64, scrollMarginTop: 80 }}>
             <div style={{ maxWidth: 780, marginBottom: 28 }}>
@@ -336,7 +427,7 @@ export default async function PilotPage({
                   margin: "0 0 12px",
                 }}
               >
-                {isEn ? "What happens during the 14 days" : "Jak probíhá 14denní pilotní sprint"}
+                {isEn ? "What happens during the 14 business days" : "Jak probíhá pilot během 14 pracovních dnů"}
               </h2>
               <p style={{ fontFamily: "'Geist', sans-serif", fontSize: 15, color: "#a1a1aa", lineHeight: 1.55, margin: 0 }}>
                 {isEn

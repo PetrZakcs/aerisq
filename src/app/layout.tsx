@@ -7,6 +7,8 @@ import CursorGlow from "@/components/CursorGlow";
 import CookieConsent from "@/components/ui/CookieConsent";
 import { JsonLd, buildOrganizationSchema, buildWebSiteSchema } from "@/components/seo/JsonLd";
 import GeoTracker from "@/components/seo/GeoTracker";
+import SwipeAutoplay from "@/components/ui/SwipeAutoplay";
+import SiteAnalytics from "@/components/SiteAnalytics";
 import "./globals.css";
 
 // Deliberately NOT using next/font/google here. next/font self-hosts a build-time-fetched
@@ -19,7 +21,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://aerisq.cz"),
   title: "AerisQ — Asistivní AI pro firemní provoz & Integrace do ERP",
   description:
-    "AerisQ staví asistivní AI agenty napojené přímo na vaše firemní ERP, CRM a interní databáze. Zkracujeme manuální rutinu a garantujeme funkční pilot do 14 pracovních dnů s předem danými akceptačními kritérii.",
+    "AerisQ staví asistivní AI agenty napojené přímo na vaše firemní ERP, CRM a interní databáze. Zkracujeme manuální rutinu: funkční pilot do 14 pracovních dnů s předem danými akceptačními kritérii.",
   openGraph: {
     type: "website",
     locale: "cs_CZ",
@@ -27,7 +29,7 @@ export const metadata: Metadata = {
     siteName: "AerisQ",
     title: "AerisQ — Asistivní AI pro firemní provoz & Integrace do ERP",
     description:
-      "AerisQ staví asistivní AI agenty napojené přímo na vaše firemní ERP, CRM a interní databáze. Zkracujeme manuální rutinu a garantujeme funkční pilot do 14 pracovních dnů.",
+      "AerisQ staví asistivní AI agenty napojené přímo na vaše firemní ERP, CRM a interní databáze. Zkracujeme manuální rutinu a funkční pilot nasadíme do 14 pracovních dnů.",
     images: [
       {
         url: "/og-image.png",
@@ -41,7 +43,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "AerisQ — Asistivní AI pro firemní provoz & Integrace do ERP",
     description:
-      "AerisQ staví asistivní AI agenty napojené přímo na vaše firemní ERP, CRM a interní databáze. Zkracujeme manuální rutinu a garantujeme funkční pilot do 14 pracovních dnů.",
+      "AerisQ staví asistivní AI agenty napojené přímo na vaše firemní ERP, CRM a interní databáze. Zkracujeme manuální rutinu a funkční pilot nasadíme do 14 pracovních dnů.",
     images: ["/og-image.png"],
   },
   icons: {
@@ -85,6 +87,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Suspense fallback={null}>
             <GeoTracker />
           </Suspense>
+          <SwipeAutoplay />
+          <SiteAnalytics />
         </CursorGlow>
       </body>
     </html>

@@ -15,8 +15,8 @@ export async function generateMetadata({
   return {
     title: isCs ? "Ukázková řešení · Interaktivní dema AerisQ" : "Solution Showcases · AerisQ Interactive Demos",
     description: isCs
-      ? "Čtyři ukázky asistivních AI systémů nad ERP, WMS, PMS a katastrem, s interaktivními dema na fiktivních datech."
-      : "Four showcases of assistive AI systems over ERP, WMS, and PMS, with interactive demos on fictional data.",
+      ? "Čtyři systémy asistivní AI nad ERP, WMS, PMS a katastrem: jeden běží u klienta, tři jsou ukázky s interaktivními demy na fiktivních datech."
+      : "Four assistive AI systems over ERP, WMS, PMS and the cadastre: one is live at a client, three are showcases with interactive demos on fictional data.",
     alternates: {
       canonical: isCs ? "https://aerisq.cz/case-studies" : "https://aerisq.cz/case-studies?lang=en",
       languages: {
@@ -27,8 +27,8 @@ export async function generateMetadata({
     openGraph: {
       title: isCs ? "Ukázková řešení · Interaktivní dema AerisQ" : "Solution Showcases · AerisQ Interactive Demos",
       description: isCs
-        ? "Čtyři ukázky asistivních AI systémů s interaktivními dema na fiktivních datech."
-        : "Four showcases of assistive AI systems with interactive demos on fictional data.",
+        ? "Čtyři systémy asistivní AI: jeden běží u klienta, tři jsou ukázky s interaktivními demy na fiktivních datech."
+        : "Four assistive AI systems: one is live at a client, three are showcases with interactive demos on fictional data.",
       url: "https://aerisq.cz/case-studies",
       siteName: "AerisQ",
       type: "website",
@@ -45,8 +45,8 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: isCs ? "Ukázková řešení · Interaktivní dema AerisQ" : "Solution Showcases · AerisQ Interactive Demos",
       description: isCs
-        ? "Čtyři ukázky asistivních AI systémů s interaktivními dema na fiktivních datech."
-        : "Four showcases of assistive AI systems with interactive demos on fictional data.",
+        ? "Čtyři systémy asistivní AI: jeden běží u klienta, tři jsou ukázky s interaktivními demy na fiktivních datech."
+        : "Four assistive AI systems: one is live at a client, three are showcases with interactive demos on fictional data.",
       images: ["https://aerisq.cz/og-image.png"],
     },
   };
@@ -60,8 +60,8 @@ const CASE_METRICS: Record<string, Record<"cs" | "en", { kpi: string; label: str
     en: { kpi: "DRAFT IN 30 S", label: "Target: guest reply for front-desk approval", payback: "Payback calculated in the pilot" },
   },
   developer: {
-    cs: { kpi: "PŘEHLED V MINUTÁCH", label: "Cíl: první přehled o parcele", payback: "Návratnost spočítáme v pilotu" },
-    en: { kpi: "OVERVIEW IN MINUTES", label: "Target: first plot overview", payback: "Payback calculated in the pilot" },
+    cs: { kpi: "RIZIKA PŘED KOUPÍ", label: "Cíl: katastr, záplavy a terén v jednom přehledu", payback: "Návratnost spočítáme v pilotu" },
+    en: { kpi: "RISKS BEFORE PURCHASE", label: "Target: cadastre, flood risk and terrain in one overview", payback: "Payback calculated in the pilot" },
   },
   ecommerce: {
     cs: { kpi: "VRATKA KE SCHVÁLENÍ", label: "Cíl: vratka zkontrolovaná, dobropis připravený", payback: "Návratnost spočítáme v pilotu" },

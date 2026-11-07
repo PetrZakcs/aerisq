@@ -10,7 +10,7 @@ const METRICS = {
   ecommerce: { cs: { kpi: "VRATKA KE SCHVÁLENÍ", label: "Cíl: vratka zkontrolovaná a dobropis připravený" }, en: { kpi: "RETURN FOR APPROVAL", label: "Target: return checked and credit note prepared" }, demoHref: "/demo/ecommerce" },
   hospitality: { cs: { kpi: "NÁVRH DO 30 S", label: "Cíl: odpověď hostovi připravená ke schválení recepcí" }, en: { kpi: "DRAFT IN 30 S", label: "Target: guest reply ready for front-desk approval" }, demoHref: "/demo/resort" },
   manufacturing: { cs: { kpi: "NÁVRH DO 20 MIN", label: "Cíl: kalkulace běžného dílu ke kontrole technologem" }, en: { kpi: "DRAFT IN 20 MIN", label: "Target: cost draft of a typical part for engineer review" }, demoHref: "/demo/strojirenstvi" },
-  realestate: { cs: { kpi: "PŘEHLED V MINUTÁCH", label: "Cíl: první přehled o parcele, právní posouzení dělá člověk" }, en: { kpi: "OVERVIEW IN MINUTES", label: "Target: first plot overview, a person does the legal review" }, demoHref: "/demo/developer" },
+  realestate: { cs: { kpi: "RIZIKA PŘED KOUPÍ", label: "Cíl: katastr, záplavy a terén v jednom přehledu, rozhoduje člověk" }, en: { kpi: "RISKS BEFORE PURCHASE", label: "Target: cadastre, flood risk and terrain in one overview; a person decides" }, demoHref: "/demo/developer" },
 };
 // Card badges differ per language, so map both to the same sector
 const BADGE_SECTOR: Record<string, keyof typeof METRICS> = {

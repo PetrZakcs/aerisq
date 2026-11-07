@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import type { Lang } from "@/lib/i18n";
+import { attributionNote, captureUtm, onCalendlyBooked, trackEvent } from "@/lib/auditFunnel";
 
 const accent = "#34d399";
 
@@ -33,6 +34,11 @@ export default function AuditModal({
   const [errorMsg, setErrorMsg] = useState("");
 
   // Lock body scroll when modal is open
+  useEffect(() => {
+    if (!submitted) return;
+    return onCalendlyBooked(() => trackEvent("consultation_booked", { form: "dialog" }));
+  }, [submitted]);
+
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = "hidden";
@@ -74,6 +80,8 @@ export default function AuditModal({
     setErrorMsg("");
 
     try {
+      const note = attributionNote(captureUtm());
+      const baseProblem = problem.trim() || `Poptávka ze služby: ${serviceTitle}`;
       const res = await fetch("/api/submit-audit", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -82,7 +90,7 @@ export default function AuditModal({
           email: email.trim(),
           phone: phone.trim(),
           company: company.trim(),
-          problem: problem.trim() || `Poptávka ze služby: ${serviceTitle}`,
+          problem: note ? `${baseProblem}\n\n${note}` : baseProblem,
           focus: serviceTitle.slice(0, 80),
           budget: "standard",
           lang,
@@ -94,6 +102,7 @@ export default function AuditModal({
         throw new Error(`Submit failed with status: ${res.status}`);
       }
 
+      trackEvent("audit_lead_submitted", { form: "dialog" });
       setSubmitted(true);
     } catch (err) {
       console.error("[AuditModal] submission error:", err);
@@ -183,7 +192,7 @@ export default function AuditModal({
                   <span style={{ position: "relative", width: 6, height: 6, borderRadius: "50%", background: accent }} />
                 </span>
                 <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: accent, letterSpacing: ".08em", textTransform: "uppercase", fontWeight: 700 }}>
-                  {isEn ? "60-MINUTE TECHNICAL AUDIT" : "60MINUTOVÝ TECHNICKÝ AUDIT"}
+                  {isEn ? "FREE 60-MINUTE CONSULTATION" : "60MINUTOVÁ KONZULTACE ZDARMA"}
                 </span>
                 <span
                   style={{
@@ -210,7 +219,7 @@ export default function AuditModal({
                   lineHeight: 1.25,
                 }}
               >
-                {isEn ? "Book an Operational AI Audit" : "Sjednat nezávazný audit procesů"}
+                {isEn ? "Book a free consultation" : "Domluvit nezávaznou konzultaci"}
               </h2>
               <p style={{ color: "#a1a1aa", fontSize: 13.5, lineHeight: 1.55, margin: 0, fontFamily: "'Geist', sans-serif" }}>
                 {isEn
@@ -397,8 +406,8 @@ export default function AuditModal({
                 </button>
 
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 8, fontSize: 11, color: "#71717a", fontFamily: "'Geist Mono', monospace" }}>
-                  <span>{isEn ? "100% audit fee credited to implementation" : "100 % ceny auditu se odečítá z vývoje"}</span>
-                  <span>{isEn ? "Zero sales pitch · Direct engineer call" : "Žádný nátlak · Přímý hovor s inženýry"}</span>
+                  <span>{isEn ? "Free and non-binding" : "Zdarma a nezávazně"}</span>
+                  <span>{isEn ? "No sales pitch · Direct call with the engineer" : "Žádný nátlak · Přímý hovor s inženýrem"}</span>
                 </div>
               </div>
             </form>
@@ -433,7 +442,7 @@ export default function AuditModal({
             </div>
 
             <iframe
-              title={isEn ? "Select audit consultation slot" : "Výběr termínu auditu"}
+              title={isEn ? "Select consultation slot" : "Výběr termínu konzultace"}
               src={calUrl}
               style={{
                 width: "100%",

@@ -1,9 +1,9 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useEffect, useState, useRef } from "react";
 import Link from "@/components/LangLink";
 import type { getDictionary, Lang } from "@/lib/i18n";
-import { captureUtm, postToApi, trackEvent } from "@/lib/auditFunnel";
+import { attributionNote, captureUtm, onCalendlyBooked, postToApi, trackEvent } from "@/lib/auditFunnel";
 
 const accent = "#34d399";
 
@@ -590,7 +590,8 @@ export default function AuditCta({ t, lang }: { t: ReturnType<typeof getDictiona
       `Řeší: ${selectedNeeds.join(", ")}`,
       `Velikost: ${selectedSize}`,
       `Začátek: ${selectedWhen}`,
-    ].join(" | ");
+      attributionNote(utm),
+    ].filter(Boolean).join(" | ");
 
     try {
       const res = await postToApi("/api/submit-demo-lead", {
@@ -612,7 +613,7 @@ export default function AuditCta({ t, lang }: { t: ReturnType<typeof getDictiona
 
       trackEvent("audit_lead_submitted", {
         sector: activeSector,
-        needs: selectedNeeds,
+        needs: selectedNeeds.join(", "),
         size: selectedSize,
       });
 
@@ -627,6 +628,11 @@ export default function AuditCta({ t, lang }: { t: ReturnType<typeof getDictiona
       setSubmitting(false);
     }
   };
+
+  useEffect(() => {
+    if (!submitted) return;
+    return onCalendlyBooked(() => trackEvent("consultation_booked", { sector: activeSector }));
+  }, [submitted, activeSector]);
 
   const firstName = name.trim().split(" ")[0] || name.trim();
   const host = typeof window !== "undefined" ? window.location.hostname : "aerisq.cz";
@@ -660,7 +666,7 @@ export default function AuditCta({ t, lang }: { t: ReturnType<typeof getDictiona
           }}
         >
           <span style={{ width: 6, height: 6, borderRadius: "50%", background: accent }} />
-          {isCs ? "ONLINE AUDIT · 60 MINUT" : "60-MINUTE TECHNICAL AUDIT"}
+          {isCs ? "ONLINE KONZULTACE · 60 MINUT ZDARMA" : "FREE 60-MINUTE CONSULTATION"}
         </div>
         <h2
           style={{
@@ -677,8 +683,8 @@ export default function AuditCta({ t, lang }: { t: ReturnType<typeof getDictiona
         </h2>
         <p style={{ color: "#a1a1aa", fontSize: 14, lineHeight: 1.55, margin: 0, maxWidth: 680 }}>
           {isCs
-            ? "Tři klepnutí a kontakt, hned potom si vyberete termín 60minutového auditu. Připravíme ho přesně na to, co řešíte vy."
-            : "Answer three quick questions, leave your contact, and pick a calendar slot. We tailor the 60-minute audit strictly to your workflows."}
+            ? "Tři klepnutí a kontakt, hned potom si vyberete termín 60minutové konzultace. Připravíme ji přesně na to, co řešíte vy."
+            : "Answer three quick questions, leave your contact, and pick a calendar slot. We tailor the 60-minute consultation to your workflows."}
         </p>
       </div>
 
@@ -1000,8 +1006,8 @@ export default function AuditCta({ t, lang }: { t: ReturnType<typeof getDictiona
                       ? "Odesílám…"
                       : "Submitting…"
                     : isCs
-                      ? "Rezervovat 60min technický audit →"
-                      : "Book 60-Min Technical Audit →"}
+                      ? "Domluvit 60min konzultaci →"
+                      : "Book a 60-min consultation →"}
                 </button>
                 {errorMsg && <p className="aqx-err" role="alert">{errorMsg}</p>}
               </div>
@@ -1017,12 +1023,12 @@ export default function AuditCta({ t, lang }: { t: ReturnType<typeof getDictiona
               <p className="aqx-note" data-step="3">
                 {isCs ? (
                   <>
-                    Odesláním souhlasíte se zpracováním údajů kvůli domluvě auditu.{" "}
+                    Odesláním souhlasíte se zpracováním údajů kvůli domluvě konzultace.{" "}
                     <Link href="/privacy">Zásady ochrany soukromí</Link>
                   </>
                 ) : (
                   <>
-                    By submitting, you agree to data processing for scheduling the audit.{" "}
+                    By submitting, you agree to data processing for scheduling the consultation.{" "}
                     <Link href="/privacy">Privacy Policy</Link>
                   </>
                 )}
@@ -1056,7 +1062,7 @@ export default function AuditCta({ t, lang }: { t: ReturnType<typeof getDictiona
                     textTransform: "uppercase",
                   }}
                 >
-                  {isCs ? "AUDIT POTVRZEN" : "AUDIT CONFIRMED"}
+                  {isCs ? "KONTAKT ULOŽEN" : "CONTACT SAVED"}
                 </span>
               </div>
               <h3>
@@ -1086,13 +1092,13 @@ export default function AuditCta({ t, lang }: { t: ReturnType<typeof getDictiona
           aria-expanded={sideOpen}
           onClick={() => setSideOpen((open) => !open)}
         >
-          <span>{isCs ? "Co na auditu probereme" : "What the audit covers"}</span>
+          <span>{isCs ? "Co na konzultaci probereme" : "What the consultation covers"}</span>
           <span aria-hidden="true">{sideOpen ? "−" : "+"}</span>
         </button>
         <aside className={sideOpen ? "side-card is-open" : "side-card"}>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 6 }}>
             <span className="eyebrow" style={{ margin: 0 }}>
-              {isCs ? "NA 60MIN AUDITU" : "ON THE 60-MIN AUDIT"}
+              {isCs ? "NA 60MIN KONZULTACI" : "ON THE 60-MIN CONSULTATION"}
             </span>
             <span
               style={{
@@ -1116,7 +1122,7 @@ export default function AuditCta({ t, lang }: { t: ReturnType<typeof getDictiona
           </span>
 
           <span>
-            <b>{isCs ? "2. Audit vašich dat & ROI" : "2. Real ROI Quantification"}</b>
+            <b>{isCs ? "2. Vaše data a možná úspora" : "2. Your data and possible savings"}</b>
             <br />
             {auditFocus.metric}
           </span>

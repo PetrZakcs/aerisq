@@ -29,7 +29,7 @@ export function buildOrganizationSchema() {
     logo: "https://aerisq.cz/logo.png",
     image: "https://aerisq.cz/og-image.png",
     description:
-      "Specializované inženýrské studio pro asistivní AI integrace do podnikových systémů (ERP, CRM, WMS). Zkracujeme manuální rutinu a garantujeme funkční pilot do 14 pracovních dnů.",
+      "Specializované inženýrské studio pro asistivní AI integrace do podnikových systémů (ERP, CRM, WMS). Zkracujeme manuální rutinu a funkční pilot nasadíme do 14 pracovních dnů.",
     email: "petr@aerisq.cz",
     contactPoint: {
       "@type": "ContactPoint",
