@@ -7,10 +7,10 @@ import { SpotlightCard } from "@/components/ui/SpotlightCard";
 const accent = "#34d399";
 
 const METRICS = {
-  ecommerce: { cs: { kpi: "VRATKA KE SCHVÁLENÍ", label: "Cíl: vratka zkontrolovaná a dobropis připravený" }, en: { kpi: "RETURN FOR APPROVAL", label: "Target: return checked and credit note prepared" }, demoHref: "/demo/ecommerce" },
-  hospitality: { cs: { kpi: "NÁVRH DO 30 S", label: "Cíl: odpověď hostovi připravená ke schválení recepcí" }, en: { kpi: "DRAFT IN 30 S", label: "Target: guest reply ready for front-desk approval" }, demoHref: "/demo/resort" },
-  manufacturing: { cs: { kpi: "NÁVRH DO 20 MIN", label: "Koncept: kalkulace dílu z výkresu ke kontrole technologem" }, en: { kpi: "DRAFT IN 20 MIN", label: "Concept: cost draft of a typical part for engineer review" }, demoHref: "/demo/strojirenstvi" },
   realestate: { cs: { kpi: "RIZIKA PŘED KOUPÍ", label: "Cíl: katastr, záplavy a terén v jednom přehledu, rozhoduje člověk" }, en: { kpi: "RISKS BEFORE PURCHASE", label: "Target: cadastre, flood risk and terrain in one overview; a person decides" }, demoHref: "/demo/developer" },
+  hospitality: { cs: { kpi: "NÁVRH DO 30 S", label: "Cíl: odpověď hostovi připravená ke schválení recepcí" }, en: { kpi: "DRAFT IN 30 S", label: "Target: guest reply ready for front-desk approval" }, demoHref: "/demo/resort" },
+  ecommerce: { cs: { kpi: "VRATKA KE SCHVÁLENÍ", label: "Cíl: vratka zkontrolovaná a dobropis připravený" }, en: { kpi: "RETURN FOR APPROVAL", label: "Target: return checked and credit note prepared" }, demoHref: "/demo/ecommerce" },
+  manufacturing: { cs: { kpi: "NÁVRH DO 20 MIN", label: "Koncept: kalkulace dílu z výkresu ke kontrole technologem" }, en: { kpi: "DRAFT IN 20 MIN", label: "Concept: cost draft of a typical part for engineer review" }, demoHref: "/demo/strojirenstvi" },
 };
 // Card badges differ per language, so map both to the same sector
 const BADGE_SECTOR: Record<string, keyof typeof METRICS> = {
@@ -63,7 +63,7 @@ export default function SectorsPreview({ t }: { t: ReturnType<typeof getDictiona
         </Link>
       </div>
 
-      <div className="m-stack" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(280px,100%),1fr))", gap: 16 }}>
+      <div className="m-stack" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(280px,100%),1fr))", gap: 16, width: "100%", maxWidth: "100%", boxSizing: "border-box" }}>
         {t.oboryCards.map((card) => {
           const m = METRICS[BADGE_SECTOR[card.badge] || "realestate"];
           const metric = { ...m[lang], demoHref: m.demoHref };

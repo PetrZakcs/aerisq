@@ -133,10 +133,11 @@ export default async function PilotPage({
     },
   ];
 
-  // Every case study, live ones first, so a new one shows up here without touching this page
-  const builtSystems = Object.values(caseStudyDetails)
-    .map((item) => item[lang])
-    .sort((a, b) => Number(Boolean(b.live)) - Number(Boolean(a.live)));
+  // Ordered per spec: hotový systém, developeři, hotely, ecommerce, strojírny
+  const PILOT_ORDER = ["renovace-povrchu", "developer", "resort", "ecommerce", "strojirenstvi"];
+  const builtSystems = PILOT_ORDER
+    .map((slug) => caseStudyDetails[slug]?.[lang])
+    .filter(Boolean);
 
   return (
     <main className="attio-grid-bg" style={{ minHeight: "100vh", position: "relative" }}>
@@ -389,7 +390,7 @@ export default async function PilotPage({
               </p>
             </div>
 
-            <div className="m-stack" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(270px, 1fr))", gap: 18 }}>
+            <div className="m-stack" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(270px, 100%), 1fr))", gap: 18, width: "100%", maxWidth: "100%", boxSizing: "border-box" }}>
               {steps.map((st) => (
                 <SpotlightCard
                   key={st.step}
@@ -496,7 +497,7 @@ export default async function PilotPage({
               </h2>
             </div>
 
-            <div className="m-stack" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 16 }}>
+            <div className="m-stack" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(260px, 100%), 1fr))", gap: 16, width: "100%", maxWidth: "100%", boxSizing: "border-box" }}>
               {guarantees.map((g, idx) => (
                 <div
                   key={idx}
@@ -505,6 +506,8 @@ export default async function PilotPage({
                     background: "rgba(14, 14, 18, 0.6)",
                     border: "1px solid rgba(255,255,255,0.08)",
                     borderRadius: 14,
+                    boxSizing: "border-box",
+                    maxWidth: "100%",
                   }}
                 >
                   <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}>

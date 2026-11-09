@@ -68,6 +68,9 @@ export default function CompareTable({ t }: { t: ReturnType<typeof getDictionary
               display: "grid",
               gridTemplateColumns: "repeat(auto-fit, minmax(min(280px, 100%), 1fr))",
               gap: 16,
+              width: "100%",
+              maxWidth: "100%",
+              boxSizing: "border-box",
             }}
           >
             {t.notForEveryoneItems.map((item, idx) => (
@@ -173,7 +176,7 @@ export default function CompareTable({ t }: { t: ReturnType<typeof getDictionary
                     flexShrink: 0,
                   }}
                 >
-                  <span>{t.workshopBannerCta}</span>
+                  <span>{t.workshopBannerCta.replace(/→/g, "").trim()}</span>
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                     <line x1="5" y1="12" x2="19" y2="12" />
                     <polyline points="12 5 19 12 12 19" />

@@ -47,6 +47,8 @@ export function SpotlightCard({
       className={`spotlight-card ${className}`}
       style={{
         position: "relative",
+        boxSizing: "border-box",
+        maxWidth: "100%",
         borderRadius: 18,
         border: "1px solid rgba(255, 255, 255, 0.08)",
         background: "rgba(14, 14, 18, 0.75)",

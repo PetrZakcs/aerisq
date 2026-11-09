@@ -87,7 +87,7 @@ export default function AboutPeople({ t }: { t: ReturnType<typeof getDictionary>
       </p>
 
       {/* 3 Pillar Spotlight Cards */}
-      <div className="m-stack" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(320px, 100%), 1fr))", gap: 18, marginBottom: 24 }}>
+      <div className="m-stack" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(320px, 100%), 1fr))", gap: 18, marginBottom: 24, width: "100%", maxWidth: "100%", boxSizing: "border-box" }}>
         {cards.map((card) => (
           <SpotlightCard
             key={card.title}

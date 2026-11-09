@@ -496,14 +496,14 @@ const SECTOR_AUDIT_FOCUS: Record<
 export default function AuditCta({ t, lang }: { t: ReturnType<typeof getDictionary>; lang: Lang }) {
   const isCs = lang === "cs";
   const sectors = SECTOR_CONFIGS[lang];
-  const sectorKeys: SectorKey[] = ["mfg", "hospitality", "ecommerce", "realestate", "general"];
+  const sectorKeys: SectorKey[] = ["realestate", "hospitality", "ecommerce", "mfg", "general"];
 
-  const [activeSector, setActiveSector] = useState<SectorKey>("mfg");
+  const [activeSector, setActiveSector] = useState<SectorKey>("realestate");
   const [selectedNeeds, setSelectedNeeds] = useState<string[]>([
-    sectors.mfg.needs[0],
-    sectors.mfg.needs[1],
+    sectors.realestate.needs[0],
+    sectors.realestate.needs[1],
   ]);
-  const [selectedSize, setSelectedSize] = useState<string>(sectors.mfg.sizes[1]);
+  const [selectedSize, setSelectedSize] = useState<string>(sectors.realestate.sizes[1]);
   const [selectedWhen, setSelectedWhen] = useState<string>(WHEN_OPTIONS[lang][0]);
 
   const [name, setName] = useState("");

@@ -129,8 +129,8 @@ export default function Footer() {
               {isEn ? "SOLUTIONS" : "OBORY & ŘEŠENÍ"}
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-              <Link href="/obory/strojirenstvi-vyroba" style={{ color: "#d4d4d8", fontSize: 13, textDecoration: "none", fontFamily: "'Geist', sans-serif" }}>
-                {isEn ? "Manufacturing & CNC" : "Strojírenství & CNC"}
+              <Link href="/obory/reality-development" style={{ color: "#d4d4d8", fontSize: 13, textDecoration: "none", fontFamily: "'Geist', sans-serif" }}>
+                {isEn ? "Real Estate, Development & Construction" : "Reality, development & stavby"}
               </Link>
               <Link href="/obory/hotelnictvi-restaurace" style={{ color: "#d4d4d8", fontSize: 13, textDecoration: "none", fontFamily: "'Geist', sans-serif" }}>
                 {isEn ? "Hotels & Restaurants" : "Hotelnictví & Restaurace"}
@@ -138,8 +138,8 @@ export default function Footer() {
               <Link href="/obory/ecommerce-logistika" style={{ color: "#d4d4d8", fontSize: 13, textDecoration: "none", fontFamily: "'Geist', sans-serif" }}>
                 {isEn ? "E-Commerce & Logistics" : "E-commerce & Logistika"}
               </Link>
-              <Link href="/obory/reality-development" style={{ color: "#d4d4d8", fontSize: 13, textDecoration: "none", fontFamily: "'Geist', sans-serif" }}>
-                {isEn ? "Real Estate, Development & Construction" : "Reality, development & stavby"}
+              <Link href="/obory/strojirenstvi-vyroba" style={{ color: "#d4d4d8", fontSize: 13, textDecoration: "none", fontFamily: "'Geist', sans-serif" }}>
+                {isEn ? "Manufacturing & CNC" : "Strojírenství & Výroba"}
               </Link>
               <Link href="/case-studies" style={{ color: "#d4d4d8", fontSize: 13, textDecoration: "none", fontFamily: "'Geist', sans-serif" }}>
                 {isEn ? "All Showcases" : "Ukázky řešení"}
