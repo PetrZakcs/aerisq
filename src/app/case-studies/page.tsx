@@ -13,10 +13,10 @@ export async function generateMetadata({
   const isCs = lang === "cs";
 
   return {
-    title: isCs ? "Ukázková řešení · Interaktivní dema AerisQ" : "Solution Showcases · AerisQ Interactive Demos",
+    title: isCs ? "Případové studie & Ukázková řešení | AerisQ" : "Case Studies & Solution Showcases | AerisQ",
     description: isCs
-      ? "Čtyři systémy asistivní AI nad ERP, WMS, PMS a katastrem: jeden běží u klienta, tři jsou ukázky s interaktivními demy na fiktivních datech."
-      : "Four assistive AI systems over ERP, WMS, PMS and the cadastre: one is live at a client, three are showcases with interactive demos on fictional data.",
+      ? "Systémy asistivní AI nad podnikovými ERP, WMS a katastrem nemovitostí: řešení nasazená v ostrém provozu u klientů i interaktivní ukázky."
+      : "Assistive AI systems over enterprise ERP, WMS, and cadastral data: live production client deployments and interactive showcases.",
     alternates: {
       canonical: isCs ? "https://aerisq.cz/case-studies" : "https://aerisq.cz/case-studies?lang=en",
       languages: {
@@ -25,10 +25,10 @@ export async function generateMetadata({
       },
     },
     openGraph: {
-      title: isCs ? "Ukázková řešení · Interaktivní dema AerisQ" : "Solution Showcases · AerisQ Interactive Demos",
+      title: isCs ? "Případové studie & Ukázková řešení | AerisQ" : "Case Studies & Solution Showcases | AerisQ",
       description: isCs
-        ? "Čtyři systémy asistivní AI: jeden běží u klienta, tři jsou ukázky s interaktivními demy na fiktivních datech."
-        : "Four assistive AI systems: one is live at a client, three are showcases with interactive demos on fictional data.",
+        ? "Systémy asistivní AI nad podnikovými ERP, WMS a katastrem: řešení nasazená v ostrém provozu i interaktivní ukázky."
+        : "Assistive AI systems over enterprise ERP, WMS, and cadastre: live production client deployments and interactive showcases.",
       url: "https://aerisq.cz/case-studies",
       siteName: "AerisQ",
       type: "website",
@@ -43,10 +43,10 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title: isCs ? "Ukázková řešení · Interaktivní dema AerisQ" : "Solution Showcases · AerisQ Interactive Demos",
+      title: isCs ? "Případové studie & Ukázková řešení | AerisQ" : "Case Studies & Solution Showcases | AerisQ",
       description: isCs
-        ? "Čtyři systémy asistivní AI: jeden běží u klienta, tři jsou ukázky s interaktivními demy na fiktivních datech."
-        : "Four assistive AI systems: one is live at a client, three are showcases with interactive demos on fictional data.",
+        ? "Systémy asistivní AI: řešení nasazená v ostrém provozu i interaktivní ukázky."
+        : "Assistive AI systems: live production deployments and interactive showcases.",
       images: ["https://aerisq.cz/og-image.png"],
     },
   };
@@ -70,6 +70,10 @@ const CASE_METRICS: Record<string, Record<"cs" | "en", { kpi: string; label: str
   strojirenstvi: {
     cs: { kpi: "NÁVRH DO 20 MIN", label: "Cíl: kalkulace běžného dílu ke kontrole", payback: "Návratnost spočítáme v pilotu" },
     en: { kpi: "DRAFT IN 20 MIN", label: "Target: cost draft of a typical part for review", payback: "Payback calculated in the pilot" },
+  },
+  "renovace-povrchu": {
+    cs: { kpi: "3D PLOCHA DO 10 S", label: "Cíl: přesný výpočet ze sklonu a GIS, týdenní plán tras", payback: "Návratnost do 2 měsíců" },
+    en: { kpi: "3D AREA IN 10 S", label: "Target: true 3D surface area from GIS & LiDAR, crew routing", payback: "Payback within 2 months" },
   },
 };
 

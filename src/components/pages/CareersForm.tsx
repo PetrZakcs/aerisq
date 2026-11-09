@@ -108,7 +108,7 @@ export default function CareersForm({ lang, tracks }: { lang: Lang; tracks: Trac
             <h3 style={{ fontSize: 22, margin: 0 }}>{c.confirmed}</h3>
           </div>
         ) : (
-          <form onSubmit={submit} noValidate>
+          <form onSubmit={submit} autoComplete="on" noValidate>
             <h3 style={{ fontSize: 22, margin: "0 0 22px" }}>{c.formTitle}</h3>
             <fieldset style={{ border: 0, padding: 0, margin: "0 0 20px" }}>
               <legend style={{ fontSize: 13.5, color: "#a1a1aa", marginBottom: 10 }}>{c.roleLabel}</legend>

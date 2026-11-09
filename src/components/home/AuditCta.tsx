@@ -519,6 +519,28 @@ export default function AuditCta({ t, lang }: { t: ReturnType<typeof getDictiona
   const [sideOpen, setSideOpen] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
 
+  // Restore contact profile from LocalStorage or URL parameters (Apple AutoFill / returning visitor)
+  useEffect(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const urlEmail = params.get("email") || "";
+      const urlName = params.get("name") || "";
+      const urlPhone = params.get("phone") || params.get("tel") || "";
+
+      let stored: { name?: string; email?: string; phone?: string } = {};
+      const saved = localStorage.getItem("aerisq_contact_profile");
+      if (saved) {
+        try {
+          stored = JSON.parse(saved);
+        } catch (_) {}
+      }
+
+      setName((prev) => prev || urlName || stored.name || "");
+      setEmail((prev) => prev || urlEmail || stored.email || "");
+      setPhone((prev) => prev || urlPhone || stored.phone || "");
+    } catch (_) {}
+  }, []);
+
   const goToStep = (next: number) => {
     setStep(next);
     setErrorMsg("");
@@ -616,6 +638,18 @@ export default function AuditCta({ t, lang }: { t: ReturnType<typeof getDictiona
         needs: selectedNeeds.join(", "),
         size: selectedSize,
       });
+
+      try {
+        localStorage.setItem(
+          "aerisq_contact_profile",
+          JSON.stringify({
+            name: trimmedName,
+            email: trimmedEmail,
+            phone: phone.trim(),
+            company: "",
+          })
+        );
+      } catch (_) {}
 
       setSubmitted(true);
     } catch {
@@ -734,7 +768,7 @@ export default function AuditCta({ t, lang }: { t: ReturnType<typeof getDictiona
         {/* Exact Case Study Form (.aqx) */}
         <div className="aqx" data-sector={currentCfg.dbSector} data-later={isCs ? "Zatím se rozhlížím" : "Just exploring for now"}>
           {!submitted ? (
-            <form ref={formRef} className="aqx-form" data-current={step} onSubmit={handleSubmit} noValidate>
+            <form ref={formRef} className="aqx-form" data-current={step} onSubmit={handleSubmit} autoComplete="on" noValidate>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 8 }}>
                 <span className="aqx-time">{isCs ? "Zabere asi 30 vteřin" : "Takes about 30 seconds"}</span>
                 <span className="aqx-progress">{isCs ? `Krok ${step} ze 3` : `Step ${step} of 3`}</span>
@@ -828,13 +862,39 @@ export default function AuditCta({ t, lang }: { t: ReturnType<typeof getDictiona
                 </div>
               </fieldset>
 
+              {/* Apple & Mobile AutoFill Helper Badge */}
+              <div
+                data-step="3"
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 6,
+                  padding: "5px 10px",
+                  background: "rgba(255, 255, 255, 0.03)",
+                  border: "1px solid rgba(255, 255, 255, 0.08)",
+                  borderRadius: 6,
+                  fontSize: 11,
+                  color: "#a1a1aa",
+                  fontFamily: "'Geist Mono', monospace",
+                  marginBottom: 10,
+                }}
+              >
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.63-.79 1.06-1.88.94-2.99-.97.04-2.12.65-2.8 1.44-.59.68-1.11 1.77-.97 2.85 1.07.08 2.19-.55 2.83-1.3" />
+                </svg>
+                <span>{isCs ? "Podpora Apple & Android 1-klik AutoFill" : "Apple & Android 1-Tap AutoFill supported"}</span>
+              </div>
+
               {/* Contact Grid: Name, Work Email, Phone */}
               <div className="aqx-grid" data-step="3">
-                <label className="aqx-f">
+                <label className="aqx-f" htmlFor="aqx-name">
                   <span>{isCs ? "Jméno" : "Full Name"}</span>
                   <input
+                    id="aqx-name"
                     name="name"
                     autoComplete="name"
+                    autoCapitalize="words"
+                    spellCheck={false}
                     value={name}
                     onChange={(e) => {
                       setName(e.target.value);
@@ -843,13 +903,17 @@ export default function AuditCta({ t, lang }: { t: ReturnType<typeof getDictiona
                     placeholder={isCs ? "Jan Novák" : "John Doe"}
                   />
                 </label>
-                <label className="aqx-f">
+                <label className="aqx-f" htmlFor="aqx-email">
                   <span>{isCs ? "Pracovní e-mail" : "Work Email"}</span>
                   <input
+                    id="aqx-email"
                     name="email"
                     type="email"
                     autoComplete="email"
                     inputMode="email"
+                    autoCapitalize="none"
+                    autoCorrect="off"
+                    spellCheck={false}
                     value={email}
                     onChange={(e) => {
                       setEmail(e.target.value);
@@ -858,15 +922,17 @@ export default function AuditCta({ t, lang }: { t: ReturnType<typeof getDictiona
                     placeholder={isCs ? "jan@firma.cz" : "john@company.com"}
                   />
                 </label>
-                <label className="aqx-f">
+                <label className="aqx-f" htmlFor="aqx-phone">
                   <span>
                     {isCs ? "Telefon " : "Phone "}
                     <small>({isCs ? "nepovinné" : "optional"})</small>
                   </span>
                   <input
-                    name="phone"
+                    id="aqx-phone"
+                    name="tel"
                     type="tel"
                     autoComplete="tel"
+                    inputMode="tel"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder={isCs ? "+420 777 000 000" : "+1 555 0100"}
@@ -919,6 +985,7 @@ export default function AuditCta({ t, lang }: { t: ReturnType<typeof getDictiona
 
                 {/* 3 Metric Cards Grid */}
                 <div
+                  className="roi-metrics-grid"
                   style={{
                     display: "grid",
                     gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))",
@@ -1075,6 +1142,44 @@ export default function AuditCta({ t, lang }: { t: ReturnType<typeof getDictiona
                   ? `Hovor trvá 60 minut a připravíme ho na to, co jste vybrali. Potvrzení vám přijde na ${email}.`
                   : `The consultation takes 60 minutes and is strictly tailored to your selection. Confirmation has been sent to ${email}.`}
               </p>
+
+              {roiForecast.hasSelection && (
+                <div
+                  style={{
+                    margin: "16px 0 20px",
+                    padding: "14px 18px",
+                    background: "rgba(52, 211, 153, 0.08)",
+                    border: "1px solid rgba(52, 211, 153, 0.25)",
+                    borderRadius: 14,
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    flexWrap: "wrap",
+                    gap: 12,
+                  }}
+                >
+                  <div style={{ maxWidth: 360 }}>
+                    <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: accent, textTransform: "uppercase", letterSpacing: ".06em", fontWeight: 700 }}>
+                      {isCs ? "VÁŠ SPOČÍTANÝ POTENCIÁL ÚSPORY" : "YOUR CALCULATED TIME SAVINGS"}
+                    </div>
+                    <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 13.5, color: "#fafafa", fontWeight: 600, marginTop: 2 }}>
+                      {currentCfg.label} · {selectedSize}
+                    </div>
+                    <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 12, color: "#a1a1aa", marginTop: 2 }}>
+                      {roiForecast.highlight}
+                    </div>
+                  </div>
+                  <div style={{ textAlign: "right" }}>
+                    <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 20, color: accent, fontWeight: 800, letterSpacing: "-.02em" }}>
+                      {roiForecast.hoursText}
+                    </div>
+                    <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: "#71717a" }}>
+                      {isCs ? "odhadovaná měsíční úspora" : "estimated monthly savings"}
+                    </div>
+                  </div>
+                </div>
+              )}
+
               <iframe
                 className="aqx-cal"
                 title={isCs ? "Výběr termínu hovoru" : "Select call time"}

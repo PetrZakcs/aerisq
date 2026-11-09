@@ -28,8 +28,8 @@ export default function AboutPeople({ t }: { t: ReturnType<typeof getDictionary>
         </svg>
       ),
       tags: isEn
-        ? ["Applied Machine Learning", "Multimodal Vision RAG", "Local LLMs (Llama / DeepSeek)", "Private Cloud & On-Prem"]
-        : ["Strojové učení v praxi", "Čtení výkresů a dokumentů", "Lokální LLM modely", "Privátní cloud nebo vlastní server"],
+        ? ["CTU & Charles Univ (MFF UK)", "Applied Machine Learning", "Local LLMs (Llama / DeepSeek)", "Private Cloud & On-Prem"]
+        : ["ČVUT & MFF UK", "Aplikované strojové učení", "Lokální LLM modely", "Privátní cloud nebo vlastní server"],
     },
     {
       title: t.aboutAiTitle,
@@ -43,8 +43,8 @@ export default function AboutPeople({ t }: { t: ReturnType<typeof getDictionary>
         </svg>
       ),
       tags: isEn
-        ? ["Land Registry (CUZK)", "GIS Polygon Operations", "Spatial Indexing", "Satellite Remote Sensing"]
-        : ["Katastr nemovitostí (ČÚZK)", "GIS polygonální vrstvy", "Prostorové indexování", "Dálkový průzkum Země"],
+        ? ["CZU Geoinformatics", "Land Registry (CUZK)", "GIS Polygon Operations", "Satellite Remote Sensing"]
+        : ["ČZU geoinformatika", "Katastr nemovitostí (ČÚZK)", "GIS polygonální vrstvy", "Dálkový průzkum Země"],
     },
     {
       title: t.aboutSweTitle,
@@ -87,7 +87,7 @@ export default function AboutPeople({ t }: { t: ReturnType<typeof getDictionary>
       </p>
 
       {/* 3 Pillar Spotlight Cards */}
-      <div className="m-swipe" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(320px, 100%), 1fr))", gap: 18, marginBottom: 24 }}>
+      <div className="m-stack" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(320px, 100%), 1fr))", gap: 18, marginBottom: 24 }}>
         {cards.map((card) => (
           <SpotlightCard
             key={card.title}
@@ -151,6 +151,7 @@ export default function AboutPeople({ t }: { t: ReturnType<typeof getDictionary>
 
       {/* Executive 4-Trust Banner Strip */}
       <div
+        className="about-trust-strip"
         style={{
           display: "grid",
           gridTemplateColumns: "repeat(auto-fit, minmax(min(220px, 100%), 1fr))",

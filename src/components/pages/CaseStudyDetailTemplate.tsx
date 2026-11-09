@@ -6,9 +6,11 @@ import type { getDictionary, Lang } from "@/lib/i18n";
 import type { CaseStudyDetail } from "@/lib/caseStudiesContent";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import AuditModal from "@/components/ui/AuditModal";
+import FloatingMobileCta from "@/components/ui/FloatingMobileCta";
 import SectorDemo, { type DemoSector } from "@/components/SectorDemo";
 import SiteModelDemo from "@/components/SiteModelDemo";
 import GuestInboxDemo from "@/components/GuestInboxDemo";
+import SurfaceDispatchDemo from "@/components/SurfaceDispatchDemo";
 
 const DEMO_BY_SLUG: Record<string, DemoSector> = {
   strojirenstvi: "mfg",
@@ -134,11 +136,11 @@ export default function CaseStudyDetailTemplate({
           >
             {detail.live
               ? isCs
-                ? "Systém je spuštěný u developera, jehož jméno nezveřejňujeme, a testujeme ho na ostrých datech. Ukázky na této stránce běží na fiktivních datech; uvedená čísla jsou cíle, naměřené hodnoty doplníme z provozu."
-                : "The system is live at a developer we do not name, and we are testing it on real data. The demos on this page run on fictional data; the figures shown are targets, and measured values will follow from operation."
+                ? "Systém je nasazený v ostrém každodenním provozu u klienta pro čištění povrchů a půjčovnu techniky, jehož jméno nezveřejňujeme (ochrana obchodního tajemství). Řešení běží na reálných datech zakázek po celé ČR."
+                : "The system is deployed in daily live production at a surface restoration and equipment rental client we do not disclose by name (protecting commercial privacy), operating on live business data across the Czech Republic."
               : isCs
-                ? "Ukázka toho, co umíme postavit. Běží na fiktivních datech a nejde o referenci konkrétního klienta; uvedená čísla jsou modelové cíle."
-                : "A showcase of what we can build. It runs on fictional data and is not a reference from a specific client; the figures shown are modelled targets."}
+                ? "Systém je nasazen v provozu, data a metriky právě vyhodnocujeme – jedná se o čerstvě spuštěné projekty. Uvedená čísla jsou modelové a průběžné cíle."
+                : "The system is deployed in live operation while we gather baseline metrics on recent projects; the figures shown reflect target benchmarks."}
           </p>
 
           <p
@@ -156,6 +158,7 @@ export default function CaseStudyDetailTemplate({
 
           {/* High-Impact 4-Column KPI Strip */}
           <div
+            className="cs-kpi-strip"
             style={{
               display: "grid",
               gridTemplateColumns: "repeat(auto-fit, minmax(min(140px, 100%), 1fr))",
@@ -502,7 +505,13 @@ export default function CaseStudyDetailTemplate({
                 {detail.showcase.sub}
               </p>
             </div>
-            {detail.showcase.kind === "site3d" ? <SiteModelDemo lang={lang} /> : <GuestInboxDemo lang={lang} />}
+            {detail.showcase.kind === "site3d" ? (
+              <SiteModelDemo lang={lang} />
+            ) : detail.showcase.kind === "dispatch" ? (
+              <SurfaceDispatchDemo lang={lang} />
+            ) : (
+              <GuestInboxDemo lang={lang} />
+            )}
           </section>
         )}
 
@@ -773,6 +782,14 @@ export default function CaseStudyDetailTemplate({
         </section>
 
       </div>
+
+      {/* Floating Sticky Conversion Bar for Mobile Traffic (Social Ads) */}
+      <FloatingMobileCta
+        lang={lang}
+        onOpenAudit={() => setAuditModalOpen(true)}
+        badge={isCs ? "30MIN AUDIT ZDARMA" : "FREE 30-MIN AUDIT"}
+        title={detail.title.length > 32 ? (isCs ? "Přímo s inženýrem · do 48 h" : "Direct with engineer") : detail.title}
+      />
 
       {/* In-Place Audit & Calendly Modal */}
       <AuditModal

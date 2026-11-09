@@ -183,6 +183,7 @@ export default function CompareTable({ t }: { t: ReturnType<typeof getDictionary
 
               {/* 3 Value Pillars Strip */}
               <div
+                className="workshop-pillars-strip"
                 style={{
                   display: "grid",
                   gridTemplateColumns: "repeat(auto-fit, minmax(min(240px, 100%), 1fr))",

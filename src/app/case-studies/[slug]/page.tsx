@@ -21,6 +21,10 @@ const SLUG_ALIASES: Record<string, string> = {
   realestate: "developer",
   ecommerce: "ecommerce",
   "ecommerce-logistika": "ecommerce",
+  "renovace-povrchu": "renovace-povrchu",
+  renovace: "renovace-povrchu",
+  "cisteni-povrchu": "renovace-povrchu",
+  "dispecink-a-mechanizace": "renovace-povrchu",
 };
 
 export async function generateStaticParams() {

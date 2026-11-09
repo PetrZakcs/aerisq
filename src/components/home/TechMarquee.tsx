@@ -174,7 +174,7 @@ export default function TechMarquee({ t, lang }: { t: ReturnType<typeof getDicti
       <p style={{ color: "#a1a1aa", fontFamily: "'Geist', sans-serif", fontSize: 14, lineHeight: 1.55, margin: "0 0 24px", maxWidth: 760 }}>{t.stackSub}</p>
 
       <div className="tech-marquee" role="list" aria-label="Ecosystem & Systems AerisQ integrates with">
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, marginBottom: 6 }}>
+        <div className="tech-marquee-head" style={{ marginBottom: 6 }}>
           <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: "#34d399", letterSpacing: ".06em", textTransform: "uppercase", fontWeight: 600 }}>
             01 · {t.stackErpLabel}
           </span>
@@ -182,7 +182,7 @@ export default function TechMarquee({ t, lang }: { t: ReturnType<typeof getDicti
         </div>
         <Row isEn={isEn} chips={tier1} />
 
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, margin: "14px 0 6px" }}>
+        <div className="tech-marquee-head" style={{ margin: "14px 0 6px" }}>
           <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: "#34d399", letterSpacing: ".06em", textTransform: "uppercase", fontWeight: 600 }}>
             02 · {t.stackAiLabel}
           </span>

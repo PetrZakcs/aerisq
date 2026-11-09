@@ -32,6 +32,65 @@ export default function AuditModal({
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
+  const [canPickContact, setCanPickContact] = useState(false);
+
+  // Restore contact profile from LocalStorage or URL parameters (Apple AutoFill / returning visitor)
+  useEffect(() => {
+    if (!isOpen) return;
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const urlEmail = params.get("email") || "";
+      const urlName = params.get("name") || "";
+      const urlPhone = params.get("phone") || params.get("tel") || "";
+      const urlCompany = params.get("company") || params.get("firma") || "";
+
+      let stored: { name?: string; email?: string; phone?: string; company?: string } = {};
+      const saved = localStorage.getItem("aerisq_contact_profile");
+      if (saved) {
+        try {
+          stored = JSON.parse(saved);
+        } catch (_) {}
+      }
+
+      setName((prev) => prev || urlName || stored.name || "");
+      setEmail((prev) => prev || urlEmail || stored.email || "");
+      setPhone((prev) => prev || urlPhone || stored.phone || "");
+      setCompany((prev) => prev || urlCompany || stored.company || "");
+    } catch (_) {}
+  }, [isOpen]);
+
+  // Check support for native Mobile Contact Picker API (Apple / Android)
+  useEffect(() => {
+    if (
+      typeof navigator !== "undefined" &&
+      "contacts" in navigator &&
+      "select" in (navigator as unknown as { contacts: { select: unknown } }).contacts
+    ) {
+      setCanPickContact(true);
+    }
+  }, []);
+
+  const handlePickContact = async () => {
+    try {
+      const navContacts = (navigator as unknown as {
+        contacts: {
+          select: (
+            props: string[],
+            opts: { multiple: boolean }
+          ) => Promise<Array<{ name?: string[]; email?: string[]; tel?: string[] }>>;
+        };
+      }).contacts;
+      const contacts = await navContacts.select(["name", "email", "tel"], { multiple: false });
+      if (contacts && contacts[0]) {
+        const c = contacts[0];
+        if (c.name && c.name[0]) setName(c.name[0]);
+        if (c.email && c.email[0]) setEmail(c.email[0]);
+        if (c.tel && c.tel[0]) setPhone(c.tel[0]);
+      }
+    } catch (_) {
+      // User cancelled picker or permission denied
+    }
+  };
 
   // Lock body scroll when modal is open
   useEffect(() => {
@@ -103,6 +162,17 @@ export default function AuditModal({
       }
 
       trackEvent("audit_lead_submitted", { form: "dialog" });
+      try {
+        localStorage.setItem(
+          "aerisq_contact_profile",
+          JSON.stringify({
+            name: name.trim(),
+            email: email.trim(),
+            phone: phone.trim(),
+            company: company.trim(),
+          })
+        );
+      } catch (_) {}
       setSubmitted(true);
     } catch (err) {
       console.error("[AuditModal] submission error:", err);
@@ -144,13 +214,14 @@ export default function AuditModal({
           position: "relative",
           width: "100%",
           maxWidth: 640,
-          maxHeight: "92vh",
+          maxHeight: "min(92vh, calc(100dvh - 24px))",
           overflowY: "auto",
           background: "linear-gradient(180deg, rgba(20, 22, 28, 0.98) 0%, rgba(10, 11, 14, 0.99) 100%)",
           border: "1px solid rgba(52, 211, 153, 0.35)",
           borderRadius: 20,
           boxShadow: "0 25px 60px -15px rgba(0, 0, 0, 0.9), 0 0 40px rgba(52, 211, 153, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.12)",
           padding: "clamp(20px, 3.5vw, 36px)",
+          paddingBottom: "calc(clamp(20px, 3.5vw, 36px) + env(safe-area-inset-bottom, 0px))",
           color: "#fafafa",
           boxSizing: "border-box",
         }}
@@ -228,8 +299,57 @@ export default function AuditModal({
               </p>
             </div>
 
-            {/* Quick Audit Form */}
-            <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+            {/* Quick Audit Form with Apple & Android AutoFill support */}
+            <form
+              method="post"
+              action="#"
+              autoComplete="on"
+              onSubmit={handleSubmit}
+              style={{ display: "flex", flexDirection: "column", gap: 14 }}
+            >
+              {/* Apple AutoFill & Quick-fill helper */}
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  flexWrap: "wrap",
+                  gap: 8,
+                  padding: "7px 12px",
+                  background: "rgba(255, 255, 255, 0.03)",
+                  border: "1px solid rgba(255, 255, 255, 0.08)",
+                  borderRadius: 8,
+                  fontSize: 11,
+                  color: "#a1a1aa",
+                  fontFamily: "'Geist Mono', monospace",
+                }}
+              >
+                <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.63-.79 1.06-1.88.94-2.99-.97.04-2.12.65-2.8 1.44-.59.68-1.11 1.77-.97 2.85 1.07.08 2.19-.55 2.83-1.3" />
+                  </svg>
+                  {isEn ? "Apple & Mobile 1-Tap AutoFill enabled" : "Apple & Mobilní 1-klik AutoFill aktivní"}
+                </span>
+                {canPickContact && (
+                  <button
+                    type="button"
+                    onClick={handlePickContact}
+                    style={{
+                      background: "rgba(52, 211, 153, 0.15)",
+                      border: "1px solid rgba(52, 211, 153, 0.35)",
+                      color: accent,
+                      fontSize: 10.5,
+                      padding: "2px 7px",
+                      borderRadius: 4,
+                      cursor: "pointer",
+                      fontWeight: 600,
+                    }}
+                  >
+                    {isEn ? "⚡ Load from Device" : "⚡ Načíst z mobilu"}
+                  </button>
+                )}
+              </div>
+
               {/* Honeypot field */}
               <input
                 type="text"
@@ -243,12 +363,17 @@ export default function AuditModal({
 
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(240px, 100%), 1fr))", gap: 12 }}>
                 <div>
-                  <label style={{ display: "block", fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#d4d4d8", marginBottom: 5 }}>
+                  <label htmlFor="audit_name" style={{ display: "block", fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#d4d4d8", marginBottom: 5 }}>
                     {isEn ? "Full Name *" : "Jméno a příjmení *"}
                   </label>
                   <input
+                    id="audit_name"
+                    name="name"
                     type="text"
                     required
+                    autoComplete="name"
+                    autoCapitalize="words"
+                    spellCheck={false}
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder={isEn ? "Jan Novak" : "Jan Novák"}
@@ -268,12 +393,19 @@ export default function AuditModal({
                 </div>
 
                 <div>
-                  <label style={{ display: "block", fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#d4d4d8", marginBottom: 5 }}>
+                  <label htmlFor="audit_email" style={{ display: "block", fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#d4d4d8", marginBottom: 5 }}>
                     {isEn ? "Work Email *" : "Pracovní e-mail *"}
                   </label>
                   <input
+                    id="audit_email"
+                    name="email"
                     type="email"
                     required
+                    autoComplete="email"
+                    inputMode="email"
+                    autoCapitalize="none"
+                    autoCorrect="off"
+                    spellCheck={false}
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder={isEn ? "jan@company.com" : "novak@firma.cz"}
@@ -295,11 +427,15 @@ export default function AuditModal({
 
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(240px, 100%), 1fr))", gap: 12 }}>
                 <div>
-                  <label style={{ display: "block", fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#d4d4d8", marginBottom: 5 }}>
+                  <label htmlFor="audit_phone" style={{ display: "block", fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#d4d4d8", marginBottom: 5 }}>
                     {isEn ? "Phone Number" : "Telefon"}
                   </label>
                   <input
+                    id="audit_phone"
+                    name="tel"
                     type="tel"
+                    autoComplete="tel"
+                    inputMode="tel"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+420 777 000 000"
@@ -319,11 +455,15 @@ export default function AuditModal({
                 </div>
 
                 <div>
-                  <label style={{ display: "block", fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#d4d4d8", marginBottom: 5 }}>
+                  <label htmlFor="audit_company" style={{ display: "block", fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#d4d4d8", marginBottom: 5 }}>
                     {isEn ? "Company / Organization" : "Firma / Společnost"}
                   </label>
                   <input
+                    id="audit_company"
+                    name="organization"
                     type="text"
+                    autoComplete="organization"
+                    autoCapitalize="words"
                     value={company}
                     onChange={(e) => setCompany(e.target.value)}
                     placeholder={isEn ? "Acme Corp" : "Firma s.r.o."}
@@ -345,16 +485,67 @@ export default function AuditModal({
 
               <div>
                 <label style={{ display: "block", fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#d4d4d8", marginBottom: 5 }}>
-                  {isEn ? "What workflow or bottleneck do you want to address?" : "Co v provozu potřebujete vyřešit?"}
+                  {serviceTitle.toLowerCase().includes("přednášk") || serviceTitle.toLowerCase().includes("workshop") || serviceTitle.toLowerCase().includes("training")
+                    ? isEn
+                      ? "Which format or topics are you interested in?"
+                      : "O jaký formát nebo témata máte zájem?"
+                    : isEn
+                      ? "What workflow or bottleneck do you want to address?"
+                      : "Co v provozu potřebujete vyřešit?"}
                 </label>
+
+                {(serviceTitle.toLowerCase().includes("přednášk") || serviceTitle.toLowerCase().includes("workshop") || serviceTitle.toLowerCase().includes("training")) && (
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginBottom: 8 }}>
+                    {(isEn
+                      ? [
+                          "Executive C-Level Keynote (60–90 min)",
+                          "Data Security & On-Premise Governance",
+                          "Hands-on Workshop with Prototype on Our Data",
+                          "Team Training & Internal Playbooks",
+                        ]
+                      : [
+                          "Exekutivní Keynote pro vedení (60–90 min)",
+                          "Bezpečnost & On-Premise governance",
+                          "Hands-on Workshop s prototypem na datech",
+                          "Trénink týmu & interní playbooky",
+                        ]
+                    ).map((fmt) => (
+                      <button
+                        key={fmt}
+                        type="button"
+                        onClick={() => {
+                          setProblem((prev) => (prev ? `${prev}, ${fmt}` : fmt));
+                        }}
+                        style={{
+                          fontFamily: "'Geist Mono', monospace",
+                          fontSize: 10.5,
+                          padding: "3px 9px",
+                          borderRadius: 9999,
+                          border: problem.includes(fmt) ? "1px solid #34d399" : "1px solid rgba(255,255,255,0.12)",
+                          background: problem.includes(fmt) ? "rgba(52,211,153,0.15)" : "rgba(255,255,255,0.03)",
+                          color: problem.includes(fmt) ? "#34d399" : "#a1a1aa",
+                          cursor: "pointer",
+                          transition: "all .15s ease",
+                        }}
+                      >
+                        + {fmt}
+                      </button>
+                    ))}
+                  </div>
+                )}
+
                 <textarea
                   rows={3}
                   value={problem}
                   onChange={(e) => setProblem(e.target.value)}
                   placeholder={
-                    isEn
-                      ? `E.g., Automating RFQ quoting from CAD drawings, ERP syncing, customer support bottleneck...`
-                      : `Např. automatizace cenových nabídek z výkresů, napojení podnikového ERP, vytěžování PDF rozpočtů...`
+                    serviceTitle.toLowerCase().includes("přednášk") || serviceTitle.toLowerCase().includes("workshop") || serviceTitle.toLowerCase().includes("training")
+                      ? isEn
+                        ? `E.g., Executive Keynote for leadership team, Hands-on workshop with our spreadsheets and technical drawings, approx. 8 participants...`
+                        : `Např. Přednáška pro představenstvo na strategické poradě, půldenní workshop s našimi tabulkami/výkresy, cca 8 účastníků...`
+                      : isEn
+                        ? `E.g., Automating RFQ quoting from CAD drawings, ERP syncing, customer support bottleneck...`
+                        : `Např. automatizace cenových nabídek z výkresů, napojení podnikového ERP, vytěžování PDF rozpočtů...`
                   }
                   style={{
                     width: "100%",
@@ -405,9 +596,19 @@ export default function AuditModal({
                     : (isEn ? "Continue to Calendar & Select Slot →" : "Pokračovat na výběr termínu v kalendáři →")}
                 </button>
 
-                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 8, fontSize: 11, color: "#71717a", fontFamily: "'Geist Mono', monospace" }}>
-                  <span>{isEn ? "Free and non-binding" : "Zdarma a nezávazně"}</span>
-                  <span>{isEn ? "No sales pitch · Direct call with the engineer" : "Žádný nátlak · Přímý hovor s inženýrem"}</span>
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: 6, marginTop: 4, paddingTop: 10, borderTop: "1px solid rgba(255, 255, 255, 0.08)" }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 11, color: "#a1a1aa", fontFamily: "'Geist', sans-serif" }}>
+                    <span style={{ color: accent, fontWeight: 700 }}>✓</span>
+                    <span>{isEn ? "30 min directly with engineer" : "30 min přímo s architektem"}</span>
+                  </div>
+                  <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 11, color: "#a1a1aa", fontFamily: "'Geist', sans-serif" }}>
+                    <span style={{ color: accent, fontWeight: 700 }}>✓</span>
+                    <span>{isEn ? "Zero sales pitch or slides" : "Žádný nátlak ani obecné slidy"}</span>
+                  </div>
+                  <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 11, color: "#a1a1aa", fontFamily: "'Geist', sans-serif" }}>
+                    <span style={{ color: accent, fontWeight: 700 }}>✓</span>
+                    <span>{isEn ? "ROI breakdown in 48 hrs" : "Konkrétní ROI do 48 hodin"}</span>
+                  </div>
                 </div>
               </div>
             </form>

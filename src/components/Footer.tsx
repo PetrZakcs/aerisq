@@ -105,6 +105,7 @@ export default function Footer() {
 
         {/* Navigation Columns */}
         <div
+          className="footer-nav-grid"
           style={{
             display: "grid",
             gridTemplateColumns: "repeat(auto-fit, minmax(130px, 1fr))",
@@ -163,13 +164,13 @@ export default function Footer() {
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
               <Link href={isEn ? "/services/enterprise?lang=en" : "/nabidka/enterprise-software"} style={{ color: "#d4d4d8", fontSize: 13, textDecoration: "none", fontFamily: "'Geist', sans-serif" }}>
-                {isEn ? "Enterprise Connectors" : "Podnikové konektory"}
-              </Link>
-              <Link href={isEn ? "/services/onprem?lang=en" : "/nabidka/on-premise-ai"} style={{ color: "#d4d4d8", fontSize: 13, textDecoration: "none", fontFamily: "'Geist', sans-serif" }}>
-                {isEn ? "Security & On-Prem" : "Bezpečnost & On-Prem"}
+                {isEn ? "Enterprise Software & Architecture" : "Podnikový software & architektura"}
               </Link>
               <Link href={isEn ? "/services/training?lang=en" : "/nabidka/trenink-a-prednasky"} style={{ color: "#d4d4d8", fontSize: 13, textDecoration: "none", fontFamily: "'Geist', sans-serif" }}>
-                {isEn ? "Executive AI Keynotes" : "AI Prezentace & Workshopy"}
+                {isEn ? "Executive AI Keynotes & Workshops" : "AI Prezentace & Workshopy"}
+              </Link>
+              <Link href={isEn ? "/services/onprem?lang=en" : "/nabidka/on-premise-ai"} style={{ color: "#d4d4d8", fontSize: 13, textDecoration: "none", fontFamily: "'Geist', sans-serif" }}>
+                {isEn ? "On-Premise AI & Security" : "On-Premise AI & Bezpečnost"}
               </Link>
               <Link href="/pilot" style={{ color: "#34d399", fontSize: 13, textDecoration: "none", fontFamily: "'Geist', sans-serif", fontWeight: 600 }}>
                 {isEn ? "14-Day Pilot" : "14denní pilot"} →

@@ -85,7 +85,7 @@ export default function Hero({ t }: { t: ReturnType<typeof getDictionary> }) {
         </p>
 
         {/* CTA Buttons */}
-        <div style={{ display: "flex", gap: 12, justifyContent: "center", alignItems: "center", flexWrap: "wrap", marginBottom: 24 }}>
+        <div className="hero-ctas" style={{ display: "flex", gap: 12, justifyContent: "center", alignItems: "center", flexWrap: "wrap", marginBottom: 24 }}>
           <a
             href="#audit"
             className="attio-btn-primary"
@@ -113,8 +113,7 @@ export default function Hero({ t }: { t: ReturnType<typeof getDictionary> }) {
         </div>
 
         {/* 4 Executive Trust Guarantees */}
-        <div
-          className="m-swipe m-swipe-page hero-trust" style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+        <div className="hero-trust">
           {[t.heroTrust1, t.heroTrust2, t.heroTrust3, t.heroTrust4].map((trust, idx) => {
             if (idx === 0) {
               return (

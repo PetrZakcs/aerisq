@@ -5,7 +5,9 @@ import Link from "@/components/LangLink";
 import type { getDictionary, Lang } from "@/lib/i18n";
 import type { PgDetailContent } from "@/lib/pageContent";
 import AuditModal from "@/components/ui/AuditModal";
+import FloatingMobileCta from "@/components/ui/FloatingMobileCta";
 import SectorDemo, { type DemoSector } from "@/components/SectorDemo";
+import SectorIntegratedShowcase from "@/components/pages/SectorIntegratedShowcase";
 
 const accent = "#34d399";
 
@@ -28,6 +30,7 @@ export default function PgDetailTemplate({
   auditHref: string;
   demoSector?: DemoSector;
 }) {
+  const isCs = lang === "cs";
   const [auditModalOpen, setAuditModalOpen] = useState(false);
 
   useEffect(() => {
@@ -100,8 +103,8 @@ export default function PgDetailTemplate({
             </div>
           </section>
           {demoSector && (
-            <div className="pg-demo">
-              <SectorDemo sector={demoSector} />
+            <div className="pg-demo" id="demo">
+              <SectorIntegratedShowcase sector={demoSector} lang={lang} />
             </div>
           )}
         </div>
@@ -371,8 +374,15 @@ export default function PgDetailTemplate({
                 </Link>
 
                 {content.caseStudy.demoUrl && (
-                  <Link
-                    href={content.caseStudy.demoUrl}
+                  <a
+                    href="#demo"
+                    onClick={(e) => {
+                      const el = document.getElementById("demo");
+                      if (el) {
+                        e.preventDefault();
+                        el.scrollIntoView({ behavior: "smooth" });
+                      }
+                    }}
                     style={{
                       display: "inline-flex",
                       alignItems: "center",
@@ -387,11 +397,12 @@ export default function PgDetailTemplate({
                       background: "rgba(52,211,153,.08)",
                       fontFamily: "'Geist', sans-serif",
                       boxShadow: "0 0 16px rgba(52,211,153,.15)",
+                      cursor: "pointer",
                     }}
                   >
                     <span style={{ width: 6, height: 6, borderRadius: "50%", background: accent, boxShadow: `0 0 6px ${accent}` }} />
-                    {content.caseStudy.demoText || "Spustit 2D demo →"}
-                  </Link>
+                    {content.caseStudy.demoText || (lang === "en" ? "Test live demo above ↑" : "Vyzkoušet živé demo výše ↑")}
+                  </a>
                 )}
 
                 {content.caseStudy.demo3dUrl && (
@@ -567,6 +578,14 @@ export default function PgDetailTemplate({
           </section>
         </div>
       </div>
+
+      {/* Floating Sticky Conversion Bar for Mobile Traffic (Social Ads) */}
+      <FloatingMobileCta
+        lang={lang}
+        onOpenAudit={() => setAuditModalOpen(true)}
+        badge={isCs ? "30MIN AUDIT ZDARMA" : "FREE 30-MIN AUDIT"}
+        title={content.title.length > 32 ? (isCs ? "Přímo s inženýrem · do 48 h" : "Direct with engineer") : content.title}
+      />
 
       {/* In-Place Audit & Calendly Modal */}
       <AuditModal

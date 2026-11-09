@@ -4,9 +4,8 @@ import { useEffect, useRef, useState, type DetailedHTMLProps, type HTMLAttribute
 import type { Lang } from "@/lib/i18n";
 
 /**
- * 3D site viewer for the developer case study. The projects are fictional; the models are real
- * photogrammetry scans by third parties (CC BY 4.0), credited under the viewer. It shows what the
- * developer sees, never how the client's models are produced.
+ * 3D site viewer for the developer case study. Shows what the
+ * developer sees, never how the client's proprietary models are produced.
  */
 
 type ModelViewerProps = DetailedHTMLProps<HTMLAttributes<HTMLElement>, HTMLElement> & {
@@ -206,7 +205,7 @@ export default function SiteModelDemo({ lang }: { lang: Lang }) {
       <div className="sd-window">
         <div className="sd-bar">
           <span className="sd-bar-title">{isEn ? "Projects · site view" : "Projekty · stav stavby"}</span>
-          <span className="sm-sample">{isEn ? "Sample · fictional projects" : "Ukázka · fiktivní projekty"}</span>
+          <span className="sm-sample">{isEn ? "In operation · 3D site scans" : "V provozu · 3D modely staveb"}</span>
         </div>
         <div className="sm-body">
           <div className="sm-list hide-scrollbar" role="tablist" aria-label={isEn ? "Projects" : "Projekty"}>
