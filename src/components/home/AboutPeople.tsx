@@ -76,8 +76,19 @@ export default function AboutPeople({ t }: { t: ReturnType<typeof getDictionary>
         borderTop: "1px solid rgba(255,255,255,.08)",
       }}
     >
-      <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11.5, color: accent, letterSpacing: ".08em", marginBottom: 12, textTransform: "uppercase" }}>
-        {t.aboutEyebrow}
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 12, marginBottom: 12 }}>
+        <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11.5, color: accent, letterSpacing: ".08em", textTransform: "uppercase" }}>
+          {t.aboutEyebrow}
+        </div>
+        <div style={{ display: "inline-flex", alignItems: "center", gap: 7, padding: "3px 10px", borderRadius: 9999, background: "rgba(52,211,153,0.08)", border: "1px solid rgba(52,211,153,0.25)" }}>
+          <span style={{ position: "relative", display: "inline-flex", width: 6, height: 6 }}>
+            <span style={{ position: "absolute", width: "100%", height: "100%", borderRadius: "50%", background: accent, opacity: 0.75, animation: "ping 1.6s cubic-bezier(0, 0, 0.2, 1) infinite" }} />
+            <span style={{ position: "relative", width: 6, height: 6, borderRadius: "50%", background: accent }} />
+          </span>
+          <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: accent, letterSpacing: ".05em", fontWeight: 700 }}>
+            {isEn ? "PRAGUE · BRNO · ON-SITE DEPLOYMENTS" : "PRAHA · BRNO · ON-SITE V PROVOZECH"}
+          </span>
+        </div>
       </div>
       <h2 style={{ fontFamily: "'Geist', -apple-system, sans-serif", fontSize: "clamp(24px, 2.8vw, 36px)", fontWeight: 800, letterSpacing: "-.03em", margin: "0 0 14px", maxWidth: 840, lineHeight: 1.2 }}>
         {t.aboutTitle}
@@ -88,7 +99,7 @@ export default function AboutPeople({ t }: { t: ReturnType<typeof getDictionary>
 
       {/* 3 Pillar Spotlight Cards */}
       <div className="m-stack" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(320px, 100%), 1fr))", gap: 18, marginBottom: 24, width: "100%", maxWidth: "100%", boxSizing: "border-box" }}>
-        {cards.map((card) => (
+        {cards.map((card, idx) => (
           <SpotlightCard
             key={card.title}
             style={{
@@ -106,8 +117,13 @@ export default function AboutPeople({ t }: { t: ReturnType<typeof getDictionary>
           >
             <div>
               <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, marginBottom: 16 }}>
-                <div style={{ width: 36, height: 36, borderRadius: 10, background: "rgba(52, 211, 153, 0.1)", border: "1px solid rgba(52, 211, 153, 0.25)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-                  {card.icon}
+                <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                  <div style={{ width: 36, height: 36, borderRadius: 10, background: "rgba(52, 211, 153, 0.1)", border: "1px solid rgba(52, 211, 153, 0.25)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+                    {card.icon}
+                  </div>
+                  <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 12, fontWeight: 800, color: accent, letterSpacing: ".04em" }}>
+                    0{idx + 1} //
+                  </span>
                 </div>
                 <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10, color: "#d4d4d8", border: "1px solid rgba(255,255,255,0.12)", background: "rgba(255,255,255,0.04)", padding: "3px 8px", borderRadius: 4, letterSpacing: ".04em", textAlign: "right" }}>
                   {card.role}

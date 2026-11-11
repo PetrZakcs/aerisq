@@ -244,12 +244,15 @@ export default async function PilotPage({
 
           {/* 4 Big Numbers Metric Strip */}
           <div
-            className="m-swipe m-swipe-page"
+            className="m-stack"
             style={{
               display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
+              gridTemplateColumns: "repeat(auto-fit, minmax(min(230px, 100%), 1fr))",
               gap: 16,
               marginBottom: 56,
+              width: "100%",
+              maxWidth: "100%",
+              boxSizing: "border-box",
             }}
           >
             {[

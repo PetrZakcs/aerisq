@@ -108,7 +108,7 @@ export default async function CaseStudiesPage({
 
         {/* Grid of Case Studies */}
         <section>
-          <div className="m-swipe m-swipe-page" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(250px,100%),1fr))", gap: 16 }}>
+          <div className="m-stack" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(280px,100%),1fr))", gap: 16, width: "100%", maxWidth: "100%", boxSizing: "border-box" }}>
           {t.homeCaseStudies.map((cs) => {
             const slug = cs.safeUrl?.split("?")[0]?.replace("/case-studies/", "") || "strojirenstvi";
             const metric = (CASE_METRICS[slug] || CASE_METRICS.strojirenstvi)[lang];

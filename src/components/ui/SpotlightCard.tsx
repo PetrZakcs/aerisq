@@ -54,10 +54,13 @@ export function SpotlightCard({
         background: "rgba(14, 14, 18, 0.75)",
         backdropFilter: "blur(20px)",
         WebkitBackdropFilter: "blur(20px)",
-        boxShadow: "0 20px 50px -15px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.08)",
         overflow: "hidden",
-        transition: "border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease",
+        transition: "border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s cubic-bezier(0.16, 1, 0.3, 1)",
         ...style,
+        transform: isHovered ? (style?.transform ? `${style.transform} translateY(-3px)` : "translateY(-3px)") : (style?.transform || "none"),
+        boxShadow: isHovered
+          ? "0 28px 65px -15px rgba(0, 0, 0, 0.88), 0 0 24px rgba(52, 211, 153, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.14)"
+          : (style?.boxShadow || "0 20px 50px -15px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.08)"),
       }}
       {...props}
     >

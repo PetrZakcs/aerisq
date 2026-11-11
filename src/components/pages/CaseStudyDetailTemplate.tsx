@@ -568,11 +568,14 @@ export default function CaseStudyDetailTemplate({
             </div>
 
             <div
-              className="m-swipe"
+              className="m-stack"
               style={{
                 display: "grid",
                 gridTemplateColumns: "repeat(auto-fit, minmax(min(240px, 100%), 1fr))",
                 gap: 16,
+                width: "100%",
+                maxWidth: "100%",
+                boxSizing: "border-box",
               }}
             >
               {detail.impactMetrics.map((m, idx) => (
@@ -741,11 +744,14 @@ export default function CaseStudyDetailTemplate({
           </div>
 
           <div
-            className="m-swipe"
+            className="m-stack"
             style={{
               display: "grid",
               gridTemplateColumns: "repeat(auto-fit, minmax(min(280px, 100%), 1fr))",
               gap: 16,
+              width: "100%",
+              maxWidth: "100%",
+              boxSizing: "border-box",
             }}
           >
             {relatedCaseStudies.map((rc) => (

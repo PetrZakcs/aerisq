@@ -239,9 +239,15 @@ h6 {
   border-bottom: 1px solid var(--border-subtle);
 }
 
+.compare-row.is-us {
+  position: relative;
+  background: linear-gradient(90deg, rgba(52, 211, 153, 0.11) 0%, rgba(52, 211, 153, 0.03) 50%, rgba(12, 12, 16, 0.9) 100%);
+  box-shadow: inset 0 0 24px rgba(52, 211, 153, 0.07);
+}
+
 .compare-row.is-us .compare-cell {
-  background: rgba(52, 211, 153, 0.06);
-  border-bottom-color: rgba(52, 211, 153, 0.15);
+  background: transparent !important;
+  border-bottom-color: rgba(52, 211, 153, 0.2);
 }
 
 .compare-row:last-child .compare-cell {
@@ -254,7 +260,8 @@ h6 {
 }
 
 .compare-row.is-us .compare-who {
-  color: #34d399;
+  color: #ffffff;
+  font-weight: 800;
 }
 
 @media (max-width: 760px) {
@@ -1685,6 +1692,20 @@ html {
   box-shadow: 0 6px 30px rgba(255, 255, 255, 0.4), 0 0 50px rgba(52, 211, 153, 0.4);
 }
 
+.attio-btn-primary svg,
+.attio-btn-secondary svg,
+.card-link svg,
+.cta-glow svg {
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.attio-btn-primary:hover svg,
+.attio-btn-secondary:hover svg,
+.card-link:hover svg,
+.cta-glow:hover svg {
+  transform: translateX(3.5px);
+}
+
 .attio-btn-secondary {
   display: inline-flex;
   align-items: center;
@@ -1992,28 +2013,31 @@ html {
     margin-bottom: 0 !important;
   }
 
-  /* Swipeable rows: the next card peeks in to show there is more */
+  /* Swipeable rows: contained cleanly without negative margin bleed */
   .m-swipe,
   .pg-pillars,
   .pg-related {
-    --bleed: 16px;
+    --bleed: 0px;
     display: flex !important;
     flex-direction: row !important;
     flex-wrap: nowrap !important;
     justify-content: flex-start !important;
     align-items: stretch !important;
-    gap: 10px !important;
+    gap: 12px !important;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
-    margin-inline: calc(var(--bleed) * -1);
-    padding-inline: var(--bleed);
-    scroll-padding-inline: var(--bleed);
+    margin-inline: 0 !important;
+    padding-inline: 0 !important;
+    scroll-padding-inline: 0 !important;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
+    max-width: 100% !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
   }
 
   .m-swipe-page {
-    --bleed: 20px;
+    --bleed: 0px;
   }
 
   .m-swipe::-webkit-scrollbar,
@@ -2025,9 +2049,10 @@ html {
   .m-swipe > *,
   .pg-pillars > *,
   .pg-related > * {
-    flex: 0 0 86%;
+    flex: 0 0 min(300px, 85%);
     min-width: 0;
     scroll-snap-align: start;
+    box-sizing: border-box !important;
   }
 
   /* What is read in order or compared (steps, comparisons, checklists) stacks instead of swiping */
@@ -2066,7 +2091,9 @@ html {
 
   .compare-grid > .compare-row.is-us {
     order: -1;
-    border-color: rgba(52, 211, 153, 0.4);
+    border: 1px solid rgba(52, 211, 153, 0.5) !important;
+    background: linear-gradient(180deg, rgba(52, 211, 153, 0.14) 0%, rgba(14, 16, 20, 0.98) 100%) !important;
+    box-shadow: 0 10px 30px -10px rgba(52, 211, 153, 0.25) !important;
   }
 
   .compare-grid > .compare-head {

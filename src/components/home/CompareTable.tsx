@@ -36,7 +36,35 @@ export default function CompareTable({ t }: { t: ReturnType<typeof getDictionary
           {t.compareRows.map((row) => (
             <div key={row.who} className={row.isUs ? "compare-row is-us" : "compare-row"}>
               <div className="compare-cell compare-who" data-label={t.compareColWho}>
-                {row.who}
+                {row.isUs ? (
+                  <div style={{ display: "inline-flex", flexDirection: "column", gap: 6, alignItems: "flex-start" }}>
+                    <div style={{ display: "inline-flex", alignItems: "center", gap: 7 }}>
+                      <span style={{ position: "relative", display: "inline-flex", width: 7, height: 7 }}>
+                        <span style={{ position: "absolute", width: "100%", height: "100%", borderRadius: "50%", background: accent, opacity: 0.75, animation: "ping 1.6s cubic-bezier(0, 0, 0.2, 1) infinite" }} />
+                        <span style={{ position: "relative", width: 7, height: 7, borderRadius: "50%", background: accent, boxShadow: `0 0 8px ${accent}` }} />
+                      </span>
+                      <span style={{ color: "#ffffff", fontWeight: 800, fontSize: 15 }}>{row.who}</span>
+                    </div>
+                    <span
+                      style={{
+                        fontFamily: "'Geist Mono', monospace",
+                        fontSize: 9.5,
+                        fontWeight: 700,
+                        color: accent,
+                        background: "rgba(52, 211, 153, 0.12)",
+                        border: "1px solid rgba(52, 211, 153, 0.3)",
+                        padding: "2px 7px",
+                        borderRadius: 4,
+                        letterSpacing: ".06em",
+                        textTransform: "uppercase",
+                      }}
+                    >
+                      Doporučený model
+                    </span>
+                  </div>
+                ) : (
+                  row.who
+                )}
               </div>
               <div className="compare-cell" data-label={t.compareColWhat}>
                 {row.what}

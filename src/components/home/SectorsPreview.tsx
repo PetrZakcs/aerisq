@@ -7,10 +7,58 @@ import { SpotlightCard } from "@/components/ui/SpotlightCard";
 const accent = "#34d399";
 
 const METRICS = {
-  realestate: { cs: { kpi: "RIZIKA PŘED KOUPÍ", label: "Cíl: katastr, záplavy a terén v jednom přehledu, rozhoduje člověk" }, en: { kpi: "RISKS BEFORE PURCHASE", label: "Target: cadastre, flood risk and terrain in one overview; a person decides" }, demoHref: "/demo/developer" },
-  hospitality: { cs: { kpi: "NÁVRH DO 30 S", label: "Cíl: odpověď hostovi připravená ke schválení recepcí" }, en: { kpi: "DRAFT IN 30 S", label: "Target: guest reply ready for front-desk approval" }, demoHref: "/demo/resort" },
-  ecommerce: { cs: { kpi: "VRATKA KE SCHVÁLENÍ", label: "Cíl: vratka zkontrolovaná a dobropis připravený" }, en: { kpi: "RETURN FOR APPROVAL", label: "Target: return checked and credit note prepared" }, demoHref: "/demo/ecommerce" },
-  manufacturing: { cs: { kpi: "NÁVRH DO 20 MIN", label: "Koncept: kalkulace dílu z výkresu ke kontrole technologem" }, en: { kpi: "DRAFT IN 20 MIN", label: "Concept: cost draft of a typical part for engineer review" }, demoHref: "/demo/strojirenstvi" },
+  realestate: {
+    cs: {
+      stat: "90 s",
+      kpi: "PROVĚRKA PARCEL & LIDAR",
+      label: "Katastr, záplavy, břemena a 3D LiDAR v jednom přehledu",
+    },
+    en: {
+      stat: "90 s",
+      kpi: "LAND DUE-DILIGENCE & LIDAR",
+      label: "Cadastre, flood zones, liens & 3D LiDAR in one overview",
+    },
+    demoHref: "/demo/developer",
+  },
+  hospitality: {
+    cs: {
+      stat: "30 s",
+      kpi: "GUEST INBOX & PŘÍJEMKY",
+      label: "Odpověď hostovi v jeho jazyce ke schválení recepcí",
+    },
+    en: {
+      stat: "30 s",
+      kpi: "GUEST INBOX & INVENTORY",
+      label: "Multilingual guest reply ready for front-desk approval",
+    },
+    demoHref: "/demo/resort",
+  },
+  ecommerce: {
+    cs: {
+      stat: "4 min",
+      kpi: "AUTONOMNÍ VRATKY & WMS",
+      label: "Vratka zkontrolována a dobropis připravený v ERP",
+    },
+    en: {
+      stat: "4 min",
+      kpi: "AUTONOMOUS RETURNS & WMS",
+      label: "Return verified and credit note drafted in ERP",
+    },
+    demoHref: "/demo/ecommerce",
+  },
+  manufacturing: {
+    cs: {
+      stat: "20 min",
+      kpi: "KALKULACE DÍLŮ Z CAD",
+      label: "Kalkulace z výkresu ke kontrole technologem",
+    },
+    en: {
+      stat: "20 min",
+      kpi: "CAD DRAWING COSTING",
+      label: "Cost draft from engineering drawings for review",
+    },
+    demoHref: "/demo/strojirenstvi",
+  },
 };
 // Card badges differ per language, so map both to the same sector
 const BADGE_SECTOR: Record<string, keyof typeof METRICS> = {
@@ -87,19 +135,19 @@ export default function SectorsPreview({ t }: { t: ReturnType<typeof getDictiona
               contentStyle={{ display: "flex", flexDirection: "column", justifyContent: "space-between" }}
             >
               <div>
-                <div className="sector-card-header">
-                  <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
+                <div className="sector-card-header" style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 12, marginBottom: 18, flexWrap: "wrap" }}>
+                  <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
                     <span
                       style={{
                         fontFamily: "'Geist Mono', monospace",
-                        fontSize: 10.5,
+                        fontSize: 10,
                         letterSpacing: ".06em",
                         color: accent,
                         textTransform: "uppercase",
-                        padding: "4px 10px",
-                        borderRadius: 9999,
-                        background: "rgba(52,211,153,.1)",
-                        border: `1px solid ${accent}44`,
+                        padding: "3px 9px",
+                        borderRadius: 6,
+                        background: "rgba(52,211,153,.08)",
+                        border: `1px solid ${accent}33`,
                         fontWeight: 700,
                         alignSelf: "flex-start",
                       }}
@@ -107,25 +155,33 @@ export default function SectorsPreview({ t }: { t: ReturnType<typeof getDictiona
                       {card.badge}
                     </span>
                   </div>
+
                   <div className="sector-card-metric" style={{ textAlign: "right" }}>
                     <div
                       style={{
                         fontFamily: "'Geist Mono', monospace",
-                        fontSize: 12,
+                        fontSize: 24,
+                        fontWeight: 850,
+                        color: "#ffffff",
+                        letterSpacing: "-.03em",
+                        lineHeight: 1,
+                        textShadow: "0 0 20px rgba(52, 211, 153, 0.35)",
+                      }}
+                    >
+                      <span style={{ color: accent }}>{metric.stat}</span>
+                    </div>
+                    <div
+                      style={{
+                        fontFamily: "'Geist Mono', monospace",
+                        fontSize: 9.5,
+                        color: "#a1a1aa",
+                        letterSpacing: ".06em",
+                        textTransform: "uppercase",
+                        marginTop: 4,
                         fontWeight: 700,
-                        color: "#fafafa",
-                        background: "rgba(0,0,0,0.6)",
-                        border: "1px solid rgba(255,255,255,0.14)",
-                        padding: "4px 10px",
-                        borderRadius: 9999,
-                        display: "inline-block",
-                        boxShadow: "0 0 12px rgba(52,211,153,0.14)",
                       }}
                     >
                       {metric.kpi}
-                    </div>
-                    <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: "#71717a", marginTop: 4 }}>
-                      {metric.label}
                     </div>
                   </div>
                 </div>
