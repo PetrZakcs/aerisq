@@ -23,12 +23,12 @@ Podrobnejsi technickou dokumentaci naleznete na: https://aerisq.cz/llms-full.txt
 - AI Prezentace, workshopy & trenink tymu (/nabidka/trenink-a-prednasky): Exekutivni prednasky pro vedeni, prakticke hands-on workshopy a prototypy nad daty klienta do 4 hodin. 100% ceny workshopu se odecita z nasledne implementace.
 - On-Premise AI (/nabidka/on-premise-ai): Nasazeni otevrenych AI modelu (Llama, DeepSeek) na vlastni serverovy hardware pro maximalni ochranu know-how a soulad s regulacemi.
 
-## Klicova odvetvi a ukazkova reseni
-Vsechna ctyri ukazkova reseni (/case-studies) a jejich interaktivni dema bezi na fiktivnich datech. Nejde o reference konkretnich klientu a uvedena cisla jsou modelove cile, ne namerene vysledky.
-- Strojirenstvi & vyroba (/obory/strojirenstvi-vyroba): Automaticke cteni vykresove dokumentace a kalkulace casu obrabeni.
-- Reality, development & stavby (/obory/reality-development): Proverka katastru a insolvenci, vynosove modely a evidence rozpoctu rekonstrukci.
-- E-commerce & logistika (/obory/ecommerce-logistika): Katalogova pipeline, parovani plateb a faktur, samoobsluzne vratky.
-- Hotelnictvi & restaurace (/obory/hotelnictvi-restaurace): Navrhy vicejazycnych odpovedi hostum ke schvaleni personalem a vytezovani dodacich listu.
+## Klicova odvetvi a reseni (/case-studies)
+- Renovace povrchu & Terenni sluzby (/case-studies/renovace-povrchu) [Ostre nasazeni v provozu]: Vypocet skutecne 3D plochy strechy a dlazeb ze souradnic a parcel CUZK spojenych s laserovym vyskovym modelem (LiDAR DMR 5G) do 10 sekund se zohlednenim sklonu a okapu; automaticka detekce stresnich oken (Velux) a vykyru; celorocni dispecink a zonovane planovani tras montaznich part po CR s ubytovanim a automatickou fakturaci.
+- Reality & Development (/case-studies/developer): Expresni proverka parcel z katastru nemovitosti CUZK (LV, plomby, bremena), insolvencniho rejstriku ISIR, sklonu terenu a zaplavovych zon do 90 sekund; 3D digitalni dvojcata rozestavenych staveb generovana fotogrammetrii primo z videi/fotek z mobilu stavbyvedouciho bez laserovych skeneru.
+- Hotelnictvi & Resorty (/case-studies/resort): Vicejazycny asistent pro recepci s navrhy odpovedi hostum do 30 sekund se schvalenim personalem (Human-in-the-Loop) a automaticke vytěžování papirových dodacich listu v kuchyni z fotky mobilem rovnou do skladoveho hospodarstvi.
+- E-commerce & Logistika (/case-studies/ecommerce): Automatizace zpracovani katalogu, parovani plateb a faktur v podnikovych ERP a samoobsluzny portal vratek.
+- Strojirenstvi & Zakazkova vyroba (/case-studies/strojirenstvi) [Koncepcni navrh, nejedna se o pilot]: Ukazka architektury vytěžování technickych vykresu (PDF/CAD) a predkalkulace casu obrabeni ke kontrole technologem.
 
 ## Kontakty a odkazy
 - Subjekt: AerisQ (Petr Zak, ICO 24016926)

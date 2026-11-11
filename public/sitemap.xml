@@ -214,6 +214,14 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://aerisq.cz/case-studies/renovace-povrchu</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://aerisq.cz/case-studies/renovace-povrchu"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aerisq.cz/case-studies/renovace-povrchu?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aerisq.cz/case-studies/renovace-povrchu"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
   <!-- Pilot & on-premise offering -->
   <url>
     <loc>https://aerisq.cz/pilot</loc>

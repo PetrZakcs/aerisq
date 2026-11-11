@@ -52,6 +52,10 @@ async function main() {
     const res = await fetch(`${BASE}/case-studies/resort`);
     return res.status === 200 && (await res.text()).includes('Ukázkové řešení');
   });
+  await check('GET /case-studies/renovace-povrchu serves the case study, not the homepage', async () => {
+    const res = await fetch(`${BASE}/case-studies/renovace-povrchu`);
+    return res.status === 200 && (await res.text()).includes('Dispečink');
+  });
   await check('GET /demo/developer serves the public demo with noindex', async () => {
     const res = await fetch(`${BASE}/demo/developer`);
     const txt = res.status === 200 ? await res.text() : '';
