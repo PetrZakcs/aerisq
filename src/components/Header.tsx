@@ -250,7 +250,7 @@ export default function Header() {
                 {sectors.map((item) =>
                   item.locked ? (
                     <div key={item.key} role="menuitem" aria-disabled="true" className="nav-menu-row" style={{ ...menuRowStyle, cursor: "default", opacity: 0.6 }}>
-                      <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: "#71717a" }}>{item.idx}</span>
+                      <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#8e8e98" }}>{item.idx}</span>
                       <span style={{ display: "flex", alignItems: "center", gap: 8, color: "#a1a1aa" }}>
                         {item.label}
                         <LockedTag isEn={lang === "en"} />
@@ -258,7 +258,7 @@ export default function Header() {
                     </div>
                   ) : (
                     <Link key={item.key} role="menuitem" href={item.href} onClick={() => setSectorsOpen(false)} className="nav-menu-row" style={menuRowStyle}>
-                      <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: accent }}>{item.idx}</span>
+                      <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: accent }}>{item.idx}</span>
                       <span style={{ display: "flex", alignItems: "center", gap: 8, color: "#fafafa" }}>
                         {item.label}
                       </span>
@@ -293,7 +293,7 @@ export default function Header() {
               gap: 6,
             }}
           >
-            <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: accent, background: "rgba(52,211,153,.14)", border: "1px solid rgba(52,211,153,.3)", padding: "1px 6px", borderRadius: 4, fontWeight: 800 }}>PILOT</span>
+            <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: accent, background: "rgba(52,211,153,.14)", border: "1px solid rgba(52,211,153,.3)", padding: "1px 6px", borderRadius: 4, fontWeight: 800 }}>PILOT</span>
             <span>{lang === "cs" ? "14denní pilot" : "14-Day Pilot"}</span>
           </Link>
 
@@ -453,9 +453,9 @@ export default function Header() {
                     <div
                       key={item.key}
                       aria-disabled="true"
-                      style={{ width: "100%", color: "#71717a", fontFamily: "'Geist', sans-serif", fontSize: 14.5, fontWeight: 600, padding: "12px 8px", minHeight: 44, boxSizing: "border-box", display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}
+                      style={{ width: "100%", color: "#8e8e98", fontFamily: "'Geist', sans-serif", fontSize: 14.5, fontWeight: 600, padding: "12px 8px", minHeight: 44, boxSizing: "border-box", display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}
                     >
-                      <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: "#71717a" }}>{item.idx}</span>
+                      <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#8e8e98" }}>{item.idx}</span>
                       {item.label}
                       <LockedTag isEn={lang === "en"} />
                     </div>
@@ -466,7 +466,7 @@ export default function Header() {
                       onClick={closeMobileNav}
                       style={{ width: "100%", textAlign: "left", background: "transparent", border: "none", color: "#a1a1aa", fontFamily: "'Geist', sans-serif", fontSize: 14.5, fontWeight: 600, padding: "12px 8px", cursor: "pointer", minHeight: 44, boxSizing: "border-box", display: "flex", alignItems: "center", gap: 10, textDecoration: "none" }}
                     >
-                      <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: accent }}>{item.idx}</span>
+                      <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: accent }}>{item.idx}</span>
                       {item.label}
                     </Link>
                   ))}
@@ -504,7 +504,7 @@ export default function Header() {
               }}
             >
               <span style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10, color: accent, background: "rgba(52,211,153,.15)", padding: "2px 6px", borderRadius: 4, fontWeight: 800 }}>PILOT</span>
+                <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: accent, background: "rgba(52,211,153,.15)", padding: "2px 6px", borderRadius: 4, fontWeight: 800 }}>PILOT</span>
                 <span>{lang === "cs" ? "14denní pilot" : "14-Day Pilot"}</span>
               </span>
               <span style={{ color: accent, fontSize: 14 }}>→</span>

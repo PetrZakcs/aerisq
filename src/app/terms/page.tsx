@@ -59,7 +59,7 @@ export default async function TermsPage({
             style={{
               fontFamily: "'Geist Mono', monospace",
               fontSize: 12,
-              color: "#71717a",
+              color: "#8e8e98",
               letterSpacing: ".06em",
               textTransform: "uppercase",
               marginBottom: 8,
@@ -87,7 +87,7 @@ export default async function TermsPage({
               marginTop: 12,
             }}
           >
-            {isEn ? "Version 2.5 · Effective since November 2026 · Governed by Act No. 89/2012 Coll. (Czech Civil Code)" : "Verze 2.5 · Účinnost od listopadu 2026 · V souladu se zákonem č. 89/2012 Sb. (občanský zákoník)"}
+            {isEn ? "Version 2.6 · Effective since 14 November 2026 · Governed by Act No. 89/2012 Coll. (Czech Civil Code)" : "Verze 2.6 · Účinnost od 14. listopadu 2026 · V souladu se zákonem č. 89/2012 Sb. (občanský zákoník)"}
           </p>
         </div>
 
@@ -133,58 +133,62 @@ export default async function TermsPage({
             </p>
           </section>
 
-          {/* Section 2: Feasibility, Pilot & Guarantee */}
+          {/* Section 2: Consultation, Pilot & Price Credit */}
           <section style={{ background: "rgba(52, 211, 153, 0.04)", border: "1px solid rgba(52, 211, 153, 0.2)", borderRadius: 8, padding: 22 }}>
             <h2 style={{ color: "#34d399", fontSize: 18, fontWeight: 700, margin: "0 0 10px" }}>
-              {isEn ? "2. Feasibility Scoping, 14-Business-Day Pilot & Implementation Guarantee" : "2. Posouzení proveditelnosti, struktura pilotu (14 pracovních dnů) a garance na implementační část"}
+              {isEn ? "2. Consultation, 14-Day Pilot & Credit of the Pilot Price" : "2. Konzultace, 14denní pilot a započtení ceny pilotu"}
             </h2>
             <div style={{ margin: 0, lineHeight: 1.6, display: "flex", flexDirection: "column", gap: 12 }}>
               {isEn ? (
                 <>
                   <p style={{ margin: 0 }}>
-                    The initial 30-minute technical consultation is provided <strong>free of charge and without obligation</strong>. The follow-up discovery phase (detailed feasibility review, checking ERP endpoints, data structure and workflow bottlenecks) is paid according to a quote agreed in advance.
-                    Upon mutual agreement, the engagement proceeds to a structured 14-business-day production pilot consisting of two distinct pricing components:
+                    The initial 30-minute consultation is provided <strong>free of charge and without obligation</strong>. Upon mutual agreement, the engagement proceeds to a 14-business-day pilot.
                   </p>
                   <ul style={{ paddingLeft: 20, margin: 0 }}>
                     <li>
-                      <strong>Infrastructure &amp; Setup Fee:</strong> Covers direct technical expenditure for configuring isolated environments, secure API bridges, and repository provisioning. This fee is fixed, non-refundable, and payable prior to project kickoff.
+                      <strong>Pilot price:</strong> a fixed <strong>25,000 CZK</strong>. AerisQ is not a VAT payer, so the price is final. The price covers the analysis of the Client&apos;s needs (review of data and interfaces, written acceptance criteria) and the first working automation of one process, delivered within 14 business days of kickoff. The price is payable on the basis of an issued invoice.
                     </li>
                     <li>
-                      <strong>Implementation Success Fee:</strong> Subject to our <strong>guarantee on the implementation fee</strong>. If the delivered pilot fails to demonstrate the agreed acceptance criteria within the 14-business-day evaluation window, the Client is not billed this implementation fee.
+                      <strong>Credit of the pilot price:</strong> if the Client orders a follow-up implementation, <strong>the full pilot price of 25,000 CZK is deducted from the implementation price</strong>.
+                    </li>
+                    <li>
+                      <strong>No further commitment:</strong> if the Client decides not to continue after the pilot, there is no further obligation for either party. The pilot price is not refunded.
                     </li>
                   </ul>
                   <p style={{ margin: 0 }}>
-                    <strong>Mandatory Conditions for Guarantee Validity:</strong>
+                    <strong>Client cooperation required to keep the 14-day deadline:</strong>
                     <br />
-                    1. <em>Signed Acceptance Criteria:</em> Acceptance benchmarks (e.g., specific processing time compression or data extraction precision) must be strictly quantifiable and signed in writing by both parties prior to kickoff.
+                    1. <em>Written acceptance criteria:</em> agreed by both parties in writing before kickoff and measurable.
                     <br />
-                    2. <em>Timely Data &amp; Credentials:</em> The Client undertakes to provide test files, schema documentation, and read-only / staging API credentials within 3 business days of kickoff.
+                    2. <em>Timely data &amp; access:</em> the Client provides sample data, documents and read-only or test access within 3 business days of kickoff.
                     <br />
-                    3. <em>Designated Validator:</em> The Client appoints a dedicated specialist (production engineer, tech lead, or operations manager) available for iterative feedback. Lack of timely client cooperation voids the guarantee.
+                    3. <em>Designated person:</em> the Client appoints a person (for example an operations or IT manager) available to review outputs. Delays caused by missing cooperation extend the deadline accordingly.
                   </p>
                 </>
               ) : (
                 <>
                   <p style={{ margin: 0 }}>
-                    Úvodní 30minutová technická konzultace probíhá <strong>zcela bezplatně a nezávazně</strong>. Navazující discovery fáze (podrobné posouzení proveditelnosti, prověření rozhraní ERP, struktury dat a úzkých hrdel) je placená podle předem odsouhlasené nabídky.
-                    Při oboustranné shodě následuje funkční pilotní projekt v délce 14 pracovních dnů rozdělený do dvou transparentních složek:
+                    Úvodní 30minutová konzultace probíhá <strong>zdarma a nezávazně</strong>. Při oboustranné shodě následuje pilot v délce 14 pracovních dnů.
                   </p>
                   <ul style={{ paddingLeft: 20, margin: 0 }}>
                     <li>
-                      <strong>Poplatek za přípravu infrastruktury (Setup Fee):</strong> Pokrývá přímé technické náklady na konfiguraci izolovaného běhového prostředí, zabezpečených API můstků a inicializaci repozitáře. Tento poplatek je fixní, nevratný a splatný před zahájením prací.
+                      <strong>Cena pilotu:</strong> pevně <strong>25 000 Kč</strong>. AerisQ není plátcem DPH, cena je tedy konečná. Cena zahrnuje analýzu potřeb Objednatele (prověření dat a rozhraní, písemná akceptační kritéria) a první funkční automatizaci jednoho procesu dodanou do 14 pracovních dnů od kickoffu. Cena je splatná na základě vystavené faktury.
                     </li>
                     <li>
-                      <strong>Implementační poplatek za pilotní řešení (Success Fee):</strong> Podléhá naší <strong>garanci na implementační část</strong>. Pokud pilot ve lhůtě 14 pracovních dnů neprokáže sjednaná akceptační kritéria, tato implementační částka se Objednateli neúčtuje.
+                      <strong>Započtení ceny pilotu:</strong> pokud Objednatel na pilot naváže objednávkou implementace, <strong>cena pilotu 25 000 Kč se v plné výši odečte z ceny implementace</strong>.
+                    </li>
+                    <li>
+                      <strong>Žádný další závazek:</strong> pokud se Objednatel po pilotu rozhodne nepokračovat, nevzniká žádné ze stran další závazek. Cena pilotu se nevrací.
                     </li>
                   </ul>
                   <p style={{ margin: 0 }}>
-                    <strong>Podmínky platnosti garance na implementační část:</strong>
+                    <strong>Součinnost Objednatele potřebná k dodržení lhůty 14 pracovních dnů:</strong>
                     <br />
-                    1. <em>Písemná akceptační kritéria:</em> Cílová kritéria (např. konkrétní zkrácení doby odbavení nebo parametry vytěžení) musí být exaktně měřitelná a oboustranně písemně odsouhlasena před zahájením prací.
+                    1. <em>Písemná akceptační kritéria:</em> měřitelná a oboustranně písemně odsouhlasená před zahájením prací.
                     <br />
-                    2. <em>Včasné dodání dat a přístupů:</em> Objednatel se zavazuje dodat testovací data, vzorky dokumentů a přístupy do testovacího či read-only rozhraní ERP nejpozději do 3 pracovních dnů od kickoffu.
+                    2. <em>Včasné dodání dat a přístupů:</em> Objednatel dodá vzorky dat, dokumentů a read-only či testovací přístupy nejpozději do 3 pracovních dnů od kickoffu.
                     <br />
-                    3. <em>Určení odpovědné osoby pro validaci:</em> Objednatel určí konkrétního odborného pracovníka (technologa, vedoucího IT či provozu) pro průběžnou kontrolu výstupů. Neposkytnutí potřebné součinnosti ze strany Objednatele vylučuje uplatnění garance.
+                    3. <em>Odpovědná osoba:</em> Objednatel určí člověka (např. vedoucího provozu nebo IT) pro průběžnou kontrolu výstupů. Prodlení způsobené chybějící součinností o odpovídající dobu prodlužuje lhůtu.
                   </p>
                 </>
               )}
@@ -230,12 +234,12 @@ export default async function TermsPage({
             </h2>
             <ul style={{ paddingLeft: 20, margin: "10px 0" }}>
               <li>
-                <strong>{isEn ? "Phase 1 — Feasibility Scoping & Acceptance Criteria (1–3 business days):" : "Fáze 1 — Posouzení proveditelnosti a zadání (1–3 pracovní dny):"}</strong>{" "}
-                {isEn ? "Paid discovery phase under a quote agreed in advance: NDA execution, read-only ERP access validation, and definition of measurable acceptance criteria for the pilot." : "Placená discovery fáze podle předem odsouhlasené nabídky: podpis NDA, prověření read-only či testovacího přístupu do ERP a stanovení písemných akceptačních kritérií pilotu."}
+                <strong>{isEn ? "Phase 1 — Needs Analysis & Acceptance Criteria (part of the pilot):" : "Fáze 1 — Analýza potřeb a zadání (součást pilotu):"}</strong>{" "}
+                {isEn ? "NDA execution, validation of read-only or test access to the Client\u2019s systems, and definition of measurable acceptance criteria for the pilot." : "Podpis NDA, prověření read-only či testovacího přístupu do systémů Objednatele a stanovení písemných akceptačních kritérií pilotu."}
               </li>
               <li>
                 <strong>{isEn ? "Phase 2 — Functional Pilot (14 business days):" : "Fáze 2 — Funkční pilot (14 pracovních dnů):"}</strong>{" "}
-                {isEn ? "Deployment of the first assistive agent operating live over real data with human-in-the-loop validation, at a fixed price, with the guarantee on the implementation fee described in Section 2." : "Nasazení prvního asistivního agenta do ostrého provozu (v asistivním režimu s lidským schválením) za fixní cenu s garancí splnění dohodnutých kritérií na implementační část."}
+                {isEn ? "Deployment of the first assistive automation over real data with human approval, for the fixed price of 25,000 CZK, credited in full to the implementation as described in Section 2." : "Nasazení první asistivní automatizace nad reálnými daty s lidským schválením za pevnou cenu 25 000 Kč, která se při pokračování v plné výši započte do implementace podle čl. 2."}
               </li>
               <li>
                 <strong>{isEn ? "Phase 3 — Full Scale Deployment, Code Handover & SLA:" : "Fáze 3 — Škálování, předání kódu a servisní podpora:"}</strong>{" "}

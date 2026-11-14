@@ -101,7 +101,7 @@ const dict = {
         safeUrl: "/case-studies/renovace-povrchu?lang=en",
       },
       {
-        kicker: "SOLUTION SHOWCASE",
+        kicker: "LIVE · AT A DEVELOPER",
         tag: "REAL ESTATE & DEVELOPMENT",
         title: "From Listing to Building Site: Cadastre, Flood Risk, Terrain and Sites in 3D",
         subhead: "Showcase for real estate and construction: cadastre, flood zone, and terrain of a property in one overview, and ongoing builds visible in 3D.",
@@ -114,8 +114,8 @@ const dict = {
       {
         kicker: "LIVE · 29-ROOM RESORT",
         tag: "HOTELS & RESTAURANTS",
-        title: "A Small Resort with a Big Agenda: Weddings, Events, Dining and Spa in One System",
-        subhead: "A resort with 29 rooms, a restaurant, spa and event halls. Target: a guest reply draft in 3 s and an event proposal right after the inquiry.",
+        title: "The Whole Resort in One System: Front Desk, Restaurant, Spa, Shifts and Stock",
+        subhead: "A resort with 29 rooms, a restaurant, spa and event halls. Guest replies, upsell, shifts, stock with prediction and table service analytics on top of the PMS and POS.",
         problem: "A small front desk answers guests in several languages, checks free rooms and assembles wedding and corporate event proposals by hand.",
         solution: "Assistive AI checks dates in the PMS and drafts a reply in the guest's language; for events it assembles a first proposal from hall, rooms and menu. The front desk sends it.",
         tagList: ["Hotel PMS", "Replies in the guest's language", "Staff approval", "Delivery notes from photos"],
@@ -210,7 +210,7 @@ const dict = {
       },
       {
         q: "How do you protect business data and prevent public AI model training?",
-        a: "We guarantee zero data retention (ZDR) under enterprise DPAs compliant with GDPR and the EU AI Act — your data is never used to train public models. For sensitive blueprints and internal know-how, we deploy open-weight models 100% On-Premise on your own server hardware behind your corporate firewall without outbound internet connection.",
+        a: "We set up zero data retention with AI providers under enterprise data processing agreements and in line with GDPR. Your data is never used to train public models. For the most sensitive documents we can run open models on your own server behind your firewall, without any outbound connection.",
       },
       {
         q: "What prevents the AI from making costly errors in pricing or client messages?",
@@ -351,7 +351,7 @@ const dict = {
         safeUrl: "/case-studies/renovace-povrchu",
       },
       {
-        kicker: "UKÁZKOVÉ ŘEŠENÍ",
+        kicker: "V PROVOZU · U DEVELOPERA",
         tag: "REALITY & DEVELOPMENT",
         title: "Od inzerátu po stavbu: katastr, záplavy, terén a stavby ve 3D",
         subhead: "Ukázka pro investice a stavby: katastr, záplavové území a terén nemovitosti v jednom přehledu a každá rozpracovaná stavba vidět ve 3D.",
@@ -364,8 +364,8 @@ const dict = {
       {
         kicker: "V PROVOZU · RESORT S 29 POKOJI",
         tag: "HOTELNICTVÍ & GASTRO",
-        title: "Menší resort, velká agenda: svatby, akce, restaurace a wellness v jednom systému",
-        subhead: "Resort s 29 pokoji, restaurací, wellness a sály pro akce. Cíl: návrh odpovědi hostovi do 3 s a nabídka na akci hned po poptávce.",
+        title: "Celý provoz resortu v jednom systému: recepce, restaurace, wellness, směny i sklad",
+        subhead: "Resort s 29 pokoji, restaurací, wellness a sály pro akce. Odpovědi hostům, upsell, směny, sklad s predikcí a přehled obsluhy stolů nad PMS a pokladnou.",
         problem: "Malá recepce odpovídá hostům v několika jazycích, kontroluje volné pokoje a ručně skládá nabídky na svatby a firemní akce.",
         solution: "Asistivní AI ověří termín v PMS a připraví odpověď v jazyce hosta, u akce poskládá první nabídku ze sálu, pokojů a menu. Odesílá recepce.",
         tagList: ["Hotelový PMS", "Odpovědi v jazyce hosta", "Schválení personálem", "Dodací listy z fotky"],
@@ -460,7 +460,7 @@ const dict = {
       },
       {
         q: "Jak chráníte firemní data a zajistíte, že se na nich nebudou trénovat modely?",
-        a: "Garantujeme nulové ukládání dat (Zero Data Retention) v plném souladu s GDPR a EU AI Actem — vaše data se nikdy nepoužijí k trénování veřejných modelů. Pro citlivé výrobní výkresy a patenty nasazujeme otevřené modely 100% On-Premise přímo na vašem serveru za firewallem, zcela bez odchozího připojení do cloudu.",
+        a: "S poskytovateli AI nastavujeme nulové ukládání dat (Zero Data Retention) na základě smluv o zpracování a v souladu s GDPR. Vaše data se nikdy nepoužijí k trénování veřejných modelů. Pro nejcitlivější dokumenty můžeme provozovat otevřené modely přímo na vašem serveru za firewallem, bez odchozího připojení.",
       },
       {
         q: "Co když AI udělá chybu v cenotvorbě nebo komunikaci s klienty?",

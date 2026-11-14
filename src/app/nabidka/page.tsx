@@ -135,7 +135,7 @@ export default async function OfferingHubPage({
                       <span
                         style={{
                           fontFamily: "'Geist Mono', monospace",
-                          fontSize: 10.5,
+                          fontSize: 11,
                           letterSpacing: ".06em",
                           color: accent,
                           textTransform: "uppercase",
@@ -174,7 +174,7 @@ export default async function OfferingHubPage({
                             <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 14.5, fontWeight: 800, color: accent }}>
                               {m.val}
                             </div>
-                            <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 10.5, color: "#a1a1aa", marginTop: 2, lineHeight: 1.2 }}>
+                            <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 11, color: "#a1a1aa", marginTop: 2, lineHeight: 1.2 }}>
                               {m.lbl}
                             </div>
                           </div>
@@ -187,7 +187,7 @@ export default async function OfferingHubPage({
                     <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#d4d4d8" }}>
                       {content?.strip?.[0]?.k || (isCs ? "Discovery → Pilot → Provoz" : "Discovery → Pilot → Live")}
                     </span>
-                    <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10, color: "#71717a" }}>
+                    <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#8e8e98" }}>
                       {isCs ? "PILOT: 14 PRAC. DNŮ" : "PILOT: 14 BUSINESS DAYS"}
                     </span>
                   </div>

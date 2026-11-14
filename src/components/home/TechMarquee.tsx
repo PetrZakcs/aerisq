@@ -175,18 +175,18 @@ export default function TechMarquee({ t, lang }: { t: ReturnType<typeof getDicti
 
       <div className="tech-marquee" role="list" aria-label="Ecosystem & Systems AerisQ integrates with">
         <div className="tech-marquee-head" style={{ marginBottom: 6 }}>
-          <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: "#34d399", letterSpacing: ".06em", textTransform: "uppercase", fontWeight: 600 }}>
+          <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#34d399", letterSpacing: ".06em", textTransform: "uppercase", fontWeight: 600 }}>
             01 · {t.stackErpLabel}
           </span>
-          <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: "#71717a" }}>{isEn ? "Direct API & DB connectors, no migration" : "Přímé API & DB konektory bez migrace"}</span>
+          <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#8e8e98" }}>{isEn ? "Direct API & DB connectors, no migration" : "Přímé API & DB konektory bez migrace"}</span>
         </div>
         <Row isEn={isEn} chips={tier1} />
 
         <div className="tech-marquee-head" style={{ margin: "14px 0 6px" }}>
-          <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: "#34d399", letterSpacing: ".06em", textTransform: "uppercase", fontWeight: 600 }}>
+          <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#34d399", letterSpacing: ".06em", textTransform: "uppercase", fontWeight: 600 }}>
             02 · {t.stackAiLabel}
           </span>
-          <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: "#71717a" }}>{isEn ? "LLM layers, orchestration & secured database" : "LLM vrstvy, orchestrace & zabezpečená databáze"}</span>
+          <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#8e8e98" }}>{isEn ? "LLM layers, orchestration & secured database" : "LLM vrstvy, orchestrace & zabezpečená databáze"}</span>
         </div>
         <Row isEn={isEn} chips={tier2} reverse />
       </div>

@@ -56,7 +56,7 @@ const SECTORS: Record<DemoSector, SectorConfig> = {
     tab: { cs: "Hotelnictví & Gastro", en: "Hotels & Restaurants" },
     source: { cs: "Hotelový PMS & Gastro POS · Pokoj #302", en: "Hotel PMS & Dining POS · Room #302" },
     fields: [
-      { key: "lang", cs: "Jazyk hosta & Kanál", en: "Guest language & Channel", value: "Němčina · Booking.com (ve 03:14)", valueEn: "German · Booking.com (at 03:14 am)" },
+      { key: "lang", cs: "Jazyk hosta & Kanál", en: "Guest language & Channel", value: "Němčina · Booking.com (ve 22:47)", valueEn: "German · Booking.com (at 10:47 pm)" },
       { key: "arrival", cs: "Příjezd & Noční přístup", en: "Arrival & Night access", value: "po 22:00 · PIN připraven", valueEn: "after 22:00 · PIN ready" },
       { key: "res", cs: "Rezervace & Termín", en: "Booking & Slot", value: "Deluxe #302 · Út–Čt (všední dny)", valueEn: "Deluxe #302 · Tue–Thu (weekdays)" },
       { key: "ocr", cs: "Dodací list do kuchyně", en: "Kitchen delivery OCR", value: "4 položky do skladu (5 s)", valueEn: "4 items into stock (5s)" },

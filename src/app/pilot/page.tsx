@@ -19,7 +19,7 @@ const PILOT_VIDEO: { src: string | null; poster: string | null } = { src: null, 
 export const metadata: Metadata = {
   title: "Funkční AI pilot do 14 pracovních dnů | AerisQ",
   description:
-    "Funkční asistivní AI na vašich datech do 14 pracovních dnů za 25 000 Kč. Napojení na vaše ERP bez migrace systémů a garance na implementační část.",
+    "Funkční asistivní AI na vašich datech do 14 pracovních dnů za 25 000 Kč. Napojení na vaše ERP bez migrace systémů. Když pokračujete, celou částku odečteme z implementace.",
   alternates: {
     canonical: "https://aerisq.cz/pilot",
     languages: {
@@ -30,25 +30,16 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Funkční AI pilot do 14 pracovních dnů | AerisQ",
     description:
-      "Funkční asistivní AI na vašich datech do 14 pracovních dnů za 25 000 Kč. Napojení na vaše ERP bez migrace systémů a garance na implementační část.",
+      "Funkční asistivní AI na vašich datech do 14 pracovních dnů za 25 000 Kč. Napojení na vaše ERP bez migrace systémů. Když pokračujete, celou částku odečteme z implementace.",
     url: "https://aerisq.cz/pilot",
     siteName: "AerisQ",
     type: "website",
-    images: [
-      {
-        url: "https://aerisq.cz/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Funkční AI pilot AerisQ do 14 pracovních dnů",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Funkční AI pilot do 14 pracovních dnů | AerisQ",
     description:
-      "Funkční asistivní AI na vašich datech do 14 pracovních dnů za 25 000 Kč. Napojení na vaše ERP bez migrace systémů a garance na implementační část.",
-    images: ["https://aerisq.cz/og-image.png"],
+      "Funkční asistivní AI na vašich datech do 14 pracovních dnů za 25 000 Kč. Napojení na vaše ERP bez migrace systémů. Když pokračujete, celou částku odečteme z implementace.",
   },
 };
 
@@ -83,7 +74,7 @@ function ConsultCta({ isEn, note = true, wide = false }: { isEn: boolean; note?:
       </a>
       {note && (
         <span className="pl-cta-note">
-          {isEn ? "Non-binding · you talk directly to the engineer" : "Nezávazně · mluvíte přímo s inženýrem, který to staví"}
+          {isEn ? "Non-binding · straight with people who understand operations" : "Nezávazně · přímo s lidmi, kteří rozumí provozu"}
         </span>
       )}
     </div>
@@ -105,7 +96,7 @@ export default async function PilotPage({
     {
       k: tx("Začátek", "Start"),
       them: tx("Týdny analýz a dlouhé zadání", "Weeks of analysis and a long brief"),
-      us: tx("30min hovor a 1–3 dny posouzení", "A 30-min call and a 1–3 day review"),
+      us: tx("30min hovor zdarma, analýza je součást pilotu", "A free 30-min call, analysis is part of the pilot"),
     },
     {
       k: tx("První funkční verze", "First working version"),
@@ -118,9 +109,9 @@ export default async function PilotPage({
       us: tx("25 000 Kč, odečteme z implementace", "25,000 CZK, credited to the build"),
     },
     {
-      k: tx("Když to nefunguje", "If it does not work"),
-      them: tx("Platíte stejně", "You pay anyway"),
-      us: tx("Implementační poplatek neplatíte", "No implementation fee"),
+      k: tx("Po první verzi", "After the first version"),
+      them: tx("Jste uvázaní na celý projekt", "You are tied to the whole project"),
+      us: tx("Pokračujete, jen když chcete", "You continue only if you want to"),
     },
     {
       k: tx("Vaše systémy", "Your systems"),
@@ -185,7 +176,7 @@ export default async function PilotPage({
     },
     {
       n: "2",
-      title: tx("30 minut s inženýrem, zdarma", "30 minutes with the engineer, free"),
+      title: tx("30 minut zdarma s lidmi, kteří rozumí provozu", "30 free minutes with people who understand operations"),
       desc: tx("Popíšete, jak to dnes běží, a spolu vybereme proces, který má smysl postavit jako první.", "You describe how things run today and together we pick the process worth building first."),
     },
     {
@@ -245,10 +236,10 @@ export default async function PilotPage({
       ),
     },
     {
-      q: tx("Co přesně znamená garance?", "What exactly does the guarantee mean?"),
+      q: tx("Jakou máme garanci?", "What guarantee do we get?"),
       a: tx(
-        "Pokud pilot do 14 pracovních dnů nesplní písemně dohodnutá a měřitelná akceptační kritéria, implementační poplatek neplatíte. Podrobné podmínky najdete v obchodních podmínkách.",
-        "If the pilot does not meet the written, measurable acceptance criteria within 14 business days, you do not pay the implementation fee. The full conditions are in our Terms.",
+        "Když se po pilotu rozhodnete pokračovat, celých 25 000 Kč odečteme z ceny implementace. Pilot vás tak ve výsledku nestojí nic navíc. Když pokračovat nechcete, nemáte žádný další závazek.",
+        "If you decide to continue after the pilot, the full 25,000 CZK is deducted from the implementation price, so the pilot costs you nothing extra. If you do not want to continue, you have no further commitment.",
       ),
     },
     {
@@ -303,18 +294,18 @@ export default async function PilotPage({
           {/* Hero: one promise, one visual, one action */}
           <section className="pl-hero">
             <div className="pl-hero-text">
-            <Eyebrow>{tx("14denní pilot · 25 000 Kč · garance na implementaci", "14-day pilot · 25,000 CZK · implementation guarantee")}</Eyebrow>
+            <Eyebrow>{tx("14denní pilot · 25 000 Kč · plně odečitatelné", "14-day pilot · 25,000 CZK · fully credited")}</Eyebrow>
 
             <h1 className="pl-h1">
               {isEn ? (
                 <>
                   A working AI assistant in your company <span className="pl-hl">within 14 business days.</span>{" "}
-                  <span className="pl-hl-soft">If it fails the agreed criteria, you pay no implementation fee.</span>
+                  <span className="pl-hl-soft">For 25,000 CZK, fully credited if you continue.</span>
                 </>
               ) : (
                 <>
                   Funkční asistivní AI ve vaší firmě <span className="pl-hl">do 14 pracovních dnů.</span>{" "}
-                  <span className="pl-hl-soft">Když nesplní dohodnutá kritéria, implementaci neplatíte.</span>
+                  <span className="pl-hl-soft">Za 25 000 Kč, které při pokračování celé odečteme.</span>
                 </>
               )}
             </h1>
@@ -497,12 +488,12 @@ export default async function PilotPage({
                 <div className="pl-guarantee-badge">{tx("GARANCE", "GUARANTEE")}</div>
                 <p className="pl-guarantee-main">
                   {tx(
-                    "Když pilot do 14 pracovních dnů nesplní písemně dohodnutá akceptační kritéria, implementační poplatek neplatíte.",
-                    "If the pilot does not meet the written acceptance criteria within 14 business days, you pay no implementation fee.",
+                    "Když po pilotu pokračujete, celých 25 000 Kč odečteme z ceny implementace.",
+                    "If you continue after the pilot, the full 25,000 CZK is deducted from the implementation price.",
                   )}
                 </p>
                 <p className="pl-guarantee-note">
-                  {tx("Poplatek za přípravu infrastruktury je nevratný. Celé podmínky jsou v ", "The setup fee is non-refundable. Full conditions are in the ")}
+                  {tx("Když nepokračujete, nemáte žádný další závazek. Nejsme plátci DPH, cena je konečná. Podmínky jsou v ", "If you do not continue, there is no further commitment. We are not VAT registered, so the price is final. Terms are in the ")}
                   <Link href="/terms" style={{ color: accent }}>
                     {tx("obchodních podmínkách", "Terms")}
                   </Link>

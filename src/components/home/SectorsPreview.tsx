@@ -142,7 +142,7 @@ export default function SectorsPreview({ t }: { t: ReturnType<typeof getDictiona
                     <span
                       style={{
                         fontFamily: "'Geist Mono', monospace",
-                        fontSize: 10,
+                        fontSize: 11,
                         letterSpacing: ".06em",
                         color: accent,
                         textTransform: "uppercase",
@@ -175,7 +175,7 @@ export default function SectorsPreview({ t }: { t: ReturnType<typeof getDictiona
                     <div
                       style={{
                         fontFamily: "'Geist Mono', monospace",
-                        fontSize: 9.5,
+                        fontSize: 11,
                         color: "#a1a1aa",
                         letterSpacing: ".06em",
                         textTransform: "uppercase",
@@ -198,7 +198,7 @@ export default function SectorsPreview({ t }: { t: ReturnType<typeof getDictiona
 
               <div>
                 <div style={{ paddingTop: 14, borderTop: "1px solid rgba(255,255,255,.06)", marginBottom: 16 }}>
-                  <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: "#71717a", letterSpacing: ".05em", textTransform: "uppercase", marginBottom: 6 }}>
+                  <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#8e8e98", letterSpacing: ".05em", textTransform: "uppercase", marginBottom: 6 }}>
                     {lang === "en" ? "SYSTEMS:" : "SYSTÉMY:"}
                   </div>
                   <div style={{ display: "flex", flexWrap: "wrap", gap: 5 }}>
@@ -207,7 +207,7 @@ export default function SectorsPreview({ t }: { t: ReturnType<typeof getDictiona
                         key={sys}
                         style={{
                           fontFamily: "'Geist Mono', monospace",
-                          fontSize: 10,
+                          fontSize: 11,
                           color: "#d4d4d8",
                           background: "rgba(255,255,255,0.03)",
                           border: "1px solid rgba(255,255,255,0.08)",

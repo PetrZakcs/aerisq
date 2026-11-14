@@ -46,8 +46,6 @@ const nextConfig: NextConfig = {
       { source: "/sectors/:slug", destination: "/industries/:slug", permanent: true },
       { source: "/offering", destination: "/services", permanent: true },
       { source: "/offering/:slug", destination: "/services/:slug", permanent: true },
-      { source: "/blog", destination: "/", permanent: false },
-      { source: "/blog/:path*", destination: "/", permanent: false },
       { source: "/clients", destination: "/portal", permanent: true },
       { source: "/clients/:path*", destination: "/portal", permanent: true },
       // The portal is a single page; deeper paths would load it with broken relative template URLs.

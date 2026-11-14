@@ -33,14 +33,14 @@ const MESSAGES: Message[] = [
     guest: "Familie Becker",
     channel: "Booking.com",
     language: "DE",
-    received: { cs: "dnes 03:14 (v noci)", en: "today 03:14 am (night)" },
+    received: { cs: "dnes 22:47 (po zavírací době)", en: "today 10:47 pm (after hours)" },
     original: "Guten Tag, können wir am Freitag schon gegen 11 Uhr einchecken? Wir reisen mit unserem Hund.",
     gloss: {
-      cs: "Dotaz přijatý ve 03:14 ráno v němčině. AI ověřila dostupnost v PMS za 3 sekundy, ráno recepce odešle jedním klikem.",
-      en: "Night inquiry received at 3:14 am. AI verified live PMS availability in 3 seconds; front desk sends with one click.",
+      cs: "Dotaz přijatý ve 22:47 po odchodu recepce, v němčině. AI ověřila dostupnost v PMS za 3 sekundy, ráno recepce odešle jedním klikem.",
+      en: "Inquiry received at 10:47 pm after the front desk left. AI verified live PMS availability in 3 seconds; front desk sends with one click.",
     },
     facts: [
-      { label: { cs: "Příjem zprávy", en: "Received" }, value: { cs: "03:14 v noci · Noční dotaz", en: "03:14 am · Night query" } },
+      { label: { cs: "Příjem zprávy", en: "Received" }, value: { cs: "22:47 · Po zavírací době", en: "10:47 pm · After hours" } },
       { label: { cs: "Rezervace", en: "Booking" }, value: { cs: "BK-48211 · pokoj 214", en: "BK-48211 · room 214" } },
       { label: { cs: "Ověřeno v PMS za 3 s", en: "PMS Check (3s)" }, value: { cs: "Pokoj volný od 10:00 (v pořádku)", en: "Room free from 10 am (OK)" } },
       { label: { cs: "Ceník v PMS", en: "PMS Price list" }, value: { cs: "Pes 300 Kč za noc", en: "Dog 300 CZK per night" } },
@@ -432,39 +432,39 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
           }}
         >
           <div>
-            <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10, color: "#a1a1aa", textTransform: "uppercase", letterSpacing: ".04em" }}>
+            <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#a1a1aa", textTransform: "uppercase", letterSpacing: ".04em" }}>
               {isEn ? "Weddings & Events" : "Svatby & akce"}
             </div>
             <div style={{ display: "flex", alignItems: "baseline", gap: 6, marginTop: 2 }}>
               <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 14.5, fontWeight: 800, color: "#34d399" }}>{isEn ? "1 proposal" : "1 nabídka"}</span>
-              <span style={{ fontSize: 11, color: "#71717a" }}>{isEn ? "right after the inquiry" : "hned po poptávce"}</span>
+              <span style={{ fontSize: 11, color: "#8e8e98" }}>{isEn ? "right after the inquiry" : "hned po poptávce"}</span>
             </div>
           </div>
           <div>
-            <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10, color: "#a1a1aa", textTransform: "uppercase", letterSpacing: ".04em" }}>
+            <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#a1a1aa", textTransform: "uppercase", letterSpacing: ".04em" }}>
               {isEn ? "Resort Size" : "Velikost resortu"}
             </div>
             <div style={{ display: "flex", alignItems: "baseline", gap: 6, marginTop: 2 }}>
               <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 14.5, fontWeight: 800, color: "#fafafa" }}>{isEn ? "29 rooms" : "29 pokojů"}</span>
-              <span style={{ fontSize: 11, color: "#71717a" }}>{isEn ? "72 beds" : "72 lůžek"}</span>
+              <span style={{ fontSize: 11, color: "#8e8e98" }}>{isEn ? "72 beds" : "72 lůžek"}</span>
             </div>
           </div>
           <div>
-            <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10, color: "#a1a1aa", textTransform: "uppercase", letterSpacing: ".04em" }}>
+            <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#a1a1aa", textTransform: "uppercase", letterSpacing: ".04em" }}>
               {isEn ? "Response Time (PMS)" : "Doba návrhu odpovědi"}
             </div>
             <div style={{ display: "flex", alignItems: "baseline", gap: 6, marginTop: 2 }}>
               <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 14.5, fontWeight: 800, color: "#34d399" }}>3 sekundy</span>
-              <span style={{ fontSize: 11, color: "#71717a" }}>{isEn ? "20+ languages" : "20+ jazyků"}</span>
+              <span style={{ fontSize: 11, color: "#8e8e98" }}>{isEn ? "20+ languages" : "20+ jazyků"}</span>
             </div>
           </div>
           <div>
-            <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10, color: "#a1a1aa", textTransform: "uppercase", letterSpacing: ".04em" }}>
+            <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#a1a1aa", textTransform: "uppercase", letterSpacing: ".04em" }}>
               {isEn ? "Event Halls" : "Sály pro akce"}
             </div>
             <div style={{ display: "flex", alignItems: "baseline", gap: 6, marginTop: 2 }}>
               <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 14.5, fontWeight: 800, color: "#fafafa" }}>{isEn ? "up to 150" : "do 150"}</span>
-              <span style={{ fontSize: 11, color: "#71717a" }}>{isEn ? "guests per event" : "lidí na akci"}</span>
+              <span style={{ fontSize: 11, color: "#8e8e98" }}>{isEn ? "guests per event" : "lidí na akci"}</span>
             </div>
           </div>
         </div>
@@ -596,7 +596,7 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
             <div className="gi-view" style={{ padding: "18px 20px", display: "flex", flexDirection: "column", gap: 14 }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", borderBottom: "1px solid rgba(255,255,255,0.08)", paddingBottom: 10 }}>
                 <div>
-                  <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: "#34d399", textTransform: "uppercase", letterSpacing: ".06em" }}>
+                  <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#34d399", textTransform: "uppercase", letterSpacing: ".06em" }}>
                     {isEn ? "Mobile Camera OCR · POS Stock Intake" : "Mobilní fotoaparát kuchaře · Příjemka Gastro POS"}
                   </div>
                   <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 15, fontWeight: 700, color: "#fafafa" }}>
@@ -746,7 +746,7 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
             <div className="gi-view" style={{ padding: "18px 20px", display: "flex", flexDirection: "column", gap: 14 }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", borderBottom: "1px solid rgba(255,255,255,0.08)", paddingBottom: 10 }}>
                 <div>
-                  <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: "#34d399", textTransform: "uppercase", letterSpacing: ".06em" }}>
+                  <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#34d399", textTransform: "uppercase", letterSpacing: ".06em" }}>
                     {isEn ? "Predictive Capacity & Roster Engine" : "Předpověď obsazenosti & Plánovač směn"}
                   </div>
                   <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 15, fontWeight: 700, color: "#fafafa" }}>
@@ -761,15 +761,15 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
               {/* 3 Capacity Metric Chips */}
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", gap: 8 }}>
                 <div style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 8, padding: "10px 12px" }}>
-                  <div style={{ fontSize: 10.5, color: "#a1a1aa", textTransform: "uppercase" }}>{isEn ? "Room Booking" : "Rezervace pokojů"}</div>
+                  <div style={{ fontSize: 11, color: "#a1a1aa", textTransform: "uppercase" }}>{isEn ? "Room Booking" : "Rezervace pokojů"}</div>
                   <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 14, fontWeight: 700, color: "#fafafa", marginTop: 2 }}>{activeOps.hotelRooms}</div>
                 </div>
                 <div style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 8, padding: "10px 12px" }}>
-                  <div style={{ fontSize: 10.5, color: "#a1a1aa", textTransform: "uppercase" }}>{isEn ? "Dining Covers" : "Restaurace večeře"}</div>
+                  <div style={{ fontSize: 11, color: "#a1a1aa", textTransform: "uppercase" }}>{isEn ? "Dining Covers" : "Restaurace večeře"}</div>
                   <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 14, fontWeight: 700, color: "#fafafa", marginTop: 2 }}>{activeOps.restaurantCovers}</div>
                 </div>
                 <div style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 8, padding: "10px 12px" }}>
-                  <div style={{ fontSize: 10.5, color: "#a1a1aa", textTransform: "uppercase" }}>{isEn ? "Peak Service Window" : "Provozní špička"}</div>
+                  <div style={{ fontSize: 11, color: "#a1a1aa", textTransform: "uppercase" }}>{isEn ? "Peak Service Window" : "Provozní špička"}</div>
                   <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 14, fontWeight: 700, color: "#34d399", marginTop: 2 }}>{activeOps.peakHour}</div>
                 </div>
               </div>

@@ -10,42 +10,53 @@ import AboutPeople from "@/components/home/AboutPeople";
 import AuditCta from "@/components/home/AuditCta";
 import { JsonLd, buildFaqPageSchema } from "@/components/seo/JsonLd";
 
-export const metadata: Metadata = {
-  title: "AerisQ — Asistivní AI pro firemní provoz & Integrace do ERP",
-  description:
-    "AI automatizace firemních procesů bez výměny vašeho ERP. Asistivní AI agenti pro výrobu, e-commerce, reality a hotelnictví s funkčním pilotem do 14 pracovních dnů.",
-  alternates: {
-    canonical: "https://aerisq.cz",
-    languages: {
-      cs: "https://aerisq.cz",
-      en: "https://aerisq.cz/?lang=en",
-    },
-  },
-  openGraph: {
+const META = {
+  cs: {
     title: "AerisQ — Asistivní AI pro firemní provoz & Integrace do ERP",
     description:
-      "AI automatizace firemních procesů bez výměny vašeho ERP. Asistivní AI agenti pro výrobu, e-commerce, reality a hotelnictví s funkčním pilotem do 14 pracovních dnů.",
-    url: "https://aerisq.cz",
-    siteName: "AerisQ",
-    type: "website",
-    locale: "cs_CZ",
-    images: [
-      {
-        url: "https://aerisq.cz/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "AerisQ — Asistivní AI pro firemní provoz",
-      },
-    ],
+      "AI automatizace firemních procesů bez výměny vašeho ERP. Asistivní AI pro hotely, developery, e-commerce i výrobu s funkčním pilotem do 14 pracovních dnů.",
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "AerisQ — Asistivní AI pro firemní provoz & Integrace do ERP",
+  en: {
+    title: "AerisQ — Assistive AI for Company Operations & ERP Integration",
     description:
-      "AI automatizace firemních procesů bez výměny vašeho ERP. Asistivní AI agenti pro výrobu, e-commerce, reality a hotelnictví s funkčním pilotem do 14 pracovních dnů.",
-    images: ["https://aerisq.cz/og-image.png"],
+      "Operational AI automation without replacing your ERP. Assistive AI for hotels, developers, e-commerce and manufacturing with a working pilot within 14 business days.",
   },
 };
+
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+}): Promise<Metadata> {
+  const lang = resolveLang((await searchParams).lang);
+  const { title, description } = META[lang];
+  return {
+    title,
+    description,
+    alternates: {
+      canonical: lang === "en" ? "https://aerisq.cz/?lang=en" : "https://aerisq.cz",
+      languages: {
+        cs: "https://aerisq.cz",
+        en: "https://aerisq.cz/?lang=en",
+      },
+    },
+    openGraph: {
+      title,
+      description,
+      url: lang === "en" ? "https://aerisq.cz/?lang=en" : "https://aerisq.cz",
+      siteName: "AerisQ",
+      type: "website",
+      locale: lang === "en" ? "en_US" : "cs_CZ",
+      images: [{ url: "https://aerisq.cz/og-image.png", width: 1200, height: 630, alt: title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: ["https://aerisq.cz/og-image.png"],
+    },
+  };
+}
 
 function SectionDivider() {
   return (

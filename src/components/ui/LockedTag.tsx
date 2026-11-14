@@ -7,7 +7,7 @@ export function LockedTag({ isEn, style }: { isEn: boolean; style?: React.CSSPro
         alignItems: "center",
         gap: 5,
         fontFamily: "'Geist Mono', monospace",
-        fontSize: 10,
+        fontSize: 11,
         fontWeight: 700,
         letterSpacing: ".06em",
         textTransform: "uppercase",

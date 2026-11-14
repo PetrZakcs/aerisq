@@ -87,7 +87,7 @@ export default function Footer() {
               background: "rgba(52, 211, 153, 0.08)",
               border: "1px solid rgba(52, 211, 153, 0.25)",
               fontFamily: "'Geist Mono', monospace",
-              fontSize: 10.5,
+              fontSize: 11,
               color: accent,
             }}
           >
@@ -139,12 +139,15 @@ export default function Footer() {
               <Link href="/obory/ecommerce-logistika" style={{ color: "#d4d4d8", fontSize: 13, textDecoration: "none", fontFamily: "'Geist', sans-serif" }}>
                 {isEn ? "E-Commerce & Logistics" : "E-commerce & Logistika"}
               </Link>
-              <span aria-disabled="true" style={{ color: "#71717a", fontSize: 13, fontFamily: "'Geist', sans-serif", display: "inline-flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+              <span aria-disabled="true" style={{ color: "#8e8e98", fontSize: 13, fontFamily: "'Geist', sans-serif", display: "inline-flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
                 {isEn ? "Manufacturing & CNC" : "Strojírenství & Výroba"}
                 <LockedTag isEn={isEn} />
               </span>
               <Link href="/case-studies" style={{ color: "#d4d4d8", fontSize: 13, textDecoration: "none", fontFamily: "'Geist', sans-serif" }}>
                 {isEn ? "All Showcases" : "Ukázky řešení"}
+              </Link>
+              <Link href="/blog" style={{ color: "#d4d4d8", fontSize: 13, textDecoration: "none", fontFamily: "'Geist', sans-serif" }}>
+                {isEn ? "Articles (Czech)" : "Články"}
               </Link>
             </div>
           </div>
@@ -247,7 +250,7 @@ export default function Footer() {
                 <span style={{ fontFamily: "'Geist', sans-serif", fontSize: 12, color: "#fafafa", fontWeight: 600 }}>
                   Petr Žák
                 </span>
-                <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#71717a" }}>
+                <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#8e8e98" }}>
                   {isEn ? "Lead Engineer & Founder" : "Zakladatel & Lead Engineer"}
                 </span>
                 <a
@@ -281,10 +284,10 @@ export default function Footer() {
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap" }}>
-          <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11.5, color: "#71717a" }}>
+          <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11.5, color: "#8e8e98" }}>
             AerisQ © 2026
           </span>
-          <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#71717a" }}>
+          <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#8e8e98" }}>
             {isEn ? "Petr Žák · ID: 24016926 · Registered Sole Proprietor (Czech Republic)" : "Petr Žák · IČO: 24016926 · Fyzická osoba zapsaná v ŽR"}
           </span>
           <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#52525b" }}>
@@ -298,7 +301,7 @@ export default function Footer() {
             target="_blank"
             rel="noopener"
             aria-label="AerisQ on LinkedIn"
-            style={{ color: "#71717a", textDecoration: "none", display: "flex", transition: "color .15s" }}
+            style={{ color: "#8e8e98", textDecoration: "none", display: "flex", transition: "color .15s" }}
           >
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z" />
@@ -311,7 +314,7 @@ export default function Footer() {
             target="_blank"
             rel="noopener"
             aria-label="AerisQ on Instagram"
-            style={{ color: "#71717a", textDecoration: "none", display: "flex", transition: "color .15s" }}
+            style={{ color: "#8e8e98", textDecoration: "none", display: "flex", transition: "color .15s" }}
           >
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <rect x="2" y="2" width="20" height="20" rx="5" />
@@ -319,16 +322,16 @@ export default function Footer() {
               <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
             </svg>
           </a>
-          <Link href="/privacy" style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11.5, color: "#71717a", textDecoration: "none" }}>
+          <Link href="/privacy" style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11.5, color: "#8e8e98", textDecoration: "none" }}>
             {t.footerPrivacy}
           </Link>
-          <Link href="/terms" style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11.5, color: "#71717a", textDecoration: "none" }}>
+          <Link href="/terms" style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11.5, color: "#8e8e98", textDecoration: "none" }}>
             {t.footerTerms}
           </Link>
-          <Link href="/cookies" style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11.5, color: "#71717a", textDecoration: "none" }}>
+          <Link href="/cookies" style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11.5, color: "#8e8e98", textDecoration: "none" }}>
             {t.footerCookies}
           </Link>
-          <CookieSettingsTrigger style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11.5, color: "#71717a", textDecoration: "none", cursor: "pointer" }}>
+          <CookieSettingsTrigger style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11.5, color: "#8e8e98", textDecoration: "none", cursor: "pointer" }}>
             {t.footerCookieSettings}
           </CookieSettingsTrigger>
         </div>

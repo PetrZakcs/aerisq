@@ -82,7 +82,7 @@ export default function FloatingMobileCta({
             <span
               style={{
                 fontFamily: "'Geist Mono', monospace",
-                fontSize: 10,
+                fontSize: 11,
                 color: "#34d399",
                 letterSpacing: ".06em",
                 textTransform: "uppercase",
@@ -107,7 +107,7 @@ export default function FloatingMobileCta({
               lineHeight: 1.25,
             }}
           >
-            {title || (isEn ? "Direct call with the engineer" : "Přímo s inženýrem, který to staví")}
+            {title || (isEn ? "Straight with people who understand operations" : "Přímo s lidmi, kteří rozumí provozu")}
           </div>
         </div>
 

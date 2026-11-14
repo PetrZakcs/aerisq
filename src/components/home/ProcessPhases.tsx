@@ -21,8 +21,8 @@ const PHASES: PhaseItem[] = [
     badge: { cs: "30 MIN · ZDARMA", en: "30 MIN · FREE" },
     title: { cs: "Konzultace nad jedním procesem", en: "Consultation on One Process" },
     desc: {
-      cs: "Projdeme s vámi jeden konkrétní proces, který vás stojí nejvíc času, a na rovinu řekneme, zda má smysl ho automatizovat. Mluvíte přímo s tím, kdo bude řešení stavět.",
-      en: "We go through one specific process that costs you the most time and tell you straight whether automating it makes sense. You talk directly to the person who will build it.",
+      cs: "Projdeme s vámi jeden konkrétní proces, který vás stojí nejvíc času, a na rovinu řekneme, zda má smysl ho automatizovat. Mluvíte přímo s lidmi, kteří rozumí provozu.",
+      en: "We go through one specific process that costs you the most time and tell you straight whether automating it makes sense. You talk directly with people who understand operations.",
     },
     output: {
       cs: "Jasné doporučení: pokračovat, nebo ne",
@@ -177,7 +177,7 @@ export default function ProcessPhases() {
                       fontFamily: "'Geist Mono', monospace",
                       fontSize: 22,
                       fontWeight: 800,
-                      color: isHl ? accent : "#71717a",
+                      color: isHl ? accent : "#8e8e98",
                       letterSpacing: "-.02em",
                     }}
                   >
@@ -186,7 +186,7 @@ export default function ProcessPhases() {
                   <span
                     style={{
                       fontFamily: "'Geist Mono', monospace",
-                      fontSize: 10,
+                      fontSize: 11,
                       fontWeight: 700,
                       color: isHl ? accent : "#a1a1aa",
                       background: isHl ? "rgba(52,211,153,0.14)" : "rgba(255,255,255,0.05)",
@@ -240,8 +240,8 @@ export default function ProcessPhases() {
                 <div
                   style={{
                     fontFamily: "'Geist Mono', monospace",
-                    fontSize: 9.5,
-                    color: isHl ? accent : "#71717a",
+                    fontSize: 11,
+                    color: isHl ? accent : "#8e8e98",
                     textTransform: "uppercase",
                     letterSpacing: ".06em",
                     marginBottom: 4,

@@ -75,7 +75,7 @@ export default function PilotShowcaseRow({ systems, lang }: PilotShowcaseRowProp
           style={{
             fontFamily: "'Geist Mono', monospace",
             fontSize: 11,
-            color: "#71717a",
+            color: "#8e8e98",
             display: "flex",
             alignItems: "center",
             gap: 6,
@@ -187,16 +187,16 @@ export default function PilotShowcaseRow({ systems, lang }: PilotShowcaseRowProp
                 alignItems: "center",
                 gap: 8,
                 fontFamily: "'Geist Mono', monospace",
-                fontSize: 10.5,
+                fontSize: 11,
                 letterSpacing: ".05em",
                 textTransform: "uppercase",
-                color: cs.live ? accent : "#71717a",
+                color: cs.live ? accent : "#8e8e98",
               }}
             >
               {cs.live ? (
                 <span className="cs-live-dot" aria-hidden="true" />
               ) : (
-                <span aria-hidden="true" style={{ width: 7, height: 7, borderRadius: "50%", border: "1px solid #71717a" }} />
+                <span aria-hidden="true" style={{ width: 7, height: 7, borderRadius: "50%", border: "1px solid #8e8e98" }} />
               )}
               {cs.status}
             </div>
@@ -205,7 +205,7 @@ export default function PilotShowcaseRow({ systems, lang }: PilotShowcaseRowProp
               <div
                 style={{
                   fontFamily: "'Geist Mono', monospace",
-                  fontSize: 10.5,
+                  fontSize: 11,
                   color: accent,
                   textTransform: "uppercase",
                   letterSpacing: ".05em",

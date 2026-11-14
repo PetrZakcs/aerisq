@@ -85,7 +85,7 @@ export default function CareersForm({ lang, tracks }: { lang: Lang; tracks: Trac
   return (
     <>
       <section style={{ marginBottom: 56 }}>
-        <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 12, color: "#71717a", letterSpacing: ".06em", marginBottom: 16 }}>{c.tracksLabel}</div>
+        <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 12, color: "#8e8e98", letterSpacing: ".06em", marginBottom: 16 }}>{c.tracksLabel}</div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(240px,100%),1fr))", gap: 12 }}>
           {tracks.map((t) => (
             <button
@@ -134,7 +134,7 @@ export default function CareersForm({ lang, tracks }: { lang: Lang; tracks: Trac
                 <input type="file" accept="application/pdf" onChange={onFile} style={{ position: "absolute", width: 1, height: 1, opacity: 0 }} />
               </label>
               {cvError && <p role="alert" style={{ color: "#f87171", fontSize: 13, margin: "8px 0 0" }}>{cvError}</p>}
-              <p style={{ color: "#71717a", fontSize: 12.5, margin: "8px 0 0" }}>{c.cvHint}</p>
+              <p style={{ color: "#8e8e98", fontSize: 12.5, margin: "8px 0 0" }}>{c.cvHint}</p>
             </div>
             <div style={{ display: "grid", gap: 12 }}>
               <input aria-label={c.comp} autoComplete="off" placeholder={c.comp} value={comp} onChange={(e) => setComp(e.target.value)} style={inputStyle} />
@@ -148,7 +148,7 @@ export default function CareersForm({ lang, tracks }: { lang: Lang; tracks: Trac
               </p>
             )}
             <button type="submit" disabled={!canSubmit}
-              style={{ marginTop: 20, padding: "14px 24px", minHeight: 48, background: canSubmit ? accent : "rgba(255,255,255,.08)", color: canSubmit ? "#06281c" : "#71717a", border: 0, borderRadius: 6, fontWeight: 700, fontSize: 15, cursor: canSubmit ? "pointer" : "not-allowed" }}>
+              style={{ marginTop: 20, padding: "14px 24px", minHeight: 48, background: canSubmit ? accent : "rgba(255,255,255,.08)", color: canSubmit ? "#06281c" : "#8e8e98", border: 0, borderRadius: 6, fontWeight: 700, fontSize: 15, cursor: canSubmit ? "pointer" : "not-allowed" }}>
               {submitting ? c.sending : c.submit}
             </button>
             <p style={{ color: "#52525b", fontSize: 12, margin: "12px 0 0" }}>{c.privacy}</p>

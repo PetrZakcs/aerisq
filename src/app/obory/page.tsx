@@ -144,7 +144,7 @@ export default async function SectorsHubPage({
                       <span
                         style={{
                           fontFamily: "'Geist Mono', monospace",
-                          fontSize: 10.5,
+                          fontSize: 11,
                           letterSpacing: ".06em",
                           color: accent,
                           textTransform: "uppercase",
@@ -177,7 +177,7 @@ export default async function SectorsHubPage({
                     <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#d4d4d8" }}>
                       {card.systems}
                     </span>
-                    <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10, color: "#71717a" }}>
+                    <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#8e8e98" }}>
                       PRODUKČNÍ PILOT
                     </span>
                   </div>

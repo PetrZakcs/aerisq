@@ -806,7 +806,7 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
           style={{
             fontFamily: "'Geist Mono', monospace",
             fontSize: 11,
-            color: "#71717a",
+            color: "#8e8e98",
             letterSpacing: ".06em",
             textTransform: "uppercase",
             marginBottom: 10,
@@ -857,7 +857,7 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
                 <span
                   style={{
                     fontFamily: "'Geist Mono', monospace",
-                    fontSize: 10.5,
+                    fontSize: 11,
                     color: accent,
                     letterSpacing: ".04em",
                     background: "rgba(52,211,153,.08)",
@@ -1050,13 +1050,13 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
                 >
                   {/* Metric 1: Capacity Hours */}
                   <div>
-                    <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10, color: "#a1a1aa", textTransform: "uppercase", letterSpacing: ".04em", marginBottom: 3 }}>
+                    <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#a1a1aa", textTransform: "uppercase", letterSpacing: ".04em", marginBottom: 3 }}>
                       {isCs ? "Možná úspora času" : "Possible time saved"}
                     </div>
                     <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 17, fontWeight: 800, color: "#34d399", letterSpacing: "-.02em" }}>
                       ~{roiForecast.hoursText}
                     </div>
-                    <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 11, color: "#71717a", marginTop: 2 }}>
+                    <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 11, color: "#8e8e98", marginTop: 2 }}>
                       {isCs ? "podle vašich odpovědí" : "based on your answers"}
                     </div>
                   </div>
@@ -1065,7 +1065,7 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
                 {/* Itemized breakdown chips */}
                 {roiForecast.breakdowns.length > 0 && (
                   <div className="aqx-roi-chips" style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 6 }}>
-                    <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10, color: "#71717a", textTransform: "uppercase", marginRight: 4 }}>
+                    <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#8e8e98", textTransform: "uppercase", marginRight: 4 }}>
                       {isCs ? "Rozklad:" : "Breakdown:"}
                     </span>
                     {roiForecast.breakdowns.map((b, idx) => (
@@ -1088,7 +1088,7 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
                 )}
 
                 {/* Methodology footnote */}
-                <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 11, color: "#71717a", lineHeight: 1.4 }}>
+                <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 11, color: "#8e8e98", lineHeight: 1.4 }}>
                   {isCs
                     ? "* Orientační model, ne závazek ani změřený výsledek. Skutečnou úsporu změříme na vašich datech."
                     : "* Rough model, not a commitment or a measured result. Actual savings are measured on your data."}
@@ -1231,7 +1231,7 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
                   }}
                 >
                   <div style={{ maxWidth: 360 }}>
-                    <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: accent, textTransform: "uppercase", letterSpacing: ".06em", fontWeight: 700 }}>
+                    <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: accent, textTransform: "uppercase", letterSpacing: ".06em", fontWeight: 700 }}>
                       {isCs ? "VÁŠ SPOČÍTANÝ POTENCIÁL ÚSPORY" : "YOUR CALCULATED TIME SAVINGS"}
                     </div>
                     <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 13.5, color: "#fafafa", fontWeight: 600, marginTop: 2 }}>
@@ -1245,7 +1245,7 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
                     <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 20, color: accent, fontWeight: 800, letterSpacing: "-.02em" }}>
                       {roiForecast.hoursText}
                     </div>
-                    <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: "#71717a" }}>
+                    <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#8e8e98" }}>
                       {isCs ? "odhadovaná měsíční úspora" : "estimated monthly savings"}
                     </div>
                   </div>
@@ -1280,7 +1280,7 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
             <span
               style={{
                 fontFamily: "'Geist Mono', monospace",
-                fontSize: 10,
+                fontSize: 11,
                 color: "#34d399",
                 background: "rgba(52,211,153,.1)",
                 border: "1px solid rgba(52,211,153,.25)",
@@ -1315,14 +1315,14 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
               marginTop: 6,
               paddingTop: 10,
               borderTop: "1px solid rgba(255,255,255,0.08)",
-              color: "#71717a",
+              color: "#8e8e98",
               fontSize: 12.5,
               lineHeight: 1.45,
             }}
           >
             {isCs
-              ? "Mluvíte přímo s inženýrem, který řešení staví — žádný obchodní nátlak."
-              : "You talk directly with the engineer who designs and builds the system — zero sales pressure."}
+              ? "Mluvíte přímo s lidmi, kteří rozumí provozu a řešení staví. Žádný obchodní nátlak."
+              : "You talk directly with people who understand operations and build the solution. No sales pressure."}
           </span>
         </aside>
       </div>

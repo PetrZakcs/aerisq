@@ -60,7 +60,7 @@ export default async function CookiesPage({
           style={{
             fontFamily: "'Geist Mono', monospace",
             fontSize: 12,
-            color: "#71717a",
+            color: "#8e8e98",
             letterSpacing: ".06em",
             textTransform: "uppercase",
             marginBottom: 8,

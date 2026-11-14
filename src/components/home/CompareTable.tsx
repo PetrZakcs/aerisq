@@ -48,7 +48,7 @@ export default function CompareTable({ t }: { t: ReturnType<typeof getDictionary
                     <span
                       style={{
                         fontFamily: "'Geist Mono', monospace",
-                        fontSize: 9.5,
+                        fontSize: 11,
                         fontWeight: 700,
                         color: accent,
                         background: "rgba(52, 211, 153, 0.12)",
@@ -118,7 +118,7 @@ export default function CompareTable({ t }: { t: ReturnType<typeof getDictionary
                   <span
                     style={{
                       fontFamily: "'Geist Mono', monospace",
-                      fontSize: 10.5,
+                      fontSize: 11,
                       fontWeight: 700,
                       color: "#fb7185",
                       background: "rgba(251, 113, 133, 0.1)",

@@ -105,7 +105,7 @@ export default function WorkshopShowcase({ lang }: { lang: Lang }) {
               <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#38bdf8", fontWeight: 700, textTransform: "uppercase" }}>
                 {isEn ? "RAW INPUT · JOBSITE VOICE MEMO" : "SUROVÝ VSTUP · HLASOVKA ZE STAVBY"}
               </span>
-              <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#71717a" }}>0:18 min</span>
+              <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#8e8e98" }}>0:18 min</span>
             </div>
             <div style={{ background: "rgba(0,0,0,0.4)", borderRadius: 12, padding: "14px 16px", border: "1px solid rgba(255,255,255,0.05)", marginBottom: 16 }}>
               <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 8 }}>
@@ -150,14 +150,14 @@ export default function WorkshopShowcase({ lang }: { lang: Lang }) {
               <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: accent, fontWeight: 700, textTransform: "uppercase" }}>
                 {isEn ? "AUTOMATED ERP RECORD CREATION" : "STRUKTUROVANÝ ZÁZNAM PRO ERP / DISPEČINK"}
               </span>
-              <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10, color: accent, background: "rgba(52,211,153,0.1)", padding: "2px 6px", borderRadius: 4 }}>
+              <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: accent, background: "rgba(52,211,153,0.1)", padding: "2px 6px", borderRadius: 4 }}>
                 {isEn ? "TIME: 3 SECONDS" : "ČAS: 3 VTEŘINY"}
               </span>
             </div>
             {extracted ? (
               <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
                 <div style={{ padding: "10px 14px", borderRadius: 8, background: "rgba(52,211,153,0.06)", border: "1px solid rgba(52,211,153,0.2)" }}>
-                  <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: "#a1a1aa", textTransform: "uppercase" }}>
+                  <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#a1a1aa", textTransform: "uppercase" }}>
                     {isEn ? "MATCHED PROJECT & CADASTRE" : "SPÁROVANÁ ZAKÁZKA"}
                   </div>
                   <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 13.5, color: "#ffffff", fontWeight: 700 }}>
@@ -165,7 +165,7 @@ export default function WorkshopShowcase({ lang }: { lang: Lang }) {
                   </div>
                 </div>
                 <div style={{ padding: "10px 14px", borderRadius: 8, background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)" }}>
-                  <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: "#a1a1aa", textTransform: "uppercase" }}>
+                  <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#a1a1aa", textTransform: "uppercase" }}>
                     {isEn ? "MATERIAL REQUISITION" : "VYGENEROVANÁ VÝDEJKA ZE SKLADU"}
                   </div>
                   <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 13.5, color: "#ffffff" }}>
@@ -173,7 +173,7 @@ export default function WorkshopShowcase({ lang }: { lang: Lang }) {
                   </div>
                 </div>
                 <div style={{ padding: "10px 14px", borderRadius: 8, background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)" }}>
-                  <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: "#a1a1aa", textTransform: "uppercase" }}>
+                  <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#a1a1aa", textTransform: "uppercase" }}>
                     {isEn ? "DISPATCH & CREW ALLOCATION" : "ALOKACE MONTÁŽNÍ PART"}
                   </div>
                   <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 13.5, color: "#ffffff" }}>
@@ -185,7 +185,7 @@ export default function WorkshopShowcase({ lang }: { lang: Lang }) {
                 </div>
               </div>
             ) : (
-              <div style={{ textAlign: "center", padding: "40px 20px", color: "#71717a", fontFamily: "'Geist', sans-serif", fontSize: 13 }}>
+              <div style={{ textAlign: "center", padding: "40px 20px", color: "#8e8e98", fontFamily: "'Geist', sans-serif", fontSize: 13 }}>
                 {isEn ? "Click „Run AI Extraction Pipeline“ on the left to see live structured output." : "Klikněte vlevo na tlačítko a sledujte, jak systém hlasovku za 3 sekundy převede do ERP."}
               </div>
             )}

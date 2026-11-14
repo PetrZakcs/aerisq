@@ -181,7 +181,7 @@ export default function CommandMenu({
       id: "legal-terms",
       category: isCs ? "Právní dokumentace" : "Legal Documentation",
       title: isCs ? "Obchodní podmínky (VOP)" : "Terms of Service",
-      subtitle: isCs ? "Práva k duševnímu vlastnictví, pilot a podmínky garance" : "IP ownership, pilot structure and guarantee conditions",
+      subtitle: isCs ? "Práva k duševnímu vlastnictví, cena pilotu a jeho započtení" : "IP ownership, pilot price and how it is credited",
       href: isCs ? "/terms" : "/terms?lang=en",
     },
     {
@@ -355,8 +355,8 @@ export default function CommandMenu({
           <kbd
             style={{
               fontFamily: "'Geist Mono', monospace",
-              fontSize: 10.5,
-              color: "#71717a",
+              fontSize: 11,
+              color: "#8e8e98",
               border: "1px solid rgba(255, 255, 255, 0.12)",
               borderRadius: 4,
               padding: "2px 6px",
@@ -382,7 +382,7 @@ export default function CommandMenu({
               style={{
                 padding: "36px 20px",
                 textAlign: "center",
-                color: "#71717a",
+                color: "#8e8e98",
                 fontFamily: "'Geist', sans-serif",
                 fontSize: 13.5,
               }}
@@ -426,7 +426,7 @@ export default function CommandMenu({
                         <span
                           style={{
                             fontFamily: "'Geist Mono', monospace",
-                            fontSize: 9.5,
+                            fontSize: 11,
                             padding: "1px 6px",
                             borderRadius: 3,
                             background: isSelected ? "#34d399" : "rgba(52, 211, 153, 0.14)",
@@ -444,7 +444,7 @@ export default function CommandMenu({
                         style={{
                           fontFamily: "'Geist', sans-serif",
                           fontSize: 12,
-                          color: isSelected ? "#a1a1aa" : "#71717a",
+                          color: isSelected ? "#a1a1aa" : "#8e8e98",
                           lineHeight: 1.4,
                           whiteSpace: "nowrap",
                           overflow: "hidden",
@@ -459,7 +459,7 @@ export default function CommandMenu({
                   <span
                     style={{
                       fontFamily: "'Geist Mono', monospace",
-                      fontSize: 10,
+                      fontSize: 11,
                       color: isSelected ? "#34d399" : "#52525b",
                       flexShrink: 0,
                     }}
@@ -482,8 +482,8 @@ export default function CommandMenu({
             borderTop: "1px solid rgba(255, 255, 255, 0.08)",
             background: "rgba(0, 0, 0, 0.4)",
             fontFamily: "'Geist Mono', monospace",
-            fontSize: 10.5,
-            color: "#71717a",
+            fontSize: 11,
+            color: "#8e8e98",
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: 12 }}>

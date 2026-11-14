@@ -239,7 +239,7 @@ export default function SectorIntegratedShowcase({ sector, lang }: SectorIntegra
                 <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 22, fontWeight: 800, color: accent, marginTop: 4 }}>
                   84 %
                 </div>
-                <div style={{ fontSize: 11.5, color: "#71717a", marginTop: 2 }}>
+                <div style={{ fontSize: 11.5, color: "#8e8e98", marginTop: 2 }}>
                   {isEn ? "Optimal envelope without bottlenecks" : "Optimální stav bez přetížení"}
                 </div>
               </div>
@@ -251,7 +251,7 @@ export default function SectorIntegratedShowcase({ sector, lang }: SectorIntegra
                 <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 22, fontWeight: 800, color: "#fafafa", marginTop: 4 }}>
                   -45 min / den
                 </div>
-                <div style={{ fontSize: 11.5, color: "#71717a", marginTop: 2 }}>
+                <div style={{ fontSize: 11.5, color: "#8e8e98", marginTop: 2 }}>
                   {isEn ? "Via material alloy clustering" : "Seskupením stejných jakostí oceli"}
                 </div>
               </div>
@@ -263,7 +263,7 @@ export default function SectorIntegratedShowcase({ sector, lang }: SectorIntegra
                 <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 22, fontWeight: 800, color: "#fafafa", marginTop: 4 }}>
                   12 zakázek
                 </div>
-                <div style={{ fontSize: 11.5, color: "#71717a", marginTop: 2 }}>
+                <div style={{ fontSize: 11.5, color: "#8e8e98", marginTop: 2 }}>
                   {isEn ? "Directly scheduled into MES" : "Rozvrženo do výrobního MES"}
                 </div>
               </div>
@@ -403,7 +403,7 @@ export default function SectorIntegratedShowcase({ sector, lang }: SectorIntegra
                 <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 22, fontWeight: 800, color: accent, marginTop: 4 }}>
                   -34 %
                 </div>
-                <div style={{ fontSize: 11.5, color: "#71717a", marginTop: 2 }}>
+                <div style={{ fontSize: 11.5, color: "#8e8e98", marginTop: 2 }}>
                   {isEn ? "Optimized rack traversal" : "Díky shlukování do pickovacích vln"}
                 </div>
               </div>
@@ -415,7 +415,7 @@ export default function SectorIntegratedShowcase({ sector, lang }: SectorIntegra
                 <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 22, fontWeight: 800, color: "#fafafa", marginTop: 4 }}>
                   1.2 s
                 </div>
-                <div style={{ fontSize: 11.5, color: "#71717a", marginTop: 2 }}>
+                <div style={{ fontSize: 11.5, color: "#8e8e98", marginTop: 2 }}>
                   {isEn ? "Direct stream to thermal printers" : "Přímý stream přes Balíkobot API"}
                 </div>
               </div>
@@ -427,7 +427,7 @@ export default function SectorIntegratedShowcase({ sector, lang }: SectorIntegra
                 <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 22, fontWeight: 800, color: "#fafafa", marginTop: 4 }}>
                   Do 30 s
                 </div>
-                <div style={{ fontSize: 11.5, color: "#71717a", marginTop: 2 }}>
+                <div style={{ fontSize: 11.5, color: "#8e8e98", marginTop: 2 }}>
                   {isEn ? "Customer submits, credit note ready" : "Zákazník zadá online, dobropis připraven"}
                 </div>
               </div>

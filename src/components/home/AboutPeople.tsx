@@ -111,7 +111,7 @@ export default function AboutPeople({ t }: { t: ReturnType<typeof getDictionary>
             <span style={{ position: "absolute", width: "100%", height: "100%", borderRadius: "50%", background: accent, opacity: 0.75, animation: "ping 1.6s cubic-bezier(0, 0, 0.2, 1) infinite" }} />
             <span style={{ position: "relative", width: 6, height: 6, borderRadius: "50%", background: accent }} />
           </span>
-          <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: accent, letterSpacing: ".05em", fontWeight: 700 }}>
+          <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: accent, letterSpacing: ".05em", fontWeight: 700 }}>
             {isEn ? "PRAGUE · BRNO · ON-SITE DEPLOYMENTS" : "PRAHA · BRNO · ON-SITE V PROVOZECH"}
           </span>
         </div>
@@ -137,7 +137,7 @@ export default function AboutPeople({ t }: { t: ReturnType<typeof getDictionary>
           <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#a1a1aa", textTransform: "uppercase", letterSpacing: ".06em" }}>
             {isEn ? "ENGINEERING BACKGROUND & PRODUCT ROOTS" : "ZKUŠENOSTI Z GLOBÁLNÍCH TECH FIREM A VLASTNÍCH AI STARTUPŮ"}
           </span>
-          <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: accent, background: "rgba(52,211,153,0.1)", border: "1px solid rgba(52,211,153,0.25)", padding: "2px 8px", borderRadius: 4 }}>
+          <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: accent, background: "rgba(52,211,153,0.1)", border: "1px solid rgba(52,211,153,0.25)", padding: "2px 8px", borderRadius: 4 }}>
             {isEn ? "PROVEN TEAM PEDIGREE" : "OVĚŘENÝ INŽENÝRSKÝ TÝM"}
           </span>
         </div>
@@ -146,9 +146,9 @@ export default function AboutPeople({ t }: { t: ReturnType<typeof getDictionary>
           <div style={{ border: "1px solid rgba(255,255,255,0.06)", background: "rgba(255,255,255,0.02)", borderRadius: 10, padding: "10px 14px" }}>
             <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
               <span style={{ fontWeight: 800, color: "#fff", fontFamily: "'Geist', sans-serif", fontSize: 14 }}>STRV</span>
-              <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 9.5, color: "#a1a1aa", background: "rgba(255,255,255,0.05)", padding: "1px 5px", borderRadius: 3 }}>Design Academy</span>
+              <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#a1a1aa", background: "rgba(255,255,255,0.05)", padding: "1px 5px", borderRadius: 3 }}>Design Academy</span>
             </div>
-            <div style={{ fontSize: 11.5, color: "#71717a", fontFamily: "'Geist', sans-serif" }}>
+            <div style={{ fontSize: 11.5, color: "#8e8e98", fontFamily: "'Geist', sans-serif" }}>
               {isEn ? "Design academy & product UX standards" : "Design academy, špičkové UX a produktový design"}
             </div>
           </div>
@@ -156,9 +156,9 @@ export default function AboutPeople({ t }: { t: ReturnType<typeof getDictionary>
           <div style={{ border: "1px solid rgba(255,255,255,0.06)", background: "rgba(255,255,255,0.02)", borderRadius: 10, padding: "10px 14px" }}>
             <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
               <span style={{ fontWeight: 800, color: "#fff", fontFamily: "'Geist', sans-serif", fontSize: 14 }}>Avast</span>
-              <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 9.5, color: "#a1a1aa", background: "rgba(255,255,255,0.05)", padding: "1px 5px", borderRadius: 3 }}>AI Research</span>
+              <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#a1a1aa", background: "rgba(255,255,255,0.05)", padding: "1px 5px", borderRadius: 3 }}>AI Research</span>
             </div>
-            <div style={{ fontSize: 11.5, color: "#71717a", fontFamily: "'Geist', sans-serif" }}>
+            <div style={{ fontSize: 11.5, color: "#8e8e98", fontFamily: "'Geist', sans-serif" }}>
               {isEn ? "Applied AI researcher & ML models" : "AI researcher, strojové učení a výzkum modelů"}
             </div>
           </div>
@@ -166,9 +166,9 @@ export default function AboutPeople({ t }: { t: ReturnType<typeof getDictionary>
           <div style={{ border: "1px solid rgba(255,255,255,0.06)", background: "rgba(255,255,255,0.02)", borderRadius: 10, padding: "10px 14px" }}>
             <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
               <span style={{ fontWeight: 800, color: "#fff", fontFamily: "'Geist', sans-serif", fontSize: 14 }}>Avast</span>
-              <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 9.5, color: "#a1a1aa", background: "rgba(255,255,255,0.05)", padding: "1px 5px", borderRadius: 3 }}>Cyber Security</span>
+              <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#a1a1aa", background: "rgba(255,255,255,0.05)", padding: "1px 5px", borderRadius: 3 }}>Cyber Security</span>
             </div>
-            <div style={{ fontSize: 11.5, color: "#71717a", fontFamily: "'Geist', sans-serif" }}>
+            <div style={{ fontSize: 11.5, color: "#8e8e98", fontFamily: "'Geist', sans-serif" }}>
               {isEn ? "Enterprise cyber security & perimeter audit" : "Kybernetická bezpečnost, ochrana dat a perimetru"}
             </div>
           </div>
@@ -176,9 +176,9 @@ export default function AboutPeople({ t }: { t: ReturnType<typeof getDictionary>
           <div style={{ border: "1px solid rgba(255,255,255,0.06)", background: "rgba(255,255,255,0.02)", borderRadius: 10, padding: "10px 14px" }}>
             <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
               <span style={{ fontWeight: 800, color: accent, fontFamily: "'Geist', sans-serif", fontSize: 14 }}>Speaso · PhasQ</span>
-              <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 9.5, color: "#a1a1aa", background: "rgba(255,255,255,0.05)", padding: "1px 5px", borderRadius: 3 }}>AI Startups</span>
+              <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#a1a1aa", background: "rgba(255,255,255,0.05)", padding: "1px 5px", borderRadius: 3 }}>AI Startups</span>
             </div>
-            <div style={{ fontSize: 11.5, color: "#71717a", fontFamily: "'Geist', sans-serif" }}>
+            <div style={{ fontSize: 11.5, color: "#8e8e98", fontFamily: "'Geist', sans-serif" }}>
               {isEn ? "Voice AI app & geospatial cadastral engine" : "Vlastní AI voice aplikace & geodatový engine"}
             </div>
           </div>
@@ -213,7 +213,7 @@ export default function AboutPeople({ t }: { t: ReturnType<typeof getDictionary>
                     0{idx + 1} {"//"}
                   </span>
                 </div>
-                <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10, color: "#d4d4d8", border: "1px solid rgba(255,255,255,0.12)", background: "rgba(255,255,255,0.04)", padding: "3px 8px", borderRadius: 4, letterSpacing: ".04em", textAlign: "right" }}>
+                <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#d4d4d8", border: "1px solid rgba(255,255,255,0.12)", background: "rgba(255,255,255,0.04)", padding: "3px 8px", borderRadius: 4, letterSpacing: ".04em", textAlign: "right" }}>
                   {card.role}
                 </span>
               </div>
@@ -235,7 +235,7 @@ export default function AboutPeople({ t }: { t: ReturnType<typeof getDictionary>
                     key={tag}
                     style={{
                       fontFamily: "'Geist Mono', monospace",
-                      fontSize: 10,
+                      fontSize: 11,
                       color: "#94a3b8",
                       background: "rgba(255,255,255,0.03)",
                       border: "1px solid rgba(255,255,255,0.06)",

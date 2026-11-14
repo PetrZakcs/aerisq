@@ -268,7 +268,7 @@ export default function AuditModal({
                 <span
                   style={{
                     fontFamily: "'Geist Mono', monospace",
-                    fontSize: 10,
+                    fontSize: 11,
                     color: "#d4d4d8",
                     background: "rgba(255, 255, 255, 0.05)",
                     border: "1px solid rgba(255, 255, 255, 0.1)",
@@ -294,8 +294,8 @@ export default function AuditModal({
               </h2>
               <p style={{ color: "#a1a1aa", fontSize: 13.5, lineHeight: 1.55, margin: 0, fontFamily: "'Geist', sans-serif" }}>
                 {isEn
-                  ? "Enter your details and immediately pick a 30-minute calendar slot. You talk directly with the engineer who builds the system, not a sales rep."
-                  : "Zadejte kontakt a obratem si níže vyberete termín 30minutového hovoru. Mluvíte přímo s inženýrem, který systém staví, ne s obchodníkem."}
+                  ? "Enter your details and immediately pick a 30-minute calendar slot. You talk directly with people who understand operations, not a sales rep."
+                  : "Zadejte kontakt a obratem si níže vyberete termín 30minutového hovoru. Mluvíte přímo s lidmi, kteří rozumí provozu, ne s obchodníkem."}
               </p>
             </div>
 
@@ -338,7 +338,7 @@ export default function AuditModal({
                       background: "rgba(52, 211, 153, 0.15)",
                       border: "1px solid rgba(52, 211, 153, 0.35)",
                       color: accent,
-                      fontSize: 10.5,
+                      fontSize: 11,
                       padding: "2px 7px",
                       borderRadius: 4,
                       cursor: "pointer",
@@ -518,7 +518,7 @@ export default function AuditModal({
                         }}
                         style={{
                           fontFamily: "'Geist Mono', monospace",
-                          fontSize: 10.5,
+                          fontSize: 11,
                           padding: "3px 9px",
                           borderRadius: 9999,
                           border: problem.includes(fmt) ? "1px solid #34d399" : "1px solid rgba(255,255,255,0.12)",
@@ -619,7 +619,7 @@ export default function AuditModal({
             <div style={{ marginBottom: 16 }}>
               <div style={{ display: "inline-flex", alignItems: "center", gap: 6, background: "rgba(52, 211, 153, 0.1)", border: "1px solid rgba(52, 211, 153, 0.3)", padding: "3px 8px", borderRadius: 4, marginBottom: 8 }}>
                 <span style={{ width: 6, height: 6, borderRadius: "50%", background: accent }} />
-                <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: accent, fontWeight: 700, letterSpacing: ".06em", textTransform: "uppercase" }}>
+                <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: accent, fontWeight: 700, letterSpacing: ".06em", textTransform: "uppercase" }}>
                   {isEn ? "CONTACT SAVED · SELECT DATE & TIME" : "KONTAKT ULOŽEN · VYBERTE TERMÍN"}
                 </span>
               </div>

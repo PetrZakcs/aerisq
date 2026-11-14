@@ -78,7 +78,7 @@ export default function CaseStudyDetailTemplate({
               transition: "color .15s ease",
             }}
           >
-            ← {isFromSector ? (isCs ? "Všechny obory" : "All Sectors") : (isCs ? "Všechna ukázková řešení" : "All Showcases")}
+            ← {isFromSector ? (isCs ? "Všechny obory" : "All Sectors") : (isCs ? "Všechny projekty" : "All Projects")}
           </Link>
           <span style={{ color: "#52525b" }}>/</span>
           <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 12, color: accent }}>
@@ -197,7 +197,7 @@ export default function CaseStudyDetailTemplate({
               <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 18, fontWeight: 750, color: "#fafafa", lineHeight: 1.2, marginBottom: 6 }}>
                 {detail.payback}
               </div>
-              <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#71717a", letterSpacing: ".04em", textTransform: "uppercase" }}>
+              <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#8e8e98", letterSpacing: ".04em", textTransform: "uppercase" }}>
                 {isCs ? "Návratnost" : "Payback"}
               </div>
             </div>
@@ -217,7 +217,7 @@ export default function CaseStudyDetailTemplate({
                   {detail.status}
                 </span>
               </div>
-              <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#71717a", letterSpacing: ".04em", textTransform: "uppercase" }}>
+              <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#8e8e98", letterSpacing: ".04em", textTransform: "uppercase" }}>
                 {isCs ? "Stav" : "Status"}
               </div>
             </div>
@@ -242,7 +242,7 @@ export default function CaseStudyDetailTemplate({
               >
                 {detail.sectorLabel}
               </div>
-              <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#71717a", letterSpacing: ".04em", textTransform: "uppercase" }}>
+              <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#8e8e98", letterSpacing: ".04em", textTransform: "uppercase" }}>
                 {isCs ? "Cílové odvětví" : "Target Industry"}
               </div>
             </div>
@@ -385,13 +385,13 @@ export default function CaseStudyDetailTemplate({
             <SpotlightCard
               style={{
                 border: "1px solid rgba(255,255,255,0.08)",
-                borderLeft: "3px solid #71717a",
+                borderLeft: "3px solid #8e8e98",
                 borderRadius: 16,
                 background: "rgba(12, 12, 16, 0.7)",
                 padding: "clamp(24px, 3vw, 32px)",
               }}
             >
-              <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#71717a", letterSpacing: ".06em", textTransform: "uppercase", fontWeight: 700, marginBottom: 8 }}>
+              <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#8e8e98", letterSpacing: ".06em", textTransform: "uppercase", fontWeight: 700, marginBottom: 8 }}>
                 {detail.problemTitle}
               </div>
               <p style={{ fontFamily: "'Geist', sans-serif", fontSize: 14.5, color: "#a1a1aa", lineHeight: 1.65, margin: "0 0 20px" }}>
@@ -400,7 +400,7 @@ export default function CaseStudyDetailTemplate({
               <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
                 {detail.problemPoints.map((point, idx) => (
                   <div key={idx} style={{ display: "flex", alignItems: "flex-start", gap: 10 }}>
-                    <span style={{ color: "#71717a", fontFamily: "'Geist Mono', monospace", fontSize: 12, flexShrink: 0, marginTop: 1 }}>×</span>
+                    <span style={{ color: "#8e8e98", fontFamily: "'Geist Mono', monospace", fontSize: 12, flexShrink: 0, marginTop: 1 }}>×</span>
                     <span style={{ fontFamily: "'Geist', sans-serif", fontSize: 13.5, color: "#d4d4d8", lineHeight: 1.5 }}>{point}</span>
                   </div>
                 ))}
@@ -473,13 +473,13 @@ export default function CaseStudyDetailTemplate({
               >
                 <div>
                   <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 12 }}>
-                    <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#71717a", fontWeight: 700 }}>
+                    <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#8e8e98", fontWeight: 700 }}>
                       {s.step}
                     </span>
                     <span
                       style={{
                         fontFamily: "'Geist Mono', monospace",
-                        fontSize: 10.5,
+                        fontSize: 11,
                         color: accent,
                         background: `${accent}12`,
                         border: `1px solid ${accent}33`,
@@ -509,7 +509,7 @@ export default function CaseStudyDetailTemplate({
                   )}
                 </div>
                 {s.status && (
-                  <div style={{ display: "flex", alignItems: "center", gap: 8, fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: accent, letterSpacing: ".04em", textTransform: "uppercase" }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: 8, fontFamily: "'Geist Mono', monospace", fontSize: 11, color: accent, letterSpacing: ".04em", textTransform: "uppercase" }}>
                     <span className="cs-live-dot" aria-hidden="true" />
                     {s.status}
                   </div>
@@ -604,7 +604,7 @@ export default function CaseStudyDetailTemplate({
                     {m.label}
                   </div>
                   {m.sub && (
-                    <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 12.5, color: "#71717a" }}>
+                    <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 12.5, color: "#8e8e98" }}>
                       {m.sub}
                     </div>
                   )}
@@ -627,11 +627,11 @@ export default function CaseStudyDetailTemplate({
               }}
             >
               <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 14, flexWrap: "wrap" }}>
-                <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: accent, letterSpacing: ".08em", textTransform: "uppercase", fontWeight: 700 }}>
+                <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: accent, letterSpacing: ".08em", textTransform: "uppercase", fontWeight: 700 }}>
                   {isCs ? "REFERENCE KLIENTA" : "CLIENT REFERENCE"}
                 </span>
                 {detail.clientName && (
-                  <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: "#d4d4d8", border: "1px solid rgba(255,255,255,0.12)", background: "rgba(255,255,255,0.04)", padding: "2px 8px", borderRadius: 4 }}>
+                  <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#d4d4d8", border: "1px solid rgba(255,255,255,0.12)", background: "rgba(255,255,255,0.04)", padding: "2px 8px", borderRadius: 4 }}>
                     {detail.clientName}
                   </span>
                 )}
@@ -661,7 +661,7 @@ export default function CaseStudyDetailTemplate({
         {/* Tech Stack Chips */}
         <section style={{ marginBottom: 48, padding: "20px 24px", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 14, background: "rgba(255,255,255,0.02)" }}>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 12 }}>
-            <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#71717a", textTransform: "uppercase", letterSpacing: ".06em", fontWeight: 700 }}>
+            <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#8e8e98", textTransform: "uppercase", letterSpacing: ".06em", fontWeight: 700 }}>
               {isCs ? "TECHNOLOGICKÝ STACK:" : "TECH STACK:"}
             </span>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
@@ -773,7 +773,7 @@ export default function CaseStudyDetailTemplate({
                 fontWeight: 700,
               }}
             >
-              {isCs ? "Všechna ukázková řešení →" : "All Showcases →"}
+              {isCs ? "Všechny projekty →" : "All Projects →"}
             </Link>
           </div>
 
@@ -803,7 +803,7 @@ export default function CaseStudyDetailTemplate({
                 }}
               >
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
-                  <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10, color: accent, textTransform: "uppercase", fontWeight: 700 }}>
+                  <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: accent, textTransform: "uppercase", fontWeight: 700 }}>
                     {rc.sectorLabel}
                   </span>
                   <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 12, fontWeight: 750, color: "#fafafa" }}>
@@ -828,7 +828,7 @@ export default function CaseStudyDetailTemplate({
         lang={lang}
         onOpenAudit={() => setAuditModalOpen(true)}
         badge={isCs ? "KONZULTACE ZDARMA · 30 MIN" : "FREE 30-MIN CONSULTATION"}
-        title={detail.title.length > 32 ? (isCs ? "Přímo s inženýrem, který to staví" : "Direct with the engineer") : detail.title}
+        title={detail.title.length > 32 ? (isCs ? "Přímo s lidmi, kteří rozumí provozu" : "Straight with people who understand operations") : detail.title}
       />
 
       {/* In-Place Audit & Calendly Modal */}

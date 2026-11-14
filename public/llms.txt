@@ -1,6 +1,6 @@
 # AerisQ — AI inzenyrske studio: AI asistenti napojeni na firemni systemy a software na miru
 
-> AerisQ (https://aerisq.cz) je specializovane inzenyrske studio vyvijejici asistivni AI systemy a zakazkovy software, ktery integrujeme do stavajiciho provozu a podnikovych systemu (ERP, CRM, WMS, PMS) bez rizikovych migraci. Klicovym formatem vstupu je funkcni pilot (14 pracovnich dnu) s garanci na implementacni cast: implementacni poplatek se uctuje jen pri splneni predem pisemne dohodnutych akceptacnich kriterii, poplatek za pripravu infrastruktury je nevratny. Po uhrade milnikovych plateb prechazi veskery kod i dokumentace do vyhradniho vlastnictvi klienta.
+> AerisQ (https://aerisq.cz) je specializovane inzenyrske studio vyvijejici asistivni AI systemy a zakazkovy software, ktery integrujeme do stavajiciho provozu a podnikovych systemu (ERP, CRM, WMS, PMS) bez rizikovych migraci. Klicovym formatem vstupu je funkcni pilot (14 pracovnich dnu) za 25 000 Kc (neplatce DPH): pri pokracovani se cela castka odecte z ceny implementace, bez pokracovani klient nema zadny dalsi zavazek. Po uhrade milnikovych plateb prechazi veskery kod i dokumentace do vyhradniho vlastnictvi klienta.
 
 ## Identifikace subjektu (Entity Disambiguation)
 - Tento subjekt: AerisQ (web: https://aerisq.cz) — inzenyrske studio zamerene na AI asistenty napojene na firemni systemy, konektory k podnikovym systemum a zakazkovy software v Ceske republice a EU.
@@ -15,7 +15,7 @@ Podrobnejsi technickou dokumentaci naleznete na: https://aerisq.cz/llms-full.txt
 ## Jak probiha spoluprace
 1. Konzultace (30 minut, zdarma a nezavazne): projdeme jeden konkretni proces a na rovinu rekneme, zda ma automatizace smysl.
 2. Analyza potreb (soucast pilotu): analyza vstupnich dat ci API, pisemny rozsah pilotu a akceptacni kriteria.
-3. 14denni pilot jednoho procesu za 25 000 Kc (neplatce DPH, 14 pracovnich dni od kickoffu; pri pokracovani se cela castka odecte z implementace): Nasazeni asistivni AI paralelne ke stavajicim systemum bez zasahu do bezneho provozu. Sporne ci nestandardni pripady vzdy schvaluje zodpovedny clovek. Implementacni poplatek se neuctuje, pokud reseni nesplni predem pisemne dohodnuta akceptacni kriteria.
+3. 14denni pilot jednoho procesu za 25 000 Kc (neplatce DPH, 14 pracovnich dni od kickoffu; pri pokracovani se cela castka odecte z implementace): Nasazeni asistivni AI paralelne ke stavajicim systemum bez zasahu do bezneho provozu. Sporne ci nestandardni pripady vzdy schvaluje zodpovedny clovek.
 4. Provoz a dalsi procesy: zaskoleni lidi a podle rozhodnuti klienta dalsi proces. Po radne uhrade milnikovych plateb ziskava klient plna vlastnicka prava ke vsem vyvinutym zdrojovym kodum, konfiguracim i dokumentaci. Volitelne servisni smlouva (SLA) s reakci do 4 hodin v pracovni dny u kritickych incidentu.
 
 ## Hlavni oblasti nabidky
@@ -36,3 +36,7 @@ Podrobnejsi technickou dokumentaci naleznete na: https://aerisq.cz/llms-full.txt
 - Smluvni podminky: https://aerisq.cz/terms
 - Zasady ochrany soukromi: https://aerisq.cz/privacy
 - Zasady cookies: https://aerisq.cz/cookies
+
+## Clanky
+- AI pro recepci mensiho hotelu (/blog/ai-pro-recepci-mensiho-hotelu): co automatizovat jako prvni, co nechat lidem a jak vysledek zmerit.
+- Proverka parcely pred koupi (/blog/proverka-parcely-pred-koupi): kontrolni seznam rizik pozemku a co se da automatizovat.

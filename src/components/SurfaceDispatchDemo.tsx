@@ -361,7 +361,7 @@ export default function SurfaceDispatchDemo({ lang }: { lang: Lang }) {
             <span
               style={{
                 fontFamily: "'Geist Mono', monospace",
-                fontSize: 10,
+                fontSize: 11,
                 color: "#34d399",
                 background: "rgba(52,211,153,0.12)",
                 border: "1px solid rgba(52,211,153,0.3)",
@@ -375,7 +375,7 @@ export default function SurfaceDispatchDemo({ lang }: { lang: Lang }) {
           </div>
 
           <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-            <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#71717a" }}>
+            <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#8e8e98" }}>
               {isEn ? "View Layer:" : "Vrstvy:"}
             </span>
             <div style={{ display: "inline-flex", background: "rgba(255,255,255,0.05)", padding: 2, borderRadius: 6, border: "1px solid rgba(255,255,255,0.1)" }}>
@@ -384,7 +384,7 @@ export default function SurfaceDispatchDemo({ lang }: { lang: Lang }) {
                 onClick={() => setViewMode("photo-hud")}
                 style={{
                   fontFamily: "'Geist Mono', monospace",
-                  fontSize: 10.5,
+                  fontSize: 11,
                   padding: "4px 10px",
                   borderRadius: 4,
                   border: "none",
@@ -402,7 +402,7 @@ export default function SurfaceDispatchDemo({ lang }: { lang: Lang }) {
                 onClick={() => setViewMode("cad-mesh")}
                 style={{
                   fontFamily: "'Geist Mono', monospace",
-                  fontSize: 10.5,
+                  fontSize: 11,
                   padding: "4px 10px",
                   borderRadius: 4,
                   border: "none",
@@ -420,12 +420,12 @@ export default function SurfaceDispatchDemo({ lang }: { lang: Lang }) {
                 onClick={() => setViewMode("2d")}
                 style={{
                   fontFamily: "'Geist Mono', monospace",
-                  fontSize: 10.5,
+                  fontSize: 11,
                   padding: "4px 10px",
                   borderRadius: 4,
                   border: "none",
                   background: is2D ? "rgba(245,158,11,0.25)" : "transparent",
-                  color: is2D ? "#f59e0b" : "#71717a",
+                  color: is2D ? "#f59e0b" : "#8e8e98",
                   cursor: "pointer",
                   fontWeight: is2D ? 700 : 500,
                   transition: "all .15s ease",
@@ -456,8 +456,8 @@ export default function SurfaceDispatchDemo({ lang }: { lang: Lang }) {
             <div
               style={{
                 fontFamily: "'Geist Mono', monospace",
-                fontSize: 10.5,
-                color: "#71717a",
+                fontSize: 11,
+                color: "#8e8e98",
                 letterSpacing: ".06em",
                 textTransform: "uppercase",
                 padding: "4px 6px 2px",
@@ -505,7 +505,7 @@ export default function SurfaceDispatchDemo({ lang }: { lang: Lang }) {
                     <span
                       style={{
                         fontFamily: "'Geist Mono', monospace",
-                        fontSize: 9.5,
+                        fontSize: 11,
                         color: isActive ? "#34d399" : "#a1a1aa",
                         letterSpacing: ".04em",
                         textTransform: "uppercase",
@@ -520,8 +520,8 @@ export default function SurfaceDispatchDemo({ lang }: { lang: Lang }) {
                     <span
                       style={{
                         fontFamily: "'Geist Mono', monospace",
-                        fontSize: 9.5,
-                        color: hasConfirmed ? "#34d399" : "#71717a",
+                        fontSize: 11,
+                        color: hasConfirmed ? "#34d399" : "#8e8e98",
                         fontWeight: 600,
                       }}
                     >
@@ -705,7 +705,7 @@ export default function SurfaceDispatchDemo({ lang }: { lang: Lang }) {
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 10, position: "relative", zIndex: 3 }}>
                     <div>
                       <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                        <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: "#34d399", letterSpacing: ".06em", textTransform: "uppercase", fontWeight: 700 }}>
+                        <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#34d399", letterSpacing: ".06em", textTransform: "uppercase", fontWeight: 700 }}>
                           {!is2D
                             ? isPhotoHud
                               ? isEn
@@ -718,7 +718,7 @@ export default function SurfaceDispatchDemo({ lang }: { lang: Lang }) {
                               ? "Standard 2D Cadastral Footprint (Underestimated Flat Area)"
                               : "Standardní 2D půdorys z katastru (Podstřelená plochá výměra)"}
                         </span>
-                        <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 9.5, color: "#34d399", background: "rgba(52,211,153,0.12)", border: "1px solid rgba(52,211,153,0.3)", padding: "1px 6px", borderRadius: 3 }}>
+                        <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#34d399", background: "rgba(52,211,153,0.12)", border: "1px solid rgba(52,211,153,0.3)", padding: "1px 6px", borderRadius: 3 }}>
                           {scenario.pointsCloudCount.toLocaleString()} {isEn ? "pts" : "bodů"}
                         </span>
                       </div>
@@ -730,7 +730,7 @@ export default function SurfaceDispatchDemo({ lang }: { lang: Lang }) {
                     <div style={{ textAlign: "right" }}>
                       <div style={{ display: "flex", alignItems: "baseline", justifyContent: "flex-end", gap: 6 }}>
                         {is2D && (
-                          <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 14, color: "#71717a", textDecoration: "line-through" }}>
+                          <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 14, color: "#8e8e98", textDecoration: "line-through" }}>
                             {scenario.realArea3D} m²
                           </span>
                         )}
@@ -738,7 +738,7 @@ export default function SurfaceDispatchDemo({ lang }: { lang: Lang }) {
                           {displayedArea} m²
                         </span>
                       </div>
-                      <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: "#a1a1aa", marginTop: 3 }}>
+                      <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#a1a1aa", marginTop: 3 }}>
                         {!is2D
                           ? scenario.pitchAngle > 0
                             ? isEn
@@ -772,11 +772,11 @@ export default function SurfaceDispatchDemo({ lang }: { lang: Lang }) {
                               background: photoOpacity === btn.val ? "rgba(52,211,153,0.2)" : "rgba(255,255,255,0.05)",
                               border: "1px solid",
                               borderColor: photoOpacity === btn.val ? "rgba(52,211,153,0.5)" : "rgba(255,255,255,0.1)",
-                              color: photoOpacity === btn.val ? "#34d399" : "#71717a",
+                              color: photoOpacity === btn.val ? "#34d399" : "#8e8e98",
                               borderRadius: 4,
                               padding: "1px 6px",
                               cursor: "pointer",
-                              fontSize: 10,
+                              fontSize: 11,
                             }}
                           >
                             {btn.label}
@@ -792,11 +792,11 @@ export default function SurfaceDispatchDemo({ lang }: { lang: Lang }) {
                             background: showPointsCloud ? "rgba(52,211,153,0.15)" : "rgba(255,255,255,0.05)",
                             border: "1px solid",
                             borderColor: showPointsCloud ? "rgba(52,211,153,0.4)" : "rgba(255,255,255,0.1)",
-                            color: showPointsCloud ? "#34d399" : "#71717a",
+                            color: showPointsCloud ? "#34d399" : "#8e8e98",
                             borderRadius: 4,
                             padding: "2px 8px",
                             cursor: "pointer",
-                            fontSize: 10,
+                            fontSize: 11,
                             fontFamily: "'Geist Mono', monospace",
                           }}
                         >
@@ -1326,7 +1326,7 @@ export default function SurfaceDispatchDemo({ lang }: { lang: Lang }) {
                   >
                     <div style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
                       <div>
-                        <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10, color: "#71717a", textTransform: "uppercase" }}>
+                        <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#8e8e98", textTransform: "uppercase" }}>
                           {isEn ? "Vision AI Surface:" : "Detekce krytiny (Vision LLM):"}{" "}
                         </span>
                         <span style={{ fontFamily: "'Geist', sans-serif", fontSize: 12, fontWeight: 600, color: "#ffffff" }}>
@@ -1334,7 +1334,7 @@ export default function SurfaceDispatchDemo({ lang }: { lang: Lang }) {
                         </span>
                       </div>
                       <div>
-                        <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10, color: "#71717a", textTransform: "uppercase" }}>
+                        <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#8e8e98", textTransform: "uppercase" }}>
                           {isEn ? "Contamination:" : "Znečištění:"}{" "}
                         </span>
                         <span style={{ fontFamily: "'Geist', sans-serif", fontSize: 12, color: "#d4d4d8" }}>
@@ -1351,37 +1351,37 @@ export default function SurfaceDispatchDemo({ lang }: { lang: Lang }) {
                 {/* Instant Quoting Strip */}
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: 10 }}>
                   <div style={{ border: "1px solid rgba(255,255,255,0.08)", borderRadius: 10, background: "rgba(255,255,255,0.02)", padding: "12px 14px" }}>
-                    <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10, color: "#71717a", textTransform: "uppercase" }}>
+                    <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#8e8e98", textTransform: "uppercase" }}>
                       {isEn ? "Preliminary Quote" : "Předkalkulace celkem"}
                     </div>
                     <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 17, fontWeight: 800, color: "#ffffff", marginTop: 2 }}>
                       {scenario.targetPrice.toLocaleString("cs-CZ")} Kč bez DPH
                     </div>
-                    <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10, color: "#34d399", marginTop: 2 }}>
+                    <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#34d399", marginTop: 2 }}>
                       {isEn ? "Ready in 7 seconds" : "Spočteno do 7 sekund"}
                     </div>
                   </div>
 
                   <div style={{ border: "1px solid rgba(255,255,255,0.08)", borderRadius: 10, background: "rgba(255,255,255,0.02)", padding: "12px 14px" }}>
-                    <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10, color: "#71717a", textTransform: "uppercase" }}>
+                    <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#8e8e98", textTransform: "uppercase" }}>
                       {isEn ? "50% Upfront Deposit" : "Záloha 50 % při podpisu"}
                     </div>
                     <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 17, fontWeight: 800, color: "#34d399", marginTop: 2 }}>
                       {(scenario.targetPrice / 2).toLocaleString("cs-CZ")} Kč
                     </div>
-                    <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10, color: "#a1a1aa", marginTop: 2 }}>
+                    <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#a1a1aa", marginTop: 2 }}>
                       {isEn ? "Auto-billed after call" : "Automatické vystavení po hovoru"}
                     </div>
                   </div>
 
                   <div style={{ border: "1px solid rgba(255,255,255,0.08)", borderRadius: 10, background: "rgba(255,255,255,0.02)", padding: "12px 14px" }}>
-                    <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10, color: "#71717a", textTransform: "uppercase" }}>
+                    <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#8e8e98", textTransform: "uppercase" }}>
                       {isEn ? "Sales Response Time" : "Rychlost reakce obchodu"}
                     </div>
                     <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 17, fontWeight: 800, color: "#34d399", marginTop: 2 }}>
                       {isEn ? "< 2 minutes" : "Do 2 minut"}
                     </div>
-                    <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10, color: "#a1a1aa", marginTop: 2 }}>
+                    <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#a1a1aa", marginTop: 2 }}>
                       {isEn ? "Calling with verified m²" : "Hovor s ověřenou výměrou"}
                     </div>
                   </div>
@@ -1480,7 +1480,7 @@ export default function SurfaceDispatchDemo({ lang }: { lang: Lang }) {
                   {/* Route Steps Description */}
                   <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 10, marginTop: 10, borderTop: "1px solid rgba(255,255,255,0.08)", paddingTop: 12 }}>
                     <div>
-                      <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10, color: "#71717a", textTransform: "uppercase" }}>
+                      <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#8e8e98", textTransform: "uppercase" }}>
                         {isEn ? "Morning Job" : "1. Ranní dokončení"}
                       </div>
                       <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 12.5, color: "#d4d4d8", marginTop: 2 }}>
@@ -1489,7 +1489,7 @@ export default function SurfaceDispatchDemo({ lang }: { lang: Lang }) {
                     </div>
 
                     <div>
-                      <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10, color: "#34d399", textTransform: "uppercase", fontWeight: 700 }}>
+                      <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#34d399", textTransform: "uppercase", fontWeight: 700 }}>
                         {isEn ? "Current Work Window" : "2. Realizační okno"}
                       </div>
                       <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 12.5, color: "#ffffff", fontWeight: 600, marginTop: 2 }}>
@@ -1498,7 +1498,7 @@ export default function SurfaceDispatchDemo({ lang }: { lang: Lang }) {
                     </div>
 
                     <div>
-                      <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10, color: "#38bdf8", textTransform: "uppercase" }}>
+                      <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#38bdf8", textTransform: "uppercase" }}>
                         {isEn ? "Overnight Lodging" : "3. Nocleh a páteční uzel"}
                       </div>
                       <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 12.5, color: "#d4d4d8", marginTop: 2 }}>
@@ -1512,10 +1512,10 @@ export default function SurfaceDispatchDemo({ lang }: { lang: Lang }) {
                 <div style={{ display: "grid", gridTemplateColumns: "1.2fr 0.8fr", gap: 10 }}>
                   <div style={{ border: "1px solid rgba(255,255,255,0.08)", borderRadius: 10, background: "rgba(255,255,255,0.02)", padding: "12px 16px" }}>
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 4 }}>
-                      <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: "#71717a", textTransform: "uppercase" }}>
+                      <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#8e8e98", textTransform: "uppercase" }}>
                         {isEn ? "Assigned Vehicle & Equipment Fleet" : "Přiřazený vůz & technologické vybavení"}
                       </span>
-                      <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 9.5, color: "#34d399", background: "rgba(52,211,153,0.15)", padding: "1px 6px", borderRadius: 3, fontWeight: 700 }}>
+                      <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#34d399", background: "rgba(52,211,153,0.15)", padding: "1px 6px", borderRadius: 3, fontWeight: 700 }}>
                         {scenario.fleetCode}
                       </span>
                     </div>
@@ -1528,7 +1528,7 @@ export default function SurfaceDispatchDemo({ lang }: { lang: Lang }) {
                   </div>
 
                   <div style={{ border: "1px solid rgba(52,211,153,0.2)", borderRadius: 10, background: "rgba(52,211,153,0.04)", padding: "12px 16px" }}>
-                    <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: "#34d399", textTransform: "uppercase", marginBottom: 4, fontWeight: 700 }}>
+                    <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#34d399", textTransform: "uppercase", marginBottom: 4, fontWeight: 700 }}>
                       {isEn ? "Zero-Backtracking Clustering" : "Shlukování montážních part"}
                     </div>
                     <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 12, color: "#fafafa", lineHeight: 1.45 }}>
@@ -1553,39 +1553,39 @@ export default function SurfaceDispatchDemo({ lang }: { lang: Lang }) {
                   <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(130px, 1fr))", gap: 10 }}>
                     {/* Step 1 */}
                     <div style={{ border: "1px solid rgba(52,211,153,0.4)", borderRadius: 8, background: "rgba(52,211,153,0.08)", padding: "10px 12px" }}>
-                      <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 9.5, color: "#34d399", fontWeight: 700 }}>1. KATASTR & 3D</div>
+                      <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#34d399", fontWeight: 700 }}>1. KATASTR & 3D</div>
                       <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 12, fontWeight: 600, color: "#ffffff", marginTop: 2 }}>{displayedArea} m² ověřeno</div>
-                      <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 9.5, color: "#a1a1aa", marginTop: 2 }}>Do 7 s</div>
+                      <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#a1a1aa", marginTop: 2 }}>Do 7 s</div>
                     </div>
 
                     {/* Step 2 */}
                     <div style={{ border: isConfirmed ? "1px solid rgba(52,211,153,0.5)" : "1px solid rgba(255,255,255,0.12)", borderRadius: 8, background: isConfirmed ? "rgba(52,211,153,0.12)" : "rgba(255,255,255,0.03)", padding: "10px 12px" }}>
-                      <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 9.5, color: isConfirmed ? "#34d399" : "#fafafa", fontWeight: 700 }}>2. ZÁLOHA 50 %</div>
+                      <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: isConfirmed ? "#34d399" : "#fafafa", fontWeight: 700 }}>2. ZÁLOHA 50 %</div>
                       <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 12, fontWeight: 600, color: "#ffffff", marginTop: 2 }}>{(scenario.targetPrice / 2).toLocaleString("cs-CZ")} Kč</div>
-                      <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 9.5, color: isConfirmed ? "#34d399" : "#71717a", marginTop: 2 }}>
+                      <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: isConfirmed ? "#34d399" : "#8e8e98", marginTop: 2 }}>
                         {isConfirmed ? (isEn ? "Issued & paired" : "Vystaveno & spárováno") : (isEn ? "Pending call" : "Po potvrzení")}
                       </div>
                     </div>
 
                     {/* Step 3 */}
                     <div style={{ border: "1px solid rgba(255,255,255,0.08)", borderRadius: 8, background: "rgba(255,255,255,0.02)", padding: "10px 12px" }}>
-                      <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 9.5, color: "#a1a1aa" }}>3. PŘEDÁNÍ DÍLA</div>
+                      <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#a1a1aa" }}>3. PŘEDÁNÍ DÍLA</div>
                       <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 12, fontWeight: 600, color: "#d4d4d8", marginTop: 2 }}>Digitální protokol</div>
-                      <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 9.5, color: "#71717a", marginTop: 2 }}>Podpis na mobilu</div>
+                      <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#8e8e98", marginTop: 2 }}>Podpis na mobilu</div>
                     </div>
 
                     {/* Step 4 */}
                     <div style={{ border: "1px solid rgba(255,255,255,0.08)", borderRadius: 8, background: "rgba(255,255,255,0.02)", padding: "10px 12px" }}>
-                      <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 9.5, color: "#a1a1aa" }}>4. DOPLATEK 50 %</div>
+                      <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#a1a1aa" }}>4. DOPLATEK 50 %</div>
                       <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 12, fontWeight: 600, color: "#d4d4d8", marginTop: 2 }}>{(scenario.targetPrice / 2).toLocaleString("cs-CZ")} Kč</div>
-                      <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 9.5, color: "#71717a", marginTop: 2 }}>Po předání</div>
+                      <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#8e8e98", marginTop: 2 }}>Po předání</div>
                     </div>
 
                     {/* Step 5 */}
                     <div style={{ border: "1px solid rgba(56,189,248,0.3)", borderRadius: 8, background: "rgba(56,189,248,0.05)", padding: "10px 12px" }}>
-                      <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 9.5, color: "#38bdf8", fontWeight: 700 }}>5. FOLLOW-UP</div>
+                      <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#38bdf8", fontWeight: 700 }}>5. FOLLOW-UP</div>
                       <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 12, fontWeight: 600, color: "#ffffff", marginTop: 2 }}>Google recenze</div>
-                      <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 9.5, color: "#38bdf8", marginTop: 2 }}>T+7 & T+14 dní</div>
+                      <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#38bdf8", marginTop: 2 }}>T+7 & T+14 dní</div>
                     </div>
                   </div>
                 </div>
@@ -1595,10 +1595,10 @@ export default function SurfaceDispatchDemo({ lang }: { lang: Lang }) {
                   {/* Staged Invoice Breakout with Simulated QR Code */}
                   <div style={{ border: "1px solid rgba(52,211,153,0.3)", borderRadius: 10, background: "rgba(52,211,153,0.04)", padding: "14px 16px" }}>
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
-                      <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: "#34d399", fontWeight: 700, textTransform: "uppercase" }}>
+                      <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#34d399", fontWeight: 700, textTransform: "uppercase" }}>
                         {isEn ? "STAGED BILLING & QR PAYMENT" : "DVOJÍ FAKTURACE S QR KÓDEM"}
                       </span>
-                      <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 9.5, color: "#fafafa", background: "rgba(52,211,153,0.2)", padding: "1px 6px", borderRadius: 3 }}>
+                      <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#fafafa", background: "rgba(52,211,153,0.2)", padding: "1px 6px", borderRadius: 3 }}>
                         VS #{scenario.variableSymbol}
                       </span>
                     </div>
@@ -1643,32 +1643,32 @@ export default function SurfaceDispatchDemo({ lang }: { lang: Lang }) {
                         <div style={{ fontSize: 11, color: "#a1a1aa", lineHeight: 1.4 }}>
                           QR platba SPAYD · Okamžité připsání & automatické spárování na bankovním účtu
                         </div>
-                        <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10, color: isConfirmed ? "#34d399" : "#71717a", fontWeight: 700, marginTop: 2 }}>
+                        <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: isConfirmed ? "#34d399" : "#8e8e98", fontWeight: 700, marginTop: 2 }}>
                           {isConfirmed ? "Stav: Platba spárována (3 s)" : "Stav: Připraveno k odeslání"}
                         </div>
                       </div>
                     </div>
 
-                    <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: "#34d399", marginTop: 10, paddingTop: 8, borderTop: "1px solid rgba(255,255,255,0.06)" }}>
+                    <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#34d399", marginTop: 10, paddingTop: 8, borderTop: "1px solid rgba(255,255,255,0.06)" }}>
                       {isEn ? "Direct bank sync via API: zero manual matching" : "Bankovní API: platba spárována do 3 sekund bez účetní"}
                     </div>
                   </div>
 
                   {/* Reputation Engine with SMS simulation */}
                   <div style={{ border: "1px solid rgba(255,255,255,0.08)", borderRadius: 10, background: "rgba(255,255,255,0.02)", padding: "14px 16px" }}>
-                    <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: "#38bdf8", fontWeight: 700, textTransform: "uppercase", marginBottom: 6 }}>
+                    <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#38bdf8", fontWeight: 700, textTransform: "uppercase", marginBottom: 6 }}>
                       {isEn ? "AUTOMATED REPUTATION PIPELINE" : "AUTOMATIZACE RECENZÍ & PÉČE"}
                     </div>
 
                     {/* Smartphone Message Preview */}
                     <div style={{ background: "rgba(0,0,0,0.4)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 8, padding: "8px 12px", marginTop: 6, fontSize: 11.5, color: "#d4d4d8", lineHeight: 1.45 }}>
-                      <span style={{ color: "#38bdf8", fontFamily: "'Geist Mono', monospace", fontSize: 10, display: "block", marginBottom: 2 }}>
+                      <span style={{ color: "#38bdf8", fontFamily: "'Geist Mono', monospace", fontSize: 11, display: "block", marginBottom: 2 }}>
                         SMS odeslaná v T+7 dní:
                       </span>
                       Dobrý den, děkujeme za realizaci zakázky {scenario.shortTitle.cs}. Byli jste spokojeni s kvalitou díla? Ohodnoťte nás jedním klikem na Google: aerisq.cz/g/{scenario.key}
                     </div>
 
-                    <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: "#71717a", marginTop: 8 }}>
+                    <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#8e8e98", marginTop: 8 }}>
                       {isEn
                         ? "5-star Google reviews sync directly to web; dissatisfaction alerts management immediately"
                         : "Kladné recenze se propisují na web; v případě nespokojenosti jde okamžitá SMS majiteli firmy"}
@@ -1691,7 +1691,7 @@ export default function SurfaceDispatchDemo({ lang }: { lang: Lang }) {
               }}
             >
               <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-                <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#71717a" }}>
+                <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#8e8e98" }}>
                   {isEn
                     ? "Human-in-the-Loop: sales estimator reviews calculated m² and confirms before client call"
                     : "Rozhoduje člověk: obchodník ověřuje údaje před vystavením zálohy a telefonátem"}
@@ -1772,7 +1772,7 @@ export default function SurfaceDispatchDemo({ lang }: { lang: Lang }) {
               <dt className="sr-only">{isEn ? "Parameters" : "Parametry"}</dt>
               <dd>
                 <b style={{ color: "#ffffff", fontSize: 14 }}>{text(scenario.title)}</b>
-                <small style={{ color: "#71717a", marginTop: 2 }}>{scenario.address}</small>
+                <small style={{ color: "#8e8e98", marginTop: 2 }}>{scenario.address}</small>
               </dd>
             </div>
 

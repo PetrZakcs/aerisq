@@ -136,7 +136,7 @@ export default async function CaseStudiesPage({
                           display: "inline-flex",
                           alignItems: "center",
                           fontFamily: "'Geist Mono', monospace",
-                          fontSize: 10,
+                          fontSize: 11,
                           fontWeight: 700,
                           letterSpacing: ".06em",
                           color: accent,
@@ -149,7 +149,7 @@ export default async function CaseStudiesPage({
                       >
                         {cs.kicker}
                       </span>
-                      <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#71717a", letterSpacing: ".04em" }}>
+                      <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#8e8e98", letterSpacing: ".04em" }}>
                         {cs.tag}
                       </span>
                     </div>
@@ -158,7 +158,7 @@ export default async function CaseStudiesPage({
                       <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 13, fontWeight: 700, color: "#fafafa" }}>
                         {metric.kpi}
                       </div>
-                      <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: "#71717a" }}>
+                      <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#8e8e98" }}>
                         {metric.label}
                       </div>
                     </div>
@@ -174,7 +174,7 @@ export default async function CaseStudiesPage({
                   {/* Problem & Solution Comparison */}
                   <div style={{ display: "flex", flexDirection: "column", gap: 14, marginBottom: 20 }}>
                     <div style={{ borderLeft: "2px solid #3f3f46", paddingLeft: 14 }}>
-                      <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: "#71717a", marginBottom: 4, textTransform: "uppercase", letterSpacing: ".04em" }}>
+                      <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#8e8e98", marginBottom: 4, textTransform: "uppercase", letterSpacing: ".04em" }}>
                         {t.problemLabel}
                       </div>
                       <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 13, color: "#a1a1aa", lineHeight: 1.55 }}>
@@ -182,7 +182,7 @@ export default async function CaseStudiesPage({
                       </div>
                     </div>
                     <div style={{ borderLeft: `2px solid ${accent}`, paddingLeft: 14 }}>
-                      <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: accent, marginBottom: 4, textTransform: "uppercase", letterSpacing: ".04em" }}>
+                      <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: accent, marginBottom: 4, textTransform: "uppercase", letterSpacing: ".04em" }}>
                         {t.solutionLabel}
                       </div>
                       <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 13, color: "#e4e4e7", lineHeight: 1.55 }}>
@@ -203,7 +203,7 @@ export default async function CaseStudiesPage({
                             borderRadius: 4,
                             padding: "4px 8px",
                             fontFamily: "'Geist Mono', monospace",
-                            fontSize: 10.5,
+                            fontSize: 11,
                             color: "#d4d4d8",
                             background: "rgba(255,255,255,0.02)",
                           }}

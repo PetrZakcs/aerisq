@@ -608,13 +608,13 @@ export const hospitalityContent: ByLang<PgDetailContent> = {
       "Zmapujeme provoz recepce, obchodu, kuchyně i skladu a napojíme asistivní AI přímo na vaše hotelové systémy (PMS HotelTime, Previo, Mews) a gastro pokladny: od návrhu odpovědi hostovi za 3 sekundy přes nabídky na svatby a firemní akce až po dodací listy z fotky z mobilu.",
     caseStudy: {
       kicker: "PŘÍPADOVÁ STUDIE · RESORT S 29 POKOJI",
-      title: "Menší resort, velká agenda: svatby, firemní akce, restaurace a wellness v jednom systému",
+      title: "Celý provoz resortu v jednom systému: recepce, restaurace, wellness, směny i sklad",
       desc: "Odpověď hostovi v jeho jazyce za 3 sekundy s termínem ověřeným v PMS, první verze nabídky na svatbu či firemní akci a příjemka do skladu z fotky dodacího listu. Odesílá a schvaluje váš personál.",
       kpi: "3 SEKUNDY",
       kpiLabel: "Cíl: návrh odpovědi hostovi v jeho jazyce za 3 sekundy, recepce jen schválí",
       problem: "V menším resortu dělá recepce všechno: odpovídá hostům v několika jazycích, kontroluje volné pokoje a skládá nabídky na svatby a firemní akce. Každá nabídka znamená ručně dohledat sál, pokoje i menu a poptávka zodpovězená až druhý den často odchází jinam.",
       solution: "Asistivní AI napojená na PMS ověří termín a volné pokoje a do 3 sekund připraví odpověď v jazyce hosta. U poptávky na akci rovnou poskládá první verzi nabídky ze sálu, pokojů a menu a kuchař vytěžuje dodací listy fotkou z mobilu. Odesílá vždy člověk.",
-      tags: ["Hotelové PMS (HotelTime, Previo)", "Odpověď hostovi za 3 s", "Nabídky na svatby a akce", "Dodací listy z fotky"],
+      tags: ["Odpověď hostovi za 3 s", "Upsell restaurace a wellness", "Směny a sklad s predikcí", "Obsluha stolů"],
       ctaText: "Prozkoumat ukázku pro hotel & gastro →",
       ctaUrl: "/case-studies/resort",
       demoText: "Spustit demo resortu →",
@@ -623,13 +623,14 @@ export const hospitalityContent: ByLang<PgDetailContent> = {
     strip: [
       { k: "Odpovědi hostům", pre: "Návrh odpovědi ve 20+ jazycích do 3 sekund ověřený v PMS → ", bold: "recepce jen schválí jedním klikem" },
       { k: "Svatby a akce", pre: "Poptávka na svatbu nebo firemní akci → ", bold: "první verze nabídky se sálem, pokoji a menu" },
-      { k: "Kuchyň & Sklad", pre: "Papírové dodací listy z fotky z mobilu přímo do skladu → ", bold: "příjemka hotová za 5 vteřin" },
+      { k: "Sklad & Restaurace", pre: "Co chybí, kdy co dojde a které stoly vydělávají → ", bold: "predikce a přehled obsluhy z pokladny" },
     ],
     pillars: [
-      { tag: "Recepce & Pošta", title: "Odpovědi hostům bez nočního čekání", desc: "Asistivní AI čte e-maily a zprávy z Bookingu, ověřuje volné pokoje v PMS a připravuje odpovědi v jazyce hosta. Recepční je zkontroluje a odešle jedním klikem.", items: ["Návrhy odpovědí ve 20+ jazycích za 3 sekundy", "Termín a volné pokoje ověřené v PMS", "Bez schválení recepcí hostovi nic neodejde"] },
-      { tag: "Svatby & Akce", title: "Nabídky na svatby a firemní akce hned po poptávce", desc: "Z poptávky systém vyčte počet lidí, termín a přání, ověří volný sál a pokoje a poskládá první verzi nabídky s menu a cenou. Obchod nebo recepce ji jen doladí a pošle.", items: ["Sál, pokoje a menu v jedné nabídce", "Volné termíny ověřené v PMS", "Finální cenu potvrzuje člověk"] },
-      { tag: "Kuchyň & Sklad", title: "Koordinace kuchyně se skladem & mobilní OCR dodáků", desc: "Kuchař nebo provozní vyfotí papírový dodací list mobilem. AI automaticky vytěží suroviny, jednotkové ceny a DPH a zapíše příjemku do skladového modulu. Konec nočního přepisování po zavírací době.", items: ["Vytěžení papírového dodáku z fotky z mobilu", "Spárování položek se skladem a jídelním lístkem", "Okamžitá koordinace kuchyně a obsluhy na place"] },
-      { tag: "Personál & Kapacity", title: "Plánování směn a personální kapacity podle obsazenosti", desc: "Přehled o potvrzených rezervacích hotelu, akcích a obsazenosti restaurace pomáhá manažerům sestavovat vyvážené rozpisy směn pro obsluhu, kuchyň i úklid bez zbytečných prostojů.", items: ["Rozpisy směn navržené podle reálné obsazenosti", "Předcházení přetížení personálu v provozních špičkách", "Méně prostojů v hluchých časech"] },
+      { tag: "Recepce & Akce", title: "Odpovědi hostům a nabídky na akce", desc: "Asistivní AI ověří termín a volné pokoje v PMS a do 3 sekund připraví odpověď v jazyce hosta. U svatby nebo firemní akce poskládá první nabídku ze sálu, pokojů a menu.", items: ["Odpověď ve 20+ jazycích do 3 s", "Nabídka na akci hned po poptávce", "Odesílá recepce"] },
+      { tag: "Upsell", title: "Automatická nabídka restaurace a wellness", desc: "Podle rezervace a historie hosta systém sám nabídne stůl, degustaci nebo volný termín ve wellness, před příjezdem i během pobytu.", items: ["Jen volné termíny a stoly", "Ve správnou chvíli pobytu", "Rezervace zpět do PMS"] },
+      { tag: "Směny", title: "Plánování směn podle obsazenosti", desc: "Z obsazenosti pokojů, rezervací stolů a akcí systém navrhne obsazení recepce, kuchyně, placu i úklidu. Vedoucí rozpis jen potvrdí.", items: ["Podle obsazenosti a akcí", "Všechna oddělení v jednom rozpisu", "Méně prostojů i přetížení"] },
+      { tag: "Sklad & Predikce", title: "Co je koupené, co chybí a kdy co dojde", desc: "Kuchař vyfotí dodací list a příjemka čeká ve skladu. Systém porovná nákupy s prodejem z pokladny a podle obsazenosti předpoví, kdy která surovina dojde.", items: ["Příjemka z fotky dodacího listu", "Přehled toho, co chybí", "Predikce, kdy co dojde"] },
+      { tag: "Restaurace", title: "Analýza obsluhy stolů", desc: "Z pokladny systém vyčte, které stoly jsou nejvíc obsazené, jak dlouho se čeká na objednávku a účet a jak rychle se stůl znovu obsadí.", items: ["Obsazenost jednotlivých stolů", "Rychlost obsluhy", "Obrátka stolů podle času"] },
     ],
     process: [
       { phase: "FÁZE 01", time: "1–3 pracovní dny", title: "Posouzení proveditelnosti a procesů v hotelu / gastru", desc: "Zmapujeme toky hostů, rezervací, směn a skladového hospodářství s odhadem úspor.", pill: "Součást pilotu" },
@@ -657,13 +658,13 @@ export const hospitalityContent: ByLang<PgDetailContent> = {
       "We map front-desk, dining floor, kitchen, and inventory workflows, then connect assistive AI directly to your PMS (HotelTime, Previo, Mews) and POS: from a guest reply draft in 3 seconds through wedding and corporate event proposals to delivery notes from a phone photo.",
     caseStudy: {
       kicker: "CASE STUDY · 29-ROOM RESORT",
-      title: "A Small Resort with a Big Agenda: Weddings, Corporate Events, Dining and Spa in One System",
+      title: "The Whole Resort in One System: Front Desk, Restaurant, Spa, Shifts and Stock",
       desc: "A reply in the guest's language within 3 seconds with dates verified in the PMS, a first proposal for a wedding or corporate event, and stock receipts from phone photos. Your staff always review and approve.",
       kpi: "3 SECONDS",
       kpiLabel: "Target: guest reply drafted in their language in 3 seconds, front desk approves in one click",
       problem: "In a smaller resort the front desk does everything: answers guests in several languages, checks free rooms and builds proposals for weddings and corporate events. Each proposal means finding a hall, rooms and a menu by hand, and an inquiry answered the next day often goes elsewhere.",
       solution: "Assistive AI connected to the PMS checks dates and free rooms and drafts a reply in the guest's language within 3 seconds. For an event inquiry it assembles a first proposal from hall, rooms and menu, and the chef captures delivery notes with a phone photo. A person always sends.",
-      tags: ["Hotel PMS (HotelTime, Previo)", "Guest reply in 3 s", "Wedding & event proposals", "Mobile delivery OCR"],
+      tags: ["Guest reply in 3 s", "Restaurant & spa upsell", "Shifts and stock prediction", "Table service"],
       ctaText: "Explore Hotel & Gastro Showcase →",
       ctaUrl: "/case-studies/resort?lang=en",
       demoText: "Explore Live Resort Preview →",
@@ -672,13 +673,14 @@ export const hospitalityContent: ByLang<PgDetailContent> = {
     strip: [
       { k: "Guest Replies", pre: "Native-language reply draft in 3 seconds verified in PMS → ", bold: "staff approves in one click" },
       { k: "Weddings & Events", pre: "A wedding or corporate event inquiry → ", bold: "a first proposal with hall, rooms and menu" },
-      { k: "Kitchen & Inventory", pre: "Paper delivery notes photographed on mobile straight into stock → ", bold: "receipt staged in 5 seconds" },
+      { k: "Stock & Restaurant", pre: "What is missing, what runs out when and which tables earn most → ", bold: "prediction and service overview from the POS" },
     ],
     pillars: [
-      { tag: "Front Desk & Inbox", title: "Guest Replies Without Overnight Waiting", desc: "Assistive AI reads emails and Booking messages, checks free rooms in the PMS and drafts replies in the guest's language. The receptionist reviews and sends in one click.", items: ["Drafts in 20+ languages in 3 seconds", "Dates and free rooms checked in the PMS", "Nothing reaches a guest without front-desk approval"] },
-      { tag: "Weddings & Events", title: "Wedding and Corporate Event Proposals Right After the Inquiry", desc: "From the inquiry the system reads headcount, date and wishes, checks a free hall and rooms and assembles a first proposal with menu and price. Sales or the front desk only fine-tunes and sends it.", items: ["Hall, rooms and menu in one proposal", "Free dates checked in the PMS", "A person confirms the final price"] },
-      { tag: "Kitchen & Stock", title: "Kitchen-to-Stock Coordination & Mobile Delivery OCR", desc: "Kitchen staff snaps a photo of a paper delivery note on a phone. AI reconciles items, unit prices, and VAT into POS inventory for review. Eliminates late-night retyping after closing.", items: ["Paper delivery note extraction from a mobile photo", "Automated stock and menu recipe reconciliation", "Real-time sync between dining floor and kitchen"] },
-      { tag: "Staffing & Roster", title: "Occupancy-Driven Shift Scheduling & Capacity Planning", desc: "Occupancy forecasts from confirmed room reservations and dining bookings help managers assemble balanced shift rosters for waitstaff, kitchen, and housekeeping without costly idle hours.", items: ["Shift rosters matched to projected guest volume", "Prevention of staff burnout during operational surges", "Fewer idle hours during quiet periods"] },
+      { tag: "Front Desk & Events", title: "Guest Replies and Event Proposals", desc: "Assistive AI checks dates and free rooms in the PMS and drafts a reply in the guest's language within 3 seconds. For a wedding or corporate event it assembles a first proposal from hall, rooms and menu.", items: ["Reply in 20+ languages within 3 s", "Event proposal right after the inquiry", "The front desk sends it"] },
+      { tag: "Upsell", title: "Automatic Restaurant and Spa Offers", desc: "Based on the booking and guest history the system offers a table, a tasting or a free spa slot by itself, before arrival and during the stay.", items: ["Only free slots and tables", "At the right moment of the stay", "Booking written back to the PMS"] },
+      { tag: "Shifts", title: "Shift Planning from Occupancy", desc: "From room occupancy, table bookings and events the system suggests staffing for the front desk, kitchen, floor and housekeeping. The manager only confirms.", items: ["Based on occupancy and events", "All departments in one roster", "Fewer idle hours and overloads"] },
+      { tag: "Stock & Prediction", title: "What Was Bought, What Is Missing and When It Runs Out", desc: "The chef photographs a delivery note and the receipt is waiting in stock. The system compares purchases with POS sales and predicts from occupancy when each ingredient runs out.", items: ["Receipt from a delivery-note photo", "Overview of what is missing", "Prediction of what runs out when"] },
+      { tag: "Restaurant", title: "Table Service Analytics", desc: "From the POS the system reads which tables are busiest, how long guests wait for ordering and the bill, and how quickly a table is seated again.", items: ["Occupancy of each table", "Service speed", "Table turnover by time of day"] },
     ],
     process: [
       { phase: "PHASE 01", time: "1–3 business days", title: "Hospitality feasibility review & process scoping", desc: "We map guest, reservation, shift, and inventory flows with concrete time and cost savings.", pill: "Part of the pilot" },
@@ -708,9 +710,9 @@ export const realestateContent: ByLang<PgDetailContent> = {
     heroSub:
       "Od sledování katastru ČÚZK a prvního prověření parcel přes vytěžování výkazů výměr (RTS, KROS) a mobilní stavební deník až po rychlejší odpovědi zájemcům a správu smluv. Akvizice, stavbyvedoucí, kalkulanti i vedení pracují nad jedním systémem.",
     caseStudy: {
-      kicker: "UKÁZKOVÉ ŘEŠENÍ · REALITY & DEVELOPMENT",
+      kicker: "PŘÍPADOVÁ STUDIE · V PROVOZU U DEVELOPERA",
       title: "Od inzerátu po stavbu: katastr, záplavy, terén a stavby ve 3D v jednom systému",
-      desc: "Ukázkový systém pro investice a stavby: najde příležitosti, ke každé ukáže katastr, záplavové území a terén, připraví inženýrské posouzení pro akviziční tým a rozpracované stavby ukáže ve 3D.",
+      desc: "Systém pro investice a stavby, který běží v provozu u developera: najde příležitosti, ke každé ukáže katastr, záplavové území a terén, připraví inženýrské posouzení pro akviziční tým a rozpracované stavby ukáže ve 3D.",
       kpi: "RIZIKA PŘED KOUPÍ",
       kpiLabel: "Cíl: katastr, záplavy a terén v jednom přehledu, rozhoduje člověk",
       problem: "Katastr, insolvence, záplavové mapy a terén se dohledávají ručně v různých zdrojích a podstatná rizika se často ukážou až po koupi. Stav rozpracovaných staveb zná vedení jen z telefonátů a fotek v chatu.",
@@ -748,7 +750,7 @@ export const realestateContent: ByLang<PgDetailContent> = {
       { q: "Zvládnou nástroj ovládat stavbyvedoucí v terénu i makléři?", a: "Ano. Rozhraní navrhujeme pro mobilní telefony — stačí namluvit hlasovou poznámku, nahrát fotku z telefonu nebo zadat parcelní číslo." },
       { q: "Na jaké rozpočtové a CRM programy se umíte napojit?", a: "Umíme se napojit na standardní rozpočtové formáty a exporty (RTS, KROS, Aspe i vlastní Excel matice). CRM a realitní systémy, například Realman, Salesforce nebo Pipedrive, napojujeme přes REST API a webhooky, pokud je systém nabízí. Konkrétní možnosti prověříme na konzultaci." },
       { q: "Jak chráníte citlivé akviziční plány a ceny nemovitostí?", a: "Nepoužíváme klientská data k trénování žádných veřejných modelů. Podle citlivosti běží systém ve vaší izolované infrastruktuře, nebo přes enterprise API s dohodnutým nulovým ukládáním (Zero Retention)." },
-      { q: "Jak rychle můžeme systém nasadit na běžící projekt?", a: "Úvodní posouzení proveditelnosti trvá 1–3 dny, funkční pilotní modul nasazujeme do 14 pracovních dnů od schválení specifikace." },
+      { q: "Jak rychle můžeme systém nasadit na běžící projekt?", a: "Po 30minutové konzultaci zdarma nasadíme pilot za 25 000 Kč: analýzu potřeb i první funkční modul zvládneme do 14 pracovních dnů. Když pokračujete, celou částku odečteme z implementace." },
     ],
   },
   en: {
@@ -757,7 +759,7 @@ export const realestateContent: ByLang<PgDetailContent> = {
     heroSub:
       "From cadastral scouting and parcel due diligence via CUZK to automated bill-of-quantities parsing (RTS, KROS), voice-driven site daily logs, instant buyer inquiry routing, and lease management. We unite acquisitions, quantity surveyors, site managers, and executive leadership into a single high-velocity data flow.",
     caseStudy: {
-      kicker: "SOLUTION SHOWCASE · REAL ESTATE & DEVELOPMENT",
+      kicker: "CASE STUDY · LIVE AT A DEVELOPER",
       title: "From Listing to Building Site: Cadastre, Flood Risk, Terrain and Sites in 3D in One System",
       desc: "A solution showcase for real estate and construction: it finds opportunities, shows the cadastre, flood zone and terrain of each, compiles an engineering assessment for the acquisition team, and shows ongoing builds in 3D.",
       kpi: "RISKS BEFORE PURCHASE",
@@ -797,7 +799,7 @@ export const realestateContent: ByLang<PgDetailContent> = {
       { q: "Can site foremen and sales brokers easily use the software?", a: "Yes. The UI is built specifically for mobile phones in high-pressure environments — voice dictation, phone camera uploads, and 1-tap parcel searches." },
       { q: "Which estimating systems and CRMs can you integrate with?", a: "We can integrate with standard estimating exports and formats (RTS, KROS, Aspe, or custom Excel sheets). CRM and property platforms such as Realman, Salesforce, or Pipedrive connect via REST APIs and webhooks where available. We check the specifics during the consultation." },
       { q: "How are confidential land deals and pricing models secured?", a: "Your business secrets are never used to train external AI models. Depending on sensitivity, the system runs in your isolated environment or through enterprise APIs with agreed zero retention." },
-      { q: "How fast can we roll out a pilot to an active construction site?", a: "Preliminary feasibility takes 1–3 days; the first working pilot runs live in production within 14 business days from specification sign-off." },
+      { q: "How fast can we roll out a pilot to an active construction site?", a: "After a free 30-minute consultation we run a 25,000 CZK pilot: the needs analysis and the first working module within 14 business days. If you continue, the full amount is credited to the implementation." },
     ],
   },
 };
@@ -849,7 +851,7 @@ export const ecommerceContent: ByLang<PgDetailContent> = {
       { q: "Musíme měnit náš e-shop nebo platformu?", a: "Ne. Naše integrační agenty stavíme přímo nad vaší stávající e-shopovou platformou nebo vlastním e-shopem přes standardní webhooks a API." },
       { q: "Jak se napojujete na dopravce a Balíkobot?", a: "Pro klienty připravujeme integrace přes přímá API dopravců nebo Balíkobot middleware, což umožňuje tisk štítků bez ručního přepisování dat." },
       { q: "Zvládne systém vánoční špičky a Black Friday?", a: "Na špičky architekturu dimenzujeme podle vašich objemů a zátěž otestujeme ještě před sezónou." },
-      { q: "Jak dlouho trvá nasazení do běžícího provozu?", a: "Úvodní posouzení trvá 1–3 dny, funkční pilot na vybraný proces nasazujeme do 14 pracovních dnů bez zásahu do běžného prodeje." },
+      { q: "Jak dlouho trvá nasazení do běžícího provozu?", a: "Po 30minutové konzultaci zdarma nasadíme pilot za 25 000 Kč: analýzu potřeb i funkční automatizaci vybraného procesu do 14 pracovních dnů, bez zásahu do běžného provozu. Když pokračujete, celou částku odečteme z implementace." },
     ],
   },
   en: {
@@ -898,7 +900,7 @@ export const ecommerceContent: ByLang<PgDetailContent> = {
       { q: "Do we need to switch e-commerce platforms?", a: "No. We integrate directly on top of your existing e-commerce platform or custom store via webhooks and standard APIs." },
       { q: "How do you connect to shipping couriers?", a: "We build direct integrations via carrier APIs or Balíkobot middleware, enabling instant label printing without manual data entry." },
       { q: "Can the system handle holiday peak volumes?", a: "We size the architecture for your volumes and load-test it before the season." },
-      { q: "How quickly can this be deployed to a live warehouse?", a: "Preliminary feasibility takes 1–3 days, and the first pilot deploys within 14 business days with zero operational downtime." },
+      { q: "How quickly can this be deployed to a live warehouse?", a: "After a free 30-minute consultation we run a 25,000 CZK pilot: the needs analysis and the first automation within 14 business days, with no operational downtime. If you continue, the full amount is credited to the implementation." },
     ],
   },
 };

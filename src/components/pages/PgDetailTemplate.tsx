@@ -122,7 +122,7 @@ export default function PgDetailTemplate({
           <div className="pg-strip-inner">
             {content.strip.map((item) => (
               <div className="pg-strip-item" key={item.k}>
-                <div className="k" style={{ fontFamily: "'Geist Mono', monospace", color: accent, fontSize: 10.5, letterSpacing: ".06em" }}>{item.k}</div>
+                <div className="k" style={{ fontFamily: "'Geist Mono', monospace", color: accent, fontSize: 11, letterSpacing: ".06em" }}>{item.k}</div>
                 <div className="v" style={{ fontFamily: "'Geist', sans-serif", fontSize: 14, color: "#d4d4d8" }}>
                   {item.pre}
                   <span className="bold" style={{ color: "#ffffff", fontWeight: 700, marginLeft: item.pre ? 4 : 0 }}>{item.bold}</span>
@@ -276,7 +276,7 @@ export default function PgDetailTemplate({
                       {content.caseStudy.kpi}
                     </div>
                     {content.caseStudy.kpiLabel && (
-                      <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: "#a1a1aa", marginTop: 4, letterSpacing: ".04em", textTransform: "uppercase" }}>
+                      <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#a1a1aa", marginTop: 4, letterSpacing: ".04em", textTransform: "uppercase" }}>
                         {content.caseStudy.kpiLabel}
                       </div>
                     )}
@@ -298,13 +298,13 @@ export default function PgDetailTemplate({
                   {content.caseStudy.problem && (
                     <div
                       style={{
-                        borderLeft: "2px solid #71717a",
+                        borderLeft: "2px solid #8e8e98",
                         background: "rgba(255, 255, 255, 0.02)",
                         borderRadius: "0 12px 12px 0",
                         padding: "16px 18px",
                       }}
                     >
-                      <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: "#71717a", marginBottom: 6, textTransform: "uppercase", letterSpacing: ".05em", fontWeight: 700 }}>
+                      <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#8e8e98", marginBottom: 6, textTransform: "uppercase", letterSpacing: ".05em", fontWeight: 700 }}>
                         {t.problemLabel || "PROBLÉM V BĚŽNÉM PROVOZU"}
                       </div>
                       <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 13.5, color: "#a1a1aa", lineHeight: 1.6 }}>
@@ -321,7 +321,7 @@ export default function PgDetailTemplate({
                         padding: "16px 18px",
                       }}
                     >
-                      <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: accent, marginBottom: 6, textTransform: "uppercase", letterSpacing: ".05em", fontWeight: 700 }}>
+                      <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: accent, marginBottom: 6, textTransform: "uppercase", letterSpacing: ".05em", fontWeight: 700 }}>
                         {t.solutionLabel || "ŘEŠENÍ S AERISQ"}
                       </div>
                       <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 13.5, color: "#e4e4e7", lineHeight: 1.6 }}>
@@ -591,7 +591,7 @@ export default function PgDetailTemplate({
         lang={lang}
         onOpenAudit={() => setAuditModalOpen(true)}
         badge={isCs ? "KONZULTACE ZDARMA · 30 MIN" : "FREE 30-MIN CONSULTATION"}
-        title={content.title.length > 32 ? (isCs ? "Přímo s inženýrem, který to staví" : "Direct with the engineer") : content.title}
+        title={content.title.length > 32 ? (isCs ? "Přímo s lidmi, kteří rozumí provozu" : "Straight with people who understand operations") : content.title}
       />
 
       {/* In-Place Audit & Calendly Modal */}
