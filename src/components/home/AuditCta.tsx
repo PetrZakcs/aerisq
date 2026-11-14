@@ -243,8 +243,8 @@ const SECTOR_METRICS: Record<SectorKey, SectorMetricConfig> = {
         baseHours: 22,
         shortLabel: { cs: "Odpovědi hostům", en: "Guest replies" },
         focusHighlight: {
-          cs: "Návrhy odpovědí hostům ve 20+ jazycích do 3 sekund",
-          en: "Guest reply drafts in 20+ languages in under 3 seconds",
+          cs: "Návrhy odpovědí hostům v 5 jazycích (CS, EN, DE, PL, IT) do 3 s",
+          en: "Guest reply drafts in 5 languages (EN, CS, DE, PL, IT) in under 3 s",
         },
       },
       {
@@ -367,8 +367,8 @@ const SECTOR_METRICS: Record<SectorKey, SectorMetricConfig> = {
         baseHours: 16,
         shortLabel: { cs: "Zakázkový software", en: "Bespoke software" },
         focusHighlight: {
-          cs: "Software na míru, volitelné SLA a 100% vlastnictví kódu po zaplacení milníků",
-          en: "Custom-tailored software, optional SLA, and 100% code ownership on milestone payment",
+          cs: "Software na míru, doporučené SLA a 100% vlastnictví kódu po zaplacení milníků",
+          en: "Custom-tailored software, recommended SLA, and 100% code ownership on milestone payment",
         },
       },
     ],
@@ -461,7 +461,7 @@ const SECTOR_AUDIT_FOCUS: Record<
     general: {
       demo: "Privátní RAG asistent nad interními smlouvami/PDF a orchestrace manuálních tabulkových procesů.",
       metric: "Najdeme místo, kde administrativa zdržuje nejvíc, a odhadneme úsporu času.",
-      takeaway: "Přesná specifikace pilotu, způsob ochrany dat (on-premise / privátní cloud) a možnosti servisní smlouvy (SLA).",
+      takeaway: "Přesná specifikace pilotu, způsob ochrany dat (on-premise / privátní cloud) a doporučený model servisní podpory (SLA).",
     },
   },
   en: {
@@ -488,7 +488,7 @@ const SECTOR_AUDIT_FOCUS: Record<
     general: {
       demo: "Private on-premise RAG assistant over company contracts/PDFs and automated multi-system workflow pipelines.",
       metric: "Find where admin slows you down the most and estimate the time saved.",
-      takeaway: "Concrete pilot scope, the data-protection setup (on-prem / enterprise cloud), and optional support agreement (SLA) terms.",
+      takeaway: "Concrete pilot scope, the data-protection setup (on-prem / enterprise cloud), and recommended support agreement (SLA) terms.",
     },
   },
 };
@@ -540,13 +540,13 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
       if (saved) {
         try {
           stored = JSON.parse(saved);
-        } catch (_) {}
+        } catch (_) { }
       }
 
       setName((prev) => prev || urlName || stored.name || "");
       setEmail((prev) => prev || urlEmail || stored.email || "");
       setPhone((prev) => prev || urlPhone || stored.phone || "");
-    } catch (_) {}
+    } catch (_) { }
   }, []);
 
   const goToStep = (next: number) => {
@@ -624,12 +624,12 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
     const details = (compact
       ? ["Formulář: /pilot (krátký)", `Sektor: ${currentCfg.label}`, note.trim() && `Brzdí: ${note.trim()}`, attributionNote(utm)]
       : [
-          `Sektor: ${currentCfg.label}`,
-          `Řeší: ${selectedNeeds.join(", ")}`,
-          `Velikost: ${selectedSize}`,
-          `Začátek: ${selectedWhen}`,
-          attributionNote(utm),
-        ]
+        `Sektor: ${currentCfg.label}`,
+        `Řeší: ${selectedNeeds.join(", ")}`,
+        `Velikost: ${selectedSize}`,
+        `Začátek: ${selectedWhen}`,
+        attributionNote(utm),
+      ]
     ).filter(Boolean).join(" | ");
 
     try {
@@ -664,7 +664,7 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
             company: "",
           })
         );
-      } catch (_) {}
+      } catch (_) { }
 
       setSubmitted(true);
     } catch {
@@ -684,59 +684,59 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
   }, [submitted, activeSector]);
 
   const contactFields = (stepNo: number) => (
-      <div className="aqx-grid" data-step={String(stepNo)}>
-        <label className="aqx-f" htmlFor="aqx-name">
-          <span>{isCs ? "Jméno" : "Full Name"}</span>
-          <input
-            id="aqx-name"
-            name="name"
-            autoComplete="name"
-            autoCapitalize="words"
-            spellCheck={false}
-            value={name}
-            onChange={(e) => {
-              setName(e.target.value);
-              setErrorMsg("");
-            }}
-            placeholder={isCs ? "Jan Novák" : "John Doe"}
-          />
-        </label>
-        <label className="aqx-f" htmlFor="aqx-email">
-          <span>{isCs ? "Pracovní e-mail" : "Work Email"}</span>
-          <input
-            id="aqx-email"
-            name="email"
-            type="email"
-            autoComplete="email"
-            inputMode="email"
-            autoCapitalize="none"
-            autoCorrect="off"
-            spellCheck={false}
-            value={email}
-            onChange={(e) => {
-              setEmail(e.target.value);
-              setErrorMsg("");
-            }}
-            placeholder={isCs ? "jan@firma.cz" : "john@company.com"}
-          />
-        </label>
-        <label className="aqx-f" htmlFor="aqx-phone">
-          <span>
-            {isCs ? "Telefon " : "Phone "}
-            <small>({isCs ? "nepovinné" : "optional"})</small>
-          </span>
-          <input
-            id="aqx-phone"
-            name="tel"
-            type="tel"
-            autoComplete="tel"
-            inputMode="tel"
-            value={phone}
-            onChange={(e) => setPhone(e.target.value)}
-            placeholder={isCs ? "+420 777 000 000" : "+1 555 0100"}
-          />
-        </label>
-      </div>
+    <div className="aqx-grid" data-step={String(stepNo)}>
+      <label className="aqx-f" htmlFor="aqx-name">
+        <span>{isCs ? "Jméno" : "Full Name"}</span>
+        <input
+          id="aqx-name"
+          name="name"
+          autoComplete="name"
+          autoCapitalize="words"
+          spellCheck={false}
+          value={name}
+          onChange={(e) => {
+            setName(e.target.value);
+            setErrorMsg("");
+          }}
+          placeholder={isCs ? "Jan Novák" : "John Doe"}
+        />
+      </label>
+      <label className="aqx-f" htmlFor="aqx-email">
+        <span>{isCs ? "Pracovní e-mail" : "Work Email"}</span>
+        <input
+          id="aqx-email"
+          name="email"
+          type="email"
+          autoComplete="email"
+          inputMode="email"
+          autoCapitalize="none"
+          autoCorrect="off"
+          spellCheck={false}
+          value={email}
+          onChange={(e) => {
+            setEmail(e.target.value);
+            setErrorMsg("");
+          }}
+          placeholder={isCs ? "jan@firma.cz" : "john@company.com"}
+        />
+      </label>
+      <label className="aqx-f" htmlFor="aqx-phone">
+        <span>
+          {isCs ? "Telefon " : "Phone "}
+          <small>({isCs ? "nepovinné" : "optional"})</small>
+        </span>
+        <input
+          id="aqx-phone"
+          name="tel"
+          type="tel"
+          autoComplete="tel"
+          inputMode="tel"
+          value={phone}
+          onChange={(e) => setPhone(e.target.value)}
+          placeholder={isCs ? "+420 777 000 000" : "+1 555 0100"}
+        />
+      </label>
+    </div>
   );
 
   const firstName = name.trim().split(" ")[0] || name.trim();
@@ -750,7 +750,7 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
       style={{
         maxWidth: 1280,
         margin: "0 auto",
-        padding: "clamp(30px,4vw,48px) clamp(20px,4vw,48px)",
+        padding: "clamp(48px,6vw,76px) clamp(20px,4vw,48px)",
         borderTop: "1px solid rgba(255,255,255,.08)",
         scrollMarginTop: 80,
         boxSizing: "border-box",
@@ -801,46 +801,46 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
 
       {/* Sector Pill Switcher (STRV / Attio style) */}
       {!compact && (
-      <div style={{ marginBottom: 18 }}>
-        <div
-          style={{
-            fontFamily: "'Geist Mono', monospace",
-            fontSize: 11,
-            color: "#8e8e98",
-            letterSpacing: ".06em",
-            textTransform: "uppercase",
-            marginBottom: 10,
-          }}
-        >
-          {isCs ? "Vyberte odvětví vašeho provozu:" : "Select your industry:"}
+        <div style={{ marginBottom: 18 }}>
+          <div
+            style={{
+              fontFamily: "'Geist Mono', monospace",
+              fontSize: 11,
+              color: "#8e8e98",
+              letterSpacing: ".06em",
+              textTransform: "uppercase",
+              marginBottom: 10,
+            }}
+          >
+            {isCs ? "Vyberte odvětví vašeho provozu:" : "Select your industry:"}
+          </div>
+          <div className="aqx-sectors" style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+            {sectorKeys.map((sKey) => {
+              const isActive = activeSector === sKey;
+              return (
+                <button
+                  key={sKey}
+                  type="button"
+                  onClick={() => handleSectorChange(sKey)}
+                  style={{
+                    padding: "8px 16px",
+                    border: isActive ? `1px solid ${accent}` : "1px solid rgba(255,255,255,.14)",
+                    borderRadius: 9999,
+                    background: isActive ? "rgba(52,211,153,.12)" : "rgba(255,255,255,.03)",
+                    color: isActive ? "#fafafa" : "#a1a1aa",
+                    fontFamily: "'Geist', sans-serif",
+                    fontSize: 13.5,
+                    fontWeight: isActive ? 600 : 500,
+                    cursor: "pointer",
+                    transition: "all .15s ease",
+                  }}
+                >
+                  {sectors[sKey].label}
+                </button>
+              );
+            })}
+          </div>
         </div>
-        <div className="aqx-sectors" style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-          {sectorKeys.map((sKey) => {
-            const isActive = activeSector === sKey;
-            return (
-              <button
-                key={sKey}
-                type="button"
-                onClick={() => handleSectorChange(sKey)}
-                style={{
-                  padding: "8px 16px",
-                  border: isActive ? `1px solid ${accent}` : "1px solid rgba(255,255,255,.14)",
-                  borderRadius: 9999,
-                  background: isActive ? "rgba(52,211,153,.12)" : "rgba(255,255,255,.03)",
-                  color: isActive ? "#fafafa" : "#a1a1aa",
-                  fontFamily: "'Geist', sans-serif",
-                  fontSize: 13.5,
-                  fontWeight: isActive ? 600 : 500,
-                  cursor: "pointer",
-                  transition: "all .15s ease",
-                }}
-              >
-                {sectors[sKey].label}
-              </button>
-            );
-          })}
-        </div>
-      </div>
       )}
 
       <div className="form-side">
@@ -854,20 +854,20 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
                 </span>
                 <span className="aqx-progress">{isCs ? `Krok ${step} ze ${totalSteps}` : `Step ${step} of ${totalSteps}`}</span>
                 {!compact && (
-                <span
-                  style={{
-                    fontFamily: "'Geist Mono', monospace",
-                    fontSize: 11,
-                    color: accent,
-                    letterSpacing: ".04em",
-                    background: "rgba(52,211,153,.08)",
-                    border: "1px solid rgba(52,211,153,.25)",
-                    padding: "3px 8px",
-                    borderRadius: 4,
-                  }}
-                >
-                  {currentCfg.badge}
-                </span>
+                  <span
+                    style={{
+                      fontFamily: "'Geist Mono', monospace",
+                      fontSize: 11,
+                      color: accent,
+                      letterSpacing: ".04em",
+                      background: "rgba(52,211,153,.08)",
+                      border: "1px solid rgba(52,211,153,.25)",
+                      padding: "3px 8px",
+                      borderRadius: 4,
+                    }}
+                  >
+                    {currentCfg.badge}
+                  </span>
                 )}
               </div>
 
@@ -904,198 +904,198 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
               )}
 
               {!compact && (
-              <>
-              {/* Question 1: Needs (Multi-select) */}
-              <fieldset className="aqx-q" data-step="1">
-                <legend>
-                  {currentCfg.needQuestion} <small>({isCs ? "můžete víc" : "select all that apply"})</small>
-                </legend>
-                <div className="aqx-opts">
-                  {currentCfg.needs.map((item) => {
-                    const isChecked = selectedNeeds.includes(item);
-                    return (
-                      <label key={item} className={`aqx-opt ${isChecked ? "active" : ""}`}>
-                        <input
-                          type="checkbox"
-                          name="need"
-                          value={item}
-                          checked={isChecked}
-                          onChange={() => toggleNeed(item)}
-                        />
-                        <span>{item}</span>
-                      </label>
-                    );
-                  })}
-                </div>
-              </fieldset>
-
-              {/* Question 2: Size (Single-select) */}
-              <fieldset className="aqx-q" data-step="2">
-                <legend>{currentCfg.sizeQuestion}</legend>
-                <div className="aqx-opts">
-                  {currentCfg.sizes.map((sz) => {
-                    const isChecked = selectedSize === sz;
-                    return (
-                      <label key={sz} className={`aqx-opt ${isChecked ? "active" : ""}`}>
-                        <input
-                          type="radio"
-                          name="size"
-                          value={sz}
-                          checked={isChecked}
-                          onChange={() => {
-                            setSelectedSize(sz);
-                            setErrorMsg("");
-                          }}
-                        />
-                        <span>{sz}</span>
-                      </label>
-                    );
-                  })}
-                </div>
-              </fieldset>
-
-              {/* Question 3: Timeline (Single-select) */}
-              <fieldset className="aqx-q" data-step="2">
-                <legend>{isCs ? "Kdy byste chtěli začít?" : "When would you like to start?"}</legend>
-                <div className="aqx-opts">
-                  {WHEN_OPTIONS[lang].map((opt) => {
-                    const isChecked = selectedWhen === opt;
-                    return (
-                      <label key={opt} className={`aqx-opt ${isChecked ? "active" : ""}`}>
-                        <input
-                          type="radio"
-                          name="when"
-                          value={opt}
-                          checked={isChecked}
-                          onChange={() => {
-                            setSelectedWhen(opt);
-                            setErrorMsg("");
-                          }}
-                        />
-                        <span>{opt}</span>
-                      </label>
-                    );
-                  })}
-                </div>
-              </fieldset>
-
-              {/* Apple & Mobile AutoFill Helper Badge */}
-              <div
-                data-step="3"
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 6,
-                  padding: "5px 10px",
-                  background: "rgba(255, 255, 255, 0.03)",
-                  border: "1px solid rgba(255, 255, 255, 0.08)",
-                  borderRadius: 6,
-                  fontSize: 11,
-                  color: "#a1a1aa",
-                  fontFamily: "'Geist Mono', monospace",
-                  marginBottom: 10,
-                }}
-              >
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.63-.79 1.06-1.88.94-2.99-.97.04-2.12.65-2.8 1.44-.59.68-1.11 1.77-.97 2.85 1.07.08 2.19-.55 2.83-1.3" />
-                </svg>
-                <span>{isCs ? "Podpora Apple & Android 1-klik AutoFill" : "Apple & Android 1-Tap AutoFill supported"}</span>
-              </div>
-
-              {contactFields(3)}
-
-
-              {/* Dynamic Real-time Predictive ROI Calculation Card */}
-              <div
-                data-step="3"
-                style={{
-                  margin: "18px 0 10px",
-                  border: "1px solid rgba(52, 211, 153, 0.3)",
-                  borderRadius: 14,
-                  background: "linear-gradient(180deg, rgba(52, 211, 153, 0.08) 0%, rgba(10, 14, 12, 0.75) 100%)",
-                  padding: "16px 20px",
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: 13,
-                  boxShadow: "0 0 32px rgba(52, 211, 153, 0.08)",
-                }}
-              >
-                {/* Header row: Live indicator + Focus Highlight */}
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: 10 }}>
-                  <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                    <span style={{ width: 7, height: 7, borderRadius: "50%", background: "#34d399", boxShadow: "0 0 10px #34d399" }} />
-                    <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#34d399", letterSpacing: ".06em", textTransform: "uppercase", fontWeight: 700 }}>
-                      {isCs ? "Orientační odhad úspory času" : "Rough time-saving estimate"}
-                    </span>
-                  </div>
-                </div>
-
-                {/* Focus highlight line */}
-                <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 13.5, color: "#e4e4e7", lineHeight: 1.45 }}>
-                  <strong style={{ color: "#ffffff", fontWeight: 600 }}>{isCs ? "Na co se zaměřit:" : "Focus:"}</strong>{" "}
-                  {roiForecast.highlight}
-                </div>
-
-                {/* 3 Metric Cards Grid */}
-                <div
-                  className="roi-metrics-grid"
-                  style={{
-                    display: "grid",
-                    gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))",
-                    gap: 12,
-                    padding: "12px 0",
-                    borderTop: "1px solid rgba(255,255,255,0.08)",
-                    borderBottom: "1px solid rgba(255,255,255,0.08)",
-                  }}
-                >
-                  {/* Metric 1: Capacity Hours */}
-                  <div>
-                    <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#a1a1aa", textTransform: "uppercase", letterSpacing: ".04em", marginBottom: 3 }}>
-                      {isCs ? "Možná úspora času" : "Possible time saved"}
+                <>
+                  {/* Question 1: Needs (Multi-select) */}
+                  <fieldset className="aqx-q" data-step="1">
+                    <legend>
+                      {currentCfg.needQuestion} <small>({isCs ? "můžete víc" : "select all that apply"})</small>
+                    </legend>
+                    <div className="aqx-opts">
+                      {currentCfg.needs.map((item) => {
+                        const isChecked = selectedNeeds.includes(item);
+                        return (
+                          <label key={item} className={`aqx-opt ${isChecked ? "active" : ""}`}>
+                            <input
+                              type="checkbox"
+                              name="need"
+                              value={item}
+                              checked={isChecked}
+                              onChange={() => toggleNeed(item)}
+                            />
+                            <span>{item}</span>
+                          </label>
+                        );
+                      })}
                     </div>
-                    <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 17, fontWeight: 800, color: "#34d399", letterSpacing: "-.02em" }}>
-                      ~{roiForecast.hoursText}
+                  </fieldset>
+
+                  {/* Question 2: Size (Single-select) */}
+                  <fieldset className="aqx-q" data-step="2">
+                    <legend>{currentCfg.sizeQuestion}</legend>
+                    <div className="aqx-opts">
+                      {currentCfg.sizes.map((sz) => {
+                        const isChecked = selectedSize === sz;
+                        return (
+                          <label key={sz} className={`aqx-opt ${isChecked ? "active" : ""}`}>
+                            <input
+                              type="radio"
+                              name="size"
+                              value={sz}
+                              checked={isChecked}
+                              onChange={() => {
+                                setSelectedSize(sz);
+                                setErrorMsg("");
+                              }}
+                            />
+                            <span>{sz}</span>
+                          </label>
+                        );
+                      })}
                     </div>
-                    <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 11, color: "#8e8e98", marginTop: 2 }}>
-                      {isCs ? "podle vašich odpovědí" : "based on your answers"}
+                  </fieldset>
+
+                  {/* Question 3: Timeline (Single-select) */}
+                  <fieldset className="aqx-q" data-step="2">
+                    <legend>{isCs ? "Kdy byste chtěli začít?" : "When would you like to start?"}</legend>
+                    <div className="aqx-opts">
+                      {WHEN_OPTIONS[lang].map((opt) => {
+                        const isChecked = selectedWhen === opt;
+                        return (
+                          <label key={opt} className={`aqx-opt ${isChecked ? "active" : ""}`}>
+                            <input
+                              type="radio"
+                              name="when"
+                              value={opt}
+                              checked={isChecked}
+                              onChange={() => {
+                                setSelectedWhen(opt);
+                                setErrorMsg("");
+                              }}
+                            />
+                            <span>{opt}</span>
+                          </label>
+                        );
+                      })}
+                    </div>
+                  </fieldset>
+
+                  {/* Apple & Mobile AutoFill Helper Badge */}
+                  <div
+                    data-step="3"
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 6,
+                      padding: "5px 10px",
+                      background: "rgba(255, 255, 255, 0.03)",
+                      border: "1px solid rgba(255, 255, 255, 0.08)",
+                      borderRadius: 6,
+                      fontSize: 11,
+                      color: "#a1a1aa",
+                      fontFamily: "'Geist Mono', monospace",
+                      marginBottom: 10,
+                    }}
+                  >
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.63-.79 1.06-1.88.94-2.99-.97.04-2.12.65-2.8 1.44-.59.68-1.11 1.77-.97 2.85 1.07.08 2.19-.55 2.83-1.3" />
+                    </svg>
+                    <span>{isCs ? "Podpora Apple & Android 1-klik AutoFill" : "Apple & Android 1-Tap AutoFill supported"}</span>
+                  </div>
+
+                  {contactFields(3)}
+
+
+                  {/* Dynamic Real-time Predictive ROI Calculation Card */}
+                  <div
+                    data-step="3"
+                    style={{
+                      margin: "18px 0 10px",
+                      border: "1px solid rgba(52, 211, 153, 0.3)",
+                      borderRadius: 14,
+                      background: "linear-gradient(180deg, rgba(52, 211, 153, 0.08) 0%, rgba(10, 14, 12, 0.75) 100%)",
+                      padding: "16px 20px",
+                      display: "flex",
+                      flexDirection: "column",
+                      gap: 13,
+                      boxShadow: "0 0 32px rgba(52, 211, 153, 0.08)",
+                    }}
+                  >
+                    {/* Header row: Live indicator + Focus Highlight */}
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: 10 }}>
+                      <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                        <span style={{ width: 7, height: 7, borderRadius: "50%", background: "#34d399", boxShadow: "0 0 10px #34d399" }} />
+                        <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#34d399", letterSpacing: ".06em", textTransform: "uppercase", fontWeight: 700 }}>
+                          {isCs ? "Orientační odhad úspory času" : "Rough time-saving estimate"}
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Focus highlight line */}
+                    <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 13.5, color: "#e4e4e7", lineHeight: 1.45 }}>
+                      <strong style={{ color: "#ffffff", fontWeight: 600 }}>{isCs ? "Na co se zaměřit:" : "Focus:"}</strong>{" "}
+                      {roiForecast.highlight}
+                    </div>
+
+                    {/* 3 Metric Cards Grid */}
+                    <div
+                      className="roi-metrics-grid"
+                      style={{
+                        display: "grid",
+                        gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))",
+                        gap: 12,
+                        padding: "12px 0",
+                        borderTop: "1px solid rgba(255,255,255,0.08)",
+                        borderBottom: "1px solid rgba(255,255,255,0.08)",
+                      }}
+                    >
+                      {/* Metric 1: Capacity Hours */}
+                      <div>
+                        <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#a1a1aa", textTransform: "uppercase", letterSpacing: ".04em", marginBottom: 3 }}>
+                          {isCs ? "Možná úspora času" : "Possible time saved"}
+                        </div>
+                        <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 17, fontWeight: 800, color: "#34d399", letterSpacing: "-.02em" }}>
+                          ~{roiForecast.hoursText}
+                        </div>
+                        <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 11, color: "#8e8e98", marginTop: 2 }}>
+                          {isCs ? "podle vašich odpovědí" : "based on your answers"}
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Itemized breakdown chips */}
+                    {roiForecast.breakdowns.length > 0 && (
+                      <div className="aqx-roi-chips" style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 6 }}>
+                        <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#8e8e98", textTransform: "uppercase", marginRight: 4 }}>
+                          {isCs ? "Rozklad:" : "Breakdown:"}
+                        </span>
+                        {roiForecast.breakdowns.map((b, idx) => (
+                          <span
+                            key={idx}
+                            style={{
+                              fontFamily: "'Geist Mono', monospace",
+                              fontSize: 11,
+                              color: "#d4d4d8",
+                              background: "rgba(255,255,255,0.05)",
+                              border: "1px solid rgba(255,255,255,0.1)",
+                              padding: "2px 8px",
+                              borderRadius: 6,
+                            }}
+                          >
+                            +{b.hours} {isCs ? "h/měs" : "hrs/mo"} · {b.label}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+
+                    {/* Methodology footnote */}
+                    <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 11, color: "#8e8e98", lineHeight: 1.4 }}>
+                      {isCs
+                        ? "* Orientační model, ne závazek ani změřený výsledek. Skutečnou úsporu změříme na vašich datech."
+                        : "* Rough model, not a commitment or a measured result. Actual savings are measured on your data."}
                     </div>
                   </div>
-                </div>
 
-                {/* Itemized breakdown chips */}
-                {roiForecast.breakdowns.length > 0 && (
-                  <div className="aqx-roi-chips" style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 6 }}>
-                    <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#8e8e98", textTransform: "uppercase", marginRight: 4 }}>
-                      {isCs ? "Rozklad:" : "Breakdown:"}
-                    </span>
-                    {roiForecast.breakdowns.map((b, idx) => (
-                      <span
-                        key={idx}
-                        style={{
-                          fontFamily: "'Geist Mono', monospace",
-                          fontSize: 11,
-                          color: "#d4d4d8",
-                          background: "rgba(255,255,255,0.05)",
-                          border: "1px solid rgba(255,255,255,0.1)",
-                          padding: "2px 8px",
-                          borderRadius: 6,
-                        }}
-                      >
-                        +{b.hours} {isCs ? "h/měs" : "hrs/mo"} · {b.label}
-                      </span>
-                    ))}
-                  </div>
-                )}
-
-                {/* Methodology footnote */}
-                <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 11, color: "#8e8e98", lineHeight: 1.4 }}>
-                  {isCs
-                    ? "* Orientační model, ne závazek ani změřený výsledek. Skutečnou úsporu změříme na vašich datech."
-                    : "* Rough model, not a commitment or a measured result. Actual savings are measured on your data."}
-                </div>
-              </div>
-
-              </>
+                </>
               )}
 
               {/* Hidden honeypot for bot protection */}

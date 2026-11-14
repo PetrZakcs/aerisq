@@ -59,14 +59,14 @@ export default function SectorIntegratedShowcase({ sector, lang }: SectorIntegra
             </span>
           </div>
 
-          <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+          <div className="demo-module-tabs" style={{ display: "flex", gap: 6, overflowX: "auto", flexWrap: "nowrap", WebkitOverflowScrolling: "touch", maxWidth: "100%", paddingBottom: 2 }}>
             <button
               type="button"
               onClick={() => setRealTab("cadastre")}
               style={{
                 fontFamily: "'Geist Mono', monospace",
                 fontSize: 11.5,
-                padding: "6px 14px",
+                padding: "7px 14px",
                 borderRadius: 8,
                 border: "1px solid",
                 borderColor: realTab === "cadastre" ? "rgba(52,211,153,0.4)" : "rgba(255,255,255,0.08)",
@@ -74,6 +74,9 @@ export default function SectorIntegratedShowcase({ sector, lang }: SectorIntegra
                 color: realTab === "cadastre" ? accent : "#a1a1aa",
                 cursor: "pointer",
                 fontWeight: 600,
+                whiteSpace: "nowrap",
+                flexShrink: 0,
+                minHeight: 34,
                 transition: "all .15s ease",
               }}
             >
@@ -85,7 +88,7 @@ export default function SectorIntegratedShowcase({ sector, lang }: SectorIntegra
               style={{
                 fontFamily: "'Geist Mono', monospace",
                 fontSize: 11.5,
-                padding: "6px 14px",
+                padding: "7px 14px",
                 borderRadius: 8,
                 border: "1px solid",
                 borderColor: realTab === "site3d" ? "rgba(52,211,153,0.4)" : "rgba(255,255,255,0.08)",
@@ -93,6 +96,9 @@ export default function SectorIntegratedShowcase({ sector, lang }: SectorIntegra
                 color: realTab === "site3d" ? accent : "#a1a1aa",
                 cursor: "pointer",
                 fontWeight: 600,
+                whiteSpace: "nowrap",
+                flexShrink: 0,
+                minHeight: 34,
                 transition: "all .15s ease",
               }}
             >
@@ -135,14 +141,14 @@ export default function SectorIntegratedShowcase({ sector, lang }: SectorIntegra
             </span>
           </div>
 
-          <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+          <div className="demo-module-tabs" style={{ display: "flex", gap: 6, overflowX: "auto", flexWrap: "nowrap", WebkitOverflowScrolling: "touch", maxWidth: "100%", paddingBottom: 2 }}>
             <button
               type="button"
               onClick={() => setMfgTab("drawing")}
               style={{
                 fontFamily: "'Geist Mono', monospace",
                 fontSize: 11.5,
-                padding: "6px 14px",
+                padding: "7px 14px",
                 borderRadius: 8,
                 border: "1px solid",
                 borderColor: mfgTab === "drawing" ? "rgba(52,211,153,0.4)" : "rgba(255,255,255,0.08)",
@@ -150,6 +156,9 @@ export default function SectorIntegratedShowcase({ sector, lang }: SectorIntegra
                 color: mfgTab === "drawing" ? accent : "#a1a1aa",
                 cursor: "pointer",
                 fontWeight: 600,
+                whiteSpace: "nowrap",
+                flexShrink: 0,
+                minHeight: 34,
                 transition: "all .15s ease",
               }}
             >
@@ -161,7 +170,7 @@ export default function SectorIntegratedShowcase({ sector, lang }: SectorIntegra
               style={{
                 fontFamily: "'Geist Mono', monospace",
                 fontSize: 11.5,
-                padding: "6px 14px",
+                padding: "7px 14px",
                 borderRadius: 8,
                 border: "1px solid",
                 borderColor: mfgTab === "twin3d" ? "rgba(52,211,153,0.4)" : "rgba(255,255,255,0.08)",
@@ -169,6 +178,9 @@ export default function SectorIntegratedShowcase({ sector, lang }: SectorIntegra
                 color: mfgTab === "twin3d" ? accent : "#a1a1aa",
                 cursor: "pointer",
                 fontWeight: 600,
+                whiteSpace: "nowrap",
+                flexShrink: 0,
+                minHeight: 34,
                 transition: "all .15s ease",
               }}
             >
@@ -299,14 +311,14 @@ export default function SectorIntegratedShowcase({ sector, lang }: SectorIntegra
             </span>
           </div>
 
-          <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+          <div className="demo-module-tabs" style={{ display: "flex", gap: 6, overflowX: "auto", flexWrap: "nowrap", WebkitOverflowScrolling: "touch", maxWidth: "100%", paddingBottom: 2 }}>
             <button
               type="button"
               onClick={() => setEcomTab("returns")}
               style={{
                 fontFamily: "'Geist Mono', monospace",
                 fontSize: 11.5,
-                padding: "6px 14px",
+                padding: "7px 14px",
                 borderRadius: 8,
                 border: "1px solid",
                 borderColor: ecomTab === "returns" ? "rgba(52,211,153,0.4)" : "rgba(255,255,255,0.08)",
@@ -314,6 +326,9 @@ export default function SectorIntegratedShowcase({ sector, lang }: SectorIntegra
                 color: ecomTab === "returns" ? accent : "#a1a1aa",
                 cursor: "pointer",
                 fontWeight: 600,
+                whiteSpace: "nowrap",
+                flexShrink: 0,
+                minHeight: 34,
                 transition: "all .15s ease",
               }}
             >
@@ -325,7 +340,7 @@ export default function SectorIntegratedShowcase({ sector, lang }: SectorIntegra
               style={{
                 fontFamily: "'Geist Mono', monospace",
                 fontSize: 11.5,
-                padding: "6px 14px",
+                padding: "7px 14px",
                 borderRadius: 8,
                 border: "1px solid",
                 borderColor: ecomTab === "warehouse3d" ? "rgba(52,211,153,0.4)" : "rgba(255,255,255,0.08)",
@@ -333,6 +348,9 @@ export default function SectorIntegratedShowcase({ sector, lang }: SectorIntegra
                 color: ecomTab === "warehouse3d" ? accent : "#a1a1aa",
                 cursor: "pointer",
                 fontWeight: 600,
+                whiteSpace: "nowrap",
+                flexShrink: 0,
+                minHeight: 34,
                 transition: "all .15s ease",
               }}
             >

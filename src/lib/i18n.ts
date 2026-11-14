@@ -198,7 +198,7 @@ const dict = {
     homeFaqItems: [
       {
         q: "How much does AI implementation cost and how does the pricing model work?",
-        a: "The initial 30-minute consultation is free and non-binding. The follow-up 14-day pilot costs 25,000 CZK: it covers the analysis of your needs and the first working automation with written acceptance criteria. If you continue, the full 25,000 CZK is deducted from the implementation. We are not VAT registered, so the price is final. No surprise extras or hourly billing.",
+        a: "The initial 30-minute consultation is free and non-binding. The follow-up 14-day pilot costs 25,000 CZK: it covers the analysis of your needs and the first working automation with written acceptance criteria. If you continue, the full 25,000 CZK is deducted from the implementation. No surprise extras or hourly billing.",
       },
       {
         q: "Do we need to replace our existing ERP or enterprise software?",
@@ -206,7 +206,7 @@ const dict = {
       },
       {
         q: "Who owns the source code and IP once the project is completed?",
-        a: "Upon settlement of agreed project milestones, 100% of the custom software, data pipelines, and scripts become your exclusive property. We build no proprietary black boxes. You can run the system in-house, hand it to your IT team, or engage our optional support agreement (SLA).",
+        a: "Upon settlement of agreed project milestones, 100% of the custom software, data pipelines, and scripts become your exclusive property. We build no proprietary black boxes. You can run the system in-house, hand it to your IT team, or engage our recommended service level agreement (SLA) for guaranteed maintenance and updates.",
       },
       {
         q: "How do you protect business data and prevent public AI model training?",
@@ -448,7 +448,7 @@ const dict = {
     homeFaqItems: [
       {
         q: "Kolik implementace AI stojí a jak funguje cenový model?",
-        a: "Úvodní 30minutová konzultace je zdarma a nezávazná. Navazující 14denní pilot stojí 25 000 Kč: zahrnuje analýzu vašich potřeb a první funkční automatizaci s písemnými akceptačními kritérii. Když pokračujete, celých 25 000 Kč odečteme z ceny implementace. Nejsme plátci DPH, takže cena je konečná. Žádné nečekané vícepráce ani hodinová fakturace.",
+        a: "Úvodní 30minutová konzultace je zdarma a nezávazná. Navazující 14denní pilot stojí 25 000 Kč: zahrnuje analýzu vašich potřeb a první funkční automatizaci s písemnými akceptačními kritérii. Když pokračujete, celých 25 000 Kč odečteme z ceny implementace. Žádné nečekané vícepráce ani hodinová fakturace.",
       },
       {
         q: "Musíme kvůli nasazení AI vyměnit naše stávající podnikové ERP?",
@@ -456,7 +456,7 @@ const dict = {
       },
       {
         q: "Komu po dokončení patří vytvořený software a zdrojový kód?",
-        a: "Po uhrazení sjednaných milníků přechází 100 % vytvořeného kódu, datových modelů a skriptů do vašeho výhradního vlastnictví. Nestavíme proprietární černé skříňky. Systém můžete provozovat sami, předat svému IT týmu, nebo využít naši volitelnou servisní smlouvu (SLA) pro garantovaný dohled.",
+        a: "Po uhrazení sjednaných milníků přechází 100 % vytvořeného kódu, datových modelů a skriptů do vašeho výhradního vlastnictví. Nestavíme proprietární černé skříňky. Systém můžete provozovat sami, předat svému IT týmu, nebo využít naši doporučenou servisní smlouvu (SLA) pro garantovaný dohled a aktualizace.",
       },
       {
         q: "Jak chráníte firemní data a zajistíte, že se na nich nebudou trénovat modely?",

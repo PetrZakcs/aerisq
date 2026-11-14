@@ -78,9 +78,9 @@ export default function SectorsPreview({ t }: { t: ReturnType<typeof getDictiona
     <section
       id="obory"
       data-parity="sectors-preview"
-      style={{ maxWidth: 1280, margin: "0 auto", padding: "clamp(28px,4vw,44px) clamp(20px,4vw,48px)", borderTop: "1px solid rgba(255,255,255,.08)" }}
+      style={{ maxWidth: 1280, margin: "0 auto", padding: "clamp(48px,5.5vw,72px) clamp(20px,4vw,48px)", borderTop: "1px solid rgba(255,255,255,.08)" }}
     >
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: 14, marginBottom: 20 }}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: 14, marginBottom: 28 }}>
         <div>
           <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11.5, color: accent, letterSpacing: ".08em", marginBottom: 10, textTransform: "uppercase" }}>
             {t.sectorsHomeEyebrow}
@@ -123,31 +123,31 @@ export default function SectorsPreview({ t }: { t: ReturnType<typeof getDictiona
             <SpotlightCard
               key={card.badge}
               style={{
-                borderRadius: 18,
+                borderRadius: 14,
                 background: "linear-gradient(180deg, rgba(20,21,26,0.7) 0%, rgba(9,10,12,0.98) 100%)",
                 border: "1px solid rgba(255,255,255,.08)",
-                boxShadow: "inset 0 1px 0 rgba(255,255,255,0.1), 0 8px 30px rgba(0,0,0,0.5)",
+                boxShadow: "inset 0 1px 0 rgba(255,255,255,0.08), 0 4px 20px rgba(0,0,0,0.4)",
                 display: "flex",
                 flexDirection: "column",
                 justifyContent: "space-between",
-                padding: "20px 20px",
-                minHeight: 250,
+                padding: "16px 16px 14px",
+                minHeight: 200,
                 position: "relative",
               }}
-              contentStyle={{ display: "flex", flexDirection: "column", justifyContent: "space-between" }}
+              contentStyle={{ display: "flex", flexDirection: "column", justifyContent: "space-between", gap: 10 }}
             >
               <div>
-                <div className="sector-card-header" style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 12, marginBottom: 18, flexWrap: "wrap" }}>
-                  <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+                <div className="sector-card-header" style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 10, marginBottom: 10, flexWrap: "wrap" }}>
+                  <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
                     <span
                       style={{
                         fontFamily: "'Geist Mono', monospace",
-                        fontSize: 11,
-                        letterSpacing: ".06em",
+                        fontSize: 10,
+                        letterSpacing: ".05em",
                         color: accent,
                         textTransform: "uppercase",
-                        padding: "3px 9px",
-                        borderRadius: 6,
+                        padding: "2px 6px",
+                        borderRadius: 5,
                         background: "rgba(52,211,153,.08)",
                         border: `1px solid ${accent}33`,
                         fontWeight: 700,
@@ -162,12 +162,11 @@ export default function SectorsPreview({ t }: { t: ReturnType<typeof getDictiona
                     <div
                       style={{
                         fontFamily: "'Geist Mono', monospace",
-                        fontSize: 24,
-                        fontWeight: 850,
+                        fontSize: 18,
+                        fontWeight: 800,
                         color: "#ffffff",
-                        letterSpacing: "-.03em",
+                        letterSpacing: "-.02em",
                         lineHeight: 1,
-                        textShadow: "0 0 20px rgba(52, 211, 153, 0.35)",
                       }}
                     >
                       <span style={{ color: accent }}>{metric.stat}</span>
@@ -175,11 +174,11 @@ export default function SectorsPreview({ t }: { t: ReturnType<typeof getDictiona
                     <div
                       style={{
                         fontFamily: "'Geist Mono', monospace",
-                        fontSize: 11,
+                        fontSize: 9.5,
                         color: "#a1a1aa",
-                        letterSpacing: ".06em",
+                        letterSpacing: ".05em",
                         textTransform: "uppercase",
-                        marginTop: 4,
+                        marginTop: 2,
                         fontWeight: 700,
                       }}
                     >
@@ -188,31 +187,31 @@ export default function SectorsPreview({ t }: { t: ReturnType<typeof getDictiona
                   </div>
                 </div>
 
-                <h3 style={{ fontFamily: "'Geist', -apple-system, sans-serif", fontSize: 18, fontWeight: 700, margin: "0 0 10px", color: "#fafafa", letterSpacing: "-.02em", lineHeight: 1.35 }}>
+                <h3 style={{ fontFamily: "'Geist', -apple-system, sans-serif", fontSize: 15, fontWeight: 700, margin: "0 0 6px", color: "#fafafa", letterSpacing: "-.02em", lineHeight: 1.3 }}>
                   {card.title}
                 </h3>
-                <p style={{ color: "#a1a1aa", fontSize: 13, lineHeight: 1.6, margin: "0 0 20px", fontFamily: "'Geist', sans-serif" }}>
+                <p style={{ color: "#a1a1aa", fontSize: 12, lineHeight: 1.5, margin: "0 0 10px", fontFamily: "'Geist', sans-serif" }}>
                   {card.text}
                 </p>
               </div>
 
               <div>
-                <div style={{ paddingTop: 14, borderTop: "1px solid rgba(255,255,255,.06)", marginBottom: 16 }}>
-                  <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#8e8e98", letterSpacing: ".05em", textTransform: "uppercase", marginBottom: 6 }}>
+                <div style={{ paddingTop: 8, borderTop: "1px solid rgba(255,255,255,.06)", marginBottom: 10 }}>
+                  <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 9.5, color: "#8e8e98", letterSpacing: ".05em", textTransform: "uppercase", marginBottom: 4 }}>
                     {lang === "en" ? "SYSTEMS:" : "SYSTÉMY:"}
                   </div>
-                  <div style={{ display: "flex", flexWrap: "wrap", gap: 5 }}>
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: 4 }}>
                     {systems.map((sys) => (
                       <span
                         key={sys}
                         style={{
                           fontFamily: "'Geist Mono', monospace",
-                          fontSize: 11,
+                          fontSize: 10,
                           color: "#d4d4d8",
                           background: "rgba(255,255,255,0.03)",
                           border: "1px solid rgba(255,255,255,0.08)",
                           borderRadius: 9999,
-                          padding: "3px 9px",
+                          padding: "2px 6px",
                         }}
                       >
                         {sys}

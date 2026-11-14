@@ -87,7 +87,7 @@ export default function CaseStudyDetailTemplate({
         </div>
 
         {/* Hero Section */}
-        <section style={{ marginBottom: 36 }}>
+        <section style={{ marginBottom: "clamp(44px, 5.5vw, 68px)" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 14 }}>
             <span style={{ position: "relative", display: "inline-flex", width: 7, height: 7 }}>
               <span style={{ position: "absolute", width: "100%", height: "100%", borderRadius: "50%", background: accent, opacity: 0.75, animation: "ping 1.6s cubic-bezier(0, 0, 0.2, 1) infinite" }} />
@@ -365,14 +365,14 @@ export default function CaseStudyDetailTemplate({
         )}
 
         {/* Section Divider with Crosshairs */}
-        <div className="attio-divider-wrap" style={{ margin: "40px auto" }} aria-hidden="true">
+        <div className="attio-divider-wrap" style={{ margin: "clamp(48px, 6vw, 76px) auto" }} aria-hidden="true">
           <span className="attio-crosshair-mark left">+</span>
           <div className="attio-section-divider" />
           <span className="attio-crosshair-mark right">+</span>
         </div>
 
         {/* Problem vs Solution Comparison */}
-        <section className="m-frame" style={{ marginBottom: 48 }}>
+        <section className="m-frame" style={{ marginBottom: "clamp(56px, 6vw, 80px)" }}>
           <div
             className="m-stack"
             style={{
@@ -439,7 +439,7 @@ export default function CaseStudyDetailTemplate({
         </section>
 
         {/* Step-by-Step Architecture Pipeline */}
-        <section className="m-frame" style={{ marginBottom: 48 }}>
+        <section className="m-frame" style={{ marginBottom: "clamp(56px, 6vw, 80px)" }}>
           <div style={{ marginBottom: 20 }}>
             <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11.5, color: accent, letterSpacing: ".08em", textTransform: "uppercase", marginBottom: 6 }}>
               {isCs ? "02 · TECHNICKÁ ARCHITEKTURA" : "02 · TECHNICAL ARCHITECTURE"}
@@ -450,10 +450,8 @@ export default function CaseStudyDetailTemplate({
           </div>
 
           <div
-            className="m-stack"
+            className="m-stack cs-arch-grid"
             style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(min(260px, 100%), 1fr))",
               gap: 16,
             }}
           >
@@ -525,7 +523,7 @@ export default function CaseStudyDetailTemplate({
         </section>
 
         {detail.beforeAfter && (
-          <section className="m-frame" style={{ marginBottom: 48 }}>
+          <section className="m-frame" style={{ marginBottom: "clamp(56px, 6vw, 80px)" }}>
             <div style={{ marginBottom: 20 }}>
               <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11.5, color: accent, letterSpacing: ".08em", textTransform: "uppercase", marginBottom: 6 }}>
                 {sectionNo()} · {isCs ? "DŘÍV A TEĎ" : "BEFORE AND NOW"}
@@ -566,7 +564,7 @@ export default function CaseStudyDetailTemplate({
 
         {/* Business Impact Metrics */}
         {detail.impactMetrics.length > 0 && (
-          <section className="m-frame" style={{ marginBottom: 48 }}>
+          <section className="m-frame" style={{ marginBottom: "clamp(56px, 6vw, 80px)" }}>
             <div style={{ marginBottom: 20 }}>
               <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11.5, color: accent, letterSpacing: ".08em", textTransform: "uppercase", marginBottom: 6 }}>
                 {sectionNo()} · {isCs ? "CÍLOVÉ PARAMETRY ŘEŠENÍ" : "TARGET PARAMETERS"}
@@ -616,7 +614,7 @@ export default function CaseStudyDetailTemplate({
 
         {/* Testimonial & Client Reference Card (if provided) */}
         {detail.testimonial && (
-          <section className="m-frame" style={{ marginBottom: 48 }}>
+          <section className="m-frame" style={{ marginBottom: "clamp(56px, 6vw, 80px)" }}>
             <SpotlightCard
               style={{
                 border: "1px solid rgba(52,211,153,0.35)",
@@ -659,7 +657,7 @@ export default function CaseStudyDetailTemplate({
         )}
 
         {/* Tech Stack Chips */}
-        <section style={{ marginBottom: 48, padding: "20px 24px", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 14, background: "rgba(255,255,255,0.02)" }}>
+        <section style={{ marginBottom: "clamp(48px, 5.5vw, 68px)", padding: "22px 26px", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 14, background: "rgba(255,255,255,0.02)" }}>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 12 }}>
             <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#8e8e98", textTransform: "uppercase", letterSpacing: ".06em", fontWeight: 700 }}>
               {isCs ? "TECHNOLOGICKÝ STACK:" : "TECH STACK:"}
@@ -687,7 +685,7 @@ export default function CaseStudyDetailTemplate({
 
         {/* Sector FAQ Accordion */}
         {faq && faq.length > 0 && (
-          <section className="m-frame" style={{ marginBottom: 48 }}>
+          <section className="m-frame" style={{ marginBottom: "clamp(56px, 6vw, 80px)" }}>
             <div style={{ marginBottom: 20 }}>
               <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11.5, color: accent, letterSpacing: ".08em", textTransform: "uppercase", marginBottom: 6 }}>
                 {sectionNo()} · {isCs ? "ČASTÉ DOTAZY K ZAVEDENÍ" : "FREQUENTLY ASKED QUESTIONS"}
@@ -714,7 +712,7 @@ export default function CaseStudyDetailTemplate({
         <section
           id="audit"
           style={{
-            marginBottom: 48,
+            marginBottom: "clamp(56px, 6vw, 80px)",
             border: "1px solid rgba(52,211,153,0.3)",
             borderRadius: 18,
             background: "radial-gradient(120% 120% at 50% 0%, rgba(52,211,153,0.08) 0%, rgba(10,14,12,0.95) 70%, #060807 100%)",
@@ -753,7 +751,7 @@ export default function CaseStudyDetailTemplate({
           </button>
         </section>
         {/* Related Case Studies */}
-        <section className="m-frame" style={{ marginBottom: 48 }}>
+        <section className="m-frame" style={{ marginBottom: "clamp(48px, 5.5vw, 72px)" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", flexWrap: "wrap", gap: 12, marginBottom: 18 }}>
             <div>
               <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: accent, letterSpacing: ".08em", textTransform: "uppercase", marginBottom: 4 }}>

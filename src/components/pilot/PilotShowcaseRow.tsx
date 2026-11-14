@@ -166,28 +166,28 @@ export default function PilotShowcaseRow({ systems, lang }: PilotShowcaseRowProp
           <SpotlightCard
             key={cs.slug}
             style={{
-              flex: "0 0 316px",
-              minWidth: 290,
-              maxWidth: 350,
+              flex: "0 0 280px",
+              minWidth: 260,
+              maxWidth: 320,
               scrollSnapAlign: "start",
-              padding: "22px 22px 20px",
+              padding: "16px 16px 14px",
               background: cs.live
                 ? "linear-gradient(180deg, rgba(52,211,153,0.07) 0%, rgba(10,14,12,0.85) 100%)"
                 : "rgba(14, 14, 18, 0.75)",
               border: cs.live ? "1px solid rgba(52,211,153,0.3)" : "1px solid rgba(255,255,255,0.08)",
-              borderRadius: 16,
+              borderRadius: 14,
               display: "flex",
               flexDirection: "column",
             }}
-            contentStyle={{ display: "flex", flexDirection: "column", gap: 14, height: "100%" }}
+            contentStyle={{ display: "flex", flexDirection: "column", gap: 10, height: "100%" }}
           >
             <div
               style={{
                 display: "flex",
                 alignItems: "center",
-                gap: 8,
+                gap: 7,
                 fontFamily: "'Geist Mono', monospace",
-                fontSize: 11,
+                fontSize: 10,
                 letterSpacing: ".05em",
                 textTransform: "uppercase",
                 color: cs.live ? accent : "#8e8e98",
@@ -196,7 +196,7 @@ export default function PilotShowcaseRow({ systems, lang }: PilotShowcaseRowProp
               {cs.live ? (
                 <span className="cs-live-dot" aria-hidden="true" />
               ) : (
-                <span aria-hidden="true" style={{ width: 7, height: 7, borderRadius: "50%", border: "1px solid #8e8e98" }} />
+                <span aria-hidden="true" style={{ width: 6, height: 6, borderRadius: "50%", border: "1px solid #8e8e98" }} />
               )}
               {cs.status}
             </div>
@@ -205,12 +205,12 @@ export default function PilotShowcaseRow({ systems, lang }: PilotShowcaseRowProp
               <div
                 style={{
                   fontFamily: "'Geist Mono', monospace",
-                  fontSize: 11,
+                  fontSize: 10,
                   color: accent,
                   textTransform: "uppercase",
                   letterSpacing: ".05em",
                   fontWeight: 700,
-                  marginBottom: 6,
+                  marginBottom: 4,
                 }}
               >
                 {cs.sectorLabel}
@@ -218,11 +218,11 @@ export default function PilotShowcaseRow({ systems, lang }: PilotShowcaseRowProp
               <h3
                 style={{
                   fontFamily: "'Geist', sans-serif",
-                  fontSize: 16,
+                  fontSize: 14.5,
                   fontWeight: 700,
                   color: "#ffffff",
                   margin: 0,
-                  lineHeight: 1.35,
+                  lineHeight: 1.3,
                 }}
               >
                 {cs.title}
@@ -231,8 +231,8 @@ export default function PilotShowcaseRow({ systems, lang }: PilotShowcaseRowProp
 
             <div
               style={{
-                padding: "10px 12px",
-                borderRadius: 10,
+                padding: "8px 10px",
+                borderRadius: 8,
                 background: "rgba(0,0,0,0.3)",
                 border: "1px solid rgba(255,255,255,0.06)",
               }}
@@ -240,7 +240,7 @@ export default function PilotShowcaseRow({ systems, lang }: PilotShowcaseRowProp
               <div
                 style={{
                   fontFamily: "'Geist Mono', monospace",
-                  fontSize: 13,
+                  fontSize: 12,
                   fontWeight: 800,
                   color: accent,
                   marginBottom: 2,
@@ -251,9 +251,9 @@ export default function PilotShowcaseRow({ systems, lang }: PilotShowcaseRowProp
               <div
                 style={{
                   fontFamily: "'Geist', sans-serif",
-                  fontSize: 12,
+                  fontSize: 11.5,
                   color: "#a1a1aa",
-                  lineHeight: 1.4,
+                  lineHeight: 1.35,
                 }}
               >
                 {cs.kpiLabel}
@@ -267,7 +267,7 @@ export default function PilotShowcaseRow({ systems, lang }: PilotShowcaseRowProp
                 padding: 0,
                 display: "flex",
                 flexDirection: "column",
-                gap: 7,
+                gap: 6,
                 flex: 1,
               }}
             >
@@ -276,11 +276,11 @@ export default function PilotShowcaseRow({ systems, lang }: PilotShowcaseRowProp
                   key={point}
                   style={{
                     display: "flex",
-                    gap: 8,
+                    gap: 7,
                     fontFamily: "'Geist', sans-serif",
-                    fontSize: 13,
+                    fontSize: 12,
                     color: "#d4d4d8",
-                    lineHeight: 1.45,
+                    lineHeight: 1.4,
                   }}
                 >
                   <span style={{ color: accent, flexShrink: 0 }} aria-hidden="true">
@@ -295,21 +295,21 @@ export default function PilotShowcaseRow({ systems, lang }: PilotShowcaseRowProp
               style={{
                 display: "flex",
                 flexWrap: "wrap",
-                gap: "8px 16px",
-                paddingTop: 12,
+                gap: "6px 14px",
+                paddingTop: 10,
                 borderTop: "1px solid rgba(255,255,255,0.08)",
                 fontFamily: "'Geist Mono', monospace",
-                fontSize: 11.5,
+                fontSize: 11,
                 fontWeight: 700,
                 marginTop: "auto",
               }}
             >
               <Link href={`/case-studies/${cs.slug}`} style={{ color: "#fafafa", textDecoration: "none" }}>
-                {isEn ? "See the solution →" : "Prohlédnout řešení →"}
+                {isEn ? "See solution →" : "Detail řešení →"}
               </Link>
               {cs.demo2dUrl && (
                 <Link href={cs.demo2dUrl} style={{ color: accent, textDecoration: "none" }}>
-                  {isEn ? "Try the demo →" : "Vyzkoušet demo →"}
+                  {isEn ? "Try demo →" : "Zkusit demo →"}
                 </Link>
               )}
             </div>

@@ -61,12 +61,12 @@ const PHASES: PhaseItem[] = [
     badge: { cs: "KÓD JE VÁŠ", en: "YOUR CODE" },
     title: { cs: "Provoz a další procesy", en: "Operation and Further Processes" },
     desc: {
-      cs: "Když pilot splní dohodnutá kritéria, zaškolíme lidi a podle vašeho rozhodnutí přidáme další proces. Kód a dokumentace jsou po úhradě milníků vaše, servisní smlouva (SLA) je volitelná.",
-      en: "Once the pilot meets the agreed criteria, we train your people and, if you decide so, add the next process. Code and documentation are yours after the milestone payment; a support contract (SLA) is optional.",
+      cs: "Když pilot splní dohodnutá kritéria, zaškolíme lidi a podle vašeho rozhodnutí přidáme další proces. Kód a dokumentace jsou po úhradě milníků vaše, pro provoz nabízíme doporučený model servisní podpory (SLA).",
+      en: "Once the pilot meets the agreed criteria, we train your people and, if you decide so, add the next process. Code and documentation are yours after milestone payment, with a recommended support contract (SLA) for production.",
     },
     output: {
-      cs: "Zaškolený tým, váš kód a volitelné SLA",
-      en: "A trained team, your code and an optional SLA",
+      cs: "Zaškolený tým, váš kód a doporučené SLA",
+      en: "A trained team, your code and recommended SLA",
     },
   },
 ];

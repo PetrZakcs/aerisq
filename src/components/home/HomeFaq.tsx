@@ -16,7 +16,7 @@ export default function HomeFaq({ t }: { t: ReturnType<typeof getDictionary> }) 
       style={{
         maxWidth: 920,
         margin: "0 auto",
-        padding: "clamp(36px, 5vw, 64px) clamp(20px, 4vw, 48px)",
+        padding: "clamp(48px, 6vw, 76px) clamp(20px, 4vw, 48px)",
         borderTop: "1px solid rgba(255, 255, 255, 0.08)",
       }}
     >

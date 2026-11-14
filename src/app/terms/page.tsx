@@ -243,7 +243,7 @@ export default async function TermsPage({
               </li>
               <li>
                 <strong>{isEn ? "Phase 3 — Full Scale Deployment, Code Handover & SLA:" : "Fáze 3 — Škálování, předání kódu a servisní podpora:"}</strong>{" "}
-                {isEn ? "Full operational deployment, 100% source code transfer, end-to-end integration testing, team onboarding, and an optional support agreement (SLA)." : "Kompletní nasazení systému, předání 100 % zdrojového kódu a dokumentace, zaškolení pracovníků a volitelná servisní smlouva (SLA)."}
+                {isEn ? "Full operational deployment, 100% source code transfer, end-to-end integration testing, team onboarding, and a recommended support agreement (SLA)." : "Kompletní nasazení systému, předání 100 % zdrojového kódu a dokumentace, zaškolení pracovníků a doporučená servisní smlouva (SLA)."}
               </li>
             </ul>
           </section>

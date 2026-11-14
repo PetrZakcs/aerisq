@@ -621,12 +621,12 @@ export const hospitalityContent: ByLang<PgDetailContent> = {
       demoUrl: "/demo/resort",
     },
     strip: [
-      { k: "Odpovědi hostům", pre: "Návrh odpovědi ve 20+ jazycích do 3 sekund ověřený v PMS → ", bold: "recepce jen schválí jedním klikem" },
+      { k: "Odpovědi hostům", pre: "Návrh odpovědi v 5 jazycích (CS, EN, DE, PL, IT) do 3 sekund ověřený v PMS → ", bold: "recepce jen schválí jedním klikem" },
       { k: "Svatby a akce", pre: "Poptávka na svatbu nebo firemní akci → ", bold: "první verze nabídky se sálem, pokoji a menu" },
       { k: "Sklad & Restaurace", pre: "Co chybí, kdy co dojde a které stoly vydělávají → ", bold: "predikce a přehled obsluhy z pokladny" },
     ],
     pillars: [
-      { tag: "Recepce & Akce", title: "Odpovědi hostům a nabídky na akce", desc: "Asistivní AI ověří termín a volné pokoje v PMS a do 3 sekund připraví odpověď v jazyce hosta. U svatby nebo firemní akce poskládá první nabídku ze sálu, pokojů a menu.", items: ["Odpověď ve 20+ jazycích do 3 s", "Nabídka na akci hned po poptávce", "Odesílá recepce"] },
+      { tag: "Recepce & Akce", title: "Odpovědi hostům a nabídky na akce", desc: "Asistivní AI ověří termín a volné pokoje v PMS a do 3 sekund připraví odpověď v jazyce hosta. U svatby nebo firemní akce poskládá první nabídku ze sálu, pokojů a menu.", items: ["Odpověď v 5 jazycích do 3 s", "Nabídka na akci hned po poptávce", "Odesílá recepce"] },
       { tag: "Upsell", title: "Automatická nabídka restaurace a wellness", desc: "Podle rezervace a historie hosta systém sám nabídne stůl, degustaci nebo volný termín ve wellness, před příjezdem i během pobytu.", items: ["Jen volné termíny a stoly", "Ve správnou chvíli pobytu", "Rezervace zpět do PMS"] },
       { tag: "Směny", title: "Plánování směn podle obsazenosti", desc: "Z obsazenosti pokojů, rezervací stolů a akcí systém navrhne obsazení recepce, kuchyně, placu i úklidu. Vedoucí rozpis jen potvrdí.", items: ["Podle obsazenosti a akcí", "Všechna oddělení v jednom rozpisu", "Méně prostojů i přetížení"] },
       { tag: "Sklad & Predikce", title: "Co je koupené, co chybí a kdy co dojde", desc: "Kuchař vyfotí dodací list a příjemka čeká ve skladu. Systém porovná nákupy s prodejem z pokladny a podle obsazenosti předpoví, kdy která surovina dojde.", items: ["Příjemka z fotky dodacího listu", "Přehled toho, co chybí", "Predikce, kdy co dojde"] },
@@ -671,12 +671,12 @@ export const hospitalityContent: ByLang<PgDetailContent> = {
       demoUrl: "/demo/resort?lang=en",
     },
     strip: [
-      { k: "Guest Replies", pre: "Native-language reply draft in 3 seconds verified in PMS → ", bold: "staff approves in one click" },
+      { k: "Guest Replies", pre: "Native-language reply draft in 5 languages (EN, CS, DE, PL, IT) in 3 seconds verified in PMS → ", bold: "staff approves in one click" },
       { k: "Weddings & Events", pre: "A wedding or corporate event inquiry → ", bold: "a first proposal with hall, rooms and menu" },
       { k: "Stock & Restaurant", pre: "What is missing, what runs out when and which tables earn most → ", bold: "prediction and service overview from the POS" },
     ],
     pillars: [
-      { tag: "Front Desk & Events", title: "Guest Replies and Event Proposals", desc: "Assistive AI checks dates and free rooms in the PMS and drafts a reply in the guest's language within 3 seconds. For a wedding or corporate event it assembles a first proposal from hall, rooms and menu.", items: ["Reply in 20+ languages within 3 s", "Event proposal right after the inquiry", "The front desk sends it"] },
+      { tag: "Front Desk & Events", title: "Guest Replies and Event Proposals", desc: "Assistive AI checks dates and free rooms in the PMS and drafts a reply in the guest's language within 3 seconds. For a wedding or corporate event it assembles a first proposal from hall, rooms and menu.", items: ["Reply in 5 languages within 3 s", "Event proposal right after the inquiry", "The front desk sends it"] },
       { tag: "Upsell", title: "Automatic Restaurant and Spa Offers", desc: "Based on the booking and guest history the system offers a table, a tasting or a free spa slot by itself, before arrival and during the stay.", items: ["Only free slots and tables", "At the right moment of the stay", "Booking written back to the PMS"] },
       { tag: "Shifts", title: "Shift Planning from Occupancy", desc: "From room occupancy, table bookings and events the system suggests staffing for the front desk, kitchen, floor and housekeeping. The manager only confirms.", items: ["Based on occupancy and events", "All departments in one roster", "Fewer idle hours and overloads"] },
       { tag: "Stock & Prediction", title: "What Was Bought, What Is Missing and When It Runs Out", desc: "The chef photographs a delivery note and the receipt is waiting in stock. The system compares purchases with POS sales and predicts from occupancy when each ingredient runs out.", items: ["Receipt from a delivery-note photo", "Overview of what is missing", "Prediction of what runs out when"] },

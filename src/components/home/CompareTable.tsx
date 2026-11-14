@@ -11,7 +11,7 @@ export default function CompareTable({ t }: { t: ReturnType<typeof getDictionary
       style={{
         maxWidth: 1280,
         margin: "0 auto",
-        padding: "clamp(36px,5vw,60px) clamp(20px,4vw,48px)",
+        padding: "clamp(48px,6vw,76px) clamp(20px,4vw,48px)",
         borderTop: "1px solid rgba(255,255,255,.08)",
       }}
     >

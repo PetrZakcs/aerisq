@@ -337,14 +337,14 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
           </div>
 
           {/* Module Switcher Tabs */}
-          <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+          <div className="demo-module-tabs" style={{ display: "flex", gap: 6, overflowX: "auto", flexWrap: "nowrap", WebkitOverflowScrolling: "touch", maxWidth: "100%", paddingBottom: 2 }}>
             <button
               type="button"
               onClick={() => { setTouched(true); setActiveModule("inbox"); }}
               style={{
                 fontFamily: "'Geist Mono', monospace",
                 fontSize: 11.5,
-                padding: "6px 12px",
+                padding: "7px 13px",
                 borderRadius: 8,
                 border: "1px solid",
                 borderColor: activeModule === "inbox" ? "rgba(52,211,153,0.4)" : "rgba(255,255,255,0.08)",
@@ -352,6 +352,9 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
                 color: activeModule === "inbox" ? "#34d399" : "#a1a1aa",
                 cursor: "pointer",
                 fontWeight: 600,
+                whiteSpace: "nowrap",
+                flexShrink: 0,
+                minHeight: 34,
                 transition: "all .15s ease",
               }}
             >
@@ -363,7 +366,7 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
               style={{
                 fontFamily: "'Geist Mono', monospace",
                 fontSize: 11.5,
-                padding: "6px 12px",
+                padding: "7px 13px",
                 borderRadius: 8,
                 border: "1px solid",
                 borderColor: activeModule === "kitchen" ? "rgba(52,211,153,0.4)" : "rgba(255,255,255,0.08)",
@@ -371,6 +374,9 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
                 color: activeModule === "kitchen" ? "#34d399" : "#a1a1aa",
                 cursor: "pointer",
                 fontWeight: 600,
+                whiteSpace: "nowrap",
+                flexShrink: 0,
+                minHeight: 34,
                 transition: "all .15s ease",
               }}
             >
@@ -382,7 +388,7 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
               style={{
                 fontFamily: "'Geist Mono', monospace",
                 fontSize: 11.5,
-                padding: "6px 12px",
+                padding: "7px 13px",
                 borderRadius: 8,
                 border: "1px solid",
                 borderColor: activeModule === "ops" ? "rgba(52,211,153,0.4)" : "rgba(255,255,255,0.08)",
@@ -390,6 +396,9 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
                 color: activeModule === "ops" ? "#34d399" : "#a1a1aa",
                 cursor: "pointer",
                 fontWeight: 600,
+                whiteSpace: "nowrap",
+                flexShrink: 0,
+                minHeight: 34,
                 transition: "all .15s ease",
               }}
             >
@@ -402,7 +411,7 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
               style={{
                 fontFamily: "'Geist Mono', monospace",
                 fontSize: 11.5,
-                padding: "6px 12px",
+                padding: "7px 13px",
                 borderRadius: 8,
                 border: "1px solid rgba(52,211,153,0.5)",
                 background: "linear-gradient(135deg, rgba(52,211,153,0.18) 0%, rgba(16,185,129,0.08) 100%)",
@@ -412,6 +421,9 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
                 display: "inline-flex",
                 alignItems: "center",
                 gap: 6,
+                whiteSpace: "nowrap",
+                flexShrink: 0,
+                minHeight: 34,
                 transition: "all .15s ease",
               }}
             >
@@ -455,7 +467,7 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
             </div>
             <div style={{ display: "flex", alignItems: "baseline", gap: 6, marginTop: 2 }}>
               <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 14.5, fontWeight: 800, color: "#34d399" }}>3 sekundy</span>
-              <span style={{ fontSize: 11, color: "#8e8e98" }}>{isEn ? "20+ languages" : "20+ jazyků"}</span>
+              <span style={{ fontSize: 11, color: "#8e8e98" }}>{isEn ? "5 languages (EN, CS, DE, PL, IT)" : "5 jazyků (CS, EN, DE, PL, IT)"}</span>
             </div>
           </div>
           <div>
@@ -609,28 +621,28 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
               </div>
 
               {/* Scanned Line Items Table */}
-              <div style={{ background: "rgba(0,0,0,0.3)", borderRadius: 10, border: "1px solid rgba(255,255,255,0.08)", overflowX: "auto" }}>
-                <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12.5, fontFamily: "'Geist', sans-serif" }}>
+              <div style={{ background: "rgba(0,0,0,0.3)", borderRadius: 10, border: "1px solid rgba(255,255,255,0.08)", overflowX: "auto", WebkitOverflowScrolling: "touch" }}>
+                <table style={{ width: "100%", minWidth: 490, borderCollapse: "collapse", fontSize: 12.5, fontFamily: "'Geist', sans-serif" }}>
                   <thead>
                     <tr style={{ borderBottom: "1px solid rgba(255,255,255,0.08)", color: "#a1a1aa", textAlign: "left" }}>
-                      <th style={{ padding: "8px 12px", fontWeight: 600 }}>{isEn ? "Item / Specification" : "Položka / Surovina"}</th>
-                      <th style={{ padding: "8px 12px", fontWeight: 600 }}>{isEn ? "Delivered" : "Množství"}</th>
-                      <th style={{ padding: "8px 12px", fontWeight: 600 }}>{isEn ? "Unit Price" : "Jedn. cena"}</th>
-                      <th style={{ padding: "8px 12px", fontWeight: 600 }}>{isEn ? "VAT" : "DPH"}</th>
-                      <th style={{ padding: "8px 12px", fontWeight: 600, textAlign: "right" }}>{isEn ? "Total (excl.)" : "Celkem (bez DPH)"}</th>
+                      <th style={{ padding: "8px 12px", fontWeight: 600, whiteSpace: "nowrap" }}>{isEn ? "Item / Specification" : "Položka / Surovina"}</th>
+                      <th style={{ padding: "8px 12px", fontWeight: 600, whiteSpace: "nowrap" }}>{isEn ? "Delivered" : "Množství"}</th>
+                      <th style={{ padding: "8px 12px", fontWeight: 600, whiteSpace: "nowrap" }}>{isEn ? "Unit Price" : "Jedn. cena"}</th>
+                      <th style={{ padding: "8px 12px", fontWeight: 600, whiteSpace: "nowrap" }}>{isEn ? "VAT" : "DPH"}</th>
+                      <th style={{ padding: "8px 12px", fontWeight: 600, textAlign: "right", whiteSpace: "nowrap" }}>{isEn ? "Total (excl.)" : "Celkem (bez DPH)"}</th>
                     </tr>
                   </thead>
                   <tbody>
                     {activeDelivery.items.map((row, rIdx) => (
                       <tr key={rIdx} style={{ borderBottom: "1px solid rgba(255,255,255,0.04)" }}>
-                        <td style={{ padding: "8px 12px", color: "#fafafa", fontWeight: 500 }}>
+                        <td style={{ padding: "8px 12px", color: "#fafafa", fontWeight: 500, whiteSpace: "nowrap" }}>
                           <span style={{ display: "inline-block", width: 6, height: 6, borderRadius: "50%", background: "#34d399", marginRight: 8 }} />
                           {text(row.name)}
                         </td>
-                        <td style={{ padding: "8px 12px", fontFamily: "'Geist Mono', monospace", color: "#e4e4e7" }}>{row.qty}</td>
-                        <td style={{ padding: "8px 12px", fontFamily: "'Geist Mono', monospace", color: "#a1a1aa" }}>{row.unitPrice}</td>
-                        <td style={{ padding: "8px 12px", fontFamily: "'Geist Mono', monospace", color: "#a1a1aa" }}>{row.vat}</td>
-                        <td style={{ padding: "8px 12px", fontFamily: "'Geist Mono', monospace", color: "#fafafa", textAlign: "right", fontWeight: 600 }}>{row.total}</td>
+                        <td style={{ padding: "8px 12px", fontFamily: "'Geist Mono', monospace", color: "#e4e4e7", whiteSpace: "nowrap" }}>{row.qty}</td>
+                        <td style={{ padding: "8px 12px", fontFamily: "'Geist Mono', monospace", color: "#a1a1aa", whiteSpace: "nowrap" }}>{row.unitPrice}</td>
+                        <td style={{ padding: "8px 12px", fontFamily: "'Geist Mono', monospace", color: "#a1a1aa", whiteSpace: "nowrap" }}>{row.vat}</td>
+                        <td style={{ padding: "8px 12px", fontFamily: "'Geist Mono', monospace", color: "#fafafa", textAlign: "right", fontWeight: 600, whiteSpace: "nowrap" }}>{row.total}</td>
                       </tr>
                     ))}
                   </tbody>
