@@ -232,15 +232,9 @@ export default async function PilotPage({
       <div className="attio-mesh-glow" aria-hidden="true" />
 
       <div style={{ position: "relative", zIndex: 1 }}>
-        {/* Top Announcement Ribbon */}
-        <a href="#audit" className="pl-announce">
-          <span>{tx("Bezplatná 30min konzultace: prověříme proveditelnost na vašem procesu a řekneme cenu předem", "Free 30-min consultation: we verify feasibility on your process and give you fixed pricing")}</span>
-          <span className="pl-announce-btn">{tx("Rezervovat termín →", "Book a slot →")}</span>
-        </a>
-
-        <div style={{ maxWidth: 1240, margin: "0 auto", padding: "clamp(24px, 3.5vw, 44px) clamp(20px, 4vw, 48px)" }}>
+        <div style={{ maxWidth: 1240, margin: "0 auto", padding: "clamp(68px, 8vw, 92px) clamp(16px, 4vw, 48px) clamp(44px, 5vw, 72px)" }}>
           {/* ── BLOCK 1: HERO & SPLIT-SCREEN COCKPIT ── */}
-          <section className="pl-hero" style={{ marginBottom: "clamp(56px, 6vw, 84px)" }}>
+          <section className="pl-hero" style={{ marginBottom: "clamp(48px, 5.5vw, 76px)" }}>
             <div className="pl-hero-text">
               <Eyebrow>{tx("14denní pilot · 25 000 Kč · 100% zápočet do implementace", "14-day pilot · 25,000 CZK · 100% credited to build")}</Eyebrow>
 
@@ -267,12 +261,96 @@ export default async function PilotPage({
 
               <ConsultCta isEn={isEn} />
 
-              <ul className="pl-trust">
-                <li>{tx("ČVUT · MFF UK · ČZU", "CTU · Charles Univ · CZU")}</li>
-                <li>{tx("Zkušenosti z Avastu a STRV", "Background from Avast and STRV")}</li>
-                <li>{tx("Vlastní produkty PhasQ a Speaso", "Own products PhasQ and Speaso")}</li>
-                <li>{tx("Systémy v ostrém provozu", "Systems in live operation")}</li>
-              </ul>
+              {/* High-Impact Proof & Credibility Grid */}
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: "repeat(auto-fit, minmax(min(220px, 100%), 1fr))",
+                  gap: 10,
+                  width: "100%",
+                  marginTop: 22,
+                }}
+              >
+                <div
+                  style={{
+                    background: "rgba(255,255,255,0.025)",
+                    border: "1px solid rgba(255,255,255,0.08)",
+                    borderRadius: 12,
+                    padding: "11px 14px",
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: 3,
+                    textAlign: "left",
+                  }}
+                >
+                  <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 13.5, fontWeight: 800, color: accent }}>
+                    14 {tx("pracovních dnů", "business days")}
+                  </div>
+                  <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 11.5, color: "#a1a1aa", lineHeight: 1.4 }}>
+                    {tx("Garantované spuštění na vašich datech", "Guaranteed launch on your real data")}
+                  </div>
+                </div>
+
+                <div
+                  style={{
+                    background: "rgba(255,255,255,0.025)",
+                    border: "1px solid rgba(255,255,255,0.08)",
+                    borderRadius: 12,
+                    padding: "11px 14px",
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: 3,
+                    textAlign: "left",
+                  }}
+                >
+                  <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 13.5, fontWeight: 800, color: "#fafafa" }}>
+                    100% {tx("zápočet ceny", "credit guarantee")}
+                  </div>
+                  <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 11.5, color: "#a1a1aa", lineHeight: 1.4 }}>
+                    {tx("25 000 Kč se odečte z implementace", "25,000 CZK credited to build")}
+                  </div>
+                </div>
+
+                <div
+                  style={{
+                    background: "rgba(255,255,255,0.025)",
+                    border: "1px solid rgba(255,255,255,0.08)",
+                    borderRadius: 12,
+                    padding: "11px 14px",
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: 3,
+                    textAlign: "left",
+                  }}
+                >
+                  <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 13.5, fontWeight: 800, color: "#fafafa" }}>
+                    3 {tx("ostré provozy", "live systems")}
+                  </div>
+                  <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 11.5, color: "#a1a1aa", lineHeight: 1.4 }}>
+                    {tx("Hotelnictví, strojírenství, reality", "Hotels, manufacturing, real estate")}
+                  </div>
+                </div>
+
+                <div
+                  style={{
+                    background: "rgba(255,255,255,0.025)",
+                    border: "1px solid rgba(255,255,255,0.08)",
+                    borderRadius: 12,
+                    padding: "11px 14px",
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: 3,
+                    textAlign: "left",
+                  }}
+                >
+                  <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 13.5, fontWeight: 800, color: accent }}>
+                    {tx("Tým PhasQ & Speaso", "Team PhasQ & Speaso")}
+                  </div>
+                  <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 11.5, color: "#a1a1aa", lineHeight: 1.4 }}>
+                    {tx("Vlastní B2B produkty v ostrém běhu", "Proprietary B2B platforms in production")}
+                  </div>
+                </div>
+              </div>
             </div>
 
             <div className="pl-hero-visual" style={{ display: "flex", justifyContent: "center", alignItems: "center" }}>

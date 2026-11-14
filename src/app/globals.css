@@ -4293,11 +4293,15 @@ mark.d-g,
   .pl-compare-row > span { padding: 12px 14px; font-size: 13.5px; }
 }
 @media (max-width: 640px) {
-  .pl-hero { margin-bottom: 56px; }
-  .pl-section { margin-bottom: 64px; }
-  .pl-hero > .pl-cta { order: 1; margin-bottom: 24px; }
-  .pl-hero > .pl-hero-visual { order: 2; }
-  .pl-hero > .pl-trust { order: 3; margin-top: 4px; }
+  .pl-hero { margin-bottom: 40px; }
+  .pl-hero .pl-h1 { font-size: clamp(26px, 6.8vw, 36px); line-height: 1.1; margin-bottom: 12px; }
+  .pl-hero .pl-hl-soft { font-size: 14.5px; margin-top: 8px; line-height: 1.35; }
+  .pl-hero .pl-lead { font-size: 14px; line-height: 1.5; margin-bottom: 16px; }
+  .pl-hero .pl-pill { margin-bottom: 12px; font-size: 10px; padding: 5px 12px; }
+  .pl-cta { margin-top: 2px; }
+  .pl-cta-btn { width: 100%; padding: 15px 18px; font-size: 15px; }
+  .pl-section { margin-bottom: 48px; }
+  .pl-hero-visual { width: 100%; margin-top: 24px; }
   .pl-board { padding: 16px 14px; }
   .pl-board-list { gap: 7px; }
   .pl-board-list li { grid-template-columns: 20px 64px 1fr; gap: 8px; padding: 9px 10px; }

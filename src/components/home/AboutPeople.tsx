@@ -34,11 +34,11 @@ export default function AboutPeople({ t }: { t: ReturnType<typeof getDictionary>
         : ["ČVUT & MFF UK", "Token Caching", "Odpověď do 2 s", "Nízké měsíční náklady"],
     },
     {
-      role: isEn ? "FOUNDER & PRODUCT LEADERSHIP" : "ZAKLADATEL & PRODUKT",
-      title: isEn ? "Proprietary Tech Products in Production" : "Vlastní technologické produkty v ostrém provozu",
+      role: isEn ? "CORE TEAM & PROPRIETARY PLATFORMS" : "TÝM & VLASTNÍ PLATFORMY",
+      title: isEn ? "Team Behind Proprietary Systems PhasQ & Speaso" : "Tým stojící za technologickými platformami PhasQ a Speaso",
       desc: isEn
-        ? "Founder of B2B platforms PhasQ and Speaso. Focused on direct alignment with company leadership, rapid operational delivery, and translating engineering innovations into measurable savings."
-        : "Zakladatel B2B platforem PhasQ a Speaso. Zaměření na přímou spolupráci s vedením firem, rychlé nasazení do praxe a převod inženýrských inovací do měřitelných úspor.",
+        ? "As an engineering core, we build and run proprietary B2B platforms PhasQ and Speaso in live production. We focus on direct cooperation with enterprise leadership, rapid operational delivery, and translating engineering innovations into measurable financial savings."
+        : "Jako stálý inženýrský tým stavíme a v ostrém provozu vedeme vlastní B2B platformy PhasQ a Speaso. Zaměřujeme se na přímou spolupráci s vedením firem, rychlé nasazení do reálného chodu a převod softwarových inovací do měřitelných finančních úspor.",
       icon: (
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke={accent} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <polygon points="12 2 2 7 12 12 22 7 12 2" />
@@ -47,8 +47,8 @@ export default function AboutPeople({ t }: { t: ReturnType<typeof getDictionary>
         </svg>
       ),
       tags: isEn
-        ? ["PhasQ & Speaso founder", "Production Systems", "Delivery Oversight", "Measurable ROI"]
-        : ["Zakladatel PhasQ & Speaso", "Systémy v provozu", "Řízení dodávky", "Měřitelná úspora"],
+        ? ["Team Behind PhasQ & Speaso", "Live Production Systems", "Direct Delivery", "Measurable ROI"]
+        : ["Tým za PhasQ & Speaso", "Systémy v ostrém provozu", "Přímá dodávka", "Měřitelná úspora"],
     },
     {
       role: isEn ? "SECURITY & ERP INTEGRATION" : "BEZPEČNOST & INTEGRACE",
