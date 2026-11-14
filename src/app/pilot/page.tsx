@@ -1,18 +1,25 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import Link from "@/components/LangLink";
 import { getDictionary, resolveLang } from "@/lib/i18n";
 import AuditCta from "@/components/home/AuditCta";
-import { Badge } from "@/components/ui/Badge";
-import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import PilotShowcaseRow from "@/components/pilot/PilotShowcaseRow";
+import PilotStickyCta from "@/components/pilot/PilotStickyCta";
+import PilotVideo from "@/components/pilot/PilotVideo";
 import { caseStudyDetails } from "@/lib/caseStudiesContent";
 
 const accent = "#34d399";
 
+/**
+ * Hero video. Drop the file into public/video/ and set src (and an optional poster image);
+ * until then the hero shows the 14-day board instead.
+ */
+const PILOT_VIDEO: { src: string | null; poster: string | null } = { src: null, poster: null };
+
 export const metadata: Metadata = {
   title: "Funkční AI pilot do 14 pracovních dnů | AerisQ",
   description:
-    "Funkční AI asistent na vašich datech do 14 pracovních dnů. Napojení na vaše ERP bez migrace systémů a garance na implementační část.",
+    "Funkční asistivní AI na vašich datech do 14 pracovních dnů za 25 000 Kč. Napojení na vaše ERP bez migrace systémů a garance na implementační část.",
   alternates: {
     canonical: "https://aerisq.cz/pilot",
     languages: {
@@ -23,7 +30,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Funkční AI pilot do 14 pracovních dnů | AerisQ",
     description:
-      "Funkční AI asistent na vašich datech do 14 pracovních dnů. Napojení na vaše ERP bez migrace systémů a garance na implementační část.",
+      "Funkční asistivní AI na vašich datech do 14 pracovních dnů za 25 000 Kč. Napojení na vaše ERP bez migrace systémů a garance na implementační část.",
     url: "https://aerisq.cz/pilot",
     siteName: "AerisQ",
     type: "website",
@@ -40,10 +47,48 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Funkční AI pilot do 14 pracovních dnů | AerisQ",
     description:
-      "Funkční AI asistent na vašich datech do 14 pracovních dnů. Napojení na vaše ERP bez migrace systémů a garance na implementační část.",
+      "Funkční asistivní AI na vašich datech do 14 pracovních dnů za 25 000 Kč. Napojení na vaše ERP bez migrace systémů a garance na implementační část.",
     images: ["https://aerisq.cz/og-image.png"],
   },
 };
+
+function Eyebrow({ children }: { children: ReactNode }) {
+  return (
+    <div className="pl-pill">
+      <span className="pl-pill-dot" aria-hidden="true" />
+      {children}
+    </div>
+  );
+}
+
+function SectionTitle({ children, sub }: { children: ReactNode; sub?: ReactNode }) {
+  return (
+    <>
+      <h2 className="pl-h2">{children}</h2>
+      {sub && <p className="pl-sub">{sub}</p>}
+    </>
+  );
+}
+
+function ConsultCta({ isEn, note = true, wide = false }: { isEn: boolean; note?: boolean; wide?: boolean }) {
+  return (
+    <div className={`pl-cta${wide ? " is-wide" : ""}`}>
+      <a href="#audit" className="pl-cta-btn">
+        <span>{isEn ? "Book a free 30-min consultation" : "Domluvit konzultaci zdarma"}</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <line x1="5" y1="12" x2="19" y2="12" />
+          <polyline points="12 5 19 12 12 19" />
+        </svg>
+        <span className="pl-sticker" aria-hidden="true">{isEn ? "30 MIN · FREE" : "30 MIN · ZDARMA"}</span>
+      </a>
+      {note && (
+        <span className="pl-cta-note">
+          {isEn ? "Non-binding · you talk directly to the engineer" : "Nezávazně · mluvíte přímo s inženýrem, který to staví"}
+        </span>
+      )}
+    </div>
+  );
+}
 
 export default async function PilotPage({
   searchParams,
@@ -54,486 +99,532 @@ export default async function PilotPage({
   const lang = resolveLang(resolvedParams.lang);
   const isEn = lang === "en";
   const t = getDictionary(lang);
+  const tx = (cs: string, en: string) => (isEn ? en : cs);
+
+  const compareRows = [
+    {
+      k: tx("Začátek", "Start"),
+      them: tx("Týdny analýz a dlouhé zadání", "Weeks of analysis and a long brief"),
+      us: tx("30min hovor a 1–3 dny posouzení", "A 30-min call and a 1–3 day review"),
+    },
+    {
+      k: tx("První funkční verze", "First working version"),
+      them: tx("Za měsíce", "In months"),
+      us: tx("Do 14 pracovních dnů", "Within 14 business days"),
+    },
+    {
+      k: tx("Cena", "Price"),
+      them: tx("Odhad, který se často navyšuje", "An estimate that often grows"),
+      us: tx("25 000 Kč, odečteme z implementace", "25,000 CZK, credited to the build"),
+    },
+    {
+      k: tx("Když to nefunguje", "If it does not work"),
+      them: tx("Platíte stejně", "You pay anyway"),
+      us: tx("Implementační poplatek neplatíte", "No implementation fee"),
+    },
+    {
+      k: tx("Vaše systémy", "Your systems"),
+      them: tx("Často výměna nebo migrace", "Often replaced or migrated"),
+      us: tx("Zůstávají, napojíme se na ně", "They stay, we connect to them"),
+    },
+    {
+      k: tx("Kód", "Code"),
+      them: tx("Často zůstává dodavateli", "Often stays with the vendor"),
+      us: tx("Po úhradě milníků je váš", "Yours after milestone payment"),
+    },
+  ];
+
+  const benefits = [
+    {
+      title: tx("Méně ručního přepisování", "Less manual retyping"),
+      desc: tx(
+        "Co dnes lidé přepisují mezi e-maily, PDF, Excelem a ERP, připraví asistent za ně. Člověk jen zkontroluje a schválí.",
+        "What people retype today between emails, PDFs, spreadsheets and the ERP, the assistant prepares for them. A person only checks and approves.",
+      ),
+    },
+    {
+      title: tx("Méně chyb a rychlejší odpověď", "Fewer errors, faster replies"),
+      desc: tx(
+        "Každá zakázka, dotaz nebo doklad projde stejnou cestou podle vašich pravidel. Zákazník nečeká, až se někdo k poště dostane.",
+        "Every job, inquiry or document follows the same path under your rules. Customers no longer wait until someone gets to the inbox.",
+      ),
+    },
+    {
+      title: tx("Stejný tým zvládne víc", "The same team handles more"),
+      desc: tx(
+        "Bez nabírání lidí na rutinu. A protože kód je po úhradě milníků váš, neplatíte licenci za každého uživatele.",
+        "No hiring for routine work. And because the code is yours after milestone payment, you pay no per-user licence.",
+      ),
+    },
+  ];
+
+  const offer = [
+    {
+      title: tx("Funkční asistivní AI pro jeden proces do 14 pracovních dnů", "Working assistive AI for one process within 14 business days"),
+      desc: tx("Ne prezentace a ne klikací maketa. Běží na vašich datech a napojený na vaše systémy.", "Not a slide deck or a clickable mock-up. It runs on your data, connected to your systems."),
+    },
+    {
+      title: tx("Pilot za 25 000 Kč, celá částka se odečte z implementace", "A 25,000 CZK pilot, fully credited to the implementation"),
+      desc: tx("Zahrnuje analýzu vašich potřeb i první automatizaci. Když pokračujete, celých 25 000 Kč odečteme z ceny navazující implementace. Nejsme plátci DPH.", "It covers the analysis of your needs and the first automation. If you continue, the full 25,000 CZK is deducted from the follow-up implementation. We are not VAT registered."),
+    },
+    {
+      title: tx("Každý výstup schvaluje váš člověk", "Your person approves every output"),
+      desc: tx("Asistent připravuje, rozhoduje člověk. Sporné případy jdou rovnou vašim lidem.", "The assistant prepares, a person decides. Unclear cases go straight to your staff."),
+    },
+    {
+      title: tx("Kód a dokumentace jsou vaše", "The code and documentation are yours"),
+      desc: tx("Po úhradě dohodnutých milníků přechází vše do vašeho vlastnictví. Žádný vendor lock-in.", "After the agreed milestones are paid, everything becomes your property. No vendor lock-in."),
+    },
+  ];
 
   const steps = [
     {
-      step: "01",
-      days: isEn ? "Days 1–3" : "Dny 1–3",
-      title: isEn ? "Technical Setup & API Connectors" : "Technická příprava & napojení rozhraní",
-      badge: isEn ? "INTEGRATION" : "ARCHITEKTURA & DATA",
-      desc: isEn
-        ? "We start on the 1 process agreed in the discovery phase (RFQ quoting, CAD drawings, delivery notes, or cadastral analysis). We establish read-only API connectors to your ERP and configure secure enterprise cloud or on-premise execution."
-        : "Začínáme na 1 procesu dohodnutém v discovery fázi (naceňování výkresů, vratky, digitalizace dodacích listů nebo katastrální prověrka). Napojíme read-only API vašeho ERP a nastavíme zabezpečenou podnikovou infrastrukturu (cloud nebo on-premise).",
-      deliverable: isEn
-        ? "Deliverable: Working read-only connector & active secure data pipeline."
-        : "Výstup: Funkční read-only konektor a zabezpečený datový tok.",
+      n: "1",
+      title: tx("Vyplníte krátký formulář", "You fill in a short form"),
+      desc: tx("Tři klepnutí a kontakt. Hotové zadání nepotřebujete, stačí vědět, co vás ve firmě brzdí.", "Three taps and your contact. No finished brief needed, just what slows your company down."),
     },
     {
-      step: "02",
-      days: isEn ? "Days 4–9" : "Dny 4–9",
-      title: isEn ? "Pipeline Configuration & Calibration on Real Samples" : "Nastavení a vyladění na vašich datech",
-      badge: isEn ? "CALIBRATION" : "NASTAVENÍ A OVĚŘENÍ",
-      desc: isEn
-        ? "We calibrate the extraction and reasoning pipeline against 50–100 samples of your real historical files. We encode company-specific validation rules and tolerances, and spin up an internal operator dashboard for 1-click approvals."
-        : "Nastavíme AI a vyladíme ji na vzorku 50–100 vašich historických zakázek, smluv či dokladů. Nastavíme validační pravidla podle vašich norem a zprovozníme interní webové rozhraní pro kontrolu operátorem na 1 klik.",
-      deliverable: isEn
-        ? "Deliverable: Working assistant and an operator review interface."
-        : "Výstup: Funkční asistent a rozhraní pro kontrolu operátorem.",
+      n: "2",
+      title: tx("30 minut s inženýrem, zdarma", "30 minutes with the engineer, free"),
+      desc: tx("Popíšete, jak to dnes běží, a spolu vybereme proces, který má smysl postavit jako první.", "You describe how things run today and together we pick the process worth building first."),
     },
     {
-      step: "03",
-      days: isEn ? "Days 10–13" : "Dny 10–13",
-      title: isEn ? "Live Production Testing Alongside Your Team" : "Ostrý zkušební provoz po boku vašeho týmu",
-      badge: isEn ? "LIVE VERIFICATION" : "OVĚŘENÍ V PROVOZU",
-      desc: isEn
-        ? "The AI agent runs live on active incoming jobs alongside your key technologist or dispatcher. Every decision is logged, edge cases escalate cleanly to human operators, and we tune parameters daily."
-        : "AI asistent běží na živých zakázkách po boku vašeho klíčového technologa, dispečera nebo operátora. Systém loguje každou operaci, sporné případy bezpečně předává lidem a hraniční stavy průběžně ladíme.",
-      deliverable: isEn
-        ? "Deliverable: Verified operations on live production jobs with zero downtime."
-        : "Výstup: Ověřený provoz na reálných zakázkách bez zásahu do stávajícího chodu firmy.",
+      n: "3",
+      title: tx("Pilot za 25 000 Kč", "The pilot for 25,000 CZK"),
+      desc: tx("Zanalyzujeme vaše potřeby, prověříme data a napojení a písemně se domluvíme, podle čeho pilot převezmete.", "We analyse your needs, check the data and connections and agree in writing how you will accept the pilot."),
     },
     {
-      step: "04",
-      days: isEn ? "Day 14" : "Den 14",
-      title: isEn ? "Results & Decision on Next Steps" : "Vyhodnocení výsledků a rozhodnutí",
-      badge: isEn ? "RESULTS" : "VYHODNOCENÍ",
-      desc: isEn
-        ? "We review the measured results against the acceptance criteria: time per task and output quality on the sample. From that we estimate the payback. You decide whether to continue into production, or conclude with no further commitments."
-        : "Společně projdeme naměřené výsledky proti akceptačním kritériím: čas na úkol a kvalitu výstupů na vzorku. Z nich odhadneme návratnost. Potom se rozhodnete, zda pokračovat do trvalého provozu, nebo spolupráci ukončit bez dalších závazků.",
-      deliverable: isEn
-        ? "Deliverable: Results report, architecture documentation & payback estimate."
-        : "Výstup: Zpráva s výsledky, dokumentace architektury a odhad návratnosti.",
+      n: "4",
+      title: tx("První automatizace do 14 pracovních dnů", "First automation within 14 business days"),
+      desc: tx("Postavíme a ověříme ji na vašich zakázkách. Pokračujete, jen když splní, co jsme si dohodli, a 25 000 Kč se vám odečte z implementace.", "We build and test it on your real jobs. You continue only if it meets what we agreed, and the 25,000 CZK is credited to the implementation."),
     },
   ];
 
-  const guarantees = [
+  const sprint = [
     {
-      title: isEn ? "Zero Operational Disruption" : "Nulové narušení běžného provozu",
-      desc: isEn
-        ? "The pilot runs in parallel as an assistive layer. Your existing ERP, accounting, and staff workflows continue unchanged with zero downtime risk."
-        : "Pilot běží paralelně jako asistivní vrstva. Vaše stávající ERP, účetnictví i denní práce lidí pokračují beze změny a bez rizika výpadku provozu.",
+      days: tx("Dny 1–3", "Days 1–3"),
+      title: tx("Napojení na vaše systémy", "Connecting to your systems"),
+      desc: tx("Napojíme read-only rozhraní vašeho ERP a nastavíme zabezpečené prostředí v cloudu nebo na vašem hardwaru.", "We connect read-only to your ERP and set up a secure environment in the cloud or on your hardware."),
     },
     {
-      title: isEn ? "Secure Infrastructure & Data Privacy" : "Bezpečná infrastruktura a ochrana dat",
-      desc: isEn
-        ? "Your operational data is never used to train public models. We deploy on secure enterprise cloud infrastructure with agreed zero data retention, or on-premise on your own hardware."
-        : "Vaše firemní data se nepoužívají k trénování veřejných modelů. Nasazujeme v zabezpečeném cloudu s dohodnutým nulovým ukládáním, nebo přímo na vašem hardwaru.",
+      days: tx("Dny 4–9", "Days 4–9"),
+      title: tx("Vyladění na vašich datech", "Tuning on your data"),
+      desc: tx("Nastavíme asistenta na vzorku 50–100 vašich historických zakázek či dokladů a zprovozníme kontrolu na 1 klik.", "We tune the assistant on 50–100 of your past jobs or documents and set up one-click review."),
     },
     {
-      title: isEn ? "Full Code & IP Ownership" : "Plné vlastnictví kódu",
-      desc: isEn
-        ? "Once the agreed milestones are paid, all connectors, system documentation, and prompt architectures become your exclusive property. Zero proprietary vendor lock-in."
-        : "Po zaplacení dohodnutých milníků přechází veškeré konektory, integrační skripty a promptní šablony do vašeho výhradního vlastnictví. Žádný vendor lock-in.",
+      days: tx("Dny 10–13", "Days 10–13"),
+      title: tx("Ostrý provoz vedle vašeho týmu", "Live use next to your team"),
+      desc: tx("Asistent běží na skutečných zakázkách, každá operace se loguje a sporné případy jdou lidem.", "The assistant runs on real jobs, every action is logged and unclear cases go to people."),
     },
     {
-      title: isEn ? "Direct Access to the Engineer" : "Přímé jednání s inženýrem",
-      desc: isEn
-        ? "You work directly with the engineer building your solution — no sales reps, account middlemen, or abstract slides."
-        : "Jednáte přímo s inženýrem, který software staví a nasazuje. Žádní obchodníci ani zprostředkovatelé.",
+      days: tx("Den 14", "Day 14"),
+      title: tx("Vyhodnocení a rozhodnutí", "Results and decision"),
+      desc: tx("Projdeme výsledky proti akceptačním kritériím. Rozhodnete se, zda pokračovat, nebo skončit bez dalších závazků.", "We review results against the acceptance criteria. You decide to continue or stop with no further commitment."),
     },
+  ];
+
+  const notFor = [
+    tx("potřebujete celý velký systém hotový za 14 dní", "you need a whole large system finished in 14 days"),
+    tx("nikdo z vašeho týmu nemá 20–30 minut týdně na kontrolu výstupů", "nobody on your team has 20–30 minutes a week to check outputs"),
+    tx("hledáte nejlevnější obecný chatbot ze šablony", "you are after the cheapest template chatbot"),
+  ];
+
+  const faq = [
+    {
+      q: tx("Co se dá za 14 pracovních dnů opravdu postavit?", "What can really be built in 14 business days?"),
+      a: tx(
+        "Jeden proces: například naceňování z výkresů, třídění pošty recepce, vytěžení dodacích listů nebo prověrka parcely. Funkční asistent na vašich datech, ne celý podnikový systém.",
+        "One process: for example quoting from drawings, sorting the front-desk inbox, extracting delivery notes or vetting a parcel. A working assistant on your data, not a whole enterprise system.",
+      ),
+    },
+    {
+      q: tx("Kolik pilot stojí?", "How much does the pilot cost?"),
+      a: tx(
+        "25 000 Kč. V ceně je analýza vašich potřeb, napojení na vaše systémy a první funkční automatizace jednoho procesu. Když se rozhodnete pokračovat, celých 25 000 Kč odečteme z ceny navazující implementace. Nejsme plátci DPH, cena je konečná.",
+        "25,000 CZK. It covers the analysis of your needs, the connection to your systems and the first working automation of one process. If you decide to continue, the full 25,000 CZK is deducted from the follow-up implementation. We are not VAT registered, so the price is final.",
+      ),
+    },
+    {
+      q: tx("Co přesně znamená garance?", "What exactly does the guarantee mean?"),
+      a: tx(
+        "Pokud pilot do 14 pracovních dnů nesplní písemně dohodnutá a měřitelná akceptační kritéria, implementační poplatek neplatíte. Podrobné podmínky najdete v obchodních podmínkách.",
+        "If the pilot does not meet the written, measurable acceptance criteria within 14 business days, you do not pay the implementation fee. The full conditions are in our Terms.",
+      ),
+    },
+    {
+      q: tx("Nemám hotové zadání, jen vím, co nás brzdí. Stačí to?", "I have no brief, only a sense of what slows us down. Is that enough?"),
+      a: tx("Ano. Právě na to je 30minutová konzultace: společně vybereme proces, který má smysl automatizovat jako první.", "Yes. That is what the 30-minute consultation is for: together we pick the process worth automating first."),
+    },
+    {
+      q: tx("Musíme kvůli tomu měnit ERP nebo jiný software?", "Do we have to replace our ERP or other software?"),
+      a: tx("Ne. Asistenta napojíme na systémy, které už používáte. Vaše konkrétní ERP prověříme na konzultaci.", "No. We connect the assistant to the systems you already use. We check your specific ERP in the consultation."),
+    },
+    {
+      q: tx("Co se děje s našimi daty?", "What happens to our data?"),
+      a: tx(
+        "Vaše data se nepoužívají k trénování veřejných modelů. Nasazujeme v zabezpečeném cloudu s dohodnutým nulovým ukládáním dat, nebo přímo na vašem hardwaru. NDA podepíšeme ještě před předáním podkladů.",
+        "Your data is never used to train public models. We deploy in a secure cloud with agreed zero data retention, or on your own hardware. We sign an NDA before you share any files.",
+      ),
+    },
+    {
+      q: tx("Kolik času to zabere našim lidem?", "How much of our people's time does it take?"),
+      a: tx("Na začátku 30 minut na vyjasnění priorit a vzorky dat, během pilotu 20–30 minut týdně s jedním člověkem z provozu.", "30 minutes at the start for priorities and data samples, then 20–30 minutes a week with one person from operations during the pilot."),
+    },
+    {
+      q: tx("Co když budeme chtít pokračovat?", "What if we want to continue?"),
+      a: tx("Zaškolíme lidi a podle vašeho rozhodnutí přidáme další proces. Servisní smlouva (SLA) je volitelná.", "We train your people and, if you decide so, add the next process. A support contract (SLA) is optional."),
+    },
+  ];
+
+  const team = [
+    { title: t.aboutBizdevTitle, role: t.aboutBizdevRole, desc: t.aboutBizdevDesc, highlight: true },
+    { title: t.aboutBizTitle, role: t.aboutBizRole },
+    { title: t.aboutAiTitle, role: t.aboutAiRole },
+    { title: t.aboutSweTitle, role: t.aboutSweRole },
   ];
 
   // Ordered per spec: hotový systém, developeři, hotely, ecommerce, strojírny
-  const PILOT_ORDER = ["renovace-povrchu", "developer", "resort", "ecommerce", "strojirenstvi"];
+  const PILOT_ORDER = ["renovace-povrchu", "developer", "resort", "ecommerce"];
   const builtSystems = PILOT_ORDER
     .map((slug) => caseStudyDetails[slug]?.[lang])
     .filter(Boolean);
 
   return (
-    <main className="attio-grid-bg" style={{ minHeight: "100vh", position: "relative" }}>
-      {/* Ambient Top Glow */}
+    <main className="attio-grid-bg pl-page" style={{ minHeight: "100vh", position: "relative" }}>
       <div className="attio-mesh-glow" aria-hidden="true" />
 
       <div style={{ position: "relative", zIndex: 1 }}>
-        <div style={{ maxWidth: 1240, margin: "0 auto", padding: "clamp(30px, 4.5vw, 64px) clamp(20px, 4vw, 48px)" }}>
-          {/* Back Link */}
-          <Link
-            href="/"
-            style={{
-              fontFamily: "'Geist Mono', monospace",
-              fontSize: 12,
-              color: "#34d399",
-              textDecoration: "none",
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 6,
-              marginBottom: 20,
-              fontWeight: 600,
-            }}
-          >
-            ← {isEn ? "Back to Homepage" : "Zpět na hlavní stranu"}
-          </Link>
+        <a href="#audit" className="pl-announce">
+          <span>{tx("Konzultace 30 minut zdarma: na rovinu řekneme, jestli se vám to vyplatí", "Free 30-minute consultation: we tell you straight whether it pays off")}</span>
+          <span className="pl-announce-btn">{tx("Chci termín →", "Get a slot →")}</span>
+        </a>
 
-          {/* Hero Section */}
-          <div style={{ maxWidth: 880, marginBottom: 40 }}>
-            <div style={{ display: "inline-flex", marginBottom: 14 }}>
-              <Badge variant="live">
-                {isEn ? "14-BUSINESS-DAY PILOT · TRANSPARENT TERMS" : "PILOT NA 14 PRACOVNÍCH DNŮ · SMLUVNÍ PODMÍNKY"}
-              </Badge>
-            </div>
+        <div style={{ maxWidth: 1180, margin: "0 auto", padding: "clamp(24px, 3.5vw, 44px) clamp(20px, 4vw, 48px)" }}>
+          {/* Hero: one promise, one visual, one action */}
+          <section className="pl-hero">
+            <div className="pl-hero-text">
+            <Eyebrow>{tx("14denní pilot · 25 000 Kč · garance na implementaci", "14-day pilot · 25,000 CZK · implementation guarantee")}</Eyebrow>
 
-            <h1
-              style={{
-                fontFamily: "'Geist', -apple-system, sans-serif",
-                fontSize: "clamp(30px, 4.4vw, 54px)",
-                fontWeight: 800,
-                letterSpacing: "-.035em",
-                lineHeight: 1.1,
-                color: "#ffffff",
-                margin: "0 0 18px",
-              }}
-            >
+            <h1 className="pl-h1">
               {isEn ? (
                 <>
-                  Working AI Pilot in Your Operations Within 14 Business Days.
+                  A working AI assistant in your company <span className="pl-hl">within 14 business days.</span>{" "}
+                  <span className="pl-hl-soft">If it fails the agreed criteria, you pay no implementation fee.</span>
                 </>
               ) : (
                 <>
-                  Funkční pilot ve vaší firmě do 14 pracovních dnů.
+                  Funkční asistivní AI ve vaší firmě <span className="pl-hl">do 14 pracovních dnů.</span>{" "}
+                  <span className="pl-hl-soft">Když nesplní dohodnutá kritéria, implementaci neplatíte.</span>
                 </>
               )}
             </h1>
 
-            <p
-              style={{
-                fontFamily: "'Geist', sans-serif",
-                fontSize: "clamp(15.5px, 1.25vw, 18px)",
-                lineHeight: 1.6,
-                color: "#a1a1aa",
-                margin: "0 0 28px",
-                maxWidth: 760,
-              }}
-            >
-              {isEn
-                ? "We don't start with endless workshops or ERP overhauls. Within 14 business days, we deploy one working AI assistant on your real data and measure time per task and output quality."
-                : "Nezačínáme měsíčními workshopy ani výměnou stávajících systémů. Do 14 pracovních dnů nasadíme 1 funkčního AI asistenta na vaše skutečná data a změříme čas na úkol i kvalitu výstupů."}
+            <p className="pl-lead">
+              {tx(
+                "Jeden proces, vaše data, vaše stávající systémy. Žádné měsíce analýz ani výměna ERP: asistent připravuje, váš člověk schvaluje.",
+                "One process, your data, your existing systems. No months of analysis and no ERP replacement: the assistant prepares, your person approves.",
+              )}
             </p>
 
-            <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
-              <a
-                href="#audit"
-                className="attio-btn-primary"
-                style={{
-                  padding: "13px 28px",
-                  fontSize: 14.5,
-                  textDecoration: "none",
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: 8,
-                }}
-              >
-                <span>{isEn ? "Book a 60-min consultation" : "Domluvit 60min konzultaci"}</span>
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <line x1="5" y1="12" x2="19" y2="12" />
-                  <polyline points="12 5 19 12 12 19" />
-                </svg>
-              </a>
-              <a
-                href="#harmonogram"
-                className="attio-btn-secondary"
-                style={{
-                  padding: "13px 24px",
-                  fontSize: 14.5,
-                  textDecoration: "none",
-                }}
-              >
-                {isEn ? "How the 14-Day Pilot runs ↓" : "Jak probíhá 14denní pilot ↓"}
-              </a>
+            <ConsultCta isEn={isEn} />
+
+            <ul className="pl-trust">
+              <li>{tx("ČVUT · MFF UK · ČZU", "CTU · Charles Univ · CZU")}</li>
+              <li>{tx("Zkušenosti z Avastu a STRV", "Background from Avast and STRV")}</li>
+              <li>{tx("Vlastní produkty PhasQ a Speaso", "Own products PhasQ and Speaso")}</li>
+              <li>{tx("Systémy v ostrém provozu", "Systems in live operation")}</li>
+            </ul>
             </div>
-          </div>
 
-          {/* 4 Big Numbers Metric Strip */}
-          <div
-            className="m-stack"
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(min(230px, 100%), 1fr))",
-              gap: 16,
-              marginBottom: 56,
-              width: "100%",
-              maxWidth: "100%",
-              boxSizing: "border-box",
-            }}
-          >
-            {[
-              {
-                val: "14 prac. dnů",
-                valEn: "14 Work Days",
-                lbl: isEn ? "TIME TO A WORKING PILOT" : "ČAS DO FUNKČNÍHO PILOTU",
-                desc: isEn ? "From kickoff (with acceptance criteria signed) to a live test on your data" : "Od kickoffu (s podepsanými akceptačními kritérii) k ostrému testu na vašich datech",
-              },
-              {
-                val: "0 změn",
-                valEn: "0 Changes",
-                lbl: isEn ? "NO SYSTEM REPLACEMENT" : "BEZ VÝMĚNY STÁVAJÍCÍCH SYSTÉMŮ",
-                desc: isEn ? "Runs over your current ERP, CRM, and databases" : "Napojení na vaše stávající ERP, CRM i databáze",
-              },
-              {
-                val: "Asistivní AI",
-                valEn: "Assistive AI",
-                lbl: isEn ? "A PERSON APPROVES" : "SCHVALUJE ČLOVĚK",
-                desc: isEn ? "Accuracy measured on your data in the pilot; unclear cases go to your staff" : "Přesnost změříme na vašich datech v pilotu, sporné případy rozhoduje váš člověk",
-              },
-              {
-                val: "Garance",
-                valEn: "Guarantee",
-                lbl: isEn ? "ON THE IMPLEMENTATION FEE" : "NA IMPLEMENTAČNÍ POPLATEK",
-                desc: isEn ? "The implementation fee is billed only if the pre-agreed acceptance criteria are met. The setup fee is non-refundable." : "Implementační poplatek hradíte pouze při splnění dohodnutých akceptačních kritérií. Poplatek za přípravu infrastruktury je nevratný.",
-              },
-            ].map((m, idx) => (
-              <SpotlightCard
-                key={idx}
-                style={{
-                  padding: "22px 24px",
-                  background: "rgba(14, 14, 18, 0.75)",
-                  border: "1px solid rgba(255,255,255,0.08)",
-                  borderRadius: 16,
-                }}
-              >
-                <div
-                  style={{
-                    fontFamily: "'Geist Mono', monospace",
-                    fontSize: 28,
-                    fontWeight: 800,
-                    color: accent,
-                    letterSpacing: "-.02em",
-                    marginBottom: 6,
-                  }}
-                >
-                  {isEn ? m.valEn : m.val}
+            <div className="pl-hero-visual">
+              {PILOT_VIDEO.src ? (
+                <PilotVideo src={PILOT_VIDEO.src} poster={PILOT_VIDEO.poster ?? undefined} isEn={isEn} />
+              ) : (
+                <div className="pl-board" role="img" aria-label={tx("Průběh 14denního pilotu", "Progress of the 14-day pilot")}>
+                  <span className="pl-ribbon" aria-hidden="true">{tx("14 DNÍ", "14 DAYS")}</span>
+                  <div className="pl-board-head">
+                    <span className="pl-board-dot" />
+                    <span>{tx("PILOT · JEDEN PROCES · VAŠE DATA", "PILOT · ONE PROCESS · YOUR DATA")}</span>
+                    <span className="pl-board-day">{tx("DEN 14 / 14", "DAY 14 / 14")}</span>
+                  </div>
+                  <div className="pl-board-bar">
+                    <span />
+                  </div>
+                  <ol className="pl-board-list">
+                    {sprint.map((s, idx) => (
+                      <li key={s.days} style={{ animationDelay: `${0.35 + idx * 0.45}s` }}>
+                        <span className="pl-board-check" aria-hidden="true">✓</span>
+                        <span className="pl-board-days">{s.days}</span>
+                        <span className="pl-board-title">{s.title}</span>
+                      </li>
+                    ))}
+                  </ol>
+                  <div className="pl-board-foot">
+                    {tx("Výstup: funkční asistent, výsledky proti akceptačním kritériím a vaše rozhodnutí, zda pokračovat.", "Outcome: a working assistant, results against the acceptance criteria, and your decision whether to continue.")}
+                  </div>
                 </div>
-                <div
-                  style={{
-                    fontFamily: "'Geist Mono', monospace",
-                    fontSize: 10.5,
-                    color: "#d4d4d8",
-                    textTransform: "uppercase",
-                    letterSpacing: ".06em",
-                    fontWeight: 700,
-                    marginBottom: 6,
-                  }}
-                >
-                  {m.lbl}
-                </div>
-                <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 13, color: "#a1a1aa", lineHeight: 1.45 }}>
-                  {m.desc}
-                </div>
-              </SpotlightCard>
-            ))}
-          </div>
+              )}
+            </div>
+          </section>
 
-          {/* What we have built: one card per case study */}
-          <section className="m-frame" style={{ marginBottom: 64 }}>
-            <div style={{ maxWidth: 780, marginBottom: 24 }}>
-              <div
-                style={{
-                  fontFamily: "'Geist Mono', monospace",
-                  fontSize: 11.5,
-                  color: accent,
-                  letterSpacing: ".08em",
-                  textTransform: "uppercase",
-                  marginBottom: 8,
-                }}
-              >
-                {isEn ? "WHAT WE HAVE BUILT" : "CO JSME UŽ POSTAVILI"}
+          {/* Comparison: the usual way vs the 14-day pilot */}
+          <section className="pl-section m-frame">
+            <div className="pl-head">
+              <Eyebrow>{tx("SROVNÁNÍ", "COMPARISON")}</Eyebrow>
+              <SectionTitle>
+                {isEn ? (
+                  <>
+                    Typical custom development vs. <span className="pl-hl">the 14-day pilot</span>
+                  </>
+                ) : (
+                  <>
+                    Běžný vývoj na zakázku vs. <span className="pl-hl">14denní pilot</span>
+                  </>
+                )}
+              </SectionTitle>
+            </div>
+
+            <div className="pl-compare">
+              <div className="pl-compare-row pl-compare-headrow">
+                <span />
+                <span>{tx("BĚŽNÝ VÝVOJ", "TYPICAL DEVELOPMENT")}</span>
+                <span className="is-us">AERISQ · 14DENNÍ PILOT</span>
               </div>
-              <h2
-                style={{
-                  fontFamily: "'Geist', sans-serif",
-                  fontSize: "clamp(24px, 3.2vw, 36px)",
-                  fontWeight: 800,
-                  letterSpacing: "-.03em",
-                  color: "#fafafa",
-                  margin: "0 0 12px",
-                }}
+              {compareRows.map((r) => (
+                <div className="pl-compare-row" key={r.k}>
+                  <span className="pl-compare-k">{r.k}</span>
+                  <span className="pl-compare-them">
+                    <span aria-hidden="true">✕</span> {r.them}
+                  </span>
+                  <span className="pl-compare-us">
+                    <span aria-hidden="true">✓</span> {r.us}
+                  </span>
+                </div>
+              ))}
+            </div>
+
+            <ConsultCta isEn={isEn} note={false} wide />
+          </section>
+
+          {/* Proof: systems that already exist */}
+          <section className="pl-section m-frame">
+            <div className="pl-head">
+              <Eyebrow>{tx("SKUTEČNÉ PROJEKTY", "REAL PROJECTS")}</Eyebrow>
+              <SectionTitle
+                sub={tx(
+                  "U každého uvidíte problém, jak systém funguje a co dál rozhoduje člověk. Ukázky si můžete proklikat ještě před hovorem.",
+                  "For each you see the problem, how the system works and what a person still decides. You can click through the demos before we talk.",
+                )}
               >
-                {isEn ? "Systems you can open and try before we talk" : "Systémy, které si můžete prohlédnout ještě před hovorem"}
-              </h2>
-              <p style={{ fontFamily: "'Geist', sans-serif", fontSize: 15, color: "#a1a1aa", lineHeight: 1.55, margin: 0 }}>
-                {isEn
-                  ? "Each one shows the problem, how the system works and how humans stay in control. Systems are deployed in live operation or run as fresh deployments where baseline metrics are currently being gathered."
-                  : "U každého uvidíte problém, jak systém funguje a co dál rozhoduje člověk. Systémy jsou nasazeny v provozu a u čerstvých projektů průběžně měříme naměřené metriky."}
-              </p>
+                {isEn ? (
+                  <>
+                    What we have <span className="pl-hl">already built</span>
+                  </>
+                ) : (
+                  <>
+                    Tohle už jsme <span className="pl-hl">postavili</span>
+                  </>
+                )}
+              </SectionTitle>
             </div>
 
             <PilotShowcaseRow systems={builtSystems} lang={lang} />
           </section>
 
-          {/* 14-Day Timeline Section */}
-          <section id="harmonogram" className="m-frame" style={{ marginBottom: 64, scrollMarginTop: 80 }}>
-            <div style={{ maxWidth: 780, marginBottom: 28 }}>
-              <div
-                style={{
-                  fontFamily: "'Geist Mono', monospace",
-                  fontSize: 11.5,
-                  color: accent,
-                  letterSpacing: ".08em",
-                  textTransform: "uppercase",
-                  marginBottom: 8,
-                }}
-              >
-                {isEn ? "SPRINT TIMELINE · DAY BY DAY" : "HARMONOGRAM SPRINTU · DEN PO DNI"}
+          {/* Savings: one big card */}
+          <section className="pl-section m-frame">
+            <div className="pl-savings">
+              <div className="pl-head">
+                <Eyebrow>{tx("Úspora", "Savings")}</Eyebrow>
+                <SectionTitle>
+                  {isEn ? (
+                    <>
+                      Less routine. <span className="pl-hl">More done by the same team.</span>
+                    </>
+                  ) : (
+                    <>
+                      Méně rutiny. <span className="pl-hl">Víc práce se stejným týmem.</span>
+                    </>
+                  )}
+                </SectionTitle>
               </div>
-              <h2
-                style={{
-                  fontFamily: "'Geist', sans-serif",
-                  fontSize: "clamp(24px, 3.2vw, 36px)",
-                  fontWeight: 800,
-                  letterSpacing: "-.03em",
-                  color: "#fafafa",
-                  margin: "0 0 12px",
-                }}
-              >
-                {isEn ? "How the 14-Day Pilot runs" : "Jak probíhá 14denní pilot"}
-              </h2>
-              <p style={{ fontFamily: "'Geist', sans-serif", fontSize: 15, color: "#a1a1aa", lineHeight: 1.55, margin: 0 }}>
-                {isEn
-                  ? "A structured, transparent engineering sprint. No hidden black boxes. Every milestone has a concrete deliverable verified by your team."
-                  : "Každá fáze má jasný výstup, který si můžete ověřit."}
-              </p>
+              <ul className="pl-checks">
+                {benefits.map((b) => (
+                  <li key={b.title}>
+                    <span className="pl-check" aria-hidden="true">✓</span>
+                    <div>
+                      <strong>{b.title}</strong>
+                      <p>{b.desc}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+              <ConsultCta isEn={isEn} note={false} />
+            </div>
+          </section>
+
+          {/* Offer + guarantee */}
+          <section className="pl-section m-frame">
+            <div className="pl-head">
+              <Eyebrow>{tx("NABÍDKA", "THE OFFER")}</Eyebrow>
+              <SectionTitle>
+                {isEn ? (
+                  <>
+                    What <span className="pl-hl">exactly</span> you get
+                  </>
+                ) : (
+                  <>
+                    Co <span className="pl-hl">přesně</span> dostanete
+                  </>
+                )}
+              </SectionTitle>
             </div>
 
-            <div className="m-stack" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(270px, 100%), 1fr))", gap: 18, width: "100%", maxWidth: "100%", boxSizing: "border-box" }}>
-              {steps.map((st) => (
-                <SpotlightCard
-                  key={st.step}
-                  style={{
-                    padding: "24px 22px",
-                    background: "rgba(14, 14, 18, 0.78)",
-                    border: "1px solid rgba(255,255,255,0.08)",
-                    borderRadius: 18,
-                    display: "flex",
-                    flexDirection: "column",
-                    justifyContent: "space-between",
-                  }}
-                >
-                  <div>
-                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
-                      <span
-                        style={{
-                          fontFamily: "'Geist Mono', monospace",
-                          fontSize: 12,
-                          fontWeight: 800,
-                          color: accent,
-                          background: "rgba(52,211,153,.1)",
-                          border: "1px solid rgba(52,211,153,.25)",
-                          padding: "3px 8px",
-                          borderRadius: 6,
-                        }}
-                      >
-                        {st.days}
-                      </span>
-                      <span
-                        style={{
-                          fontFamily: "'Geist Mono', monospace",
-                          fontSize: 10,
-                          color: "#71717a",
-                          textTransform: "uppercase",
-                          letterSpacing: ".05em",
-                        }}
-                      >
-                        {st.badge}
-                      </span>
+            <div className="pl-offer">
+              <ol className="pl-offer-list">
+                {offer.map((o, idx) => (
+                  <li key={o.title}>
+                    <span className="pl-offer-n">0{idx + 1}</span>
+                    <div>
+                      <strong>{o.title}</strong>
+                      <p>{o.desc}</p>
                     </div>
+                  </li>
+                ))}
+              </ol>
 
-                    <h3
-                      style={{
-                        fontFamily: "'Geist', sans-serif",
-                        fontSize: 17,
-                        fontWeight: 700,
-                        color: "#ffffff",
-                        margin: "0 0 10px",
-                        lineHeight: 1.3,
-                      }}
-                    >
-                      {st.title}
-                    </h3>
+              <div className="pl-guarantee">
+                <div className="pl-guarantee-badge">{tx("GARANCE", "GUARANTEE")}</div>
+                <p className="pl-guarantee-main">
+                  {tx(
+                    "Když pilot do 14 pracovních dnů nesplní písemně dohodnutá akceptační kritéria, implementační poplatek neplatíte.",
+                    "If the pilot does not meet the written acceptance criteria within 14 business days, you pay no implementation fee.",
+                  )}
+                </p>
+                <p className="pl-guarantee-note">
+                  {tx("Poplatek za přípravu infrastruktury je nevratný. Celé podmínky jsou v ", "The setup fee is non-refundable. Full conditions are in the ")}
+                  <Link href="/terms" style={{ color: accent }}>
+                    {tx("obchodních podmínkách", "Terms")}
+                  </Link>
+                  .
+                </p>
+              </div>
+            </div>
 
-                    <p style={{ fontFamily: "'Geist', sans-serif", fontSize: 13.5, color: "#a1a1aa", lineHeight: 1.55, margin: "0 0 16px" }}>
-                      {st.desc}
-                    </p>
-                  </div>
+            <ConsultCta isEn={isEn} />
+          </section>
 
-                  <div
-                    style={{
-                      paddingTop: 12,
-                      borderTop: "1px solid rgba(255,255,255,0.08)",
-                      fontFamily: "'Geist Mono', monospace",
-                      fontSize: 11,
-                      color: "#34d399",
-                      lineHeight: 1.4,
-                    }}
-                  >
-                    {st.deliverable}
-                  </div>
-                </SpotlightCard>
+          {/* Team */}
+          <section className="pl-section m-frame">
+            <div className="pl-head">
+              <Eyebrow>{tx("Tým", "Team")}</Eyebrow>
+              <SectionTitle sub={tx("Žádní obchodníci ani prostředníci. S kým mluvíte na konzultaci, ten systém navrhuje a staví.", "No sales reps or middlemen. The person you talk to in the consultation designs and builds the system.")}>
+                {isEn ? (
+                  <>
+                    Engineers who <span className="pl-hl">understand your business</span>
+                  </>
+                ) : (
+                  <>
+                    Inženýři, kteří <span className="pl-hl">rozumí vašemu byznysu</span>
+                  </>
+                )}
+              </SectionTitle>
+            </div>
+            <div className="pl-team-grid">
+              {team.map((m) => (
+                <div key={m.title} className={`pl-team${m.highlight ? " is-highlight" : ""}`}>
+                  <div className="pl-team-role">{m.role}</div>
+                  <div className="pl-team-title">{m.title}</div>
+                  {m.desc && <p className="pl-team-desc">{m.desc}</p>}
+                </div>
               ))}
             </div>
           </section>
 
-          {/* 4 Guarantees Grid */}
-          <section className="m-frame" style={{ marginBottom: 64 }}>
-            <div style={{ maxWidth: 780, marginBottom: 24 }}>
-              <div
-                style={{
-                  fontFamily: "'Geist Mono', monospace",
-                  fontSize: 11.5,
-                  color: accent,
-                  letterSpacing: ".08em",
-                  textTransform: "uppercase",
-                  marginBottom: 8,
-                }}
-              >
-                {isEn ? "SECURITY & DE-RISKING" : "BEZPEČNOST & ZÁRUKY"}
-              </div>
-              <h2
-                style={{
-                  fontFamily: "'Geist', sans-serif",
-                  fontSize: "clamp(22px, 2.8vw, 32px)",
-                  fontWeight: 800,
-                  letterSpacing: "-.03em",
-                  color: "#fafafa",
-                  margin: "0 0 10px",
-                }}
-              >
-                {isEn ? "How the 14-Day Pilot limits your risk" : "Jak 14denní pilot omezuje vaše riziko"}
-              </h2>
+          {/* How it works */}
+          <section id="harmonogram" className="pl-section m-frame" style={{ scrollMarginTop: 80 }}>
+            <div className="pl-head">
+              <Eyebrow>{tx("PRŮBĚH", "HOW IT WORKS")}</Eyebrow>
+              <SectionTitle>{tx("Jak to funguje", "How it works")}</SectionTitle>
             </div>
 
-            <div className="m-stack" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(260px, 100%), 1fr))", gap: 16, width: "100%", maxWidth: "100%", boxSizing: "border-box" }}>
-              {guarantees.map((g, idx) => (
-                <div
-                  key={idx}
-                  style={{
-                    padding: "20px 22px",
-                    background: "rgba(14, 14, 18, 0.6)",
-                    border: "1px solid rgba(255,255,255,0.08)",
-                    borderRadius: 14,
-                    boxSizing: "border-box",
-                    maxWidth: "100%",
-                  }}
-                >
-                  <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke={accent} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                      <polyline points="20 6 9 17 4 12" />
-                    </svg>
-                    <span style={{ fontFamily: "'Geist', sans-serif", fontSize: 15, fontWeight: 700, color: "#ffffff" }}>
-                      {g.title}
-                    </span>
+            <ol className="pl-steps">
+              {steps.map((s) => (
+                <li key={s.n}>
+                  <span className="pl-step-n">{s.n}</span>
+                  <div>
+                    <strong>{s.title}</strong>
+                    <p>{s.desc}</p>
                   </div>
-                  <p style={{ fontFamily: "'Geist', sans-serif", fontSize: 13, color: "#a1a1aa", lineHeight: 1.5, margin: 0 }}>
-                    {g.desc}
-                  </p>
-                </div>
+                </li>
+              ))}
+            </ol>
+
+            <details className="pl-sprint">
+              <summary>{tx("Jak vypadá 14 pracovních dnů den po dni", "What the 14 business days look like, day by day")}</summary>
+              <div className="pl-grid-4 m-stack">
+                {sprint.map((s) => (
+                  <div key={s.days} className="pl-sprint-item">
+                    <span className="pl-sprint-days">{s.days}</span>
+                    <strong>{s.title}</strong>
+                    <p>{s.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </details>
+          </section>
+
+          {/* Honest fit */}
+          <section className="pl-section m-frame">
+            <div className="pl-notfor">
+              <Eyebrow>{tx("UPŘÍMNĚ", "HONESTLY")}</Eyebrow>
+              <h2 className="pl-notfor-title">{tx("Není to pro vás, pokud…", "This is not for you if…")}</h2>
+              <ul>
+                {notFor.map((n) => (
+                  <li key={n}>
+                    <span aria-hidden="true">✕</span> {n}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+
+          {/* Summary */}
+          <section className="pl-section m-frame">
+            <div className="pl-summary">
+              <h2 className="pl-h2">{tx("Jak to tedy stavíme?", "So how do we build it?")}</h2>
+              <p>
+                {tx(
+                  "Na 30minutovém hovoru zdarma najdeme proces, který vás dnes stojí nejvíc času a peněz. Pak jedeme pilot za 25 000 Kč: zanalyzujeme potřeby, domluvíme akceptační kritéria a do 14 pracovních dnů máte první funkční automatizaci na vašich datech. Když pokračujete, celou částku odečteme z implementace.",
+                  "In a free 30-minute call we find the process that costs you the most time and money today. Then the 25,000 CZK pilot: we analyse your needs, agree acceptance criteria, and within 14 business days you have the first working automation on your data. If you continue, the full amount is credited to the implementation.",
+                )}
+              </p>
+              <ConsultCta isEn={isEn} />
+            </div>
+          </section>
+
+          {/* FAQ */}
+          <section className="pl-section m-frame">
+            <div className="pl-head">
+              <Eyebrow>{tx("OTÁZKY", "QUESTIONS")}</Eyebrow>
+              <SectionTitle>{tx("Časté otázky", "Frequently asked questions")}</SectionTitle>
+            </div>
+            <div className="pl-faq">
+              {faq.map((f) => (
+                <details key={f.q}>
+                  <summary>{f.q}</summary>
+                  <p>{f.a}</p>
+                </details>
               ))}
             </div>
           </section>
         </div>
 
-        {/* Embedded Interactive Audit & Calendly Section */}
-        <AuditCta t={t} lang={lang} />
+        {/* Booking form */}
+        <AuditCta t={t} lang={lang} compact />
       </div>
+
+      <PilotStickyCta isEn={isEn} />
     </main>
   );
 }
-

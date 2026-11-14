@@ -7,16 +7,15 @@ import type { CaseStudyDetail } from "@/lib/caseStudiesContent";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import AuditModal from "@/components/ui/AuditModal";
 import FloatingMobileCta from "@/components/ui/FloatingMobileCta";
-import SectorDemo, { type DemoSector } from "@/components/SectorDemo";
-import SiteModelDemo from "@/components/SiteModelDemo";
-import GuestInboxDemo from "@/components/GuestInboxDemo";
-import SurfaceDispatchDemo from "@/components/SurfaceDispatchDemo";
+import SectorIntegratedShowcase, { type ShowcaseSector } from "@/components/pages/SectorIntegratedShowcase";
+import type { PgFaqItem } from "@/lib/pageContent";
 
-const DEMO_BY_SLUG: Record<string, DemoSector> = {
+const DEMO_BY_SLUG: Record<string, ShowcaseSector> = {
   strojirenstvi: "mfg",
   resort: "hosp",
   ecommerce: "ecom",
   developer: "real",
+  "renovace-povrchu": "dispatch",
 };
 
 const accent = "#34d399";
@@ -26,6 +25,8 @@ export default function CaseStudyDetailTemplate({
   lang,
   detail,
   relatedCaseStudies,
+  faq,
+  isFromSector,
 }: {
   t: ReturnType<typeof getDictionary>;
   lang: Lang;
@@ -38,6 +39,8 @@ export default function CaseStudyDetailTemplate({
     kpiLabel: string;
     href: string;
   }[];
+  faq?: PgFaqItem[];
+  isFromSector?: boolean;
 }) {
   const isCs = lang === "cs";
   // Optional sections shift the numbering of everything after the architecture
@@ -45,13 +48,12 @@ export default function CaseStudyDetailTemplate({
   const sectionNo = () => String(nextSection++).padStart(2, "0");
   const [auditModalOpen, setAuditModalOpen] = useState(false);
 
+  // Opened after hydration, so a deep link to #audit or #hovor shows the booking modal
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      const hash = window.location.hash;
-      if (hash === "#audit" || hash === "#hovor") {
-        setAuditModalOpen(true);
-      }
-    }
+    const hash = window.location.hash;
+    if (hash !== "#audit" && hash !== "#hovor") return;
+    const frame = requestAnimationFrame(() => setAuditModalOpen(true));
+    return () => cancelAnimationFrame(frame);
   }, []);
 
   return (
@@ -63,7 +65,7 @@ export default function CaseStudyDetailTemplate({
         {/* Breadcrumb Navigation */}
         <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 24 }}>
           <Link
-            href="/case-studies"
+            href={isFromSector ? "/obory" : "/case-studies"}
             style={{
               display: "inline-flex",
               alignItems: "center",
@@ -76,7 +78,7 @@ export default function CaseStudyDetailTemplate({
               transition: "color .15s ease",
             }}
           >
-            ← {isCs ? "Všechna ukázková řešení" : "All Showcases"}
+            ← {isFromSector ? (isCs ? "Všechny obory" : "All Sectors") : (isCs ? "Všechna ukázková řešení" : "All Showcases")}
           </Link>
           <span style={{ color: "#52525b" }}>/</span>
           <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 12, color: accent }}>
@@ -120,28 +122,27 @@ export default function CaseStudyDetailTemplate({
             {detail.title}
           </h1>
 
-          <p
-            style={{
-              fontFamily: "'Geist Mono', monospace",
-              fontSize: 12,
-              lineHeight: 1.55,
-              color: "#a1a1aa",
-              border: "1px solid rgba(255,255,255,0.1)",
-              borderRadius: 10,
-              background: "rgba(255,255,255,0.02)",
-              padding: "10px 14px",
-              margin: "0 0 16px",
-              maxWidth: 820,
-            }}
-          >
-            {detail.live
-              ? isCs
+          {/* Note block only for surface restoration case study */}
+          {detail.slug === "renovace-povrchu" && (
+            <p
+              style={{
+                fontFamily: "'Geist Mono', monospace",
+                fontSize: 12,
+                lineHeight: 1.55,
+                color: "#a1a1aa",
+                border: "1px solid rgba(255,255,255,0.1)",
+                borderRadius: 10,
+                background: "rgba(255,255,255,0.02)",
+                padding: "10px 14px",
+                margin: "0 0 16px",
+                maxWidth: 820,
+              }}
+            >
+              {isCs
                 ? "Systém je nasazený v ostrém každodenním provozu u klienta pro čištění povrchů a půjčovnu techniky, jehož jméno nezveřejňujeme (ochrana obchodního tajemství). Řešení běží na reálných datech zakázek po celé ČR."
-                : "The system is deployed in daily live production at a surface restoration and equipment rental client we do not disclose by name (protecting commercial privacy), operating on live business data across the Czech Republic."
-              : isCs
-                ? "Systém je nasazen v provozu, data a metriky právě vyhodnocujeme – jedná se o čerstvě spuštěné projekty. Uvedená čísla jsou modelové a průběžné cíle."
-                : "The system is deployed in live operation while we gather baseline metrics on recent projects; the figures shown reflect target benchmarks."}
-          </p>
+                : "The system is deployed in daily live production at a surface restoration and equipment rental client we do not disclose by name (protecting commercial privacy), operating on live business data across the Czech Republic."}
+            </p>
+          )}
 
           <p
             style={{
@@ -230,24 +231,19 @@ export default function CaseStudyDetailTemplate({
                 backdropFilter: "blur(14px)",
               }}
             >
-              <Link
-                href={detail.sectorHref}
+              <div
                 style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: 6,
                   fontFamily: "'Geist Mono', monospace",
                   fontSize: 14,
                   fontWeight: 700,
                   color: accent,
-                  textDecoration: "none",
                   marginBottom: 6,
                 }}
               >
-                {detail.sectorLabel} →
-              </Link>
+                {detail.sectorLabel}
+              </div>
               <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#71717a", letterSpacing: ".04em", textTransform: "uppercase" }}>
-                {isCs ? "Odvětví a obor" : "Target Industry"}
+                {isCs ? "Cílové odvětví" : "Target Industry"}
               </div>
             </div>
           </div>
@@ -272,28 +268,64 @@ export default function CaseStudyDetailTemplate({
               </svg>
             </button>
 
+            <a
+              href="#demo"
+              onClick={(e) => {
+                const el = document.getElementById("demo");
+                if (el) {
+                  e.preventDefault();
+                  el.scrollIntoView({ behavior: "smooth" });
+                }
+              }}
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 8,
+                padding: "11px 20px",
+                border: "1px solid rgba(52,211,153,.4)",
+                color: accent,
+                fontWeight: 700,
+                fontSize: 13.5,
+                borderRadius: 9999,
+                textDecoration: "none",
+                background: "rgba(52,211,153,.08)",
+                fontFamily: "'Geist', sans-serif",
+                boxShadow: "0 0 16px rgba(52,211,153,.15)",
+                cursor: "pointer",
+              }}
+            >
+              <span style={{ width: 6, height: 6, borderRadius: "50%", background: accent, boxShadow: `0 0 6px ${accent}` }} />
+              <span>{isCs ? "Ukázka na stránce ↓" : "In-Page Demo ↓"}</span>
+            </a>
+
             {detail.demo2dUrl && (
-              <Link
+              <a
                 href={detail.demo2dUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 style={{
                   display: "inline-flex",
                   alignItems: "center",
                   gap: 8,
                   padding: "11px 20px",
-                  border: "1px solid rgba(52,211,153,.4)",
-                  color: accent,
+                  border: "1px solid rgba(52,211,153,.6)",
+                  color: "#ffffff",
                   fontWeight: 700,
                   fontSize: 13.5,
                   borderRadius: 9999,
                   textDecoration: "none",
-                  background: "rgba(52,211,153,.08)",
+                  background: "linear-gradient(135deg, rgba(52,211,153,0.22) 0%, rgba(16,185,129,0.1) 100%)",
                   fontFamily: "'Geist', sans-serif",
-                  boxShadow: "0 0 16px rgba(52,211,153,.15)",
+                  boxShadow: "0 0 20px rgba(52,211,153,.25)",
                 }}
               >
-                <span style={{ width: 6, height: 6, borderRadius: "50%", background: accent, boxShadow: `0 0 6px ${accent}` }} />
-                <span>{detail.demo2dTitle || (isCs ? "Spustit 2D demo →" : "Launch 2D Demo →")}</span>
-              </Link>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke={accent} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                  <polyline points="15 3 21 3 21 9" />
+                  <line x1="10" y1="14" x2="21" y2="3" />
+                </svg>
+                <span>{detail.demo2dTitle || (isCs ? "Otevřít celou aplikaci dema ↗" : "Open Full Demo App ↗")}</span>
+              </a>
             )}
 
             {detail.demo3dUrl && (
@@ -327,8 +359,8 @@ export default function CaseStudyDetailTemplate({
         </section>
 
         {DEMO_BY_SLUG[detail.slug] && (
-          <div className="pg-demo">
-            <SectorDemo sector={DEMO_BY_SLUG[detail.slug]} />
+          <div className="pg-demo" id="demo">
+            <SectorIntegratedShowcase sector={DEMO_BY_SLUG[detail.slug]} lang={lang} />
           </div>
         )}
 
@@ -492,29 +524,6 @@ export default function CaseStudyDetailTemplate({
           )}
         </section>
 
-        {detail.showcase && (
-          <section className="m-frame" style={{ marginBottom: 48 }}>
-            <div style={{ marginBottom: 20 }}>
-              <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11.5, color: accent, letterSpacing: ".08em", textTransform: "uppercase", marginBottom: 6 }}>
-                {sectionNo()} · {detail.showcase.eyebrow}
-              </div>
-              <h2 style={{ fontFamily: "'Geist', -apple-system, sans-serif", fontSize: "clamp(22px, 2.5vw, 32px)", fontWeight: 800, letterSpacing: "-.02em", color: "#fafafa", margin: "0 0 8px" }}>
-                {detail.showcase.title}
-              </h2>
-              <p style={{ fontFamily: "'Geist', sans-serif", fontSize: 14.5, color: "#a1a1aa", lineHeight: 1.6, margin: 0, maxWidth: 760 }}>
-                {detail.showcase.sub}
-              </p>
-            </div>
-            {detail.showcase.kind === "site3d" ? (
-              <SiteModelDemo lang={lang} />
-            ) : detail.showcase.kind === "dispatch" ? (
-              <SurfaceDispatchDemo lang={lang} />
-            ) : (
-              <GuestInboxDemo lang={lang} />
-            )}
-          </section>
-        )}
-
         {detail.beforeAfter && (
           <section className="m-frame" style={{ marginBottom: 48 }}>
             <div style={{ marginBottom: 20 }}>
@@ -676,6 +685,31 @@ export default function CaseStudyDetailTemplate({
           </div>
         </section>
 
+        {/* Sector FAQ Accordion */}
+        {faq && faq.length > 0 && (
+          <section className="m-frame" style={{ marginBottom: 48 }}>
+            <div style={{ marginBottom: 20 }}>
+              <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11.5, color: accent, letterSpacing: ".08em", textTransform: "uppercase", marginBottom: 6 }}>
+                {sectionNo()} · {isCs ? "ČASTÉ DOTAZY K ZAVEDENÍ" : "FREQUENTLY ASKED QUESTIONS"}
+              </div>
+              <h2 style={{ fontFamily: "'Geist', -apple-system, sans-serif", fontSize: "clamp(22px, 2.5vw, 32px)", fontWeight: 800, letterSpacing: "-.02em", color: "#fafafa", margin: 0 }}>
+                {isCs ? "Vše, co potřebujete vědět před pilotem" : "Everything to know before the pilot"}
+              </h2>
+            </div>
+            <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+              {faq.map((item) => (
+                <details className="pg-faq-item" key={item.q}>
+                  <summary>
+                    {item.q}
+                    <span className="plus">+</span>
+                  </summary>
+                  <p>{item.a}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+        )}
+
         {/* Final Audit Booking CTA */}
         <section
           id="audit"
@@ -700,8 +734,8 @@ export default function CaseStudyDetailTemplate({
           </h2>
           <p style={{ fontFamily: "'Geist', sans-serif", fontSize: 15, color: "#a1a1aa", lineHeight: 1.6, maxWidth: 640, margin: "0 auto 24px" }}>
             {isCs
-              ? "Během 60minutové konzultace zmapujeme 1 váš konkrétní proces a řekneme na rovinu, zda má smysl ho automatizovat a za kolik."
-              : "In a 60-minute consultation, we review 1 of your specific processes and tell you upfront whether and for how much it makes sense to automate."}
+              ? "Během 30minutové konzultace zmapujeme 1 váš konkrétní proces a řekneme na rovinu, zda má smysl ho automatizovat a za kolik."
+              : "In a 30-minute consultation, we review 1 of your specific processes and tell you upfront whether and for how much it makes sense to automate."}
           </p>
           <button
             type="button"
@@ -715,7 +749,7 @@ export default function CaseStudyDetailTemplate({
               border: "none",
             }}
           >
-            <span>{isCs ? "Domluvit 60min konzultaci →" : "Book a 60-min consultation →"}</span>
+            <span>{isCs ? "Domluvit 30min konzultaci →" : "Book a 30-min consultation →"}</span>
           </button>
         </section>
         {/* Related Case Studies */}
@@ -793,8 +827,8 @@ export default function CaseStudyDetailTemplate({
       <FloatingMobileCta
         lang={lang}
         onOpenAudit={() => setAuditModalOpen(true)}
-        badge={isCs ? "30MIN AUDIT ZDARMA" : "FREE 30-MIN AUDIT"}
-        title={detail.title.length > 32 ? (isCs ? "Přímo s inženýrem · do 48 h" : "Direct with engineer") : detail.title}
+        badge={isCs ? "KONZULTACE ZDARMA · 30 MIN" : "FREE 30-MIN CONSULTATION"}
+        title={detail.title.length > 32 ? (isCs ? "Přímo s inženýrem, který to staví" : "Direct with the engineer") : detail.title}
       />
 
       {/* In-Place Audit & Calendly Modal */}

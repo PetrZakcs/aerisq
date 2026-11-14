@@ -52,16 +52,59 @@ export interface PgDetailContent {
   eyebrow: string;
   title: string;
   heroSub: string;
+  heroCtaLabel?: string;
+  heroSubLink?: { label: string; href: string };
   caseStudy?: PgCaseStudy;
   metrics?: PgMetric[];
   strip: PgStripItem[];
+  approachEyebrow?: string;
+  approachTitle?: string;
+  approachSub?: string;
   pillars: PgPillar[];
+  formatCtaText?: string;
+  formatCtaUrl?: string;
+  audience?: {
+    eyebrow?: string;
+    title?: string;
+    fitTitle: string;
+    fitItems: string[];
+    notFitTitle: string;
+    notFitItems: string[];
+  };
+  processEyebrow?: string;
+  processTitle?: string;
   process: PgProcessStep[];
+  deliverablesEyebrow?: string;
+  deliverablesTitle?: string;
   deliverables: PgDeliverable[];
+  speaker?: {
+    eyebrow: string;
+    title: string;
+    bio: string;
+  };
+  pricing?: {
+    eyebrow: string;
+    title: string;
+    items: { label: string; price: string }[];
+    note: string;
+    openSession?: {
+      title: string;
+      details: string;
+      ctaText: string;
+      ctaUrl: string;
+    };
+  };
+  faqEyebrow?: string;
+  faqTitle?: string;
   faq: PgFaqItem[];
+  closingTitle?: string;
+  closingSub?: string;
+  closingCtaLabel?: string;
 }
 
 type ByLang<T> = Record<Lang, T>;
+
+;
 
 export const manufacturingContent: ByLang<PgDetailContent> = {
   cs: {
@@ -96,7 +139,7 @@ export const manufacturingContent: ByLang<PgDetailContent> = {
       { tag: "Dokumentace & RAG", title: "Privátní AI asistent nad technickou dokumentací", desc: "Lokální RAG nad normami ČSN/ISO, technickými listy a servisní historií strojů. Může běžet v privátním prostředí, aby výrobní know-how zůstalo ve firmě.", items: ["Vyhledávání ve výkresech a technických normách", "Evidence revizí a servisních protokolů", "Běh na vlastním serveru, data neopouštějí firmu"] },
     ],
     process: [
-      { phase: "FÁZE 01", time: "1–3 pracovní dny", title: "Posouzení proveditelnosti a scoping výkresů", desc: "Zmapujeme, kde v přípravě výroby reálně mizí čas — v ručním přepisu poptávek, dohledávání norem nebo v chybách v kusovnících.", pill: "Placená fáze" },
+      { phase: "FÁZE 01", time: "1–3 pracovní dny", title: "Posouzení proveditelnosti a scoping výkresů", desc: "Zmapujeme, kde v přípravě výroby reálně mizí čas — v ručním přepisu poptávek, dohledávání norem nebo v chybách v kusovnících.", pill: "Součást pilotu" },
       { phase: "FÁZE 02", time: "14 pracovních dnů", title: "Pilotní nasazení na reálných datech", desc: "Nasazení parseru poptávek nebo AI asistenta na reálné zakázky — technolog dostane funkční nástroj přímo do svého workflow.", pill: "Funkční pilot" },
       { phase: "FÁZE 03", time: "Dle rozsahu", title: "Napojení na ERP a zaškolení týmu", desc: "Plná integrace s vaším stávajícím ERP systémem, předání dokumentace a zaškolení technologů i nákupčích.", pill: "Plná podpora" },
     ],
@@ -146,7 +189,7 @@ export const manufacturingContent: ByLang<PgDetailContent> = {
       { tag: "Documentation & RAG", title: "Private AI Assistant over Technical Docs", desc: "Private on-premise RAG over ISO/DIN standards, technical sheets, and machine maintenance history. Can run privately to keep your manufacturing IP in-house.", items: ["Instant semantic search across drawings & standards", "Full revision & maintenance log tracking", "Runs on your own server, data stays in the company"] },
     ],
     process: [
-      { phase: "PHASE 01", time: "1–3 business days", title: "Feasibility review & drawing intake scoping", desc: "Not a generic 'digitalization' report. We map where your engineers actually lose time — manual data entry, searching standards, or BOM errors.", pill: "Paid phase" },
+      { phase: "PHASE 01", time: "1–3 business days", title: "Feasibility review & drawing intake scoping", desc: "Not a generic 'digitalization' report. We map where your engineers actually lose time — manual data entry, searching standards, or BOM errors.", pill: "Part of the pilot" },
       { phase: "PHASE 02", time: "14 business days", title: "Live pilot on your actual files", desc: "Not a meeting-room demo. The RFQ parser or documentation assistant deployed on live orders — your engineers get a working tool directly in their workflow.", pill: "Working pilot" },
       { phase: "PHASE 03", time: "Scope-dependent", title: "Full ERP integration & training", desc: "Connecting the pipeline to your live ERP/MES, handing over complete documentation, and training your team.", pill: "Full support" },
     ],
@@ -205,7 +248,7 @@ export const offeringEnterpriseContent: ByLang<PgDetailContent> = {
       { tag: "Infrastruktura", title: "Cloudová a on-premise infrastruktura s auto-scalingem", desc: "Infrastruktura dimenzovaná na dynamickou zátěž s automatickým škálováním a efektivním využitím zdrojů.", items: ["Automatické škálování podle reálného vytížení CPU a paměti", "Zabezpečená síťová architektura a šifrování mezi službami", "Integrovaný dohled a reakční doba sjednaná v SLA"] },
     ],
     process: [
-      { phase: "FÁZE 01", time: "1–3 pracovní dny", title: "Posouzení proveditelnosti, stávajícího stacku a rizik", desc: "Zmapujeme technický dluh, bezpečnostní zranitelnosti a databázová úzká hrdla. Předložíme prioritizovaný plán s milníky a návrhem SLA.", pill: "Placená fáze" },
+      { phase: "FÁZE 01", time: "1–3 pracovní dny", title: "Posouzení proveditelnosti, stávajícího stacku a rizik", desc: "Zmapujeme technický dluh, bezpečnostní zranitelnosti a databázová úzká hrdla. Předložíme prioritizovaný plán s milníky a návrhem SLA.", pill: "Součást pilotu" },
       { phase: "FÁZE 02", time: "Podle rozsahu", title: "Postupný refaktoring nejvíce kritického modulu", desc: "Inkrementální nasazení optimalizované komponenty za provozu s canary přepínáním provozu a srovnáním latence v reálném čase.", pill: "Postupný refaktoring" },
       { phase: "FÁZE 03", time: "Průběžně", title: "Dlouhodobá správa, monitoring a SLA", desc: "Nastavení spolehlivého dohledu, metriky P95 a P99 latence, postupné předávání znalostí internímu technickému týmu.", pill: "Volitelné SLA" },
     ],
@@ -260,7 +303,7 @@ export const offeringEnterpriseContent: ByLang<PgDetailContent> = {
       { tag: "Infrastructure", title: "Cloud & on-premise infrastructure with auto-scaling", desc: "Infrastructure engineered for dynamic loads with auto-scaling on demand while reducing idle cloud costs.", items: ["Horizontal pod auto-scaling based on CPU, RAM, and queue depth", "Secured network architecture and encryption between services", "Integrated observability and alerting with response times agreed in the SLA"] },
     ],
     process: [
-      { phase: "PHASE 01", time: "1–3 business days", title: "Feasibility review, stack audit, and bottleneck profiling", desc: "We map tech debt, security vulnerabilities, and database locks. We deliver a prioritized roadmap with milestones and an SLA proposal.", pill: "Paid phase" },
+      { phase: "PHASE 01", time: "1–3 business days", title: "Feasibility review, stack audit, and bottleneck profiling", desc: "We map tech debt, security vulnerabilities, and database locks. We deliver a prioritized roadmap with milestones and an SLA proposal.", pill: "Part of the pilot" },
       { phase: "PHASE 02", time: "Scope-based", title: "Incremental refactoring of highest-risk module", desc: "Live deployment of the modernized component using canary releases (5% → 25% → 100%) and real-time latency verification.", pill: "Incremental Refactor" },
       { phase: "PHASE 03", time: "Ongoing", title: "Continuous monitoring, SLA support, and internal handover", desc: "Setting up observability dashboards, P95/P99 latency tracking, and training your internal technical personnel.", pill: "Optional SLA" },
     ],
@@ -281,83 +324,197 @@ export const offeringEnterpriseContent: ByLang<PgDetailContent> = {
 
 export const offeringTrainingContent: ByLang<PgDetailContent> = {
   cs: {
-    eyebrow: "NABÍDKA · EXEKUTIVNÍ AI PŘEDNÁŠKY, WORKSHOPY & TRÉNINK TÝMŮ",
-    title: "Exekutivní AI přednášky, strategické workshopy & trénink týmů",
+    eyebrow: "EXEKUTIVNÍ VZDĚLÁVÁNÍ · STRATEGIE, BEZPEČNOST & PRAKTICKÉ WORKSHOPY",
+    title: "AI strategie & praktické workshopy pro vedení firem bez marketingové vaty",
     heroSub:
-      "Vedeme praktické workshopy a technické konzultace pro vedení firem i provozní týmy ve výrobě, logistice a službách. Stavíme na inženýrském zázemí v aplikované AI a matematickém modelování (ČVUT & MFF UK) — bez marketingové vaty a teoretických slidů. Ukazujeme reálnou ekonomiku AI, jak provozovat lokální modely bez úniku know-how a přímo na workshopu společně postavíme funkční prototyp nad vašimi reálnými daty.",
+      "Jak oddělit reálnou návratnost od vyhozených peněz za obecné ChatGPT kurzy. Během půldenního workshopu srozumitelně rozebereme tvrdou ekonomiku AI, bezpečnost firemních dat a přímo na místě společně postavíme funkční prototyp nad vašimi reálnými daty. 100 % ceny workshopu se v plné výši odečítá z následné implementace.",
     metrics: [
-      { val: "Půlden", lbl: "První prototyp", sub: "Během workshopu postavíme první prototyp nad vašimi daty" },
-      { val: "100 %", lbl: "Praktické zaměření", sub: "Žádná suchá teorie — práce s vašimi reálnými tabulkami, výkresy a procesy" },
-      { val: "GDPR", lbl: "Bezpečnost & ochrana know-how", sub: "Ukázka lokálních modelů a práce v privátním prostředí bez úniku dat" },
-      { val: "100 %", lbl: "Záruka kreditu na vývoj", sub: "Cena discovery workshopu se v plné výši započítává do následné implementace" },
+      { val: "4 hodiny", lbl: "K funkčnímu prototypu", sub: "Přímo na workshopu postavíme funkční nástroj nad vašimi tabulkami či výkresy" },
+      { val: "100 %", lbl: "Záruka kreditu na vývoj", sub: "Celá cena workshopu se v plné výši odečte z navazujícího 14denního pilotu" },
+      { val: "Lokálně", lbl: "Privátní běh modelů", sub: "Ukázka lokálních open modelů (Llama / DeepSeek), kdy data neodcházejí na internet" },
+      { val: "ČVUT & UK", lbl: "Inženýři, ne teoretici", sub: "Přednáší inženýři, kteří AI systémy denně staví a integrují do podnikového ERP" },
     ],
     strip: [
-      { k: "Formát pro vedení", pre: "Exekutivní Keynote a strategické workshopy pro C-level → ", bold: "přehled nákladů a možností" },
-      { k: "Hands-on stavba", pre: "Živá stavba prvního prototypu nad vašimi daty → ", bold: "první ověření nápadu" },
-      { k: "Soběstačnost týmu", pre: "Trénink podle rolí a 30denní podpora v provozu → ", bold: "podpora při zavádění" },
+      { k: "Žádné obecné kurzy", pre: "Žádné generické povídání o ChatGPT → ", bold: "práce s vašimi tabulkami, výkresy a ERP daty" },
+      { k: "100% záruka kreditu", pre: "Cena workshopu se celá odečítá → ", bold: "z následného 14denního pilotu a implementace" },
+      { k: "NDA předem", pre: "Podpis mlčenlivosti předem → ", bold: "smluvní ochrana vašeho obchodního know-how" },
     ],
+    caseStudy: {
+      kicker: "UKÁZKOVÝ SCÉNÁŘ WORKSHOPU · VÝROBNÍ A STROJÍRENSKÁ FIRMA",
+      title: "Co můžeme postavit za 4 hodiny: od PDF výkresů k prvnímu prototypu AI kalkulátoru",
+      desc: "Takhle může vypadat workshop s vedením a technology výrobní firmy: vezmeme 30–50 vašich poptávek z minulých měsíců a přímo na místě nastavíme model, který z výkresů vytáhne geometrii, toleranční třídy i materiál a připraví podklad pro kalkulaci v ERP.",
+      kpi: "4 hodiny",
+      kpiLabel: "CÍL: OD ZADÁNÍ K PRVNÍMU PROTOTYPU",
+      problem: "Typická situace: technolog ručně přepisuje rozměry a tolerance z každého výkresu do Excelu a zákazník na nabídku čeká několik dní. Kolik času to stojí právě vás, spočítáme na workshopu z vašich poptávek.",
+      solution: "Cíl workshopu: funkční prototyp, který z PDF výkresu připraví strukturovaná data pro kalkulační modul ERP. Přesnost ověříme přímo na vašem vzorku a výsledek je podklad pro rozhodnutí o 14denním pilotu.",
+      tags: [
+        "ČVUT & MFF UK inženýři",
+        "Lokální modely (Llama / DeepSeek)",
+        "100% kredit na pilot",
+        "Podpis NDA předem",
+      ],
+      ctaText: "Domluvit termín workshopu pro vaši firmu →",
+      ctaUrl: "#audit",
+    },
     pillars: [
-      { tag: "Modul 01 · C-Level Keynote", title: "Exekutivní přednáška pro Board & Management", desc: "Jak oddělit reálnou ekonomiku AI od drahých marketingových bublin. Přehled toho, co je dnes reálné ve výrobě a logistice, kalkulace nákladů na tokeny a infrastrukturu a plán investic.", items: ["Ekonomika AI: Náklady na tokeny, on-premise servery vs. cloud API", "Na čem implementace AI typicky stojí a padají", "Strategická rozhodovací matice pro investice do automatizace"] },
-      { tag: "Modul 02 · Bezpečnost & Governance", title: "Bezpečnost firemních dat, lokální modely & governance", desc: "Přednáška zaměřená na IT ředitele, bezpečnostní manažery a compliance. Ukazujeme, jak provozovat open-weight modely (Llama, DeepSeek) v privátním racku bez odchozího internetu a v plném souladu s GDPR.", items: ["Architektura lokálních modelů na vlastním serverovém GPU", "Zero Data Retention a prevence úniku obchodního tajemství", "Zásady bezpečného zacházení s daty a soulad s GDPR a AI Actem"] },
-      { tag: "Modul 03 · Hands-on Workshop", title: "Interaktivní Discovery & Prototyping Workshop", desc: "Půldenní až jednodenní intenzivní sprint s vedením i lidmi z provozu. Zmapujeme vaše největší časové žrouty a ještě během odpoledne společně postavíme první funkční AI prototyp nad vašimi reálnými daty.", items: ["Audit a prioritizace procesů s nejvyšším potenciálem úspory", "Živá stavba prototypu nad vašimi tabulkami, smlouvami či výkresy", "Odhad návratnosti před schválením dalšího vývoje"] },
-      { tag: "Modul 04 · Adopce operátory", title: "Role-based trénink, interní playbooky & šampioni", desc: "Praktická výuka pro obchodníky, technology, mistry a backoffice. Vytvoříme interní promptovací knihovny v češtině, vyškolíme interní AI šampiony a poskytujeme 30denní podporu v ostrém provozu.", items: ["Praktická cvičení přímo na vašich každodenních úkolech", "Firemní návody a šablony promptů pro vaše oddělení", "30 dní prioritního dohledu s týdenními konzultačními hovory"] },
+      {
+        tag: "Formát 01 · 60–90 minut",
+        title: "Exekutivní Keynote pro Board & C-Level Management",
+        desc: "Strategická přednáška pro představenstva, valné hromady a offsite porady vedení. Žádné teoretické definice, ale tvrdá data o ekonomice AI a praktická rozhodovací matice pro investice.",
+        items: [
+          "Ekonomika AI: Náklady na cloudové API vs. vlastní GPU cluster v privátním racku",
+          "Kde AI v českém průmyslu a službách prokazatelně šetří miliony a kde firmy pálí rozpočty",
+          "Bezpečnost, regulace AI Act a prevence úniku obchodního tajemství do cloudu",
+          "Strategická prioritizační mapa: Do čeho investovat teď a co naopak ignorovat",
+        ],
+      },
+      {
+        tag: "Formát 02 · Půlden (4–5 h)",
+        title: "Interaktivní Discovery & Prototyping Workshop",
+        desc: "Nejžádanější formát. Intenzivní půldenní sprint s vedením a klíčovými lidmi z provozu (obchod, dispečink, technologie). Zmapujeme úzká hrdla a přímo na místě postavíme funkční prototyp nad vašimi daty.",
+        items: [
+          "Audit a bodové ocenění procesů s nejvyšším potenciálem okamžité úspory",
+          "Živá stavba 1 funkčního AI prototypu přímo nad vašimi tabulkami, smlouvami či výkresy",
+          "Ověření přesnosti na reálném vzorku 30–50 historických případů",
+          "100 % ceny workshopu se v plné výši odečítá z následného vývoje a 14denního pilotu",
+        ],
+      },
+      {
+        tag: "Formát 03 · Půlden",
+        title: "Bezpečnost firemních dat, lokální GPU modely & AI Governance",
+        desc: "Technický a právní workshop pro IT ředitele, bezpečnostní manažery a compliance. Ukazujeme, jak provozovat otevřené modely (Llama, DeepSeek) uvnitř vlastní sítě bez odchozího internetu.",
+        items: [
+          "Architektura air-gapped nasazení: Hardware, propustnost a lokální embeddingy",
+          "Zero Data Retention: jak nastavit poskytovatele, aby vaše data neukládali",
+          "Praktický soulad s GDPR, firemními bezpečnostními audity a novým evropským AI Actem",
+          "Kalkulace TCO: Nákup serveru vs. privátní cloudový hosting v certifikovaném DC v ČR",
+        ],
+      },
+      {
+        tag: "Formát 04 · Celý den + 30 dní",
+        title: "Role-based trénink týmů, interní playbooky & AI šampioni",
+        desc: "Praktická výuka pro provozní týmy, obchodníky, technology a backoffice v malých skupinách (6–10 lidí). Naučíme lidi nástroje efektivně používat v denní rutině s 30denní podporou.",
+        items: [
+          "Praktická cvičení přímo na konkrétních týdenních agendách vašeho týmu",
+          "Vytvoření interních firemních playbooků a prověřených promptovacích knihoven",
+          "Vyškolení interních AI šampionů, kteří ponesou adopci dál ve firmě",
+          "30 dní prioritní expertní podpory s týdenními konzultačními cally",
+        ],
+      },
     ],
     process: [
-      { phase: "FÁZE 01", time: "Den 1–3", title: "Scoping a přizpůsobení osnovy vašemu oboru", desc: "Krátký hovor s vedením k vyjasnění strategických cílů, výběr témat a příprava anonymizovaných datových vzorků pro workshop.", pill: "Příprava na míru" },
-      { phase: "FÁZE 02", time: "1–2 týdny", title: "Realizace přednášky a praktických workshopů", desc: "Inspirativní exekutivní blok pro představenstvo následovaný intenzivními hands-on bloky pro 6–10 lidí v malých skupinách.", pill: "Živá realizace" },
-      { phase: "FÁZE 03", time: "30 kalendářních dnů", title: "Post-launch dohled a podpora adopce", desc: "Předání kompletních playbooků, týdenní review nově vzniklých situací a podpora reálného využívání týmem v provozu.", pill: "30 dní podpory" },
+      { phase: "FÁZE 01", time: "Den 1–2", title: "Úvodní sladění a příprava anonymizovaných vzorků", desc: "Krátký 30minutový hovor s vedením k vyjasnění strategických cílů a oboustranný podpis NDA. Vybereme konkrétní proces a připravíme anonymizovaná data pro workshop.", pill: "Příprava na míru" },
+      { phase: "FÁZE 02", time: "Půlden / Den", title: "Živá realizace přednášky a stavba prototypu", desc: "Inspirativní exekutivní blok následovaný intenzivní hands-on prací v malých skupinách. Přímo na místě stavíme první funkční řešení.", pill: "Živá realizace" },
+      { phase: "FÁZE 03", time: "30 kalendářních dnů", title: "Vyhodnocení, předání playbooků a kredit na vývoj", desc: "Předání kompletní dokumentace a playbooků. 100 % ceny workshopu vám odečteme jako kredit, pokud se rozhodnete pokračovat do 14denního pilotu.", pill: "100% kredit" },
     ],
     deliverables: [
-      { title: "Exekutivní prezentace a strategická mapa příležitostí", desc: "Kompletní podklady pro vedení společnosti včetně vyčíslené prioritizační matice." },
-      { title: "Živý funkční prototyp otestovaný na vašich datech", desc: "První AI nástroj postavený během workshopu pro ověření nápadu." },
-      { title: "Interní firemní playbooky a promptovací knihovny", desc: "Praktické návody a šablony přímo pro vaše každodenní procesy." },
-      { title: "30 dní prioritní expertní podpory po spuštění", desc: "Přímý kontakt na inženýra pro dotazy, konzultace a ladění za pochodu." },
+      { title: "Exekutivní prezentace a strategická mapa příležitostí", desc: "Kompletní podklady pro představenstvo včetně vyčíslené prioritizační matice návratnosti." },
+      { title: "Živý funkční prototyp otestovaný na vašich reálných datech", desc: "První hotový AI nástroj postavený během workshopu pro okamžité ověření proveditelnosti." },
+      { title: "Interní firemní playbooky a prověřené promptovací knihovny", desc: "Katalog praktických návodů a šablon ušitých přesně na míru vašemu ERP a interním systémům." },
+      { title: "100% záruka kreditu na následnou implementaci", desc: "Fakturovaná částka za workshop se v plné výši započte jako sleva z ceny následného vývoje." },
     ],
     faq: [
-      { q: "Jaký je rozdíl mezi exekutivní přednáškou a tréninkovým workshopem?", a: "Exekutivní přednáška (Keynote, 60–90 min) je určena pro vedení firem, představenstva a strategické porady — jejím cílem je rozebrat náklady a bezpečnost AI a nastavit další postup. Tréninkový workshop (půlden až 2 dny) je naopak praktická práce v malých skupinách u počítačů, kde s vašimi lidmi stavíme prototypy a učíme je nástroje ovládat." },
-      { q: "Musíme mít AI nástroj už nasazený?", a: "Vůbec ne — nemusíte mít předem připravený žádný nástroj. Během workshopu s vaším týmem projdeme každodenní procesy a společně postavíme první prototyp nad vašimi daty (tabulky, smlouvy, výkresy, CRM). Tým si nástroj vyzkouší v praxi a pokud bude dávat smysl, pomůžeme ho převést do trvalého provozu." },
-      { q: "Kolik lidí se může přednášky či workshopu zúčastnit?", a: "Připravujeme přednášky pro vedení, management i celé týmy firem. U praktických hands-on workshopů doporučujeme menší skupiny po 6 až 10 účastnících, aby se inženýr mohl věnovat každému u jeho obrazovky." },
-      { q: "Jak probíhá navazující spolupráce po přednášce?", a: "100 % částky zaplacené za úvodní workshop se v plné výši započítává jako kredit na následný ostrý vývoj a nasazení systému. Pokud se rozhodnete ve vývoji pokračovat, máte workshop de facto zdarma." },
+      { q: "Jak přesně funguje záruka 100% kreditu na následný vývoj?", a: "Zcela transparentně: 100 % částky zaplacené za úvodní workshop se v plné výši odečte z faktury za následný 14denní pilot nebo ostré nasazení systému. Pokud se rozhodnete ve spolupráci pokračovat, máte workshop de facto zdarma." },
+      { q: "Můžeme před workshopem podepsat dohodu o mlčenlivosti (NDA)?", a: "Ano, to je u nás naprostý standard. Ještě před předáním jakýchkoliv podkladů nebo vzorků dat podepisujeme oboustrannou smlouvu o mlčenlivosti (NDA), která chrání vaše obchodní tajemství i know-how." },
+      { q: "Kde se přednáška či workshop koná?", a: "Standardně přijedeme přímo k vám do firmy, zasedací místnosti nebo na místo vašeho firemního offsite výjezdu kdekoli v ČR i na Slovensku. Pro týmy pracující remote můžeme workshop realizovat i plně online přes šifrovaný videohovor." },
+      { q: "Musíme mít předem nasazený nějaký AI software?", a: "Vůbec ne. Workshop je navržen tak, abychom zmapovali vaše stávající procesy a ukázali vám možnosti i na čistých datech (Excel tabulky, PDF výkresy, smlouvy, emaily). Všechny potřebné nástroje a modely přivezeme my." },
     ],
   },
   en: {
-    eyebrow: "SERVICES · EXECUTIVE AI KEYNOTES, WORKSHOPS & TEAM TRAINING",
-    title: "Executive AI Keynotes, Strategic Workshops & Team Training",
+    eyebrow: "EXECUTIVE EDUCATION · STRATEGY, SECURITY & PRACTICAL WORKSHOPS",
+    title: "Executive AI Keynotes & Hands-on Discovery Workshops for Leadership Teams",
     heroSub:
-      "We deliver practical workshops and executive technical briefings for leadership and operational teams across manufacturing, logistics, and services. Rooted in academic foundations in applied machine learning and mathematical modeling (CTU & Charles University) — zero generic slides or marketing hype. We unpack the real economics of AI, demonstrate private on-premise model governance without IP leakage, and build a working functional prototype live on your actual business files during the session.",
+      "Separating tangible operational ROI from expensive marketing noise and generic ChatGPT courses. During a half-day session, we unpack unit economics, enterprise data security, and build a working functional prototype live on your actual business files. 100% of the workshop fee is credited toward subsequent production engineering.",
     metrics: [
-      { val: "Half a day", lbl: "First Prototype", sub: "Build a first prototype on your data during the session" },
-      { val: "100%", lbl: "Hands-on Practical Focus", sub: "Zero abstract theory — working directly with your spreadsheets, documents, and workflows" },
-      { val: "GDPR", lbl: "Security & IP Protection", sub: "Demonstration of local models operating inside a protected environment with zero leakage" },
+      { val: "4 Hours", lbl: "To a working prototype", sub: "Build a functional AI prototype on your spreadsheets or blueprints during the session" },
       { val: "100%", lbl: "Implementation Credit", sub: "The full workshop fee is credited toward subsequent production engineering" },
+      { val: "Local", lbl: "Private model runtime", sub: "Demonstration of open local models (Llama / DeepSeek) with no data sent to the internet" },
+      { val: "CTU & UK", lbl: "Engineers, not theorists", sub: "Delivered by engineers who build and integrate production AI systems into ERP daily" },
     ],
     strip: [
-      { k: "Executive Format", pre: "Strategic keynotes and board sessions for C-level → ", bold: "costs and options overview" },
-      { k: "Hands-on Sprint", pre: "Live first prototype built on your actual files → ", bold: "a first test of the idea" },
-      { k: "Team Autonomy", pre: "Role-based coaching and 30-day support → ", bold: "practical team adoption" },
+      { k: "Zero generic theory", pre: "No generic ChatGPT lectures → ", bold: "working with your spreadsheets, CAD drawings, and ERP data" },
+      { k: "100% credit guarantee", pre: "Full workshop fee credited → ", bold: "toward your subsequent 14-day production pilot" },
+      { k: "Pre-signed NDA", pre: "Bilateral NDA prior to session → ", bold: "contractual protection for your trade secrets and data" },
     ],
+    caseStudy: {
+      kicker: "EXAMPLE WORKSHOP SCENARIO · MANUFACTURING & MACHINING",
+      title: "What we can build in 4 hours: from PDF drawings to a first AI estimator prototype",
+      desc: "This is what a workshop with the leadership and engineers of a manufacturing firm can look like: we take 30–50 of your past RFQs and, live on-site, configure a model that extracts geometry, tolerance classes and materials from drawings into inputs for ERP quoting.",
+      kpi: "4 Hours",
+      kpiLabel: "TARGET: FROM BRIEF TO FIRST PROTOTYPE",
+      problem: "A typical situation: an engineer retypes dimensions and tolerances from every drawing into a spreadsheet and the customer waits days for a quote. How much time this costs you we calculate in the workshop from your own RFQs.",
+      solution: "Workshop goal: a working prototype that turns a PDF drawing into structured data for the ERP quoting module. We check accuracy on your own sample, and the result is the basis for deciding on a 14-day pilot.",
+      tags: [
+        "CTU & Charles University Engineers",
+        "Local Open Models (Llama / DeepSeek)",
+        "100% Pilot Credit",
+        "Bilateral NDA",
+      ],
+      ctaText: "Book a workshop session for your company →",
+      ctaUrl: "#audit",
+    },
     pillars: [
-      { tag: "Module 01 · C-Level Keynote", title: "Executive AI Keynote for Board & Leadership", desc: "Separating tangible operational ROI from expensive marketing noise. Strategic breakdown of what works in industrial and supply chain operations, token economics, hardware capital expenditure, and practical planning.", items: ["AI Unit Economics: Token cost breakdown, private GPU clusters vs. cloud APIs", "What AI rollouts typically succeed or fail on", "Strategic investment matrix for automation capital allocation"] },
-      { tag: "Module 02 · Security & Governance", title: "Data Sovereignty, On-Premise Models & AI Governance", desc: "Tailored for CTOs, security managers, and compliance. We demonstrate how to host open-weight models (Llama, DeepSeek) inside a private rack with zero cloud egress and strict GDPR adherence.", items: ["Private GPU deployment architectures", "Zero Data Retention and safeguarding industrial trade secrets", "Data privacy standards and European AI Act alignment"] },
-      { tag: "Module 03 · Discovery Sprint", title: "Interactive Discovery & Rapid Prototyping Workshop", desc: "A half-day to full-day intensive sprint with management and frontline operators. We map critical operational friction points and build a working AI agent live on your proprietary business files.", items: ["Deep-dive audit and prioritization of high-payback workflows", "Live prototype construction using your actual spreadsheets and blueprints", "Payback estimate before approving further development"] },
-      { tag: "Module 04 · Team Adoption", title: "Role-Based Training, Company Playbooks & AI Champions", desc: "Hands-on coaching for sales, estimators, jobsite foremen, and backoffice. We produce standard operating playbooks, train internal champions, and provide 30 days of active engineering supervision.", items: ["Practical exercises based directly on your recurring weekly tasks", "Custom prompt books and standard operating procedures for each department", "30 days of post-launch engineering support and weekly reviews"] },
+      {
+        tag: "Format 01 · 60–90 min",
+        title: "Executive AI Keynote for Board & Leadership Teams",
+        desc: "A strategic briefing tailored for company boards, shareholder assemblies, and executive retreats. Unpacking real AI unit economics, infrastructure capex, and actionable capital allocation matrices.",
+        items: [
+          "AI Unit Economics: Cloud token pricing vs. dedicated private GPU clusters in your own rack",
+          "Where AI delivers measurable operational margins vs. where companies burn budget",
+          "Data privacy, the European AI Act, and preventing proprietary IP leakage into public models",
+          "Strategic prioritization roadmap: What to implement immediately and what to dismiss",
+        ],
+      },
+      {
+        tag: "Format 02 · Half-Day (4–5 h)",
+        title: "Interactive Discovery & Prototyping Workshop",
+        desc: "Our most requested format. An intensive half-day sprint with executive leadership and operational managers. We map high-friction bottlenecks and build a working AI agent live on your proprietary business files.",
+        items: [
+          "Deep-dive audit and prioritization of high-payback internal workflows",
+          "Live construction of a working AI prototype on your actual spreadsheets, contracts, or CAD files",
+          "Accuracy validation benchmark across 30–50 historical production samples",
+          "100% of the workshop fee is credited in full against subsequent production engineering",
+        ],
+      },
+      {
+        tag: "Format 03 · Half-Day",
+        title: "Data Sovereignty, On-Premise GPU Models & AI Governance",
+        desc: "Technical and compliance briefing for CTOs, IT directors, and security officers. Demonstrating how to host open-weight models (Llama, DeepSeek) inside your LAN perimeter with zero cloud egress.",
+        items: [
+          "Air-gapped deployment architecture: Hardware sizing, token throughput, and private embeddings",
+          "Zero Data Retention: configuring providers so they do not store your data",
+          "GDPR, European AI Act, and enterprise compliance alignment",
+          "TCO modeling: Capex hardware purchase vs. private colocation in certified datacenters",
+        ],
+      },
+      {
+        tag: "Format 04 · Full Day + 30 Days",
+        title: "Role-Based Team Coaching, Playbooks & Internal Champions",
+        desc: "Hands-on training for operational teams, estimators, technicians, and backoffice in small cohorts (6–10 people). Empowering staff to leverage AI in recurring weekly routines with 30 days of supervision.",
+        items: [
+          "Practical coaching focused directly on your team's recurring weekly tasks",
+          "Creation of customized internal prompt books and standard operating procedures",
+          "Upskilling designated internal AI champions to maintain adoption velocity",
+          "30 days of priority engineering escalation with weekly review sessions",
+        ],
+      },
     ],
     process: [
-      { phase: "PHASE 01", time: "Days 1–3", title: "Scoping and industry curriculum customization", desc: "Brief alignment call with executive leadership, topic selection, and preparing anonymized business datasets for the hands-on sessions.", pill: "Custom Curriculum" },
-      { phase: "PHASE 02", time: "1–2 Weeks", title: "Keynote presentation & interactive team workshops", desc: "Executive keynote for leadership, followed by interactive small-cohort workshops (6–10 participants) operating directly on company data.", pill: "Live Delivery" },
-      { phase: "PHASE 03", time: "30 Calendar Days", title: "Post-launch support & adoption tracking", desc: "Handover of company playbooks, weekly review of emergent edge cases, and engineering support for team utilization.", pill: "30-Day Support" },
+      { phase: "PHASE 01", time: "Days 1–2", title: "Alignment call, NDA & data sample preparation", desc: "A brief 30-minute alignment call with leadership, bilateral NDA signing, topic selection, and preparing anonymized business datasets for the hands-on sessions.", pill: "Custom Alignment" },
+      { phase: "PHASE 02", time: "Half-Day / Day", title: "Live keynote delivery & hands-on prototype sprint", desc: "Executive keynote followed by small-cohort interactive prototyping directly on company files. Building the first working tool on-site.", pill: "Live Delivery" },
+      { phase: "PHASE 03", time: "30 Calendar Days", title: "Documentation handover & 100% implementation credit", desc: "Delivery of company playbooks and documentation. 100% of the workshop fee is credited toward your subsequent 14-day production pilot.", pill: "100% Credit" },
     ],
     deliverables: [
       { title: "Executive presentation and strategic AI roadmap", desc: "Board-ready presentation deck complete with prioritized opportunities and quantified ROI models." },
-      { title: "Working functional prototype validated on your data", desc: "A first proof of concept built during the workshop to test the idea." },
+      { title: "Working functional prototype validated on your data", desc: "First working AI tool constructed during the session to definitively test feasibility." },
       { title: "Custom company playbooks and prompt libraries", desc: "Step-by-step operating procedures and prompt templates tailored to your internal software." },
-      { title: "30 days of priority engineering escalation", desc: "Direct channel to the engineer for edge-case resolutions and prompt tuning." },
+      { title: "100% implementation credit guarantee", desc: "Full invoice credit applied toward subsequent custom engineering and pilot deployment." },
     ],
     faq: [
-      { q: "What is the difference between an executive keynote and a training workshop?", a: "An executive keynote (60–90 min) is designed for leadership teams, boards, and strategic offsites — its purpose is to unpack market reality, economics, and risk while defining an AI roadmap. A training workshop (half-day to 2 days) is hands-on work in small cohorts at laptops, building prototypes and training operators." },
-      { q: "Do we need an AI tool already deployed?", a: "Not at all — you don't need any pre-existing tool. During our hands-on workshops, we map your daily workflows and build a working prototype or automated agent directly alongside your team using your actual business data (spreadsheets, contracts, CAD files, CRM). Your staff gains practical experience, and if it makes sense we can subsequently scale the prototype into full-scale production deployment through our integration services." },
-      { q: "How many participants can attend?", a: "We present to executive leadership, boards, and company teams. For hands-on workshops, we recommend small cohorts of 6 to 10 participants so each attendee gets individual attention." },
-      { q: "How does engagement proceed following the workshop?", a: "100% of the workshop fee is credited in full against the invoice for subsequent custom development and implementation. When proceeding with engineering, the workshop is effectively zero-cost." },
+      { q: "How does the 100% credit guarantee work?", a: "Completely transparently: 100% of the workshop fee is credited in full against the invoice for subsequent custom engineering and 14-day pilot deployment. When proceeding with engineering, the workshop is effectively zero-cost." },
+      { q: "Can we sign a mutual NDA before the session?", a: "Yes, that is standard practice. Before reviewing any files or datasets, we execute a bilateral non-disclosure agreement protecting your commercial data and proprietary trade secrets." },
+      { q: "Where does the keynote or workshop take place?", a: "We travel directly to your company headquarters, boardroom, or offsite venue anywhere across the Czech Republic and Slovakia. For remote teams, we also conduct sessions online via encrypted video call." },
+      { q: "Do we need an AI tool already deployed?", a: "Not at all. The workshop is designed to map your existing operational workflows and demonstrate capabilities on your raw data (spreadsheets, contracts, CAD files, emails). We provide all necessary infrastructure." },
     ],
   },
 };
@@ -385,7 +542,7 @@ export const offeringOnpremContent: ByLang<PgDetailContent> = {
       { tag: "Air-Gapped", title: "Air-gapped bezpečnost v souladu s požadavky na ochranu dat", desc: "Zpracování může probíhat výhradně uvnitř vaší podnikové sítě — data se nikdy nepoužijí k trénování modelů třetích stran a máte nad nimi plnou kontrolu.", items: ["Režim bez připojení k vnějšímu internetu (air-gapped)", "Kryptograficky podepsaný auditní log každého AI požadavku", "Architektura navržená s ohledem na interní bezpečnostní politiky"] },
     ],
     process: [
-      { phase: "FÁZE 01", time: "1–3 pracovní dny", title: "Posouzení proveditelnosti, hardwarových nároků a compliance", desc: "Zmapujeme citlivost dat, zátěž a stávající serverovou infrastrukturu. Navrhneme optimální GPU sizing a srovnání nákladů na nákup vs. pronájem.", pill: "Placená fáze" },
+      { phase: "FÁZE 01", time: "1–3 pracovní dny", title: "Posouzení proveditelnosti, hardwarových nároků a compliance", desc: "Zmapujeme citlivost dat, zátěž a stávající serverovou infrastrukturu. Navrhneme optimální GPU sizing a srovnání nákladů na nákup vs. pronájem.", pill: "Součást pilotu" },
       { phase: "FÁZE 02", time: "14 pracovních dnů", title: "Instalace clusteru a nasazení testovacího modelu", desc: "Fyzické nebo vzdálené zprovoznění serveru, instalace vLLM inference enginu a otestování na reálných firemních datech s měřením latence.", pill: "Funkční pilot" },
       { phase: "FÁZE 03", time: "Dle rozsahu", title: "Plný ostrý provoz, monitoring a předání", desc: "Napojení na firemní sítě, konfigurace lokální vektorové databáze Qdrant, nastavení zálohování a předání kompletní dokumentace.", pill: "Plná podpora" },
     ],
@@ -424,7 +581,7 @@ export const offeringOnpremContent: ByLang<PgDetailContent> = {
       { tag: "Air-Gapped", title: "Air-gapped security aligned with enterprise data governance", desc: "Processing can run entirely within your protected enterprise network — data is never ingested to train external commercial models.", items: ["Air-gapped deployment mode with zero internet connectivity", "Cryptographically signed audit logs for every model interaction", "Architecture aligned with internal corporate security standards"] },
     ],
     process: [
-      { phase: "PHASE 01", time: "1–3 business days", title: "Feasibility review, hardware sizing, and TCO model", desc: "We audit data classifications, concurrent user load, and existing hardware. We present a clear purchase vs. lease TCO comparison.", pill: "Paid phase" },
+      { phase: "PHASE 01", time: "1–3 business days", title: "Feasibility review, hardware sizing, and TCO model", desc: "We audit data classifications, concurrent user load, and existing hardware. We present a clear purchase vs. lease TCO comparison.", pill: "Part of the pilot" },
       { phase: "PHASE 02", time: "14 business days", title: "Cluster provisioning and model deployment under load", desc: "Physical or remote server setup, installing the vLLM high-throughput inference engine, and benchmarking with your actual internal files.", pill: "Working pilot" },
       { phase: "PHASE 03", time: "Scope-dependent", title: "Production rollout, monitoring, and full handover", desc: "Network integration, local Qdrant vector database configuration, automated backup routines, and technical training for your IT team.", pill: "Full Support" },
     ],
@@ -445,99 +602,101 @@ export const offeringOnpremContent: ByLang<PgDetailContent> = {
 
 export const hospitalityContent: ByLang<PgDetailContent> = {
   cs: {
-    eyebrow: "ODVĚTVÍ · HOTELNICTVÍ & RESTAURACE",
-    title: "Hotelnictví & Restaurace",
+    eyebrow: "ODVĚTVÍ · HOTELNICTVÍ & GASTRO",
+    title: "Hotelnictví & Gastro",
     heroSub:
-      "Zmapujeme provoz recepce, placu, kuchyně i skladu a nasadíme asistivní AI vrstvu přímo do vašich hotelových a restauračních systémů (PMS, POS) — od návrhů odpovědí hostům v jejich jazyce přes plánování směn podle rezervací až po dodací listy z fotky a koordinaci kuchyně se skladem.",
+      "Zmapujeme provoz recepce, obchodu, kuchyně i skladu a napojíme asistivní AI přímo na vaše hotelové systémy (PMS HotelTime, Previo, Mews) a gastro pokladny: od návrhu odpovědi hostovi za 3 sekundy přes nabídky na svatby a firemní akce až po dodací listy z fotky z mobilu.",
     caseStudy: {
-      kicker: "UKÁZKOVÉ ŘEŠENÍ · HOTEL & RESORT",
-      title: "Recepce, kuchyň a wellness v jednom systému: resort bez nočního přepisování",
-      desc: "Odpověď hostovi v jeho jazyce s termínem ověřeným v PMS, příjemka do skladu z fotky dodacího listu a podklad pro směny i nákup podle rezervací. Odesílá a rozhoduje váš personál.",
-      kpi: "NÁVRH DO 30 S",
-      kpiLabel: "Cíl: odpověď hostovi připravená ke schválení recepcí",
-      problem: "Recepce tráví hodiny odpověďmi na stejné dotazy v několika jazycích a noční zprávy čekají do rána. Kuchař po zavírací době přepisuje papírové dodací listy do skladu a směny i nákup se plánují odhadem.",
-      solution: "Systém sbírá zprávy z Bookingu, e-mailu i WhatsAppu, ověří termín v PMS a připraví odpověď v jazyce hosta, kterou recepce zkontroluje a odešle. Kuchyň vyfotí dodací list a příjemka čeká ve skladu ke kontrole. Reklamace a slevy předá vedoucí recepce.",
-      tags: ["Hotelový PMS", "Odpovědi v jazyce hosta", "Dodací listy z fotky", "Směny podle rezervací"],
-      ctaText: "Prozkoumat ukázku pro resort →",
+      kicker: "PŘÍPADOVÁ STUDIE · RESORT S 29 POKOJI",
+      title: "Menší resort, velká agenda: svatby, firemní akce, restaurace a wellness v jednom systému",
+      desc: "Odpověď hostovi v jeho jazyce za 3 sekundy s termínem ověřeným v PMS, první verze nabídky na svatbu či firemní akci a příjemka do skladu z fotky dodacího listu. Odesílá a schvaluje váš personál.",
+      kpi: "3 SEKUNDY",
+      kpiLabel: "Cíl: návrh odpovědi hostovi v jeho jazyce za 3 sekundy, recepce jen schválí",
+      problem: "V menším resortu dělá recepce všechno: odpovídá hostům v několika jazycích, kontroluje volné pokoje a skládá nabídky na svatby a firemní akce. Každá nabídka znamená ručně dohledat sál, pokoje i menu a poptávka zodpovězená až druhý den často odchází jinam.",
+      solution: "Asistivní AI napojená na PMS ověří termín a volné pokoje a do 3 sekund připraví odpověď v jazyce hosta. U poptávky na akci rovnou poskládá první verzi nabídky ze sálu, pokojů a menu a kuchař vytěžuje dodací listy fotkou z mobilu. Odesílá vždy člověk.",
+      tags: ["Hotelové PMS (HotelTime, Previo)", "Odpověď hostovi za 3 s", "Nabídky na svatby a akce", "Dodací listy z fotky"],
+      ctaText: "Prozkoumat ukázku pro hotel & gastro →",
       ctaUrl: "/case-studies/resort",
       demoText: "Spustit demo resortu →",
       demoUrl: "/demo/resort",
     },
     strip: [
-      { k: "Odpovědi hostům", pre: "Návrh odpovědi v jazyce hosta do 30 sekund → ", bold: "recepce jen schvaluje" },
-      { k: "Plánování směn", pre: "Rozpisy směn dle potvrzené obsazenosti → ", bold: "optimální využití personálu" },
-      { k: "Kuchyň & Sklad", pre: "Dodací listy z fotky a přehled surovin → ", bold: "přesná evidence surovin a výdeje" },
+      { k: "Odpovědi hostům", pre: "Návrh odpovědi ve 20+ jazycích do 3 sekund ověřený v PMS → ", bold: "recepce jen schválí jedním klikem" },
+      { k: "Svatby a akce", pre: "Poptávka na svatbu nebo firemní akci → ", bold: "první verze nabídky se sálem, pokoji a menu" },
+      { k: "Kuchyň & Sklad", pre: "Papírové dodací listy z fotky z mobilu přímo do skladu → ", bold: "příjemka hotová za 5 vteřin" },
     ],
     pillars: [
-      { tag: "Recepce & Obslužnost", title: "Odpovědi hostům a přehled obslužnosti", desc: "AI asistent připravuje odpovědi na dotazy z Bookingu a e-mailů v jazyce hosta ke schválení personálem. Systém zároveň sleduje obrátku stolů, vytíženost směn a rychlost odbavení požadavků hostů.", items: ["Návrhy odpovědí ve 20+ jazycích", "Měření doby odezvy a analýza vytížení personálu", "Chytrá asistence pro rezervace wellness a stolů"] },
-      { tag: "Kuchyň & Sklad", title: "Koordinace kuchyně se skladem & mobilní OCR dodáků", desc: "Kuchař nebo provozní vyfotí papírový dodací list mobilem. AI automaticky vytěží suroviny, jednotkové ceny a DPH a zapíše příjemku do skladového modulu. Plac má v reálném čase přehled o stavu surovin.", items: ["Vytěžení papírového dodáku z fotky", "Spárování položek se skladem a jídelním lístkem", "Okamžitá koordinace kuchyně a obsluhy na place"] },
-      { tag: "Personál & Kapacity", title: "Plánování směn a personální kapacity", desc: "Přehled o potvrzených rezervacích hotelu, akcích a obsazenosti restaurace pomáhá manažerům sestavovat vyvážené rozpisy směn pro obsluhu, kuchyň i úklid.", items: ["Rozpisy směn navržené podle reálné obsazenosti", "Předcházení přetížení personálu v provozních špičkách", "Méně prostojů v hluchých časech"] },
+      { tag: "Recepce & Pošta", title: "Odpovědi hostům bez nočního čekání", desc: "Asistivní AI čte e-maily a zprávy z Bookingu, ověřuje volné pokoje v PMS a připravuje odpovědi v jazyce hosta. Recepční je zkontroluje a odešle jedním klikem.", items: ["Návrhy odpovědí ve 20+ jazycích za 3 sekundy", "Termín a volné pokoje ověřené v PMS", "Bez schválení recepcí hostovi nic neodejde"] },
+      { tag: "Svatby & Akce", title: "Nabídky na svatby a firemní akce hned po poptávce", desc: "Z poptávky systém vyčte počet lidí, termín a přání, ověří volný sál a pokoje a poskládá první verzi nabídky s menu a cenou. Obchod nebo recepce ji jen doladí a pošle.", items: ["Sál, pokoje a menu v jedné nabídce", "Volné termíny ověřené v PMS", "Finální cenu potvrzuje člověk"] },
+      { tag: "Kuchyň & Sklad", title: "Koordinace kuchyně se skladem & mobilní OCR dodáků", desc: "Kuchař nebo provozní vyfotí papírový dodací list mobilem. AI automaticky vytěží suroviny, jednotkové ceny a DPH a zapíše příjemku do skladového modulu. Konec nočního přepisování po zavírací době.", items: ["Vytěžení papírového dodáku z fotky z mobilu", "Spárování položek se skladem a jídelním lístkem", "Okamžitá koordinace kuchyně a obsluhy na place"] },
+      { tag: "Personál & Kapacity", title: "Plánování směn a personální kapacity podle obsazenosti", desc: "Přehled o potvrzených rezervacích hotelu, akcích a obsazenosti restaurace pomáhá manažerům sestavovat vyvážené rozpisy směn pro obsluhu, kuchyň i úklid bez zbytečných prostojů.", items: ["Rozpisy směn navržené podle reálné obsazenosti", "Předcházení přetížení personálu v provozních špičkách", "Méně prostojů v hluchých časech"] },
     ],
     process: [
-      { phase: "FÁZE 01", time: "1–3 pracovní dny", title: "Posouzení proveditelnosti a procesů v resortu", desc: "Zmapujeme toky hostů, rezervací, směn a skladového hospodářství s odhadem úspor.", pill: "Placená fáze" },
+      { phase: "FÁZE 01", time: "1–3 pracovní dny", title: "Posouzení proveditelnosti a procesů v hotelu / gastru", desc: "Zmapujeme toky hostů, rezervací, směn a skladového hospodářství s odhadem úspor.", pill: "Součást pilotu" },
       { phase: "FÁZE 02", time: "14 pracovních dnů", title: "Pilotní nasazení v ostrém provozu", desc: "Návrhy odpovědí hostům nebo vytěžování dodáků přímo na recepci a v kuchyni.", pill: "Funkční pilot" },
       { phase: "FÁZE 03", time: "Dle rozsahu", title: "Plná integrace s PMS/POS a podpora", desc: "Napojení na stávající rezervační systém a zaškolení recepčních, manažerů i obsluhy.", pill: "Plná podpora" },
     ],
     deliverables: [
       { title: "Procesní audit vašeho provozu", desc: "Zmapování toku hostů, rezervací, směn a dodáků s odhadem úspor." },
-      { title: "Odhad úspory času personálu", desc: "Orientační model z vašich čísel a obsazenosti." },
-      { title: "Integrace na vaše stávající PMS & POS systémy", desc: "Napojení AI agentů na hotelové PMS a pokladní POS systémy." },
+      { title: "Odhad úspory času", desc: "Orientační model z vašeho objemu pošty, poptávek a dodacích listů." },
+      { title: "Integrace na vaše stávající PMS & POS systémy", desc: "Napojení AI agentů na hotelové PMS (HotelTime, Previo, Mews) a pokladní POS systémy." },
       { title: "Spuštění ostrého pilota v provozu", desc: "Nasazení přímo s personálem na recepci a v kuchyni." },
     ],
     faq: [
-      { q: "Proč pro hotel či restauraci nenasadit hotového chatbota z no-code platforem?", a: "Hotový chatbot může hostovi snadno potvrdit neexistující pokoj, slevu nebo parkování zdarma. Náš asistent vychází z dat v PMS a pravidel hotelu a personálu předkládá návrhy odpovědí ke schválení jedním klikem. Bez schválení hostovi nic neodejde, takže komunikace zůstává pod kontrolou hotelu." },
-      { q: "Musíme kvůli AI měnit náš stávající rezervační systém nebo pokladnu?", a: "V žádném případě. Stavíme AI agenty jako most nad vašimi stávajícími hotelovými a pokladními systémy přes API." },
-      { q: "Jak funguje vytěžování dodacích listů v gastru?", a: "Personál vyfotí papírový dodací list mobilem. AI přečte položky a během několika vteřin připraví příjemku v pokladním skladu ke kontrole." },
+      { q: "Proč pro hotel či restauraci nenasadit hotového chatbota z no-code platforem?", a: "Hotový chatbot může hostovi snadno potvrdit neexistující pokoj, slevu nebo parkování zdarma. Náš asistent vychází z reálných dat v PMS a pravidel hotelu a personálu předkládá návrhy odpovědí ke schválení jedním klikem. Bez schválení personálem hostovi nic neodejde, takže komunikace zůstává 100% pod kontrolou hotelu." },
+      { q: "Zvládne systém i poptávky na svatby a firemní akce?", a: "Ano. Z poptávky vyčte počet lidí, termín a přání, ověří volný sál a pokoje a připraví první verzi nabídky s menu a cenou. Finální cenu a odeslání vždy potvrzuje člověk." },
+      { q: "Musíme kvůli AI měnit náš stávající rezervační systém nebo pokladnu?", a: "V žádném případě. Stavíme AI agenty jako most nad vašimi stávajícími hotelovými systémy (HotelTime, Previo, Mews) a pokladnami přes API." },
+      { q: "Jak funguje vytěžování dodacích listů v gastru?", a: "Personál vyfotí papírový dodací list mobilem. AI přečte položky, ceny i DPH a během 5 vteřin připraví příjemku v pokladním skladu ke kontrole." },
       { q: "Jak je zabezpečena komunikace a osobní údaje hostů dle GDPR?", a: "Data hostů zpracováváme v souladu s GDPR a nepoužívají se k trénování veřejných modelů. Nulové ukládání (Zero Data Retention) u cloudových modelů nastavujeme podle dohody, případně lze běžet on-premise." },
-      { q: "Jak AI pomáhá s doplňkovými službami?", a: "AI asistent před příjezdem připraví hostovi nabídku volných termínů wellness, masáží a degustací v jeho jazyce a usnadní rezervaci." },
     ],
   },
   en: {
     eyebrow: "SECTOR · HOTELS & RESTAURANTS",
     title: "Hotels & Restaurants",
     heroSub:
-      "We map front-desk, dining floor, kitchen, and inventory workflows, then deploy an assistive AI layer directly into your PMS and POS — from 24/7 multilingual guest communication and service analytics to predictive shift scheduling, mobile delivery-note OCR, and seamless kitchen-to-inventory coordination.",
+      "We map front-desk, dining floor, kitchen, and inventory workflows, then connect assistive AI directly to your PMS (HotelTime, Previo, Mews) and POS: from a guest reply draft in 3 seconds through wedding and corporate event proposals to delivery notes from a phone photo.",
     caseStudy: {
-      kicker: "SOLUTION SHOWCASE · HOTEL & RESORT",
-      title: "Front Desk, Kitchen and Spa in One System: A Resort Without Late-Night Retyping",
-      desc: "A reply in the guest's language with dates checked in the PMS, a stock receipt from a delivery-note photo, and a basis for shifts and purchasing from bookings. Your staff send and decide.",
-      kpi: "DRAFT IN 30 S",
-      kpiLabel: "Target: guest reply ready for front-desk approval",
-      problem: "The front desk spends hours answering the same questions in several languages and night messages wait until morning. After closing, the chef retypes paper delivery notes into stock, and shifts and purchasing are planned by guesswork.",
-      solution: "The system collects messages from Booking, email and WhatsApp, checks dates in the PMS and drafts a reply in the guest's language for the front desk to review and send. The kitchen photographs a delivery note and the receipt waits in stock for review. Complaints and discounts go to the front-desk manager.",
-      tags: ["Hotel PMS", "Replies in the guest's language", "Delivery notes from photos", "Shifts from bookings"],
-      ctaText: "Explore Resort Showcase →",
+      kicker: "CASE STUDY · 29-ROOM RESORT",
+      title: "A Small Resort with a Big Agenda: Weddings, Corporate Events, Dining and Spa in One System",
+      desc: "A reply in the guest's language within 3 seconds with dates verified in the PMS, a first proposal for a wedding or corporate event, and stock receipts from phone photos. Your staff always review and approve.",
+      kpi: "3 SECONDS",
+      kpiLabel: "Target: guest reply drafted in their language in 3 seconds, front desk approves in one click",
+      problem: "In a smaller resort the front desk does everything: answers guests in several languages, checks free rooms and builds proposals for weddings and corporate events. Each proposal means finding a hall, rooms and a menu by hand, and an inquiry answered the next day often goes elsewhere.",
+      solution: "Assistive AI connected to the PMS checks dates and free rooms and drafts a reply in the guest's language within 3 seconds. For an event inquiry it assembles a first proposal from hall, rooms and menu, and the chef captures delivery notes with a phone photo. A person always sends.",
+      tags: ["Hotel PMS (HotelTime, Previo)", "Guest reply in 3 s", "Wedding & event proposals", "Mobile delivery OCR"],
+      ctaText: "Explore Hotel & Gastro Showcase →",
       ctaUrl: "/case-studies/resort?lang=en",
       demoText: "Explore Live Resort Preview →",
       demoUrl: "/demo/resort?lang=en",
     },
     strip: [
-      { k: "Guest Replies", pre: "A reply draft in the guest's language within 30 seconds → ", bold: "rapid inquiry turnaround" },
-      { k: "Shift Scheduling", pre: "Balanced staff rosters based on occupancy → ", bold: "optimized team allocation" },
-      { k: "Kitchen & Inventory", pre: "Delivery notes from phone photos → ", bold: "accurate stock and ingredient tracking" },
+      { k: "Guest Replies", pre: "Native-language reply draft in 3 seconds verified in PMS → ", bold: "staff approves in one click" },
+      { k: "Weddings & Events", pre: "A wedding or corporate event inquiry → ", bold: "a first proposal with hall, rooms and menu" },
+      { k: "Kitchen & Inventory", pre: "Paper delivery notes photographed on mobile straight into stock → ", bold: "receipt staged in 5 seconds" },
     ],
     pillars: [
-      { tag: "Front Desk & Service", title: "Guest Replies & Floor Service Analytics", desc: "AI assistant drafts responses to routine inquiries from Booking and email in the guest's language for 1-click staff sign-off. The system tracks table turnaround, shift workload, and guest request fulfillment speed.", items: ["Instant 20+ language response drafts (HITL)", "Response time tracking and front-of-house analytics", "Smart assistance for dining and spa bookings"] },
-      { tag: "Kitchen & Stock", title: "Kitchen-to-Stock Coordination & Mobile Delivery OCR", desc: "Kitchen staff snaps a photo of a paper delivery note on a phone. AI reconciles items, unit prices, and VAT into POS inventory for review. Floor staff has instant visibility on kitchen ingredient readiness.", items: ["Paper delivery note extraction from a photo", "Automated stock and menu recipe reconciliation", "Real-time sync between dining floor and kitchen"] },
-      { tag: "Staffing & Roster", title: "Shift Scheduling & Capacity Planning", desc: "Occupancy forecasts from confirmed room reservations and dining bookings help managers assemble balanced shift rosters for waitstaff, kitchen, and housekeeping.", items: ["Shift rosters matched to projected guest volume", "Prevention of staff burnout during operational surges", "Fewer idle hours during quiet periods"] },
+      { tag: "Front Desk & Inbox", title: "Guest Replies Without Overnight Waiting", desc: "Assistive AI reads emails and Booking messages, checks free rooms in the PMS and drafts replies in the guest's language. The receptionist reviews and sends in one click.", items: ["Drafts in 20+ languages in 3 seconds", "Dates and free rooms checked in the PMS", "Nothing reaches a guest without front-desk approval"] },
+      { tag: "Weddings & Events", title: "Wedding and Corporate Event Proposals Right After the Inquiry", desc: "From the inquiry the system reads headcount, date and wishes, checks a free hall and rooms and assembles a first proposal with menu and price. Sales or the front desk only fine-tunes and sends it.", items: ["Hall, rooms and menu in one proposal", "Free dates checked in the PMS", "A person confirms the final price"] },
+      { tag: "Kitchen & Stock", title: "Kitchen-to-Stock Coordination & Mobile Delivery OCR", desc: "Kitchen staff snaps a photo of a paper delivery note on a phone. AI reconciles items, unit prices, and VAT into POS inventory for review. Eliminates late-night retyping after closing.", items: ["Paper delivery note extraction from a mobile photo", "Automated stock and menu recipe reconciliation", "Real-time sync between dining floor and kitchen"] },
+      { tag: "Staffing & Roster", title: "Occupancy-Driven Shift Scheduling & Capacity Planning", desc: "Occupancy forecasts from confirmed room reservations and dining bookings help managers assemble balanced shift rosters for waitstaff, kitchen, and housekeeping without costly idle hours.", items: ["Shift rosters matched to projected guest volume", "Prevention of staff burnout during operational surges", "Fewer idle hours during quiet periods"] },
     ],
     process: [
-      { phase: "PHASE 01", time: "1–3 business days", title: "Hospitality feasibility review & process scoping", desc: "We map guest, reservation, shift, and inventory flows with concrete time and cost savings.", pill: "Paid phase" },
+      { phase: "PHASE 01", time: "1–3 business days", title: "Hospitality feasibility review & process scoping", desc: "We map guest, reservation, shift, and inventory flows with concrete time and cost savings.", pill: "Part of the pilot" },
       { phase: "PHASE 02", time: "14 business days", title: "Live operational pilot", desc: "Deploying guest reply drafts or delivery OCR directly at the front desk and kitchen.", pill: "Working pilot" },
       { phase: "PHASE 03", time: "Ongoing", title: "Full PMS/POS integration & training", desc: "Full connection to your PMS/POS with staff training and ongoing technical support.", pill: "Full support" },
     ],
     deliverables: [
       { title: "Operational process audit", desc: "Mapping guest flows, reservations, shifts, and stock intake with concrete metrics." },
-      { title: "Staff time-saving estimate", desc: "A rough model built on your room count and occupancy." },
-      { title: "Direct PMS & POS system integrations", desc: "Integrating AI agents with hotel PMS and point-of-sale systems." },
+      { title: "Time-saving estimate", desc: "A rough model from your volume of mail, inquiries and delivery notes." },
+      { title: "Direct PMS & POS system integrations", desc: "Integrating AI agents with hotel PMS (HotelTime, Previo, Mews) and POS systems." },
       { title: "Live pilot in operations", desc: "Deployed directly alongside front-desk and restaurant staff." },
     ],
     faq: [
-      { q: "Why not simply deploy an off-the-shelf chatbot from a no-code platform?", a: "An off-the-shelf chatbot can easily promise guests discounts or perks, or confirm rooms that are not available. Our assistant works from your PMS data and hotel rules, and presents reply drafts for one-click staff approval. Nothing reaches a guest without approval, so communication stays under the hotel's control." },
+      { q: "Why not simply deploy an off-the-shelf chatbot from a no-code platform?", a: "An off-the-shelf chatbot can easily promise guests discounts or confirm rooms that are not available. Our assistant works from your live PMS data and hotel rules, presenting reply drafts for one-click staff approval. Nothing reaches a guest without approval, keeping communication 100% under your control." },
+      { q: "Can the system handle wedding and corporate event inquiries?", a: "Yes. It reads headcount, date and wishes from the inquiry, checks a free hall and rooms and drafts a first proposal with menu and price. A person always confirms the final price and sends it." },
       { q: "Do we need to replace our current PMS or POS?", a: "Not at all. We build AI agents as a bridge directly on top of your existing hotel PMS and POS systems via standard APIs." },
-      { q: "How does delivery note OCR work in practice?", a: "Staff simply snaps a photo of the paper delivery note on a phone. The OCR model extracts all line items and updates inventory within seconds." },
+      { q: "How does delivery note OCR work in practice?", a: "Staff simply snaps a photo of the paper delivery note on a phone. The OCR model extracts all line items and updates inventory within 5 seconds." },
       { q: "Is guest data compliant with GDPR?", a: "We process guest data in line with GDPR and it is never used to train public models. Zero data retention for cloud models is set up as agreed, or the system can run on-premise." },
-      { q: "How does AI support ancillary bookings?", a: "The AI assistant proactively presents available spa, wellness, and dining options in the guest's native language before arrival, enabling direct bookings without front-desk overhead." },
     ],
   },
 };
@@ -556,25 +715,25 @@ export const realestateContent: ByLang<PgDetailContent> = {
       kpiLabel: "Cíl: katastr, záplavy a terén v jednom přehledu, rozhoduje člověk",
       problem: "Katastr, insolvence, záplavové mapy a terén se dohledávají ručně v různých zdrojích a podstatná rizika se často ukážou až po koupi. Stav rozpracovaných staveb zná vedení jen z telefonátů a fotek v chatu.",
       solution: "Systém prověří nabídky a ISIR, stáhne list vlastnictví z ČÚZK a provede geo-prověrku technologií PhasQ. Z podkladů automaticky sestaví technické posouzení parcely a akviziční list pro finální rozhodnutí vašeho týmu. Rozpracované stavby vidí vedení ve 3D z fotek z mobilu.",
-      tags: ["3D LiDAR & Dispečink", "Katastr nemovitostí (ČÚZK)", "Geo-prověrka PhasQ", "Stavba ve 3D"],
+      tags: ["Katastr nemovitostí (ČÚZK)", "Geo-prověrka PhasQ", "Výkazy výměr RTS / KROS", "Stavba ve 3D z fotek"],
       ctaText: "Prohlédnout ukázku pro stavby & reality →",
       ctaUrl: "/case-studies/developer",
-      demoText: "Spustit 3D zaměření & demo akvizic →",
+      demoText: "Spustit katastrální screening & 3D stavbu →",
       demoUrl: "/obory/realitni-makleri-stavebnictvi",
     },
     strip: [
-      { k: "3D Zaměření & Dispečink", pre: "3D LiDAR zaměření střechy a kalkulace nabídky → ", bold: "hotovo do 7 sekund" },
-      { k: "Akvizice & Katastr", pre: "Katastr, záplavové území a terén nemovitosti v jednom přehledu → ", bold: "rizika dřív, než koupíte" },
-      { k: "Stavby ve 3D", pre: "Fotky z mobilu od lidí na stavbě se složí do 3D modelu → ", bold: "stav stavby bez cesty na místo" },
+      { k: "Akvizice & Katastr", pre: "Katastr, záplavové území a břemena nemovitosti v jednom přehledu → ", bold: "rizika dřív, než koupíte" },
+      { k: "Výkazy výměr & Rozpočty", pre: "Extrakce položek a kontrola rozpočtů z PDF a Excelu (RTS, KROS) → ", bold: "kalkulace bez ručního přepisování" },
+      { k: "Stavby ve 3D", pre: "Fotky z mobilu od lidí na stavbě se složí do 3D modelu → ", bold: "stav staveniště bez cesty na místo" },
     ],
     pillars: [
       { tag: "Akvizice a katastr", title: "První prověření parcel a vyhledávání příležitostí", desc: "Kontinuální monitoring ČÚZK, insolvencí a dražeb. Automatické generování akvizičního listu s rozpadem vlastnických podílů, břemen, parcelních hranic a cenových map.", items: ["Stažení LV a geometrických plánů z ČÚZK", "Záplavové území, reliéf a sklon terénu přes naši technologii PhasQ", "Inženýrské vyhodnocení vhodnosti ke stavbě a akviziční list pro váš tým"] },
-      { tag: "Rozpočty a stavba", title: "3D LiDAR zaměření, výkazy výměr a mobilní deník", desc: "3D měření střech a fasád z ortofoto/LiDARu s přesností na centimetry, odečty oken i vikýřů a okamžitá kalkulace pro dispečink. AI parser srovná výkazy výměr (RTS, KROS) a stavbyvedoucí diktuje deník hlasem.", items: ["3D LiDAR zaměření plochy střechy, sklonu a oken s nabídkou do 7 s", "Automatická extrakce položek rozpočtu z PDF a Excelu", "Hlasový záznam ze stavby a 3D model z fotek z mobilu"] },
+      { tag: "Rozpočty a stavba", title: "Výkazy výměr, kontrola subdodavatelů a mobilní deník", desc: "AI parser srovná výkazy výměr a nabídky subdodavatelů (RTS, KROS, Excel), odhalí chybějící položky a stavbyvedoucí diktuje deník hlasem přímo na staveništi.", items: ["Automatická extrakce položek rozpočtu z PDF a Excelu", "Porovnání nabídkových cen subdodavatelů a odchylek", "Hlasový stavební deník a 3D model z fotek z mobilu či dronu"] },
       { tag: "Poptávky a prodej", title: "AI agent pro zpracování poptávek zájemců", desc: "RAG nad kartami projektů, ceníky a dostupností jednotek. Připraví odpovědi na běžné dotazy a makléřům předává poptávky s doplněnými údaji.", items: ["Odpovědi na dispozice, standardy a ceny", "Kvalifikace poptávky před předáním makléři", "Automatická synchronizace s firemním CRM"] },
       { tag: "Dokumentace a právo", title: "AI agent nad projektovou a smluvní dokumentací", desc: "Sémantické vyhledávání ve smlouvách o dílo, stavebních povoleních a kolaudačních rozhodnutích. Právní i technický tým rychleji najde potřebné klauzule.", items: ["Vyhledávání ve smlouvách a stavebních povoleních", "Technické listy jednotek a subdodávek na jednom místě", "Historie verzí, dodatků a schvalovacích protokolů"] },
     ],
     process: [
-      { phase: "FÁZE 01", time: "1–3 pracovní dny", title: "Posouzení proveditelnosti akvizic a stavebních procesů", desc: "Zmapujeme, kde vznikají prodlevy v kalkulacích, kde se ztrácí zájemci a kde stavební dokumentace žije jen v e-mailech.", pill: "Placená fáze" },
+      { phase: "FÁZE 01", time: "1–3 pracovní dny", title: "Posouzení proveditelnosti akvizic a stavebních procesů", desc: "Zmapujeme, kde vznikají prodlevy v kalkulacích, kde se ztrácí zájemci a kde stavební dokumentace žije jen v e-mailech.", pill: "Součást pilotu" },
       { phase: "FÁZE 02", time: "14 pracovních dnů", title: "Pilotní nasazení naostro na reálném projektu", desc: "Jeden modul (katastrální screening, rozpočtový parser nebo hlasový deník) nasazený do ostrého provozu pro váš tým.", pill: "Funkční pilot" },
       { phase: "FÁZE 03", time: "Dle rozsahu", title: "Celofiremní integrace a napojení ERP", desc: "Rozšíření napříč projekty a stavbami. Veškerý kód, databáze i dokumentace přechází po zaplacení milníků do vašeho výhradního vlastnictví.", pill: "100% vlastnictví kódu" },
     ],
@@ -605,25 +764,25 @@ export const realestateContent: ByLang<PgDetailContent> = {
       kpiLabel: "Target: cadastre, flood risk and terrain in one overview; a person decides",
       problem: "The cadastre, insolvencies, flood maps and terrain are checked by hand across different sources, and important risks often show up only after the purchase. Management knows ongoing builds only from phone calls and chat photos.",
       solution: "The system screens listings and ISIR, pulls the title deed from ČÚZK, and runs a geo-check with PhasQ technology. It compiles an engineering assessment and acquisition memo for your team's decision. Sites the developer owns are shown in 3D from phone photos.",
-      tags: ["3D LiDAR & Dispatch", "Czech Land Registry (CUZK)", "PhasQ geo-check", "3D site view"],
+      tags: ["Czech Land Registry (CUZK)", "PhasQ geo-check", "Bill of Quantities (RTS/KROS)", "3D site digital twin"],
       ctaText: "See the developer solution →",
       ctaUrl: "/case-studies/developer?lang=en",
-      demoText: "Launch 3D Measurement & Acquisitions Demo →",
+      demoText: "Launch Cadastral Due-Diligence & 3D Site Demo →",
       demoUrl: "/obory/realitni-makleri-stavebnictvi?lang=en",
     },
     strip: [
-      { k: "3D LiDAR & Dispatch", pre: "3D LiDAR roof measurement and rapid quote dispatching → ", bold: "completed in 7 seconds" },
       { k: "Acquisitions & Cadastre", pre: "Cadastre, flood zone and terrain of a property in one overview → ", bold: "risks before you buy" },
+      { k: "Bill of Quantities", pre: "Automated extraction and cross-checking of contractor estimates (RTS, KROS) → ", bold: "budgets without manual retyping" },
       { k: "Sites in 3D", pre: "Phone photos from the site are assembled into a 3D model → ", bold: "site status without a site visit" },
     ],
     pillars: [
       { tag: "Acquisitions & Land", title: "Cadastral Due-Diligence and Parcel Scouting", desc: "Automated monitoring of public auctions, insolvencies, and land registry records. Instant generation of acquisition memos with owner breakdowns, zoning constraints, and spatial price trends.", items: ["Automated Land Registry (CUZK) extract & GIS polygon retrieval", "Flood zone, terrain relief and slope via our PhasQ technology", "Engineering suitability assessment and acquisition memo for your team"] },
-      { tag: "Estimates & Jobsite", title: "3D LiDAR Measurement, Estimates & Mobile Logs", desc: "Centimeter-accurate 3D LiDAR roof and facade measurements with deductions for skylights and dormers for instant dispatch quoting. AI parser cross-checks sub-contractor estimates (RTS, KROS).", items: ["3D LiDAR surface area, slope, and window deductions in 7 s", "Itemized extraction from PDF and Excel budget sheets", "Hands-free voice site log with 3D model from ordinary phone photos"] },
+      { tag: "Estimates & Jobsite", title: "Bill of Quantities, Sub-Contractor Audits & Mobile Logs", desc: "AI parser cross-checks sub-contractor estimates (RTS, KROS, Excel), flags omissions and budget deviations, and site managers dictate logs by voice directly on site.", items: ["Itemized extraction from PDF and Excel budget sheets", "Side-by-side comparison of contractor bids and variance detection", "Hands-free voice site log with 3D model from ordinary phone photos or drones"] },
       { tag: "Inquiries & Sales", title: "AI Inbound Qualifier for Buyer Inquiries", desc: "RAG over project spec books, unit price sheets, and real-time inventory. Prepares answers to common questions and hands brokers inquiries with the details filled in.", items: ["Instant answers on layout, standards, and finishing options", "Lead qualification before broker handoff", "Two-way synchronization with existing CRM systems"] },
       { tag: "Legal & Engineering", title: "Semantic Search Across Permits & Contracts", desc: "Instant RAG querying over building permits, contractor master agreements, and technical data sheets. Legal and project teams retrieve clauses without delaying site engineers.", items: ["Semantic retrieval across permits, contracts, and addenda", "Unified repository of unit technical spec sheets", "Comprehensive version history and change audit trails"] },
     ],
     process: [
-      { phase: "PHASE 01", time: "1–3 business days", title: "Preliminary feasibility review & workflow scoping", desc: "We map where inquiries drop, where estimating bottlenecks arise, and where documentation lives only in personal mailboxes.", pill: "Paid phase" },
+      { phase: "PHASE 01", time: "1–3 business days", title: "Preliminary feasibility review & workflow scoping", desc: "We map where inquiries drop, where estimating bottlenecks arise, and where documentation lives only in personal mailboxes.", pill: "Part of the pilot" },
       { phase: "PHASE 02", time: "14 business days", title: "Live operational pilot on a real project", desc: "One high-impact module (cadastral screening, estimate parser, or mobile site log) deployed into production for your team.", pill: "Working pilot" },
       { phase: "PHASE 03", time: "Scope-dependent", title: "Company-wide rollout & ERP integration", desc: "Expansion across ongoing projects. All code, databases, and architectural docs transfer 100% to your proprietary property upon milestone payment.", pill: "100% code ownership" },
     ],
@@ -676,7 +835,7 @@ export const ecommerceContent: ByLang<PgDetailContent> = {
       { tag: "Vratky & Expedice", title: "Samoobslužný portál vratek a návrh expedice", desc: "Zákazník nahlásí vratku online, systém vystaví vratkový štítek a připraví dobropis ke schválení. Pro balírnu a sklad můžeme navrhnout chytrý wave picking.", items: ["Samoobslužný webový formulář pro rychlé hlášení vratek", "Automatická příprava podkladů pro dobropisy", "Návrh zkrácení pochůzkových tras ve skladu"] },
     ],
     process: [
-      { phase: "FÁZE 01", time: "1–3 pracovní dny", title: "Posouzení proveditelnosti katalogu a procesů", desc: "Zmapujeme, kde v katalogu, fakturaci nebo vratkách vznikají největší manuální zdržení.", pill: "Placená fáze" },
+      { phase: "FÁZE 01", time: "1–3 pracovní dny", title: "Posouzení proveditelnosti katalogu a procesů", desc: "Zmapujeme, kde v katalogu, fakturaci nebo vratkách vznikají největší manuální zdržení.", pill: "Součást pilotu" },
       { phase: "FÁZE 02", time: "14 pracovních dnů", title: "Pilotní nasazení na vybraném procesu", desc: "Katalogový parser, párování plateb nebo portál vratek nasazený na reálná data e-shopu.", pill: "Funkční pilot" },
       { phase: "FÁZE 03", time: "Průběžně", title: "Plné napojení na ERP a dopravce", desc: "Kompletní propojení e-shopu, skladu, účetnictví a dopravců s technickou podporou.", pill: "Plná integrace" },
     ],
@@ -725,7 +884,7 @@ export const ecommerceContent: ByLang<PgDetailContent> = {
       { tag: "Returns & Dispatch", title: "Self-Service Returns Portal & Dispatch Blueprint", desc: "Customers lodge return requests online; the system generates return labels and prepares credit notes for staff sign-off. For the warehouse, we provide an architectural blueprint for wave picking.", items: ["Self-service web form for customer returns and exchanges", "Automated credit memo drafts for staff approval (HITL)", "Architectural blueprint for optimized warehouse pick paths"] },
     ],
     process: [
-      { phase: "PHASE 01", time: "1–3 business days", title: "Order-to-fulfillment feasibility review", desc: "We map bottlenecks across catalog intake, invoicing, and return workflows.", pill: "Paid phase" },
+      { phase: "PHASE 01", time: "1–3 business days", title: "Order-to-fulfillment feasibility review", desc: "We map bottlenecks across catalog intake, invoicing, and return workflows.", pill: "Part of the pilot" },
       { phase: "PHASE 02", time: "14 business days", title: "Live operational pilot", desc: "Deploying catalog parsing, payment matching, or return portal directly on live store data.", pill: "Working pilot" },
       { phase: "PHASE 03", time: "Ongoing", title: "Full ERP, WMS & carrier integration", desc: "End-to-end integration across e-commerce, ERP, and courier logistics.", pill: "Full integration" },
     ],

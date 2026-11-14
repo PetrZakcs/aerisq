@@ -2,7 +2,16 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getDictionary, resolveLang } from "@/lib/i18n";
 import { caseStudyDetails } from "@/lib/caseStudiesContent";
+import { LOCKED_CASE_STUDIES } from "@/lib/nav";
+import { sectorPages } from "@/lib/pageContent";
 import CaseStudyDetailTemplate from "@/components/pages/CaseStudyDetailTemplate";
+
+const CASE_STUDY_TO_SECTOR: Record<string, string> = {
+  strojirenstvi: "manufacturing",
+  developer: "realestate",
+  resort: "hospitality",
+  ecommerce: "ecommerce",
+};
 import {
   JsonLd,
   buildCaseStudySchema,
@@ -12,15 +21,19 @@ import {
 const SLUG_ALIASES: Record<string, string> = {
   strojirenstvi: "strojirenstvi",
   "strojirenstvi-vyroba": "strojirenstvi",
+  "vyrobni-predkalkulace": "strojirenstvi",
   machining: "strojirenstvi",
   resort: "resort",
+  "resort-automatizace": "resort",
   "hotelnictvi-restaurace": "resort",
   hospitality: "resort",
   developer: "developer",
+  "developer-akvizice": "developer",
   "reality-development": "developer",
   realestate: "developer",
   ecommerce: "ecommerce",
   "ecommerce-logistika": "ecommerce",
+  "automatizace-vratek": "ecommerce",
   "renovace-povrchu": "renovace-povrchu",
   renovace: "renovace-povrchu",
   "cisteni-povrchu": "renovace-povrchu",
@@ -96,7 +109,7 @@ export default async function CaseStudyDetailPage({
   const detail = item[lang];
 
   const related = Object.keys(caseStudyDetails)
-    .filter((k) => k !== key)
+    .filter((k) => k !== key && !LOCKED_CASE_STUDIES.includes(k))
     .map((k) => {
       const d = caseStudyDetails[k][lang];
       return {
@@ -121,6 +134,9 @@ export default async function CaseStudyDetailPage({
     { name: detail.title, url: canonicalUrl },
   ]);
 
+  const sectorKey = CASE_STUDY_TO_SECTOR[key];
+  const faq = sectorKey ? sectorPages[sectorKey]?.[lang]?.faq : undefined;
+
   return (
     <>
       <JsonLd data={[caseStudySchema, breadcrumbSchema]} />
@@ -129,6 +145,8 @@ export default async function CaseStudyDetailPage({
         lang={lang}
         detail={detail}
         relatedCaseStudies={related}
+        faq={faq}
+        isFromSector={false}
       />
     </>
   );

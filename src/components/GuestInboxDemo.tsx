@@ -31,72 +31,93 @@ const MESSAGES: Message[] = [
   {
     key: "becker",
     guest: "Familie Becker",
-    channel: "Booking",
+    channel: "Booking.com",
     language: "DE",
-    received: { cs: "dnes 06:12", en: "today 6:12 am" },
+    received: { cs: "dnes 03:14 (v noci)", en: "today 03:14 am (night)" },
     original: "Guten Tag, können wir am Freitag schon gegen 11 Uhr einchecken? Wir reisen mit unserem Hund.",
     gloss: {
-      cs: "Můžeme se v pátek ubytovat už kolem 11:00? Přijedeme se psem.",
-      en: "Can we check in on Friday around 11 am? We are travelling with our dog.",
+      cs: "Dotaz přijatý ve 03:14 ráno v němčině. AI ověřila dostupnost v PMS za 3 sekundy, ráno recepce odešle jedním klikem.",
+      en: "Night inquiry received at 3:14 am. AI verified live PMS availability in 3 seconds; front desk sends with one click.",
     },
     facts: [
+      { label: { cs: "Příjem zprávy", en: "Received" }, value: { cs: "03:14 v noci · Noční dotaz", en: "03:14 am · Night query" } },
       { label: { cs: "Rezervace", en: "Booking" }, value: { cs: "BK-48211 · pokoj 214", en: "BK-48211 · room 214" } },
-      { label: { cs: "Požadavek", en: "Request" }, value: { cs: "Dřívější příjezd v pátek 11:00", en: "Early check-in Friday 11 am" } },
-      { label: { cs: "Ověřeno v PMS", en: "Checked in PMS" }, value: { cs: "Pokoj volný od 10:00", en: "Room free from 10 am" } },
-      { label: { cs: "Ceník", en: "Price list" }, value: { cs: "Pes 300 Kč za noc", en: "Dog 300 CZK per night" } },
+      { label: { cs: "Ověřeno v PMS za 3 s", en: "PMS Check (3s)" }, value: { cs: "Pokoj volný od 10:00 (v pořádku)", en: "Room free from 10 am (OK)" } },
+      { label: { cs: "Ceník v PMS", en: "PMS Price list" }, value: { cs: "Pes 300 Kč za noc", en: "Dog 300 CZK per night" } },
     ],
     draft:
       "Guten Tag Familie Becker,\n\nvielen Dank für Ihre Nachricht. Ein früher Check-in am Freitag um 11:00 Uhr ist möglich, Ihr Zimmer ist ab 10:00 Uhr bereit. Ihr Hund ist herzlich willkommen, der Aufpreis beträgt 300 CZK pro Nacht.\n\nWir freuen uns auf Sie!\nIhre Rezeption",
+  },
+  {
+    key: "b2b-teambuilding",
+    guest: "Ing. Radek Novotný (TechSoft)",
+    channel: "E-mail · B2B poptávka",
+    language: "CZ",
+    received: { cs: "dnes 08:20", en: "today 08:20 am" },
+    original: "Dobrý den, poptáváme teambuilding pro 22 osob s ubytováním na 2 noci ve středu a čtvrtek (15.–17. dubna), pronájem sálu a degustační večeři.",
+    gloss: {
+      cs: "B2B poptávka na všední dny (středa–čtvrtek). AI ověřila kapacity v týdnu a předala obchodnímu oddělení.",
+      en: "B2B inquiry for weekday capacity (Wed–Thu). AI verified open slots and routed straight to corporate sales.",
+    },
+    facts: [
+      { label: { cs: "Kategorie zprávy", en: "Category" }, value: { cs: "Firemní akce & konference", en: "Corporate event & conference" } },
+      { label: { cs: "Všední dny v PMS", en: "Weekday PMS Check" }, value: { cs: "Středa–Čtvrtek · volno 14 z 29 pokojů", en: "Wed–Thu · 14 of 29 rooms free" } },
+      { label: { cs: "Konferenční sál", en: "Conference Hall" }, value: { cs: "Sál Panorama volný po oba dny", en: "Panorama hall open both days" } },
+      { label: { cs: "Předběžná kalkulace", en: "Pre-budget" }, value: { cs: "112 000 Kč · postoupeno obchodu", en: "112,000 CZK · escalated to sales" }, flag: true },
+    ],
+    draft:
+      "Dobrý den, pane Novotný,\n\nděkujeme za poptávku. Termín 15.–17. dubna máme volný včetně konferenčního sálu Panorama i degustační restaurace. Připravili jsme pro vás detailní kalkulaci a během dne se s vámi spojí naše obchodní oddělení k potvrzení detailů.\n\nS pozdravem,\nRecepce & Obchodní tým",
+    handoff: { cs: "Firemní poptávka nad 50 000 Kč automaticky postoupena obchodnímu oddělení s připravenou kalkulací", en: "Corporate inquiry over 50,000 CZK escalated to corporate sales with staged proposal" },
+  },
+  {
+    key: "reactivation",
+    guest: "MUDr. Klára Dvořáková",
+    channel: "WhatsApp · Reaktivace",
+    language: "CZ",
+    received: { cs: "dnes 09:05", en: "today 09:05 am" },
+    original: "Dobrý den, přišla mi vaše nabídka na zvýhodněný wellness pobyt na úterý až čtvrtek. Ráda bych ji využila pro 2 osoby na příští týden.",
+    gloss: {
+      cs: "Reaktivace spící databáze: host reaguje na cílenou kampaň na slabší dny (Út–Čt).",
+      en: "Dormant database reactivation: guest converts on targeted weekday off-peak campaign (Tue–Thu).",
+    },
+    facts: [
+      { label: { cs: "Segment hosta", en: "Guest segment" }, value: { cs: "Host z vlastní databáze (pobyt před 10 měsíci)", en: "Returning guest (last stay 10 months ago)" } },
+      { label: { cs: "Termín v týdnu", en: "Weekday slot" }, value: { cs: "Út–Čt · volný pokoj i wellness", en: "Tue–Thu · room and spa available" } },
+      { label: { cs: "Ověřeno v PMS", en: "PMS Check" }, value: { cs: "Pokoj Deluxe #204 volný", en: "Deluxe #204 available" } },
+      { label: { cs: "Přínos pro hotel", en: "Hotel gain" }, value: { cs: "+9 200 Kč přímá rezervace bez provize", en: "+9,200 CZK direct booking (0% OTA fee)" } },
+    ],
+    draft:
+      "Dobrý den, paní doktorko,\n\nmáme velkou radost, že se k nám vracíte! Pokoj Deluxe #204 i masáže na úterý odpoledne pro vás máme připravené se zvýhodněnou sazbou. Rezervaci jsme založili přímo v systému, potvrzení vám dorazilo do e-mailu.\n\nTěšíme se na vás,\nRecepce resortu",
   },
   {
     key: "carter",
     guest: "James Carter",
     channel: "E-mail",
     language: "EN",
-    received: { cs: "dnes 06:47", en: "today 6:47 am" },
+    received: { cs: "dnes 09:47", en: "today 09:47 am" },
     original: "Hi, is there a free slot in the spa on Saturday afternoon for two people?",
     gloss: {
-      cs: "Je v sobotu odpoledne volný termín ve wellness pro dva?",
-      en: "Is there a free spa slot on Saturday afternoon for two?",
+      cs: "Předpříjezdový upsell: host poptává wellness na víkend, systém nabízí volná okna.",
+      en: "Pre-arrival upsell: guest asks for Saturday spa slots, system offers open capacity.",
     },
     facts: [
       { label: { cs: "Rezervace", en: "Booking" }, value: { cs: "BK-48302 · 2 osoby", en: "BK-48302 · 2 guests" } },
       { label: { cs: "Požadavek", en: "Request" }, value: { cs: "Wellness, sobota odpoledne", en: "Spa, Saturday afternoon" } },
-      { label: { cs: "Ověřeno v rezervacích", en: "Checked in bookings" }, value: { cs: "Volno 15:00 a 16:30", en: "Free at 3 pm and 4:30 pm" } },
+      { label: { cs: "Ověřeno v PMS", en: "Checked in PMS" }, value: { cs: "Volno 15:00 a 16:30 (+1 800 Kč upsell)", en: "Free at 3 pm & 4:30 pm (+1,800 CZK upsell)" } },
     ],
     draft:
       "Hello Mr Carter,\n\nthank you for your message. On Saturday afternoon we have two free spa slots for two people, at 3:00 pm and at 4:30 pm. Shall we book one of them for you?\n\nKind regards,\nFront desk",
-  },
-  {
-    key: "nowak",
-    guest: "Anna Nowak",
-    channel: "WhatsApp",
-    language: "PL",
-    received: { cs: "dnes 07:05", en: "today 7:05 am" },
-    original: "Dzień dobry, czy w restauracji macie dania bezglutenowe? Przyjeżdżamy w niedzielę.",
-    gloss: {
-      cs: "Máte v restauraci bezlepková jídla? Přijedeme v neděli.",
-      en: "Does the restaurant have gluten-free dishes? We arrive on Sunday.",
-    },
-    facts: [
-      { label: { cs: "Rezervace", en: "Booking" }, value: { cs: "BK-48355 · příjezd v neděli", en: "BK-48355 · arriving Sunday" } },
-      { label: { cs: "Požadavek", en: "Request" }, value: { cs: "Bezlepková jídla", en: "Gluten-free dishes" } },
-      { label: { cs: "Ověřeno v menu", en: "Checked in menu" }, value: { cs: "4 jídla označená bez lepku", en: "4 dishes marked gluten-free" } },
-      { label: { cs: "Restaurace", en: "Restaurant" }, value: { cs: "Volný stůl v neděli 19:00", en: "Free table Sunday 7 pm" } },
-    ],
-    draft:
-      "Dzień dobry Pani Anno,\n\ndziękujemy za wiadomość. Tak, w naszej restauracji są dania bezglutenowe, oznaczone w menu. Czy zarezerwować dla Państwa stolik w neděli na 19:00?\n\nPozdrawiamy serdecznie,\nRecepcja",
   },
   {
     key: "svoboda",
     guest: "Petr Svoboda",
     channel: "E-mail",
     language: "CZ",
-    received: { cs: "dnes 07:31", en: "today 7:31 am" },
+    received: { cs: "dnes 10:31", en: "today 10:31 am" },
     original: "Dobrý den, při minulém pobytu nám celý týden nefungovala klimatizace. Chtěl bych za to slevu.",
     gloss: {
       cs: "Reklamace minulého pobytu, host žádá slevu.",
-      en: "During our last stay the air conditioning did not work all week. I would like a discount for it.",
+      en: "Complaint about past stay, guest requests discount.",
     },
     facts: [
       { label: { cs: "Pobyt", en: "Stay" }, value: { cs: "BK-46970 · pokoj 108", en: "BK-46970 · room 108" } },
@@ -178,13 +199,33 @@ interface OperationsDay {
 
 const OPERATIONS_FORECAST: OperationsDay[] = [
   {
+    key: "tuesday",
+    dayLabel: { cs: "Úterý & Středa · Všední dny (Propad 47 % → nárůst na 65 %)", en: "Tue & Wed · Weekdays (Slump 47% → lifted to 65%)" },
+    hotelOccupancy: "47 % → 65 %",
+    hotelRooms: "33 z 50 pokojů (+9 prodaných)",
+    restaurantCovers: "44 večeří",
+    peakHour: "19:00 – 20:30",
+    wellnessUsage: "68 % kapacit (před kampaní 32 %)",
+    shifts: [
+      { role: { cs: "Plac a obsluha restaurace", en: "Floor & service staff" }, count: "2 číšníci", desc: { cs: "Optimální obsluha bez prostojů a bez přesčasů", en: "Optimal shift coverage with zero idle overtime" } },
+      { role: { cs: "Kuchyň a příprava", en: "Kitchen line & prep" }, count: "2 kuchaři", desc: { cs: "Příprava menu přesně na 44 večeří (odpad < 3 %)", en: "Menu prep scaled to 44 covers (food waste < 3%)" } },
+      { role: { cs: "Úklid a pokoje", en: "Housekeeping" }, count: "2 pokojské", desc: { cs: "Plynulý úklid 33 pokojů bez nárazových špiček", en: "Smooth turnover of 33 occupied rooms" } },
+    ],
+    shoppingList: [
+      { cs: "Suroviny pro všední dny: přesně dle 44 večeří (minimální odpisy)", en: "Weekday provisions: scaled to 44 covers (zero waste)" },
+      { cs: "Snídaňové mléčné výrobky a čerstvé pečivo z lokální pekárny", en: "Breakfast dairy batches & fresh bakery deliveries" },
+      { cs: "Degustační vína pro balíčky z databáze: 18 lahví naskladněno", en: "Selected tasting cellar bottles staged for campaigns" },
+    ],
+    upsellConfirmed: { cs: "V ukázce: nabídka vracejícím se hostům obsadila +3 pokoje v úterý a ve středu (+12 300 Kč).", en: "In this demo: an offer to returning guests booked +3 rooms on Tue–Wed (+12,300 CZK)." },
+  },
+  {
     key: "friday",
-    dayLabel: { cs: "Pátek · Příjezdový den a večerní špička", en: "Friday · Arrival day & evening rush" },
-    hotelOccupancy: "86 %",
-    hotelRooms: "43 z 50 pokojů",
-    restaurantCovers: "54 večeří",
+    dayLabel: { cs: "Pátek · Příjezdový den a víkendová špička", en: "Friday · Arrival day & weekend peak" },
+    hotelOccupancy: "93 %",
+    hotelRooms: "46 z 50 pokojů",
+    restaurantCovers: "68 večeří",
     peakHour: "18:30 – 21:00",
-    wellnessUsage: "82 % kapacit",
+    wellnessUsage: "88 % kapacit",
     shifts: [
       { role: { cs: "Plac a obsluha restaurace", en: "Floor & service staff" }, count: "4 číšníci", desc: { cs: "Pokrytí špičky 18:00–22:00, bez čekání hostů", en: "Peak coverage 6–10 pm, zero guest wait time" } },
       { role: { cs: "Kuchyň a příprava", en: "Kitchen line & prep" }, count: "3 kuchaři + 1 pomocník", desc: { cs: "Příprava večerního menu od 14:00", en: "Dinner prep commencing at 2 pm" } },
@@ -195,16 +236,16 @@ const OPERATIONS_FORECAST: OperationsDay[] = [
       { cs: "Čerstvé ryby: 16 porcí candáta (závoz pátek 11:00)", en: "Fresh fish: 16 pikeperch portions (del. 11 am)" },
       { cs: "Přílohová zelenina a brambory: 125 kg", en: "Side vegetables & potatoes: 125 kg" },
     ],
-    upsellConfirmed: { cs: "14 hostům s příjezdem v pátek odeslána nabídka wellness — 9 z nich si rezervovalo masáž či degustaci (+18 500 Kč tržeb).", en: "14 arriving guests received pre-arrival spa offers — 9 booked massages or tastings (+18,500 CZK revenue)." },
+    upsellConfirmed: { cs: "18 hostům s příjezdem v pátek odeslána automatická nabídka wellness — 12 z nich si rezervovalo proceduru či degustaci (+24 500 Kč doplňkových tržeb).", en: "18 arriving guests received automated spa offers — 12 booked treatments or tastings (+24,500 CZK ancillary revenue)." },
   },
   {
     key: "saturday",
-    dayLabel: { cs: "Sobota · Plná kapacita resortu & svatba/akce", en: "Saturday · Full capacity & private event" },
-    hotelOccupancy: "98 %",
-    hotelRooms: "49 z 50 pokojů",
-    restaurantCovers: "76 večeří",
+    dayLabel: { cs: "Sobota · Plná kapacita resortu (Strop 95 %)", en: "Saturday · Full capacity resort ceiling (95%)" },
+    hotelOccupancy: "95 %",
+    hotelRooms: "48 z 50 pokojů",
+    restaurantCovers: "78 večeří",
     peakHour: "18:00 – 21:30",
-    wellnessUsage: "95 % kapacit",
+    wellnessUsage: "96 % kapacit",
     shifts: [
       { role: { cs: "Plac a obsluha restaurace", en: "Floor & service staff" }, count: "5 číšníků + 1 barman", desc: { cs: "Posílená večerní směna a bar do 01:00", en: "Reinforced evening crew & bar until 1 am" } },
       { role: { cs: "Kuchyň a příprava", en: "Kitchen line & prep" }, count: "4 kuchaři + 2 pomocníci", desc: { cs: "Příprava degustačního menu a rautu", en: "Tasting menu & banquet prep" } },
@@ -215,7 +256,7 @@ const OPERATIONS_FORECAST: OperationsDay[] = [
       { cs: "Sezónní zelenina a bylinky: 40 kg", en: "Seasonal herbs & greens: 40 kg" },
       { cs: "Výběrová vína pro degustace: 24 lahví naskladněno", en: "Selected wine cellar bottles: 24 bottles staged" },
     ],
-    upsellConfirmed: { cs: "Volné dopolední wellness bloky obsazeny automatickou zprávou 48 h předem, 0 propadlých termínů.", en: "Morning spa slots fully booked via automated pre-arrival SMS, zero wasted therapist slots." },
+    upsellConfirmed: { cs: "Všechny ranní i odpolední wellness bloky obsazeny automatickou zprávou 48 h předem, 0 propadlých termínů.", en: "All morning & afternoon spa slots booked via automated pre-arrival SMS, zero wasted therapist slots." },
   },
 ];
 
@@ -354,6 +395,77 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
             >
               {isEn ? "3. Shifts, Capacity & Upsell" : "3. Směny, Obsazenost & Wellness"}
             </button>
+            <a
+              href={isEn ? "/demo/resort?lang=en" : "/demo/resort"}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                fontFamily: "'Geist Mono', monospace",
+                fontSize: 11.5,
+                padding: "6px 12px",
+                borderRadius: 8,
+                border: "1px solid rgba(52,211,153,0.5)",
+                background: "linear-gradient(135deg, rgba(52,211,153,0.18) 0%, rgba(16,185,129,0.08) 100%)",
+                color: "#34d399",
+                textDecoration: "none",
+                fontWeight: 700,
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 6,
+                transition: "all .15s ease",
+              }}
+            >
+              <span>{isEn ? "Open full app (8 modules) ↗" : "Celá aplikace (8 modulů) ↗"}</span>
+            </a>
+          </div>
+        </div>
+
+        {/* Operational Benchmark Strip */}
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))",
+            gap: 12,
+            padding: "10px 18px",
+            background: "linear-gradient(90deg, rgba(52,211,153,0.06) 0%, rgba(52,211,153,0.02) 100%)",
+            borderBottom: "1px solid rgba(255,255,255,0.08)",
+          }}
+        >
+          <div>
+            <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10, color: "#a1a1aa", textTransform: "uppercase", letterSpacing: ".04em" }}>
+              {isEn ? "Weddings & Events" : "Svatby & akce"}
+            </div>
+            <div style={{ display: "flex", alignItems: "baseline", gap: 6, marginTop: 2 }}>
+              <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 14.5, fontWeight: 800, color: "#34d399" }}>{isEn ? "1 proposal" : "1 nabídka"}</span>
+              <span style={{ fontSize: 11, color: "#71717a" }}>{isEn ? "right after the inquiry" : "hned po poptávce"}</span>
+            </div>
+          </div>
+          <div>
+            <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10, color: "#a1a1aa", textTransform: "uppercase", letterSpacing: ".04em" }}>
+              {isEn ? "Resort Size" : "Velikost resortu"}
+            </div>
+            <div style={{ display: "flex", alignItems: "baseline", gap: 6, marginTop: 2 }}>
+              <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 14.5, fontWeight: 800, color: "#fafafa" }}>{isEn ? "29 rooms" : "29 pokojů"}</span>
+              <span style={{ fontSize: 11, color: "#71717a" }}>{isEn ? "72 beds" : "72 lůžek"}</span>
+            </div>
+          </div>
+          <div>
+            <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10, color: "#a1a1aa", textTransform: "uppercase", letterSpacing: ".04em" }}>
+              {isEn ? "Response Time (PMS)" : "Doba návrhu odpovědi"}
+            </div>
+            <div style={{ display: "flex", alignItems: "baseline", gap: 6, marginTop: 2 }}>
+              <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 14.5, fontWeight: 800, color: "#34d399" }}>3 sekundy</span>
+              <span style={{ fontSize: 11, color: "#71717a" }}>{isEn ? "20+ languages" : "20+ jazyků"}</span>
+            </div>
+          </div>
+          <div>
+            <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10, color: "#a1a1aa", textTransform: "uppercase", letterSpacing: ".04em" }}>
+              {isEn ? "Event Halls" : "Sály pro akce"}
+            </div>
+            <div style={{ display: "flex", alignItems: "baseline", gap: 6, marginTop: 2 }}>
+              <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 14.5, fontWeight: 800, color: "#fafafa" }}>{isEn ? "up to 150" : "do 150"}</span>
+              <span style={{ fontSize: 11, color: "#71717a" }}>{isEn ? "guests per event" : "lidí na akci"}</span>
+            </div>
           </div>
         </div>
 

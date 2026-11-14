@@ -1,6 +1,8 @@
 "use client";
 
 import Link, { useLang } from "@/components/LangLink";
+import { LockedTag } from "@/components/ui/LockedTag";
+import { isLockedHref } from "@/lib/nav";
 import type { getDictionary } from "@/lib/i18n";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
 
@@ -22,12 +24,12 @@ const METRICS = {
   },
   hospitality: {
     cs: {
-      stat: "30 s",
+      stat: "3 s",
       kpi: "GUEST INBOX & PŘÍJEMKY",
       label: "Odpověď hostovi v jeho jazyce ke schválení recepcí",
     },
     en: {
-      stat: "30 s",
+      stat: "3 s",
       kpi: "GUEST INBOX & INVENTORY",
       label: "Multilingual guest reply ready for front-desk approval",
     },
@@ -63,7 +65,7 @@ const METRICS = {
 // Card badges differ per language, so map both to the same sector
 const BADGE_SECTOR: Record<string, keyof typeof METRICS> = {
   "E-Commerce & Logistika": "ecommerce", "E-Commerce & Logistics": "ecommerce",
-  "Hotelnictví & Restaurace": "hospitality", "Hotels & Restaurants": "hospitality",
+  "Hotelnictví & Gastro": "hospitality", "Hotels & Restaurants": "hospitality",
   "Strojírenství & Výroba": "manufacturing", "Machining & Manufacturing": "manufacturing",
   "Reality, Development & Stavby": "realestate", "Real Estate, Development & Construction": "realestate",
   "Developeři & Reality": "realestate", "Real Estate & Land": "realestate",
@@ -219,6 +221,11 @@ export default function SectorsPreview({ t }: { t: ReturnType<typeof getDictiona
                   </div>
                 </div>
 
+                {isLockedHref(card.href) ? (
+                  <div style={{ display: "flex", alignItems: "center" }}>
+                    <LockedTag isEn={lang === "en"} />
+                  </div>
+                ) : (
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
                   <Link
                     href={card.href || "/obory"}
@@ -254,6 +261,7 @@ export default function SectorsPreview({ t }: { t: ReturnType<typeof getDictiona
                     {lang === "en" ? "Live demo" : "Živé demo"}
                   </Link>
                 </div>
+                )}
               </div>
             </SpotlightCard>
           );

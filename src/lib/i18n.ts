@@ -23,7 +23,7 @@ const dict = {
     pgFaqTitle: "Before you reach out",
     pgClosingTitle: "Want to see where you’re actually losing time?",
     pgClosingSub:
-      "A free, non-binding 60-minute consultation — we look at the real flow and tell you straight whether AI automation makes commercial sense.",
+      "A free, non-binding 30-minute consultation — we look at the real flow and tell you straight whether AI automation makes commercial sense.",
     pgRelatedOfferingEyebrow: "OTHER OFFERINGS",
     navCaseStudies: "Showcases",
     navCareers: "Careers",
@@ -44,8 +44,8 @@ const dict = {
     heroTitle1: "Operational AI automation.",
     heroTitle2: "Zero ERP migration required.",
     heroSub:
-      "We engineer assistive AI for manufacturing, hospitality, real estate, and e-commerce. Automating engineering drawings, delivery notes, and guest communication with human-in-the-loop review. Working pilot on your data within 14 business days.",
-    ctaDeployAI: "Book 60-min free consultation",
+      "Assistive AI for hotels, developers, e-commerce and manufacturing. AI prepares the work, a person approves it. A working pilot on your data within 14 business days.",
+    ctaDeployAI: "Book 30-min free consultation",
     ctaBuildMVP: "Select your industry ↓",
     heroTrust1: "Working pilot within 14 business days",
     heroTrust2: "Zero migration: Direct API layer on your legacy ERP/CRM",
@@ -53,30 +53,38 @@ const dict = {
     heroTrust4: "Free & non-binding: honest feasibility check for your workflow",
     stackEyebrow: "CONNECTING TO YOUR SYSTEMS",
     stackTitle: "We connect directly to your existing systems. Zero migration.",
-    stackSub: "No need to replace your ERP, CRM, or POS. We build an assistive layer on top of what you already use and check your specific ERP during the consultation.",
+    stackSub: "No need to replace your ERP, CRM, or POS. We connect AI assistants to what you already use and check your specific ERP during the consultation.",
     stackErpLabel: "SYSTEM TYPES WE CONNECT TO",
     stackAiLabel: "AI, ORCHESTRATION & CODE INFRASTRUCTURE",
 
     aboutEyebrow: "ABOUT US",
-    aboutTitle: "Direct collaboration, no middlemen.",
+    aboutTitle: "Direct collaboration with the people who build it.",
     aboutSub:
-      "You work directly with the person who designs and builds the solution. No sales reps and no handoffs between departments.",
-    aboutBizTitle: "Applied Machine Learning & Private Models",
-    aboutBizRole: "APPLIED MACHINE LEARNING · CTU & CHARLES UNIV · PRIVATE MODELS",
+      "No sales reps in between. You talk to the people who design and build your system.",
+    aboutBizTitle: "AI that keeps your data at home",
+    aboutBizRole: "CTU · CHARLES UNIV · EX-AVAST AI RESEARCH",
     aboutBizDesc:
-      "We build on academic foundations in applied AI and mathematical modeling from CTU and Charles University (MFF UK). We deploy local open-weight models, vector retrieval over technical documentation (RAG), and precise extraction from blueprints and contracts. We measure accuracy on your real data and keep it entirely off public clouds where required.",
-    aboutAiTitle: "Geospatial Data & Cadastre",
-    aboutAiRole: "GEODATA · CZU · CUZK · SPATIAL ANALYSIS",
+      "Background from CTU, Charles University and AI research at Avast. We can run the models on your own server, so contracts, drawings and guest data never leave the company.",
+    aboutFinopsTitle: "AI that does not drain your budget",
+    aboutFinopsRole: "LOW MONTHLY COSTS · FAST REPLIES",
+    aboutFinopsDesc:
+      "Many companies fear unpredictable AI bills. We send the models only what they really need, so running the system costs hundreds to a few thousand crowns a month, not tens of thousands.",
+    aboutAiTitle: "Land registry, maps and our own products",
+    aboutAiRole: "CZU GEOINFORMATICS · PHASQ & SPEASO FOUNDERS",
     aboutAiDesc:
-      "Grounded in spatial analysis and remote sensing from CZU, we work deeply with the land registry (CUZK, RUIAN) and zoning plans, connecting them with valuation models and your ERP so parcels are vetted automatically without manual map clicks.",
-    aboutSweTitle: "Understanding Operations",
-    aboutSweRole: "OPERATIONS · MEASURABLE ROI",
+      "Geoinformatics background from CZU and experience building our own products: the PhasQ land-data startup and the Speaso speech-therapy app. Parcels get checked without clicking through maps by hand.",
+    aboutSweTitle: "Security and design people enjoy using",
+    aboutSweRole: "EX-AVAST CYBERSECURITY · STRV DESIGN ACADEMY",
     aboutSweDesc:
-      "We first map where work genuinely breaks down, and only then architect software. Real operations experience gives us the clarity to ask the right questions. We only build where time and cost savings are measurable.",
-    aboutTrust1: "Academic AI Foundations (CTU & Charles Univ)",
-    aboutTrust2: "Geospatial Analysis & Cadastre (CZU)",
-    aboutTrust3: "Hands-on Operations Experience & ROI",
-    aboutTrust4: "Private EU Cloud or On-Premise (GDPR)",
+      "Security habits from Avast and product design from STRV Design Academy. First we find where your work gets stuck, then we build something your people will actually use.",
+    aboutBizdevTitle: "We Understand Your Business",
+    aboutBizdevRole: "BUSINESS DEVELOPMENT · BUSINESS PROCESSES · ADOPTION",
+    aboutBizdevDesc:
+      "An experienced business developer on the team knows how companies really run: sales, operations, purchasing and reporting. Before any code, we find where the process loses money and set it up so people actually use the new tool.",
+    aboutTrust1: "Background from STRV & Avast",
+    aboutTrust2: "Proprietary AI Products (Speaso, PhasQ)",
+    aboutTrust3: "Low monthly running costs",
+    aboutTrust4: "On your server or a private EU cloud (GDPR)",
 
 
     problemLabel: "PROBLEM",
@@ -104,12 +112,12 @@ const dict = {
         demoUrl: "/demo/developer?lang=en",
       },
       {
-        kicker: "SOLUTION SHOWCASE · RESORT & HOSPITALITY",
+        kicker: "LIVE · 29-ROOM RESORT",
         tag: "HOTELS & RESTAURANTS",
-        title: "Front Desk, Kitchen and Spa in One System: A Resort Without Late-Night Retyping",
-        subhead: "Showcase for a hotel resort and restaurant. Target: a guest reply draft in under 30 seconds and delivery notes from a phone photo.",
-        problem: "The front desk spends hours answering the same questions in several languages and night messages wait until morning. After closing, kitchen staff retype paper delivery notes into stock.",
-        solution: "The system checks dates in the PMS and drafts a reply in the guest's language; the front desk reviews and sends it. The kitchen photographs a delivery note and the stock receipt waits for review.",
+        title: "A Small Resort with a Big Agenda: Weddings, Events, Dining and Spa in One System",
+        subhead: "A resort with 29 rooms, a restaurant, spa and event halls. Target: a guest reply draft in 3 s and an event proposal right after the inquiry.",
+        problem: "A small front desk answers guests in several languages, checks free rooms and assembles wedding and corporate event proposals by hand.",
+        solution: "Assistive AI checks dates in the PMS and drafts a reply in the guest's language; for events it assembles a first proposal from hall, rooms and menu. The front desk sends it.",
         tagList: ["Hotel PMS", "Replies in the guest's language", "Staff approval", "Delivery notes from photos"],
         safeUrl: "/case-studies/resort?lang=en",
         demoUrl: "/demo/resort?lang=en",
@@ -141,15 +149,15 @@ const dict = {
     compareEyebrow: "WHERE OTHERS STOP",
     compareTitle: "What you get from us and where others stop",
     compareSub:
-      "A transparent comparison of approaches in the market: from generic advisory slides to custom systems engineering directly in your ERP.",
+      "How the usual options compare, from an advisory study to a working tool on your ERP.",
     compareColWho: "Partner type",
     compareColWhat: "What they deliver",
     compareColWhere: "Where they stop",
     compareRows: [
-      { who: "General management consultancies", what: "Slide decks & organizational studies", where: "They focus on high-level frameworks and slide presentations. But they lack deep engineering — real ERP pipelines and production code are left out.", isUs: false },
-      { who: "Classic dev agencies", what: "Custom software to rigid spec", where: "They hand over a Git repo. Whether employees adopt it in daily routines under real transaction volume is not their responsibility.", isUs: false },
-      { who: "No-code AI tools", what: "Generic out-of-the-box chatbots", where: "They work for neat demos. In production, they fail on complex business logic, enterprise security, and messy documents.", isUs: false },
-      { who: "AerisQ", what: "Assistive layer over your ERP, tuned on your data. The code is yours once milestones are paid.", where: "We build a reliable assistive layer over your existing ERP, deploy a functional pilot with written acceptance criteria, and offer an optional support agreement (SLA) afterwards.", isUs: true },
+      { who: "General management consultancies", what: "Slide decks & organizational studies", where: "End with a recommendation. Connecting it to your systems is left to you.", isUs: false },
+      { who: "Classic dev agencies", what: "Custom software to rigid spec", where: "Hand over the code. Whether your people actually use it is not their concern.", isUs: false },
+      { who: "No-code AI tools", what: "Generic out-of-the-box chatbots", where: "Look good in a demo, fail on exceptions and messy documents in real use.", isUs: false },
+      { who: "AerisQ", what: "Assistive AI connected to your ERP, tuned on your data. The code is yours.", where: "A working pilot with written acceptance criteria, optional support afterwards.", isUs: true },
     ],
 
     notForEveryoneEyebrow: "FILTERING EXPECTATIONS",
@@ -167,11 +175,11 @@ const dict = {
       },
       {
         title: "You are looking for an immediate full ERP replacement without prior analysis",
-        desc: "We consider complete core system replacement only after thoroughly analyzing its structural limits and true ROI. Primarily, we engineer an assistive layer directly over your existing software and databases, eliminating manual routine without multi-year migration risks.",
+        desc: "We consider complete core system replacement only after thoroughly analyzing its structural limits and true ROI. Primarily, we connect AI assistants to the software and databases you already run, eliminating manual routine without multi-year migration risks.",
       },
       {
-        title: "You lack a clearly defined operational bottleneck and are looking for direction",
-        desc: "We do not deploy AI superficially for marketing hype or PR badges. Every engagement must target a concrete operational bottleneck: saving engineering hours, expediting quotation turnaround, or eliminating errors. If your leadership team wants to automate but lacks documented workflows, we embed on-site for 7–14 days for a paid discovery sprint. We map your operations, uncover root bottlenecks, and credit 100% of the discovery investment against subsequent software engineering.",
+        title: "You want AI mainly for PR or a badge on your website",
+        desc: "We only build where the result shows up in operations: saved hours, faster quotes or fewer errors. If you do not yet know which process to start with, that is fine. That is exactly what we find together in the free 30-minute consultation.",
       },
     ],
 
@@ -190,7 +198,7 @@ const dict = {
     homeFaqItems: [
       {
         q: "How much does AI implementation cost and how does the pricing model work?",
-        a: "The initial 60-minute technical consultation is completely free and non-binding. The subsequent 14-business-day production pilot is delivered at a fixed price with written acceptance criteria. You pay only upon meeting agreed milestones, and 100% of any discovery investment is credited toward subsequent engineering. Zero surprise overages or open-ended hourly billing.",
+        a: "The initial 30-minute consultation is free and non-binding. The follow-up 14-day pilot costs 25,000 CZK: it covers the analysis of your needs and the first working automation with written acceptance criteria. If you continue, the full 25,000 CZK is deducted from the implementation. We are not VAT registered, so the price is final. No surprise extras or hourly billing.",
       },
       {
         q: "Do we need to replace our existing ERP or enterprise software?",
@@ -210,7 +218,7 @@ const dict = {
       },
       {
         q: "How much time and capacity does our team need to commit?",
-        a: "Minimal. We require an initial 60-minute scoping session and sample data, followed by 20–30 minutes weekly with one designated domain expert during the 14-day pilot to validate edge cases. All engineering, API integration, and system provisioning are handled entirely by us.",
+        a: "Minimal. We require an initial 30-minute scoping session and sample data, followed by 20–30 minutes weekly with one designated domain expert during the 14-day pilot to validate edge cases. All engineering, API integration, and system provisioning are handled entirely by us.",
       },
     ],
 
@@ -265,7 +273,7 @@ const dict = {
     pgFaqTitle: "Než napíšete zprávu",
     pgClosingTitle: "Chcete vidět, kde konkrétně u vás mizí čas?",
     pgClosingSub:
-      "60minutová konzultace zdarma a nezávazně — podíváme se na reálný tok a řekneme na rovinu, zda a jak má AI automatizace smysl.",
+      "30minutová konzultace zdarma a nezávazně — podíváme se na reálný tok a řekneme na rovinu, zda a jak má AI automatizace smysl.",
     pgRelatedOfferingEyebrow: "DALŠÍ NABÍDKA",
     navCaseStudies: "Ukázky řešení",
     navCareers: "Kariéra",
@@ -286,8 +294,8 @@ const dict = {
     heroTitle1: "AI automatizace firemních procesů.",
     heroTitle2: "Bez výměny vašeho ERP.",
     heroSub:
-      "Stavíme asistivní AI pro strojírenství, hotelnictví, reality i e-commerce. Automatizujeme vytěžování výkresů, dokladů a zákaznické komunikace se schválením člověkem. Funkční pilot na vašich datech do 14 pracovních dnů.",
-    ctaDeployAI: "Domluvit 60min nezávaznou konzultaci",
+      "Asistivní AI pro hotely, developery, e-commerce i výrobu. Práci připraví AI, schvaluje člověk. Funkční pilot na vašich datech do 14 pracovních dnů.",
+    ctaDeployAI: "Domluvit 30min nezávaznou konzultaci",
     ctaBuildMVP: "Vybrat váš obor ↓",
     heroTrust1: "Funkční pilot do 14 pracovních dnů",
     heroTrust2: "Bez migrace: napojení na stávající ERP bez odstávky",
@@ -295,30 +303,38 @@ const dict = {
     heroTrust4: "Nezávazně a zdarma: řekneme na rovinu, zda má AI smysl",
     stackEyebrow: "NAPOJENÍ NA VAŠE SYSTÉMY",
     stackTitle: "Propojíme se přímo s tím, co už ve firmě běží. Bez migrace dat.",
-    stackSub: "Nenutíme vás měnit zavedené ERP, CRM ani pokladní systémy. Asistivní vrstvu postavíme nad tím, co už používáte. Vaše konkrétní ERP prověříme na konzultaci.",
+    stackSub: "Nenutíme vás měnit zavedené ERP, CRM ani pokladní systémy. Asistivní AI napojíme na to, co už používáte. Vaše konkrétní ERP prověříme na konzultaci.",
     stackErpLabel: "TYPY SYSTÉMŮ, NA KTERÉ SE NAPOJUJEME",
     stackAiLabel: "AI, AUTOMATIZACE A INFRASTRUKTURA",
 
     aboutEyebrow: "O NÁS",
-    aboutTitle: "Přímá spolupráce, žádní prostředníci.",
+    aboutTitle: "Přímá spolupráce s lidmi, kteří to staví.",
     aboutSub:
-      "Jednáte přímo s tím, kdo řešení navrhuje a staví. Žádný obchodník ani předávání mezi odděleními. Co se dohodne na konzultaci, s tím se pracuje i při vývoji.",
-    aboutBizTitle: "Aplikované strojové učení & lokální modely",
-    aboutBizRole: "APLIKOVANÉ STROJOVÉ UČENÍ · ČVUT & MFF UK · PRIVÁTNÍ MODELY",
+      "Žádní obchodníci mezi námi. Mluvíte přímo s lidmi, kteří váš systém navrhují a programují.",
+    aboutBizTitle: "AI, se kterou data zůstanou doma",
+    aboutBizRole: "ČVUT · MFF UK · EX-AVAST AI RESEARCH",
     aboutBizDesc:
-      "Stavíme na akademických základech v aplikované AI a matematickém modelování z ČVUT a MFF UK. Nasazujeme lokální open-weight modely, vektorové vyhledávání nad firemní dokumentací (RAG) i přesné vytěžování z výkresů a smluv. Přesnost měříme na vašich datech a tam, kde je to nutné, data zůstávají mimo veřejný cloud.",
-    aboutAiTitle: "Geodata a katastr nemovitostí",
-    aboutAiRole: "GEODATA · ČZU · ČÚZK · PROSTOROVÁ ANALÝZA",
+      "Zázemí z ČVUT, MFF UK a výzkumu AI v Avastu. Modely umíme provozovat i na vašem serveru, takže smlouvy, výkresy ani data hostů neopustí firmu.",
+    aboutFinopsTitle: "AI, která nevysává rozpočet",
+    aboutFinopsRole: "NÍZKÉ MĚSÍČNÍ NÁKLADY · RYCHLÉ ODPOVĚDI",
+    aboutFinopsDesc:
+      "Spousta firem se bojí nepředvídatelných faktur za AI. Modelům posíláme jen to, co opravdu potřebují, takže provoz stojí stovky až nižší tisíce korun měsíčně, ne desítky tisíc.",
+    aboutAiTitle: "Katastr, mapy a vlastní produkty",
+    aboutAiRole: "ČZU GEOINFORMATIKA · ZAKLADATEL PHASQ & SPEASO",
     aboutAiDesc:
-      "S inženýrským zázemím v geoinformatice a dálkovém průzkumu Země z ČZU propojujeme katastr (ČÚZK, RÚIAN) a územní plány s cenovými mapami a vaší databází, aby se parcely a stavby prověřovaly bez zdlouhavého ručního klikání.",
-    aboutSweTitle: "Znalost reálného provozu",
-    aboutSweRole: "PROVOZ · MĚŘITELNÁ ÚSPORA",
+      "Zázemí v geoinformatice z ČZU a zkušenost se stavěním vlastních produktů: startupu PhasQ (geodata a katastr) a aplikace Speaso pro vady řeči. Parcely prověříme bez ručního klikání v mapách.",
+    aboutSweTitle: "Bezpečnost a design, se kterým se dobře pracuje",
+    aboutSweRole: "EX-AVAST CYBERSECURITY · STRV DESIGN ACADEMY",
     aboutSweDesc:
-      "Nejdřív se ptáme, kde vám práce ve skutečnosti drhne, a až potom navrhujeme řešení. Díky zkušenostem z provozů víme, na co se ptát. Stavíme jen tam, kde se úspora času a nákladů dá přesně změřit.",
-    aboutTrust1: "Akademické AI zázemí (ČVUT & MFF UK)",
-    aboutTrust2: "Inženýrské kořeny v geodatech & ČÚZK (ČZU)",
-    aboutTrust3: "Zkušenosti z provozů a měřitelná úspora",
-    aboutTrust4: "On-Premise nebo privátní cloud (GDPR)",
+      "Návyky z kyberbezpečnosti v Avastu a produktový design z STRV Design Academy. Nejdřív zjistíme, kde vám práce drhne, a pak postavíme něco, co lidé budou opravdu používat.",
+    aboutBizdevTitle: "Rozumíme vašemu byznysu",
+    aboutBizdevRole: "BUSINESS DEVELOPMENT · FIREMNÍ PROCESY · ZAVEDENÍ DO PRAXE",
+    aboutBizdevDesc:
+      "Zkušený business developer v týmu ví, jak firmy doopravdy fungují: obchod, provoz, nákup i reporting. Ještě před kódem najdeme, kde proces ztrácí peníze, a nastavíme to tak, aby lidé nový nástroj opravdu používali.",
+    aboutTrust1: "Zkušenosti z STRV & Avastu",
+    aboutTrust2: "Vlastní AI produkty (Speaso, PhasQ)",
+    aboutTrust3: "Nízké měsíční náklady na provoz",
+    aboutTrust4: "Na vašem serveru nebo v privátním EU cloudu (GDPR)",
 
 
     problemLabel: "PROBLÉM",
@@ -346,12 +362,12 @@ const dict = {
         demoUrl: "/demo/developer",
       },
       {
-        kicker: "UKÁZKOVÉ ŘEŠENÍ · HOTEL & RESORT",
-        tag: "HOTELNICTVÍ & RESTAURACE",
-        title: "Recepce, kuchyň a wellness v jednom systému: resort bez nočního přepisování",
-        subhead: "Ukázka pro hotelový resort a restauraci. Cíl: návrh odpovědi hostovi do 30 sekund a dodací list z fotky rovnou ve skladu.",
-        problem: "Recepce tráví hodiny odpověďmi na stejné dotazy v několika jazycích a noční zprávy čekají do rána. Kuchyň po zavírací době přepisuje papírové dodací listy do skladu.",
-        solution: "Systém ověří termín v PMS a připraví odpověď v jazyce hosta, recepce ji zkontroluje a odešle. Kuchař vyfotí dodací list a příjemka čeká ve skladu ke kontrole.",
+        kicker: "V PROVOZU · RESORT S 29 POKOJI",
+        tag: "HOTELNICTVÍ & GASTRO",
+        title: "Menší resort, velká agenda: svatby, akce, restaurace a wellness v jednom systému",
+        subhead: "Resort s 29 pokoji, restaurací, wellness a sály pro akce. Cíl: návrh odpovědi hostovi do 3 s a nabídka na akci hned po poptávce.",
+        problem: "Malá recepce odpovídá hostům v několika jazycích, kontroluje volné pokoje a ručně skládá nabídky na svatby a firemní akce.",
+        solution: "Asistivní AI ověří termín v PMS a připraví odpověď v jazyce hosta, u akce poskládá první nabídku ze sálu, pokojů a menu. Odesílá recepce.",
         tagList: ["Hotelový PMS", "Odpovědi v jazyce hosta", "Schválení personálem", "Dodací listy z fotky"],
         safeUrl: "/case-studies/resort",
         demoUrl: "/demo/resort",
@@ -388,10 +404,10 @@ const dict = {
     compareColWhat: "Co vám dodají",
     compareColWhere: "Kde jejich práce končí",
     compareRows: [
-      { who: "Obecné manažerské poradenství", what: "Strategické prezentace a organizační studie", where: "Analyzují organizační strukturu a procesní mapy na papíře. Chybí jim softwarové inženýrství — technickou integraci do vašich databází a API musíte vyřešit jinde.", isUs: false },
-      { who: "Klasické vývojářské agentury", what: "Kód na zakázku podle striktního zadání", where: "Předají repozitář na GitHubu. Zda systém funguje v reálném provozu a tým ho v každodenní rutině spolehlivě používá, už neřeší.", isUs: false },
-      { who: "Krabicové no-code AI nástroje", what: "Generické chatboty a šablony", where: "Vypadají hezky na demo. V ostrém provozu selhávají na výjimkách, nestrukturovaných datech a podnikové bezpečnosti.", isUs: false },
-      { who: "AerisQ", what: "Asistivní vrstva nad vaším ERP, vyladěná na vašich datech. Kód je po zaplacení milníků váš.", where: "Nasadíme funkční pilot s předem domluvenými akceptačními kritérii a po něm nabízíme volitelnou servisní smlouvu.", isUs: true },
+      { who: "Obecné manažerské poradenství", what: "Strategické prezentace a organizační studie", where: "Skončí doporučením. Napojení na vaše systémy už musíte řešit jinde.", isUs: false },
+      { who: "Klasické vývojářské agentury", what: "Kód na zakázku podle striktního zadání", where: "Předají kód. Jestli ho vaši lidé opravdu používají, už neřeší.", isUs: false },
+      { who: "Krabicové no-code AI nástroje", what: "Generické chatboty a šablony", where: "Na demu vypadají hezky, v provozu narazí na výjimky a nepořádek v dokumentech.", isUs: false },
+      { who: "AerisQ", what: "Asistivní AI napojená na vaše ERP, vyladěná na vašich datech. Kód je váš.", where: "Funkční pilot s písemnými akceptačními kritérii, potom volitelná podpora.", isUs: true },
     ],
 
     notForEveryoneEyebrow: "ROZUMNÁ OČEKÁVÁNÍ",
@@ -409,11 +425,11 @@ const dict = {
       },
       {
         title: "Hledáte okamžitou kompletní výměnu celého podnikového systému bez analýzy",
-        desc: "Kompletní výměnu stávajícího softwaru zvažujeme až po důkladné analýze jeho limitů a reálné návratnosti. Primárně stavíme asistivní vrstvu nad tím, co u vás už běží a funguje, abychom odstranili manuální rutinu bez zbytečných rizik a nákladů.",
+        desc: "Kompletní výměnu stávajícího softwaru zvažujeme až po důkladné analýze jeho limitů a reálné návratnosti. Primárně napojujeme asistivní AI na to, co u vás už běží a funguje, abychom odstranili manuální rutinu bez zbytečných rizik a nákladů.",
       },
       {
-        title: "Nemáte zatím přesně definovaný procesní problém a hledáte směr",
-        desc: "Nenasazujeme AI samoúčelně pro marketingový efekt nebo PR nálepky. Každý náš projekt musí řešit konkrétní provozní problém: ušetřit hodiny techniků, zkrátit dobu nabídky nebo eliminovat chybovost. Pokud víte, že chcete firmu zefektivnit, ale nemáte procesy zmapované, nastoupíme k vám na 7–14 dní na placenou discovery fázi. Procesy zanalyzujeme, najdeme úzká hrdla a celou cenu analýzy následně v plné výši odečteme z případné implementace.",
+        title: "Chcete AI hlavně kvůli PR nebo nálepce na webu",
+        desc: "Stavíme jen tam, kde je vidět výsledek v provozu: ušetřené hodiny, rychlejší nabídka nebo méně chyb. Pokud zatím nevíte, kterým procesem začít, nevadí. Právě to společně najdeme na 30minutové konzultaci zdarma.",
       },
     ],
 
@@ -432,7 +448,7 @@ const dict = {
     homeFaqItems: [
       {
         q: "Kolik implementace AI stojí a jak funguje cenový model?",
-        a: "Úvodní 60minutová technická konzultace je zcela bezplatná a nezávazná. Následný produkční pilot na 14 pracovních dnů dodáváme za pevnou fixní cenu s písemnými akceptačními kritérii. Platíte pouze při splnění dohodnutých milníků a 100 % ceny případné discovery fáze se v plné výši odečítá z realizace. Žádné nečekané vícepráce ani nekonečná hodinová fakturace.",
+        a: "Úvodní 30minutová konzultace je zdarma a nezávazná. Navazující 14denní pilot stojí 25 000 Kč: zahrnuje analýzu vašich potřeb a první funkční automatizaci s písemnými akceptačními kritérii. Když pokračujete, celých 25 000 Kč odečteme z ceny implementace. Nejsme plátci DPH, takže cena je konečná. Žádné nečekané vícepráce ani hodinová fakturace.",
       },
       {
         q: "Musíme kvůli nasazení AI vyměnit naše stávající podnikové ERP?",
@@ -452,7 +468,7 @@ const dict = {
       },
       {
         q: "Kolik času a personální kapacity projekt vyžadovat od našeho týmu?",
-        a: "Minimum. Na začátku potřebujeme 60 minut na vyjasnění priorit a předání vzorků dat. Během 14denního pilotu nám stačí 20–30 minut týdně s jedním člověkem z provozu k ověření výstupů. Veškeré programování, napojení API i infrastrukturu řešíme samostatně.",
+        a: "Minimum. Na začátku potřebujeme 30 minut na vyjasnění priorit a předání vzorků dat. Během 14denního pilotu nám stačí 20–30 minut týdně s jedním člověkem z provozu k ověření výstupů. Veškeré programování, napojení API i infrastrukturu řešíme samostatně.",
       },
     ],
 
@@ -467,8 +483,8 @@ const dict = {
         href: "/obory/reality-development",
       },
       {
-        badge: "Hotelnictví & Restaurace",
-        title: "Hotelnictví & Restaurace",
+        badge: "Hotelnictví & Gastro",
+        title: "Hotelnictví & Gastro",
         text: "Vícejazyčné návrhy odpovědí ke schválení personálem, check-in komunikace a denní tržby.",
         systems: "Hotelové PMS · Channel manager · Gastro POS · Vlastní systémy",
         href: "/obory/hotelnictvi-restaurace",

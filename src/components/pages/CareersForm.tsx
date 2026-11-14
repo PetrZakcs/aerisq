@@ -122,10 +122,10 @@ export default function CareersForm({ lang, tracks }: { lang: Lang; tracks: Trac
               </div>
             </fieldset>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(280px,100%),1fr))", gap: 12 }}>
-              <input aria-label={c.name} placeholder={c.name} value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" style={inputStyle} />
-              <input aria-label={c.email} placeholder={c.email} type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" style={inputStyle} />
-              <input aria-label={c.linkedin} placeholder={c.linkedin} value={linkedin} onChange={(e) => setLinkedin(e.target.value)} style={inputStyle} />
-              <input aria-label={c.cvLink} placeholder={c.cvLink} value={cvLink} onChange={(e) => setCvLink(e.target.value)} style={inputStyle} />
+              <input aria-label={c.name} name="name" placeholder={c.name} value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" style={inputStyle} />
+              <input aria-label={c.email} name="email" placeholder={c.email} type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" style={inputStyle} />
+              <input aria-label={c.linkedin} name="linkedin" type="url" inputMode="url" autoComplete="url" placeholder={c.linkedin} value={linkedin} onChange={(e) => setLinkedin(e.target.value)} style={inputStyle} />
+              <input aria-label={c.cvLink} name="cv_link" type="url" inputMode="url" autoComplete="off" placeholder={c.cvLink} value={cvLink} onChange={(e) => setCvLink(e.target.value)} style={inputStyle} />
             </div>
             <div style={{ margin: "14px 0" }}>
               <label style={{ display: "inline-flex", alignItems: "center", gap: 12, cursor: "pointer", flexWrap: "wrap" }}>
@@ -137,7 +137,7 @@ export default function CareersForm({ lang, tracks }: { lang: Lang; tracks: Trac
               <p style={{ color: "#71717a", fontSize: 12.5, margin: "8px 0 0" }}>{c.cvHint}</p>
             </div>
             <div style={{ display: "grid", gap: 12 }}>
-              <input aria-label={c.comp} placeholder={c.comp} value={comp} onChange={(e) => setComp(e.target.value)} style={inputStyle} />
+              <input aria-label={c.comp} autoComplete="off" placeholder={c.comp} value={comp} onChange={(e) => setComp(e.target.value)} style={inputStyle} />
               <textarea aria-label={c.whyUs} placeholder={c.whyUs} value={whyUs} onChange={(e) => setWhyUs(e.target.value)} rows={3} style={{ ...inputStyle, resize: "vertical" }} />
               <textarea aria-label={c.message} placeholder={c.message} value={message} onChange={(e) => setMessage(e.target.value)} rows={3} style={{ ...inputStyle, resize: "vertical" }} />
             </div>

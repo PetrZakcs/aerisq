@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getDictionary, resolveLang } from "@/lib/i18n";
-import { sectorMenuItems, SECTOR_SLUGS_CS, SECTOR_SLUGS_EN } from "@/lib/nav";
+import { sectorMenuItems, SECTOR_SLUGS_CS, SECTOR_SLUGS_EN, LOCKED_CASE_STUDIES } from "@/lib/nav";
 import { sectorPages } from "@/lib/pageContent";
+import { caseStudyDetails } from "@/lib/caseStudiesContent";
+import CaseStudyDetailTemplate from "@/components/pages/CaseStudyDetailTemplate";
 import PgDetailTemplate from "@/components/pages/PgDetailTemplate";
 import type { DemoSector } from "@/components/SectorDemo";
 import {
@@ -11,6 +13,13 @@ import {
   buildFaqPageSchema,
   buildBreadcrumbSchema,
 } from "@/components/seo/JsonLd";
+
+const SECTOR_TO_CASE_STUDY: Record<string, string> = {
+  manufacturing: "strojirenstvi",
+  realestate: "developer",
+  hospitality: "resort",
+  ecommerce: "ecommerce",
+};
 
 const DEMO_FOR_SECTOR: Record<string, DemoSector> = {
   manufacturing: "mfg",
@@ -111,7 +120,7 @@ export default async function SectorDetailPage({
   if (!data) notFound();
 
   const content = data[lang];
-  const relatedLinks = sectorMenuItems(t, lang).filter((i) => i.key !== key);
+  const relatedLinks = sectorMenuItems(t, lang).filter((i) => i.key !== key && !i.locked);
 
   const canonicalPath = lang === "cs"
     ? `/obory/${SECTOR_SLUGS_CS[key] || slug}`
@@ -132,6 +141,40 @@ export default async function SectorDetailPage({
   ]);
 
   const pageSchemas = [serviceSchema, faqSchema, breadcrumbSchema].filter(Boolean) as Record<string, unknown>[];
+
+  const caseStudyKey = SECTOR_TO_CASE_STUDY[key];
+  const caseStudyItem = caseStudyKey ? caseStudyDetails[caseStudyKey] : undefined;
+
+  if (caseStudyItem) {
+    const detail = caseStudyItem[lang];
+    const relatedCaseStudies = Object.keys(caseStudyDetails)
+      .filter((k) => k !== caseStudyKey && !LOCKED_CASE_STUDIES.includes(k))
+      .map((k) => {
+        const d = caseStudyDetails[k][lang];
+        return {
+          slug: d.slug,
+          title: d.title,
+          sectorLabel: d.sectorLabel,
+          kpi: d.kpi,
+          kpiLabel: d.kpiLabel,
+          href: `/case-studies/${d.slug}${lang === "en" ? "?lang=en" : ""}`,
+        };
+      });
+
+    return (
+      <>
+        <JsonLd data={pageSchemas} />
+        <CaseStudyDetailTemplate
+          t={t}
+          lang={lang}
+          detail={detail}
+          relatedCaseStudies={relatedCaseStudies}
+          faq={content.faq}
+          isFromSector={true}
+        />
+      </>
+    );
+  }
 
   return (
     <>

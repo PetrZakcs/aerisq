@@ -8,6 +8,7 @@ import AuditModal from "@/components/ui/AuditModal";
 import FloatingMobileCta from "@/components/ui/FloatingMobileCta";
 import SectorDemo, { type DemoSector } from "@/components/SectorDemo";
 import SectorIntegratedShowcase from "@/components/pages/SectorIntegratedShowcase";
+import WorkshopShowcase from "@/components/pages/WorkshopShowcase";
 
 const accent = "#34d399";
 
@@ -20,6 +21,7 @@ export default function PgDetailTemplate({
   relatedLinks,
   auditHref,
   demoSector,
+  isTraining,
 }: {
   t: ReturnType<typeof getDictionary>;
   lang: Lang;
@@ -29,6 +31,7 @@ export default function PgDetailTemplate({
   relatedLinks: { key: string; label: string; href: string }[];
   auditHref: string;
   demoSector?: DemoSector;
+  isTraining?: boolean;
 }) {
   const isCs = lang === "cs";
   const [auditModalOpen, setAuditModalOpen] = useState(false);
@@ -436,6 +439,10 @@ export default function PgDetailTemplate({
             </div>
           )}
 
+          {(isTraining || content.title.toLowerCase().includes("workshopy") || content.title.toLowerCase().includes("workshops")) && (
+            <WorkshopShowcase lang={lang} />
+          )}
+
           <section className="pg-section">
             <div className="pg-section-head">
               <div className="pg-eyebrow" style={{ color: accent }}>
@@ -583,8 +590,8 @@ export default function PgDetailTemplate({
       <FloatingMobileCta
         lang={lang}
         onOpenAudit={() => setAuditModalOpen(true)}
-        badge={isCs ? "30MIN AUDIT ZDARMA" : "FREE 30-MIN AUDIT"}
-        title={content.title.length > 32 ? (isCs ? "Přímo s inženýrem · do 48 h" : "Direct with engineer") : content.title}
+        badge={isCs ? "KONZULTACE ZDARMA · 30 MIN" : "FREE 30-MIN CONSULTATION"}
+        title={content.title.length > 32 ? (isCs ? "Přímo s inženýrem, který to staví" : "Direct with the engineer") : content.title}
       />
 
       {/* In-Place Audit & Calendly Modal */}

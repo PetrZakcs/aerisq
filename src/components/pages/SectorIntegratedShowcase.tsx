@@ -9,8 +9,10 @@ import SurfaceDispatchDemo from "@/components/SurfaceDispatchDemo";
 
 const accent = "#34d399";
 
+export type ShowcaseSector = DemoSector | "dispatch";
+
 interface SectorIntegratedShowcaseProps {
-  sector: DemoSector;
+  sector: ShowcaseSector;
   lang: Lang;
 }
 
@@ -18,7 +20,7 @@ export default function SectorIntegratedShowcase({ sector, lang }: SectorIntegra
   const isEn = lang === "en";
 
   // Tab state for sectors with multi-view demonstrations
-  const [realTab, setRealTab] = useState<"dispatch" | "cadastre" | "site3d">("dispatch");
+  const [realTab, setRealTab] = useState<"cadastre" | "site3d">("cadastre");
   const [mfgTab, setMfgTab] = useState<"drawing" | "twin3d">("drawing");
   const [ecomTab, setEcomTab] = useState<"returns" | "warehouse3d">("returns");
 
@@ -27,7 +29,12 @@ export default function SectorIntegratedShowcase({ sector, lang }: SectorIntegra
     return <GuestInboxDemo lang={lang} />;
   }
 
-  // 2. REAL ESTATE, DEVELOPMENT & CONSTRUCTION: 3D LiDAR Dispatch + Cadastral due-diligence + 3D Site Photogrammetry
+  // 2. SURFACE RESTORATION & MACHINERY RENTAL (Dedicated Case Study)
+  if (sector === "dispatch") {
+    return <SurfaceDispatchDemo lang={lang} />;
+  }
+
+  // 3. REAL ESTATE, DEVELOPMENT & CONSTRUCTION: Cadastral due-diligence (PhasQ) + 3D Site Photogrammetry
   if (sector === "real") {
     return (
       <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
@@ -55,25 +62,6 @@ export default function SectorIntegratedShowcase({ sector, lang }: SectorIntegra
           <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
             <button
               type="button"
-              onClick={() => setRealTab("dispatch")}
-              style={{
-                fontFamily: "'Geist Mono', monospace",
-                fontSize: 11.5,
-                padding: "6px 14px",
-                borderRadius: 8,
-                border: "1px solid",
-                borderColor: realTab === "dispatch" ? "rgba(52,211,153,0.4)" : "rgba(255,255,255,0.08)",
-                background: realTab === "dispatch" ? "rgba(52,211,153,0.12)" : "rgba(255,255,255,0.02)",
-                color: realTab === "dispatch" ? accent : "#a1a1aa",
-                cursor: "pointer",
-                fontWeight: 600,
-                transition: "all .15s ease",
-              }}
-            >
-              {isEn ? "1. 3D LiDAR Measurement & Dispatch" : "1. 3D LiDAR Zaměření & Dispečink (Střechy & Haly)"}
-            </button>
-            <button
-              type="button"
               onClick={() => setRealTab("cadastre")}
               style={{
                 fontFamily: "'Geist Mono', monospace",
@@ -89,7 +77,7 @@ export default function SectorIntegratedShowcase({ sector, lang }: SectorIntegra
                 transition: "all .15s ease",
               }}
             >
-              {isEn ? "2. Cadastre Due-Diligence & PhasQ" : "2. Katastrální prověrka & PhasQ (ČÚZK)"}
+              {isEn ? "1. Cadastre Due-Diligence & PhasQ (ČÚZK)" : "1. Katastrální prověrka parcel & PhasQ (ČÚZK)"}
             </button>
             <button
               type="button"
@@ -108,14 +96,12 @@ export default function SectorIntegratedShowcase({ sector, lang }: SectorIntegra
                 transition: "all .15s ease",
               }}
             >
-              {isEn ? "3. 3D Digital Twin from Phone Photos" : "3. Stavba ve 3D z fotek z mobilu"}
+              {isEn ? "2. 3D Digital Twin from Phone Photos" : "2. Stavba ve 3D z fotek (Staveniště)"}
             </button>
           </div>
         </div>
 
-        {realTab === "dispatch" ? (
-          <SurfaceDispatchDemo lang={lang} />
-        ) : realTab === "cadastre" ? (
+        {realTab === "cadastre" ? (
           <SectorDemo sector="real" showTabs={false} />
         ) : (
           <SiteModelDemo lang={lang} />

@@ -156,22 +156,6 @@
   </url>
 
   <!-- Industry: Machining & Manufacturing -->
-  <url>
-    <loc>https://aerisq.cz/obory/strojirenstvi-vyroba</loc>
-    <xhtml:link rel="alternate" hreflang="cs" href="https://aerisq.cz/obory/strojirenstvi-vyroba"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://aerisq.cz/industries/machining-manufacturing"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://aerisq.cz/industries/machining-manufacturing"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://aerisq.cz/industries/machining-manufacturing</loc>
-    <xhtml:link rel="alternate" hreflang="cs" href="https://aerisq.cz/obory/strojirenstvi-vyroba"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://aerisq.cz/industries/machining-manufacturing"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://aerisq.cz/industries/machining-manufacturing"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
 
   <!-- Case Studies -->
   <url>
@@ -195,14 +179,6 @@
     <xhtml:link rel="alternate" hreflang="cs" href="https://aerisq.cz/case-studies/ecommerce"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://aerisq.cz/case-studies/ecommerce?lang=en"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aerisq.cz/case-studies/ecommerce"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://aerisq.cz/case-studies/strojirenstvi</loc>
-    <xhtml:link rel="alternate" hreflang="cs" href="https://aerisq.cz/case-studies/strojirenstvi"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://aerisq.cz/case-studies/strojirenstvi?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://aerisq.cz/case-studies/strojirenstvi"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

@@ -39,7 +39,7 @@ const SECTOR_CONFIGS: Record<Lang, Record<SectorKey, SectorConfig>> = {
     },
     hospitality: {
       key: "hospitality",
-      label: "Hotelnictví & Restaurace",
+      label: "Hotelnictví & Gastro",
       badge: "HOTELNICTVÍ & REZORTY · PROVOZNÍ AUTOMATIZACE",
       dbSector: "hospitality_case_study",
       needQuestion: "Co chcete vyřešit jako první?",
@@ -243,8 +243,8 @@ const SECTOR_METRICS: Record<SectorKey, SectorMetricConfig> = {
         baseHours: 22,
         shortLabel: { cs: "Odpovědi hostům", en: "Guest replies" },
         focusHighlight: {
-          cs: "Návrhy odpovědí hostům ve 20+ jazycích do 30 sekund",
-          en: "Guest reply drafts in 20+ languages in under 30 seconds",
+          cs: "Návrhy odpovědí hostům ve 20+ jazycích do 3 sekund",
+          en: "Guest reply drafts in 20+ languages in under 3 seconds",
         },
       },
       {
@@ -493,10 +493,17 @@ const SECTOR_AUDIT_FOCUS: Record<
   },
 };
 
-export default function AuditCta({ t, lang }: { t: ReturnType<typeof getDictionary>; lang: Lang }) {
+/**
+ * `compact` is the short ad-landing version (/pilot): contact first, then one tap for the
+ * industry and an optional note. The full version qualifies the visitor before the contact.
+ */
+export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<typeof getDictionary>; lang: Lang; compact?: boolean }) {
   const isCs = lang === "cs";
   const sectors = SECTOR_CONFIGS[lang];
-  const sectorKeys: SectorKey[] = ["realestate", "hospitality", "ecommerce", "mfg", "general"];
+  const sectorKeys: SectorKey[] = compact
+    ? ["realestate", "hospitality", "ecommerce", "general"]
+    : ["realestate", "hospitality", "ecommerce", "mfg", "general"];
+  const totalSteps = compact ? 2 : 3;
 
   const [activeSector, setActiveSector] = useState<SectorKey>("realestate");
   const [selectedNeeds, setSelectedNeeds] = useState<string[]>([
@@ -510,6 +517,7 @@ export default function AuditCta({ t, lang }: { t: ReturnType<typeof getDictiona
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [hp, setHp] = useState("");
+  const [note, setNote] = useState("");
 
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -586,14 +594,20 @@ export default function AuditCta({ t, lang }: { t: ReturnType<typeof getDictiona
     const okMail = /^\S+@\S+\.\S+$/.test(trimmedEmail);
 
     const missing: string[] = [];
-    if (!selectedNeeds.length) missing.push(isCs ? "co chcete řešit" : "primary need");
-    if (!selectedSize) missing.push(isCs ? "velikost provozu" : "operational scale");
-    if (!selectedWhen) missing.push(isCs ? "kdy začít" : "timeline");
-    if (!trimmedName) missing.push(isCs ? "jméno" : "name");
-    if (!okMail) missing.push(isCs ? "platný e-mail" : "valid email");
+    if (compact) {
+      if (!trimmedName) missing.push(isCs ? "jméno" : "name");
+      if (!okMail) missing.push(isCs ? "platný e-mail" : "valid email");
+    }
+    if (!compact && !selectedNeeds.length) missing.push(isCs ? "co chcete řešit" : "primary need");
+    if (!compact) {
+      if (!selectedSize) missing.push(isCs ? "velikost provozu" : "operational scale");
+      if (!selectedWhen) missing.push(isCs ? "kdy začít" : "timeline");
+      if (!trimmedName) missing.push(isCs ? "jméno" : "name");
+      if (!okMail) missing.push(isCs ? "platný e-mail" : "valid email");
+    }
 
     if (missing.length) {
-      setStep(!selectedNeeds.length ? 1 : !selectedSize || !selectedWhen ? 2 : 3);
+      setStep(compact ? 1 : !selectedNeeds.length ? 1 : !selectedSize || !selectedWhen ? 2 : 3);
       setErrorMsg(
         isCs
           ? `Doplňte prosím: ${missing.join(", ")}.`
@@ -606,14 +620,17 @@ export default function AuditCta({ t, lang }: { t: ReturnType<typeof getDictiona
     setErrorMsg("");
 
     const utm = captureUtm();
-    const isLater = selectedWhen === (isCs ? "Zatím se rozhlížím" : "Just exploring for now");
-    const details = [
-      `Sektor: ${currentCfg.label}`,
-      `Řeší: ${selectedNeeds.join(", ")}`,
-      `Velikost: ${selectedSize}`,
-      `Začátek: ${selectedWhen}`,
-      attributionNote(utm),
-    ].filter(Boolean).join(" | ");
+    const isLater = !compact && selectedWhen === (isCs ? "Zatím se rozhlížím" : "Just exploring for now");
+    const details = (compact
+      ? ["Formulář: /pilot (krátký)", `Sektor: ${currentCfg.label}`, note.trim() && `Brzdí: ${note.trim()}`, attributionNote(utm)]
+      : [
+          `Sektor: ${currentCfg.label}`,
+          `Řeší: ${selectedNeeds.join(", ")}`,
+          `Velikost: ${selectedSize}`,
+          `Začátek: ${selectedWhen}`,
+          attributionNote(utm),
+        ]
+    ).filter(Boolean).join(" | ");
 
     try {
       const res = await postToApi("/api/submit-demo-lead", {
@@ -633,11 +650,9 @@ export default function AuditCta({ t, lang }: { t: ReturnType<typeof getDictiona
       // postToApi never throws, so a failed save (429, 5xx, offline) must not look like a sent lead
       if (!res.ok) throw new Error(`submit failed: ${res.status}`);
 
-      trackEvent("audit_lead_submitted", {
-        sector: activeSector,
-        needs: selectedNeeds.join(", "),
-        size: selectedSize,
-      });
+      trackEvent("audit_lead_submitted", compact
+        ? { sector: activeSector, form: "pilot_short" }
+        : { sector: activeSector, needs: selectedNeeds.join(", "), size: selectedSize });
 
       try {
         localStorage.setItem(
@@ -667,6 +682,62 @@ export default function AuditCta({ t, lang }: { t: ReturnType<typeof getDictiona
     if (!submitted) return;
     return onCalendlyBooked(() => trackEvent("consultation_booked", { sector: activeSector }));
   }, [submitted, activeSector]);
+
+  const contactFields = (stepNo: number) => (
+      <div className="aqx-grid" data-step={String(stepNo)}>
+        <label className="aqx-f" htmlFor="aqx-name">
+          <span>{isCs ? "Jméno" : "Full Name"}</span>
+          <input
+            id="aqx-name"
+            name="name"
+            autoComplete="name"
+            autoCapitalize="words"
+            spellCheck={false}
+            value={name}
+            onChange={(e) => {
+              setName(e.target.value);
+              setErrorMsg("");
+            }}
+            placeholder={isCs ? "Jan Novák" : "John Doe"}
+          />
+        </label>
+        <label className="aqx-f" htmlFor="aqx-email">
+          <span>{isCs ? "Pracovní e-mail" : "Work Email"}</span>
+          <input
+            id="aqx-email"
+            name="email"
+            type="email"
+            autoComplete="email"
+            inputMode="email"
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
+            value={email}
+            onChange={(e) => {
+              setEmail(e.target.value);
+              setErrorMsg("");
+            }}
+            placeholder={isCs ? "jan@firma.cz" : "john@company.com"}
+          />
+        </label>
+        <label className="aqx-f" htmlFor="aqx-phone">
+          <span>
+            {isCs ? "Telefon " : "Phone "}
+            <small>({isCs ? "nepovinné" : "optional"})</small>
+          </span>
+          <input
+            id="aqx-phone"
+            name="tel"
+            type="tel"
+            autoComplete="tel"
+            inputMode="tel"
+            value={phone}
+            onChange={(e) => setPhone(e.target.value)}
+            placeholder={isCs ? "+420 777 000 000" : "+1 555 0100"}
+          />
+        </label>
+      </div>
+  );
 
   const firstName = name.trim().split(" ")[0] || name.trim();
   const host = typeof window !== "undefined" ? window.location.hostname : "aerisq.cz";
@@ -700,7 +771,7 @@ export default function AuditCta({ t, lang }: { t: ReturnType<typeof getDictiona
           }}
         >
           <span style={{ width: 6, height: 6, borderRadius: "50%", background: accent }} />
-          {isCs ? "ONLINE KONZULTACE · 60 MINUT ZDARMA" : "FREE 60-MINUTE CONSULTATION"}
+          {isCs ? "ONLINE KONZULTACE · 30 MINUT ZDARMA" : "FREE 30-MINUTE CONSULTATION"}
         </div>
         <h2
           style={{
@@ -713,16 +784,23 @@ export default function AuditCta({ t, lang }: { t: ReturnType<typeof getDictiona
             color: "#fafafa",
           }}
         >
-          {isCs ? "Ukážeme vám to nad vaším provozem." : "See it modeled around your operations."}
+          {compact
+            ? isCs ? "Kam vám máme zavolat?" : "Where should we reach you?"
+            : isCs ? "Ukážeme vám to nad vaším provozem." : "See it modeled around your operations."}
         </h2>
         <p style={{ color: "#a1a1aa", fontSize: 14, lineHeight: 1.55, margin: 0, maxWidth: 680 }}>
-          {isCs
-            ? "Tři klepnutí a kontakt, hned potom si vyberete termín 60minutové konzultace. Připravíme ji přesně na to, co řešíte vy."
-            : "Answer three quick questions, leave your contact, and pick a calendar slot. We tailor the 60-minute consultation to your workflows."}
+          {compact
+            ? isCs
+              ? "Nechte kontakt a jedním klepnutím vyberte obor. Hned potom si zvolíte termín 30minutové konzultace zdarma."
+              : "Leave your contact and pick your industry in one tap. Right after, you choose a slot for the free 30-minute consultation."
+            : isCs
+              ? "Tři klepnutí a kontakt, hned potom si vyberete termín 30minutové konzultace. Připravíme ji přesně na to, co řešíte vy."
+              : "Answer three quick questions, leave your contact, and pick a calendar slot. We tailor the 30-minute consultation to your workflows."}
         </p>
       </div>
 
       {/* Sector Pill Switcher (STRV / Attio style) */}
+      {!compact && (
       <div style={{ marginBottom: 18 }}>
         <div
           style={{
@@ -763,6 +841,7 @@ export default function AuditCta({ t, lang }: { t: ReturnType<typeof getDictiona
           })}
         </div>
       </div>
+      )}
 
       <div className="form-side">
         {/* Exact Case Study Form (.aqx) */}
@@ -770,8 +849,11 @@ export default function AuditCta({ t, lang }: { t: ReturnType<typeof getDictiona
           {!submitted ? (
             <form ref={formRef} className="aqx-form" data-current={step} onSubmit={handleSubmit} autoComplete="on" noValidate>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 8 }}>
-                <span className="aqx-time">{isCs ? "Zabere asi 30 vteřin" : "Takes about 30 seconds"}</span>
-                <span className="aqx-progress">{isCs ? `Krok ${step} ze 3` : `Step ${step} of 3`}</span>
+                <span className="aqx-time">
+                  {compact ? (isCs ? "Zabere asi 20 vteřin" : "Takes about 20 seconds") : isCs ? "Zabere asi 30 vteřin" : "Takes about 30 seconds"}
+                </span>
+                <span className="aqx-progress">{isCs ? `Krok ${step} ze ${totalSteps}` : `Step ${step} of ${totalSteps}`}</span>
+                {!compact && (
                 <span
                   style={{
                     fontFamily: "'Geist Mono', monospace",
@@ -786,8 +868,43 @@ export default function AuditCta({ t, lang }: { t: ReturnType<typeof getDictiona
                 >
                   {currentCfg.badge}
                 </span>
+                )}
               </div>
 
+              {compact && contactFields(1)}
+
+              {compact && (
+                <>
+                  <fieldset className="aqx-q" data-step="2">
+                    <legend>{isCs ? "Z jakého jste oboru?" : "What is your industry?"}</legend>
+                    <div className="aqx-opts">
+                      {sectorKeys.map((sKey) => (
+                        <label key={sKey} className={`aqx-opt ${activeSector === sKey ? "active" : ""}`}>
+                          <input type="radio" name="sector" value={sKey} checked={activeSector === sKey} onChange={() => setActiveSector(sKey)} />
+                          <span>{sectors[sKey].label}</span>
+                        </label>
+                      ))}
+                    </div>
+                  </fieldset>
+                  <label className="aqx-f" htmlFor="aqx-note" data-step="2">
+                    <span>
+                      {isCs ? "Co vás nejvíc brzdí? " : "What slows you down the most? "}
+                      <small>({isCs ? "nepovinné" : "optional"})</small>
+                    </span>
+                    <input
+                      id="aqx-note"
+                      name="note"
+                      autoComplete="off"
+                      value={note}
+                      onChange={(e) => setNote(e.target.value)}
+                      placeholder={isCs ? "Např. ruční přepis faktur do ERP" : "E.g. retyping invoices into the ERP"}
+                    />
+                  </label>
+                </>
+              )}
+
+              {!compact && (
+              <>
               {/* Question 1: Needs (Multi-select) */}
               <fieldset className="aqx-q" data-step="1">
                 <legend>
@@ -885,72 +1002,8 @@ export default function AuditCta({ t, lang }: { t: ReturnType<typeof getDictiona
                 <span>{isCs ? "Podpora Apple & Android 1-klik AutoFill" : "Apple & Android 1-Tap AutoFill supported"}</span>
               </div>
 
-              {/* Contact Grid: Name, Work Email, Phone */}
-              <div className="aqx-grid" data-step="3">
-                <label className="aqx-f" htmlFor="aqx-name">
-                  <span>{isCs ? "Jméno" : "Full Name"}</span>
-                  <input
-                    id="aqx-name"
-                    name="name"
-                    autoComplete="name"
-                    autoCapitalize="words"
-                    spellCheck={false}
-                    value={name}
-                    onChange={(e) => {
-                      setName(e.target.value);
-                      setErrorMsg("");
-                    }}
-                    placeholder={isCs ? "Jan Novák" : "John Doe"}
-                  />
-                </label>
-                <label className="aqx-f" htmlFor="aqx-email">
-                  <span>{isCs ? "Pracovní e-mail" : "Work Email"}</span>
-                  <input
-                    id="aqx-email"
-                    name="email"
-                    type="email"
-                    autoComplete="email"
-                    inputMode="email"
-                    autoCapitalize="none"
-                    autoCorrect="off"
-                    spellCheck={false}
-                    value={email}
-                    onChange={(e) => {
-                      setEmail(e.target.value);
-                      setErrorMsg("");
-                    }}
-                    placeholder={isCs ? "jan@firma.cz" : "john@company.com"}
-                  />
-                </label>
-                <label className="aqx-f" htmlFor="aqx-phone">
-                  <span>
-                    {isCs ? "Telefon " : "Phone "}
-                    <small>({isCs ? "nepovinné" : "optional"})</small>
-                  </span>
-                  <input
-                    id="aqx-phone"
-                    name="tel"
-                    type="tel"
-                    autoComplete="tel"
-                    inputMode="tel"
-                    value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
-                    placeholder={isCs ? "+420 777 000 000" : "+1 555 0100"}
-                  />
-                </label>
-              </div>
+              {contactFields(3)}
 
-              {/* Hidden honeypot for bot protection */}
-              <input
-                className="aqx-hp"
-                name="website_hp"
-                tabIndex={-1}
-                autoComplete="off"
-                aria-hidden="true"
-                value={hp}
-                onChange={(e) => setHp(e.target.value)}
-                style={{ display: "none", position: "absolute", left: -9999, width: 1, height: 1, opacity: 0, pointerEvents: "none" }}
-              />
 
               {/* Dynamic Real-time Predictive ROI Calculation Card */}
               <div
@@ -1042,18 +1095,37 @@ export default function AuditCta({ t, lang }: { t: ReturnType<typeof getDictiona
                 </div>
               </div>
 
+              </>
+              )}
+
+              {/* Hidden honeypot for bot protection */}
+              <input
+                className="aqx-hp"
+                name="website_hp"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                value={hp}
+                onChange={(e) => setHp(e.target.value)}
+                style={{ display: "none", position: "absolute", left: -9999, width: 1, height: 1, opacity: 0, pointerEvents: "none" }}
+              />
+
               <div className="aqx-stepnav">
                 {step > 1 && (
                   <button type="button" className="aqx-stepback" onClick={() => goToStep(step - 1)}>
                     {isCs ? "← Zpět" : "← Back"}
                   </button>
                 )}
-                {step < 3 && (
+                {step < totalSteps && (
                   <button
                     type="button"
                     className="aqx-btn"
                     onClick={() => {
-                      if (step === 1 && !selectedNeeds.length) {
+                      if (compact && step === 1 && (!name.trim() || !/^\S+@\S+\.\S+$/.test(email.trim()))) {
+                        setErrorMsg(isCs ? "Doplňte prosím jméno a platný e-mail." : "Please enter your name and a valid email.");
+                        return;
+                      }
+                      if (!compact && step === 1 && !selectedNeeds.length) {
                         setErrorMsg(isCs ? "Vyberte prosím alespoň jednu možnost." : "Please select at least one option.");
                         return;
                       }
@@ -1064,30 +1136,30 @@ export default function AuditCta({ t, lang }: { t: ReturnType<typeof getDictiona
                   </button>
                 )}
               </div>
-              {step < 3 && errorMsg && <p className="aqx-err aqx-err-step" role="alert">{errorMsg}</p>}
+              {step < totalSteps && errorMsg && <p className="aqx-err aqx-err-step" role="alert">{errorMsg}</p>}
 
-              <div className="aqx-foot" data-step="3">
+              <div className="aqx-foot" data-step={String(totalSteps)}>
                 <button className="aqx-btn cta-glow" type="submit" disabled={submitting}>
                   {submitting
                     ? isCs
                       ? "Odesílám…"
                       : "Submitting…"
                     : isCs
-                      ? "Domluvit 60min konzultaci →"
-                      : "Book a 60-min consultation →"}
+                      ? "Domluvit 30min konzultaci →"
+                      : "Book a 30-min consultation →"}
                 </button>
                 {errorMsg && <p className="aqx-err" role="alert">{errorMsg}</p>}
               </div>
 
-              <p className="aqx-guarantee" data-step="3">
+              <p className="aqx-guarantee" data-step={String(totalSteps)}>
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" style={{ display: "inline-block", verticalAlign: "-2px", marginRight: 6 }}>
                   <polyline points="20 6 9 17 4 12" />
                 </svg>
                 {isCs
-                  ? "60 minut, nezávazně · Podíváme se na 1 váš konkrétní proces a řekneme na rovinu, zda má smysl ho automatizovat a za kolik."
-                  : "60 minutes, non-binding · We will review 1 of your specific processes and tell you upfront whether and for how much it makes sense to automate."}
+                  ? "30 minut, nezávazně · Podíváme se na 1 váš konkrétní proces a řekneme na rovinu, zda má smysl ho automatizovat a za kolik."
+                  : "30 minutes, non-binding · We will review 1 of your specific processes and tell you upfront whether and for how much it makes sense to automate."}
               </p>
-              <p className="aqx-note" data-step="3">
+              <p className="aqx-note" data-step={String(totalSteps)}>
                 {isCs ? (
                   <>
                     Odesláním souhlasíte se zpracováním údajů kvůli domluvě konzultace.{" "}
@@ -1139,8 +1211,8 @@ export default function AuditCta({ t, lang }: { t: ReturnType<typeof getDictiona
               </h3>
               <p>
                 {isCs
-                  ? `Hovor trvá 60 minut a připravíme ho na to, co jste vybrali. Potvrzení vám přijde na ${email}.`
-                  : `The consultation takes 60 minutes and is strictly tailored to your selection. Confirmation has been sent to ${email}.`}
+                  ? `Hovor trvá 30 minut a připravíme ho na to, co jste vybrali. Potvrzení vám přijde na ${email}.`
+                  : `The consultation takes 30 minutes and is strictly tailored to your selection. Confirmation has been sent to ${email}.`}
               </p>
 
               {roiForecast.hasSelection && (
@@ -1203,7 +1275,7 @@ export default function AuditCta({ t, lang }: { t: ReturnType<typeof getDictiona
         <aside className={sideOpen ? "side-card is-open" : "side-card"}>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 6 }}>
             <span className="eyebrow" style={{ margin: 0 }}>
-              {isCs ? "NA 60MIN KONZULTACI" : "ON THE 60-MIN CONSULTATION"}
+              {isCs ? "NA 30MIN KONZULTACI" : "ON THE 30-MIN CONSULTATION"}
             </span>
             <span
               style={{

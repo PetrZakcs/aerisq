@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "@/components/LangLink";
+import { LockedTag } from "@/components/ui/LockedTag";
 import { getDictionary, resolveLang } from "@/lib/i18n";
-import { SECTOR_SLUGS_CS, SECTOR_SLUGS_EN } from "@/lib/nav";
+import { SECTOR_SLUGS_CS, SECTOR_SLUGS_EN, isLockedHref } from "@/lib/nav";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
 
 export async function generateMetadata({
@@ -57,7 +58,7 @@ const accent = "#34d399";
 const CARD_LINKS: Record<string, { cs: string; en: string }> = {
   "E-Commerce & Logistika": { cs: `/obory/${SECTOR_SLUGS_CS.ecommerce}`, en: `/industries/${SECTOR_SLUGS_EN.ecommerce}` },
   "E-Commerce & Logistics": { cs: `/obory/${SECTOR_SLUGS_CS.ecommerce}`, en: `/industries/${SECTOR_SLUGS_EN.ecommerce}` },
-  "Hotelnictví & Restaurace": { cs: `/obory/${SECTOR_SLUGS_CS.hospitality}`, en: `/industries/${SECTOR_SLUGS_EN.hospitality}` },
+  "Hotelnictví & Gastro": { cs: `/obory/${SECTOR_SLUGS_CS.hospitality}`, en: `/industries/${SECTOR_SLUGS_EN.hospitality}` },
   "Hotels & Restaurants": { cs: `/obory/${SECTOR_SLUGS_CS.hospitality}`, en: `/industries/${SECTOR_SLUGS_EN.hospitality}` },
   "Strojírenství & Výroba": { cs: `/obory/${SECTOR_SLUGS_CS.manufacturing}`, en: `/industries/${SECTOR_SLUGS_EN.manufacturing}` },
   "Machining & Manufacturing": { cs: `/obory/${SECTOR_SLUGS_CS.manufacturing}`, en: `/industries/${SECTOR_SLUGS_EN.manufacturing}` },
@@ -123,12 +124,8 @@ export default async function SectorsHubPage({
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(340px, 100%), 1fr))", gap: 20 }}>
           {t.oboryCards.map((card) => {
             const link = CARD_LINKS[card.badge]?.[lang] || `/obory/${SECTOR_SLUGS_CS.ecommerce}`;
-            return (
-              <Link
-                key={card.badge}
-                href={link}
-                style={{ textDecoration: "none", color: "inherit", display: "flex" }}
-              >
+            const locked = isLockedHref(link);
+            const body = (
                 <SpotlightCard
                   style={{
                     width: "100%",
@@ -160,9 +157,13 @@ export default async function SectorsHubPage({
                       >
                         {card.badge}
                       </span>
-                      <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 13, color: accent, fontWeight: 700 }}>
-                        PROZKOUMAT →
-                      </span>
+                      {locked ? (
+                        <LockedTag isEn={!isCs} />
+                      ) : (
+                        <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 13, color: accent, fontWeight: 700 }}>
+                          PROZKOUMAT →
+                        </span>
+                      )}
                     </div>
                     <h2 style={{ fontFamily: "'Geist', -apple-system, sans-serif", fontSize: 19, fontWeight: 700, margin: "0 0 10px", color: "#fafafa", lineHeight: 1.3 }}>
                       {card.title}
@@ -181,6 +182,18 @@ export default async function SectorsHubPage({
                     </span>
                   </div>
                 </SpotlightCard>
+            );
+            return locked ? (
+              <div key={card.badge} aria-disabled="true" style={{ display: "flex", opacity: 0.6 }}>
+                {body}
+              </div>
+            ) : (
+              <Link
+                key={card.badge}
+                href={link}
+                style={{ textDecoration: "none", color: "inherit", display: "flex" }}
+              >
+                {body}
               </Link>
             );
           })}

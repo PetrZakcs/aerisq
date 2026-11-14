@@ -832,7 +832,7 @@ body.app-mode .pub-bar,body.app-mode .pub-fab,body.m-mode .pub-fab{display:none}
 </style>
 </head>
 <body>
-<div class="pub-bar"><b>Veřejná ukázka</b><span class="muted-s">smyšlená data · plnou verzi ukážeme na online hovoru</span><span class="sp"><a class="back-link" href="/obory/hotelnictvi-restaurace">Zpět na aerisq.cz</a><a class="cta" href="/case-studies/resort#audit">Domluvit hovor</a></span></div>
+<div class="pub-bar"><b>Veřejná ukázka</b><span class="muted-s">Ukázková data přepočtená na resort s 29 pokoji</span><span class="sp"><a class="back-link" href="/obory/hotelnictvi-restaurace">Zpět na aerisq.cz</a><a class="cta" href="/case-studies/resort#audit">Domluvit hovor</a></span></div>
 <a class="pub-fab" href="/case-studies/resort#audit">Chci to pro svůj hotel →</a>
 <div class="app">
   <aside class="side" aria-label="Hlavní navigace">
@@ -867,7 +867,7 @@ body.app-mode .pub-bar,body.app-mode .pub-fab,body.m-mode .pub-fab{display:none}
 const SPEED = 1;
 // Označení ukázky: štítek v aplikaci a poznámka dole v Přehledu.
 const DEMO_LABEL = true;
-const DEMO_NOTE = 'Ukázka systému pro horský resort s hotelem a restaurací. Ceny, počty a zprávy jsou smyšlené.';
+const DEMO_NOTE = 'Ukázka operačního systému pro menší resort s 29 pokoji, restaurací, wellness a sály pro akce. Všechna čísla v ukázce jsou modelová.';
 
 const $ = s => document.querySelector(s);
 const NF = new Intl.NumberFormat('cs-CZ');
@@ -912,13 +912,13 @@ const ic = (n,cls='',st='') => `<svg class="i ${cls}" ${st?`style="${st}"`:''} v
 const MARK = '<div class="brand-mark"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 13 8 3l5.5 10"/><path d="M5.2 9.2h5.6"/></svg></div>';
 
 /* ============ HOTEL ============ */
-const ROOMS = 64;
-const OCC_DOW = [.44,.39,.42,.56,.91,.97,.62];   // průměr posledních 12 týdnů
+const ROOMS = 29;
+const OCC_DOW = [.44,.61,.66,.59,.81,.88,.41];   // Modelová obsazenost resortu s firemními akcemi uprostřed týdne
 // stav v rezervačním systému od dneška (28. 10. svátek, 29.–30. 10. podzimní prázdniny)
 const BOOKED = [.41,.71,.66,.68,.84,.93,.47,.33,.31,.36,.44,.82,.9,.38];
-const GUESTS = {total:5200, aktivni:1240, spici:2310, ztraceni:1650, souhlas:3120, vyroci:86, vyrociVsedni:51, vraci:11};
+const GUESTS = {total:6400, aktivni:1700, spici:2900, ztraceni:1800, souhlas:4300, vyroci:80, vyrociVsedni:49, vraci:14};
 
-const CATS = [['Poptávka pobytu',14],['Změna rezervace',6],['Dotaz před příjezdem',7],['Restaurace a stůl',4],['Storno',2],['Firmy a skupiny',2],['Wellness',1],['Faktura a platba',1],['Ostatní',1]];
+const CATS = [['Poptávka pobytu',14],['Změna rezervace',6],['Dotaz před příjezdem',7],['Restaurace a stůl',4],['Storno',2],['Firmy a skupiny',2],['Wellness',1],['Ostatní',2]];
 let MAILS = [
   {id:'M1', who:'Nový host · formulář na webu', ini:'NH', subj:'Volno 13.–15. 11.?', time:'12:31', cat:'Poptávka pobytu', conf:.97, st:'new',
     body:'Dobrý den, máte volno od 13. do 15. 11. pro dva dospělé a dítě (6 let)? Zajímá nás i wellness. Děkuji.',
@@ -1063,9 +1063,9 @@ const COMP = [
 ];
 const OUR = {wk:2990, we:3690, r:4.6};
 let CAMPS = [
-  {n:'Návrat ve všední den', seg:'Spící hosté se souhlasem, loni přijeli v Po–Čt', size:412, ch:'E-mail', st:'Návrh'},
-  {n:'Jarní prázdniny pro rodiny', seg:'Rodiny s dětmi z okresů s prázdninami v únoru', size:686, ch:'E-mail a reklama', st:'Návrh'},
-  {n:'Firemní akce v okruhu 80 km', seg:'Firmy, které u vás byly, a podobné firmy v regionu', size:58, ch:'E-mail obchodu', st:'Připravuje se'},
+  {n:'Návrat ve všední den (Po–Čt)', seg:'Spící hosté se souhlasem (z 6 400 kontaktů), loni přijeli v Po–Čt', size:520, ch:'E-mail a SMS', st:'Návrh'},
+  {n:'Jarní prázdniny pro rodiny', seg:'Rodiny s dětmi z okresů s prázdninami v únoru', size:2240, ch:'E-mail a reklama', st:'Návrh'},
+  {n:'Firemní akce v okruhu 80 km', seg:'Firmy, které u vás byly, a podobné firmy v regionu', size:175, ch:'E-mail obchodu', st:'Připravuje se'},
 ];
 const EXPS = [
   {id:'pivo', n:'Vaření piva se sládkem', per:690, dur:'3 hodiny', d:'Skupina uvaří vlastní várku. Za čtyři týdny dostane lahve s vlastní etiketou.'},
@@ -1235,7 +1235,7 @@ function vMail(){
       <div class="card-b note" style="padding-top:0">Firemní poptávky nejdou do konceptu, ale rovnou obchodu.</div></div>
     <div class="card"><div class="card-h"><h3>Rychlost odpovědi</h3><span class="muted">medián, tento týden</span></div><div class="card-b">
       <div class="mini-k"><div><span class="l">Přes den</span><span class="v num">14 min</span></div><div><span class="l">Noc a víkend</span><span class="v num">do 8:15</span></div><div><span class="l">Zařazeno samo</span><span class="v num">92 %</span></div></div>
-      <p class="note" style="margin:14px 0 0">Host často píše víc hotelům najednou. Rezervaci dostane ten, kdo odpoví první. E-mail ze 3 ráno má návrh odpovědi hotový, než recepce ráno přijde.</p></div></div>
+      <p class="note" style="margin:14px 0 0">Zpráva, která přijde večer po odchodu recepce, má ráno návrh odpovědi připravený. Recepce ho jen zkontroluje a odešle.</p></div></div>
   </div>`;
 }
 async function runMail(){

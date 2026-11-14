@@ -6,6 +6,7 @@ import Link, { useLang } from "@/components/LangLink";
 import { getDictionary, type Lang } from "@/lib/i18n";
 import { localizeHref } from "@/lib/langLinks";
 import { offeringMenuItems, sectorMenuItems } from "@/lib/nav";
+import { LockedTag } from "@/components/ui/LockedTag";
 import CommandMenu from "@/components/CommandMenu";
 import AuditModal from "@/components/ui/AuditModal";
 
@@ -246,14 +247,24 @@ export default function Header() {
             </button>
             {sectorsOpen && (
               <div className="nav-menu-panel" role="menu" style={menuPanelStyle}>
-                {sectors.map((item) => (
-                  <Link key={item.key} role="menuitem" href={item.href} onClick={() => setSectorsOpen(false)} className="nav-menu-row" style={menuRowStyle}>
-                    <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: accent }}>{item.idx}</span>
-                    <span style={{ display: "flex", alignItems: "center", gap: 8, color: "#fafafa" }}>
-                      {item.label}
-                    </span>
-                  </Link>
-                ))}
+                {sectors.map((item) =>
+                  item.locked ? (
+                    <div key={item.key} role="menuitem" aria-disabled="true" className="nav-menu-row" style={{ ...menuRowStyle, cursor: "default", opacity: 0.6 }}>
+                      <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: "#71717a" }}>{item.idx}</span>
+                      <span style={{ display: "flex", alignItems: "center", gap: 8, color: "#a1a1aa" }}>
+                        {item.label}
+                        <LockedTag isEn={lang === "en"} />
+                      </span>
+                    </div>
+                  ) : (
+                    <Link key={item.key} role="menuitem" href={item.href} onClick={() => setSectorsOpen(false)} className="nav-menu-row" style={menuRowStyle}>
+                      <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: accent }}>{item.idx}</span>
+                      <span style={{ display: "flex", alignItems: "center", gap: 8, color: "#fafafa" }}>
+                        {item.label}
+                      </span>
+                    </Link>
+                  ),
+                )}
                 <div style={{ borderTop: "1px solid rgba(255,255,255,.08)", margin: "6px 0 0", paddingTop: 6 }}>
                   <Link
                     href="/obory"
@@ -290,20 +301,6 @@ export default function Header() {
           <Link href="/case-studies" style={{ color: "#a1a1aa", textDecoration: "none", fontSize: 13.5, cursor: "pointer", fontFamily: "'Geist', sans-serif", fontWeight: 500 }}>
             {t.navCaseStudies}
           </Link>
-
-          {/* 04 // O nás */}
-          <a
-            href="/#about"
-            onClick={(e) => {
-              if (isHome) {
-                e.preventDefault();
-                document.querySelector('[data-parity="about"]')?.scrollIntoView({ behavior: "smooth" });
-              }
-            }}
-            style={{ color: "#a1a1aa", textDecoration: "none", fontSize: 13.5, cursor: "pointer", fontFamily: "'Geist', sans-serif", fontWeight: 500 }}
-          >
-            {lang === "cs" ? "O nás" : "About"}
-          </a>
         </div>
 
         <div
@@ -452,7 +449,17 @@ export default function Header() {
               </button>
               {mobileSectorsOpen && (
                 <div style={{ padding: "0 4px 10px" }}>
-                  {sectors.map((item) => (
+                  {sectors.map((item) => item.locked ? (
+                    <div
+                      key={item.key}
+                      aria-disabled="true"
+                      style={{ width: "100%", color: "#71717a", fontFamily: "'Geist', sans-serif", fontSize: 14.5, fontWeight: 600, padding: "12px 8px", minHeight: 44, boxSizing: "border-box", display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}
+                    >
+                      <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: "#71717a" }}>{item.idx}</span>
+                      {item.label}
+                      <LockedTag isEn={lang === "en"} />
+                    </div>
+                  ) : (
                     <Link
                       key={item.key}
                       href={item.href}
@@ -504,24 +511,9 @@ export default function Header() {
             </Link>
 
             {/* 03 // Případové studie */}
-            <Link href="/case-studies" onClick={closeMobileNav} style={{ display: "flex", alignItems: "center", color: "#fafafa", textDecoration: "none", fontSize: 16, fontWeight: 600, fontFamily: "'Geist', sans-serif", padding: "14px 4px", cursor: "pointer", borderBottom: "1px solid rgba(255,255,255,.08)", minHeight: 44, boxSizing: "border-box" }}>
+            <Link href="/case-studies" onClick={closeMobileNav} style={{ display: "flex", alignItems: "center", color: "#fafafa", textDecoration: "none", fontSize: 16, fontWeight: 600, fontFamily: "'Geist', sans-serif", padding: "14px 4px", cursor: "pointer", borderBottom: "1px solid rgba(255,255,255,.08)", marginBottom: 20, minHeight: 44, boxSizing: "border-box" }}>
               {t.navCaseStudies}
             </Link>
-
-            {/* 04 // O nás */}
-            <a
-              href="/#about"
-              onClick={(e) => {
-                closeMobileNav();
-                if (isHome) {
-                  e.preventDefault();
-                  document.querySelector('[data-parity="about"]')?.scrollIntoView({ behavior: "smooth" });
-                }
-              }}
-              style={{ display: "flex", alignItems: "center", color: "#fafafa", textDecoration: "none", fontSize: 16, fontWeight: 600, fontFamily: "'Geist', sans-serif", padding: "14px 4px", cursor: "pointer", borderBottom: "1px solid rgba(255,255,255,.08)", marginBottom: 20, minHeight: 44, boxSizing: "border-box" }}
-            >
-              {lang === "cs" ? "O nás" : "About"}
-            </a>
 
             {/* Language toggle */}
             <div role="group" aria-label="Language selection" style={{ display: "flex", alignItems: "center", border: "1px solid rgba(255,255,255,.1)", borderRadius: 6, overflow: "hidden", marginBottom: 16 }}>

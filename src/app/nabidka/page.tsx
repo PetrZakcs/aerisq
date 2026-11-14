@@ -16,8 +16,8 @@ export async function generateMetadata({
   return {
     title: isCs ? "Nabídka služeb & Inženýrské modely · AerisQ" : "Services & Engineering Solutions · AerisQ",
     description: isCs
-      ? "Asistivní AI vrstva nad podnikovým ERP, on-premise nasazení na vlastním hardwaru a specializované AI workshopy pro management."
-      : "Assistive AI layers over enterprise ERP, on-premise deployment on private hardware, and executive AI masterclasses.",
+      ? "AI asistenti napojení na vaše ERP a další systémy, on-premise nasazení na vlastním hardwaru a praktické AI workshopy pro vedení firem."
+      : "AI assistants connected to your ERP and other systems, on-premise deployment on private hardware, and practical AI workshops for leadership.",
     alternates: {
       canonical: isCs ? "https://aerisq.cz/nabidka" : "https://aerisq.cz/services",
       languages: {
@@ -28,8 +28,8 @@ export async function generateMetadata({
     openGraph: {
       title: isCs ? "Nabídka služeb & Inženýrské modely · AerisQ" : "Services & Engineering Solutions · AerisQ",
       description: isCs
-        ? "Asistivní AI vrstva nad podnikovým ERP, on-premise nasazení a workshopy."
-        : "Assistive AI layers over enterprise ERP, on-premise deployment and masterclasses.",
+        ? "AI asistenti napojení na vaše ERP, on-premise nasazení a workshopy."
+        : "AI assistants connected to your ERP, on-premise deployment and workshops.",
       url: isCs ? "https://aerisq.cz/nabidka" : "https://aerisq.cz/services",
       siteName: "AerisQ",
       type: "website",
@@ -46,8 +46,8 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: isCs ? "Nabídka služeb & Inženýrské modely · AerisQ" : "Services & Engineering Solutions · AerisQ",
       description: isCs
-        ? "Asistivní AI vrstva nad podnikovým ERP, on-premise nasazení a workshopy."
-        : "Assistive AI layers over enterprise ERP, on-premise deployment and masterclasses.",
+        ? "AI asistenti napojení na vaše ERP, on-premise nasazení a workshopy."
+        : "AI assistants connected to your ERP, on-premise deployment and workshops.",
       images: ["https://aerisq.cz/og-image.png"],
     },
   };
@@ -146,7 +146,7 @@ export default async function OfferingHubPage({
                           fontWeight: 700,
                         }}
                       >
-                        {item.idx} // {item.label}
+                        {item.idx} {"//"} {item.label}
                       </span>
                       <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 13, color: accent, fontWeight: 700 }}>
                         DETAIL →

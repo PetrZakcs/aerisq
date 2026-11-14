@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "@/components/LangLink";
+import { LockedTag } from "@/components/ui/LockedTag";
+import { isLockedHref } from "@/lib/nav";
 import { getDictionary, resolveLang } from "@/lib/i18n";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import { Badge } from "@/components/ui/Badge";
@@ -56,8 +58,8 @@ const accent = "#34d399";
 
 const CASE_METRICS: Record<string, Record<"cs" | "en", { kpi: string; label: string; payback: string }>> = {
   resort: {
-    cs: { kpi: "NÁVRH DO 30 S", label: "Cíl: odpověď hostovi ke schválení recepcí", payback: "Návratnost spočítáme v pilotu" },
-    en: { kpi: "DRAFT IN 30 S", label: "Target: guest reply for front-desk approval", payback: "Payback calculated in the pilot" },
+    cs: { kpi: "NÁVRH DO 3 S", label: "Cíl: odpověď hostovi ke schválení recepcí", payback: "Návratnost spočítáme v pilotu" },
+    en: { kpi: "DRAFT IN 3 S", label: "Target: guest reply for front-desk approval", payback: "Payback calculated in the pilot" },
   },
   developer: {
     cs: { kpi: "RIZIKA PŘED KOUPÍ", label: "Cíl: katastr, záplavy a terén v jednom přehledu", payback: "Návratnost spočítáme v pilotu" },
@@ -213,7 +215,8 @@ export default async function CaseStudiesPage({
                   )}
 
                   <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-                    {"safeUrl" in cs && cs.safeUrl && (
+                    {isLockedHref(cs.safeUrl as string) && <LockedTag isEn={lang === "en"} />}
+                    {"safeUrl" in cs && cs.safeUrl && !isLockedHref(cs.safeUrl as string) && (
                       <Link
                         href={cs.safeUrl as string}
                         className="card-link"
@@ -235,7 +238,7 @@ export default async function CaseStudiesPage({
                         {t.readCaseStudyCta}
                       </Link>
                     )}
-                    {"demoUrl" in cs && cs.demoUrl && (
+                    {"demoUrl" in cs && cs.demoUrl && !isLockedHref(cs.demoUrl as string) && (
                       <Link
                         href={cs.demoUrl as string}
                         className="card-link-above"

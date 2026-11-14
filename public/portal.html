@@ -62,7 +62,7 @@ span[style*="color:#d4d4d8"],span[style*="color:#a1a1aa"],span[style*="color:#71
         <sc-if value="{{ isLinkMode }}" hint-placeholder-val="{{ true }}">
           <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#71717a;letter-spacing:.04em;margin-bottom:16px">// PŘIHLÁŠENÍ KLIENTA</div>
           <p style="color:#a1a1aa;font-size:13px;line-height:1.6;margin:0 0 18px">Zadejte e-mail, na který jste dostali pozvánku do portálu — pošleme vám přihlašovací odkaz, žádné heslo není potřeba.</p>
-          <input type="email" placeholder="vas@email.cz" value="{{ requestEmail }}" onChange="{{ setRequestEmail }}" style="width:100%;padding:13px 14px;background:#000;border:1px solid rgba(255,255,255,.14);border-radius:4px;color:#fafafa;font-size:14px;font-family:'Manrope',sans-serif;margin-bottom:14px;box-sizing:border-box" style-focus="border-color:#34d399;outline:none" />
+          <input type="email" name="email" autocomplete="email" inputmode="email" placeholder="vas@email.cz" value="{{ requestEmail }}" onChange="{{ setRequestEmail }}" style="width:100%;padding:13px 14px;background:#000;border:1px solid rgba(255,255,255,.14);border-radius:4px;color:#fafafa;font-size:14px;font-family:'Manrope',sans-serif;margin-bottom:14px;box-sizing:border-box" style-focus="border-color:#34d399;outline:none" />
           <input type="text" tabindex="-1" autocomplete="off" value="{{ hpValue }}" onChange="{{ setHp }}" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" />
           <button onClick="{{ requestMagicLink }}" disabled="{{ requestCannotSubmit }}" style="{{ requestBtnStyle }}">Poslat přihlašovací odkaz</button>
           <sc-if value="{{ requestError }}" hint-placeholder-val="{{ false }}">
@@ -72,8 +72,8 @@ span[style*="color:#d4d4d8"],span[style*="color:#a1a1aa"],span[style*="color:#71
         </sc-if>
         <sc-if value="{{ isPasswordMode }}" hint-placeholder-val="{{ false }}">
           <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#71717a;letter-spacing:.04em;margin-bottom:16px">// PŘIHLÁŠENÍ HESLEM</div>
-          <input type="email" placeholder="vas@email.cz" value="{{ loginEmail }}" onChange="{{ onLoginEmailChange }}" style="width:100%;padding:13px 14px;background:#000;border:1px solid rgba(255,255,255,.14);border-radius:4px;color:#fafafa;font-size:14px;font-family:'Manrope',sans-serif;margin-bottom:10px;box-sizing:border-box" />
-          <input type="password" placeholder="Heslo" value="{{ loginPassword }}" onChange="{{ onLoginPasswordChange }}" style="width:100%;padding:13px 14px;background:#000;border:1px solid rgba(255,255,255,.14);border-radius:4px;color:#fafafa;font-size:14px;font-family:'Manrope',sans-serif;margin-bottom:14px;box-sizing:border-box" />
+          <input type="email" name="username" autocomplete="username" inputmode="email" placeholder="vas@email.cz" value="{{ loginEmail }}" onChange="{{ onLoginEmailChange }}" style="width:100%;padding:13px 14px;background:#000;border:1px solid rgba(255,255,255,.14);border-radius:4px;color:#fafafa;font-size:14px;font-family:'Manrope',sans-serif;margin-bottom:10px;box-sizing:border-box" />
+          <input type="password" name="password" autocomplete="current-password" placeholder="Heslo" value="{{ loginPassword }}" onChange="{{ onLoginPasswordChange }}" style="width:100%;padding:13px 14px;background:#000;border:1px solid rgba(255,255,255,.14);border-radius:4px;color:#fafafa;font-size:14px;font-family:'Manrope',sans-serif;margin-bottom:14px;box-sizing:border-box" />
           <button onClick="{{ loginWithPassword }}" disabled="{{ loginCannotSubmit }}" style="width:100%;padding:13px;background:var(--brand-accent,#34d399);color:#000;border:none;border-radius:4px;font-weight:700;font-size:14px;cursor:pointer">Přihlásit se</button>
           <sc-if value="{{ loginError }}" hint-placeholder-val="{{ false }}">
             <p style="color:#f87171;font-size:12px;font-family:'JetBrains Mono',monospace;margin:12px 0 0">{{ loginError }}</p>
@@ -145,8 +145,8 @@ span[style*="color:#d4d4d8"],span[style*="color:#a1a1aa"],span[style*="color:#71
       <div style="border:1px solid rgba(255,255,255,.1);border-radius:8px;background:#0a0a0a;padding:20px">
         <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399;letter-spacing:.04em;margin-bottom:14px">// MŮJ ÚČET</div>
         <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px">
-          <input placeholder="Jméno" value="{{ accountNameValue }}" onChange="{{ onAccountNameChange }}" style="padding:11px 12px;background:#000;border:1px solid rgba(255,255,255,.14);border-radius:4px;color:#fafafa;font-size:13px;font-family:'Manrope',sans-serif" />
-          <input placeholder="Telefon (nepovinné)" value="{{ accountPhoneValue }}" onChange="{{ onAccountPhoneChange }}" style="padding:11px 12px;background:#000;border:1px solid rgba(255,255,255,.14);border-radius:4px;color:#fafafa;font-size:13px;font-family:'Manrope',sans-serif" />
+          <input name="name" autocomplete="name" placeholder="Jméno" value="{{ accountNameValue }}" onChange="{{ onAccountNameChange }}" style="padding:11px 12px;background:#000;border:1px solid rgba(255,255,255,.14);border-radius:4px;color:#fafafa;font-size:13px;font-family:'Manrope',sans-serif" />
+          <input type="tel" name="tel" autocomplete="tel" placeholder="Telefon (nepovinné)" value="{{ accountPhoneValue }}" onChange="{{ onAccountPhoneChange }}" style="padding:11px 12px;background:#000;border:1px solid rgba(255,255,255,.14);border-radius:4px;color:#fafafa;font-size:13px;font-family:'Manrope',sans-serif" />
         </div>
         <button onClick="{{ onSaveMyProfile }}" disabled="{{ accountSaveBusy }}" style="padding:10px 20px;background:var(--brand-accent,#34d399);color:#000;border:none;border-radius:4px;font-weight:700;font-size:13px;cursor:pointer">Uložit</button>
         <sc-if value="{{ accountSaved }}" hint-placeholder-val="{{ false }}">
@@ -159,7 +159,7 @@ span[style*="color:#d4d4d8"],span[style*="color:#a1a1aa"],span[style*="color:#71
       <div style="border:1px solid rgba(255,255,255,.1);border-radius:8px;background:#0a0a0a;padding:20px;margin-top:16px">
         <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399;letter-spacing:.04em;margin-bottom:14px">// HESLO</div>
         <p style="color:#52525b;font-size:11px;margin:0 0 12px">Nastavte si heslo, ať se příště nemusíte spoléhat na odkaz e-mailem — pak se dá přihlásit i přes "Mám heslo" na přihlašovací obrazovce.</p>
-        <input type="password" placeholder="Nové heslo (min. 8 znaků)" value="{{ newPasswordDraft }}" onChange="{{ onNewPasswordChange }}" style="width:100%;box-sizing:border-box;padding:11px 12px;background:#000;border:1px solid rgba(255,255,255,.14);border-radius:4px;color:#fafafa;font-size:13px;font-family:'Manrope',sans-serif;margin-bottom:12px" />
+        <input type="password" name="new-password" autocomplete="new-password" placeholder="Nové heslo (min. 8 znaků)" value="{{ newPasswordDraft }}" onChange="{{ onNewPasswordChange }}" style="width:100%;box-sizing:border-box;padding:11px 12px;background:#000;border:1px solid rgba(255,255,255,.14);border-radius:4px;color:#fafafa;font-size:13px;font-family:'Manrope',sans-serif;margin-bottom:12px" />
         <button onClick="{{ onChangeMyPassword }}" disabled="{{ accountSaveBusy }}" style="padding:10px 20px;background:var(--brand-accent,#34d399);color:#000;border:none;border-radius:4px;font-weight:700;font-size:13px;cursor:pointer">Nastavit heslo</button>
       </div>
     </div>

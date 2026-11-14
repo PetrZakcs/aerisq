@@ -1,6 +1,7 @@
 "use client";
 
 import Link, { useLang } from "@/components/LangLink";
+import { LockedTag } from "@/components/ui/LockedTag";
 import { getDictionary } from "@/lib/i18n";
 import CookieSettingsTrigger from "@/components/ui/CookieSettingsTrigger";
 
@@ -133,14 +134,15 @@ export default function Footer() {
                 {isEn ? "Real Estate, Development & Construction" : "Reality, development & stavby"}
               </Link>
               <Link href="/obory/hotelnictvi-restaurace" style={{ color: "#d4d4d8", fontSize: 13, textDecoration: "none", fontFamily: "'Geist', sans-serif" }}>
-                {isEn ? "Hotels & Restaurants" : "Hotelnictví & Restaurace"}
+                {isEn ? "Hotels & Restaurants" : "Hotelnictví & Gastro"}
               </Link>
               <Link href="/obory/ecommerce-logistika" style={{ color: "#d4d4d8", fontSize: 13, textDecoration: "none", fontFamily: "'Geist', sans-serif" }}>
                 {isEn ? "E-Commerce & Logistics" : "E-commerce & Logistika"}
               </Link>
-              <Link href="/obory/strojirenstvi-vyroba" style={{ color: "#d4d4d8", fontSize: 13, textDecoration: "none", fontFamily: "'Geist', sans-serif" }}>
+              <span aria-disabled="true" style={{ color: "#71717a", fontSize: 13, fontFamily: "'Geist', sans-serif", display: "inline-flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
                 {isEn ? "Manufacturing & CNC" : "Strojírenství & Výroba"}
-              </Link>
+                <LockedTag isEn={isEn} />
+              </span>
               <Link href="/case-studies" style={{ color: "#d4d4d8", fontSize: 13, textDecoration: "none", fontFamily: "'Geist', sans-serif" }}>
                 {isEn ? "All Showcases" : "Ukázky řešení"}
               </Link>

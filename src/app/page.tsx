@@ -3,6 +3,7 @@ import { getDictionary, resolveLang } from "@/lib/i18n";
 import Hero from "@/components/home/Hero";
 import TechMarquee from "@/components/home/TechMarquee";
 import SectorsPreview from "@/components/home/SectorsPreview";
+import ProcessPhases from "@/components/home/ProcessPhases";
 import CompareTable from "@/components/home/CompareTable";
 import HomeFaq from "@/components/home/HomeFaq";
 import AboutPeople from "@/components/home/AboutPeople";
@@ -77,16 +78,19 @@ export default async function Home({
       {/* 03 // 4 specializované obory & měřitelný přínos s proklikem do ukázek */}
       <SectorsPreview t={t} />
       <SectionDivider />
-      {/* 04 // Inženýrská expertíza & provozní praxe */}
+      {/* 04 // Jak pracujeme: 4 kroky od konzultace po provoz */}
+      <ProcessPhases />
+      <SectionDivider />
+      {/* 05 // Inženýrská expertíza & provozní praxe */}
       <AboutPeople t={t} />
       <SectionDivider />
-      {/* 05 // Pozice vůči trhu & Kdy pro vás nejsme vhodný partner */}
+      {/* 06 // Pozice vůči trhu & Kdy pro vás nejsme vhodný partner */}
       <CompareTable t={t} />
       <SectionDivider />
       {/* FAQPage JSON-LD above must match what visitors can read */}
       <HomeFaq t={t} />
       <SectionDivider />
-      {/* 06 // Konverzní blok: domluvení hovoru / technický audit */}
+      {/* 07 // Konverzní blok: domluvení hovoru / technický audit */}
       <AuditCta t={t} lang={lang} />
     </main>
   );

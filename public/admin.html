@@ -61,8 +61,8 @@
       </div>
 
       <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#71717a;letter-spacing:.04em;margin-bottom:16px">// PŘIHLÁŠENÍ SOUKROMÉ SPRÁVY</div>
-      <input placeholder="Přihlašovací jméno / e-mail" value="{{ loginEmail }}" onChange="{{ setLoginEmail }}" style="width:100%;padding:13px 14px;background:#000;border:1px solid rgba(255,255,255,.14);border-radius:4px;color:#fafafa;font-size:14px;font-family:'Manrope',sans-serif;margin-bottom:14px;box-sizing:border-box" style-focus="border-color:#34d399;outline:none" />
-      <input type="password" placeholder="Heslo" value="{{ loginPassword }}" onChange="{{ setLoginPassword }}" style="width:100%;padding:13px 14px;background:#000;border:1px solid rgba(255,255,255,.14);border-radius:4px;color:#fafafa;font-size:14px;font-family:'Manrope',sans-serif;margin-bottom:18px;box-sizing:border-box" style-focus="border-color:#34d399;outline:none" />
+      <input name="username" autocomplete="username" inputmode="email" placeholder="Přihlašovací jméno / e-mail" value="{{ loginEmail }}" onChange="{{ setLoginEmail }}" style="width:100%;padding:13px 14px;background:#000;border:1px solid rgba(255,255,255,.14);border-radius:4px;color:#fafafa;font-size:14px;font-family:'Manrope',sans-serif;margin-bottom:14px;box-sizing:border-box" style-focus="border-color:#34d399;outline:none" />
+      <input type="password" name="password" autocomplete="current-password" placeholder="Heslo" value="{{ loginPassword }}" onChange="{{ setLoginPassword }}" style="width:100%;padding:13px 14px;background:#000;border:1px solid rgba(255,255,255,.14);border-radius:4px;color:#fafafa;font-size:14px;font-family:'Manrope',sans-serif;margin-bottom:18px;box-sizing:border-box" style-focus="border-color:#34d399;outline:none" />
       <button onClick="{{ loginWithPassword }}" disabled="{{ loginCannotSubmit }}" style="{{ loginBtnStyle }}">Vstoupit do administrace</button>
       <sc-if value="{{ loginError }}" hint-placeholder-val="{{ false }}">
         <p style="color:#f87171;font-size:12px;font-family:'JetBrains Mono',monospace;margin:12px 0 0">{{ loginError }}</p>
@@ -1873,7 +1873,7 @@
               <div style="width:100%;display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px">
                 <button onClick="{{ client.onToggleSetPassword }}" style="background:transparent;border:none;color:#71717a;font-family:'JetBrains Mono',monospace;font-size:10px;cursor:pointer;text-decoration:underline">{{ client.setPasswordToggleLabel }}</button>
                 <sc-if value="{{ client.showSetPassword }}" hint-placeholder-val="{{ false }}">
-                  <input type="password" placeholder="Nové heslo (min. 8 znaků) — pro přihlášení heslem, kdyby e-mail nešel doručit" value="{{ client.newPasswordDraft }}" onChange="{{ client.onNewPasswordChange }}" style="{{ inputStyle }};flex:1;min-width:200px" />
+                  <input type="password" autocomplete="new-password" placeholder="Nové heslo (min. 8 znaků) — pro přihlášení heslem, kdyby e-mail nešel doručit" value="{{ client.newPasswordDraft }}" onChange="{{ client.onNewPasswordChange }}" style="{{ inputStyle }};flex:1;min-width:200px" />
                   <button onClick="{{ client.onSetPassword }}" disabled="{{ client.setPasswordCannotSubmit }}" style="{{ primaryBtnStyle }}">Nastavit</button>
                   <sc-if value="{{ client.setPasswordDone }}" hint-placeholder-val="{{ false }}">
                     <span style="color:#34d399;font-size:11px;font-family:'JetBrains Mono',monospace">✓ Heslo nastaveno</span>
@@ -2458,7 +2458,7 @@
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:14px">
           <input placeholder="Jméno a příjmení" value="{{ newUserFullName }}" onChange="{{ setNewUserFullName }}" style="{{ inputStyle }}" />
           <input placeholder="E-mail uživatele" value="{{ newUserEmail }}" onChange="{{ setNewUserEmail }}" style="{{ inputStyle }}" />
-          <input type="password" placeholder="Přihlašovací heslo" value="{{ newUserPassword }}" onChange="{{ setNewUserPassword }}" style="{{ inputStyle }}" />
+          <input type="password" autocomplete="new-password" placeholder="Přihlašovací heslo" value="{{ newUserPassword }}" onChange="{{ setNewUserPassword }}" style="{{ inputStyle }}" />
           <select value="{{ newUserRole }}" onChange="{{ setNewUserRole }}" style="{{ inputStyle }}">
             <sc-if value="{{ isSuperAdminRole }}" hint-placeholder-val="{{ true }}">
               <option value="super_admin">Super Admin (Nejvyšší CEO přístup)</option>
@@ -2549,7 +2549,7 @@
         </div>
         <div style="border:1px solid rgba(255,255,255,.1);border-radius:6px;background:#0a0a0a;padding:24px">
           <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399;letter-spacing:.04em;margin-bottom:14px">// ZMĚNA HESLA</div>
-          <input class="readonly-exempt" type="password" placeholder="Nové heslo (min. 8 znaků)" value="{{ newPasswordDraft }}" onChange="{{ onNewPasswordChange }}" style="{{ inputStyle }};width:100%;box-sizing:border-box;margin-bottom:14px" />
+          <input class="readonly-exempt" type="password" autocomplete="new-password" placeholder="Nové heslo (min. 8 znaků)" value="{{ newPasswordDraft }}" onChange="{{ onNewPasswordChange }}" style="{{ inputStyle }};width:100%;box-sizing:border-box;margin-bottom:14px" />
           <button class="readonly-exempt" onClick="{{ onChangeMyPassword }}" disabled="{{ accountSaveBusy }}" style="{{ primaryBtnStyle }}">Změnit heslo</button>
         </div>
 
@@ -2975,7 +2975,7 @@
 
           <div style="border:1px solid rgba(255,255,255,.1);border-radius:6px;background:#0a0a0a;padding:20px">
             <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;letter-spacing:.04em;margin-bottom:12px">ZMĚNA PŘIHLAŠOVACÍHO HESLA</div>
-            <input type="password" placeholder="Nové heslo (min. 8 znaků)" value="{{ newPasswordDraft }}" onChange="{{ onNewPasswordChange }}" style="{{ inputStyle }};width:100%;box-sizing:border-box;margin-bottom:14px" />
+            <input type="password" autocomplete="new-password" placeholder="Nové heslo (min. 8 znaků)" value="{{ newPasswordDraft }}" onChange="{{ onNewPasswordChange }}" style="{{ inputStyle }};width:100%;box-sizing:border-box;margin-bottom:14px" />
             <button onClick="{{ onChangeMyPassword }}" disabled="{{ accountSaveBusy }}" style="{{ primaryBtnStyle }}">Změnit heslo</button>
           </div>
 

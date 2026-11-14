@@ -2,10 +2,12 @@
 
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import Link, { useLang } from "@/components/LangLink";
+import { LockedTag } from "@/components/ui/LockedTag";
+import { isLockedHref } from "@/lib/nav";
 
 export type DemoSector = "mfg" | "hosp" | "ecom" | "real";
 
-const SECTOR_ORDER: DemoSector[] = ["mfg", "hosp", "ecom", "real"];
+const SECTOR_ORDER: DemoSector[] = ["hosp", "real", "ecom", "mfg"];
 
 interface Field {
   key: string;
@@ -51,21 +53,21 @@ const SECTORS: Record<DemoSector, SectorConfig> = {
     caseUrl: "/case-studies/strojirenstvi",
   },
   hosp: {
-    tab: { cs: "Hotelnictví & Restaurace", en: "Hotels & Restaurants" },
+    tab: { cs: "Hotelnictví & Gastro", en: "Hotels & Restaurants" },
     source: { cs: "Hotelový PMS & Gastro POS · Pokoj #302", en: "Hotel PMS & Dining POS · Room #302" },
     fields: [
-      { key: "lang", cs: "Jazyk hosta & Kanál", en: "Guest language & Channel", value: "Němčina · Booking.com", valueEn: "German · Booking.com" },
+      { key: "lang", cs: "Jazyk hosta & Kanál", en: "Guest language & Channel", value: "Němčina · Booking.com (ve 03:14)", valueEn: "German · Booking.com (at 03:14 am)" },
       { key: "arrival", cs: "Příjezd & Noční přístup", en: "Arrival & Night access", value: "po 22:00 · PIN připraven", valueEn: "after 22:00 · PIN ready" },
-      { key: "res", cs: "Rezervace & Typ", en: "Booking & Room", value: "Deluxe #302 · 2 noci", valueEn: "Deluxe #302 · 2 nights" },
-      { key: "ocr", cs: "Dodací list do kuchyně", en: "Kitchen delivery OCR", value: "4 položky do skladu", valueEn: "4 items into stock" },
-      { key: "spa", cs: "Wellness & Rezervace stolu", en: "Spa & Dining reservation", value: "zítra 8:30 (volno)", valueEn: "tomorrow 8:30 (free)", flag: { cs: "Termín v 8:30 potvrzuje recepce", en: "Front desk confirms the 8:30 slot" } },
-      { key: "draft", cs: "Odpověď hostovi", en: "Guest reply draft", value: "do 30 s v němčině", valueEn: "under 30 s in German" },
+      { key: "res", cs: "Rezervace & Termín", en: "Booking & Slot", value: "Deluxe #302 · Út–Čt (všední dny)", valueEn: "Deluxe #302 · Tue–Thu (weekdays)" },
+      { key: "ocr", cs: "Dodací list do kuchyně", en: "Kitchen delivery OCR", value: "4 položky do skladu (5 s)", valueEn: "4 items into stock (5s)" },
+      { key: "spa", cs: "Wellness & Rezervace stolu", en: "Spa & Dining reservation", value: "zítra 8:30 (+1 800 Kč upsell)", valueEn: "tomorrow 8:30 (+1,800 CZK upsell)", flag: { cs: "Termín v 8:30 potvrzuje recepce", en: "Front desk confirms the 8:30 slot" } },
+      { key: "draft", cs: "Odpověď hostovi", en: "Guest reply draft", value: "do 3 s v němčině", valueEn: "under 3 s in German" },
     ],
     working: { cs: "Propojuji PMS, poštu a sklad", en: "Syncing PMS, guest messages and stock" },
     result: { cs: "Odpověď hostovi v němčině · Příjemka do skladu", en: "Reply in German · Stock receipt drafted" },
     resultMeta: { cs: "Z PMS, přístupových kódů, pokladního skladu a kalendáře", en: "From PMS, door PINs, POS inventory and wellness calendar" },
     approved: { cs: "Schváleno recepcí · odesláno hostovi a zaúčtováno do skladu", en: "Approved by front desk · sent to guest and posted to stock" },
-    outcome: { cs: "Cíl: recepce, kuchyně, wellness a sklad bez nočního přepisování", en: "Target: front desk, kitchen, spa and stock without late-night retyping" },
+    outcome: { cs: "Cíl: návrh odpovědi do 3 s, nabídka na akci hned po poptávce a dodáky do skladu", en: "Target: 3 s reply draft, event proposal right after the inquiry, delivery OCR" },
     demoUrl: "/demo/resort",
     caseUrl: "/case-studies/resort",
   },
@@ -367,7 +369,7 @@ const HOLD_LOOP_MS = 5200;
  */
 export default function SectorDemo({ sector: fixedSector, showTabs = true }: { sector?: DemoSector; showTabs?: boolean }) {
   const isEn = useLang() === "en";
-  const [sector, setSector] = useState<DemoSector>(fixedSector ?? "mfg");
+  const [sector, setSector] = useState<DemoSector>(fixedSector ?? "hosp");
   const [autoRotate, setAutoRotate] = useState(!fixedSector);
   const config = SECTORS[sector];
   const total = config.fields.length;
@@ -550,12 +552,18 @@ export default function SectorDemo({ sector: fixedSector, showTabs = true }: { s
         <div className="sd-foot">
           <p className="sd-outcome">{text(config.outcome)}</p>
           <div className="sd-actions">
-            <Link href={withLang(config.demoUrl)} className="sd-link">
-              {isEn ? "Open the live demo →" : "Otevřít živou ukázku →"}
-            </Link>
-            <Link href={withLang(config.caseUrl)} className="sd-link is-accent">
-              {isEn ? "Explore the showcase →" : "Prozkoumat ukázkové řešení →"}
-            </Link>
+            {isLockedHref(config.caseUrl) ? (
+              <LockedTag isEn={isEn} />
+            ) : (
+              <>
+                <Link href={withLang(config.demoUrl)} className="sd-link">
+                  {isEn ? "Open the live demo →" : "Otevřít živou ukázku →"}
+                </Link>
+                <Link href={withLang(config.caseUrl)} className="sd-link is-accent">
+                  {isEn ? "Explore the showcase →" : "Prozkoumat ukázkové řešení →"}
+                </Link>
+              </>
+            )}
           </div>
         </div>
       </div>

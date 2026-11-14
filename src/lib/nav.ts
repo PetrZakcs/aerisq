@@ -30,15 +30,26 @@ export const OFFERING_SLUGS_EN: Record<string, string> = {
 
 export const OFFERING_SLUGS = OFFERING_SLUGS_CS;
 
-// Mirrors legacy's LOCKED_SECTORS — currently empty, every sector page is live.
-const LOCKED_SECTORS: string[] = [];
+// Sectors shown as "coming soon": listed but not clickable, and their pages redirect
+// (next.config.ts) until the content is ready. Machining was locked on 13 Nov 2026.
+const LOCKED_SECTORS: string[] = ["manufacturing"];
+
+/** Case studies that belong to a locked sector. */
+export const LOCKED_CASE_STUDIES = ["strojirenstvi"];
+
+const LOCKED_PATH_PARTS = ["strojirenstvi", "machining-manufacturing"];
+
+/** True for a link that points into a locked sector (its page, case study or demo). */
+export function isLockedHref(href: string | undefined | null) {
+  return !!href && LOCKED_PATH_PARTS.some((part) => href.includes(part));
+}
 
 export function sectorMenuItems(t: ReturnType<typeof getDictionary>, lang: Lang) {
   const isCs = lang === "cs";
   const soon = isCs ? "brzy" : "soon";
   const items = [
     { idx: "01", key: "realestate", label: isCs ? "Reality, development & stavby" : "Real Estate, Development & Construction" },
-    { idx: "02", key: "hospitality", label: isCs ? "Hotelnictví & restaurace" : "Hotels & Restaurants" },
+    { idx: "02", key: "hospitality", label: isCs ? "Hotelnictví & Gastro" : "Hotels & Restaurants" },
     { idx: "03", key: "ecommerce", label: isCs ? "E-commerce & Logistika" : "E-commerce & Logistics" },
     { idx: "04", key: "manufacturing", label: isCs ? "Strojírenství & Výroba" : "Machining & Manufacturing" },
   ];

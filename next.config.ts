@@ -8,10 +8,17 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/roadmap", destination: "/pilot", permanent: false },
+      // Locked sector (see LOCKED_SECTORS in src/lib/nav.ts): temporary until its content is ready
+      { source: "/obory/strojirenstvi-vyroba", destination: "/obory", permanent: false },
+      { source: "/obory/strojirenstvi", destination: "/obory", permanent: false },
+      { source: "/obory/vyroba", destination: "/obory", permanent: false },
+      { source: "/industries/machining-manufacturing", destination: "/industries", permanent: false },
+      { source: "/industries/manufacturing", destination: "/industries", permanent: false },
+      { source: "/case-studies/strojirenstvi", destination: "/case-studies", permanent: false },
+      { source: "/case-studies/strojirenstvi.html", destination: "/case-studies", permanent: false },
       { source: "/case-studies/developer.html", destination: "/case-studies/developer", permanent: true },
       { source: "/case-studies/ecommerce.html", destination: "/case-studies/ecommerce", permanent: true },
       { source: "/case-studies/resort.html", destination: "/case-studies/resort", permanent: true },
-      { source: "/case-studies/strojirenstvi.html", destination: "/case-studies/strojirenstvi", permanent: true },
       { source: "/14-denni-pilot", destination: "/pilot", permanent: true },
       { source: "/14-day-pilot", destination: "/pilot?lang=en", permanent: true },
       { source: "/obory/reality", destination: "/obory/reality-development", permanent: true },
@@ -23,8 +30,6 @@ const nextConfig: NextConfig = {
       { source: "/privacy-policy", destination: "/privacy?lang=en", permanent: true },
       { source: "/terms-of-service", destination: "/terms?lang=en", permanent: true },
       { source: "/obory/hotelnictvi-gastro", destination: "/obory/hotelnictvi-restaurace", permanent: true },
-      { source: "/obory/vyroba", destination: "/obory/strojirenstvi-vyroba", permanent: true },
-      { source: "/industries/manufacturing", destination: "/industries/machining-manufacturing", permanent: true },
       { source: "/nabidka/trenink-tymu", destination: "/nabidka/trenink-a-prednasky", permanent: true },
       { source: "/nabidka/ai-integrace", destination: "/nabidka", permanent: true },
       { source: "/nabidka/ai-integration", destination: "/services", permanent: true },

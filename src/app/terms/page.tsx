@@ -142,7 +142,7 @@ export default async function TermsPage({
               {isEn ? (
                 <>
                   <p style={{ margin: 0 }}>
-                    The initial 60-minute technical consultation is provided <strong>free of charge and without obligation</strong>. The follow-up discovery phase (detailed feasibility review, checking ERP endpoints, data structure and workflow bottlenecks) is paid according to a quote agreed in advance.
+                    The initial 30-minute technical consultation is provided <strong>free of charge and without obligation</strong>. The follow-up discovery phase (detailed feasibility review, checking ERP endpoints, data structure and workflow bottlenecks) is paid according to a quote agreed in advance.
                     Upon mutual agreement, the engagement proceeds to a structured 14-business-day production pilot consisting of two distinct pricing components:
                   </p>
                   <ul style={{ paddingLeft: 20, margin: 0 }}>
@@ -166,7 +166,7 @@ export default async function TermsPage({
               ) : (
                 <>
                   <p style={{ margin: 0 }}>
-                    Úvodní 60minutová technická konzultace probíhá <strong>zcela bezplatně a nezávazně</strong>. Navazující discovery fáze (podrobné posouzení proveditelnosti, prověření rozhraní ERP, struktury dat a úzkých hrdel) je placená podle předem odsouhlasené nabídky.
+                    Úvodní 30minutová technická konzultace probíhá <strong>zcela bezplatně a nezávazně</strong>. Navazující discovery fáze (podrobné posouzení proveditelnosti, prověření rozhraní ERP, struktury dat a úzkých hrdel) je placená podle předem odsouhlasené nabídky.
                     Při oboustranné shodě následuje funkční pilotní projekt v délce 14 pracovních dnů rozdělený do dvou transparentních složek:
                   </p>
                   <ul style={{ paddingLeft: 20, margin: 0 }}>

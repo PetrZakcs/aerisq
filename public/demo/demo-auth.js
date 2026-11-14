@@ -622,7 +622,7 @@
         
         <div style="display:flex;flex-direction:column;gap:10px;margin-top:8px">
           <a href="https://calendly.com/petr-aerisq/aerisq" target="_blank" rel="noopener" class="aq-locked-cta" style="justify-content:center;padding:11px 18px;font-size:13px">
-            ${isEn ? 'Book 60-min technical call →' : 'Domluvit 60min online technický hovor →'}
+            ${isEn ? 'Book 30-min technical call →' : 'Domluvit 30min online technický hovor →'}
           </a>
           <a href="${caseStudyUrl}" style="color:#a1a1aa;font-size:11.5px;text-align:center;text-decoration:underline">
             ${isEn ? 'or see the detailed showcase' : 'nebo přejít na podrobný popis řešení'}

@@ -107,7 +107,7 @@ export default function FloatingMobileCta({
               lineHeight: 1.25,
             }}
           >
-            {title || (isEn ? "Direct call with engineer" : "Přímo s inženýrem · do 48 h")}
+            {title || (isEn ? "Direct call with the engineer" : "Přímo s inženýrem, který to staví")}
           </div>
         </div>
 

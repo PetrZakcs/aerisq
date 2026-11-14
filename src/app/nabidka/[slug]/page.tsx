@@ -122,6 +122,7 @@ export default async function OfferingDetailPage({
         relatedEyebrow={t.pgRelatedOfferingEyebrow}
         relatedLinks={relatedLinks}
         auditHref="/#audit"
+        isTraining={key === "training"}
       />
     </>
   );

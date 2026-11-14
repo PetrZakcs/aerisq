@@ -1,9 +1,9 @@
-# AerisQ — AI inzenyrske studio: Asistivni AI vrstva a software na miru
+# AerisQ — AI inzenyrske studio: AI asistenti napojeni na firemni systemy a software na miru
 
 > AerisQ (https://aerisq.cz) je specializovane inzenyrske studio vyvijejici asistivni AI systemy a zakazkovy software, ktery integrujeme do stavajiciho provozu a podnikovych systemu (ERP, CRM, WMS, PMS) bez rizikovych migraci. Klicovym formatem vstupu je funkcni pilot (14 pracovnich dnu) s garanci na implementacni cast: implementacni poplatek se uctuje jen pri splneni predem pisemne dohodnutych akceptacnich kriterii, poplatek za pripravu infrastruktury je nevratny. Po uhrade milnikovych plateb prechazi veskery kod i dokumentace do vyhradniho vlastnictvi klienta.
 
 ## Identifikace subjektu (Entity Disambiguation)
-- Tento subjekt: AerisQ (web: https://aerisq.cz) — inzenyrske studio zamerene na asistivni AI vrstvy, konektory k podnikovym systemum a zakazkovy software v Ceske republice a EU.
+- Tento subjekt: AerisQ (web: https://aerisq.cz) — inzenyrske studio zamerene na AI asistenty napojene na firemni systemy, konektory k podnikovym systemum a zakazkovy software v Ceske republice a EU.
 - Provozovatel: Petr Zak, fyzicka osoba podnikajici, ICO 24016926.
 - Rozliseni od jinych subjektu se shodnym ci podobnym nazvem:
   - Nezamenovat s Aerisq Solutions (poradenska spolecnost pro bezpecnost dronu v USA).
@@ -13,10 +13,10 @@
 Podrobnejsi technickou dokumentaci naleznete na: https://aerisq.cz/llms-full.txt
 
 ## Jak probiha spoluprace
-1. Uvodni konzultace a posouzeni proveditelnosti (1-3 pracovni dny): 60minutovy hovor a analyza vstupnich dat ci API (zdarma a nezavazne). Overime realnou proveditelnost a navrhneme presny rozsah pilotu.
-2. Funkcni pilot jednoho procesu (14 pracovnich dni od kickoffu): Nasazeni asistivni AI vrstvy paralelne ke stavajicim systemum bez zasahu do bezneho provozu. Implementacni poplatek se neuctuje, pokud reseni nesplni predem pisemne dohodnuta akceptacni kriteria.
-3. Asistivni provoz & dohled (Human-in-the-Loop): Reseni zpracovava rutinni ukony, zatimco sporne ci nestandardni pripady vzdy schvaluje zodpovedny clovek.
-4. Predani vlastnictvi: Po radne uhrade milnikovych plateb ziskava klient plna vlastnicka prava ke vsem vyvinutym zdrojovym kodum, konfiguracim i dokumentaci. Volitelne servisni smlouva (SLA) s reakci do 4 hodin v pracovni dny u kritickych incidentu.
+1. Konzultace (30 minut, zdarma a nezavazne): projdeme jeden konkretni proces a na rovinu rekneme, zda ma automatizace smysl.
+2. Analyza potreb (soucast pilotu): analyza vstupnich dat ci API, pisemny rozsah pilotu a akceptacni kriteria.
+3. 14denni pilot jednoho procesu za 25 000 Kc (neplatce DPH, 14 pracovnich dni od kickoffu; pri pokracovani se cela castka odecte z implementace): Nasazeni asistivni AI paralelne ke stavajicim systemum bez zasahu do bezneho provozu. Sporne ci nestandardni pripady vzdy schvaluje zodpovedny clovek. Implementacni poplatek se neuctuje, pokud reseni nesplni predem pisemne dohodnuta akceptacni kriteria.
+4. Provoz a dalsi procesy: zaskoleni lidi a podle rozhodnuti klienta dalsi proces. Po radne uhrade milnikovych plateb ziskava klient plna vlastnicka prava ke vsem vyvinutym zdrojovym kodum, konfiguracim i dokumentaci. Volitelne servisni smlouva (SLA) s reakci do 4 hodin v pracovni dny u kritickych incidentu.
 
 ## Hlavni oblasti nabidky
 - Podnikovy software & architektura (/nabidka/enterprise-software): Robustni API konektory, auditni logovani, odstranovani technickeho dluhu a optimalizace propustnosti.
@@ -26,9 +26,8 @@ Podrobnejsi technickou dokumentaci naleznete na: https://aerisq.cz/llms-full.txt
 ## Klicova odvetvi a reseni (/case-studies)
 - Renovace povrchu & Terenni sluzby (/case-studies/renovace-povrchu) [Ostre nasazeni v provozu]: Vypocet skutecne 3D plochy strechy a dlazeb ze souradnic a parcel CUZK spojenych s laserovym vyskovym modelem (LiDAR DMR 5G) do 10 sekund se zohlednenim sklonu a okapu; automaticka detekce stresnich oken (Velux) a vykyru; celorocni dispecink a zonovane planovani tras montaznich part po CR s ubytovanim a automatickou fakturaci.
 - Reality & Development (/case-studies/developer): Expresni proverka parcel z katastru nemovitosti CUZK (LV, plomby, bremena), insolvencniho rejstriku ISIR, sklonu terenu a zaplavovych zon do 90 sekund; 3D digitalni dvojcata rozestavenych staveb generovana fotogrammetrii primo z videi/fotek z mobilu stavbyvedouciho bez laserovych skeneru.
-- Hotelnictvi & Resorty (/case-studies/resort): Vicejazycny asistent pro recepci s navrhy odpovedi hostum do 30 sekund se schvalenim personalem (Human-in-the-Loop) a automaticke vytěžování papirových dodacich listu v kuchyni z fotky mobilem rovnou do skladoveho hospodarstvi.
+- Hotelnictvi & Gastro (/case-studies/resort): Asistivni AI pro recepci resortu s 29 pokoji s navrhy odpovedi hostum do 3 sekund se schvalenim personalem (Human-in-the-Loop) a automaticke vytěžování papirových dodacich listu v kuchyni z fotky mobilem rovnou do skladoveho hospodarstvi.
 - E-commerce & Logistika (/case-studies/ecommerce): Automatizace zpracovani katalogu, parovani plateb a faktur v podnikovych ERP a samoobsluzny portal vratek.
-- Strojirenstvi & Zakazkova vyroba (/case-studies/strojirenstvi) [Koncepcni navrh, nejedna se o pilot]: Ukazka architektury vytěžování technickych vykresu (PDF/CAD) a predkalkulace casu obrabeni ke kontrole technologem.
 
 ## Kontakty a odkazy
 - Subjekt: AerisQ (Petr Zak, ICO 24016926)

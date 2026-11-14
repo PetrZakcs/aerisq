@@ -3,6 +3,7 @@
 import { useEffect, useState, useRef, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { useLang } from "@/components/LangLink";
+import { isLockedHref } from "@/lib/nav";
 
 interface CommandItem {
   id: string;
@@ -35,7 +36,7 @@ export default function CommandMenu({
     {
       id: "audit",
       category: isCs ? "Doporučené akce" : "Quick Actions",
-      title: isCs ? "Domluvit 60min konzultaci" : "Book a 60-min consultation",
+      title: isCs ? "Domluvit 30min konzultaci" : "Book a 30-min consultation",
       subtitle: isCs ? "Nezávazná analýza 1 vašeho provozního procesu" : "Non-binding review of 1 specific process",
       href: isCs ? "/#audit" : "/en#audit",
       tag: isCs ? "KONZULTACE" : "CONSULTATION",
@@ -119,7 +120,7 @@ export default function CommandMenu({
     {
       id: "sec-hosp",
       category: isCs ? "Sektory & Odvětví" : "Industry Sectors",
-      title: isCs ? "Hotelnictví & Restaurace" : "Hotels & Restaurants",
+      title: isCs ? "Hotelnictví & Gastro" : "Hotels & Restaurants",
       subtitle: isCs ? "Integrace PMS, rezervačních systémů a personální směny" : "PMS integration, booking engines and shift scheduling",
       href: isCs ? "/obory/hotelnictvi-restaurace" : "/industries/hospitality",
     },
@@ -199,8 +200,9 @@ export default function CommandMenu({
     },
   ];
 
+  const visible = items.filter((item) => !isLockedHref(item.href));
   const filtered = query.trim()
-    ? items.filter((item) => {
+    ? visible.filter((item) => {
         const q = query.toLowerCase();
         return (
           item.title.toLowerCase().includes(q) ||
@@ -209,7 +211,7 @@ export default function CommandMenu({
           (item.tag && item.tag.toLowerCase().includes(q))
         );
       })
-    : items;
+    : visible;
 
   const handleSelect = useCallback(
     (item: CommandItem) => {
@@ -330,6 +332,7 @@ export default function CommandMenu({
           </svg>
           <input
             ref={inputRef}
+            autoComplete="off"
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}

@@ -28,8 +28,21 @@ export default function AboutPeople({ t }: { t: ReturnType<typeof getDictionary>
         </svg>
       ),
       tags: isEn
-        ? ["CTU & Charles Univ (MFF UK)", "Applied Machine Learning", "Local LLMs (Llama / DeepSeek)", "Private Cloud & On-Prem"]
-        : ["ČVUT & MFF UK", "Aplikované strojové učení", "Lokální LLM modely", "Privátní cloud nebo vlastní server"],
+        ? ["CTU & Charles Univ", "Ex-Avast AI research", "Models on your server", "Data stays in the company"]
+        : ["ČVUT & MFF UK", "Ex-Avast AI research", "Modely na vašem serveru", "Data zůstanou ve firmě"],
+    },
+    {
+      title: t.aboutFinopsTitle,
+      role: t.aboutFinopsRole,
+      desc: t.aboutFinopsDesc,
+      icon: (
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={accent} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+        </svg>
+      ),
+      tags: isEn
+        ? ["Low monthly costs", "Only what the model needs", "Replies in seconds", "No surprise bills"]
+        : ["Nízké měsíční náklady", "Modelu jen to podstatné", "Odpověď za pár sekund", "Žádné překvapivé faktury"],
     },
     {
       title: t.aboutAiTitle,
@@ -43,8 +56,8 @@ export default function AboutPeople({ t }: { t: ReturnType<typeof getDictionary>
         </svg>
       ),
       tags: isEn
-        ? ["CZU Geoinformatics", "Land Registry (CUZK)", "GIS Polygon Operations", "Satellite Remote Sensing"]
-        : ["ČZU geoinformatika", "Katastr nemovitostí (ČÚZK)", "GIS polygonální vrstvy", "Dálkový průzkum Země"],
+        ? ["CZU geoinformatics", "PhasQ & Speaso founder", "Land registry (ČÚZK)", "Maps and terrain"]
+        : ["ČZU geoinformatika", "Zakladatel PhasQ & Speaso", "Katastr nemovitostí (ČÚZK)", "Mapy a terén"],
     },
     {
       title: t.aboutSweTitle,
@@ -52,14 +65,27 @@ export default function AboutPeople({ t }: { t: ReturnType<typeof getDictionary>
       desc: t.aboutSweDesc,
       icon: (
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={accent} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <line x1="18" y1="20" x2="18" y2="10" />
-          <line x1="12" y1="20" x2="12" y2="4" />
-          <line x1="6" y1="20" x2="6" y2="14" />
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
         </svg>
       ),
       tags: isEn
-        ? ["Real Operations Experience", "Targeted Scoping & Root Cause", "Bottleneck Elimination", "Measurable ROI & Margin Gain"]
-        : ["Zkušenosti z reálných provozů", "Správné otázky místo dohadů", "Odhalení úzkých hrdel", "Měřitelná úspora nákladů"],
+        ? ["Ex-Avast cybersecurity", "STRV Design Academy", "GDPR by default", "Measurable savings"]
+        : ["Ex-Avast kyberbezpečnost", "STRV Design Academy", "GDPR jako samozřejmost", "Měřitelná úspora"],
+    },
+    {
+      title: t.aboutBizdevTitle,
+      role: t.aboutBizdevRole,
+      desc: t.aboutBizdevDesc,
+      icon: (
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={accent} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <rect x="2" y="7" width="20" height="14" rx="2" />
+          <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
+          <line x1="2" y1="13" x2="22" y2="13" />
+        </svg>
+      ),
+      tags: isEn
+        ? ["Business Developer", "Sales & Operations", "Process Mapping", "Team Adoption"]
+        : ["Business developer", "Obchod & provoz", "Mapování procesů", "Zavedení do praxe"],
     },
   ];
 
@@ -93,12 +119,74 @@ export default function AboutPeople({ t }: { t: ReturnType<typeof getDictionary>
       <h2 style={{ fontFamily: "'Geist', -apple-system, sans-serif", fontSize: "clamp(24px, 2.8vw, 36px)", fontWeight: 800, letterSpacing: "-.03em", margin: "0 0 14px", maxWidth: 840, lineHeight: 1.2 }}>
         {t.aboutTitle}
       </h2>
-      <p style={{ fontFamily: "'Geist', sans-serif", fontSize: "clamp(14.5px, 1.2vw, 16px)", color: "#a1a1aa", maxWidth: 820, lineHeight: 1.6, margin: "0 0 32px" }}>
+      <p style={{ fontFamily: "'Geist', sans-serif", fontSize: "clamp(14.5px, 1.2vw, 16px)", color: "#a1a1aa", maxWidth: 820, lineHeight: 1.6, margin: "0 0 28px" }}>
         {t.aboutSub}
       </p>
 
-      {/* 3 Pillar Spotlight Cards */}
-      <div className="m-stack" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(320px, 100%), 1fr))", gap: 18, marginBottom: 24, width: "100%", maxWidth: "100%", boxSizing: "border-box" }}>
+      {/* Chief of Speed style tech pedigree strip */}
+      <div
+        style={{
+          border: "1px solid rgba(255,255,255,0.08)",
+          borderRadius: 14,
+          padding: "16px 20px",
+          background: "linear-gradient(180deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.01) 100%)",
+          marginBottom: 28,
+        }}
+      >
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 10, marginBottom: 12 }}>
+          <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#a1a1aa", textTransform: "uppercase", letterSpacing: ".06em" }}>
+            {isEn ? "ENGINEERING BACKGROUND & PRODUCT ROOTS" : "ZKUŠENOSTI Z GLOBÁLNÍCH TECH FIREM A VLASTNÍCH AI STARTUPŮ"}
+          </span>
+          <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: accent, background: "rgba(52,211,153,0.1)", border: "1px solid rgba(52,211,153,0.25)", padding: "2px 8px", borderRadius: 4 }}>
+            {isEn ? "PROVEN TEAM PEDIGREE" : "OVĚŘENÝ INŽENÝRSKÝ TÝM"}
+          </span>
+        </div>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 10 }}>
+          {/* STRV */}
+          <div style={{ border: "1px solid rgba(255,255,255,0.06)", background: "rgba(255,255,255,0.02)", borderRadius: 10, padding: "10px 14px" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
+              <span style={{ fontWeight: 800, color: "#fff", fontFamily: "'Geist', sans-serif", fontSize: 14 }}>STRV</span>
+              <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 9.5, color: "#a1a1aa", background: "rgba(255,255,255,0.05)", padding: "1px 5px", borderRadius: 3 }}>Design Academy</span>
+            </div>
+            <div style={{ fontSize: 11.5, color: "#71717a", fontFamily: "'Geist', sans-serif" }}>
+              {isEn ? "Design academy & product UX standards" : "Design academy, špičkové UX a produktový design"}
+            </div>
+          </div>
+          {/* Avast AI */}
+          <div style={{ border: "1px solid rgba(255,255,255,0.06)", background: "rgba(255,255,255,0.02)", borderRadius: 10, padding: "10px 14px" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
+              <span style={{ fontWeight: 800, color: "#fff", fontFamily: "'Geist', sans-serif", fontSize: 14 }}>Avast</span>
+              <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 9.5, color: "#a1a1aa", background: "rgba(255,255,255,0.05)", padding: "1px 5px", borderRadius: 3 }}>AI Research</span>
+            </div>
+            <div style={{ fontSize: 11.5, color: "#71717a", fontFamily: "'Geist', sans-serif" }}>
+              {isEn ? "Applied AI researcher & ML models" : "AI researcher, strojové učení a výzkum modelů"}
+            </div>
+          </div>
+          {/* Avast Cybersec */}
+          <div style={{ border: "1px solid rgba(255,255,255,0.06)", background: "rgba(255,255,255,0.02)", borderRadius: 10, padding: "10px 14px" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
+              <span style={{ fontWeight: 800, color: "#fff", fontFamily: "'Geist', sans-serif", fontSize: 14 }}>Avast</span>
+              <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 9.5, color: "#a1a1aa", background: "rgba(255,255,255,0.05)", padding: "1px 5px", borderRadius: 3 }}>Cyber Security</span>
+            </div>
+            <div style={{ fontSize: 11.5, color: "#71717a", fontFamily: "'Geist', sans-serif" }}>
+              {isEn ? "Enterprise cyber security & perimeter audit" : "Kybernetická bezpečnost, ochrana dat a perimetru"}
+            </div>
+          </div>
+          {/* Speaso & PhasQ */}
+          <div style={{ border: "1px solid rgba(255,255,255,0.06)", background: "rgba(255,255,255,0.02)", borderRadius: 10, padding: "10px 14px" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
+              <span style={{ fontWeight: 800, color: accent, fontFamily: "'Geist', sans-serif", fontSize: 14 }}>Speaso · PhasQ</span>
+              <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 9.5, color: "#a1a1aa", background: "rgba(255,255,255,0.05)", padding: "1px 5px", borderRadius: 3 }}>AI Startups</span>
+            </div>
+            <div style={{ fontSize: 11.5, color: "#71717a", fontFamily: "'Geist', sans-serif" }}>
+              {isEn ? "Voice AI app & geospatial cadastral engine" : "Vlastní AI voice aplikace & geodatový engine"}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* 4 Pillar Spotlight Cards */}
+      <div className="m-stack" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(280px, 100%), 1fr))", gap: 18, marginBottom: 24, width: "100%", maxWidth: "100%", boxSizing: "border-box" }}>
         {cards.map((card, idx) => (
           <SpotlightCard
             key={card.title}
@@ -122,7 +210,7 @@ export default function AboutPeople({ t }: { t: ReturnType<typeof getDictionary>
                     {card.icon}
                   </div>
                   <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 12, fontWeight: 800, color: accent, letterSpacing: ".04em" }}>
-                    0{idx + 1} //
+                    0{idx + 1} {"//"}
                   </span>
                 </div>
                 <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10, color: "#d4d4d8", border: "1px solid rgba(255,255,255,0.12)", background: "rgba(255,255,255,0.04)", padding: "3px 8px", borderRadius: 4, letterSpacing: ".04em", textAlign: "right" }}>

@@ -97,7 +97,7 @@ export default function PilotShowcaseRow({ systems, lang }: PilotShowcaseRowProp
         </div>
 
         {/* Scroll Buttons */}
-        <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+        <div className="pilot-track-arrows" style={{ display: "flex", alignItems: "center", gap: 8 }}>
           <button
             type="button"
             onClick={() => scroll("left")}
@@ -150,7 +150,7 @@ export default function PilotShowcaseRow({ systems, lang }: PilotShowcaseRowProp
       {/* The Single Row Container */}
       <div
         ref={trackRef}
-        className="case-studies-track m-swipe"
+        className="case-studies-track m-swipe pilot-track"
         style={{
           display: "flex",
           flexDirection: "row",
@@ -271,7 +271,7 @@ export default function PilotShowcaseRow({ systems, lang }: PilotShowcaseRowProp
                 flex: 1,
               }}
             >
-              {cs.solutionPoints.slice(0, 3).map((point) => (
+              {cs.solutionPoints.slice(0, 2).map((point) => (
                 <li
                   key={point}
                   style={{

@@ -231,7 +231,7 @@
     <div class="grid-2" style="margin-bottom:16px">
       <div>
         <label class="mono" style="font-size:11px;color:var(--text-muted);display:block;margin-bottom:4px">Jméno a příjmení schvalovatele *</label>
-        <input type="text" id="signer-name" placeholder="Např. Jan Novák" required />
+        <input type="text" id="signer-name" name="name" autocomplete="name" placeholder="Např. Jan Novák" required />
       </div>
       <div>
         <label class="mono" style="font-size:11px;color:var(--text-muted);display:block;margin-bottom:4px">Pracovní pozice / Role *</label>
@@ -243,7 +243,7 @@
       </div>
       <div>
         <label class="mono" style="font-size:11px;color:var(--text-muted);display:block;margin-bottom:4px">Kontaktní e-mail pro fakturaci *</label>
-        <input type="email" id="signer-email" placeholder="jan.novak@firma.cz" required />
+        <input type="email" id="signer-email" name="email" autocomplete="email" placeholder="jan.novak@firma.cz" required />
       </div>
     </div>
 
