@@ -42,9 +42,9 @@ export default function PilotStickyCta({ isEn }: PilotStickyCtaProps) {
   return (
     <div className={`pl-sticky${visible ? " is-visible" : ""}`} aria-hidden={!visible}>
       <a href="#audit" className="pl-sticky-btn" tabIndex={visible ? 0 : -1}>
-        <span>{isEn ? "Book a free consultation" : "Domluvit konzultaci zdarma"}</span>
+        <span>{isEn ? "Book 20 minutes" : "Domluvit 20 minut"}</span>
         <span aria-hidden="true">→</span>
-        <span className="pl-sticker" aria-hidden="true">{isEn ? "30 MIN · FREE" : "30 MIN · ZDARMA"}</span>
+        <span className="pl-sticker" aria-hidden="true">{isEn ? "20 MIN" : "20 MIN"}</span>
       </a>
     </div>
   );

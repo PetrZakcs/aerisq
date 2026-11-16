@@ -429,7 +429,7 @@ const dict = {
       },
       {
         title: "Chcete AI hlavně kvůli PR nebo nálepce na webu",
-        desc: "Stavíme jen tam, kde je vidět výsledek v provozu: ušetřené hodiny, rychlejší nabídka nebo méně chyb. Pokud zatím nevíte, kterým procesem začít, nevadí. Právě to společně najdeme na 30minutové konzultaci zdarma.",
+        desc: "Stavíme jen tam, kde je vidět výsledek v provozu: ušetřené hodiny, rychlejší nabídka nebo méně chyb. Pokud zatím nevíte, kterým procesem začít, nevadí. Právě to společně najdeme na 20minutové konzultaci.",
       },
     ],
 

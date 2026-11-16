@@ -50,7 +50,7 @@ function ConsultCta({ isEn, note = true }: { isEn: boolean; note?: boolean }) {
   return (
     <div className="pl-cta" style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center" }}>
       <a href="#audit" className="pl-cta-btn">
-        <span>{isEn ? "Book a free 30-min consultation" : "Domluvit 30min konzultaci zdarma"}</span>
+        <span>{isEn ? "Book 20 minutes" : "Domluvit 20 minut"}</span>
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <line x1="5" y1="12" x2="19" y2="12" />
           <polyline points="12 5 19 12 12 19" />
@@ -96,11 +96,11 @@ export default async function PilotPage({
       tag: tx("OPTIMALIZACE", "OPTIMIZATION"),
       title: tx("Model vyladěný na vašich datech", "Model tuned on your real data"),
       desc: tx(
-        "Žádný obecný chatbot. AI asistenta natrénujeme na vašich reálných historických zakázkách, e-mailech nebo datech. Díky FinOps architektuře s token-cachingem dosahujeme odpovědí do 2 sekund s minimálními provozními náklady.",
-        "Not a generic bot. The assistant is tuned on your actual historical jobs, inquiries or documents. FinOps prompt-caching ensures responses under 2 seconds with negligible token costs.",
+        "Žádný obecný chatbot. AI asistenta natrénujeme na vašich reálných historických zakázkách, e-mailech nebo datech. Každé číslo a cenu kontrolují validační pravidla a schvaluje váš člověk.",
+        "Not a generic bot. The assistant is tuned on your actual historical jobs, inquiries or documents. Every number and price is verified by deterministic validation rules and human sign-off.",
       ),
       points: [
-        tx("Nulové halucinace v číslech a cenách", "Zero hallucination on numbers and pricing"),
+        tx("Každé číslo a cenu kontrolují validační pravidla a schvaluje váš člověk", "Every number and price is verified by validation rules and human sign-off"),
         tx("Token caching pro minimální měsíční náklady", "Token caching for minimal monthly operating costs"),
       ],
     },
@@ -124,7 +124,7 @@ export default async function PilotPage({
     {
       k: tx("Začátek", "Kickoff"),
       them: tx("Týdny placených analýz a složité zadávací řízení", "Weeks of paid analysis and complex specification briefs"),
-      us: tx("30min bezplatná konzultace, analýza je součástí pilotu", "Free 30-min call, process analysis included in the pilot"),
+      us: tx("20min úvodní hovor, analýza je součástí pilotu", "20-min intro call, process analysis included in the pilot"),
     },
     {
       k: tx("První funkční verze", "First working software"),
@@ -220,8 +220,9 @@ export default async function PilotPage({
     },
   ];
 
-  // Built production systems proof (5 featured case studies + 10 more projects)
+  // Built production systems proof
   const PILOT_ORDER = [
+    "strojirenstvi",
     "developer",
     "resort",
     "renovace-povrchu",
@@ -294,7 +295,7 @@ export default async function PilotPage({
                     14 {tx("pracovních dnů", "business days")}
                   </div>
                   <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 11.5, color: "#a1a1aa", lineHeight: 1.4 }}>
-                    {tx("Garantované spuštění na vašich datech", "Guaranteed launch on your real data")}
+                    {tx("Spuštění na vašich datech · jinak pracujeme bez navýšení ceny", "Live on your data · or we keep working at no extra cost")}
                   </div>
                 </div>
 
@@ -333,10 +334,10 @@ export default async function PilotPage({
                   }}
                 >
                   <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 13.5, fontWeight: 800, color: "#fafafa" }}>
-                    5 {tx("ověřených projektů", "verified projects")}
+                    {tx("Dodané systémy", "Delivered systems")}
                   </div>
                   <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 11.5, color: "#a1a1aa", lineHeight: 1.4 }}>
-                    {tx("Developer, hotel, povrchy, reality, e-commerce", "Developer, hotel, surfaces, reality, e-commerce")}
+                    {tx("Strojírenství, hotely, developer, reality, e-commerce", "Machining, hotels, developer, reality, e-commerce")}
                   </div>
                 </div>
 
@@ -354,12 +355,94 @@ export default async function PilotPage({
                   }}
                 >
                   <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 13.5, fontWeight: 800, color: accent }}>
-                    {tx("20+ projektů v realizaci", "20+ systems & pipelines")}
+                    100% {tx("váš kód i data", "your code & data")}
                   </div>
                   <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 11.5, color: "#a1a1aa", lineHeight: 1.4 }}>
-                    {tx("Ostré provozy a privátní piloty", "Live deployments & private pilots")}
+                    {tx("Bez licencí za uživatele a bez vendor lock-in", "Zero per-seat licences, zero vendor lock-in")}
                   </div>
                 </div>
+              </div>
+            </div>
+          </section>
+
+          {/* ── VIDEO SHOWCASE BLOCK (UNDER HERO) ── */}
+          <section
+            style={{
+              maxWidth: 960,
+              margin: "0 auto clamp(40px, 5vw, 68px)",
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              textAlign: "center",
+            }}
+          >
+            <div style={{ marginBottom: 12 }}>
+              <Eyebrow>{tx("VIDEO UKÁZKA · 3 MINUTY", "VIDEO WALKTHROUGH · 3 MINUTES")}</Eyebrow>
+            </div>
+
+            <h2
+              style={{
+                fontFamily: "'Geist', sans-serif",
+                fontSize: "clamp(22px, 2.6vw, 32px)",
+                fontWeight: 800,
+                letterSpacing: "-0.03em",
+                margin: "0 0 10px",
+                color: "#fafafa",
+              }}
+            >
+              {tx("Jak asistivní AI funguje v reálném provozu firmy", "How assistive AI operates in real company workflows")}
+            </h2>
+
+            <p style={{ color: "#a1a1aa", fontSize: 14.5, lineHeight: 1.55, margin: "0 auto 24px", maxWidth: 640 }}>
+              {tx(
+                "Žádná teorie ani generické sliby. Krátká ukázka toho, jak asistent připraví strukturovaný podklad z e-mailu či technického výkresu a váš člověk ho autorizuje jedním klikem.",
+                "No theory. A concise walkthrough showing how the assistant structures data from emails or drawings and your staff approves each step in one click.",
+              )}
+            </p>
+
+            {/* Video Frame Placeholder */}
+            <div
+              style={{
+                width: "100%",
+                aspectRatio: "16 / 9",
+                borderRadius: 18,
+                overflow: "hidden",
+                position: "relative",
+                background: "radial-gradient(ellipse 80% 60% at 50% 40%, rgba(52,211,153,0.12) 0%, rgba(10,14,12,0.98) 75%)",
+                border: "1px solid rgba(52,211,153,0.3)",
+                boxShadow: "0 25px 60px -20px rgba(0,0,0,0.8), 0 0 40px rgba(52,211,153,0.08)",
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                justifyContent: "center",
+                padding: 24,
+              }}
+            >
+              <div
+                style={{
+                  width: 68,
+                  height: 68,
+                  borderRadius: "50%",
+                  background: "rgba(52,211,153,0.18)",
+                  border: "1px solid rgba(52,211,153,0.5)",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  color: accent,
+                  marginBottom: 14,
+                  boxShadow: "0 0 28px rgba(52,211,153,0.35)",
+                }}
+              >
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" style={{ marginLeft: 3 }}>
+                  <polygon points="5 3 19 12 5 21 5 3" />
+                </svg>
+              </div>
+
+              <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 13, fontWeight: 700, color: "#ffffff", letterSpacing: ".04em" }}>
+                {tx("PŘIPRAVUJEME OSTRÉ VIDEO Z PROVOZU", "PRODUCTION VIDEO COMING SOON")}
+              </div>
+              <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 12, color: "#a1a1aa", marginTop: 4 }}>
+                {tx("Zpracování zakázky · Čtení výkresů · 1-klik autorizace do ERP", "Order processing · Drawing OCR · 1-click ERP approval")}
               </div>
             </div>
           </section>
@@ -599,7 +682,7 @@ export default async function PilotPage({
               </ul>
 
               <a href="#audit" className="pl-speed-btn">
-                <span>{tx("Domluvit 30min konzultaci zdarma", "Schedule free 30-min consultation")}</span>
+                <span>{tx("Domluvit 20 minut", "Book 20 minutes")}</span>
                 <span aria-hidden="true">→</span>
               </a>
 
@@ -643,8 +726,8 @@ export default async function PilotPage({
 
               <p style={{ fontFamily: "'Geist', sans-serif", fontSize: 14, color: "#d4d4d8", lineHeight: 1.6, margin: 0, maxWidth: 840 }}>
                 {tx(
-                  "Pilot vás nestojí nic navíc: pokud se rozhodnete pokračovat, celá částka se započte jako záloha. Pokud se rozhodnete nepokračovat, máte hotovou analýzu, přesná měření a nulové další závazky. Kód je po úhradě milníků váš.",
-                  "The pilot costs you nothing extra: if you proceed, the fee acts as a deposit. If you decide not to proceed, you retain the analysis, operational metrics, and zero further commitments. Source code is yours upon settlement.",
+                  "Když pokračujete, pilot vás nestojí nic navíc: celá částka 25 000 Kč se 100% započte jako záloha do implementace. Pokud se rozhodnete nepokračovat, máte hotovou analýzu, přesná měření a nulové další závazky. Kód je po úhradě milníků váš.",
+                  "If you continue, the pilot costs you nothing extra: the entire 25,000 CZK fee is 100% credited against full implementation. If you decide not to proceed, you retain the analysis, operational metrics, and zero further commitments. Source code is yours upon settlement.",
                 )}
               </p>
             </div>
