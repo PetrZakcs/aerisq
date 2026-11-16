@@ -121,8 +121,8 @@ export default function PilotShowcaseRow({ systems, lang }: PilotShowcaseRowProp
           />
           <span>
             {isEn
-              ? "5 live case studies + 10 more systems in build (20+ total)"
-              : "5 ověřených ukázek + 10 dalších projektů v ostrém běhu (celkem 20+)"}
+              ? "5 featured case studies + 15 more systems under NDA (20+ total)"
+              : "5 veřejných případových studií + 15 dalších projektů pod NDA (celkem 20+)"}
           </span>
         </div>
 
@@ -447,7 +447,7 @@ export default function PilotShowcaseRow({ systems, lang }: PilotShowcaseRowProp
             </div>
 
             <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 24, fontWeight: 900, color: "#ffffff", letterSpacing: "-0.02em" }}>
-              +10 <span style={{ color: accent }}>DALŠÍCH</span>
+              +15 <span style={{ color: accent }}>{isEn ? "MORE" : "DALŠÍCH"}</span>
             </div>
             <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 10.5, color: "#a1a1aa", marginTop: 4 }}>
               {isEn ? "Automotive, retail, manufacturing & finance" : "Výroba, velkoobchod, automotive & právo"}
