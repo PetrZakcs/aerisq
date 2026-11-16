@@ -863,11 +863,20 @@ body.app-mode .pub-bar,body.app-mode .pub-fab,body.m-mode .pub-fab{display:none}
 <div id="rb"></div>
 <script>
 /* ============ nastavení dema ============ */
+// Dynamické parametry VIP simulace
+const _up = new URLSearchParams(window.location.search);
+const _rCustom = parseInt(_up.get('rooms') || '0', 10);
+const _inqCustom = parseInt(_up.get('inquiries') || '0', 10);
+const _prCustom = parseInt(_up.get('price') || '0', 10);
+const _clCustom = (_up.get('client') || '').trim();
+
 // Rychlost simulací: 1 = realistické tempo, 0.5 = dvakrát rychleji.
 const SPEED = 1;
 // Označení ukázky: štítek v aplikaci a poznámka dole v Přehledu.
 const DEMO_LABEL = true;
-const DEMO_NOTE = 'Ukázka operačního systému pro menší resort s 29 pokoji, restaurací, wellness a sály pro akce. Všechna čísla v ukázce jsou modelová.';
+const DEMO_NOTE = _clCustom
+  ? `Ukázka operačního systému pro ${_clCustom} přizpůsobená na ${_rCustom > 0 ? _rCustom : 29} pokojů a ${_inqCustom > 0 ? _inqCustom : 60} poptávek měsíčně. Všechna čísla jsou modelována na míru.`
+  : 'Ukázka operačního systému pro menší resort s 29 pokoji, restaurací, wellness a sály pro akce. Všechna čísla v ukázce jsou modelová.';
 
 const $ = s => document.querySelector(s);
 const NF = new Intl.NumberFormat('cs-CZ');
@@ -912,7 +921,7 @@ const ic = (n,cls='',st='') => `<svg class="i ${cls}" ${st?`style="${st}"`:''} v
 const MARK = '<div class="brand-mark"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 13 8 3l5.5 10"/><path d="M5.2 9.2h5.6"/></svg></div>';
 
 /* ============ HOTEL ============ */
-const ROOMS = 29;
+const ROOMS = (_rCustom > 0 && _rCustom <= 1000) ? _rCustom : 29;
 const OCC_DOW = [.44,.61,.66,.59,.81,.88,.41];   // Modelová obsazenost resortu s firemními akcemi uprostřed týdne
 // stav v rezervačním systému od dneška (28. 10. svátek, 29.–30. 10. podzimní prázdniny)
 const BOOKED = [.41,.71,.66,.68,.84,.93,.47,.33,.31,.36,.44,.82,.9,.38];

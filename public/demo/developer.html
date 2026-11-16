@@ -1008,6 +1008,11 @@ function invoices(P){
     if(age<=2 && !i.mobile && APPROVED.has(i.no)) i.st='Schváleno'; });
   return out;
 }
+const _upDev = new URLSearchParams(window.location.search);
+const _uCustom = parseInt(_upDev.get('units') || '0', 10);
+const _inqDev = parseInt(_upDev.get('inquiries') || '0', 10);
+const _clDev = (_upDev.get('client') || '').trim();
+
 const UNITS = [
   ['Pekařská 14, Olomouc','1','2+kk',48,14500,2600,'Nájemník P-1','2027-06-30','14. 10.'],
   ['Pekařská 14, Olomouc','2','2+1',61,16200,2900,'Nájemník P-2','2027-02-28','13. 10.'],
@@ -1028,8 +1033,14 @@ const UNITS = [
   ['Sokolská třída 21, Ostrava','5','2+1',57,13000,3900,'Nájemník S-5','2027-04-30','14. 10.'],
   ['Sokolská třída 21, Ostrava','6','3+kk',70,15500,4100,'Nájemník S-6','2026-12-31','15. 10.'],
 ].map(([b,u,disp,m2,rent,adv,who,to,paid])=>({b,u,disp,m2,rent,adv,who,to:to?D(to):null,paid}));
-const U = (()=>{ const occ = UNITS.filter(u=>u.who); const due = occ.reduce((a,u)=>a+u.rent+u.adv,0); const unpaid = occ.filter(u=>!u.paid).reduce((a,u)=>a+u.rent+u.adv,0);
-  return {total:UNITS.length, occupied:occ.length, due, paid:due-unpaid, overdue:unpaid, paidCount:occ.filter(u=>u.paid).length}; })();
+const U = (()=>{ 
+  const occ = UNITS.filter(u=>u.who); 
+  const totalCount = _uCustom > 0 ? _uCustom : UNITS.length;
+  const occCount = _uCustom > 0 ? Math.round(_uCustom * 0.88) : occ.length;
+  const due = occ.reduce((a,u)=>a+u.rent+u.adv,0) * (_uCustom > 0 ? (_uCustom / UNITS.length) : 1); 
+  const unpaid = occ.filter(u=>!u.paid).reduce((a,u)=>a+u.rent+u.adv,0) * (_uCustom > 0 ? (_uCustom / UNITS.length) : 1);
+  return {total:totalCount, occupied:occCount, due, paid:due-unpaid, overdue:unpaid, paidCount:occCount}; 
+})();
 let TICKETS = [
   {id:'T-118', title:'Kapající baterie v kuchyni', unit:'Pekařská 14 / byt 4', who:'Nájemník P-4', st:'Termín', tech:'Instalatér', slot:'út 27. 10., 9:00–11:00', auto:true},
   {id:'T-117', title:'Nefunkční domovní zvonek', unit:'Pražská třída 52 / byt 2', who:'Nájemník H-2', st:'Přiřazeno', tech:'Elektrikář', slot:'čeká na potvrzení dodavatele', auto:true},

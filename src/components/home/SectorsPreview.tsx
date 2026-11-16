@@ -20,7 +20,7 @@ const METRICS = {
       kpi: "LAND DUE-DILIGENCE & LIDAR",
       label: "Cadastre, flood zones, liens & 3D LiDAR in one overview",
     },
-    demoHref: "/demo/developer",
+    demoHref: "#audit",
   },
   hospitality: {
     cs: {
@@ -33,7 +33,7 @@ const METRICS = {
       kpi: "GUEST INBOX & INVENTORY",
       label: "Multilingual guest reply ready for front-desk approval",
     },
-    demoHref: "/demo/resort",
+    demoHref: "#audit",
   },
   ecommerce: {
     cs: {
@@ -46,7 +46,7 @@ const METRICS = {
       kpi: "AUTONOMOUS RETURNS & WMS",
       label: "Return verified and credit note drafted in ERP",
     },
-    demoHref: "/demo/ecommerce",
+    demoHref: "#audit",
   },
   manufacturing: {
     cs: {
@@ -59,7 +59,7 @@ const METRICS = {
       kpi: "CAD DRAWING COSTING",
       label: "Cost draft from engineering drawings for review",
     },
-    demoHref: "/demo/strojirenstvi",
+    demoHref: "#audit",
   },
 };
 // Card badges differ per language, so map both to the same sector
@@ -242,23 +242,23 @@ export default function SectorsPreview({ t }: { t: ReturnType<typeof getDictiona
                   >
                     {lang === "en" ? "Explore the solution →" : "Prozkoumat řešení →"}
                   </Link>
-                  <Link
-                    href={`${metric.demoHref}${lang === "en" ? "?lang=en" : ""}`}
+                  <a
+                    href="#audit"
                     className="card-link-above"
                     style={{
                       fontFamily: "'Geist Mono', monospace",
                       fontSize: 11,
-                      color: "#fafafa",
+                      color: accent,
                       textDecoration: "none",
-                      border: "1px solid rgba(255,255,255,0.12)",
+                      border: "1px solid rgba(52,211,153,0.3)",
                       borderRadius: 4,
                       padding: "4px 9px",
-                      background: "rgba(255,255,255,0.04)",
+                      background: "rgba(52,211,153,0.06)",
                       transition: "all .15s ease",
                     }}
                   >
-                    {lang === "en" ? "Live demo" : "Živé demo"}
-                  </Link>
+                    {lang === "en" ? "Demo on request" : "Ukázka na míru"}
+                  </a>
                 </div>
                 )}
               </div>

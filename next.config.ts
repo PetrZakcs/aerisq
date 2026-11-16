@@ -63,11 +63,11 @@ const nextConfig: NextConfig = {
         },
       ],
       afterFiles: [
+        { source: "/demo/:slug", destination: "/demo/:slug.html" },
         { source: "/en", destination: "/?lang=en" },
         { source: "/admin", destination: "/admin.html" },
         { source: "/portal", destination: "/portal.html" },
         { source: "/offer", destination: "/offer.html" },
-        { source: "/demo/:slug", destination: "/demo/:slug.html" },
         { source: "/industries", destination: "/obory?lang=en" },
         { source: "/services", destination: "/nabidka?lang=en" },
         { source: "/services/:slug", destination: "/nabidka/:slug?lang=en" },

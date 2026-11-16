@@ -172,7 +172,7 @@ export default async function TermsPage({
                   </p>
                   <ul style={{ paddingLeft: 20, margin: 0 }}>
                     <li>
-                      <strong>Cena pilotu:</strong> pevně <strong>25 000 Kč</strong>. AerisQ není plátcem DPH, cena je tedy konečná. Cena zahrnuje analýzu potřeb Objednatele (prověření dat a rozhraní, písemná akceptační kritéria) a první funkční automatizaci jednoho procesu dodanou do 14 pracovních dnů od kickoffu. Cena je splatná na základě vystavené faktury.
+                      <strong>Cena pilotu:</strong> pevně <strong>25 000 Kč</strong>. Cena zahrnuje analýzu potřeb Objednatele (prověření dat a rozhraní, písemná akceptační kritéria) a první funkční automatizaci jednoho procesu dodanou do 14 pracovních dnů od kickoffu. Cena je splatná na základě vystavené faktury.
                     </li>
                     <li>
                       <strong>Započtení ceny pilotu:</strong> pokud Objednatel na pilot naváže objednávkou implementace, <strong>cena pilotu 25 000 Kč se v plné výši odečte z ceny implementace</strong>.

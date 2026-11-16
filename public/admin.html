@@ -163,76 +163,178 @@
   </sc-if>
 
   <sc-if value="{{ isVipDemoModalOpen }}" hint-placeholder-val="{{ false }}">
-    <div style="position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(8px);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px" onClick="{{ closeVipDemoModal }}">
-      <div style="background:#0d0d0f;border:1px solid rgba(52,211,153,.35);border-radius:12px;width:100%;max-width:680px;max-height:92vh;overflow-y:auto;box-shadow:0 25px 60px rgba(0,0,0,.9);color:#fafafa" onClick="event.stopPropagation()">
-        <div style="display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid rgba(255,255,255,.1);background:#0a0a0a">
+    <div style="position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.85);backdrop-filter:blur(8px);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto">
+      <div style="background:#0d0d0f;border:1px solid rgba(52,211,153,.4);border-radius:12px;width:100%;max-width:760px;max-height:92vh;overflow-y:auto;box-shadow:0 25px 60px rgba(0,0,0,.95);color:#fafafa;display:flex;flex-direction:column">
+        
+        <!-- Header -->
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:18px 24px;border-bottom:1px solid rgba(255,255,255,.1);background:#08080a">
           <div style="display:flex;align-items:center;gap:10px">
-            <span style="font-size:18px">🔗</span>
+            <span style="font-size:20px">🛠️</span>
             <div>
-              <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399;font-weight:700;letter-spacing:.04em">// EXKLUZIVNÍ NÁHLED PRO KLIENTA</div>
-              <strong style="font-size:16px;color:#fafafa">Generátor odemčeného VIP dema</strong>
+              <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399;font-weight:700;letter-spacing:.05em">// AERISQ VIP DEMO & SIMULATION BUILDER</div>
+              <strong style="font-size:16px;color:#fafafa">Stavba odemčeného dema na míru pro klienta</strong>
             </div>
           </div>
-          <button onClick="{{ closeVipDemoModal }}" style="background:none;border:none;color:#71717a;font-size:18px;cursor:pointer">✕</button>
+          <button onClick="{{ closeVipDemoModal }}" style="background:none;border:none;color:#71717a;font-size:20px;cursor:pointer;padding:4px 8px;line-height:1">✕</button>
         </div>
 
-        <div style="padding:22px;background:#050505;display:flex;flex-direction:column;gap:18px">
-          <div style="font-size:12.5px;color:#a1a1aa;line-height:1.5;background:rgba(52,211,153,.06);border:1px solid rgba(52,211,153,.2);padding:12px 14px;border-radius:6px">
-            💡 Tento odkaz otevře klientovi <strong>100% odemčenou ukázku</strong> bez nutnosti zadávat e-mail, heslo nebo registraci. Odkaz je kryptograficky podepsaný přímo pro jeho firmu s časovou platností.
+        <div style="padding:22px 24px;background:#050505;display:flex;flex-direction:column;gap:20px">
+          <div style="font-size:12.5px;color:#a1a1aa;line-height:1.5;background:rgba(52,211,153,.07);border:1px solid rgba(52,211,153,.25);padding:12px 16px;border-radius:6px">
+            💡 <strong>100% odemčený interaktivní přístup:</strong> Odkaz otevře klientovi odemčenou ukázku bez zadávání hesla nebo e-mailu. Všechna čísla se přepočítají na míru jeho provozu.
           </div>
 
-          <!-- Sector Selector -->
+          <!-- KROK 1: Výběr oboru / systému -->
           <div>
-            <label style="display:block;font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;margin-bottom:8px">1. ODVĚTVÍ / DEMO</label>
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px">
+            <label style="display:block;font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399;font-weight:700;margin-bottom:8px;letter-spacing:.04em">1. VYBERTE ODVĚTVÍ / SYSTÉM</label>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px">
               <sc-for list="{{ vipDemoSectors }}" as="sec" hint-placeholder-count="4">
                 <button type="button" onClick="{{ sec.onSelect }}" style="{{ sec.style }}">{{ sec.label }}</button>
               </sc-for>
             </div>
           </div>
 
-          <!-- Client Name -->
-          <div>
-            <label style="display:block;font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;margin-bottom:8px">2. JMÉNO KLIENTA NEBO NÁZEV FIRMY</label>
-            <input type="text" value="{{ vipDemoClientName }}" onInput="{{ onVipDemoClientNameChange }}" placeholder="např. Kovovýroba Novák s.r.o. nebo Jan Dvořák" style="width:100%;box-sizing:border-box;background:#000;border:1px solid rgba(255,255,255,.18);color:#fafafa;padding:10px 14px;border-radius:6px;font-size:13px;outline:none" />
-          </div>
-
-          <!-- Expiration Days -->
-          <div>
-            <label style="display:block;font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;margin-bottom:8px">3. PLATNOST ODKAZU</label>
-            <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <sc-for list="{{ vipDemoExpiryOptions }}" as="opt" hint-placeholder-count="4">
-                <button type="button" onClick="{{ opt.onSelect }}" style="{{ opt.style }}">{{ opt.label }}</button>
-              </sc-for>
+          <!-- KROK 2: Identifikace klienta & Platnost -->
+          <div style="display:grid;grid-template-columns:1.8fr 1fr;gap:12px">
+            <div>
+              <label style="display:block;font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;margin-bottom:8px">2. NÁZEV FIRMY NEBO JMÉNO KLIENTA</label>
+              <input type="text" value="{{ vipDemoClientName }}" onInput="{{ onVipDemoClientNameChange }}" placeholder="např. Hotel Zlatá Hvězda s.r.o. nebo Jan Dvořák" style="width:100%;box-sizing:border-box;background:#000;border:1px solid rgba(255,255,255,.18);color:#fafafa;padding:10px 14px;border-radius:6px;font-size:13px;outline:none" />
+            </div>
+            <div>
+              <label style="display:block;font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;margin-bottom:8px">PLATNOST ODKAZU</label>
+              <div style="display:flex;gap:6px;flex-wrap:wrap">
+                <sc-for list="{{ vipDemoExpiryOptions }}" as="opt" hint-placeholder-count="4">
+                  <button type="button" onClick="{{ opt.onSelect }}" style="{{ opt.style }}">{{ opt.label }}</button>
+                </sc-for>
+              </div>
             </div>
           </div>
 
-          <!-- Generated Link -->
+          <!-- KROK 3: Parametry simulace podle zvoleného oboru -->
+          <div style="background:rgba(255,255,255,.02);border:1px solid rgba(52,211,153,.3);border-radius:8px;padding:16px 18px">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px">
+              <label style="font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#34d399;font-weight:700;letter-spacing:.04em">3. KALIBRACE SIMULACE NA ČÍSLECH KLIENTA</label>
+              <span style="font-size:11px;color:#71717a;font-family:'JetBrains Mono',monospace">Upravte parametry nebo zvolte rychlou předvolbu:</span>
+            </div>
+
+            <!-- Sekce pro Resort & Hotel -->
+            <sc-if value="{{ isVipResortSector }}" hint-placeholder-val="{{ true }}">
+              <div>
+                <div style="display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap">
+                  <button type="button" onClick="{{ onApplyPresetResortBoutique }}" style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.15);color:#d4d4d8;padding:4px 10px;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:10.5px;cursor:pointer">Boutique hotel (16 pokojů)</button>
+                  <button type="button" onClick="{{ onApplyPresetResortWellness }}" style="background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.35);color:#34d399;padding:4px 10px;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:10.5px;cursor:pointer;font-weight:700">Wellness resort (45 pokojů) ★</button>
+                  <button type="button" onClick="{{ onApplyPresetResortHotel }}" style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.15);color:#d4d4d8;padding:4px 10px;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:10.5px;cursor:pointer">Větší hotel (90 pokojů)</button>
+                </div>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+                  <div>
+                    <label style="display:block;font-size:11px;color:#a1a1aa;margin-bottom:4px">Počet pokojů / lůžek:</label>
+                    <input type="number" value="{{ vipDemoRooms }}" onInput="{{ onVipDemoRoomsChange }}" style="width:100%;box-sizing:border-box;background:#000;border:1px solid rgba(255,255,255,.2);color:#34d399;padding:8px 12px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700" />
+                  </div>
+                  <div>
+                    <label style="display:block;font-size:11px;color:#a1a1aa;margin-bottom:4px">Poptávek pobytů měsíčně:</label>
+                    <input type="number" value="{{ vipDemoInquiries }}" onInput="{{ onVipDemoInquiriesChange }}" style="width:100%;box-sizing:border-box;background:#000;border:1px solid rgba(255,255,255,.2);color:#34d399;padding:8px 12px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700" />
+                  </div>
+                  <div>
+                    <label style="display:block;font-size:11px;color:#a1a1aa;margin-bottom:4px">Průměrná cena pokoje (Kč/noc):</label>
+                    <input type="number" value="{{ vipDemoRoomPrice }}" onInput="{{ onVipDemoRoomPriceChange }}" style="width:100%;box-sizing:border-box;background:#000;border:1px solid rgba(255,255,255,.2);color:#fafafa;padding:8px 12px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:13px" />
+                  </div>
+                </div>
+              </div>
+            </sc-if>
+
+            <!-- Sekce pro Reality & Development -->
+            <sc-if value="{{ isVipDeveloperSector }}" hint-placeholder-val="{{ false }}">
+              <div>
+                <div style="display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap">
+                  <button type="button" onClick="{{ onApplyPresetDevBroker }}" style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.15);color:#d4d4d8;padding:4px 10px;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:10.5px;cursor:pointer">Makléř / Menší RK (12 jednotek)</button>
+                  <button type="button" onClick="{{ onApplyPresetDevProject }}" style="background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.35);color:#34d399;padding:4px 10px;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:10.5px;cursor:pointer;font-weight:700">Rezidenční projekt (42 bytů) ★</button>
+                  <button type="button" onClick="{{ onApplyPresetDevAgency }}" style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.15);color:#d4d4d8;padding:4px 10px;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:10.5px;cursor:pointer">Velká RK / Developer (140 jednotek)</button>
+                </div>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+                  <div>
+                    <label style="display:block;font-size:11px;color:#a1a1aa;margin-bottom:4px">Nemovitostí / bytů v nabídce:</label>
+                    <input type="number" value="{{ vipDemoUnits }}" onInput="{{ onVipDemoUnitsChange }}" style="width:100%;box-sizing:border-box;background:#000;border:1px solid rgba(255,255,255,.2);color:#34d399;padding:8px 12px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700" />
+                  </div>
+                  <div>
+                    <label style="display:block;font-size:11px;color:#a1a1aa;margin-bottom:4px">Poptávek zájemců měsíčně:</label>
+                    <input type="number" value="{{ vipDemoInquiries }}" onInput="{{ onVipDemoInquiriesChange }}" style="width:100%;box-sizing:border-box;background:#000;border:1px solid rgba(255,255,255,.2);color:#34d399;padding:8px 12px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700" />
+                  </div>
+                  <div>
+                    <label style="display:block;font-size:11px;color:#a1a1aa;margin-bottom:4px">Průměrná hodnota bytu (Kč):</label>
+                    <input type="number" value="{{ vipDemoRoomPrice }}" onInput="{{ onVipDemoRoomPriceChange }}" style="width:100%;box-sizing:border-box;background:#000;border:1px solid rgba(255,255,255,.2);color:#fafafa;padding:8px 12px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:13px" />
+                  </div>
+                </div>
+              </div>
+            </sc-if>
+
+            <!-- Sekce pro E-commerce -->
+            <sc-if value="{{ isVipEcommerceSector }}" hint-placeholder-val="{{ false }}">
+              <div>
+                <div style="display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap">
+                  <button type="button" onClick="{{ onApplyPresetEcomSmall }}" style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.15);color:#d4d4d8;padding:4px 10px;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:10.5px;cursor:pointer">Menší e-shop (1 200 obj./měs)</button>
+                  <button type="button" onClick="{{ onApplyPresetEcomGrowing }}" style="background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.35);color:#34d399;padding:4px 10px;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:10.5px;cursor:pointer;font-weight:700">Rostoucí e-shop (4 500 obj.) ★</button>
+                  <button type="button" onClick="{{ onApplyPresetEcomLarge }}" style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.15);color:#d4d4d8;padding:4px 10px;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:10.5px;cursor:pointer">Velký e-shop (15 000 obj.)</button>
+                </div>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+                  <div>
+                    <label style="display:block;font-size:11px;color:#a1a1aa;margin-bottom:4px">Objednávek / expedic měsíčně:</label>
+                    <input type="number" value="{{ vipDemoOrders }}" onInput="{{ onVipDemoOrdersChange }}" style="width:100%;box-sizing:border-box;background:#000;border:1px solid rgba(255,255,255,.2);color:#34d399;padding:8px 12px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700" />
+                  </div>
+                  <div>
+                    <label style="display:block;font-size:11px;color:#a1a1aa;margin-bottom:4px">Vratek & dotazů měsíčně:</label>
+                    <input type="number" value="{{ vipDemoInquiries }}" onInput="{{ onVipDemoInquiriesChange }}" style="width:100%;box-sizing:border-box;background:#000;border:1px solid rgba(255,255,255,.2);color:#34d399;padding:8px 12px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700" />
+                  </div>
+                </div>
+              </div>
+            </sc-if>
+
+            <!-- Sekce pro Strojírenství -->
+            <sc-if value="{{ isVipStrojirenstviSector }}" hint-placeholder-val="{{ false }}">
+              <div>
+                <div style="display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap">
+                  <button type="button" onClick="{{ onApplyPresetStrojSmall }}" style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.15);color:#d4d4d8;padding:4px 10px;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:10.5px;cursor:pointer">Kovovýroba (15 výkresů/týden)</button>
+                  <button type="button" onClick="{{ onApplyPresetStrojCnc }}" style="background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.35);color:#34d399;padding:4px 10px;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:10.5px;cursor:pointer;font-weight:700">CNC obrobna (35 výkresů) ★</button>
+                  <button type="button" onClick="{{ onApplyPresetStrojLarge }}" style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.15);color:#d4d4d8;padding:4px 10px;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:10.5px;cursor:pointer">Velká strojírna (80 výkresů)</button>
+                </div>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+                  <div>
+                    <label style="display:block;font-size:11px;color:#a1a1aa;margin-bottom:4px">Výkresů / poptávek týdně:</label>
+                    <input type="number" value="{{ vipDemoDrawings }}" onInput="{{ onVipDemoDrawingsChange }}" style="width:100%;box-sizing:border-box;background:#000;border:1px solid rgba(255,255,255,.2);color:#34d399;padding:8px 12px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700" />
+                  </div>
+                  <div>
+                    <label style="display:block;font-size:11px;color:#a1a1aa;margin-bottom:4px">Doba manuálního nacenění (hod/výkres):</label>
+                    <input type="number" step="0.5" value="{{ vipDemoQuotingHours }}" onInput="{{ onVipDemoQuotingHoursChange }}" style="width:100%;box-sizing:border-box;background:#000;border:1px solid rgba(255,255,255,.2);color:#fafafa;padding:8px 12px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:13px" />
+                  </div>
+                </div>
+              </div>
+            </sc-if>
+          </div>
+
+          <!-- KROK 4: Vygenerovaný odkaz a akce -->
           <div style="border-top:1px solid rgba(255,255,255,.1);padding-top:16px">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-              <label style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399;font-weight:700">4. VYGENEROVANÝ VIP ODKAZ</label>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:8px">
+              <label style="font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#34d399;font-weight:700">4. PERSONALIZOVANÝ VIP ODKAZ SE SIMULACÍ</label>
               <sc-if value="{{ vipDemoHasUrl }}" hint-placeholder-val="{{ true }}">
-                <a href="{{ vipDemoGeneratedUrl }}" target="_blank" rel="noopener" style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#a1a1aa;text-decoration:underline">Otevřít na nové záložce ↗</a>
+                <a href="{{ vipDemoGeneratedUrl }}" target="_blank" rel="noopener" style="font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#34d399;text-decoration:none;font-weight:700;display:inline-flex;align-items:center;gap:4px">🚀 Otestovat demo na nové záložce ↗</a>
               </sc-if>
             </div>
             <div style="display:flex;gap:8px;align-items:stretch">
-              <input type="text" readonly value="{{ vipDemoGeneratedUrl }}" style="flex:1;background:#000;border:1px solid rgba(52,211,153,.3);color:#34d399;padding:10px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:11.5px;outline:none" />
-              <button type="button" onClick="{{ onCopyVipDemoUrl }}" style="background:#34d399;color:#000;border:none;border-radius:6px;padding:0 16px;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:6px">{{ vipDemoCopyBtnText }}</button>
+              <input type="text" readonly value="{{ vipDemoGeneratedUrl }}" style="flex:1;background:#000;border:1px solid rgba(52,211,153,.4);color:#34d399;padding:10px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:11.5px;outline:none" />
+              <button type="button" onClick="{{ onCopyVipDemoUrl }}" style="background:#34d399;color:#000;border:none;border-radius:6px;padding:0 18px;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;box-shadow:0 0 15px rgba(52,211,153,.3)">{{ vipDemoCopyBtnText }}</button>
             </div>
           </div>
 
-          <!-- Share Message -->
+          <!-- KROK 5: Předpřipravená zpráva pro klienta -->
           <div>
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
               <label style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a">PŘEDPŘIPRAVENÁ ZPRÁVA PRO KLIENTA (E-mail / WhatsApp / LinkedIn)</label>
-              <button type="button" onClick="{{ onCopyVipDemoMessage }}" style="background:rgba(255,255,255,.08);color:#d4d4d8;border:1px solid rgba(255,255,255,.14);border-radius:4px;padding:4px 10px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer">{{ vipDemoCopyMsgBtnText }}</button>
+              <button type="button" onClick="{{ onCopyVipDemoMessage }}" style="background:rgba(255,255,255,.08);color:#d4d4d8;border:1px solid rgba(255,255,255,.14);border-radius:4px;padding:5px 12px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;font-weight:600">{{ vipDemoCopyMsgBtnText }}</button>
             </div>
             <pre style="margin:0;padding:14px;background:#000;border:1px solid rgba(255,255,255,.1);border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#e4e4e7;line-height:1.55;white-space:pre-wrap">{{ vipDemoShareMessage }}</pre>
           </div>
         </div>
 
-        <div style="display:flex;justify-content:flex-end;align-items:center;padding:14px 22px;border-top:1px solid rgba(255,255,255,.1);background:#0a0a0a">
-          <button type="button" onClick="{{ closeVipDemoModal }}" style="background:transparent;border:1px solid rgba(255,255,255,.16);color:#a1a1aa;border-radius:4px;padding:7px 16px;font-family:'JetBrains Mono',monospace;font-size:12px;cursor:pointer">Zavřít</button>
+        <div style="display:flex;justify-content:flex-end;align-items:center;padding:14px 24px;border-top:1px solid rgba(255,255,255,.1);background:#08080a">
+          <button type="button" onClick="{{ closeVipDemoModal }}" style="background:transparent;border:1px solid rgba(255,255,255,.16);color:#a1a1aa;border-radius:4px;padding:8px 18px;font-family:'JetBrains Mono',monospace;font-size:12px;cursor:pointer">Zavřít</button>
         </div>
       </div>
     </div>
@@ -317,6 +419,7 @@
               <div style="font-size:12.5px;color:#a1a1aa">Veřejnost vidí citlivé ERP/bankovní toky rozmazané se zámkem. Vy jako Super Admin zde otevíráte 100% odemčenou produkční verzi pro prezentaci na Google Meet / Teams.</div>
             </div>
             <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+              <button onClick="{{ onGoToCaseStudiesTab }}" style="background:rgba(255,255,255,.08);color:#fafafa;border:1px solid rgba(255,255,255,.2);font-weight:700;font-size:12px;font-family:'JetBrains Mono',monospace;padding:9px 15px;border-radius:4px;display:inline-flex;align-items:center;gap:6px;cursor:pointer">📚 Všechny Case Studies & Tahák →</button>
               <button onClick="{{ openVipDemoModal }}" style="background:#34d399;color:#04140d;border:none;font-weight:800;font-size:12px;font-family:'JetBrains Mono',monospace;padding:9px 15px;border-radius:4px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;box-shadow:0 4px 15px rgba(52,211,153,.35)">🔗 Poslat odemčené VIP demo klientovi</button>
               <a href="/demo/ecommerce.html" target="_blank" style="text-decoration:none;background:#18181b;color:#fafafa;border:1px solid rgba(255,255,255,.16);font-weight:600;font-size:12px;font-family:'JetBrains Mono',monospace;padding:9px 15px;border-radius:4px;display:inline-flex;align-items:center;gap:6px">📱 E-commerce (Full VIP) ↗</a>
               <a href="/demo/strojirenstvi.html" target="_blank" style="text-decoration:none;background:#18181b;color:#fafafa;border:1px solid rgba(52,211,153,.5);font-weight:600;font-size:12px;font-family:'JetBrains Mono',monospace;padding:9px 15px;border-radius:4px;display:inline-flex;align-items:center;gap:6px">⚙️ Strojírenství (Full VIP) ↗</a>
@@ -1523,7 +1626,374 @@
       </div>
     </sc-if>
 
-    <sc-if value="{{ isLeadsTab }}" hint-placeholder-val="{{ true }}">
+    <!-- TAB: CASE STUDIES & DEMO BUILDER (SUPER ADMIN EXCLUSIVE) -->
+    <sc-if value="{{ isSuperAdminRole }}" hint-placeholder-val="{{ true }}">
+    <sc-if value="{{ isCaseStudiesTab }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:28px">
+
+        <!-- Executive Header -->
+        <div style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:22px 24px;display:flex;flex-direction:column;gap:18px">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:16px">
+            <div>
+              <div style="display:flex;align-items:center;gap:8px">
+                <span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 10px #34d399"></span>
+                <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399;letter-spacing:.04em;font-weight:700">// AERISQ ENTERPRISE OPERATING SYSTEM · SUPER ADMIN EXCLUSIVE</span>
+              </div>
+              <h1 style="font-size:22px;font-weight:800;margin:6px 0 0;color:#fafafa">Správa případových studií, oborových scénářů & Demo Builder</h1>
+              <div style="font-size:13px;color:#a1a1aa;margin-top:4px;max-width:820px;line-height:1.5">Pouze pro Super Admina: kompletní přehled a editace všech případových studií, customizace prodejních taháků, přidávání nových oborů a 1-klikové stavění živých VIP dem pro klienty.</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+              <button onClick="{{ onStartAddNewCaseStudy }}" style="background:#34d399;color:#04140d;border:none;font-weight:800;font-size:12px;font-family:'JetBrains Mono',monospace;padding:10px 16px;border-radius:4px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;box-shadow:0 4px 15px rgba(52,211,153,.35)">➕ Nová případová studie</button>
+              <button onClick="{{ openVipDemoModal }}" style="background:rgba(52,211,153,.15);border:1px solid rgba(52,211,153,.4);color:#34d399;font-weight:700;font-size:12px;font-family:'JetBrains Mono',monospace;padding:10px 16px;border-radius:4px;display:inline-flex;align-items:center;gap:8px;cursor:pointer">🛠️ Otevřít Demo Builder</button>
+              <button onClick="{{ onResetAllCaseStudies }}" style="background:transparent;border:1px solid rgba(255,255,255,.14);color:#a1a1aa;font-size:12px;font-family:'JetBrains Mono',monospace;padding:10px 14px;border-radius:4px;cursor:pointer" title="Vrátí všechny studie do továrního nastavení">🔄 Obnovit výchozí</button>
+            </div>
+          </div>
+
+          <!-- KPI Summary Row -->
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;padding-top:14px;border-top:1px solid rgba(255,255,255,.06)">
+            <div style="background:#0a0a0a;border:1px solid rgba(255,255,255,.08);border-radius:6px;padding:14px">
+              <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#71717a">// ZDOKUMENTOVANÁ ŘEŠENÍ</div>
+              <div style="font-size:20px;font-weight:800;color:#fafafa;margin-top:4px">Plně editovatelné</div>
+              <div style="font-size:11px;color:#a1a1aa;margin-top:2px">Upravujte čísla, texty i obory na 1 klik</div>
+            </div>
+            <div style="background:#0a0a0a;border:1px solid rgba(52,211,153,.25);border-radius:6px;padding:14px">
+              <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#34d399">// ŽIVÁ VIP DEMA (SUPERADMIN)</div>
+              <div style="font-size:20px;font-weight:800;color:#34d399;margin-top:4px">4 odemčené interaktivní verze</div>
+              <div style="font-size:11px;color:#a1a1aa;margin-top:2px">Resort, E-shop, Výroba, Developer</div>
+            </div>
+            <div style="background:#0a0a0a;border:1px solid rgba(255,255,255,.08);border-radius:6px;padding:14px">
+              <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#71717a">// PRINCIP ARCHITEKTURY</div>
+              <div style="font-size:20px;font-weight:800;color:#fafafa;margin-top:4px">100% Lidská autorizace</div>
+              <div style="font-size:11px;color:#a1a1aa;margin-top:2px">Asistent připraví, člověk schválí 1 klikem</div>
+            </div>
+            <div style="background:#0a0a0a;border:1px solid rgba(255,255,255,.08);border-radius:6px;padding:14px">
+              <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#71717a">// ZÁVAZEK PRO KLIENTA</div>
+              <div style="font-size:20px;font-weight:800;color:#fafafa;margin-top:4px">14denní pilot / 25 000 Kč</div>
+              <div style="font-size:11px;color:#a1a1aa;margin-top:2px">100% zápočet do navazující implementace</div>
+            </div>
+          </div>
+
+          <!-- Filter Pills & Search Input -->
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.06)">
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <sc-for list="{{ caseStudyFilterTabs }}" as="cft" hint-placeholder-count="5">
+                <button onClick="{{ cft.onClick }}" style="{{ cft.style }}">{{ cft.label }}</button>
+              </sc-for>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;min-width:280px">
+              <input placeholder="🔍 Hledat v case studies (katastr, Sreality, Pohoda...)" value="{{ caseStudySearchQuery }}" onChange="{{ setCaseStudySearchQuery }}" style="{{ inputStyle }};width:100%;box-sizing:border-box" />
+              <sc-if value="{{ caseStudyHasSearchQuery }}" hint-placeholder-val="{{ false }}">
+                <button onClick="{{ clearCaseStudySearchQuery }}" style="background:transparent;border:1px solid rgba(255,255,255,.14);color:#a1a1aa;border-radius:4px;padding:8px 12px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer">✕</button>
+              </sc-if>
+            </div>
+          </div>
+        </div>
+
+        <!-- NEW CASE STUDY CREATION FORM -->
+        <sc-if value="{{ isAddingNewCaseStudy }}" hint-placeholder-val="{{ false }}">
+          <div style="background:#0a0a0a;border:2px solid #34d399;border-radius:8px;padding:24px;display:flex;flex-direction:column;gap:18px;box-shadow:0 8px 30px rgba(52,211,153,.15)">
+            <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:14px">
+              <div style="display:flex;align-items:center;gap:10px">
+                <span style="font-size:22px">✨</span>
+                <div>
+                  <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399;font-weight:700">// SUPER ADMIN BUILDER</div>
+                  <h3 style="font-size:17px;font-weight:800;color:#fafafa;margin:2px 0 0">Vytvořit novou případovou studii / Oborový scénář</h3>
+                </div>
+              </div>
+              <div style="display:flex;gap:8px">
+                <button onClick="{{ onSaveNewCaseStudy }}" style="background:#34d399;color:#000;border:none;border-radius:4px;padding:8px 18px;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;cursor:pointer">💾 Vytvořit studii</button>
+                <button onClick="{{ onCancelAddNewCaseStudy }}" style="background:transparent;border:1px solid rgba(255,255,255,.14);color:#a1a1aa;border-radius:4px;padding:8px 14px;font-family:'JetBrains Mono',monospace;font-size:12px;cursor:pointer">✕ Zrušit</button>
+              </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">
+              <div>
+                <label style="display:block;font-family:'JetBrains Mono',monospace;font-size:10px;color:#71717a;margin-bottom:4px">NÁZEV / HLAVNÍ TITULEK *:</label>
+                <input value="{{ newDraftTitle }}" onChange="{{ setNewTitle }}" placeholder="např. Autodílna & Autoservis (12 mechaniků)" style="{{ inputStyle }};width:100%;box-sizing:border-box" />
+              </div>
+              <div>
+                <label style="display:block;font-family:'JetBrains Mono',monospace;font-size:10px;color:#71717a;margin-bottom:4px">IKONA (EMOJI):</label>
+                <input value="{{ newDraftIcon }}" onChange="{{ setNewIcon }}" placeholder="např. 🚗" style="{{ inputStyle }};width:100%;box-sizing:border-box" />
+              </div>
+              <div>
+                <label style="display:block;font-family:'JetBrains Mono',monospace;font-size:10px;color:#71717a;margin-bottom:4px">NÁZEV OBORU (KATEGORIE):</label>
+                <input value="{{ newDraftCategoryLabel }}" onChange="{{ setNewCategoryLabel }}" placeholder="např. Automobilový servis" style="{{ inputStyle }};width:100%;box-sizing:border-box" />
+              </div>
+              <div>
+                <label style="display:block;font-family:'JetBrains Mono',monospace;font-size:10px;color:#71717a;margin-bottom:4px">STATUS BADGE:</label>
+                <input value="{{ newDraftStatusBadgeText }}" onChange="{{ setNewStatusBadgeText }}" placeholder="např. 🟢 V OSTRÉM PROVOZU" style="{{ inputStyle }};width:100%;box-sizing:border-box" />
+              </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">
+              <div>
+                <label style="display:block;font-family:'JetBrains Mono',monospace;font-size:10px;color:#71717a;margin-bottom:4px">PROFIL KLIENTA:</label>
+                <input value="{{ newDraftClientProfile }}" onChange="{{ setNewClientProfile }}" placeholder="např. Síť 3 servisů, 80 oprav týdně" style="{{ inputStyle }};width:100%;box-sizing:border-box" />
+              </div>
+              <div>
+                <label style="display:block;font-family:'JetBrains Mono',monospace;font-size:10px;color:#71717a;margin-bottom:4px">DÉLKA PILOTU:</label>
+                <input value="{{ newDraftPilotDuration }}" onChange="{{ setNewPilotDuration }}" placeholder="14 pracovních dní" style="{{ inputStyle }};width:100%;box-sizing:border-box" />
+              </div>
+              <div>
+                <label style="display:block;font-family:'JetBrains Mono',monospace;font-size:10px;color:#71717a;margin-bottom:4px">NÁVRATNOST (ROI):</label>
+                <input value="{{ newDraftRoiSpeed }}" onChange="{{ setNewRoiSpeed }}" placeholder="Návratnost do 1 měsíce" style="{{ inputStyle }};width:100%;box-sizing:border-box" />
+              </div>
+            </div>
+
+            <!-- Problémy, Řešení, ROI -->
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px">
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <label style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#ef4444;font-weight:700">🔴 PŮVODNÍ PROBLÉMY (4 BODY):</label>
+                <input value="{{ newDraftProblem1 }}" onChange="{{ setNewProblem1 }}" placeholder="1. Problém klienta" style="{{ inputStyle }}" />
+                <input value="{{ newDraftProblem2 }}" onChange="{{ setNewProblem2 }}" placeholder="2. Problém klienta" style="{{ inputStyle }}" />
+                <input value="{{ newDraftProblem3 }}" onChange="{{ setNewProblem3 }}" placeholder="3. Problém klienta" style="{{ inputStyle }}" />
+                <input value="{{ newDraftProblem4 }}" onChange="{{ setNewProblem4 }}" placeholder="4. Problém klienta" style="{{ inputStyle }}" />
+              </div>
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <label style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399;font-weight:700">🟢 ŘEŠENÍ AERISQ (4 BODY):</label>
+                <input value="{{ newDraftSolution1 }}" onChange="{{ setNewSolution1 }}" placeholder="1. Řešení s asistivní AI" style="{{ inputStyle }}" />
+                <input value="{{ newDraftSolution2 }}" onChange="{{ setNewSolution2 }}" placeholder="2. Řešení s asistivní AI" style="{{ inputStyle }}" />
+                <input value="{{ newDraftSolution3 }}" onChange="{{ setNewSolution3 }}" placeholder="3. Řešení s asistivní AI" style="{{ inputStyle }}" />
+                <input value="{{ newDraftSolution4 }}" onChange="{{ setNewSolution4 }}" placeholder="4. Řešení s asistivní AI" style="{{ inputStyle }}" />
+              </div>
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <label style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#60a5fa;font-weight:700">⚡ TVRDÁ ČÍSLA & ROI (4 BODY):</label>
+                <input value="{{ newDraftRoi1 }}" onChange="{{ setNewRoi1 }}" placeholder="1. Úspora / Metrika" style="{{ inputStyle }}" />
+                <input value="{{ newDraftRoi2 }}" onChange="{{ setNewRoi2 }}" placeholder="2. Úspora / Metrika" style="{{ inputStyle }}" />
+                <input value="{{ newDraftRoi3 }}" onChange="{{ setNewRoi3 }}" placeholder="3. Úspora / Metrika" style="{{ inputStyle }}" />
+                <input value="{{ newDraftRoi4 }}" onChange="{{ setNewRoi4 }}" placeholder="4. Úspora / Metrika" style="{{ inputStyle }}" />
+              </div>
+            </div>
+
+            <!-- Pitch, Objection, Integrace -->
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <div>
+                <label style="display:block;font-family:'JetBrains Mono',monospace;font-size:10px;color:#fbbf24;margin-bottom:4px">🎯 ZLATÁ VĚTA NA HOVORU (PITCH):</label>
+                <textarea value="{{ newDraftPitchGolden }}" onChange="{{ setNewPitchGolden }}" placeholder="Hlavní prodejní věta..." rows="2" style="{{ inputStyle }};width:100%;box-sizing:border-box;resize:vertical"></textarea>
+              </div>
+              <div>
+                <label style="display:block;font-family:'JetBrains Mono',monospace;font-size:10px;color:#a1a1aa;margin-bottom:4px">🛡️ NÁMITKA & ODPOVĚĎ:</label>
+                <textarea value="{{ newDraftPitchObjection }}" onChange="{{ setNewPitchObjection }}" placeholder="Nejčastější námitka a jak ji překonat..." rows="2" style="{{ inputStyle }};width:100%;box-sizing:border-box;resize:vertical"></textarea>
+              </div>
+              <div>
+                <label style="display:block;font-family:'JetBrains Mono',monospace;font-size:10px;color:#71717a;margin-bottom:4px">🔌 NAPOJENÉ SYSTÉMY & INTEGRACE:</label>
+                <input value="{{ newDraftIntegrations }}" onChange="{{ setNewIntegrations }}" placeholder="např. Pohoda, Money S3, WhatsApp API..." style="{{ inputStyle }};width:100%;box-sizing:border-box" />
+              </div>
+            </div>
+
+            <div style="display:flex;justify-content:flex-end;gap:8px;border-top:1px solid rgba(255,255,255,.08);padding-top:12px">
+              <button onClick="{{ onSaveNewCaseStudy }}" style="background:#34d399;color:#000;border:none;border-radius:4px;padding:9px 22px;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;cursor:pointer">💾 Vytvořit studii</button>
+              <button onClick="{{ onCancelAddNewCaseStudy }}" style="background:transparent;border:1px solid rgba(255,255,255,.14);color:#a1a1aa;border-radius:4px;padding:9px 16px;font-family:'JetBrains Mono',monospace;font-size:12px;cursor:pointer">✕ Zrušit</button>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- Case Studies List -->
+        <sc-if value="{{ hasNoCaseStudiesFound }}" hint-placeholder-val="{{ false }}">
+          <div style="border:1px solid rgba(255,255,255,.08);border-radius:6px;background:#0a0a0a;padding:48px;text-align:center;color:#71717a;font-family:'JetBrains Mono',monospace;font-size:13px">
+            Žádná případová studie neodpovídá zadanému hledání "{{ caseStudySearchQuery }}".
+          </div>
+        </sc-if>
+
+        <div style="display:flex;flex-direction:column;gap:24px">
+          <sc-for list="{{ caseStudiesViewList }}" as="cs" hint-placeholder-count="4">
+            
+            <!-- EDIT FORM FOR THIS CASE STUDY -->
+            <sc-if value="{{ cs.isEditing }}" hint-placeholder-val="{{ false }}">
+              <div style="background:#0a0a0a;border:2px solid #34d399;border-radius:8px;padding:24px;display:flex;flex-direction:column;gap:18px;box-shadow:0 8px 30px rgba(52,211,153,.2)">
+                <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:14px;flex-wrap:wrap;gap:10px">
+                  <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399;font-weight:700">✏️ ÚPRAVA STUDIE: {{ editDraftTitle }}</div>
+                  <div style="display:flex;gap:8px">
+                    <button onClick="{{ onSaveEditedCase }}" style="background:#34d399;color:#000;border:none;border-radius:4px;padding:7px 16px;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;cursor:pointer">💾 Uložit úpravy</button>
+                    <button onClick="{{ onCancelEditCase }}" style="background:transparent;border:1px solid rgba(255,255,255,.14);color:#a1a1aa;border-radius:4px;padding:7px 12px;font-family:'JetBrains Mono',monospace;font-size:12px;cursor:pointer">✕ Zrušit</button>
+                    <button onClick="{{ cs.onDeleteCase }}" style="background:transparent;border:1px solid rgba(248,113,113,.3);color:#f87171;border-radius:4px;padding:7px 12px;font-family:'JetBrains Mono',monospace;font-size:12px;cursor:pointer">🗑️ Smazat</button>
+                  </div>
+                </div>
+
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">
+                  <div>
+                    <label style="display:block;font-family:'JetBrains Mono',monospace;font-size:10px;color:#71717a;margin-bottom:4px">NÁZEV / TITULEK:</label>
+                    <input value="{{ editDraftTitle }}" onChange="{{ setDraftTitle }}" style="{{ inputStyle }};width:100%;box-sizing:border-box" />
+                  </div>
+                  <div>
+                    <label style="display:block;font-family:'JetBrains Mono',monospace;font-size:10px;color:#71717a;margin-bottom:4px">IKONA (EMOJI):</label>
+                    <input value="{{ editDraftIcon }}" onChange="{{ setDraftIcon }}" style="{{ inputStyle }};width:100%;box-sizing:border-box" />
+                  </div>
+                  <div>
+                    <label style="display:block;font-family:'JetBrains Mono',monospace;font-size:10px;color:#71717a;margin-bottom:4px">KATEGORIE / OBOR:</label>
+                    <input value="{{ editDraftCategoryLabel }}" onChange="{{ setDraftCategoryLabel }}" style="{{ inputStyle }};width:100%;box-sizing:border-box" />
+                  </div>
+                  <div>
+                    <label style="display:block;font-family:'JetBrains Mono',monospace;font-size:10px;color:#71717a;margin-bottom:4px">STATUS BADGE:</label>
+                    <input value="{{ editDraftStatusBadgeText }}" onChange="{{ setDraftStatusBadgeText }}" style="{{ inputStyle }};width:100%;box-sizing:border-box" />
+                  </div>
+                </div>
+
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">
+                  <div>
+                    <label style="display:block;font-family:'JetBrains Mono',monospace;font-size:10px;color:#71717a;margin-bottom:4px">PROFIL KLIENTA:</label>
+                    <input value="{{ editDraftClientProfile }}" onChange="{{ setDraftClientProfile }}" style="{{ inputStyle }};width:100%;box-sizing:border-box" />
+                  </div>
+                  <div>
+                    <label style="display:block;font-family:'JetBrains Mono',monospace;font-size:10px;color:#71717a;margin-bottom:4px">DÉLKA PILOTU:</label>
+                    <input value="{{ editDraftPilotDuration }}" onChange="{{ setDraftPilotDuration }}" style="{{ inputStyle }};width:100%;box-sizing:border-box" />
+                  </div>
+                  <div>
+                    <label style="display:block;font-family:'JetBrains Mono',monospace;font-size:10px;color:#71717a;margin-bottom:4px">NÁVRATNOST (ROI):</label>
+                    <input value="{{ editDraftRoiSpeed }}" onChange="{{ setDraftRoiSpeed }}" style="{{ inputStyle }};width:100%;box-sizing:border-box" />
+                  </div>
+                </div>
+
+                <!-- Problémy, Řešení, ROI -->
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px">
+                  <div style="display:flex;flex-direction:column;gap:8px">
+                    <label style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#ef4444;font-weight:700">🔴 PŮVODNÍ PROBLÉMY (4 BODY):</label>
+                    <input value="{{ editDraftProblem1 }}" onChange="{{ setDraftProblem1 }}" placeholder="Bod 1" style="{{ inputStyle }}" />
+                    <input value="{{ editDraftProblem2 }}" onChange="{{ setDraftProblem2 }}" placeholder="Bod 2" style="{{ inputStyle }}" />
+                    <input value="{{ editDraftProblem3 }}" onChange="{{ setDraftProblem3 }}" placeholder="Bod 3" style="{{ inputStyle }}" />
+                    <input value="{{ editDraftProblem4 }}" onChange="{{ setDraftProblem4 }}" placeholder="Bod 4" style="{{ inputStyle }}" />
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:8px">
+                    <label style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399;font-weight:700">🟢 ŘEŠENÍ AERISQ (4 BODY):</label>
+                    <input value="{{ editDraftSolution1 }}" onChange="{{ setDraftSolution1 }}" placeholder="Bod 1" style="{{ inputStyle }}" />
+                    <input value="{{ editDraftSolution2 }}" onChange="{{ setDraftSolution2 }}" placeholder="Bod 2" style="{{ inputStyle }}" />
+                    <input value="{{ editDraftSolution3 }}" onChange="{{ setDraftSolution3 }}" placeholder="Bod 3" style="{{ inputStyle }}" />
+                    <input value="{{ editDraftSolution4 }}" onChange="{{ setDraftSolution4 }}" placeholder="Bod 4" style="{{ inputStyle }}" />
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:8px">
+                    <label style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#60a5fa;font-weight:700">⚡ TVRDÁ ČÍSLA & ROI (4 BODY):</label>
+                    <input value="{{ editDraftRoi1 }}" onChange="{{ setDraftRoi1 }}" placeholder="Bod 1" style="{{ inputStyle }}" />
+                    <input value="{{ editDraftRoi2 }}" onChange="{{ setDraftRoi2 }}" placeholder="Bod 2" style="{{ inputStyle }}" />
+                    <input value="{{ editDraftRoi3 }}" onChange="{{ setDraftRoi3 }}" placeholder="Bod 3" style="{{ inputStyle }}" />
+                    <input value="{{ editDraftRoi4 }}" onChange="{{ setDraftRoi4 }}" placeholder="Bod 4" style="{{ inputStyle }}" />
+                  </div>
+                </div>
+
+                <!-- Pitch, Objection, Integrace -->
+                <div style="display:flex;flex-direction:column;gap:10px">
+                  <div>
+                    <label style="display:block;font-family:'JetBrains Mono',monospace;font-size:10px;color:#fbbf24;margin-bottom:4px">🎯 ZLATÁ VĚTA NA HOVORU (PITCH):</label>
+                    <textarea value="{{ editDraftPitchGolden }}" onChange="{{ setDraftPitchGolden }}" rows="2" style="{{ inputStyle }};width:100%;box-sizing:border-box;resize:vertical"></textarea>
+                  </div>
+                  <div>
+                    <label style="display:block;font-family:'JetBrains Mono',monospace;font-size:10px;color:#a1a1aa;margin-bottom:4px">🛡️ NÁMITKA & ODPOVĚĎ:</label>
+                    <textarea value="{{ editDraftPitchObjection }}" onChange="{{ setDraftPitchObjection }}" rows="2" style="{{ inputStyle }};width:100%;box-sizing:border-box;resize:vertical"></textarea>
+                  </div>
+                  <div>
+                    <label style="display:block;font-family:'JetBrains Mono',monospace;font-size:10px;color:#71717a;margin-bottom:4px">🔌 NAPOJENÉ SYSTÉMY & INTEGRACE:</label>
+                    <input value="{{ editDraftIntegrations }}" onChange="{{ setDraftIntegrations }}" style="{{ inputStyle }};width:100%;box-sizing:border-box" />
+                  </div>
+                </div>
+
+                <div style="display:flex;justify-content:flex-end;gap:8px;border-top:1px solid rgba(255,255,255,.08);padding-top:12px">
+                  <button onClick="{{ onSaveEditedCase }}" style="background:#34d399;color:#000;border:none;border-radius:4px;padding:8px 20px;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;cursor:pointer">💾 Uložit úpravy</button>
+                  <button onClick="{{ onCancelEditCase }}" style="background:transparent;border:1px solid rgba(255,255,255,.14);color:#a1a1aa;border-radius:4px;padding:8px 16px;font-family:'JetBrains Mono',monospace;font-size:12px;cursor:pointer">✕ Zrušit</button>
+                </div>
+              </div>
+            </sc-if>
+
+            <!-- NORMAL DISPLAY VIEW FOR THIS CASE STUDY -->
+            <sc-if value="{{ cs.isNotEditing }}" hint-placeholder-val="{{ true }}">
+              <div style="background:#0a0a0a;border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:24px;display:flex;flex-direction:column;gap:18px;box-shadow:0 4px 20px rgba(0,0,0,.4)">
+                
+                <!-- Card Header Row -->
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:14px;border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:16px">
+                  <div style="display:flex;align-items:flex-start;gap:14px">
+                    <span style="font-size:32px;line-height:1;display:inline-block;padding:8px;background:rgba(255,255,255,.04);border-radius:8px;border:1px solid rgba(255,255,255,.08)">{{ cs.icon }}</span>
+                    <div>
+                      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px">
+                        <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399;letter-spacing:.04em;text-transform:uppercase">// {{ cs.categoryLabel }}</span>
+                        <span style="{{ cs.statusBadgeStyle }};font-family:'JetBrains Mono',monospace;font-size:10.5px;padding:2px 8px;border-radius:4px;font-weight:700">{{ cs.statusBadgeText }}</span>
+                      </div>
+                      <h2 style="font-size:18px;font-weight:800;margin:0;color:#fafafa">{{ cs.title }}</h2>
+                      <div style="font-size:12px;color:#71717a;font-family:'JetBrains Mono',monospace;margin-top:4px">
+                        🏢 {{ cs.clientProfile }} · ⏱️ Pilot: <span style="color:#fafafa">{{ cs.pilotDuration }}</span> · 💰 <span style="color:#34d399">{{ cs.roiSpeed }}</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Action Buttons -->
+                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                    <button onClick="{{ cs.onStartEdit }}" style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:#fafafa;border-radius:4px;padding:7px 13px;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px">✏️ Upravit</button>
+                    <button onClick="{{ cs.onOpenVipModal }}" style="background:#34d399;color:#04140d;border:none;border-radius:4px;padding:7px 13px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;font-weight:800;display:inline-flex;align-items:center;gap:5px;box-shadow:0 2px 10px rgba(52,211,153,.3)">🛠️ Postavit VIP demo ↗</button>
+                    <sc-if value="{{ cs.hasDemo }}" hint-placeholder-val="{{ true }}">
+                      <a href="{{ cs.demoUrl }}" target="_blank" style="text-decoration:none;background:rgba(52,211,153,.15);border:1px solid rgba(52,211,153,.4);color:#34d399;border-radius:4px;padding:7px 13px;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;display:inline-flex;align-items:center;gap:6px">👁️ VIP demo (Full) ↗</a>
+                    </sc-if>
+                    <a href="{{ cs.webUrl }}" target="_blank" style="text-decoration:none;background:#18181b;border:1px solid rgba(255,255,255,.16);color:#fafafa;border-radius:4px;padding:7px 13px;font-family:'JetBrains Mono',monospace;font-size:11px;display:inline-flex;align-items:center;gap:6px">🌐 Web ↗</a>
+                    <button onClick="{{ cs.onCopyPitch }}" style="background:transparent;border:1px solid rgba(255,255,255,.16);color:{{ cs.copyBtnColor }};border-radius:4px;padding:7px 13px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;display:inline-flex;align-items:center;gap:6px">{{ cs.copyBtnText }}</button>
+                  </div>
+                </div>
+
+                <!-- 3-Column Diagnostic Matrix -->
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px">
+                  
+                  <!-- Col 1: Problem -->
+                  <div style="background:#050505;border:1px solid rgba(239,68,68,.2);border-radius:6px;padding:16px;display:flex;flex-direction:column;gap:10px">
+                    <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#ef4444;font-weight:700;letter-spacing:.04em;display:flex;align-items:center;gap:6px">
+                      <span>🔴</span> PŮVODNÍ PROBLÉM (CO KLIENTA PÁLILO)
+                    </div>
+                    <div style="display:flex;flex-direction:column;gap:8px;font-size:12.5px;color:#d4d4d8;line-height:1.5">
+                      <div>• {{ cs.problem1 }}</div>
+                      <div>• {{ cs.problem2 }}</div>
+                      <div>• {{ cs.problem3 }}</div>
+                      <div>• {{ cs.problem4 }}</div>
+                    </div>
+                  </div>
+
+                  <!-- Col 2: Solution -->
+                  <div style="background:#050505;border:1px solid rgba(52,211,153,.2);border-radius:6px;padding:16px;display:flex;flex-direction:column;gap:10px">
+                    <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399;font-weight:700;letter-spacing:.04em;display:flex;align-items:center;gap:6px">
+                      <span>🟢</span> ŘEŠENÍ AERISQ (ASISTIVNÍ AI & ARCHITEKTURA)
+                    </div>
+                    <div style="display:flex;flex-direction:column;gap:8px;font-size:12.5px;color:#d4d4d8;line-height:1.5">
+                      <div>• {{ cs.solution1 }}</div>
+                      <div>• {{ cs.solution2 }}</div>
+                      <div>• {{ cs.solution3 }}</div>
+                      <div>• {{ cs.solution4 }}</div>
+                    </div>
+                  </div>
+
+                  <!-- Col 3: Hard ROI -->
+                  <div style="background:#050505;border:1px solid rgba(59,130,246,.25);border-radius:6px;padding:16px;display:flex;flex-direction:column;gap:10px">
+                    <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#60a5fa;font-weight:700;letter-spacing:.04em;display:flex;align-items:center;gap:6px">
+                      <span>⚡</span> OVĚŘENÉ VÝSLEDKY & NÁVRATNOST (ROI)
+                    </div>
+                    <div style="display:flex;flex-direction:column;gap:8px;font-size:12.5px;color:#fafafa;line-height:1.5">
+                      <div>• <strong>{{ cs.roi1 }}</strong></div>
+                      <div>• <strong>{{ cs.roi2 }}</strong></div>
+                      <div>• <strong>{{ cs.roi3 }}</strong></div>
+                      <div>• <strong>{{ cs.roi4 }}</strong></div>
+                    </div>
+                  </div>
+
+                </div>
+
+                <!-- Sales Pitching Dossier Bar -->
+                <div style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);border-radius:6px;padding:14px 18px;display:flex;flex-direction:column;gap:10px">
+                  <div style="display:flex;align-items:flex-start;gap:8px">
+                    <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#fbbf24;font-weight:700;white-space:nowrap">🎯 ZLATÁ VĚTA NA HOVORU:</span>
+                    <span style="font-size:12.5px;color:#fafafa;font-style:italic">{{ cs.pitchGolden }}</span>
+                  </div>
+                  <div style="display:flex;align-items:flex-start;gap:8px;border-top:1px solid rgba(255,255,255,.05);padding-top:8px">
+                    <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#a1a1aa;font-weight:700;white-space:nowrap">🛡️ NÁMITKA & ŘEŠENÍ:</span>
+                    <span style="font-size:12px;color:#d4d4d8">{{ cs.pitchObjection }}</span>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:8px;border-top:1px solid rgba(255,255,255,.05);padding-top:8px;flex-wrap:wrap">
+                    <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#71717a">🔌 NAPOJENÉ SYSTÉMY:</span>
+                    <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399">{{ cs.integrations }}</span>
+                  </div>
+                </div>
+
+              </div>
+            </sc-if>
+          </sc-for>
+        </div>
+
+      </div>
+    </sc-if>
+    </sc-if>
+
+    <sc-if value="{{ isLeadsTab }}"  hint-placeholder-val="{{ true }}">
       <div style="display:flex;flex-direction:column;gap:32px">
         <div>
           <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;letter-spacing:.04em;margin-bottom:12px">PŘEHLED PODLE STAVU</div>
@@ -3105,11 +3575,278 @@ function sha256Sync(ascii) {
   return result;
 }
 
+const DEFAULT_CASE_STUDIES = [
+  {
+    id: 'resort',
+    slug: 'resort',
+    demoSector: 'resort',
+    hasDemo: true,
+    demoUrl: '/demo/resort.html',
+    webUrl: '/case-studies/resort',
+    icon: '🏨',
+    title: 'Resort, hotel, restaurace & wellness (29 pokojů, spa, bistro)',
+    category: 'gastro',
+    categoryLabel: 'Pohostinství & Gastro',
+    statusBadgeText: '🟢 V OSTRÉM PROVOZU',
+    statusBadgeStyle: 'background:rgba(52,211,153,.15);color:#34d399;border:1px solid rgba(52,211,153,.4)',
+    clientProfile: 'Horský wellness resort (29 pokojů, 75 lůžek, restaurace pro 90 hostů, wellness zóna)',
+    pilotDuration: '14 pracovních dní (garance)',
+    roiSpeed: 'Návratnost do 22 dnů',
+    problem1: 'Recepce zavalená 40+ dotazy denně v 5 jazycích (Booking, web, telefon) – reakční doba až 12 hodin.',
+    problem2: 'Skladník a šéfkuchař psali objednávky na papírky a do WhatsAppu – chyběl přehled o minimálních zásobách.',
+    problem3: 'Plánování směn pro 18 lidí v Excelu zabíralo manažerovi 6 hodin týdně a nerespektovalo obsazenost pokojů.',
+    problem4: 'Žádné měření obrátky stolů a konzumace na pokoj – restaurace přicházela o tržby v hluchých časech.',
+    solution1: 'AI Recepce: Návrhy odpovědí v 5 jazycích přímo v HotelTime/Previo. Recepční zprávu jen schválí 1 klikem.',
+    solution2: 'Inteligentní sklad & OCR: Vyfocení dodacího listu mobilem → okamžité vytěžení položek do skladu.',
+    solution3: 'Prediktivní plánovač směn: Automatický rozpis personálu podle obsazenosti pokojů a počasí.',
+    solution4: 'Analýza stolů a POS: Propojení pokladny Vento/Dotykačka s HotelTime – přehled tržeb a obrátky v reálném čase.',
+    roi1: 'Zkrácení reakční doby recepce z 12 hodin na 18 minut.',
+    roi2: 'Úspora -45 % času provozního manažera na plánování směn.',
+    roi3: '0 ztracených faktur a dodacích listů za celou sezónu.',
+    roi4: 'Návratnost implementace za 22 dní díky eliminaci plýtvání surovin.',
+    pitchGolden: '„Nenutíme vás měnit HotelTime ani pokladní systém. Asistent se napojí jako tichý pomocník – připraví recepční odpověď v němčině i s cenou wellness a ona ji jen potvrdí. Žádná halucinace, 100% lidská kontrola.“',
+    pitchObjection: 'Námitka: „Naše recepční není technický typ a bojí se, že AI napíše hostovi hloupost.“ → Odpověď: Asistent nikdy neposílá nic sám. Vždy připraví koncept a recepční ho jedním klikem odešle nebo poupraví. Naučí se to za 5 minut.',
+    integrations: 'HotelTime, Previo, Dotykačka, Vento, Storyous, Fio/ČSOB API'
+  },
+  {
+    id: 'realitni-kancelar',
+    slug: 'realitni-kancelar',
+    demoSector: 'developer',
+    hasDemo: false,
+    demoUrl: '',
+    webUrl: '/case-studies/realitni-kancelar',
+    icon: '🏢',
+    title: 'Realitní kancelář & Makléři (15+ makléřů, náběry & prodeje)',
+    category: 'reality',
+    categoryLabel: 'Reality & Development',
+    statusBadgeText: '🟢 REÁLNĚ U KLIENTA',
+    statusBadgeStyle: 'background:rgba(52,211,153,.15);color:#34d399;border:1px solid rgba(52,211,153,.4)',
+    clientProfile: 'Realitní kancelář s 15 makléři, portfolio 180 aktivních nemovitostí, 2 krajská města',
+    pilotDuration: '14 pracovních dní',
+    roiSpeed: 'Okamžitá návratnost při 1. zachráněném leadu',
+    problem1: 'Poptávky ze Sreality a Bezrealitky ležely v mailu hodiny až dny – zájemci mezitím volali konkurenci.',
+    problem2: 'Při náběru nového bytu makléř ručně listoval starými poznámkami, komu vlastně nabídku poslat.',
+    problem3: 'Příprava náběrové brožury s cenami z katastru trvala makléři 2-3 hodiny před každou schůzkou.',
+    problem4: 'Desetitisíce CZK ročně za externí cenové mapy a valuace (Valuo, CeMap) bez integrace s CRM.',
+    solution1: 'Automatické vytěžování poptávek: Okamžitá extrakce zájemce z mailu do Realman / Poski / Pipedrive.',
+    solution2: '1-klikové obepsání: Při náběru systém spáruje poptávající a připraví personalizovaný draft e-mailu/WhatsAppu.',
+    solution3: 'Náběrová brožura do 60s: Načtení LV a věcných břemen z ČÚZK + luxusní PDF pro majitele s logem RK.',
+    solution4: 'Tržní ceny bez předplatných: Strojová analýza realizovaných cen z ČÚZK s 0 Kč měsíčními poplatky.',
+    roi1: 'Reakční doba na novou poptávku z portálu zkrácena z 16 hodin na 3 minuty.',
+    roi2: '+35 % úspěšnost náběru díky okamžité brožuře s cenovou analýzou přímo na schůzce.',
+    roi3: 'Úspora 8 hodin týdně na makléře na rutinní administrativě a zápisech z prohlídek.',
+    roi4: '0 Kč ročně za licence externích cenových map.',
+    pitchGolden: '„Když zájemce klikne na Sreality, do 3 minut má personalizovanou odpověď s odkazem na prohlídku. A při náběru máte za 60 sekund v ruce profesionální brožuru pro majitele s tržními cenami z katastru bez drahých předplatných.“',
+    pitchObjection: 'Námitka: „My používáme Realman / Poski, museli bychom data přepisovat dvakrát?“ → Odpověď: Naopak, máme přímé napojení přes oficiální REST API a webhooks. Všechny poptávky, kontakty a zápisy se propisují přímo do vašeho CRM.',
+    integrations: 'Realman API, Poski REAL, ČÚZK WSDP, Pipedrive, Sreality/Bezrealitky ingestor, WhatsApp API'
+  },
+  {
+    id: 'renovace-povrchu',
+    slug: 'renovace-povrchu',
+    demoSector: 'developer',
+    hasDemo: false,
+    demoUrl: '',
+    webUrl: '/case-studies/renovace-povrchu',
+    icon: '🧽',
+    title: 'Renovace povrchů, montáže střech & Půjčovna techniky',
+    category: 'vyroba',
+    categoryLabel: 'Výroba & Montáže',
+    statusBadgeText: '🟢 V OSTRÉM PROVOZU',
+    statusBadgeStyle: 'background:rgba(52,211,153,.15);color:#34d399;border:1px solid rgba(52,211,153,.4)',
+    clientProfile: 'Firma pro renovace střech a fasád, 4 montážní party, půjčovna vysokotlakých strojů a lešení',
+    pilotDuration: '14 pracovních dní',
+    roiSpeed: 'Návratnost do 1 měsíce',
+    problem1: 'Technik musel ujet 80 km autem jen proto, aby pásmem změřil střechu a spočítal plochu pro nabídku.',
+    problem2: 'Dispečer plánoval 4 party v tabulce – zakázky se křížily, party zbytečně přejížděly republiku.',
+    problem3: 'Půjčovna strojů neměla přehled o termínech vrácení, zálohy se nehlídaly a technika stála.',
+    problem4: 'Zálohové a doplatkové faktury se vystavovaly se zpožděním dnů až týdnů po dokončení prací.',
+    solution1: '3D kalkulátor z katastru: Ze zadané adresy systém vytáhne půdorys a sklon a spočítá přesnou 3D plochu.',
+    solution2: 'Chytrý dispečink: Algoritmus seskupuje zakázky podle regionů, šetří kilometry a navrhuje ubytování.',
+    solution3: 'Půjčovna s automatizací: Digitální smlouvy, SMS upomínky před koncem výpůjčky a QR zálohy.',
+    solution4: 'Fotodokumentace ze stavby: Technik mobilem vyfotí stav před/po → systém vystaví předávací protokol a fakturu.',
+    roi1: 'Úspora 3 200 km měsíčně na zbytečných výjezdech obchodníků na měření.',
+    roi2: 'Cenová nabídka u zákazníka za 15 minut místo 4 dnů (+42 % konverze poptávek).',
+    roi3: '100% vybraných záloh a doplatků díky automatickým QR platbám.',
+    roi4: 'Nulové překryvy a prostoje v půjčovně strojů a lešení.',
+    pitchGolden: '„Zákazník zavolá, že chce vyčistit střechu v Liberci. Nemusíte tam posílat člověka. Systém ze satelitu a katastru spočítá přesnou plochu tašek včetně sklonu a za 5 minut má klient v mailu nabídku i se zálohovou fakturou.“',
+    pitchObjection: 'Námitka: „Střechy mívají vikýře a přístavby, to satelit pozná?“ → Odpověď: Systém kombinuje katastrální vektor ČÚZK s digitálním modelem reliéfu DMR 5G. Technik si v interaktivním náhledu na 1 klik upraví výřez, ale 90 % geometrie má předpočítanou.',
+    integrations: 'ČÚZK ortofoto & katastr, Fio/ČSOB bankovní API, Pohoda/iDoklad, SMS brána, Google Maps'
+  },
+  {
+    id: 'ecommerce',
+    slug: 'ecommerce',
+    demoSector: 'ecommerce',
+    hasDemo: true,
+    demoUrl: '/demo/ecommerce.html',
+    webUrl: '/case-studies/ecommerce',
+    icon: '🛒',
+    title: 'E-commerce: Zpracování katalogu, fakturace v ERP & samoobslužné vratky',
+    category: 'ecom',
+    categoryLabel: 'E-commerce & Logistika',
+    statusBadgeText: '🟢 REÁLNĚ U KLIENTA',
+    statusBadgeStyle: 'background:rgba(52,211,153,.15);color:#34d399;border:1px solid rgba(52,211,153,.4)',
+    clientProfile: 'Český e-shop se 120 dodavateli, 40 000 aktivních SKU, 100k+ vyřízených objednávek ročně',
+    pilotDuration: '14 pracovních dní',
+    roiSpeed: 'Úspora 2 plných úvazků od 1. měsíce',
+    problem1: '120 dodavatelů posílalo data v různých formátech (XML, CSV, Excel, PDF) – zalistování 500 položek trvalo 3 týdny.',
+    problem2: 'Fotky s vodoznaky a šedým pozadím – produktový tým musel hodiny ořezávat obrázky v grafickém editoru.',
+    problem3: 'Stovky plateb bez variabilního symbolu – účetní trávila 2 hodiny denně ručním dohledáváním v bance a ERP.',
+    problem4: 'Zákaznická podpora zavalená dotazy na stav balíku a složitým papírováním vratek.',
+    solution1: 'AI Feed Ingestor: Automatické mapování parametrů, kategorií a překladů z jakéhokoliv dodavatelského zdroje.',
+    solution2: 'Automatický Photo Clean: AI odstraní vodoznaky, sjednotí bílé pozadí a vygeneruje optimalizované WebP.',
+    solution3: 'Inteligentní párování plateb: Spárování plateb podle jména, částky nebo poznámky i při chybějícím VS.',
+    solution4: 'Samoobslužné vratky: Zákazník klikne na odkaz, vybere důvod, vygeneruje štítek a vratka se sama zaeviduje v ERP.',
+    roi1: '-80 % času produktového týmu na zalistování nového zboží (ze 3 týdnů na 2 dny).',
+    roi2: '95 % plateb spárováno plně autonomně bez nutnosti zásahu účetní.',
+    roi3: 'Odbavení vratek zkráceno z 15 minut na 0 minut lidské práce.',
+    roi4: 'Schopnost zalistovat 10x větší sortiment bez náboru nových zaměstnanců.',
+    pitchGolden: '„Máte desítky dodavatelů a každý má jiný feed? Náš systém vezme jakékoliv XML či CSV, AI doplní chybějící parametry a fotky a nahraje do Shoptetu. A vaše účetní už nikdy nebude ručně párovat platby bez variabilního symbolu.“',
+    pitchObjection: 'Námitka: „Máme Shoptet / Pohodu, nebude to dělat nepořádek v datech?“ → Odpověď: Systém používá standardní API Shoptetu a bezpečné XML rozhraní Pohody. Před importem vidíte přehled změn a máte 100% kontrolu nad maržemi i cenotvorbou.',
+    integrations: 'Shoptet, WooCommerce, Pohoda XML, Money S3, Balíkobot, Zásilkovna, Stripe, Fio/KB API'
+  },
+  {
+    id: 'developer',
+    slug: 'developer',
+    demoSector: 'developer',
+    hasDemo: true,
+    demoUrl: '/demo/developer.html',
+    webUrl: '/case-studies/developer',
+    icon: '🏗️',
+    title: 'Developer & Stavební investice: Prověrka parcel, katastr & 3D stavba',
+    category: 'reality',
+    categoryLabel: 'Reality & Development',
+    statusBadgeText: '🔵 PILOTNÍ NASAZENÍ',
+    statusBadgeStyle: 'background:rgba(59,130,246,.15);color:#60a5fa;border:1px solid rgba(59,130,246,.4)',
+    clientProfile: 'Rezidenční developer a akviziční investiční fond, roční nákup pozemků za 250M+ Kč',
+    pilotDuration: '14 pracovních dní',
+    roiSpeed: 'Okamžitá prevence rizik u 1. prověřované parcely',
+    problem1: 'Prověrka 1 parcely (ČÚZK, insolvence majitele ISIR, břemena, územní plán) trvala analytikovi 2 celé dny.',
+    problem2: 'Riziko přehlédnutí zástavního práva nebo ochranného pásma sítí – riziko ztráty zálohy v milionech.',
+    problem3: 'Drahé výjezdy geodetů na terén kvůli předběžnému posouzení sklonu a kubatur zemních prací.',
+    problem4: 'Nejednotné podklady pro investiční výbor a zdlouhavé schvalování akvizice.',
+    solution1: 'Akviziční semafor na 1 klik: Zadání parcelního čísla prověří ČÚZK, ISIR, zástavy i věcná břemena.',
+    solution2: '3D terén & LiDAR (DMR 5G): Automatický výškopis z laserového skenování bez nutnosti fyzického výjezdu.',
+    solution3: 'Investiční memorandum: Automatický export PDF reportu s vyčíslením koeficientů zastavěnosti.',
+    solution4: '3D fotogrammetrie staveniště: Z fotek z dronu nebo mobilu AI vytvoří 3D model postupu stavby pro investory.',
+    roi1: 'Zkrácení prověrky pozemku ze 48 hodin na 15 minut.',
+    roi2: '100% eliminace rizika koupě parcely se skrytou právní či insolvenční vadou.',
+    roi3: 'Úspora až 120 000 Kč měsíčně za předběžné terénní posudky.',
+    roi4: '3x rychlejší předložení závazné nabídky majiteli pozemku než konkurence.',
+    pitchGolden: '„Zatímco konkurence dva dny ručně lustruje katastr a čeká na geodeta, vy máte za 15 minut hotový kompletní investiční list včetně sklonu terénu z LiDARu a insolvencí. První nabídku dáváte ještě týž den.“',
+    pitchObjection: 'Námitka: „Stačí nám na to nahlížení do katastru zdarma?“ → Odpověď: Webové nahlížení má limity, CAPTCHA a nevidí insolvence majitele ani sklon terénu. My máme strojový přístup do ČÚZK WSDP s garantovanou právní platností dat.',
+    integrations: 'ČÚZK WSDP, Insolvenční rejstřík ISIR, Geoportál DMR 5G, Asana/Jira, Google Drive'
+  },
+  {
+    id: 'strojirenstvi',
+    slug: 'strojirenstvi',
+    demoSector: 'strojirenstvi',
+    hasDemo: true,
+    demoUrl: '/demo/strojirenstvi.html',
+    webUrl: '/case-studies/strojirenstvi',
+    icon: '⚙️',
+    title: 'Strojírenství & Výroba: Vytěžování výkresů & předkalkulace zakázek',
+    category: 'vyroba',
+    categoryLabel: 'Výroba & Montáže',
+    statusBadgeText: '🟣 INŽENÝRSKÝ ENGINE',
+    statusBadgeStyle: 'background:rgba(168,85,247,.15);color:#c084fc;border:1px solid rgba(168,85,247,.4)',
+    clientProfile: 'Zakázková kovovýroba (pálení laserem, ohraňování CNC, svařování), 40 zaměstnanců, 80 poptávek týdně',
+    pilotDuration: '14 pracovních dní',
+    roiSpeed: 'Návratnost do 3 týdnů zvýšením konverze nabídek',
+    problem1: 'Technolog musel každý výkres z PDF/DXF otevřít v CADu a ručně měřit délku pálení a počet propalů.',
+    problem2: 'Kalkulace poptávky s 15 díly trvala 2-3 hodiny – zákazník mezitím nakoupil u rychlejší konkurence.',
+    problem3: 'Cenové nabídky se počítaly od oka bez vazby na skutečné výrobní časy z minulých zakázek v ERP.',
+    problem4: 'Nebezpečí podcenění marže při skokovém zdražení materiálu nebo nástrojů.',
+    solution1: 'AI OCR výkresů (PDF & DXF): Automatické čtení rozměrů, tloušťky materiálu, jakosti oceli a tolerancí.',
+    solution2: 'Historická rekonciliace v ERP: Vyhledání tvarově podobných dílů z historie a srovnání normohodin.',
+    solution3: 'Předpřipravená nabídka pro technologa: Návrh řezných časů, spotřeby materiálu a marže ke schválení 1 klikem.',
+    solution4: 'Plánování CNC & laseru: Export schválených dat přímo do výrobního dispečinku.',
+    roi1: 'Zkrácení kalkulace výkresu z 45 minut na 4 minuty.',
+    roi2: '+28 % vyhraných zakázek díky odeslání nabídky do 2 hodin od poptávky.',
+    roi3: '100% eliminace chyb v přepisu materiálu a jakosti oceli.',
+    roi4: 'Garantovaná marže na každém dílu díky promítnutí reálných nákladů.',
+    pitchGolden: '„Nenahrazujeme technologa. Odstraňujeme tu nejotravnější část práce – ruční vyčítání tlouštěk a délek z PDFek. Technolog dostane předvyplněnou kalkulaci s marží a za 2 minuty ji zkontroluje. Vaše nabídka je u zákazníka dřív, než konkurence vůbec otevře CAD.“',
+    pitchObjection: 'Námitka: „Výkresy máme často ve skenech s razítkem v rohu, přečte to?“ → Odpověď: Náš engine má natrénované technické OCR přímo na české a německé výkresy (ČSN, DIN). Rozpozná razítko, kusovník i kótování.',
+    integrations: 'DXF/DWG parser, Helios Orange / Infor ERP, Pohoda, CAD/CAM exporty'
+  },
+  {
+    id: 'phasq',
+    slug: 'phasq',
+    demoSector: 'developer',
+    hasDemo: false,
+    demoUrl: '',
+    webUrl: '/case-studies/phasq',
+    icon: '🛰️',
+    title: 'PhasQ: Satelitní data, katastr nemovitostí & laserový reliéf terénu (DMR 5G)',
+    category: 'special',
+    categoryLabel: 'Specializované AI technologie',
+    statusBadgeText: '🟢 V OSTRÉM PROVOZU',
+    statusBadgeStyle: 'background:rgba(52,211,153,.15);color:#34d399;border:1px solid rgba(52,211,153,.4)',
+    clientProfile: 'Pozemkové fondy, obnovitelné zdroje (FVE), zemědělské podniky a investoři do půdy',
+    pilotDuration: '7 pracovních dní',
+    roiSpeed: 'Okamžitá automatizace rešerší',
+    problem1: 'Ruční stahování LV z nahlizenidokn.cuzk.cz s nutností neustále opisovat CAPTCHA kódy.',
+    problem2: 'Nemožnost hromadné prověrky velkých pozemkových celků (stovky parcel najednou).',
+    problem3: 'Neznalost sklonitosti a odtokových poměrů terénu před nákladným výjezdem na místo.',
+    problem4: 'Zpoždění v reakci na prodej klíčových sousedních parcel v katastrálním území.',
+    solution1: 'Strojové ČÚZK WSDP: Hromadné dotazování na stovky parcel v reálném čase přes oficiální API.',
+    solution2: 'LiDAR DMR 5G: Automatický 3D laserový výškopis s přesností na centimetry bez geodeta.',
+    solution3: 'Investiční semafor: Vyhodnocení rizik (břemena, zástavy, ochranná pásma) a export do CRM.',
+    solution4: 'Monitoring změn v katastru: Automatické upozornění na zahájení řízení o vkladu na sledovaných parcelách.',
+    roi1: 'Hromadná prověrka 100 parcel za 4 minuty místo 3 pracovních dnů.',
+    roi2: 'Okamžitý výpočet sklonu a orientace vůči světovým stranám pro solární a stavební projekty.',
+    roi3: '100% soulad s legislativou a oficiálními státními daty ČÚZK.',
+    roi4: 'Úspora desítek hodin ručního klikání a stahování PDF výpisů.',
+    pitchGolden: '„Potřebujete prověřit 200 parcel na jižní Moravě? Nezadávejte to brigádníkům na týden. PhasQ to prověří za 5 minut ze strojového ČÚZK i s laserovým terénem a insolvencemi majitelů.“',
+    pitchObjection: 'Námitka: „Je to legální napojení na ČÚZK?“ → Odpověď: Ano, PhasQ využívá oficiální webové služby dálkového přístupu (WSDP) Českého úřadu zeměměřického a katastrálního podle platné legislativy.',
+    integrations: 'ČÚZK WSDP, Geoportál ČÚZK DMR 5G, Sentinel-2 satelitní data, REST API / JSON'
+  },
+  {
+    id: 'speaso',
+    slug: 'speaso',
+    demoSector: 'resort',
+    hasDemo: false,
+    demoUrl: '',
+    webUrl: '/case-studies/speaso',
+    icon: '🎙️',
+    title: 'Speaso: Asistivní řečová AI, přepis schůzek & automatizace úkolů',
+    category: 'special',
+    categoryLabel: 'Specializované AI technologie',
+    statusBadgeText: '🟢 V OSTRÉM PROVOZU',
+    statusBadgeStyle: 'background:rgba(52,211,153,.15);color:#34d399;border:1px solid rgba(52,211,153,.4)',
+    clientProfile: 'Advokátní kanceláře, vedení firem, projektové týmy, poradenské společnosti',
+    pilotDuration: '7 pracovních dní',
+    roiSpeed: 'Úspora 3 hodin týdně na každého manažera',
+    problem1: 'Z porad vedení a klientských hovorů vznikaly nekvalitní zápisy nebo žádné.',
+    problem2: 'Úkoly a domluvené termíny se ztrácely v chatech a zapomínaly se.',
+    problem3: 'Obavy ze zasílání důvěrných klientských dat a hovorů do zahraničních cloudů bez garance soukromí.',
+    problem4: 'Běžné nástroje nerozumí odborné češtině a nepoznají, kdo z účastníků mluví.',
+    solution1: 'Bezpečné zpracování: Možnost on-premise nebo zero-retention zpracování bez ukládání audia.',
+    solution2: 'Český řečový model s diarizací: Přesné rozlišení mluvčích a porozumění české odborné terminologii.',
+    solution3: 'Extrakce úkolů & termínů: Asistent automaticky vytáhne „Kdo, Co, Do kdy“.',
+    solution4: '1-klikové schválení člověkem (HITL): Manažer zkontroluje úkoly a 1 klikem je pošle do Asany / Jiry.',
+    roi1: 'Zápis z hodinové porady hotový do 2 minut po skončení.',
+    roi2: '100% přehled o úkolech s nulovým zapomenutím domluvených termínů.',
+    roi3: 'Garance bankovní úrovně bezpečnosti a souladu s GDPR.',
+    roi4: 'Úspora desítek hodin manažerského času měsíčně na sepisování porad.',
+    pitchGolden: '„Nahrajete poradu nebo schůzku s klientem a než dopijete kávu, máte na stole strukturovaný zápis a úkoly rozdělené podle lidí. Jedním klikem je schválíte a pošlete do Asany nebo mailu.“',
+    pitchObjection: 'Námitka: „Máme přísné NDA a nesmíme nahrávky posílat do amerických cloudů.“ → Odpověď: Speaso běží v režimu zero-retention nebo na dedikované infrastruktuře v EU / on-premise. Vaše data se nikdy nepoužívají na trénování cizích modelů.',
+    integrations: 'Asana, Jira, Notion, Trello, Google Calendar, Whisper-large-v3, Enterprise REST API'
+  }
+];
+
 class Component extends DCLogic {
   state = {
     session: null,
     loginEmail: '', loginPassword: '', loginError: '',
     activeTab: 'dashboard',
+    caseStudyFilter: 'all',
+    caseStudySearchQuery: '',
+    caseStudyCopiedId: null,
+    caseStudiesCustom: JSON.parse(localStorage.getItem('aerisq_case_studies_custom') || 'null'),
+    editingCaseStudyId: null,
+    editCaseDraft: {},
+    isAddingNewCaseStudy: false,
+    newCaseDraft: {},
     dashboardProjectFilter: 'all',
     dashboardPeriod: 'month',
     auditRequests: [], leadNotesDrafts: {}, newsletterSubs: [], applications: [], appNotesDrafts: {},
@@ -3192,9 +3929,16 @@ class Component extends DCLogic {
     weeklyDigestText: '',
     weeklyDigestProjectName: '',
     isVipDemoModalOpen: false,
-    vipDemoSector: 'strojirenstvi',
+    vipDemoSector: 'resort',
     vipDemoClientName: '',
     vipDemoDays: 7,
+    vipDemoRooms: 29,
+    vipDemoInquiries: 60,
+    vipDemoRoomPrice: 2800,
+    vipDemoUnits: 24,
+    vipDemoOrders: 2500,
+    vipDemoDrawings: 20,
+    vipDemoQuotingHours: 3.5,
     vipDemoCopied: false,
     vipDemoCopiedMsg: false,
     monthlyRevenueTarget: Number(localStorage.getItem('aerisq_monthly_target') || 1000000),
@@ -3371,11 +4115,18 @@ Tým AerisQ`;
     this.showToast('📋 Páteční digest byl zkopírován do schránky!');
   };
 
-  openVipDemoModal = (prefillClient, prefillSector) => {
+  openVipDemoModal = (prefillClient, prefillSector, prefillParams = {}) => {
     this.setState({
       isVipDemoModalOpen: true,
       vipDemoClientName: typeof prefillClient === 'string' ? prefillClient : (this.state.vipDemoClientName || ''),
-      vipDemoSector: typeof prefillSector === 'string' ? prefillSector : (this.state.vipDemoSector || 'strojirenstvi'),
+      vipDemoSector: typeof prefillSector === 'string' ? prefillSector : (this.state.vipDemoSector || 'resort'),
+      vipDemoRooms: prefillParams.rooms || this.state.vipDemoRooms || 29,
+      vipDemoInquiries: prefillParams.inquiries || this.state.vipDemoInquiries || 60,
+      vipDemoRoomPrice: prefillParams.roomPrice || this.state.vipDemoRoomPrice || 2800,
+      vipDemoUnits: prefillParams.units || this.state.vipDemoUnits || 24,
+      vipDemoOrders: prefillParams.orders || this.state.vipDemoOrders || 2500,
+      vipDemoDrawings: prefillParams.drawings || this.state.vipDemoDrawings || 20,
+      vipDemoQuotingHours: prefillParams.quotingHours || this.state.vipDemoQuotingHours || 3.5,
       vipDemoCopied: false,
       vipDemoCopiedMsg: false
     });
@@ -3389,22 +4140,73 @@ Tým AerisQ`;
 
   setVipDemoDays = (days) => this.setState({ vipDemoDays: days, vipDemoCopied: false, vipDemoCopiedMsg: false });
 
+  setVipDemoRooms = (e) => this.setState({ vipDemoRooms: e.target.value, vipDemoCopied: false, vipDemoCopiedMsg: false });
+  setVipDemoInquiries = (e) => this.setState({ vipDemoInquiries: e.target.value, vipDemoCopied: false, vipDemoCopiedMsg: false });
+  setVipDemoRoomPrice = (e) => this.setState({ vipDemoRoomPrice: e.target.value, vipDemoCopied: false, vipDemoCopiedMsg: false });
+  setVipDemoUnits = (e) => this.setState({ vipDemoUnits: e.target.value, vipDemoCopied: false, vipDemoCopiedMsg: false });
+  setVipDemoOrders = (e) => this.setState({ vipDemoOrders: e.target.value, vipDemoCopied: false, vipDemoCopiedMsg: false });
+  setVipDemoDrawings = (e) => this.setState({ vipDemoDrawings: e.target.value, vipDemoCopied: false, vipDemoCopiedMsg: false });
+  setVipDemoQuotingHours = (e) => this.setState({ vipDemoQuotingHours: e.target.value, vipDemoCopied: false, vipDemoCopiedMsg: false });
+
+  applyPresetResortBoutique = () => this.setState({ vipDemoRooms: 16, vipDemoInquiries: 45, vipDemoRoomPrice: 3200, vipDemoCopied: false });
+  applyPresetResortWellness = () => this.setState({ vipDemoRooms: 45, vipDemoInquiries: 140, vipDemoRoomPrice: 2800, vipDemoCopied: false });
+  applyPresetResortHotel = () => this.setState({ vipDemoRooms: 90, vipDemoInquiries: 300, vipDemoRoomPrice: 2400, vipDemoCopied: false });
+
+  applyPresetDevBroker = () => this.setState({ vipDemoUnits: 12, vipDemoInquiries: 35, vipDemoRoomPrice: 4200000, vipDemoCopied: false });
+  applyPresetDevProject = () => this.setState({ vipDemoUnits: 42, vipDemoInquiries: 90, vipDemoRoomPrice: 5600000, vipDemoCopied: false });
+  applyPresetDevAgency = () => this.setState({ vipDemoUnits: 140, vipDemoInquiries: 260, vipDemoRoomPrice: 6200000, vipDemoCopied: false });
+
+  applyPresetEcomSmall = () => this.setState({ vipDemoOrders: 1200, vipDemoInquiries: 80, vipDemoCopied: false });
+  applyPresetEcomGrowing = () => this.setState({ vipDemoOrders: 4500, vipDemoInquiries: 220, vipDemoCopied: false });
+  applyPresetEcomLarge = () => this.setState({ vipDemoOrders: 15000, vipDemoInquiries: 650, vipDemoCopied: false });
+
+  applyPresetStrojSmall = () => this.setState({ vipDemoDrawings: 15, vipDemoQuotingHours: 3.5, vipDemoCopied: false });
+  applyPresetStrojCnc = () => this.setState({ vipDemoDrawings: 35, vipDemoQuotingHours: 3.5, vipDemoCopied: false });
+  applyPresetStrojLarge = () => this.setState({ vipDemoDrawings: 80, vipDemoQuotingHours: 3.0, vipDemoCopied: false });
+
   getVipDemoCalculation = () => {
     const s = this.state;
     const client = (s.vipDemoClientName || '').trim() || 'Vážený klient';
-    const sector = s.vipDemoSector || 'strojirenstvi';
+    const sector = s.vipDemoSector || 'resort';
     const days = Number(s.vipDemoDays) || 7;
     const expTs = days === 0 ? 0 : Date.now() + (days * 24 * 60 * 60 * 1000);
+
+    const rooms = Number(s.vipDemoRooms) || 29;
+    const inquiries = Number(s.vipDemoInquiries) || 60;
+    const roomPrice = Number(s.vipDemoRoomPrice) || 2800;
+    const units = Number(s.vipDemoUnits) || 24;
+    const orders = Number(s.vipDemoOrders) || 2500;
+    const drawings = Number(s.vipDemoDrawings) || 20;
+    const quotingHours = Number(s.vipDemoQuotingHours) || 3.5;
+
     const raw = `${sector.toLowerCase().trim()}|${client.toLowerCase().trim()}|${expTs}|aerisq_vip_secret_2026`;
     const token = sha256Sync(raw).slice(0, 24);
     const origin = (typeof window !== 'undefined' && window.location && window.location.origin && window.location.origin !== 'null') ? window.location.origin : 'https://www.aerisq.cz';
-    const url = `${origin}/demo/${sector}.html?vip=1&client=${encodeURIComponent(client)}&exp=${expTs}&token=${token}`;
     
+    let queryParams = `vip=1&client=${encodeURIComponent(client)}&exp=${expTs}&token=${token}`;
+    let sectorDetailMsg = '';
+
+    if (sector === 'resort') {
+      queryParams += `&rooms=${rooms}&inquiries=${inquiries}&price=${roomPrice}`;
+      sectorDetailMsg = `Ukázka je kalibrována přímo na váš provoz: ${rooms} pokojů a cca ${inquiries} poptávek/měsíc s automatickým rezervačním asistentem a kontrolou PMS.`;
+    } else if (sector === 'developer') {
+      queryParams += `&units=${units}&inquiries=${inquiries}&price=${roomPrice}`;
+      sectorDetailMsg = `Ukázka je kalibrována na váš projekt: ${units} jednotek/bytů a automatické vytěžování cca ${inquiries} poptávek z realitních portálů.`;
+    } else if (sector === 'ecommerce') {
+      queryParams += `&orders=${orders}&inquiries=${inquiries}`;
+      sectorDetailMsg = `Ukázka je kalibrována na objem ${orders} objednávek měsíčně a vyřizování cca ${inquiries} vratek/dotazů měsíčně.`;
+    } else if (sector === 'strojirenstvi') {
+      queryParams += `&drawings=${drawings}&hours=${quotingHours}`;
+      sectorDetailMsg = `Ukázka je kalibrována na zpracování ${drawings} výkresů týdně s automatickou kalkulací operací a materiálu.`;
+    }
+
+    const url = `${origin}/demo/${sector}.html?${queryParams}`;
     const expDateStr = expTs > 0 ? new Date(expTs).toLocaleDateString('cs-CZ') : 'neomezená';
+
     const sectorLabels = {
       strojirenstvi: 'Strojírenství & Výrobu',
       ecommerce: 'E-commerce & Logistiku',
-      developer: 'Rezidenční Development',
+      developer: 'Reality & Development',
       resort: 'Hotel & Wellness Resort'
     };
     const sectorLabel = sectorLabels[sector] || 'vaše odvětví';
@@ -3413,18 +4215,20 @@ Tým AerisQ`;
 
 jak jsme se domluvili, posílám vám přímý exkluzivní náhled našeho produkčního řešení pro ${sectorLabel}:
 
-🔗 Váš odemčený VIP přístup:
+🔗 Váš odemčený VIP přístup se simulací:
 ${url}
 
-Ukázka je pro vás plně odemčená bez nutnosti registrace nebo zadávání e-mailu. Platnost tohoto privátního odkazu je do ${expDateStr}.
+💡 ${sectorDetailMsg}
 
-Až si ukázku projdete, můžeme si k tomu krátce zavolat a projít konkrétní integraci pro vaši firmu.
+Ukázka je pro vás 100% odemčená bez nutnosti registrace nebo zadávání e-mailu. Platnost tohoto privátního odkazu je do ${expDateStr}.
+
+Až si ukázku projdete, můžeme si k tomu krátce zavolat a projít konkrétní integraci do vašich stávajících systémů.
 
 S pozdravem,
 Petr Žák | AerisQ
 petr@aerisq.cz`;
 
-    return { client, sector, days, expTs, token, url, expDateStr, sectorLabel, shareMsg };
+    return { client, sector, days, expTs, token, url, expDateStr, sectorLabel, shareMsg, rooms, inquiries, roomPrice, units, orders, drawings, quotingHours };
   };
 
   copyVipDemoUrl = () => {
@@ -4880,6 +5684,185 @@ petr@aerisq.cz`;
   setClientSearchQuery = (e) => this.setState({ clientSearchQuery: e.target.value });
   clearClientSearchQuery = () => this.setState({ clientSearchQuery: '' });
 
+  setCaseStudyFilter = (filter) => this.setState({ caseStudyFilter: filter });
+  setCaseStudySearchQuery = (e) => this.setState({ caseStudySearchQuery: e.target.value });
+  clearCaseStudySearchQuery = () => this.setState({ caseStudySearchQuery: '' });
+  goToCaseStudiesTab = () => this.setState({ activeTab: 'case_studies' });
+  goToSalesCaseStudiesTab = () => this.setState({ salesActiveTab: 'case_studies' });
+
+  startEditCaseStudy = (cs) => {
+    this.setState({
+      editingCaseStudyId: cs.id,
+      editCaseDraft: { ...cs },
+      isAddingNewCaseStudy: false
+    });
+  };
+
+  cancelEditCaseStudy = () => {
+    this.setState({ editingCaseStudyId: null, editCaseDraft: {} });
+  };
+
+  updateEditField = (field, e) => {
+    const val = e.target.value;
+    this.setState(st => ({
+      editCaseDraft: { ...st.editCaseDraft, [field]: val }
+    }));
+  };
+
+  saveEditedCaseStudy = () => {
+    const s = this.state;
+    const currentList = s.caseStudiesCustom || DEFAULT_CASE_STUDIES;
+    const draft = s.editCaseDraft;
+    const updated = currentList.map(c => c.id === draft.id ? { ...c, ...draft } : c);
+    localStorage.setItem('aerisq_case_studies_custom', JSON.stringify(updated));
+    this.setState({
+      caseStudiesCustom: updated,
+      editingCaseStudyId: null,
+      editCaseDraft: {}
+    });
+    this.showToast('✓ Případová studie byla úspěšně uložena.');
+  };
+
+  deleteCaseStudyItem = (id) => {
+    if (!confirm('Opravdu chcete smazat tuto případovou studii?')) return;
+    const s = this.state;
+    const currentList = s.caseStudiesCustom || DEFAULT_CASE_STUDIES;
+    const updated = currentList.filter(c => c.id !== id);
+    localStorage.setItem('aerisq_case_studies_custom', JSON.stringify(updated));
+    this.setState({
+      caseStudiesCustom: updated,
+      editingCaseStudyId: null
+    });
+    this.showToast('✓ Případová studie byla smazána.');
+  };
+
+  resetAllCaseStudiesToDefault = () => {
+    if (!confirm('Opravdu chcete obnovit všechny případové studie do výchozího stavu? Veškeré provedené úpravy budou zrušeny.')) return;
+    localStorage.removeItem('aerisq_case_studies_custom');
+    this.setState({
+      caseStudiesCustom: null,
+      editingCaseStudyId: null,
+      editCaseDraft: {},
+      isAddingNewCaseStudy: false
+    });
+    this.showToast('✓ Všechny případové studie byly obnoveny do výchozího stavu.');
+  };
+
+  startAddNewCaseStudy = () => {
+    const newId = 'custom-' + Date.now();
+    this.setState({
+      isAddingNewCaseStudy: true,
+      editingCaseStudyId: null,
+      newCaseDraft: {
+        id: newId,
+        slug: 'novy-obor',
+        demoSector: 'strojirenstvi',
+        hasDemo: false,
+        demoUrl: '',
+        webUrl: '/case-studies',
+        icon: '💼',
+        title: 'Nová případová studie / Oborové řešení',
+        category: 'special',
+        categoryLabel: 'Nový obor',
+        statusBadgeText: '🔵 PILOTNÍ OVĚŘENÍ',
+        statusBadgeStyle: 'background:rgba(59,130,246,.15);color:#60a5fa;border:1px solid rgba(59,130,246,.4)',
+        clientProfile: 'Profil a parametry nového klienta',
+        pilotDuration: '14 pracovních dní',
+        roiSpeed: 'Návratnost do 1 měsíce',
+        problem1: 'Popis 1. problému klienta',
+        problem2: 'Popis 2. problému klienta',
+        problem3: 'Popis 3. problému klienta',
+        problem4: 'Popis 4. problému klienta',
+        solution1: 'Popis 1. kroku řešení AerisQ s asistivní AI',
+        solution2: 'Popis 2. kroku řešení AerisQ',
+        solution3: 'Popis 3. kroku řešení AerisQ',
+        solution4: 'Popis 4. kroku řešení AerisQ',
+        roi1: 'Konkrétní metrika úspory 1',
+        roi2: 'Konkrétní metrika úspory 2',
+        roi3: 'Konkrétní metrika úspory 3',
+        roi4: 'Konkrétní metrika úspory 4',
+        pitchGolden: '„Hlavní prodejní věta pro tento obor...“',
+        pitchObjection: 'Námitka: „...“ → Odpověď: „...“',
+        integrations: 'Seznam podporovaných systémů'
+      }
+    });
+  };
+
+  cancelAddNewCaseStudy = () => {
+    this.setState({ isAddingNewCaseStudy: false, newCaseDraft: {} });
+  };
+
+  updateNewCaseField = (field, e) => {
+    const val = e.target.value;
+    this.setState(st => ({
+      newCaseDraft: { ...st.newCaseDraft, [field]: val }
+    }));
+  };
+
+  saveNewCaseStudy = () => {
+    const s = this.state;
+    const currentList = s.caseStudiesCustom || DEFAULT_CASE_STUDIES;
+    const draft = s.newCaseDraft;
+    if (!draft.title || !draft.title.trim()) {
+      alert('Zadejte prosím název případové studie.');
+      return;
+    }
+    const updated = [draft, ...currentList];
+    localStorage.setItem('aerisq_case_studies_custom', JSON.stringify(updated));
+    this.setState({
+      caseStudiesCustom: updated,
+      isAddingNewCaseStudy: false,
+      newCaseDraft: {}
+    });
+    this.showToast(`✓ Případová studie "${draft.title}" byla vytvořena.`);
+  };
+
+  copyCaseStudyPitch = (cs) => {
+    const lines = [
+      `📌 AERISQ PŘÍPADOVÁ STUDIE: ${cs.title}`,
+      `Obor: ${cs.categoryLabel}`,
+      `Status: ${cs.statusBadgeText}`,
+      `Profil klienta: ${cs.clientProfile}`,
+      `Návratnost / Pilot: ${cs.roiSpeed} (Pilot: ${cs.pilotDuration})`,
+      '',
+      '🔴 CO KLIENTA PÁLILO (PŮVODNÍ STAV):',
+      `• ${cs.problem1}`,
+      `• ${cs.problem2}`,
+      `• ${cs.problem3}`,
+      `• ${cs.problem4}`,
+      '',
+      '🟢 JAK TO AERISQ ŘEŠÍ (ASISTIVNÍ AI):',
+      `• ${cs.solution1}`,
+      `• ${cs.solution2}`,
+      `• ${cs.solution3}`,
+      `• ${cs.solution4}`,
+      '',
+      '⚡ OVĚŘENÉ VÝSLEDKY & ROI:',
+      `• ${cs.roi1}`,
+      `• ${cs.roi2}`,
+      `• ${cs.roi3}`,
+      `• ${cs.roi4}`,
+      '',
+      '🎯 ZLATÁ VĚTA NA SCHŮZCE:',
+      cs.pitchGolden,
+      '',
+      '🛡️ ŘEŠENÍ NÁMITEK:',
+      cs.pitchObjection,
+      '',
+      '🔌 NAPOJENÉ SYSTÉMY:',
+      cs.integrations,
+      '',
+      `🌐 Detail na webu: https://www.aerisq.cz${cs.webUrl}`
+    ];
+    const text = lines.join('\n');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text);
+    }
+    this.setState({ caseStudyCopiedId: cs.id });
+    this.showToast(`📋 Souhrn "${cs.title}" byl zkopírován do schránky!`);
+    setTimeout(() => this.setState({ caseStudyCopiedId: null }), 3000);
+  };
+
   setDashboardProjectFilter = (filter) => this.setState({ dashboardProjectFilter: filter });
   setDashboardPeriod = (period) => this.setState({ dashboardPeriod: period });
   quickNewClient = () => this.setState({ activeTab: 'clients', selectedClientId: null });
@@ -5415,9 +6398,11 @@ petr@aerisq.cz`;
     // computed straight from state here (before the fuller `projects` list below exists) just to
     // badge the tab; needsReply on each project itself is computed again down there.
     const needsReplyTotal = Object.values(s.messagesByProject || {}).filter(msgs => msgs.length > 0 && msgs[msgs.length - 1].sender === 'client').length;
+    const isSuperAdmin = s.myRole === 'super_admin' || ['petr@aerisq.tech', 'petr@aerisq.cz', 'info@aerisq.cz', 'info@aerisq.tech'].includes((s.session?.email || '').toLowerCase().trim());
     const tabDefs = [
       { key: 'dashboard', label: '🧠 Mozek firmy' },
       { key: 'ceo_tools', label: '⚡ CEO Nástroje' },
+      ...(isSuperAdmin ? [{ key: 'case_studies', label: '📚 Case Studies & Demo Builder' }] : []),
       { key: 'leads', label: 'Leads' },
       { key: 'clients', label: needsReplyTotal > 0 ? `Clients & Projects (${needsReplyTotal})` : 'Clients & Projects' },
       { key: 'documents', label: 'Documents' },
@@ -6091,6 +7076,7 @@ petr@aerisq.cz`;
     // Command Bar Quick Actions & Search Results
     const cmdQuery = (s.commandBarQuery || '').toLowerCase().trim();
     const commandBarActions = [
+      { label: '📚 Otevřít Case Studies Hub (Případové studie & taháky)', badge: 'CASE STUDIES', onRun: () => { this.setState({ activeTab: 'case_studies', isCommandBarOpen: false }); } },
       { label: '🔗 Poslat odemčené VIP demo klientovi', badge: 'VIP DEMO', onRun: () => { this.setState({ isCommandBarOpen: false }); this.openVipDemoModal(); } },
       { label: '📱 Otevřít Ranní briefing (CEO Digest)', badge: 'PŘEHLED', onRun: () => { this.setState({ isCommandBarOpen: false }); this.openDigestModal(); } },
       { label: '➕ Založit nového klienta', badge: 'KLIENT', onRun: () => { this.setState({ isCommandBarOpen: false }); this.quickNewClient(); } },
@@ -6813,10 +7799,10 @@ Vygenerováno z AerisQ Enterprise OS · https://www.aerisq.cz/admin`;
     const weeklyCeoReportText = `📋 AERISQ WEEKLY CEO EXECUTIVE SUMMARY\nTýden končící: ${new Date().toLocaleDateString('cs-CZ')}\n\n1. Finanční puls:\n- MRR: ${totalCashInflowMonthly.toLocaleString('cs-CZ')} Kč\n- Runway: ${runwayMonthsText}\n- Aktivních klientů: ${activeClientsList.length}\n\n2. Klíčové priority týdne (${completedPrioritiesCount}/${totalPrioritiesCount} splněno):\n${ceoPrioritiesList.map(p => `${p.isDone ? '✅' : '⏳'} [${p.owner || 'CEO'}] ${p.title} (do ${p.deadline || 'tento týden'})`).join('\n')}\n\n3. Aktivní blokátory & Rizika (${activeCeoBlockers.length}):\n${activeCeoBlockers.length > 0 ? activeCeoBlockers.map(b => `⚠️ [${b.project}] ${b.issue}${b.owner ? ' -> Řeší: ' + b.owner : ''}${b.impact ? ' (Dopad: ' + b.impact + ')' : ''}`).join('\n') : '✅ Žádné kritické blokátory'}${resolvedCeoBlockers.length > 0 ? `\n\nVyřešeno tento týden (${resolvedCeoBlockers.length}):\n${resolvedCeoBlockers.map(b => `✅ [${b.project}] ${b.issue}${b.resolvedNote ? ' -> ' + b.resolvedNote : ''}`).join('\n')}` : ''}\n\nGenerováno automaticky z AERISQ HQ.`;
     const vipCalc = this.getVipDemoCalculation ? this.getVipDemoCalculation() : {};
     const vipDemoSectors = [
-      { id: 'strojirenstvi', label: '⚙️ Strojírenství', style: s.vipDemoSector === 'strojirenstvi' ? 'background:#34d399;color:#000;border:1px solid #34d399;padding:9px 12px;border-radius:6px;font-family:\'JetBrains Mono\',monospace;font-size:12px;font-weight:700;cursor:pointer' : 'background:#18181b;color:#a1a1aa;border:1px solid rgba(255,255,255,.14);padding:9px 12px;border-radius:6px;font-family:\'JetBrains Mono\',monospace;font-size:12px;cursor:pointer', onSelect: () => this.setVipDemoSector('strojirenstvi') },
-      { id: 'ecommerce', label: '📱 E-commerce', style: s.vipDemoSector === 'ecommerce' ? 'background:#34d399;color:#000;border:1px solid #34d399;padding:9px 12px;border-radius:6px;font-family:\'JetBrains Mono\',monospace;font-size:12px;font-weight:700;cursor:pointer' : 'background:#18181b;color:#a1a1aa;border:1px solid rgba(255,255,255,.14);padding:9px 12px;border-radius:6px;font-family:\'JetBrains Mono\',monospace;font-size:12px;cursor:pointer', onSelect: () => this.setVipDemoSector('ecommerce') },
-      { id: 'developer', label: '🏢 Developer', style: s.vipDemoSector === 'developer' ? 'background:#34d399;color:#000;border:1px solid #34d399;padding:9px 12px;border-radius:6px;font-family:\'JetBrains Mono\',monospace;font-size:12px;font-weight:700;cursor:pointer' : 'background:#18181b;color:#a1a1aa;border:1px solid rgba(255,255,255,.14);padding:9px 12px;border-radius:6px;font-family:\'JetBrains Mono\',monospace;font-size:12px;cursor:pointer', onSelect: () => this.setVipDemoSector('developer') },
-      { id: 'resort', label: '🏨 Resort', style: s.vipDemoSector === 'resort' ? 'background:#34d399;color:#000;border:1px solid #34d399;padding:9px 12px;border-radius:6px;font-family:\'JetBrains Mono\',monospace;font-size:12px;font-weight:700;cursor:pointer' : 'background:#18181b;color:#a1a1aa;border:1px solid rgba(255,255,255,.14);padding:9px 12px;border-radius:6px;font-family:\'JetBrains Mono\',monospace;font-size:12px;cursor:pointer', onSelect: () => this.setVipDemoSector('resort') }
+      { id: 'resort', label: '🏨 Resort & Hotel', style: s.vipDemoSector === 'resort' ? 'background:#34d399;color:#000;border:1px solid #34d399;padding:10px 14px;border-radius:6px;font-family:\'JetBrains Mono\',monospace;font-size:12px;font-weight:800;cursor:pointer;box-shadow:0 0 14px rgba(52,211,153,.3)' : 'background:#18181b;color:#a1a1aa;border:1px solid rgba(255,255,255,.14);padding:10px 14px;border-radius:6px;font-family:\'JetBrains Mono\',monospace;font-size:12px;cursor:pointer', onSelect: () => this.setVipDemoSector('resort') },
+      { id: 'developer', label: '🏢 Reality & Development', style: s.vipDemoSector === 'developer' ? 'background:#34d399;color:#000;border:1px solid #34d399;padding:10px 14px;border-radius:6px;font-family:\'JetBrains Mono\',monospace;font-size:12px;font-weight:800;cursor:pointer;box-shadow:0 0 14px rgba(52,211,153,.3)' : 'background:#18181b;color:#a1a1aa;border:1px solid rgba(255,255,255,.14);padding:10px 14px;border-radius:6px;font-family:\'JetBrains Mono\',monospace;font-size:12px;cursor:pointer', onSelect: () => this.setVipDemoSector('developer') },
+      { id: 'ecommerce', label: '🛒 E-commerce & Logistika', style: s.vipDemoSector === 'ecommerce' ? 'background:#34d399;color:#000;border:1px solid #34d399;padding:10px 14px;border-radius:6px;font-family:\'JetBrains Mono\',monospace;font-size:12px;font-weight:800;cursor:pointer;box-shadow:0 0 14px rgba(52,211,153,.3)' : 'background:#18181b;color:#a1a1aa;border:1px solid rgba(255,255,255,.14);padding:10px 14px;border-radius:6px;font-family:\'JetBrains Mono\',monospace;font-size:12px;cursor:pointer', onSelect: () => this.setVipDemoSector('ecommerce') },
+      { id: 'strojirenstvi', label: '⚙️ Strojírenství & Výroba', style: s.vipDemoSector === 'strojirenstvi' ? 'background:#34d399;color:#000;border:1px solid #34d399;padding:10px 14px;border-radius:6px;font-family:\'JetBrains Mono\',monospace;font-size:12px;font-weight:800;cursor:pointer;box-shadow:0 0 14px rgba(52,211,153,.3)' : 'background:#18181b;color:#a1a1aa;border:1px solid rgba(255,255,255,.14);padding:10px 14px;border-radius:6px;font-family:\'JetBrains Mono\',monospace;font-size:12px;cursor:pointer', onSelect: () => this.setVipDemoSector('strojirenstvi') }
     ];
 
     const vipDemoExpiryOptions = [
@@ -6825,6 +7811,48 @@ Vygenerováno z AerisQ Enterprise OS · https://www.aerisq.cz/admin`;
       { id: 14, label: '14 dní', style: s.vipDemoDays === 14 ? 'background:#34d399;color:#000;border:1px solid #34d399;padding:6px 14px;border-radius:4px;font-family:\'JetBrains Mono\',monospace;font-size:11px;font-weight:700;cursor:pointer' : 'background:#18181b;color:#a1a1aa;border:1px solid rgba(255,255,255,.14);padding:6px 14px;border-radius:4px;font-family:\'JetBrains Mono\',monospace;font-size:11px;cursor:pointer', onSelect: () => this.setVipDemoDays(14) },
       { id: 30, label: '30 dní', style: s.vipDemoDays === 30 ? 'background:#34d399;color:#000;border:1px solid #34d399;padding:6px 14px;border-radius:4px;font-family:\'JetBrains Mono\',monospace;font-size:11px;font-weight:700;cursor:pointer' : 'background:#18181b;color:#a1a1aa;border:1px solid rgba(255,255,255,.14);padding:6px 14px;border-radius:4px;font-family:\'JetBrains Mono\',monospace;font-size:11px;cursor:pointer', onSelect: () => this.setVipDemoDays(30) }
     ];
+
+    // Case Studies & Value Hub Data (Loaded from state / localStorage with fallback to defaults)
+    const rawCaseStudies = (s.caseStudiesCustom && s.caseStudiesCustom.length > 0) ? s.caseStudiesCustom : DEFAULT_CASE_STUDIES;
+
+    const caseStudyFilter = s.caseStudyFilter || 'all';
+    const caseStudyFilterDefs = [
+      { key: 'all', label: `Všechny obory (${rawCaseStudies.length})` },
+      { key: 'gastro', label: `🏨 Gastro & Resorty (${rawCaseStudies.filter(c => c.category === 'gastro').length})` },
+      { key: 'reality', label: `🏢 Reality & Development (${rawCaseStudies.filter(c => c.category === 'reality').length})` },
+      { key: 'vyroba', label: `⚙️ Výroba & Montáže (${rawCaseStudies.filter(c => c.category === 'vyroba').length})` },
+      { key: 'ecom', label: `🛒 E-commerce (${rawCaseStudies.filter(c => c.category === 'ecom').length})` },
+      { key: 'special', label: `🔬 Speciální AI (${rawCaseStudies.filter(c => c.category === 'special').length})` }
+    ];
+    const caseStudyFilterTabs = caseStudyFilterDefs.map(cft => ({
+      label: cft.label,
+      onClick: () => this.setCaseStudyFilter(cft.key),
+      style: `padding:7px 14px;background:${caseStudyFilter === cft.key ? 'rgba(52,211,153,.15)' : 'transparent'};border:1px solid ${caseStudyFilter === cft.key ? 'rgba(52,211,153,.45)' : 'rgba(255,255,255,.1)'};color:${caseStudyFilter === cft.key ? '#34d399' : '#a1a1aa'};border-radius:20px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;white-space:nowrap;font-weight:${caseStudyFilter === cft.key ? '700' : '400'}`
+    }));
+
+    const csQuery = (s.caseStudySearchQuery || '').toLowerCase().trim();
+    const caseStudiesViewList = rawCaseStudies
+      .filter(cs => {
+        if (caseStudyFilter !== 'all' && cs.category !== caseStudyFilter) return false;
+        if (!csQuery) return true;
+        const text = `${cs.title} ${cs.categoryLabel} ${cs.clientProfile} ${cs.problem1} ${cs.problem2} ${cs.problem3} ${cs.problem4} ${cs.solution1} ${cs.solution2} ${cs.solution3} ${cs.solution4} ${cs.roi1} ${cs.roi2} ${cs.roi3} ${cs.roi4} ${cs.pitchGolden} ${cs.pitchObjection} ${cs.integrations}`.toLowerCase();
+        return text.includes(csQuery);
+      })
+      .map(cs => {
+        const isCopied = s.caseStudyCopiedId === cs.id;
+        const isEditing = s.editingCaseStudyId === cs.id;
+        return {
+          ...cs,
+          isEditing,
+          isNotEditing: !isEditing,
+          copyBtnText: isCopied ? '✓ Zkopírováno!' : '📋 Zkopírovat pitch do e-mailu',
+          copyBtnColor: isCopied ? '#34d399' : '#a1a1aa',
+          onCopyPitch: () => this.copyCaseStudyPitch(cs),
+          onOpenVipModal: () => this.openVipDemoModal('', cs.demoSector || 'strojirenstvi'),
+          onStartEdit: () => this.startEditCaseStudy(cs),
+          onDeleteCase: () => this.deleteCaseStudyItem(cs.id)
+        };
+      });
 
     return {
       isVipDemoModalOpen: s.isVipDemoModalOpen,
@@ -6841,6 +7869,36 @@ Vygenerováno z AerisQ Enterprise OS · https://www.aerisq.cz/admin`;
       vipDemoShareMessage: vipCalc.shareMsg || '',
       vipDemoCopyMsgBtnText: s.vipDemoCopiedMsg ? '✓ Zkopírováno!' : '📋 Zkopírovat celou zprávu',
       onCopyVipDemoMessage: this.copyVipDemoMessage,
+      isVipResortSector: (s.vipDemoSector || 'resort') === 'resort',
+      isVipDeveloperSector: s.vipDemoSector === 'developer',
+      isVipEcommerceSector: s.vipDemoSector === 'ecommerce',
+      isVipStrojirenstviSector: s.vipDemoSector === 'strojirenstvi',
+      vipDemoRooms: s.vipDemoRooms,
+      vipDemoInquiries: s.vipDemoInquiries,
+      vipDemoRoomPrice: s.vipDemoRoomPrice,
+      vipDemoUnits: s.vipDemoUnits,
+      vipDemoOrders: s.vipDemoOrders,
+      vipDemoDrawings: s.vipDemoDrawings,
+      vipDemoQuotingHours: s.vipDemoQuotingHours,
+      onVipDemoRoomsChange: this.setVipDemoRooms,
+      onVipDemoInquiriesChange: this.setVipDemoInquiries,
+      onVipDemoRoomPriceChange: this.setVipDemoRoomPrice,
+      onVipDemoUnitsChange: this.setVipDemoUnits,
+      onVipDemoOrdersChange: this.setVipDemoOrders,
+      onVipDemoDrawingsChange: this.setVipDemoDrawings,
+      onVipDemoQuotingHoursChange: this.setVipDemoQuotingHours,
+      onApplyPresetResortBoutique: this.applyPresetResortBoutique,
+      onApplyPresetResortWellness: this.applyPresetResortWellness,
+      onApplyPresetResortHotel: this.applyPresetResortHotel,
+      onApplyPresetDevBroker: this.applyPresetDevBroker,
+      onApplyPresetDevProject: this.applyPresetDevProject,
+      onApplyPresetDevAgency: this.applyPresetDevAgency,
+      onApplyPresetEcomSmall: this.applyPresetEcomSmall,
+      onApplyPresetEcomGrowing: this.applyPresetEcomGrowing,
+      onApplyPresetEcomLarge: this.applyPresetEcomLarge,
+      onApplyPresetStrojSmall: this.applyPresetStrojSmall,
+      onApplyPresetStrojCnc: this.applyPresetStrojCnc,
+      onApplyPresetStrojLarge: this.applyPresetStrojLarge,
       isLoggedOut: !s.session,
       isLoggedIn: !!s.session,
       sessionEmail: s.session?.email || '',
@@ -6860,6 +7918,130 @@ Vygenerováno z AerisQ Enterprise OS · https://www.aerisq.cz/admin`;
       tabs,
       isDashboardTab: s.activeTab === 'dashboard',
       isCeoToolsTab: s.activeTab === 'ceo_tools',
+      isCaseStudiesTab: s.activeTab === 'case_studies',
+      onGoToCaseStudiesTab: this.goToCaseStudiesTab,
+      caseStudyFilterTabs,
+      caseStudySearchQuery: s.caseStudySearchQuery || '',
+      caseStudyHasSearchQuery: !!(s.caseStudySearchQuery || '').trim(),
+      setCaseStudySearchQuery: this.setCaseStudySearchQuery,
+      clearCaseStudySearchQuery: this.clearCaseStudySearchQuery,
+      hasNoCaseStudiesFound: caseStudiesViewList.length === 0,
+      caseStudiesViewList,
+      isAddingNewCaseStudy: s.isAddingNewCaseStudy,
+      onStartAddNewCaseStudy: this.startAddNewCaseStudy,
+      onCancelAddNewCaseStudy: this.cancelAddNewCaseStudy,
+      onSaveNewCaseStudy: this.saveNewCaseStudy,
+      onSaveEditedCase: this.saveEditedCaseStudy,
+      onCancelEditCase: this.cancelEditCaseStudy,
+      onResetAllCaseStudies: this.resetAllCaseStudiesToDefault,
+
+      // Edit draft bindings
+      editDraftTitle: s.editCaseDraft?.title || '',
+      setDraftTitle: (e) => this.updateEditField('title', e),
+      editDraftIcon: s.editCaseDraft?.icon || '',
+      setDraftIcon: (e) => this.updateEditField('icon', e),
+      editDraftCategoryLabel: s.editCaseDraft?.categoryLabel || '',
+      setDraftCategoryLabel: (e) => this.updateEditField('categoryLabel', e),
+      editDraftCategory: s.editCaseDraft?.category || 'special',
+      setDraftCategory: (e) => this.updateEditField('category', e),
+      editDraftStatusBadgeText: s.editCaseDraft?.statusBadgeText || '',
+      setDraftStatusBadgeText: (e) => this.updateEditField('statusBadgeText', e),
+      editDraftClientProfile: s.editCaseDraft?.clientProfile || '',
+      setDraftClientProfile: (e) => this.updateEditField('clientProfile', e),
+      editDraftPilotDuration: s.editCaseDraft?.pilotDuration || '',
+      setDraftPilotDuration: (e) => this.updateEditField('pilotDuration', e),
+      editDraftRoiSpeed: s.editCaseDraft?.roiSpeed || '',
+      setDraftRoiSpeed: (e) => this.updateEditField('roiSpeed', e),
+      editDraftProblem1: s.editCaseDraft?.problem1 || '',
+      setDraftProblem1: (e) => this.updateEditField('problem1', e),
+      editDraftProblem2: s.editCaseDraft?.problem2 || '',
+      setDraftProblem2: (e) => this.updateEditField('problem2', e),
+      editDraftProblem3: s.editCaseDraft?.problem3 || '',
+      setDraftProblem3: (e) => this.updateEditField('problem3', e),
+      editDraftProblem4: s.editCaseDraft?.problem4 || '',
+      setDraftProblem4: (e) => this.updateEditField('problem4', e),
+      editDraftSolution1: s.editCaseDraft?.solution1 || '',
+      setDraftSolution1: (e) => this.updateEditField('solution1', e),
+      editDraftSolution2: s.editCaseDraft?.solution2 || '',
+      setDraftSolution2: (e) => this.updateEditField('solution2', e),
+      editDraftSolution3: s.editCaseDraft?.solution3 || '',
+      setDraftSolution3: (e) => this.updateEditField('solution3', e),
+      editDraftSolution4: s.editCaseDraft?.solution4 || '',
+      setDraftSolution4: (e) => this.updateEditField('solution4', e),
+      editDraftRoi1: s.editCaseDraft?.roi1 || '',
+      setDraftRoi1: (e) => this.updateEditField('roi1', e),
+      editDraftRoi2: s.editCaseDraft?.roi2 || '',
+      setDraftRoi2: (e) => this.updateEditField('roi2', e),
+      editDraftRoi3: s.editCaseDraft?.roi3 || '',
+      setDraftRoi3: (e) => this.updateEditField('roi3', e),
+      editDraftRoi4: s.editCaseDraft?.roi4 || '',
+      setDraftRoi4: (e) => this.updateEditField('roi4', e),
+      editDraftPitchGolden: s.editCaseDraft?.pitchGolden || '',
+      setDraftPitchGolden: (e) => this.updateEditField('pitchGolden', e),
+      editDraftPitchObjection: s.editCaseDraft?.pitchObjection || '',
+      setDraftPitchObjection: (e) => this.updateEditField('pitchObjection', e),
+      editDraftIntegrations: s.editCaseDraft?.integrations || '',
+      setDraftIntegrations: (e) => this.updateEditField('integrations', e),
+      editDraftDemoUrl: s.editCaseDraft?.demoUrl || '',
+      setDraftDemoUrl: (e) => this.updateEditField('demoUrl', e),
+      editDraftWebUrl: s.editCaseDraft?.webUrl || '',
+      setDraftWebUrl: (e) => this.updateEditField('webUrl', e),
+      editDraftDemoSector: s.editCaseDraft?.demoSector || 'strojirenstvi',
+      setDraftDemoSector: (e) => this.updateEditField('demoSector', e),
+
+      // New case draft bindings
+      newDraftTitle: s.newCaseDraft?.title || '',
+      setNewTitle: (e) => this.updateNewCaseField('title', e),
+      newDraftIcon: s.newCaseDraft?.icon || '💼',
+      setNewIcon: (e) => this.updateNewCaseField('icon', e),
+      newDraftCategoryLabel: s.newCaseDraft?.categoryLabel || 'Nový obor',
+      setNewCategoryLabel: (e) => this.updateNewCaseField('categoryLabel', e),
+      newDraftCategory: s.newCaseDraft?.category || 'special',
+      setNewCategory: (e) => this.updateNewCaseField('category', e),
+      newDraftStatusBadgeText: s.newCaseDraft?.statusBadgeText || '🔵 PILOTNÍ OVĚŘENÍ',
+      setNewStatusBadgeText: (e) => this.updateNewCaseField('statusBadgeText', e),
+      newDraftClientProfile: s.newCaseDraft?.clientProfile || '',
+      setNewClientProfile: (e) => this.updateNewCaseField('clientProfile', e),
+      newDraftPilotDuration: s.newCaseDraft?.pilotDuration || '14 pracovních dní',
+      setNewPilotDuration: (e) => this.updateNewCaseField('pilotDuration', e),
+      newDraftRoiSpeed: s.newCaseDraft?.roiSpeed || 'Návratnost do 1 měsíce',
+      setNewRoiSpeed: (e) => this.updateNewCaseField('roiSpeed', e),
+      newDraftProblem1: s.newCaseDraft?.problem1 || '',
+      setNewProblem1: (e) => this.updateNewCaseField('problem1', e),
+      newDraftProblem2: s.newCaseDraft?.problem2 || '',
+      setNewProblem2: (e) => this.updateNewCaseField('problem2', e),
+      newDraftProblem3: s.newCaseDraft?.problem3 || '',
+      setNewProblem3: (e) => this.updateNewCaseField('problem3', e),
+      newDraftProblem4: s.newCaseDraft?.problem4 || '',
+      setNewProblem4: (e) => this.updateNewCaseField('problem4', e),
+      newDraftSolution1: s.newCaseDraft?.solution1 || '',
+      setNewSolution1: (e) => this.updateNewCaseField('solution1', e),
+      newDraftSolution2: s.newCaseDraft?.solution2 || '',
+      setNewSolution2: (e) => this.updateNewCaseField('solution2', e),
+      newDraftSolution3: s.newCaseDraft?.solution3 || '',
+      setNewSolution3: (e) => this.updateNewCaseField('solution3', e),
+      newDraftSolution4: s.newCaseDraft?.solution4 || '',
+      setNewSolution4: (e) => this.updateNewCaseField('solution4', e),
+      newDraftRoi1: s.newCaseDraft?.roi1 || '',
+      setNewRoi1: (e) => this.updateNewCaseField('roi1', e),
+      newDraftRoi2: s.newCaseDraft?.roi2 || '',
+      setNewRoi2: (e) => this.updateNewCaseField('roi2', e),
+      newDraftRoi3: s.newCaseDraft?.roi3 || '',
+      setNewRoi3: (e) => this.updateNewCaseField('roi3', e),
+      newDraftRoi4: s.newCaseDraft?.roi4 || '',
+      setNewRoi4: (e) => this.updateNewCaseField('roi4', e),
+      newDraftPitchGolden: s.newCaseDraft?.pitchGolden || '',
+      setNewPitchGolden: (e) => this.updateNewCaseField('pitchGolden', e),
+      newDraftPitchObjection: s.newCaseDraft?.pitchObjection || '',
+      setNewPitchObjection: (e) => this.updateNewCaseField('pitchObjection', e),
+      newDraftIntegrations: s.newCaseDraft?.integrations || '',
+      setNewIntegrations: (e) => this.updateNewCaseField('integrations', e),
+      newDraftDemoUrl: s.newCaseDraft?.demoUrl || '',
+      setNewDemoUrl: (e) => this.updateNewCaseField('demoUrl', e),
+      newDraftWebUrl: s.newCaseDraft?.webUrl || '',
+      setNewWebUrl: (e) => this.updateNewCaseField('webUrl', e),
+      newDraftDemoSector: s.newCaseDraft?.demoSector || 'strojirenstvi',
+      setNewDemoSector: (e) => this.updateNewCaseField('demoSector', e),
       ceoToolTabs,
       activeCeoTool,
       isCashflowTool: activeCeoTool === 'cashflow',
@@ -7172,6 +8354,7 @@ Vygenerováno z AerisQ Enterprise OS · https://www.aerisq.cz/admin`;
       salesTabs,
       isSalesLeadsTab: salesActiveTab === 'leads',
       isSalesClientsTab: salesActiveTab === 'clients',
+      isSalesCaseStudiesTab: salesActiveTab === 'case_studies',
       isSalesRewardsTab: salesActiveTab === 'rewards',
       isSalesAccountTab: salesActiveTab === 'account',
       mySalesLeads,

@@ -56,7 +56,7 @@
 
 ## 4. Odvetvi a ukazkova reseni
 
-Vsechna ctyri ukazkova reseni (/case-studies) a jejich interaktivni dema (/demo/...) bezi na fiktivnich datech. Nejde o reference konkretnich klientu a uvedena cisla (napr. zkraceni kalkulace ze 3 dnu na 20 minut) jsou modelove cile, ne namerene vysledky. Skutecny dopad se meri na datech klienta v pilotu.
+Vsechna ctyri ukazkova reseni (/case-studies) bezi na modelovych datech. Nejde o reference konkretnich klientu a uvedena cisla (napr. zkraceni kalkulace ze 3 dnu na 20 minut) jsou modelove cile, ne namerene vysledky. Skutecny dopad se meri na datech klienta v pilotu.
 
 - Reality, development & stavby (/obory/reality-development): Proverka katastru a insolvenci, vynosove modely, evidence rozpoctu rekonstrukci a vytezovani stavebni dokumentace.
 - E-commerce & logistika (/obory/ecommerce-logistika): Katalogova pipeline z dodavatelskych feedu, parovani plateb a faktur a samoobsluzne vratky.

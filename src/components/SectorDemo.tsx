@@ -49,7 +49,7 @@ const SECTORS: Record<DemoSector, SectorConfig> = {
     resultMeta: { cs: "4 operace · 38 min strojního času · CNC soustruh + frézka", en: "4 operations · 38 min machine time · CNC lathe & milling" },
     approved: { cs: "Koncepční návrh · připraveno ke kontrole technologem", en: "Design proposal · ready for engineer review" },
     outcome: { cs: "Koncepční návrh: ukázka, jak by mohla vypadat kalkulace dílu z výkresu do 20 minut", en: "Concept: a proposal of how drawing cost drafts could be reviewed in 20 minutes" },
-    demoUrl: "/demo/strojirenstvi",
+    demoUrl: "#audit",
     caseUrl: "/case-studies/strojirenstvi",
   },
   hosp: {
@@ -68,7 +68,7 @@ const SECTORS: Record<DemoSector, SectorConfig> = {
     resultMeta: { cs: "Z PMS, přístupových kódů, pokladního skladu a kalendáře", en: "From PMS, door PINs, POS inventory and wellness calendar" },
     approved: { cs: "Schváleno recepcí · odesláno hostovi a zaúčtováno do skladu", en: "Approved by front desk · sent to guest and posted to stock" },
     outcome: { cs: "Cíl: návrh odpovědi do 3 s, nabídka na akci hned po poptávce a dodáky do skladu", en: "Target: 3 s reply draft, event proposal right after the inquiry, delivery OCR" },
-    demoUrl: "/demo/resort",
+    demoUrl: "#audit",
     caseUrl: "/case-studies/resort",
   },
   ecom: {
@@ -87,7 +87,7 @@ const SECTORS: Record<DemoSector, SectorConfig> = {
     resultMeta: { cs: "Předvyplněno v ERP · vygenerován štítek pro Balíkobot", en: "Drafted in ERP · shipping label generated for carrier" },
     approved: { cs: "Schváleno operátorem · dobropis zaúčtován a výměna expedována", en: "Approved by operator · credit posted and exchange dispatched" },
     outcome: { cs: "Cíl: samoobslužná vratka zkontrolovaná a expedice bez ručního přepisování", en: "Target: self-service return verified and dispatch handled without manual retyping" },
-    demoUrl: "/demo/ecommerce",
+    demoUrl: "#audit",
     caseUrl: "/case-studies/ecommerce",
   },
   real: {
@@ -99,7 +99,7 @@ const SECTORS: Record<DemoSector, SectorConfig> = {
       { key: "easement", cs: "Věcné břemeno", en: "Easement", value: "Sítě · pás 6 m", valueEn: "Utilities · 6 m strip", flag: { cs: "Ochranné pásmo sítí 6 m, zohlední projektant", en: "Utilities easement 6 m, engineer verifies" } },
       { key: "buildable", cs: "Zastavitelná plocha", en: "Buildable area", value: "540 m² (předpis 45 %)", valueEn: "540 m² (45% cap)" },
       { key: "clean", cs: "Zástavy & ISIR", en: "Liens & Insolvency", value: "Bez záznamu (čisté)", valueEn: "Clean record" },
-      { key: "flood", cs: "Záplavy & Sklon PhasQ", en: "Flood & Slope PhasQ", value: "Zóna 1 (mimo) · sklon 4 %", valueEn: "Zone 1 (none) · 4% slope" },
+      { key: "flood", cs: "Záplavy & Sklon terénu", en: "Flood & Ground slope", value: "Zóna 1 (mimo) · sklon 4 %", valueEn: "Zone 1 (none) · 4% slope" },
       { key: "fit", cs: "Inženýrské posouzení", en: "Engineering fit", value: "Vhodný ke stavbě · bez vad", valueEn: "Ready to build · no defects" },
     ],
     working: { cs: "Prověřuji katastr", en: "Checking the land registry" },
@@ -107,7 +107,7 @@ const SECTORS: Record<DemoSector, SectorConfig> = {
     resultMeta: { cs: "ČÚZK ověřeno · bez zástav · sklon 4 % · model 3D připraven", en: "Land registry verified · clean title · 4% slope · 3D model ready" },
     approved: { cs: "Schváleno akvizičním týmem · uloženo do CRM i stavebního deníku", en: "Approved by acquisitions team · saved to CRM and site log" },
     outcome: { cs: "Cíl: katastr ČÚZK, záplavy, terén i 3D model stavby v jednom přehledu", en: "Target: cadastre, flood risk, terrain and 3D site model in one unified overview" },
-    demoUrl: "/demo/developer",
+    demoUrl: "#audit",
     caseUrl: "/case-studies/developer",
   },
 };
@@ -556,11 +556,11 @@ export default function SectorDemo({ sector: fixedSector, showTabs = true }: { s
               <LockedTag isEn={isEn} />
             ) : (
               <>
-                <Link href={withLang(config.demoUrl)} className="sd-link">
-                  {isEn ? "Open the live demo →" : "Otevřít živou ukázku →"}
-                </Link>
+                <a href="#audit" className="sd-link">
+                  {isEn ? "Schedule live demo walkthrough →" : "Domluvit předvedení dema →"}
+                </a>
                 <Link href={withLang(config.caseUrl)} className="sd-link is-accent">
-                  {isEn ? "Explore the showcase →" : "Prozkoumat ukázkové řešení →"}
+                  {isEn ? "Explore the case study →" : "Prozkoumat případovou studii →"}
                 </Link>
               </>
             )}

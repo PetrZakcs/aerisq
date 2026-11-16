@@ -9,8 +9,12 @@ import CaseStudyDetailTemplate from "@/components/pages/CaseStudyDetailTemplate"
 const CASE_STUDY_TO_SECTOR: Record<string, string> = {
   strojirenstvi: "manufacturing",
   developer: "realestate",
+  "realitni-kancelar": "realestate",
   resort: "hospitality",
   ecommerce: "ecommerce",
+  "renovace-povrchu": "realestate",
+  phasq: "realestate",
+  speaso: "ecommerce",
 };
 import {
   JsonLd,
@@ -38,6 +42,12 @@ const SLUG_ALIASES: Record<string, string> = {
   renovace: "renovace-povrchu",
   "cisteni-povrchu": "renovace-povrchu",
   "dispecink-a-mechanizace": "renovace-povrchu",
+  "realitni-kancelar": "realitni-kancelar",
+  "reality-makleri": "realitni-kancelar",
+  phasq: "phasq",
+  "phasq-geodata": "phasq",
+  speaso: "speaso",
+  "speaso-audio": "speaso",
 };
 
 export async function generateStaticParams() {

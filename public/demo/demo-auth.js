@@ -465,6 +465,15 @@
     const exp = parseInt(params.get('exp') || '0', 10);
     const token = params.get('token') || params.get('t');
 
+    // Custom Simulation Parameters
+    const rooms = parseInt(params.get('rooms') || '0', 10);
+    const inquiries = parseInt(params.get('inquiries') || '0', 10);
+    const units = parseInt(params.get('units') || '0', 10);
+    const orders = parseInt(params.get('orders') || '0', 10);
+    const drawings = parseInt(params.get('drawings') || '0', 10);
+    const price = parseInt(params.get('price') || '0', 10);
+    const hours = parseFloat(params.get('hours') || '0');
+
     if (vip === '1' && client && token) {
       const sec = getCurrentSector();
       const expectedToken = await computeVipToken(sec, client, exp);
@@ -475,7 +484,7 @@
           try { sessionStorage.removeItem(STORAGE_KEY_VIP); } catch(e) {}
         } else {
           vipExpired = false;
-          vipClient = { client, exp, token, sector: sec };
+          vipClient = { client, exp, token, sector: sec, rooms, inquiries, units, orders, drawings, price, hours };
           try {
             sessionStorage.setItem(STORAGE_KEY_VIP, JSON.stringify(vipClient));
           } catch(e) {}
@@ -542,11 +551,24 @@
         document.body.insertBefore(vipBar, document.body.firstChild);
       }
       const expDateStr = vipClient.exp > 0 ? new Date(vipClient.exp).toLocaleDateString('cs-CZ') : (isEn ? 'Unlimited' : 'Neomezená');
+      
+      let simBadge = '';
+      if (vipClient.rooms) {
+        simBadge = `<span style="font-size:10px;padding:2px 8px;border-radius:4px;background:rgba(52,211,153,0.14);border:1px solid rgba(52,211,153,0.35);color:#34d399;font-weight:700">🏨 ${vipClient.rooms} POKOJŮ · ${vipClient.inquiries || 60} POPTÁVEK/MĚS</span>`;
+      } else if (vipClient.units) {
+        simBadge = `<span style="font-size:10px;padding:2px 8px;border-radius:4px;background:rgba(52,211,153,0.14);border:1px solid rgba(52,211,153,0.35);color:#34d399;font-weight:700">🏢 ${vipClient.units} JEDNOTEK · ${vipClient.inquiries || 45} ZÁJEMCŮ/MĚS</span>`;
+      } else if (vipClient.orders) {
+        simBadge = `<span style="font-size:10px;padding:2px 8px;border-radius:4px;background:rgba(52,211,153,0.14);border:1px solid rgba(52,211,153,0.35);color:#34d399;font-weight:700">🛒 ${Number(vipClient.orders).toLocaleString('cs-CZ')} OBJ./MĚS</span>`;
+      } else if (vipClient.drawings) {
+        simBadge = `<span style="font-size:10px;padding:2px 8px;border-radius:4px;background:rgba(52,211,153,0.14);border:1px solid rgba(52,211,153,0.35);color:#34d399;font-weight:700">⚙️ ${vipClient.drawings} VÝKRESŮ/TÝDEN</span>`;
+      }
+
       vipBar.innerHTML = `
         <div class="aq-vip-left">
           <span class="aq-vip-star" style="display:inline-flex;align-items:center"><svg width="12" height="12" viewBox="0 0 24 24" fill="#34d399"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
           <span class="aq-vip-title">${isEn ? 'VIP ACCESS FOR:' : 'EXKLUZIVNÍ NÁHLED PRO:'} <strong>${escapeHtml(vipClient.client)}</strong></span>
           <span class="aq-vip-pill">● ${isEn ? 'UNLOCKED MODEL' : 'PLNĚ ODEMČENÁ UKÁZKA'}</span>
+          ${simBadge}
         </div>
         <div class="aq-vip-right">
           <span class="aq-vip-exp">${isEn ? 'Valid until: ' : 'Platnost do: '}${expDateStr}</span>
@@ -578,7 +600,41 @@
       expiredBar.remove();
     }
 
-    // 3. Update locked elements
+    // 3. Full Gate for Unauthorized Visitors (Prevents competitor scraping)
+    let gate = document.getElementById('aq-unauthorized-gate');
+    if (!isUnlocked) {
+      if (!gate) {
+        gate = document.createElement('div');
+        gate.id = 'aq-unauthorized-gate';
+        gate.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(9,9,11,0.97);backdrop-filter:blur(16px);display:flex;align-items:center;justify-content:center;padding:24px;font-family:\'Geist\',-apple-system,BlinkMacSystemFont,sans-serif;color:#fafafa;';
+        const caseStudyUrl = getRelevantCaseStudyUrl();
+        gate.innerHTML = `
+          <div style="max-width:500px;width:100%;background:#111114;border:1px solid rgba(52,211,153,0.3);border-radius:14px;padding:36px 30px;box-shadow:0 30px 80px rgba(0,0,0,0.85);text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px;">
+            <div style="display:inline-flex;align-items:center;gap:7px;padding:4px 12px;border-radius:9999px;background:rgba(52,211,153,0.1);border:1px solid rgba(52,211,153,0.3);font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;color:#34d399;letter-spacing:.05em;">
+              <span style="width:6px;height:6px;border-radius:50%;background:#34d399;box-shadow:0 0 6px #34d399;"></span>
+              ${isEn ? 'AUTHORIZED CLIENT ACCESS' : 'AUTORIZOVANÝ PŘÍSTUP'}
+            </div>
+            <h2 style="font-size:22px;font-weight:700;margin:0;letter-spacing:-0.02em;color:#fafafa;">${isEn ? 'This interactive system is private' : 'Tato ukázka je přístupná na vyžádání'}</h2>
+            <p style="font-size:13.5px;color:#a1a1aa;line-height:1.6;margin:0;">
+              ${isEn ? 'To protect our operational logic from competitors, this demo is only accessible via a personal VIP link or during an online walkthrough with our team.' : 'Pro ochranu provozní logiky a kalkulací před konkurencí je tato ukázka přístupná pouze přes personalizovaný VIP odkaz nebo při předvedení s naším týmem.'}
+            </p>
+            <div style="display:flex;flex-direction:column;gap:12px;width:100%;margin-top:6px;">
+              <a href="https://calendly.com/petr-aerisq/aerisq" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:8px;background:#34d399;color:#04140d;font-weight:700;font-size:13px;text-decoration:none;box-shadow:0 0 20px rgba(52,211,153,0.35);">
+                ${isEn ? 'Schedule 30-min walkthrough →' : 'Domluvit 30min předvedení na míru →'}
+              </a>
+              <a href="${caseStudyUrl}" style="color:#71717a;font-size:12px;text-decoration:none;padding:4px;">
+                ${isEn ? '← Back to case study' : '← Zpět na případovou studii'}
+              </a>
+            </div>
+          </div>
+        `;
+        document.body.appendChild(gate);
+      }
+    } else if (gate) {
+      gate.remove();
+    }
+
+    // 4. Update locked elements
     document.querySelectorAll('.aq-locked-container').forEach(el => {
       if (isUnlocked) {
         el.classList.remove('is-locked');
@@ -587,7 +643,7 @@
       }
     });
 
-    // 4. Update top public bar note if present
+    // 5. Update top public bar note if present
     const noteEl = document.querySelector('.pub-bar .muted-s');
     if (noteEl) {
       if (isSuperAdmin && isUnlocked) {

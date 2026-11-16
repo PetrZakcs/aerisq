@@ -146,9 +146,6 @@ export default function Footer() {
               <Link href="/case-studies" style={{ color: "#d4d4d8", fontSize: 13, textDecoration: "none", fontFamily: "'Geist', sans-serif" }}>
                 {isEn ? "All Showcases" : "Ukázky řešení"}
               </Link>
-              <Link href="/blog" style={{ color: "#d4d4d8", fontSize: 13, textDecoration: "none", fontFamily: "'Geist', sans-serif" }}>
-                {isEn ? "Articles (Czech)" : "Články"}
-              </Link>
             </div>
           </div>
 

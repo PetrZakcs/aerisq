@@ -238,9 +238,9 @@ export default async function CaseStudiesPage({
                         {t.readCaseStudyCta}
                       </Link>
                     )}
-                    {"demoUrl" in cs && cs.demoUrl && !isLockedHref(cs.demoUrl as string) && (
-                      <Link
-                        href={cs.demoUrl as string}
+                    {!isLockedHref(cs.safeUrl) && (
+                      <a
+                        href="#audit"
                         className="card-link-above"
                         style={{
                           display: "inline-flex",
@@ -260,8 +260,8 @@ export default async function CaseStudiesPage({
                         }}
                       >
                         <span style={{ width: 6, height: 6, borderRadius: "50%", background: accent, boxShadow: `0 0 6px ${accent}` }} />
-                        <span>{t.liveDemoCta}</span>
-                      </Link>
+                        <span>{lang === "en" ? "Live demo on call →" : "Ukázka na hovoru →"}</span>
+                      </a>
                     )}
                   </div>
                 </div>

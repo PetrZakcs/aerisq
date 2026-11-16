@@ -5,7 +5,6 @@ import { getDictionary, resolveLang } from "@/lib/i18n";
 import AuditCta from "@/components/home/AuditCta";
 import PilotShowcaseRow from "@/components/pilot/PilotShowcaseRow";
 import PilotStickyCta from "@/components/pilot/PilotStickyCta";
-import PilotHeroTerminal from "@/components/pilot/PilotHeroTerminal";
 import { caseStudyDetails } from "@/lib/caseStudiesContent";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
 
@@ -49,7 +48,7 @@ function Eyebrow({ children }: { children: ReactNode }) {
 
 function ConsultCta({ isEn, note = true }: { isEn: boolean; note?: boolean }) {
   return (
-    <div className="pl-cta">
+    <div className="pl-cta" style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center" }}>
       <a href="#audit" className="pl-cta-btn">
         <span>{isEn ? "Book a free 30-min consultation" : "Domluvit 30min konzultaci zdarma"}</span>
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -58,7 +57,7 @@ function ConsultCta({ isEn, note = true }: { isEn: boolean; note?: boolean }) {
         </svg>
       </a>
       {note && (
-        <span className="pl-cta-note">
+        <span className="pl-cta-note" style={{ textAlign: "center" }}>
           {isEn ? "Non-binding · direct with engineers · pilot fee 100% credited" : "Nezávazně · přímo s inženýry · cena pilotu 100% započitatelná"}
         </span>
       )}
@@ -95,10 +94,10 @@ export default async function PilotPage({
     {
       num: "02",
       tag: tx("OPTIMALIZACE", "OPTIMIZATION"),
-      title: tx("Model vyladěný na 50–100 vašich dokladech", "Model tuned on 50–100 of your real documents"),
+      title: tx("Model vyladěný na vašich datech", "Model tuned on your real data"),
       desc: tx(
-        "Žádný obecný chatbot. AI asistenta natrénujeme na vašich reálných historických zakázkách, e-mailech nebo dodacích listech. Díky FinOps architektuře s token-cachingem dosahujeme odpovědí do 2 sekund s minimálními provozními náklady.",
-        "Not a generic bot. The assistant is tuned on your actual historical jobs, inquiries or invoices. FinOps prompt-caching ensures responses under 2 seconds with negligible token costs.",
+        "Žádný obecný chatbot. AI asistenta natrénujeme na vašich reálných historických zakázkách, e-mailech nebo datech. Díky FinOps architektuře s token-cachingem dosahujeme odpovědí do 2 sekund s minimálními provozními náklady.",
+        "Not a generic bot. The assistant is tuned on your actual historical jobs, inquiries or documents. FinOps prompt-caching ensures responses under 2 seconds with negligible token costs.",
       ),
       points: [
         tx("Nulové halucinace v číslech a cenách", "Zero hallucination on numbers and pricing"),
@@ -163,7 +162,7 @@ export default async function PilotPage({
     {
       days: tx("Dny 4–9", "Days 4–9"),
       tag: tx("LADĚNÍ", "TUNING"),
-      title: tx("Vyladění asistenta na 50–100 vašich dokladech", "Tuning the assistant on 50–100 historical records"),
+      title: tx("Vyladění asistenta na vašich datech", "Tuning the assistant on your real data"),
       desc: tx(
         "Zprocesujeme vzorek vašich skutečných historických zakázek či dokladů a nastavíme validační pravidla a schvalovací UI.",
         "We benchmark on your real historical orders or documents, establishing deterministic validation rules and the review UI.",
@@ -221,8 +220,14 @@ export default async function PilotPage({
     },
   ];
 
-  // Built production systems proof
-  const PILOT_ORDER = ["renovace-povrchu", "developer", "resort", "ecommerce"];
+  // Built production systems proof (5 featured case studies + 10 more projects)
+  const PILOT_ORDER = [
+    "developer",
+    "resort",
+    "renovace-povrchu",
+    "realitni-kancelar",
+    "ecommerce",
+  ];
   const builtSystems = PILOT_ORDER
     .map((slug) => caseStudyDetails[slug]?.[lang])
     .filter(Boolean);
@@ -232,13 +237,13 @@ export default async function PilotPage({
       <div className="attio-mesh-glow" aria-hidden="true" />
 
       <div style={{ position: "relative", zIndex: 1 }}>
-        <div style={{ maxWidth: 1240, margin: "0 auto", padding: "clamp(68px, 8vw, 92px) clamp(16px, 4vw, 48px) clamp(44px, 5vw, 72px)" }}>
-          {/* ── BLOCK 1: HERO & SPLIT-SCREEN COCKPIT ── */}
-          <section className="pl-hero" style={{ marginBottom: "clamp(48px, 5.5vw, 76px)" }}>
-            <div className="pl-hero-text">
+        <div style={{ maxWidth: 1240, margin: "0 auto", padding: "clamp(36px, 5vw, 92px) clamp(16px, 4vw, 48px) clamp(40px, 5vw, 72px)" }}>
+          {/* ── BLOCK 1: HERO & CORE VALUE ── */}
+          <section className="pl-hero" style={{ maxWidth: 880, margin: "0 auto clamp(36px, 4.5vw, 68px)", display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center" }}>
+            <div className="pl-hero-text" style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", width: "100%", maxWidth: 880 }}>
               <Eyebrow>{tx("14denní pilot · 25 000 Kč · 100% zápočet do implementace", "14-day pilot · 25,000 CZK · 100% credited to build")}</Eyebrow>
 
-              <h1 className="pl-h1">
+              <h1 className="pl-h1" style={{ textAlign: "center" }}>
                 {isEn ? (
                   <>
                     Working assistive AI in your operations <span className="pl-hl">within 14 business days.</span>{" "}
@@ -252,7 +257,7 @@ export default async function PilotPage({
                 )}
               </h1>
 
-              <p className="pl-lead">
+              <p className="pl-lead" style={{ textAlign: "center", margin: "0 auto 28px", maxWidth: 680 }}>
                 {tx(
                   "Jeden proces, vaše data, vaše stávající systémy bez výměny ERP. Asistent připravuje strukturované podklady a váš člověk autorizuje každý krok jedním klikem.",
                   "One process, your real data, your existing systems without ERP replacement. The assistant drafts structured records and your staff approves each step in one click.",
@@ -265,10 +270,11 @@ export default async function PilotPage({
               <div
                 style={{
                   display: "grid",
-                  gridTemplateColumns: "repeat(auto-fit, minmax(min(220px, 100%), 1fr))",
+                  gridTemplateColumns: "repeat(auto-fit, minmax(min(200px, 100%), 1fr))",
                   gap: 10,
                   width: "100%",
-                  marginTop: 22,
+                  maxWidth: 860,
+                  margin: "24px auto 0",
                 }}
               >
                 <div
@@ -279,8 +285,9 @@ export default async function PilotPage({
                     padding: "11px 14px",
                     display: "flex",
                     flexDirection: "column",
+                    alignItems: "center",
                     gap: 3,
-                    textAlign: "left",
+                    textAlign: "center",
                   }}
                 >
                   <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 13.5, fontWeight: 800, color: accent }}>
@@ -299,8 +306,9 @@ export default async function PilotPage({
                     padding: "11px 14px",
                     display: "flex",
                     flexDirection: "column",
+                    alignItems: "center",
                     gap: 3,
-                    textAlign: "left",
+                    textAlign: "center",
                   }}
                 >
                   <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 13.5, fontWeight: 800, color: "#fafafa" }}>
@@ -319,15 +327,16 @@ export default async function PilotPage({
                     padding: "11px 14px",
                     display: "flex",
                     flexDirection: "column",
+                    alignItems: "center",
                     gap: 3,
-                    textAlign: "left",
+                    textAlign: "center",
                   }}
                 >
                   <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 13.5, fontWeight: 800, color: "#fafafa" }}>
-                    3 {tx("ostré provozy", "live systems")}
+                    5 {tx("ověřených projektů", "verified projects")}
                   </div>
                   <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 11.5, color: "#a1a1aa", lineHeight: 1.4 }}>
-                    {tx("Hotelnictví, strojírenství, reality", "Hotels, manufacturing, real estate")}
+                    {tx("Developer, hotel, povrchy, reality, e-commerce", "Developer, hotel, surfaces, reality, e-commerce")}
                   </div>
                 </div>
 
@@ -339,22 +348,19 @@ export default async function PilotPage({
                     padding: "11px 14px",
                     display: "flex",
                     flexDirection: "column",
+                    alignItems: "center",
                     gap: 3,
-                    textAlign: "left",
+                    textAlign: "center",
                   }}
                 >
                   <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 13.5, fontWeight: 800, color: accent }}>
-                    {tx("Tým PhasQ & Speaso", "Team PhasQ & Speaso")}
+                    {tx("20+ projektů v realizaci", "20+ systems & pipelines")}
                   </div>
                   <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 11.5, color: "#a1a1aa", lineHeight: 1.4 }}>
-                    {tx("Vlastní B2B produkty v ostrém běhu", "Proprietary B2B platforms in production")}
+                    {tx("Ostré provozy a privátní piloty", "Live deployments & private pilots")}
                   </div>
                 </div>
               </div>
-            </div>
-
-            <div className="pl-hero-visual" style={{ display: "flex", justifyContent: "center", alignItems: "center" }}>
-              <PilotHeroTerminal lang={lang} />
             </div>
           </section>
 
@@ -556,6 +562,54 @@ export default async function PilotPage({
             </div>
 
             <PilotShowcaseRow systems={builtSystems} lang={lang} />
+
+            {/* Chief of Speed Style Conversion Bridge */}
+            <div className="pl-speed-bridge">
+              <div className="pl-speed-badge">
+                <span style={{ width: 6, height: 6, borderRadius: "50%", background: accent, boxShadow: `0 0 6px ${accent}` }} />
+                <span>{tx("VÁŠ PROVOZ NA MÍRU", "TAILORED TO YOUR OPERATIONS")}</span>
+              </div>
+
+              <h3 className="pl-speed-h3">
+                {isEn
+                  ? "Want a similar system built for yourself or your company?"
+                  : "Chcete podobný systém postavit i pro sebe či svou firmu?"}
+              </h3>
+
+              <p className="pl-speed-p">
+                {tx(
+                  "Využijte 14denní pilot za 25 000 Kč: na vašich reálných datech ověříme proveditelnost a funkčnost v ostrém chodu. Pokud se rozhodnete pokračovat, celou částku 100% odečteme z navazující implementace.",
+                  "Start with the 14-day pilot for 25,000 CZK: we verify feasibility and real-world execution directly on your data. If you proceed, the full fee is 100% credited against full implementation.",
+                )}
+              </p>
+
+              <ul className="pl-speed-points">
+                <li>
+                  <span style={{ color: accent }}>✓</span>
+                  {tx("Funkční software do 14 pracovních dnů", "Working software in 14 business days")}
+                </li>
+                <li>
+                  <span style={{ color: accent }}>✓</span>
+                  {tx("100% zápočet ceny pilotu do implementace", "100% pilot fee credited to deployment")}
+                </li>
+                <li>
+                  <span style={{ color: accent }}>✓</span>
+                  {tx("Kód i data zůstávají 100% vaše", "Code and data remain 100% yours")}
+                </li>
+              </ul>
+
+              <a href="#audit" className="pl-speed-btn">
+                <span>{tx("Domluvit 30min konzultaci zdarma", "Schedule free 30-min consultation")}</span>
+                <span aria-hidden="true">→</span>
+              </a>
+
+              <span className="pl-speed-sub">
+                {tx(
+                  "Nezávazně · přímo s lead inženýry · termín do 48 hodin",
+                  "Non-binding · direct with lead engineers · slots within 48h",
+                )}
+              </span>
+            </div>
           </section>
 
           {/* ── BLOCK 6: GARANCE & FAQ ── */}

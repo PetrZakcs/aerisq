@@ -405,9 +405,7 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
               {isEn ? "3. Shifts, Capacity & Upsell" : "3. Směny, Obsazenost & Wellness"}
             </button>
             <a
-              href={isEn ? "/demo/resort?lang=en" : "/demo/resort"}
-              target="_blank"
-              rel="noopener noreferrer"
+              href="#audit"
               style={{
                 fontFamily: "'Geist Mono', monospace",
                 fontSize: 11.5,
@@ -427,7 +425,7 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
                 transition: "all .15s ease",
               }}
             >
-              <span>{isEn ? "Open full app (8 modules) ↗" : "Celá aplikace (8 modulů) ↗"}</span>
+              <span>{isEn ? "Request full live walkthrough →" : "Domluvit předvedení dema →"}</span>
             </a>
           </div>
         </div>
