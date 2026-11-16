@@ -500,12 +500,10 @@ const SECTOR_AUDIT_FOCUS: Record<
 export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<typeof getDictionary>; lang: Lang; compact?: boolean }) {
   const isCs = lang === "cs";
   const sectors = SECTOR_CONFIGS[lang];
-  const sectorKeys: SectorKey[] = compact
-    ? ["general", "mfg", "hospitality", "ecommerce", "realestate"]
-    : ["realestate", "hospitality", "ecommerce", "mfg", "general"];
+  const sectorKeys: SectorKey[] = ["general", "mfg", "hospitality", "ecommerce", "realestate"];
   const totalSteps = compact ? 2 : 3;
 
-  const defaultSector: SectorKey = compact ? "general" : "realestate";
+  const defaultSector: SectorKey = "general";
   const [activeSector, setActiveSector] = useState<SectorKey>(defaultSector);
   const [selectedNeeds, setSelectedNeeds] = useState<string[]>([
     sectors[defaultSector].needs[0],
@@ -592,12 +590,15 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
 
     const trimmedName = name.trim();
     const trimmedEmail = email.trim();
+    const trimmedPhone = phone.trim().replace(/[\s\-\(\)]/g, "");
     const okMail = /^\S+@\S+\.\S+$/.test(trimmedEmail);
+    const okPhone = trimmedPhone.length >= 9;
 
     const missing: string[] = [];
     if (compact) {
       if (!trimmedName) missing.push(isCs ? "jméno" : "name");
       if (!okMail) missing.push(isCs ? "platný e-mail" : "valid email");
+      if (!okPhone) missing.push(isCs ? "telefonní číslo" : "phone number");
     }
     if (!compact && !selectedNeeds.length) missing.push(isCs ? "co chcete řešit" : "primary need");
     if (!compact) {
@@ -605,6 +606,7 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
       if (!selectedWhen) missing.push(isCs ? "kdy začít" : "timeline");
       if (!trimmedName) missing.push(isCs ? "jméno" : "name");
       if (!okMail) missing.push(isCs ? "platný e-mail" : "valid email");
+      if (!okPhone) missing.push(isCs ? "telefonní číslo" : "phone number");
     }
 
     if (missing.length) {
@@ -723,17 +725,21 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
       </label>
       <label className="aqx-f" htmlFor="aqx-phone">
         <span>
-          {isCs ? "Telefon " : "Phone "}
-          <small>({isCs ? "nepovinné" : "optional"})</small>
+          {isCs ? "Telefonní číslo " : "Phone number "}
+          <small style={{ color: accent, fontWeight: 700 }}>*</small>
         </span>
         <input
           id="aqx-phone"
           name="tel"
           type="tel"
+          required
           autoComplete="tel"
           inputMode="tel"
           value={phone}
-          onChange={(e) => setPhone(e.target.value)}
+          onChange={(e) => {
+            setPhone(e.target.value);
+            setErrorMsg("");
+          }}
           placeholder={isCs ? "+420 777 000 000" : "+1 555 0100"}
         />
       </label>
@@ -1122,8 +1128,9 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
                     type="button"
                     className="aqx-btn"
                     onClick={() => {
-                      if (compact && step === 1 && (!name.trim() || !/^\S+@\S+\.\S+$/.test(email.trim()))) {
-                        setErrorMsg(isCs ? "Doplňte prosím jméno a platný e-mail." : "Please enter your name and a valid email.");
+                      const trimmedP = phone.trim().replace(/[\s\-\(\)]/g, "");
+                      if (compact && step === 1 && (!name.trim() || !/^\S+@\S+\.\S+$/.test(email.trim()) || trimmedP.length < 9)) {
+                        setErrorMsg(isCs ? "Doplňte prosím jméno, platný e-mail a telefonní číslo." : "Please enter your name, a valid email, and phone number.");
                         return;
                       }
                       if (!compact && step === 1 && !selectedNeeds.length) {
@@ -1274,7 +1281,7 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
           <span aria-hidden="true">{sideOpen ? "−" : "+"}</span>
         </button>
         <aside className={sideOpen ? "side-card is-open" : "side-card"}>
-          {compact ? (
+          {compact || activeSector === "general" ? (
             <>
               <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 6 }}>
                 <span className="eyebrow" style={{ margin: 0 }}>
