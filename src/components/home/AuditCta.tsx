@@ -501,16 +501,17 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
   const isCs = lang === "cs";
   const sectors = SECTOR_CONFIGS[lang];
   const sectorKeys: SectorKey[] = compact
-    ? ["realestate", "hospitality", "ecommerce", "general"]
+    ? ["general", "mfg", "hospitality", "ecommerce", "realestate"]
     : ["realestate", "hospitality", "ecommerce", "mfg", "general"];
   const totalSteps = compact ? 2 : 3;
 
-  const [activeSector, setActiveSector] = useState<SectorKey>("realestate");
+  const defaultSector: SectorKey = compact ? "general" : "realestate";
+  const [activeSector, setActiveSector] = useState<SectorKey>(defaultSector);
   const [selectedNeeds, setSelectedNeeds] = useState<string[]>([
-    sectors.realestate.needs[0],
-    sectors.realestate.needs[1],
+    sectors[defaultSector].needs[0],
+    sectors[defaultSector].needs[1],
   ]);
-  const [selectedSize, setSelectedSize] = useState<string>(sectors.realestate.sizes[1]);
+  const [selectedSize, setSelectedSize] = useState<string>(sectors[defaultSector].sizes[1]);
   const [selectedWhen, setSelectedWhen] = useState<string>(WHEN_OPTIONS[lang][0]);
 
   const [name, setName] = useState("");
@@ -1273,42 +1274,91 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
           <span aria-hidden="true">{sideOpen ? "−" : "+"}</span>
         </button>
         <aside className={sideOpen ? "side-card is-open" : "side-card"}>
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 6 }}>
-            <span className="eyebrow" style={{ margin: 0 }}>
-              {isCs ? "NA 30MIN KONZULTACI" : "ON THE 30-MIN CONSULTATION"}
-            </span>
-            <span
-              style={{
-                fontFamily: "'Geist Mono', monospace",
-                fontSize: 11,
-                color: "#34d399",
-                background: "rgba(52,211,153,.1)",
-                border: "1px solid rgba(52,211,153,.25)",
-                padding: "2px 7px",
-                borderRadius: 4,
-              }}
-            >
-              {currentCfg.label}
-            </span>
-          </div>
+          {compact ? (
+            <>
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 6 }}>
+                <span className="eyebrow" style={{ margin: 0 }}>
+                  {isCs ? "PRŮBĚH 30MIN HOVORU" : "30-MIN CALL AGENDA"}
+                </span>
+                <span
+                  style={{
+                    fontFamily: "'Geist Mono', monospace",
+                    fontSize: 11,
+                    color: "#34d399",
+                    background: "rgba(52,211,153,.1)",
+                    border: "1px solid rgba(52,211,153,.25)",
+                    padding: "2px 7px",
+                    borderRadius: 4,
+                  }}
+                >
+                  {isCs ? "PŘÍMO S INŽENÝRY" : "WITH LEAD ENGINEERS"}
+                </span>
+              </div>
 
-          <span>
-            <b>{isCs ? "1. Živá ukázka řešení" : "1. Live Interactive Walkthrough"}</b>
-            <br />
-            {auditFocus.demo}
-          </span>
+              <span>
+                <b>{isCs ? "1. Analýza vašeho úzkého hrdla (10 min)" : "1. Bottleneck deep-dive (10 min)"}</b>
+                <br />
+                {isCs
+                  ? "Projdeme 1 konkrétní proces, kde vaši lidé pálí nejvíc času — ruční přepisování dat, kalkulace nabídek, e-maily, faktury nebo rutinní zákaznická komunikace."
+                  : "We map the exact process draining your team's time — manual retyping, quote calculation, emails, invoices, or routine customer support."}
+              </span>
 
-          <span>
-            <b>{isCs ? "2. Vaše data a možná úspora" : "2. Your data and possible savings"}</b>
-            <br />
-            {auditFocus.metric}
-          </span>
+              <span>
+                <b>{isCs ? "2. Technické napojení na vaše ERP (10 min)" : "2. ERP & data feasibility (10 min)"}</b>
+                <br />
+                {isCs
+                  ? "Ukážeme, jak asistivní AI bezpečně napojit na vaše stávající systémy a data bez jejich výměny či nákladné migrace."
+                  : "We verify how assistive AI connects to your current systems and data without software replacements or complex migrations."}
+              </span>
 
-          <span>
-            <b>{isCs ? "3. Konkrétní doporučení" : "3. Actionable Roadmap"}</b>
-            <br />
-            {auditFocus.takeaway}
-          </span>
+              <span>
+                <b>{isCs ? "3. Návrh 14denního pilotu na míru (10 min)" : "3. 14-day pilot proposal (10 min)"}</b>
+                <br />
+                {isCs
+                  ? "Řekneme na rovinu, zda má pilot za 25 000 Kč u vašeho procesu smysl, jakou úsporu reálně přinese a jaké by byly kroky spuštění."
+                  : "We evaluate whether the 25,000 CZK pilot makes sense, project measurable time savings, and outline exact launch milestones."}
+              </span>
+            </>
+          ) : (
+            <>
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 6 }}>
+                <span className="eyebrow" style={{ margin: 0 }}>
+                  {isCs ? "NA 30MIN KONZULTACI" : "ON THE 30-MIN CONSULTATION"}
+                </span>
+                <span
+                  style={{
+                    fontFamily: "'Geist Mono', monospace",
+                    fontSize: 11,
+                    color: "#34d399",
+                    background: "rgba(52,211,153,.1)",
+                    border: "1px solid rgba(52,211,153,.25)",
+                    padding: "2px 7px",
+                    borderRadius: 4,
+                  }}
+                >
+                  {currentCfg.label}
+                </span>
+              </div>
+
+              <span>
+                <b>{isCs ? "1. Živá ukázka řešení" : "1. Live Interactive Walkthrough"}</b>
+                <br />
+                {auditFocus.demo}
+              </span>
+
+              <span>
+                <b>{isCs ? "2. Vaše data a možná úspora" : "2. Your data and possible savings"}</b>
+                <br />
+                {auditFocus.metric}
+              </span>
+
+              <span>
+                <b>{isCs ? "3. Konkrétní doporučení" : "3. Actionable Roadmap"}</b>
+                <br />
+                {auditFocus.takeaway}
+              </span>
+            </>
+          )}
 
           <span
             style={{
