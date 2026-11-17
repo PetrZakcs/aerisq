@@ -339,7 +339,7 @@ export default async function PilotPage({
                     {tx("Dodané systémy", "Delivered systems")}
                   </div>
                   <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 11.5, color: "#a1a1aa", lineHeight: 1.4 }}>
-                    {tx("Strojírenství, reklama, hotely, developer, reality, e-commerce", "Machining, advertising, hotels, developer, reality, e-commerce")}
+                    {tx("Strojírenství, hotely, developer, reality, e-commerce", "Machining, hotels, developer, reality, e-commerce")}
                   </div>
                 </div>
 

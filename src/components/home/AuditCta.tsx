@@ -84,18 +84,18 @@ const SECTOR_CONFIGS: Record<Lang, Record<SectorKey, SectorConfig>> = {
     },
     marketing: {
       key: "marketing",
-      label: "Reklama & Marketing",
-      badge: "REKLAMA & MARKETING · AUTOMATIZACE KAMPANÍ A REPORTINGU",
-      dbSector: "marketing_case_study",
-      needQuestion: "Co chcete vyřešit jako první?",
+      label: "Reklama v AI vyhledávačích",
+      badge: "REKLAMA PRO AI VYHLEDÁVAČE · GEO (PERPLEXITY & CHATGPT) · PŘIPRAVUJEME",
+      dbSector: "ai_search_advertising",
+      needQuestion: "Co chcete v AI vyhledávání řešit?",
       needs: [
-        "Automatický klientský reporting z Meta Ads & Google Ads",
-        "Generování a testování variant reklamních textů a vizuálů",
-        "Kalkulace mediaplánů, rozpočtů a odhadu marží",
-        "Sjednocení dat z reklamních účtů, GA4 a interního CRM",
+        "Optimalizace doporučení značky v odpovědích AI (GEO)",
+        "Sponzorované a placené formáty v AI vyhledávačích",
+        "Příprava strukturovaných dat a webu pro AI indexaci",
+        "Monitoring citací značky a produktů v LLM modelech",
       ],
-      sizeQuestion: "Kolik klientských účtů či značek spravujete?",
-      sizes: ["Do 5 klientů / in-house", "5–20 klientů", "20+ klientů / agentura"],
+      sizeQuestion: "V jaké fázi se v AI vyhledávání nacházíte?",
+      sizes: ["Zatím se orientujeme", "Chceme pilotní test", "Hledáme strategického partnera"],
     },
     general: {
       key: "general",
@@ -176,18 +176,18 @@ const SECTOR_CONFIGS: Record<Lang, Record<SectorKey, SectorConfig>> = {
     },
     marketing: {
       key: "marketing",
-      label: "Advertising & Marketing",
-      badge: "ADVERTISING & MARKETING · CAMPAIGN & REPORTING AUTOMATION",
-      dbSector: "marketing_case_study",
-      needQuestion: "What is your primary bottleneck?",
+      label: "AI Search Advertising",
+      badge: "AI SEARCH ADVERTISING · GENERATIVE ENGINE OPTIMIZATION (GEO) · IN PREPARATION",
+      dbSector: "ai_search_advertising",
+      needQuestion: "What is your primary goal in AI search?",
       needs: [
-        "Automated client reporting from Meta Ads & Google Ads",
-        "Ad copy and creative variant generation for A/B testing",
-        "Media plan calculation, budget planning & margin forecasting",
-        "Unified data across ad platforms, GA4, and internal CRM",
+        "Brand recommendation optimization in AI responses (GEO)",
+        "Sponsored and paid placements across AI search engines",
+        "Structured data and schema infrastructure for AI indexing",
+        "Monitoring brand and product citations across LLM models",
       ],
-      sizeQuestion: "How many client accounts or brands do you manage?",
-      sizes: ["Up to 5 accounts / in-house", "5–20 clients", "20+ clients / agency"],
+      sizeQuestion: "What is your current stage with AI search?",
+      sizes: ["Exploring options", "Ready for a pilot test", "Looking for a strategic partner"],
     },
     general: {
       key: "general",
@@ -370,35 +370,35 @@ const SECTOR_METRICS: Record<SectorKey, SectorMetricConfig> = {
   marketing: {
     needs: [
       {
-        baseHours: 20,
-        shortLabel: { cs: "Klientský reporting", en: "Client reporting" },
+        baseHours: 16,
+        shortLabel: { cs: "GEO Optimalizace", en: "GEO Optimization" },
         focusHighlight: {
-          cs: "Automatické týdenní a měsíční reporty pro klienty bez ručního skládání dat",
-          en: "Automated weekly and monthly client reports without manual data aggregation",
+          cs: "Optimalizace obsahu a autority pro doporučování v ChatGPT Search a Perplexity",
+          en: "Content and entity optimization for citations in ChatGPT Search and Perplexity",
         },
       },
       {
-        baseHours: 22,
-        shortLabel: { cs: "Generování variant reklam", en: "Ad copy generation" },
+        baseHours: 18,
+        shortLabel: { cs: "AI Reklama", en: "AI Ads" },
         focusHighlight: {
-          cs: "Návrhy desítek variant textů, titulků a formátů pro A/B testování ke schválení",
-          en: "Drafting dozens of copy and headline variants for A/B testing with 1-click approval",
+          cs: "Strategie a správa placených formátů v AI vyhledávačích",
+          en: "Campaign architecture for sponsored placements inside AI search engines",
         },
       },
       {
         baseHours: 14,
-        shortLabel: { cs: "Mediaplány & marže", en: "Media planning" },
+        shortLabel: { cs: "Strukturovaná data", en: "Structured Data" },
         focusHighlight: {
-          cs: "Kalkulace mediaplánů a rozpočtů na základě historické výkonnosti kampaní",
-          en: "Media plan and budget calculations derived from historical campaign performance",
+          cs: "Nasazení sémantických schémat a entitních grafů pro přesné čtení AI crawlery",
+          en: "Deploying semantic schemas and entity graphs for deterministic AI crawler parsing",
         },
       },
       {
         baseHours: 12,
-        shortLabel: { cs: "Datové propojení", en: "Ad platform sync" },
+        shortLabel: { cs: "Monitoring citací", en: "LLM Monitoring" },
         focusHighlight: {
-          cs: "Propojení Meta Ads, Google Ads, GA4 a CRM do jednoho přehledu pro tým",
-          en: "Syncing Meta Ads, Google Ads, GA4, and CRM into one unified operational dashboard",
+          cs: "Průběžné sledování, jak modely odpovídají na dotazy k vašemu oboru",
+          en: "Continuous tracking of how LLM models answer buyer queries in your sector",
         },
       },
     ],
@@ -525,9 +525,9 @@ const SECTOR_AUDIT_FOCUS: Record<
       takeaway: "Architektura jednotného systému pro stavby, nájemní smlouvy a reporting pro investory.",
     },
     marketing: {
-      demo: "Automatické generování reportů z Meta Ads a Google Ads API a tvorba variant reklamních textů.",
-      metric: "Probereme, kolik hodin měsíčně pálíte na ručním reportingu a přípravě kreativních podkladů.",
-      takeaway: "Návrh architektury pro bezpečné napojení na reklamní účty a pilotní harmonogram automatizace.",
+      demo: "Ukázka, jak AI vyhledávače (Perplexity, ChatGPT, Gemini) dnes vnímají vaši značku a konkurenci.",
+      metric: "Zanalyzujeme podíl citací vaší značky na klíčové nákupní a provozní dotazy.",
+      takeaway: "Předběžná konzultace: ukážeme vám připravované GEO modely a možnosti včasného zapojení.",
     },
     general: {
       demo: "Privátní RAG asistent nad interními smlouvami/PDF a orchestrace manuálních tabulkových procesů.",
@@ -557,9 +557,9 @@ const SECTOR_AUDIT_FOCUS: Record<
       takeaway: "Unified operating architecture covering development, lease agreements, and investor reporting.",
     },
     marketing: {
-      demo: "Automated client reporting from Meta Ads & Google Ads APIs, plus 1-click ad copy variant generation.",
-      metric: "Review how many hours your team spends monthly on manual reporting and creative asset preparation.",
-      takeaway: "Architecture proposal for secure ad platform connectors and pilot deployment roadmap.",
+      demo: "Walkthrough of how AI search engines (Perplexity, ChatGPT, Gemini) cite your brand and competitors today.",
+      metric: "Audit your brand's citation share on high-intent buyer and commercial queries.",
+      takeaway: "Early access consultation: preview our upcoming GEO frameworks and pilot onboarding roadmap.",
     },
     general: {
       demo: "Private on-premise RAG assistant over company contracts/PDFs and automated multi-system workflow pipelines.",
@@ -900,6 +900,7 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
           <div className="aqx-sectors" style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
             {sectorKeys.map((sKey) => {
               const isActive = activeSector === sKey;
+              const isMarketing = sKey === "marketing";
               return (
                 <button
                   key={sKey}
@@ -916,9 +917,30 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
                     fontWeight: isActive ? 600 : 500,
                     cursor: "pointer",
                     transition: "all .15s ease",
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 7,
                   }}
                 >
-                  {sectors[sKey].label}
+                  <span>{sectors[sKey].label}</span>
+                  {isMarketing && (
+                    <span
+                      style={{
+                        fontFamily: "'Geist Mono', monospace",
+                        fontSize: 10,
+                        fontWeight: 700,
+                        color: "#a1a1aa",
+                        background: "rgba(255,255,255,0.06)",
+                        border: "1px solid rgba(255,255,255,0.14)",
+                        borderRadius: 4,
+                        padding: "1px 5px",
+                        letterSpacing: ".04em",
+                        textTransform: "uppercase",
+                      }}
+                    >
+                      {isCs ? "připravujeme" : "soon"}
+                    </span>
+                  )}
                 </button>
               );
             })}
@@ -964,7 +986,10 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
                       {sectorKeys.map((sKey) => (
                         <label key={sKey} className={`aqx-opt ${activeSector === sKey ? "active" : ""}`}>
                           <input type="radio" name="sector" value={sKey} checked={activeSector === sKey} onChange={() => setActiveSector(sKey)} />
-                          <span>{sectors[sKey].label}</span>
+                          <span>
+                            {sectors[sKey].label}
+                            {sKey === "marketing" ? (isCs ? " · připravujeme" : " · soon") : ""}
+                          </span>
                         </label>
                       ))}
                     </div>

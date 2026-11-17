@@ -14,12 +14,12 @@ const META = {
   cs: {
     title: "AerisQ — Asistivní AI pro firemní provoz & Integrace do ERP",
     description:
-      "AI automatizace firemních procesů bez výměny vašeho ERP. Asistivní AI pro hotely, developery, e-commerce, výrobu i reklamu s funkčním pilotem do 14 pracovních dnů.",
+      "AI automatizace firemních procesů bez výměny vašeho ERP. Asistivní AI pro hotely, developery, e-commerce i výrobu s funkčním pilotem do 14 pracovních dnů.",
   },
   en: {
     title: "AerisQ — Assistive AI for Company Operations & ERP Integration",
     description:
-      "Operational AI automation without replacing your ERP. Assistive AI for hotels, developers, e-commerce, manufacturing and advertising with a working pilot within 14 business days.",
+      "Operational AI automation without replacing your ERP. Assistive AI for hotels, developers, e-commerce and manufacturing with a working pilot within 14 business days.",
   },
 };
 

@@ -37,7 +37,7 @@ const LOCKED_SECTORS: string[] = ["manufacturing"];
 /** Case studies that belong to a locked sector. */
 export const LOCKED_CASE_STUDIES = ["strojirenstvi"];
 
-const LOCKED_PATH_PARTS = ["strojirenstvi", "machining-manufacturing"];
+const LOCKED_PATH_PARTS = ["strojirenstvi", "machining-manufacturing", "reklama", "ai-search-ads"];
 
 /** True for a link that points into a locked sector (its page, case study or demo). */
 export function isLockedHref(href: string | undefined | null) {
