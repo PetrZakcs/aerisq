@@ -403,7 +403,7 @@ export const offeringTrainingContent: ByLang<PgDetailContent> = {
       },
     ],
     process: [
-      { phase: "FÁZE 01", time: "Den 1–2", title: "Úvodní sladění a příprava anonymizovaných vzorků", desc: "Krátký 30minutový hovor s vedením k vyjasnění strategických cílů a oboustranný podpis NDA. Vybereme konkrétní proces a připravíme anonymizovaná data pro workshop.", pill: "Příprava na míru" },
+      { phase: "FÁZE 01", time: "Den 1–2", title: "Úvodní sladění a příprava anonymizovaných vzorků", desc: "Krátký 20minutový hovor s vedením k vyjasnění strategických cílů a oboustranný podpis NDA. Vybereme konkrétní proces a připravíme anonymizovaná data pro workshop.", pill: "Příprava na míru" },
       { phase: "FÁZE 02", time: "Půlden / Den", title: "Živá realizace přednášky a stavba prototypu", desc: "Inspirativní exekutivní blok následovaný intenzivní hands-on prací v malých skupinách. Přímo na místě stavíme první funkční řešení.", pill: "Živá realizace" },
       { phase: "FÁZE 03", time: "30 kalendářních dnů", title: "Vyhodnocení, předání playbooků a kredit na vývoj", desc: "Předání kompletní dokumentace a playbooků. 100 % ceny workshopu vám odečteme jako kredit, pokud se rozhodnete pokračovat do 14denního pilotu.", pill: "100% kredit" },
     ],
@@ -414,7 +414,7 @@ export const offeringTrainingContent: ByLang<PgDetailContent> = {
       { title: "100% záruka kreditu na následnou implementaci", desc: "Fakturovaná částka za workshop se v plné výši započte jako sleva z ceny následného vývoje." },
     ],
     faq: [
-      { q: "Jak přesně funguje záruka 100% kreditu na následný vývoj?", a: "Zcela transparentně: 100 % částky zaplacené za úvodní workshop se v plné výši odečte z faktury za následný 14denní pilot nebo ostré nasazení systému. Pokud se rozhodnete ve spolupráci pokračovat, máte workshop de facto zdarma." },
+      { q: "Jak přesně funguje záruka 100% kreditu na následný vývoj?", a: "Zcela transparentně: 100 % částky zaplacené za úvodní workshop se v plné výši odečte z faktury za následný 14denní pilot nebo ostré nasazení systému. Pokud se rozhodnete ve spolupráci pokračovat, máte workshop plně započtený v ceně realizace." },
       { q: "Můžeme před workshopem podepsat dohodu o mlčenlivosti (NDA)?", a: "Ano, to je u nás naprostý standard. Ještě před předáním jakýchkoliv podkladů nebo vzorků dat podepisujeme oboustrannou smlouvu o mlčenlivosti (NDA), která chrání vaše obchodní tajemství i know-how." },
       { q: "Kde se přednáška či workshop koná?", a: "Standardně přijedeme přímo k vám do firmy, zasedací místnosti nebo na místo vašeho firemního offsite výjezdu kdekoli v ČR i na Slovensku. Pro týmy pracující remote můžeme workshop realizovat i plně online přes šifrovaný videohovor." },
       { q: "Musíme mít předem nasazený nějaký AI software?", a: "Vůbec ne. Workshop je navržen tak, abychom zmapovali vaše stávající procesy a ukázali vám možnosti i na čistých datech (Excel tabulky, PDF výkresy, smlouvy, emaily). Všechny potřebné nástroje a modely přivezeme my." },
@@ -500,7 +500,7 @@ export const offeringTrainingContent: ByLang<PgDetailContent> = {
       },
     ],
     process: [
-      { phase: "PHASE 01", time: "Days 1–2", title: "Alignment call, NDA & data sample preparation", desc: "A brief 30-minute alignment call with leadership, bilateral NDA signing, topic selection, and preparing anonymized business datasets for the hands-on sessions.", pill: "Custom Alignment" },
+      { phase: "PHASE 01", time: "Days 1–2", title: "Alignment call, NDA & data sample preparation", desc: "A brief 20-minute alignment call with leadership, bilateral NDA signing, topic selection, and preparing anonymized business datasets for the hands-on sessions.", pill: "Custom Alignment" },
       { phase: "PHASE 02", time: "Half-Day / Day", title: "Live keynote delivery & hands-on prototype sprint", desc: "Executive keynote followed by small-cohort interactive prototyping directly on company files. Building the first working tool on-site.", pill: "Live Delivery" },
       { phase: "PHASE 03", time: "30 Calendar Days", title: "Documentation handover & 100% implementation credit", desc: "Delivery of company playbooks and documentation. 100% of the workshop fee is credited toward your subsequent 14-day production pilot.", pill: "100% Credit" },
     ],
@@ -750,7 +750,7 @@ export const realestateContent: ByLang<PgDetailContent> = {
       { q: "Zvládnou nástroj ovládat stavbyvedoucí v terénu i makléři?", a: "Ano. Rozhraní navrhujeme pro mobilní telefony — stačí namluvit hlasovou poznámku, nahrát fotku z telefonu nebo zadat parcelní číslo." },
       { q: "Na jaké rozpočtové a CRM programy se umíte napojit?", a: "Umíme se napojit na standardní rozpočtové formáty a exporty (RTS, KROS, Aspe i vlastní Excel matice). CRM a realitní systémy, například Realman, Salesforce nebo Pipedrive, napojujeme přes REST API a webhooky, pokud je systém nabízí. Konkrétní možnosti prověříme na konzultaci." },
       { q: "Jak chráníte citlivé akviziční plány a ceny nemovitostí?", a: "Nepoužíváme klientská data k trénování žádných veřejných modelů. Podle citlivosti běží systém ve vaší izolované infrastruktuře, nebo přes enterprise API s dohodnutým nulovým ukládáním (Zero Retention)." },
-      { q: "Jak rychle můžeme systém nasadit na běžící projekt?", a: "Po 30minutové konzultaci zdarma nasadíme pilot za 25 000 Kč: analýzu potřeb i první funkční modul zvládneme do 14 pracovních dnů. Když pokračujete, celou částku odečteme z implementace." },
+      { q: "Jak rychle můžeme systém nasadit na běžící projekt?", a: "Po 20minutové konzultaci nasadíme pilot za 25 000 Kč: analýzu potřeb i první funkční modul zvládneme do 14 pracovních dnů. Když pokračujete, celou částku odečteme z implementace." },
     ],
   },
   en: {
@@ -799,7 +799,7 @@ export const realestateContent: ByLang<PgDetailContent> = {
       { q: "Can site foremen and sales brokers easily use the software?", a: "Yes. The UI is built specifically for mobile phones in high-pressure environments — voice dictation, phone camera uploads, and 1-tap parcel searches." },
       { q: "Which estimating systems and CRMs can you integrate with?", a: "We can integrate with standard estimating exports and formats (RTS, KROS, Aspe, or custom Excel sheets). CRM and property platforms such as Realman, Salesforce, or Pipedrive connect via REST APIs and webhooks where available. We check the specifics during the consultation." },
       { q: "How are confidential land deals and pricing models secured?", a: "Your business secrets are never used to train external AI models. Depending on sensitivity, the system runs in your isolated environment or through enterprise APIs with agreed zero retention." },
-      { q: "How fast can we roll out a pilot to an active construction site?", a: "After a free 30-minute consultation we run a 25,000 CZK pilot: the needs analysis and the first working module within 14 business days. If you continue, the full amount is credited to the implementation." },
+      { q: "How fast can we roll out a pilot to an active construction site?", a: "After a 20-minute consultation we run a 25,000 CZK pilot: the needs analysis and the first working module within 14 business days. If you continue, the full amount is credited to the implementation." },
     ],
   },
 };
@@ -851,7 +851,7 @@ export const ecommerceContent: ByLang<PgDetailContent> = {
       { q: "Musíme měnit náš e-shop nebo platformu?", a: "Ne. Naše integrační agenty stavíme přímo nad vaší stávající e-shopovou platformou nebo vlastním e-shopem přes standardní webhooks a API." },
       { q: "Jak se napojujete na dopravce a Balíkobot?", a: "Pro klienty připravujeme integrace přes přímá API dopravců nebo Balíkobot middleware, což umožňuje tisk štítků bez ručního přepisování dat." },
       { q: "Zvládne systém vánoční špičky a Black Friday?", a: "Na špičky architekturu dimenzujeme podle vašich objemů a zátěž otestujeme ještě před sezónou." },
-      { q: "Jak dlouho trvá nasazení do běžícího provozu?", a: "Po 30minutové konzultaci zdarma nasadíme pilot za 25 000 Kč: analýzu potřeb i funkční automatizaci vybraného procesu do 14 pracovních dnů, bez zásahu do běžného provozu. Když pokračujete, celou částku odečteme z implementace." },
+      { q: "Jak dlouho trvá nasazení do běžícího provozu?", a: "Po 20minutové konzultaci nasadíme pilot za 25 000 Kč: analýzu potřeb i funkční automatizaci vybraného procesu do 14 pracovních dnů, bez zásahu do běžného provozu. Když pokračujete, celou částku odečteme z implementace." },
     ],
   },
   en: {
@@ -900,7 +900,7 @@ export const ecommerceContent: ByLang<PgDetailContent> = {
       { q: "Do we need to switch e-commerce platforms?", a: "No. We integrate directly on top of your existing e-commerce platform or custom store via webhooks and standard APIs." },
       { q: "How do you connect to shipping couriers?", a: "We build direct integrations via carrier APIs or Balíkobot middleware, enabling instant label printing without manual data entry." },
       { q: "Can the system handle holiday peak volumes?", a: "We size the architecture for your volumes and load-test it before the season." },
-      { q: "How quickly can this be deployed to a live warehouse?", a: "After a free 30-minute consultation we run a 25,000 CZK pilot: the needs analysis and the first automation within 14 business days, with no operational downtime. If you continue, the full amount is credited to the implementation." },
+      { q: "How quickly can this be deployed to a live warehouse?", a: "After a 20-minute consultation we run a 25,000 CZK pilot: the needs analysis and the first automation within 14 business days, with no operational downtime. If you continue, the full amount is credited to the implementation." },
     ],
   },
 };

@@ -14,8 +14,8 @@ export default function AboutPeople({ t }: { t: ReturnType<typeof getDictionary>
       role: isEn ? "AI ARCHITECTURE & FINOPS" : "AI ARCHITEKTURA & FINOPS",
       title: isEn ? "Tailored Models & Token Cost Caching" : "Architektura modelů & Tokenová ekonomika",
       desc: isEn
-        ? "Architecture optimized for low monthly operating costs. We feed models only the necessary data, utilizing prompt-caching to return responses in under 2 seconds with predictable expenses."
-        : "Architektura optimalizovaná pro minimální měsíční náklady. Modelům předáváme pouze podstatná data a díky prompt-cachingu vracíme odpovědi do 2 sekund bez překvapivých faktur.",
+        ? "Architecture optimized for low monthly operating costs. We feed models only the necessary data, utilizing prompt-caching to return fast responses with predictable expenses."
+        : "Architektura optimalizovaná pro minimální měsíční náklady. Modelům předáváme pouze podstatná data a díky prompt-cachingu vracíme odpovědi během sekund s minimálními provozními náklady.",
       icon: (
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke={accent} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <circle cx="12" cy="12" r="3" />
@@ -30,8 +30,8 @@ export default function AboutPeople({ t }: { t: ReturnType<typeof getDictionary>
         </svg>
       ),
       tags: isEn
-        ? ["CTU & Charles Univ", "Token Caching", "Responses < 2s", "Low Monthly Costs"]
-        : ["ČVUT & MFF UK", "Token Caching", "Odpověď do 2 s", "Nízké měsíční náklady"],
+        ? ["Engineering Design", "Token Caching", "Fast Responses", "Low Monthly Costs"]
+        : ["Inženýrský vývoj", "Token Caching", "Rychlá odezva", "Nízké měsíční náklady"],
     },
     {
       role: isEn ? "CORE TEAM & PROPRIETARY PLATFORMS" : "TÝM & VLASTNÍ PLATFORMY",
@@ -172,7 +172,7 @@ export default function AboutPeople({ t }: { t: ReturnType<typeof getDictionary>
               <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10, color: "#a1a1aa", background: "rgba(255,255,255,0.05)", padding: "1px 5px", borderRadius: 3 }}>B2B Products</span>
             </div>
             <div style={{ fontSize: 11, color: "#8e8e98", fontFamily: "'Geist', sans-serif" }}>
-              {isEn ? "Proprietary voice AI & geospatial engine" : "Vlastní hlasová AI a katastrální engine v provozu"}
+              {isEn ? "ERP integration layer & validated production workflows" : "Integrační vrstva do ERP a ověřené validační workflow v provozu"}
             </div>
           </div>
         </div>

@@ -27,7 +27,7 @@ const dict = {
     pgRelatedOfferingEyebrow: "OTHER OFFERINGS",
     navCaseStudies: "Showcases",
     navCareers: "Careers",
-    navAudit: "Book a consultation →",
+    navAudit: "Book 20 minutes →",
     readCaseStudyCta: "Explore Showcase →",
     liveDemoCta: "Live Demo →",
     caseEyebrow: "CASE STUDIES & SHOWCASES",
@@ -37,20 +37,20 @@ const dict = {
     footerTerms: "Terms of Service",
     footerCookies: "Cookie Policy",
     footerCookieSettings: "Cookie Preferences",
-    footerEuBadge: "Engineered in Prague · European Union",
+    footerEuBadge: "Prague",
     clientPortal: "Client Portal",
 
     heroBadge: "OPERATIONAL AI AUTOMATION · WORKING PILOT IN 14 BUSINESS DAYS",
     heroTitle1: "Operational AI automation.",
     heroTitle2: "Zero ERP migration required.",
     heroSub:
-      "Assistive AI for hotels, developers, e-commerce and manufacturing. AI prepares the work, a person approves it. A working pilot on your data within 14 business days.",
-    ctaDeployAI: "Book 30-min free consultation",
+      "Assistive AI for hotels, developers, and e-commerce. AI prepares the work, a person approves it. A working pilot on your data within 14 business days.",
+    ctaDeployAI: "Book 20 minutes",
     ctaBuildMVP: "Select your industry ↓",
     heroTrust1: "Working pilot within 14 business days",
     heroTrust2: "Zero migration: Direct API layer on your legacy ERP/CRM",
     heroTrust3: "Secure deployment: On-Premise or Private Cloud (GDPR)",
-    heroTrust4: "Free & non-binding: honest feasibility check for your workflow",
+    heroTrust4: "Non-binding: honest feasibility check for your workflow",
     stackEyebrow: "CONNECTING TO YOUR SYSTEMS",
     stackTitle: "We connect directly to your existing systems. Zero migration.",
     stackSub: "No need to replace your ERP, CRM, or POS. We connect AI assistants to what you already use and check your specific ERP during the consultation.",
@@ -60,11 +60,11 @@ const dict = {
     aboutEyebrow: "ABOUT US",
     aboutTitle: "Direct collaboration with the people who build it.",
     aboutSub:
-      "No sales reps in between. You talk to the people who design and build your system.",
+      "On the call, you talk directly with the engineer who builds your solution.",
     aboutBizTitle: "AI that keeps your data at home",
-    aboutBizRole: "CTU · CHARLES UNIV · EX-AVAST AI RESEARCH",
+    aboutBizRole: "IN-HOUSE ENGINEERING & SYSTEM INTEGRATION",
     aboutBizDesc:
-      "Background from CTU, Charles University and AI research at Avast. We can run the models on your own server, so contracts, drawings and guest data never leave the company.",
+      "Engineering background and real enterprise development practice. We can run the models on your own server, so contracts, drawings and guest data never leave the company.",
     aboutFinopsTitle: "AI that does not drain your budget",
     aboutFinopsRole: "LOW MONTHLY COSTS · FAST REPLIES",
     aboutFinopsDesc:
@@ -179,7 +179,7 @@ const dict = {
       },
       {
         title: "You want AI mainly for PR or a badge on your website",
-        desc: "We only build where the result shows up in operations: saved hours, faster quotes or fewer errors. If you do not yet know which process to start with, that is fine. That is exactly what we find together in the free 30-minute consultation.",
+        desc: "We only build where the result shows up in operations: saved hours, faster quotes or fewer errors. If you do not yet know which process to start with, that is fine. That is exactly what we find together in the 20-minute consultation.",
       },
     ],
 
@@ -198,7 +198,7 @@ const dict = {
     homeFaqItems: [
       {
         q: "How much does AI implementation cost and how does the pricing model work?",
-        a: "The initial 30-minute consultation is free and non-binding. The follow-up 14-day pilot costs 25,000 CZK: it covers the analysis of your needs and the first working automation with written acceptance criteria. If you continue, the full 25,000 CZK is deducted from the implementation. No surprise extras or hourly billing.",
+        a: "The initial 20-minute consultation is non-binding. The follow-up 14-day pilot costs 25,000 CZK: it covers the analysis of your needs and the first working automation with written acceptance criteria. When you continue, the entire 25,000 CZK is credited against implementation. No surprise extras or hourly billing.",
       },
       {
         q: "Do we need to replace our existing ERP or enterprise software?",
@@ -218,7 +218,7 @@ const dict = {
       },
       {
         q: "How much time and capacity does our team need to commit?",
-        a: "Minimal. We require an initial 30-minute scoping session and sample data, followed by 20–30 minutes weekly with one designated domain expert during the 14-day pilot to validate edge cases. All engineering, API integration, and system provisioning are handled entirely by us.",
+        a: "Minimal. We require an initial 20-minute scoping session and sample data, followed by 20–30 minutes weekly with one designated domain expert during the 14-day pilot to validate edge cases. All engineering, API integration, and system provisioning are handled entirely by us.",
       },
     ],
 
@@ -261,7 +261,7 @@ const dict = {
     navOffering: "Nabídka",
     caseFilterEnterprise: "Podnikový software & architektura",
     offeringTrainingLabel: "AI Prezentace & Workshopy",
-    bookCallBtn: "Domluvit konzultaci",
+    bookCallBtn: "Domluvit 20 minut",
     pgApproachEyebrow: "PŘÍSTUP",
     pgApproachTitle: "Co skutečně nasadíme — ne slidy ve strategii",
     pgApproachSub: "Vybíráme jednu bolest, kterou umíme vyřešit za týdny, ne kvartály, a napojíme ji na to, co už ve firmě funguje.",
@@ -273,11 +273,11 @@ const dict = {
     pgFaqTitle: "Než napíšete zprávu",
     pgClosingTitle: "Chcete vidět, kde konkrétně u vás mizí čas?",
     pgClosingSub:
-      "30minutová konzultace zdarma a nezávazně — podíváme se na reálný tok a řekneme na rovinu, zda a jak má AI automatizace smysl.",
+      "Nezávazná 20minutová konzultace — podíváme se na reálný tok a řekneme na rovinu, zda a jak má AI automatizace smysl.",
     pgRelatedOfferingEyebrow: "DALŠÍ NABÍDKA",
     navCaseStudies: "Ukázky řešení",
     navCareers: "Kariéra",
-    navAudit: "Domluvit konzultaci →",
+    navAudit: "Domluvit 20 minut →",
     readCaseStudyCta: "Prozkoumat ukázku →",
     liveDemoCta: "Živá ukázka (Demo)",
     caseEyebrow: "PŘÍPADOVÉ STUDIE & UKÁZKOVÁ ŘEŠENÍ",
@@ -287,20 +287,20 @@ const dict = {
     footerTerms: "Obchodní podmínky",
     footerCookies: "Zásady cookies",
     footerCookieSettings: "Nastavení cookies",
-    footerEuBadge: "Vyvíjeno v Praze · Evropská unie",
+    footerEuBadge: "Praha",
     clientPortal: "Klientský portál",
 
     heroBadge: "AI AUTOMATIZACE PROVOZU FIRMY · FUNKČNÍ PILOT DO 14 PRACOVNÍCH DNŮ",
     heroTitle1: "AI automatizace firemních procesů.",
     heroTitle2: "Bez výměny vašeho ERP.",
     heroSub:
-      "Asistivní AI pro hotely, developery, e-commerce i výrobu. Práci připraví AI, schvaluje člověk. Funkční pilot na vašich datech do 14 pracovních dnů.",
-    ctaDeployAI: "Domluvit 30min nezávaznou konzultaci",
+      "Asistivní AI pro hotely, developery a e-commerce. Práci připraví AI, schvaluje člověk. Funkční pilot na vašich datech do 14 pracovních dnů.",
+    ctaDeployAI: "Domluvit 20 minut",
     ctaBuildMVP: "Vybrat váš obor ↓",
     heroTrust1: "Funkční pilot do 14 pracovních dnů",
     heroTrust2: "Bez migrace: napojení na stávající ERP bez odstávky",
     heroTrust3: "Bezpečný provoz: u vás ve firmě nebo v privátním cloudu (GDPR)",
-    heroTrust4: "Nezávazně a zdarma: řekneme na rovinu, zda má AI smysl",
+    heroTrust4: "Nezávazně: na rovinu řekneme, zda má AI smysl",
     stackEyebrow: "NAPOJENÍ NA VAŠE SYSTÉMY",
     stackTitle: "Propojíme se přímo s tím, co už ve firmě běží. Bez migrace dat.",
     stackSub: "Nenutíme vás měnit zavedené ERP, CRM ani pokladní systémy. Asistivní AI napojíme na to, co už používáte. Vaše konkrétní ERP prověříme na konzultaci.",
@@ -310,11 +310,11 @@ const dict = {
     aboutEyebrow: "O NÁS",
     aboutTitle: "Přímá spolupráce s lidmi, kteří to staví.",
     aboutSub:
-      "Žádní obchodníci mezi námi. Mluvíte přímo s lidmi, kteří váš systém navrhují a programují.",
+      "Na hovoru mluvíte přímo s tím, kdo vám řešení postaví.",
     aboutBizTitle: "AI, se kterou data zůstanou doma",
-    aboutBizRole: "ČVUT · MFF UK · EX-AVAST AI RESEARCH",
+    aboutBizRole: "INŽENÝRSKÝ VÝVOJ & SYSTÉMOVÁ INTEGRACE",
     aboutBizDesc:
-      "Zázemí z ČVUT, MFF UK a výzkumu AI v Avastu. Modely umíme provozovat i na vašem serveru, takže smlouvy, výkresy ani data hostů neopustí firmu.",
+      "Inženýrské zázemí a praxe s vývojem podnikových systémů. Modely umíme provozovat i na vašem serveru, takže smlouvy, výkresy ani data hostů neopustí firmu.",
     aboutFinopsTitle: "AI, která nevysává rozpočet",
     aboutFinopsRole: "NÍZKÉ MĚSÍČNÍ NÁKLADY · RYCHLÉ ODPOVĚDI",
     aboutFinopsDesc:
@@ -429,7 +429,7 @@ const dict = {
       },
       {
         title: "Chcete AI hlavně kvůli PR nebo nálepce na webu",
-        desc: "Stavíme jen tam, kde je vidět výsledek v provozu: ušetřené hodiny, rychlejší nabídka nebo méně chyb. Pokud zatím nevíte, kterým procesem začít, nevadí. Právě to společně najdeme na 30minutové konzultaci zdarma.",
+        desc: "Stavíme jen tam, kde je vidět výsledek v provozu: ušetřené hodiny, rychlejší nabídka nebo méně chyb. Pokud zatím nevíte, kterým procesem začít, nevadí. Právě to společně najdeme na 20minutové konzultaci.",
       },
     ],
 
@@ -448,7 +448,7 @@ const dict = {
     homeFaqItems: [
       {
         q: "Kolik implementace AI stojí a jak funguje cenový model?",
-        a: "Úvodní 30minutová konzultace je zdarma a nezávazná. Navazující 14denní pilot stojí 25 000 Kč: zahrnuje analýzu vašich potřeb a první funkční automatizaci s písemnými akceptačními kritérii. Když pokračujete, celých 25 000 Kč odečteme z ceny implementace. Žádné nečekané vícepráce ani hodinová fakturace.",
+        a: "Úvodní 20minutová konzultace je nezávazná. Navazující 14denní pilot stojí 25 000 Kč: zahrnuje analýzu vašich potřeb a první funkční automatizaci s písemnými akceptačními kritérii. Když pokračujete, celých 25 000 Kč odečteme z ceny implementace. Žádné nečekané vícepráce ani hodinová fakturace.",
       },
       {
         q: "Musíme kvůli nasazení AI vyměnit naše stávající podnikové ERP?",
@@ -468,7 +468,7 @@ const dict = {
       },
       {
         q: "Kolik času a personální kapacity projekt vyžadovat od našeho týmu?",
-        a: "Minimum. Na začátku potřebujeme 30 minut na vyjasnění priorit a předání vzorků dat. Během 14denního pilotu nám stačí 20–30 minut týdně s jedním člověkem z provozu k ověření výstupů. Veškeré programování, napojení API i infrastrukturu řešíme samostatně.",
+        a: "Minimum. Na začátku potřebujeme 20 minut na vyjasnění priorit a předání vzorků dat. Během 14denního pilotu nám stačí 20–30 minut týdně s jedním člověkem z provozu k ověření výstupů. Veškeré programování, napojení API i infrastrukturu řešíme samostatně.",
       },
     ],
 

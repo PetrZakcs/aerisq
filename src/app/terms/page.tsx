@@ -142,7 +142,7 @@ export default async function TermsPage({
               {isEn ? (
                 <>
                   <p style={{ margin: 0 }}>
-                    The initial 30-minute consultation is provided <strong>free of charge and without obligation</strong>. Upon mutual agreement, the engagement proceeds to a 14-business-day pilot.
+                    The initial 20-minute consultation is provided <strong>non-bindingly</strong>. Upon mutual agreement, the engagement proceeds to a 14-business-day pilot.
                   </p>
                   <ul style={{ paddingLeft: 20, margin: 0 }}>
                     <li>
@@ -168,7 +168,7 @@ export default async function TermsPage({
               ) : (
                 <>
                   <p style={{ margin: 0 }}>
-                    Úvodní 30minutová konzultace probíhá <strong>zdarma a nezávazně</strong>. Při oboustranné shodě následuje pilot v délce 14 pracovních dnů.
+                    Úvodní 20minutová konzultace probíhá <strong>nezávazně</strong>. Při oboustranné shodě následuje pilot v délce 14 pracovních dnů.
                   </p>
                   <ul style={{ paddingLeft: 20, margin: 0 }}>
                     <li>

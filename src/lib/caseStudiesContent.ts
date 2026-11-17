@@ -402,7 +402,7 @@ export const caseStudyDetails: Record<string, ByLang<CaseStudyDetail>> = {
           checks: ["Obsazenost jednotlivých stolů", "Rychlost obsluhy a čekání na účet", "Obrátka stolů podle času"],
         },
       ],
-      architectureNote: "Systém integrujeme do vašeho stávajícího PMS (HotelTime, Previo, Mews) a gastro pokladny. Kterou část má smysl spustit u vás jako první, posoudíme na 30minutové konzultaci a ověříme v pilotu na vašem provozu.",
+      architectureNote: "Systém integrujeme do vašeho stávajícího PMS (HotelTime, Previo, Mews) a gastro pokladny. Kterou část má smysl spustit u vás jako první, posoudíme na 20minutové konzultaci a ověříme v pilotu na vašem provozu.",
       showcase: {
         kind: "inbox",
         eyebrow: "PROVOZ RESORTU V PRAXI",
@@ -492,7 +492,7 @@ export const caseStudyDetails: Record<string, ByLang<CaseStudyDetail>> = {
           checks: ["Occupancy of each table", "Service speed and waiting for the bill", "Table turnover by time of day"],
         },
       ],
-      architectureNote: "We integrate directly with your existing PMS (HotelTime, Previo, Mews) and POS. We assess which module to deploy first during the 30-minute consultation and verify it in a pilot on your live operations.",
+      architectureNote: "We integrate directly with your existing PMS (HotelTime, Previo, Mews) and POS. We assess which module to deploy first during the 20-minute consultation and verify it in a pilot on your live operations.",
       showcase: {
         kind: "inbox",
         eyebrow: "RESORT OPERATIONS IN PRACTICE",
@@ -586,7 +586,7 @@ export const caseStudyDetails: Record<string, ByLang<CaseStudyDetail>> = {
           status: "Spuštěno · test na ostrých datech",
         },
       ],
-      architectureNote: "Moduly integrujeme přímo do vašeho stávajícího softwarového stacku (CRM, ISIR, ČÚZK WSDP a stavební deník). Který proces nasadit v pilotu jako první, vyhodnotíme na úvodní 30minutové technické konzultaci.",
+      architectureNote: "Moduly integrujeme přímo do vašeho stávajícího softwarového stacku (CRM, ISIR, ČÚZK WSDP a stavební deník). Který proces nasadit v pilotu jako první, vyhodnotíme na úvodní 20minutové technické konzultaci.",
       showcase: {
         kind: "site3d",
         eyebrow: "STAVBY VE 3D",
@@ -672,7 +672,7 @@ export const caseStudyDetails: Record<string, ByLang<CaseStudyDetail>> = {
           status: "Live · testing on real data",
         },
       ],
-      architectureNote: "We integrate directly with your existing software stack (CRM, ISIR, Land Registry and site logs). We assess which workflow to prioritize during the initial 30-minute consultation.",
+      architectureNote: "We integrate directly with your existing software stack (CRM, ISIR, Land Registry and site logs). We assess which workflow to prioritize during the initial 20-minute consultation.",
       showcase: {
         kind: "site3d",
         eyebrow: "SITES IN 3D",

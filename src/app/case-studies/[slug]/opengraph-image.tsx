@@ -23,7 +23,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
         eyebrow={detail?.live ? "PŘÍPADOVÁ STUDIE" : "UKÁZKOVÉ ŘEŠENÍ"}
         title={detail?.title ?? "Asistivní AI pro firemní provoz"}
         sub={detail?.sectorLabel}
-        pill="Konzultace 30 min zdarma"
+        pill="Konzultace 20 min"
       />
     ),
     size,

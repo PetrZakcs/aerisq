@@ -130,8 +130,9 @@ export default function AuditModal({
       return;
     }
 
-    if (!name.trim() || !email.trim()) {
-      setErrorMsg(isEn ? "Please fill in your name and email." : "Vyplňte prosím vaše jméno a e-mail.");
+    const trimmedPhone = phone.trim().replace(/\D/g, "");
+    if (!name.trim() || !email.trim() || trimmedPhone.length < 9) {
+      setErrorMsg(isEn ? "Please fill in your name, email, and a valid phone number." : "Vyplňte prosím jméno, e-mail a platné telefonní číslo.");
       return;
     }
 
@@ -263,7 +264,7 @@ export default function AuditModal({
                   <span style={{ position: "relative", width: 6, height: 6, borderRadius: "50%", background: accent }} />
                 </span>
                 <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: accent, letterSpacing: ".08em", textTransform: "uppercase", fontWeight: 700 }}>
-                  {isEn ? "FREE 30-MINUTE CONSULTATION" : "30MINUTOVÁ KONZULTACE ZDARMA"}
+                  {isEn ? "20-MINUTE CONSULTATION" : "20MINUTOVÁ KONZULTACE"}
                 </span>
                 <span
                   style={{
@@ -290,12 +291,12 @@ export default function AuditModal({
                   lineHeight: 1.25,
                 }}
               >
-                {isEn ? "Book a free consultation" : "Domluvit nezávaznou konzultaci"}
+                {isEn ? "Book 20 minutes" : "Domluvit 20 minut"}
               </h2>
               <p style={{ color: "#a1a1aa", fontSize: 13.5, lineHeight: 1.55, margin: 0, fontFamily: "'Geist', sans-serif" }}>
                 {isEn
-                  ? "Enter your details and immediately pick a 30-minute calendar slot. You talk directly with people who understand operations, not a sales rep."
-                  : "Zadejte kontakt a obratem si níže vyberete termín 30minutového hovoru. Mluvíte přímo s lidmi, kteří rozumí provozu, ne s obchodníkem."}
+                  ? "Enter your details and immediately pick a 20-minute calendar slot. On the call, you talk directly with the engineer who builds the solution."
+                  : "Zadejte kontakt a obratem si níže vyberete termín 20minutového hovoru. Na hovoru mluvíte přímo s tím, kdo vám řešení postaví."}
               </p>
             </div>
 
@@ -428,12 +429,13 @@ export default function AuditModal({
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(240px, 100%), 1fr))", gap: 12 }}>
                 <div>
                   <label htmlFor="audit_phone" style={{ display: "block", fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#d4d4d8", marginBottom: 5 }}>
-                    {isEn ? "Phone Number" : "Telefon"}
+                    {isEn ? "Phone Number *" : "Telefon *"}
                   </label>
                   <input
                     id="audit_phone"
                     name="tel"
                     type="tel"
+                    required
                     autoComplete="tel"
                     inputMode="tel"
                     value={phone}
@@ -599,7 +601,7 @@ export default function AuditModal({
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: 6, marginTop: 4, paddingTop: 10, borderTop: "1px solid rgba(255, 255, 255, 0.08)" }}>
                   <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 11, color: "#a1a1aa", fontFamily: "'Geist', sans-serif" }}>
                     <span style={{ color: accent, fontWeight: 700 }}>✓</span>
-                    <span>{isEn ? "30 min directly with engineer" : "30 min přímo s architektem"}</span>
+                    <span>{isEn ? "20 min directly with engineer" : "20 min přímo s architektem"}</span>
                   </div>
                   <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 11, color: "#a1a1aa", fontFamily: "'Geist', sans-serif" }}>
                     <span style={{ color: accent, fontWeight: 700 }}>✓</span>
@@ -633,12 +635,12 @@ export default function AuditModal({
                   margin: "0 0 6px",
                 }}
               >
-                {isEn ? `Thank you, ${firstName}! Pick your 30-min slot.` : `Díky, ${firstName}! Vyberte si termín hovoru.`}
+                {isEn ? `Thank you, ${firstName}! Pick your 20-min slot.` : `Díky, ${firstName}! Vyberte si termín hovoru.`}
               </h2>
               <p style={{ color: "#a1a1aa", fontSize: 13, lineHeight: 1.5, margin: 0, fontFamily: "'Geist', sans-serif" }}>
                 {isEn
-                  ? `Your inquiry is saved in our system. Pick a date below to reserve a 30-minute slot.`
-                  : `Vaše poptávka je zaevidována v administraci. Níže si prosím vyberte čas 30minutové konzultace, který vám nejlépe vyhovuje.`}
+                  ? `Your inquiry is saved in our system. Pick a date below to reserve a 20-minute slot.`
+                  : `Vaše poptávka je zaevidována v administraci. Níže si prosím vyberte čas 20minutové konzultace, který vám nejlépe vyhovuje.`}
               </p>
             </div>
 

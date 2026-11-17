@@ -56,7 +56,7 @@ export default function Hero({ t }: { t: ReturnType<typeof getDictionary> }) {
             color: "#ffffff",
           }}
         >
-          <span style={{ display: "block" }}>{t.heroTitle1}</span>
+          <span style={{ display: "block" }}>{t.heroTitle1}{" "}</span>
           <span
             style={{
               display: "block",

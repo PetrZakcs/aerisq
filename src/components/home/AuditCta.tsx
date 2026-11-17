@@ -592,11 +592,14 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
     const trimmedName = name.trim();
     const trimmedEmail = email.trim();
     const okMail = /^\S+@\S+\.\S+$/.test(trimmedEmail);
+    const trimmedPhone = phone.trim().replace(/\D/g, "");
+    const okPhone = trimmedPhone.length >= 9;
 
     const missing: string[] = [];
     if (compact) {
       if (!trimmedName) missing.push(isCs ? "jméno" : "name");
       if (!okMail) missing.push(isCs ? "platný e-mail" : "valid email");
+      if (!okPhone) missing.push(isCs ? "platné telefonní číslo" : "valid phone number");
     }
     if (!compact && !selectedNeeds.length) missing.push(isCs ? "co chcete řešit" : "primary need");
     if (!compact) {
@@ -604,6 +607,7 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
       if (!selectedWhen) missing.push(isCs ? "kdy začít" : "timeline");
       if (!trimmedName) missing.push(isCs ? "jméno" : "name");
       if (!okMail) missing.push(isCs ? "platný e-mail" : "valid email");
+      if (!okPhone) missing.push(isCs ? "platné telefonní číslo" : "valid phone number");
     }
 
     if (missing.length) {
@@ -722,17 +726,20 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
       </label>
       <label className="aqx-f" htmlFor="aqx-phone">
         <span>
-          {isCs ? "Telefon " : "Phone "}
-          <small>({isCs ? "nepovinné" : "optional"})</small>
+          {isCs ? "Telefon *" : "Phone *"}
         </span>
         <input
           id="aqx-phone"
           name="tel"
           type="tel"
+          required
           autoComplete="tel"
           inputMode="tel"
           value={phone}
-          onChange={(e) => setPhone(e.target.value)}
+          onChange={(e) => {
+            setPhone(e.target.value);
+            setErrorMsg("");
+          }}
           placeholder={isCs ? "+420 777 000 000" : "+1 555 0100"}
         />
       </label>
@@ -771,7 +778,7 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
           }}
         >
           <span style={{ width: 6, height: 6, borderRadius: "50%", background: accent }} />
-          {isCs ? "ONLINE KONZULTACE · 30 MINUT ZDARMA" : "FREE 30-MINUTE CONSULTATION"}
+          {isCs ? "ONLINE KONZULTACE · 20 MINUT" : "20-MINUTE CONSULTATION"}
         </div>
         <h2
           style={{
@@ -791,11 +798,11 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
         <p style={{ color: "#a1a1aa", fontSize: 14, lineHeight: 1.55, margin: 0, maxWidth: 680 }}>
           {compact
             ? isCs
-              ? "Nechte kontakt a jedním klepnutím vyberte obor. Hned potom si zvolíte termín 30minutové konzultace zdarma."
-              : "Leave your contact and pick your industry in one tap. Right after, you choose a slot for the free 30-minute consultation."
+              ? "Nechte kontakt a jedním klepnutím vyberte obor. Hned potom si zvolíte termín 20minutové konzultace."
+              : "Leave your contact and pick your industry in one tap. Right after, you choose a slot for the 20-minute consultation."
             : isCs
-              ? "Tři klepnutí a kontakt, hned potom si vyberete termín 30minutové konzultace. Připravíme ji přesně na to, co řešíte vy."
-              : "Answer three quick questions, leave your contact, and pick a calendar slot. We tailor the 30-minute consultation to your workflows."}
+              ? "Tři klepnutí a kontakt, hned potom si vyberete termín 20minutové konzultace. Připravíme ji přesně na to, co řešíte vy."
+              : "Answer three quick questions, leave your contact, and pick a calendar slot. We tailor the 20-minute consultation to your workflows."}
         </p>
       </div>
 
@@ -850,8 +857,8 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
             <form ref={formRef} className="aqx-form" data-current={step} onSubmit={handleSubmit} autoComplete="on" noValidate>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 8 }}>
                 <span className="aqx-time">
-                  {compact ? (isCs ? "Zabere asi 20 vteřin" : "Takes about 20 seconds") : isCs ? "Zabere asi 30 vteřin" : "Takes about 30 seconds"}
-                </span>
+                  {isCs ? "Zabere asi 20 vteřin" : "Takes about 20 seconds"}
+                </span>{" "}
                 <span className="aqx-progress">{isCs ? `Krok ${step} ze ${totalSteps}` : `Step ${step} of ${totalSteps}`}</span>
                 {!compact && (
                   <span
@@ -1066,7 +1073,7 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
                     {roiForecast.breakdowns.length > 0 && (
                       <div className="aqx-roi-chips" style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 6 }}>
                         <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#8e8e98", textTransform: "uppercase", marginRight: 4 }}>
-                          {isCs ? "Rozklad:" : "Breakdown:"}
+                          {isCs ? "Rozklad: " : "Breakdown: "}
                         </span>
                         {roiForecast.breakdowns.map((b, idx) => (
                           <span
@@ -1121,8 +1128,8 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
                     type="button"
                     className="aqx-btn"
                     onClick={() => {
-                      if (compact && step === 1 && (!name.trim() || !/^\S+@\S+\.\S+$/.test(email.trim()))) {
-                        setErrorMsg(isCs ? "Doplňte prosím jméno a platný e-mail." : "Please enter your name and a valid email.");
+                      if (compact && step === 1 && (!name.trim() || !/^\S+@\S+\.\S+$/.test(email.trim()) || phone.trim().replace(/\D/g, "").length < 9)) {
+                        setErrorMsg(isCs ? "Doplňte prosím jméno, platný e-mail a telefon." : "Please enter your name, a valid email, and phone.");
                         return;
                       }
                       if (!compact && step === 1 && !selectedNeeds.length) {
@@ -1145,8 +1152,8 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
                       ? "Odesílám…"
                       : "Submitting…"
                     : isCs
-                      ? "Domluvit 30min konzultaci →"
-                      : "Book a 30-min consultation →"}
+                      ? "Domluvit 20 minut →"
+                      : "Book 20 minutes →"}
                 </button>
                 {errorMsg && <p className="aqx-err" role="alert">{errorMsg}</p>}
               </div>
@@ -1156,8 +1163,8 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
                   <polyline points="20 6 9 17 4 12" />
                 </svg>
                 {isCs
-                  ? "30 minut, nezávazně · Podíváme se na 1 váš konkrétní proces a řekneme na rovinu, zda má smysl ho automatizovat a za kolik."
-                  : "30 minutes, non-binding · We will review 1 of your specific processes and tell you upfront whether and for how much it makes sense to automate."}
+                  ? "20 minut, nezávazně · Podíváme se na 1 váš konkrétní proces a řekneme na rovinu, zda má smysl ho automatizovat a za kolik."
+                  : "20 minutes, non-binding · We will review 1 of your specific processes and tell you upfront whether and for how much it makes sense to automate."}
               </p>
               <p className="aqx-note" data-step={String(totalSteps)}>
                 {isCs ? (
@@ -1211,8 +1218,8 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
               </h3>
               <p>
                 {isCs
-                  ? `Hovor trvá 30 minut a připravíme ho na to, co jste vybrali. Potvrzení vám přijde na ${email}.`
-                  : `The consultation takes 30 minutes and is strictly tailored to your selection. Confirmation has been sent to ${email}.`}
+                  ? `Hovor trvá 20 minut a připravíme ho na to, co jste vybrali. Potvrzení vám přijde na ${email}.`
+                  : `The consultation takes 20 minutes and is strictly tailored to your selection. Confirmation has been sent to ${email}.`}
               </p>
 
               {roiForecast.hasSelection && (
@@ -1275,7 +1282,7 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
         <aside className={sideOpen ? "side-card is-open" : "side-card"}>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 6 }}>
             <span className="eyebrow" style={{ margin: 0 }}>
-              {isCs ? "NA 30MIN KONZULTACI" : "ON THE 30-MIN CONSULTATION"}
+              {isCs ? "NA 20MIN KONZULTACI" : "ON THE 20-MIN CONSULTATION"}
             </span>
             <span
               style={{
@@ -1321,8 +1328,8 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
             }}
           >
             {isCs
-              ? "Mluvíte přímo s lidmi, kteří rozumí provozu a řešení staví. Žádný obchodní nátlak."
-              : "You talk directly with people who understand operations and build the solution. No sales pressure."}
+              ? "Na hovoru mluvíte přímo s tím, kdo vám řešení postaví. Žádný obchodní nátlak."
+              : "On the call, you talk directly with the engineer who builds the solution. No sales pressure."}
           </span>
         </aside>
       </div>

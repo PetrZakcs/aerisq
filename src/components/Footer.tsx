@@ -288,7 +288,7 @@ export default function Footer() {
             AerisQ © 2026
           </span>
           <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#8e8e98" }}>
-            {isEn ? "Petr Žák · ID: 24016926 · Registered Sole Proprietor (Czech Republic)" : "Petr Žák · IČO: 24016926 · Fyzická osoba zapsaná v ŽR"}
+            {isEn ? "Petr Žák · ID: 24016926 · Registered office: Arneštovice 2, 395 01 Arneštovice, Czech Republic" : "Petr Žák · IČO: 24016926 · Sídlo: Arneštovice 2, 395 01 Arneštovice · Fyzická osoba zapsaná v ŽR"}
           </span>
           <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#52525b" }}>
             {t.footerEuBadge}

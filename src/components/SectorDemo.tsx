@@ -67,7 +67,7 @@ const SECTORS: Record<DemoSector, SectorConfig> = {
     result: { cs: "Odpověď hostovi v němčině · Příjemka do skladu", en: "Reply in German · Stock receipt drafted" },
     resultMeta: { cs: "Z PMS, přístupových kódů, pokladního skladu a kalendáře", en: "From PMS, door PINs, POS inventory and wellness calendar" },
     approved: { cs: "Schváleno recepcí · odesláno hostovi a zaúčtováno do skladu", en: "Approved by front desk · sent to guest and posted to stock" },
-    outcome: { cs: "Cíl: návrh odpovědi do 3 s, nabídka na akci hned po poptávce a dodáky do skladu", en: "Target: 3 s reply draft, event proposal right after the inquiry, delivery OCR" },
+    outcome: { cs: "Cíl: návrh odpovědi do 3 s, nabídka na akci hned po poptávce a příjemky do skladu z dodacích listů", en: "Target: 3 s reply draft, event proposal right after the inquiry, delivery notes to stock receipts" },
     demoUrl: "/demo/resort",
     caseUrl: "/case-studies/resort",
   },
@@ -482,7 +482,7 @@ export default function SectorDemo({ sector: fixedSector, showTabs = true }: { s
         <div className="sd-body">
           <div className="sd-source">
             <div className="sd-pane-head">
-              <span className="sd-file">{text(config.source)}</span>
+              <span className="sd-file">{text(config.source)}</span>{" "}
               <span className="sd-sample">
                 {sector === "mfg"
                   ? isEn
@@ -503,7 +503,7 @@ export default function SectorDemo({ sector: fixedSector, showTabs = true }: { s
               <span className={done ? "sd-working is-done" : "sd-working"}>
                 <span className="sd-dot" aria-hidden="true" />
                 {done ? (isEn ? "Read" : "Přečteno") : text(config.working)}
-              </span>
+              </span>{" "}
               <span>
                 {Math.min(step, total)}/{total}
               </span>

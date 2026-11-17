@@ -36,7 +36,7 @@ export default function CommandMenu({
     {
       id: "audit",
       category: isCs ? "Doporučené akce" : "Quick Actions",
-      title: isCs ? "Domluvit 30min konzultaci" : "Book a 30-min consultation",
+      title: isCs ? "Domluvit 20 minut" : "Book 20 minutes",
       subtitle: isCs ? "Nezávazná analýza 1 vašeho provozního procesu" : "Non-binding review of 1 specific process",
       href: isCs ? "/#audit" : "/en#audit",
       tag: isCs ? "KONZULTACE" : "CONSULTATION",

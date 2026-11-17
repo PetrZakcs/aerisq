@@ -92,7 +92,7 @@ export default function FloatingMobileCta({
                 textOverflow: "ellipsis",
               }}
             >
-              {badge || (isEn ? "30-MIN AUDIT · FREE" : "30MIN AUDIT · ZDARMA")}
+              {badge || (isEn ? "20-MIN AUDIT" : "20MIN KONZULTACE")}
             </span>
           </div>
           <div
@@ -107,7 +107,7 @@ export default function FloatingMobileCta({
               lineHeight: 1.25,
             }}
           >
-            {title || (isEn ? "Straight with people who understand operations" : "Přímo s lidmi, kteří rozumí provozu")}
+            {title || (isEn ? "Direct with the engineer who builds it" : "Na hovoru mluvíte přímo s architektem")}
           </div>
         </div>
 

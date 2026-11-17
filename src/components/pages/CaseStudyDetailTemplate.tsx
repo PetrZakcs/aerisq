@@ -732,8 +732,8 @@ export default function CaseStudyDetailTemplate({
           </h2>
           <p style={{ fontFamily: "'Geist', sans-serif", fontSize: 15, color: "#a1a1aa", lineHeight: 1.6, maxWidth: 640, margin: "0 auto 24px" }}>
             {isCs
-              ? "Během 30minutové konzultace zmapujeme 1 váš konkrétní proces a řekneme na rovinu, zda má smysl ho automatizovat a za kolik."
-              : "In a 30-minute consultation, we review 1 of your specific processes and tell you upfront whether and for how much it makes sense to automate."}
+              ? "Během 20minutové konzultace zmapujeme 1 váš konkrétní proces a řekneme na rovinu, zda má smysl ho automatizovat a za kolik."
+              : "In a 20-minute consultation, we review 1 of your specific processes and tell you upfront whether and for how much it makes sense to automate."}
           </p>
           <button
             type="button"
@@ -747,7 +747,7 @@ export default function CaseStudyDetailTemplate({
               border: "none",
             }}
           >
-            <span>{isCs ? "Domluvit 30min konzultaci →" : "Book a 30-min consultation →"}</span>
+            <span>{isCs ? "Domluvit 20 minut →" : "Book 20 minutes →"}</span>
           </button>
         </section>
         {/* Related Case Studies */}
@@ -825,8 +825,8 @@ export default function CaseStudyDetailTemplate({
       <FloatingMobileCta
         lang={lang}
         onOpenAudit={() => setAuditModalOpen(true)}
-        badge={isCs ? "KONZULTACE ZDARMA · 30 MIN" : "FREE 30-MIN CONSULTATION"}
-        title={detail.title.length > 32 ? (isCs ? "Přímo s lidmi, kteří rozumí provozu" : "Straight with people who understand operations") : detail.title}
+        badge={isCs ? "KONZULTACE · 20 MIN" : "20-MIN CONSULTATION"}
+        title={detail.title.length > 32 ? (isCs ? "Na hovoru mluvíte přímo s architektem" : "Talk directly with the engineer") : detail.title}
       />
 
       {/* In-Place Audit & Calendly Modal */}

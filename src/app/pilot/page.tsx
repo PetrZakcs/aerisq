@@ -51,7 +51,7 @@ function ConsultCta({ isEn, note = true }: { isEn: boolean; note?: boolean }) {
   return (
     <div className="pl-cta">
       <a href="#audit" className="pl-cta-btn">
-        <span>{isEn ? "Book a free 30-min consultation" : "Domluvit 30min konzultaci zdarma"}</span>
+        <span>{isEn ? "Book 20 minutes" : "Domluvit 20 minut"}</span>
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <line x1="5" y1="12" x2="19" y2="12" />
           <polyline points="12 5 19 12 12 19" />
@@ -97,11 +97,11 @@ export default async function PilotPage({
       tag: tx("OPTIMALIZACE", "OPTIMIZATION"),
       title: tx("Model vyladěný na 50–100 vašich dokladech", "Model tuned on 50–100 of your real documents"),
       desc: tx(
-        "Žádný obecný chatbot. AI asistenta natrénujeme na vašich reálných historických zakázkách, e-mailech nebo dodacích listech. Díky FinOps architektuře s token-cachingem dosahujeme odpovědí do 2 sekund s minimálními provozními náklady.",
-        "Not a generic bot. The assistant is tuned on your actual historical jobs, inquiries or invoices. FinOps prompt-caching ensures responses under 2 seconds with negligible token costs.",
+        "Žádný obecný chatbot. AI asistenta natrénujeme na vašich reálných historických zakázkách, e-mailech nebo dodacích listech. Díky FinOps architektuře s token-cachingem dosahujeme rychlých odpovědí s minimálními provozními náklady.",
+        "Not a generic bot. The assistant is tuned on your actual historical jobs, inquiries or invoices. FinOps prompt-caching ensures fast responses with negligible token costs.",
       ),
       points: [
-        tx("Nulové halucinace v číslech a cenách", "Zero hallucination on numbers and pricing"),
+        tx("Každé číslo kontrolují validační pravidla a schvaluje váš člověk", "Validation rules verify every number and your team approves it"),
         tx("Token caching pro minimální měsíční náklady", "Token caching for minimal monthly operating costs"),
       ],
     },
@@ -125,7 +125,7 @@ export default async function PilotPage({
     {
       k: tx("Začátek", "Kickoff"),
       them: tx("Týdny placených analýz a složité zadávací řízení", "Weeks of paid analysis and complex specification briefs"),
-      us: tx("30min bezplatná konzultace, analýza je součástí pilotu", "Free 30-min call, process analysis included in the pilot"),
+      us: tx("20min konzultace, analýza je součástí pilotu", "20-min call, process analysis included in the pilot"),
     },
     {
       k: tx("První funkční verze", "First working software"),
@@ -287,7 +287,7 @@ export default async function PilotPage({
                     14 {tx("pracovních dnů", "business days")}
                   </div>
                   <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 11.5, color: "#a1a1aa", lineHeight: 1.4 }}>
-                    {tx("Garantované spuštění na vašich datech", "Guaranteed launch on your real data")}
+                    {tx("Spuštění na vašich datech · jinak pracujeme bez navýšení ceny", "Launch on your real data · or we keep working at no extra cost")}
                   </div>
                 </div>
 
@@ -539,7 +539,7 @@ export default async function PilotPage({
           {/* ── BLOCK 5: PROOFS & ŽIVÉ SYSTÉMY V PROVOZU ── */}
           <section className="pl-section m-frame" style={{ marginBottom: "clamp(56px, 6vw, 84px)" }}>
             <div className="pl-head" style={{ marginBottom: 20 }}>
-              <Eyebrow>{tx("OVĚŘENÉ PROJEKTY", "VERIFIED SYSTEMS")}</Eyebrow>
+              <Eyebrow>{tx("DODANÉ PROJEKTY", "DELIVERED SYSTEMS")}</Eyebrow>
               <h2 className="pl-h2" style={{ margin: "10px 0 6px" }}>
                 {isEn ? (
                   <>Systems already running in <span className="pl-hl">daily production</span></>
@@ -589,8 +589,8 @@ export default async function PilotPage({
 
               <p style={{ fontFamily: "'Geist', sans-serif", fontSize: 14, color: "#d4d4d8", lineHeight: 1.6, margin: 0, maxWidth: 840 }}>
                 {tx(
-                  "Pilot vás nestojí nic navíc: pokud se rozhodnete pokračovat, celá částka se započte jako záloha. Pokud se rozhodnete nepokračovat, máte hotovou analýzu, přesná měření a nulové další závazky. Kód je po úhradě milníků váš.",
-                  "The pilot costs you nothing extra: if you proceed, the fee acts as a deposit. If you decide not to proceed, you retain the analysis, operational metrics, and zero further commitments. Source code is yours upon settlement.",
+                  "Když pokračujete, pilot vás nestojí nic navíc: celá částka se započte jako záloha. Pokud se rozhodnete nepokračovat, máte hotovou analýzu, přesná měření a nulové další závazky. Kód je po úhradě milníků váš.",
+                  "When you proceed, the pilot costs you nothing extra: the full fee is credited against implementation. If you decide not to proceed, you retain the analysis, operational metrics, and zero further commitments. Source code is yours upon settlement.",
                 )}
               </p>
             </div>

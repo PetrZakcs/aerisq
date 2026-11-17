@@ -18,11 +18,11 @@ interface PhaseItem {
 const PHASES: PhaseItem[] = [
   {
     number: "01",
-    badge: { cs: "30 MIN · ZDARMA", en: "30 MIN · FREE" },
+    badge: { cs: "20 MIN", en: "20 MIN" },
     title: { cs: "Konzultace nad jedním procesem", en: "Consultation on One Process" },
     desc: {
-      cs: "Projdeme s vámi jeden konkrétní proces, který vás stojí nejvíc času, a na rovinu řekneme, zda má smysl ho automatizovat. Mluvíte přímo s lidmi, kteří rozumí provozu.",
-      en: "We go through one specific process that costs you the most time and tell you straight whether automating it makes sense. You talk directly with people who understand operations.",
+      cs: "Projdeme s vámi jeden konkrétní proces, který vás stojí nejvíc času, a na rovinu řekneme, zda má smysl ho automatizovat. Na hovoru mluvíte přímo s tím, kdo vám řešení postaví.",
+      en: "We go through one specific process that costs you the most time and tell you straight whether automating it makes sense. On the call, you talk directly with the engineer who builds your solution.",
     },
     output: {
       cs: "Jasné doporučení: pokračovat, nebo ne",
@@ -181,7 +181,7 @@ export default function ProcessPhases() {
                       letterSpacing: "-.02em",
                     }}
                   >
-                    {p.number}
+                    {p.number}{" "}
                   </span>
                   <span
                     style={{
@@ -309,8 +309,8 @@ export default function ProcessPhases() {
             </div>
             <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 12, color: "#a1a1aa" }}>
               {isEn
-                ? "The first step is a non-binding 30-minute consultation to review technical feasibility and ROI."
-                : "Prvním krokem je nezávazná 30minutová technická konzultace k ověření proveditelnosti a návratnosti."}
+                ? "The first step is a non-binding 20-minute consultation to review technical feasibility and ROI."
+                : "Prvním krokem je nezávazná 20minutová technická konzultace k ověření proveditelnosti a návratnosti."}
             </div>
           </div>
         </div>
@@ -355,7 +355,7 @@ export default function ProcessPhases() {
               transition: "all .15s ease",
             }}
           >
-            <span>{isEn ? "Book 30-min consultation" : "Domluvit 30min hovor"}</span>
+            <span>{isEn ? "Book 20 minutes" : "Domluvit 20 minut"}</span>
           </Link>
         </div>
       </div>
