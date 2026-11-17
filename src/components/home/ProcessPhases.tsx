@@ -18,11 +18,11 @@ interface PhaseItem {
 const PHASES: PhaseItem[] = [
   {
     number: "01",
-    badge: { cs: "30 MIN · ZDARMA", en: "30 MIN · FREE" },
+    badge: { cs: "30 MIN KONZULTACE", en: "30-MIN CALL" },
     title: { cs: "Konzultace nad jedním procesem", en: "Consultation on One Process" },
     desc: {
-      cs: "Projdeme s vámi jeden konkrétní proces, který vás stojí nejvíc času, a na rovinu řekneme, zda má smysl ho automatizovat. Mluvíte přímo s lidmi, kteří rozumí provozu.",
-      en: "We go through one specific process that costs you the most time and tell you straight whether automating it makes sense. You talk directly with people who understand operations.",
+      cs: "Projdeme s vámi jeden konkrétní proces, který vás stojí nejvíc času, a na rovinu řekneme, zda má smysl ho automatizovat. Mluvíte přímo se zakladatelem Petrem.",
+      en: "We go through one specific process that costs you the most time and tell you straight whether automating it makes sense. You talk directly with founder Petr.",
     },
     output: {
       cs: "Jasné doporučení: pokračovat, nebo ne",
@@ -355,7 +355,7 @@ export default function ProcessPhases() {
               transition: "all .15s ease",
             }}
           >
-            <span>{isEn ? "Book 30-min consultation" : "Domluvit 30min hovor"}</span>
+            <span>{isEn ? "Book 30 minutes" : "Domluvit 30 minut"}</span>
           </Link>
         </div>
       </div>

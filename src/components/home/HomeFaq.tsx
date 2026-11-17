@@ -97,8 +97,8 @@ export default function HomeFaq({ t }: { t: ReturnType<typeof getDictionary> }) 
           </div>
           <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 13, color: "#a1a1aa", maxWidth: 620, lineHeight: 1.5 }}>
             {isEn
-              ? "We go through feasibility and real payback in a 20-minute consultation with people who understand operations."
-              : "Projdeme proveditelnost i reálnou návratnost na 20minutové konzultaci, přímo s lidmi, kteří rozumí provozu."}
+              ? "We go through feasibility and real payback in a 30-minute consultation directly with founder Petr."
+              : "Projdeme proveditelnost i reálnou návratnost na 30minutové konzultaci, přímo se zakladatelem Petrem."}
           </div>
         </div>
         <Link

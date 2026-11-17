@@ -795,7 +795,7 @@ export default function CaseStudyDetailTemplate({
       <FloatingMobileCta
         lang={lang}
         onOpenAudit={() => setAuditModalOpen(true)}
-        badge={isCs ? "KONZULTACE ZDARMA · 30 MIN" : "FREE 30-MIN CONSULTATION"}
+        badge={isCs ? "30MIN KONZULTACE" : "30-MIN CONSULTATION"}
         title={detail.title.length > 32 ? (isCs ? "Přímo s lidmi, kteří rozumí provozu" : "Straight with people who understand operations") : detail.title}
       />
 

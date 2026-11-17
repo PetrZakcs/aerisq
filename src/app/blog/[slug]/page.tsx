@@ -79,10 +79,10 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         </div>
         <aside className="blog-cta">
           <strong>Chcete to vidět na vašem provozu?</strong>
-          <span>Na 20minutové konzultaci vybereme jeden proces a na rovinu řekneme, jestli se vyplatí.</span>
+          <span>Na 30minutové konzultaci vybereme jeden proces a na rovinu řekneme, jestli se vyplatí.</span>
           <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
             <Link href="/pilot#audit" className="pl-cta-btn" style={{ padding: "14px 24px", fontSize: 15 }}>
-              Domluvit 20 minut →
+              Domluvit 30 minut →
             </Link>
             <Link href={article.related.href} style={{ color: accent, fontFamily: "'Geist Mono', monospace", fontSize: 12.5, alignSelf: "center" }}>
               {article.related.label} →

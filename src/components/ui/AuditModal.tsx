@@ -263,7 +263,7 @@ export default function AuditModal({
                   <span style={{ position: "relative", width: 6, height: 6, borderRadius: "50%", background: accent }} />
                 </span>
                 <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: accent, letterSpacing: ".08em", textTransform: "uppercase", fontWeight: 700 }}>
-                  {isEn ? "FREE 30-MINUTE CONSULTATION" : "30MINUTOVÁ KONZULTACE ZDARMA"}
+                  {isEn ? "30-MINUTE CONSULTATION" : "30MINUTOVÁ KONZULTACE"}
                 </span>
                 <span
                   style={{
@@ -294,8 +294,8 @@ export default function AuditModal({
               </h2>
               <p style={{ color: "#a1a1aa", fontSize: 13.5, lineHeight: 1.55, margin: 0, fontFamily: "'Geist', sans-serif" }}>
                 {isEn
-                  ? "Enter your details and immediately pick a 30-minute calendar slot. You talk directly with people who understand operations, not a sales rep."
-                  : "Zadejte kontakt a obratem si níže vyberete termín 30minutového hovoru. Mluvíte přímo s lidmi, kteří rozumí provozu, ne s obchodníkem."}
+                  ? "Enter your details and immediately pick a 30-minute calendar slot. You talk directly with founder Petr, not a sales rep."
+                  : "Zadejte kontakt a obratem si níže vyberete termín 30minutového hovoru. Mluvíte přímo se zakladatelem Petrem, ne s obchodníkem."}
               </p>
             </div>
 
@@ -599,7 +599,7 @@ export default function AuditModal({
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: 6, marginTop: 4, paddingTop: 10, borderTop: "1px solid rgba(255, 255, 255, 0.08)" }}>
                   <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 11, color: "#a1a1aa", fontFamily: "'Geist', sans-serif" }}>
                     <span style={{ color: accent, fontWeight: 700 }}>✓</span>
-                    <span>{isEn ? "30 min directly with engineer" : "30 min přímo s architektem"}</span>
+                    <span>{isEn ? "30 min directly with founder Petr" : "30 min přímo se zakladatelem Petrem"}</span>
                   </div>
                   <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 11, color: "#a1a1aa", fontFamily: "'Geist', sans-serif" }}>
                     <span style={{ color: accent, fontWeight: 700 }}>✓</span>

@@ -742,7 +742,7 @@ export const realestateContent: ByLang<PgDetailContent> = {
       { q: "Zvládnou nástroj ovládat stavbyvedoucí v terénu i makléři?", a: "Ano. Rozhraní navrhujeme pro mobilní telefony — stačí namluvit hlasovou poznámku, nahrát fotku z telefonu nebo zadat parcelní číslo." },
       { q: "Na jaké rozpočtové a CRM programy se umíte napojit?", a: "Umíme se napojit na standardní rozpočtové formáty (RTS, KROS, Aspe i Excel). Realitní CRM a platformy (např. Realman, Poski REAL, Pipedrive či Salesforce) napojujeme přes REST API, webhooky a zabezpečené datové můstky. Vaše osvědčené CRM neměníte — asistivní AI funguje jako chytrá vrstva nad ním." },
       { q: "Jak chráníte citlivé akviziční plány a ceny nemovitostí?", a: "Nepoužíváme klientská data k trénování žádných veřejných modelů. Podle citlivosti běží systém ve vaší izolované infrastruktuře, nebo přes enterprise API s dohodnutým nulovým ukládáním (Zero Retention)." },
-      { q: "Jak rychle můžeme systém nasadit na běžící projekt?", a: "Po 20minutové konzultaci nasadíme pilot za 25 000 Kč: analýzu potřeb i první funkční modul zvládneme do 14 pracovních dnů. Když pokračujete, celou částku odečteme z implementace." },
+      { q: "Jak rychle můžeme systém nasadit na běžící projekt?", a: "Po 30minutové konzultaci nasadíme pilot za 25 000 Kč: analýzu potřeb i první funkční modul zvládneme do 14 pracovních dnů. Když pokračujete, celou částku odečteme z implementace." },
     ],
   },
   en: {
@@ -841,7 +841,7 @@ export const ecommerceContent: ByLang<PgDetailContent> = {
       { q: "Musíme měnit náš e-shop nebo platformu?", a: "Ne. Naše integrační agenty stavíme přímo nad vaší stávající e-shopovou platformou nebo vlastním e-shopem přes standardní webhooks a API." },
       { q: "Jak se napojujete na dopravce a Balíkobot?", a: "Pro klienty připravujeme integrace přes přímá API dopravců nebo Balíkobot middleware, což umožňuje tisk štítků bez ručního přepisování dat." },
       { q: "Zvládne systém vánoční špičky a Black Friday?", a: "Na špičky architekturu dimenzujeme podle vašich objemů a zátěž otestujeme ještě před sezónou." },
-      { q: "Jak dlouho trvá nasazení do běžícího provozu?", a: "Po 20minutové konzultaci nasadíme pilot za 25 000 Kč: analýzu potřeb i funkční automatizaci vybraného procesu do 14 pracovních dnů, bez zásahu do běžného provozu. Když pokračujete, celou částku odečteme z implementace." },
+      { q: "Jak dlouho trvá nasazení do běžícího provozu?", a: "Po 30minutové konzultaci nasadíme pilot za 25 000 Kč: analýzu potřeb i funkční automatizaci vybraného procesu do 14 pracovních dnů, bez zásahu do běžného provozu. Když pokračujete, celou částku odečteme z implementace." },
     ],
   },
   en: {

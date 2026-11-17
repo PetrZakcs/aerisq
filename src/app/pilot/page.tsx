@@ -50,7 +50,7 @@ function ConsultCta({ isEn, note = true }: { isEn: boolean; note?: boolean }) {
   return (
     <div className="pl-cta" style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center" }}>
       <a href="#audit" className="pl-cta-btn">
-        <span>{isEn ? "Book 20 minutes" : "Domluvit 20 minut"}</span>
+        <span>{isEn ? "Book 30 minutes" : "Domluvit 30 minut"}</span>
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <line x1="5" y1="12" x2="19" y2="12" />
           <polyline points="12 5 19 12 12 19" />
@@ -58,7 +58,7 @@ function ConsultCta({ isEn, note = true }: { isEn: boolean; note?: boolean }) {
       </a>
       {note && (
         <span className="pl-cta-note" style={{ textAlign: "center" }}>
-          {isEn ? "Non-binding · direct with engineers · pilot fee 100% credited" : "Nezávazně · přímo s inženýry · cena pilotu 100% započitatelná"}
+          {isEn ? "Non-binding · direct with founder Petr · pilot fee 100% credited" : "Nezávazně · přímo se zakladatelem Petrem · cena pilotu 100% započitatelná"}
         </span>
       )}
     </div>
@@ -124,7 +124,7 @@ export default async function PilotPage({
     {
       k: tx("Začátek", "Kickoff"),
       them: tx("Týdny placených analýz a složité zadávací řízení", "Weeks of paid analysis and complex specification briefs"),
-      us: tx("20min úvodní hovor, analýza je součástí pilotu", "20-min intro call, process analysis included in the pilot"),
+      us: tx("30min úvodní hovor se zakladatelem Petrem, analýza je součástí pilotu", "30-min scoping call with founder Petr, process analysis included in the pilot"),
     },
     {
       k: tx("První funkční verze", "First working software"),
@@ -400,7 +400,7 @@ export default async function PilotPage({
               )}
             </p>
 
-            {/* Video Frame Placeholder */}
+            {/* Video Player Frame with Instant Autoplay */}
             <div
               style={{
                 width: "100%",
@@ -408,42 +408,57 @@ export default async function PilotPage({
                 borderRadius: 18,
                 overflow: "hidden",
                 position: "relative",
-                background: "radial-gradient(ellipse 80% 60% at 50% 40%, rgba(52,211,153,0.12) 0%, rgba(10,14,12,0.98) 75%)",
+                background: "#080b09",
                 border: "1px solid rgba(52,211,153,0.3)",
                 boxShadow: "0 25px 60px -20px rgba(0,0,0,0.8), 0 0 40px rgba(52,211,153,0.08)",
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-                justifyContent: "center",
-                padding: 24,
               }}
             >
-              <div
+              <video
+                id="pilot-video"
+                autoPlay
+                muted
+                playsInline
+                loop
+                controls
+                preload="auto"
                 style={{
-                  width: 68,
-                  height: 68,
-                  borderRadius: "50%",
-                  background: "rgba(52,211,153,0.18)",
-                  border: "1px solid rgba(52,211,153,0.5)",
-                  display: "flex",
+                  width: "100%",
+                  height: "100%",
+                  objectFit: "cover",
+                  display: "block",
+                }}
+                poster="/assets/case-studies/strojirenstvi.jpg"
+              >
+                <source src="/assets/pilot-video.mp4" type="video/mp4" />
+                Your browser does not support the video tag.
+              </video>
+            </div>
+
+            {/* Subtle Quick-Action Below Video */}
+            <div style={{ marginTop: 18, display: "flex", flexDirection: "column", alignItems: "center", gap: 6 }}>
+              <a
+                href="#audit"
+                style={{
+                  display: "inline-flex",
                   alignItems: "center",
-                  justifyContent: "center",
-                  color: accent,
-                  marginBottom: 14,
-                  boxShadow: "0 0 28px rgba(52,211,153,0.35)",
+                  gap: 8,
+                  padding: "10px 22px",
+                  borderRadius: 9999,
+                  background: "rgba(52,211,153,0.12)",
+                  border: "1px solid rgba(52,211,153,0.35)",
+                  color: "#34d399",
+                  fontFamily: "'Geist', sans-serif",
+                  fontSize: 13.5,
+                  fontWeight: 600,
+                  textDecoration: "none",
+                  transition: "all .15s ease",
                 }}
               >
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" style={{ marginLeft: 3 }}>
-                  <polygon points="5 3 19 12 5 21 5 3" />
-                </svg>
-              </div>
-
-              <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 13, fontWeight: 700, color: "#ffffff", letterSpacing: ".04em" }}>
-                {tx("PŘIPRAVUJEME OSTRÉ VIDEO Z PROVOZU", "PRODUCTION VIDEO COMING SOON")}
-              </div>
-              <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 12, color: "#a1a1aa", marginTop: 4 }}>
-                {tx("Zpracování zakázky · Čtení výkresů · 1-klik autorizace do ERP", "Order processing · Drawing OCR · 1-click ERP approval")}
-              </div>
+                <span>{tx("Chci ověřit náš proces (30 min) →", "Review our workflow (30 min) →")}</span>
+              </a>
+              <span style={{ fontFamily: "'Geist', sans-serif", fontSize: 11.5, color: "#8e8e98" }}>
+                {tx("Nezávazně · přímo se zakladatelem Petrem", "Non-binding · direct with founder Petr")}
+              </span>
             </div>
           </section>
 
@@ -682,14 +697,14 @@ export default async function PilotPage({
               </ul>
 
               <a href="#audit" className="pl-speed-btn">
-                <span>{tx("Domluvit 20 minut", "Book 20 minutes")}</span>
+                <span>{tx("Domluvit 30 minut", "Book 30 minutes")}</span>
                 <span aria-hidden="true">→</span>
               </a>
 
               <span className="pl-speed-sub">
                 {tx(
-                  "Nezávazně · přímo s lead inženýry · termín do 48 hodin",
-                  "Non-binding · direct with lead engineers · slots within 48h",
+                  "Nezávazně · přímo se zakladatelem Petrem · termín do 48 hodin",
+                  "Non-binding · direct with founder Petr · slots within 48h",
                 )}
               </span>
             </div>
