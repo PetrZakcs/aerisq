@@ -655,6 +655,24 @@ export default function AuditModal({
               loading="lazy"
             />
 
+            <div style={{ marginTop: 8, textAlign: "center" }}>
+              <a
+                href={calUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  fontFamily: "'Geist Mono', monospace",
+                  fontSize: 11.5,
+                  color: accent,
+                  textDecoration: "underline",
+                }}
+              >
+                {isEn
+                  ? "Calendar not loading? Open slot picker in a new tab ↗"
+                  : "Nezobrazuje se kalendář? Otevřít výběr termínu na nové záložce ↗"}
+              </a>
+            </div>
+
             <div style={{ marginTop: 14, display: "flex", justifyContent: "flex-end" }}>
               <button
                 onClick={onClose}

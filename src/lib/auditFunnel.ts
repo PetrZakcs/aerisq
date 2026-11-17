@@ -262,10 +262,19 @@ export function onCalendlyBooked(callback: () => void) {
 
 export function trackEvent(name: string, data?: Record<string, string | number | boolean>) {
   try {
-    const w = window as unknown as { va?: (...args: unknown[]) => void; gtag?: (...args: unknown[]) => void };
+    const w = window as unknown as {
+      va?: (...args: unknown[]) => void;
+      gtag?: (...args: unknown[]) => void;
+      fbq?: (...args: unknown[]) => void;
+      lintrk?: (...args: unknown[]) => void;
+    };
     if (w.va) w.va("event", data ? { name, data } : { name });
-    // Queued until the Google tag loads, which happens only with analytics consent
+    // Queued until Google tag loads
     if (w.gtag) w.gtag("event", name, data ?? {});
+    // Meta (Facebook / Instagram) pixel support
+    if (w.fbq) w.fbq("track", name === "consultation_booked" ? "Schedule" : "Lead", data ?? {});
+    // LinkedIn Insight tag support
+    if (w.lintrk) w.lintrk("track", { conversion_id: name });
   } catch {
     // ignore
   }
