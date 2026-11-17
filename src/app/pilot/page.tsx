@@ -28,12 +28,14 @@ export const metadata: Metadata = {
     url: "https://aerisq.cz/pilot",
     siteName: "AerisQ",
     type: "website",
+    images: [{ url: "https://aerisq.cz/og-image.png", width: 1200, height: 630, alt: "Funkční AI pilot do 14 pracovních dnů | AerisQ" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Funkční AI pilot do 14 pracovních dnů | AerisQ",
     description:
       "Funkční asistivní AI na vašich datech do 14 pracovních dnů za 25 000 Kč. Napojení na vaše ERP bez migrace systémů. Když pokračujete, celou částku 100% odečteme z implementace.",
+    images: ["https://aerisq.cz/og-image.png"],
   },
 };
 
@@ -643,7 +645,7 @@ export default async function PilotPage({
           {/* ── BLOCK 5: PROOFS & ŽIVÉ SYSTÉMY V PROVOZU ── */}
           <section className="pl-section m-frame" style={{ marginBottom: "clamp(56px, 6vw, 84px)" }}>
             <div className="pl-head" style={{ marginBottom: 20 }}>
-              <Eyebrow>{tx("OVĚŘENÉ PROJEKTY", "VERIFIED SYSTEMS")}</Eyebrow>
+              <Eyebrow>{tx("DODANÉ PROJEKTY", "DELIVERED SYSTEMS")}</Eyebrow>
               <h2 className="pl-h2" style={{ margin: "10px 0 6px" }}>
                 {isEn ? (
                   <>Systems already running in <span className="pl-hl">daily production</span></>

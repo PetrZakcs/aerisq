@@ -130,8 +130,13 @@ export default function AuditModal({
       return;
     }
 
-    if (!name.trim() || !email.trim()) {
-      setErrorMsg(isEn ? "Please fill in your name and email." : "Vyplňte prosím vaše jméno a e-mail.");
+    const trimmedP = phone.trim().replace(/[\s\-\(\)]/g, "");
+    if (!name.trim() || !email.trim() || trimmedP.length < 9) {
+      setErrorMsg(
+        isEn
+          ? "Please fill in your name, email, and a valid phone number (min. 9 digits)."
+          : "Vyplňte prosím jméno, e-mail a platné telefonní číslo (min. 9 číslic)."
+      );
       return;
     }
 
@@ -428,12 +433,13 @@ export default function AuditModal({
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(240px, 100%), 1fr))", gap: 12 }}>
                 <div>
                   <label htmlFor="audit_phone" style={{ display: "block", fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#d4d4d8", marginBottom: 5 }}>
-                    {isEn ? "Phone Number" : "Telefon"}
+                    {isEn ? "Phone Number *" : "Telefonní číslo *"}
                   </label>
                   <input
                     id="audit_phone"
                     name="tel"
                     type="tel"
+                    required
                     autoComplete="tel"
                     inputMode="tel"
                     value={phone}

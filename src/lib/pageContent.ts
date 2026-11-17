@@ -406,7 +406,7 @@ export const offeringTrainingContent: ByLang<PgDetailContent> = {
       { title: "100% záruka kreditu na následnou implementaci", desc: "Fakturovaná částka za workshop se v plné výši započte jako sleva z ceny následného vývoje." },
     ],
     faq: [
-      { q: "Jak přesně funguje záruka 100% kreditu na následný vývoj?", a: "Zcela transparentně: 100 % částky zaplacené za úvodní workshop se v plné výši odečte z faktury za následný 14denní pilot nebo ostré nasazení systému. Pokud se rozhodnete ve spolupráci pokračovat, máte workshop de facto zdarma." },
+      { q: "Jak přesně funguje záruka 100% kreditu na následný vývoj?", a: "Zcela transparentně: 100 % částky zaplacené za úvodní workshop se v plné výši odečte z faktury za následný 14denní pilot nebo ostré nasazení systému. Když pokračujete, workshop vás nestojí nic navíc." },
       { q: "Můžeme před workshopem podepsat dohodu o mlčenlivosti (NDA)?", a: "Ano, to je u nás naprostý standard. Ještě před předáním jakýchkoliv podkladů nebo vzorků dat podepisujeme oboustrannou smlouvu o mlčenlivosti (NDA), která chrání vaše obchodní tajemství i know-how." },
       { q: "Kde se přednáška či workshop koná?", a: "Standardně přijedeme přímo k vám do firmy, zasedací místnosti nebo na místo vašeho firemního offsite výjezdu kdekoli v ČR i na Slovensku. Pro týmy pracující remote můžeme workshop realizovat i plně online přes šifrovaný videohovor." },
       { q: "Musíme mít předem nasazený nějaký AI software?", a: "Vůbec ne. Workshop je navržen tak, abychom zmapovali vaše stávající procesy a ukázali vám možnosti i na čistých datech (Excel tabulky, PDF výkresy, smlouvy, emaily). Všechny potřebné nástroje a modely přivezeme my." },
