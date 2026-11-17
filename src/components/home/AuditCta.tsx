@@ -7,7 +7,7 @@ import { attributionNote, captureUtm, onCalendlyBooked, postToApi, trackEvent } 
 
 const accent = "#34d399";
 
-type SectorKey = "mfg" | "hospitality" | "ecommerce" | "realestate" | "general";
+type SectorKey = "mfg" | "hospitality" | "ecommerce" | "realestate" | "marketing" | "general";
 
 interface SectorConfig {
   key: SectorKey;
@@ -81,6 +81,21 @@ const SECTOR_CONFIGS: Record<Lang, Record<SectorKey, SectorConfig>> = {
       ],
       sizeQuestion: "Kolik projektů vedete najednou?",
       sizes: ["1–2 projekty", "3–5 projektů", "6 a více"],
+    },
+    marketing: {
+      key: "marketing",
+      label: "Reklama & Marketing",
+      badge: "REKLAMA & MARKETING · AUTOMATIZACE KAMPANÍ A REPORTINGU",
+      dbSector: "marketing_case_study",
+      needQuestion: "Co chcete vyřešit jako první?",
+      needs: [
+        "Automatický klientský reporting z Meta Ads & Google Ads",
+        "Generování a testování variant reklamních textů a vizuálů",
+        "Kalkulace mediaplánů, rozpočtů a odhadu marží",
+        "Sjednocení dat z reklamních účtů, GA4 a interního CRM",
+      ],
+      sizeQuestion: "Kolik klientských účtů či značek spravujete?",
+      sizes: ["Do 5 klientů / in-house", "5–20 klientů", "20+ klientů / agentura"],
     },
     general: {
       key: "general",
@@ -158,6 +173,21 @@ const SECTOR_CONFIGS: Record<Lang, Record<SectorKey, SectorConfig>> = {
       ],
       sizeQuestion: "How many projects do you run concurrently?",
       sizes: ["1–2 projects", "3–5 projects", "6+ projects"],
+    },
+    marketing: {
+      key: "marketing",
+      label: "Advertising & Marketing",
+      badge: "ADVERTISING & MARKETING · CAMPAIGN & REPORTING AUTOMATION",
+      dbSector: "marketing_case_study",
+      needQuestion: "What is your primary bottleneck?",
+      needs: [
+        "Automated client reporting from Meta Ads & Google Ads",
+        "Ad copy and creative variant generation for A/B testing",
+        "Media plan calculation, budget planning & margin forecasting",
+        "Unified data across ad platforms, GA4, and internal CRM",
+      ],
+      sizeQuestion: "How many client accounts or brands do you manage?",
+      sizes: ["Up to 5 accounts / in-house", "5–20 clients", "20+ clients / agency"],
     },
     general: {
       key: "general",
@@ -337,6 +367,42 @@ const SECTOR_METRICS: Record<SectorKey, SectorMetricConfig> = {
       },
     ],
   },
+  marketing: {
+    needs: [
+      {
+        baseHours: 20,
+        shortLabel: { cs: "Klientský reporting", en: "Client reporting" },
+        focusHighlight: {
+          cs: "Automatické týdenní a měsíční reporty pro klienty bez ručního skládání dat",
+          en: "Automated weekly and monthly client reports without manual data aggregation",
+        },
+      },
+      {
+        baseHours: 22,
+        shortLabel: { cs: "Generování variant reklam", en: "Ad copy generation" },
+        focusHighlight: {
+          cs: "Návrhy desítek variant textů, titulků a formátů pro A/B testování ke schválení",
+          en: "Drafting dozens of copy and headline variants for A/B testing with 1-click approval",
+        },
+      },
+      {
+        baseHours: 14,
+        shortLabel: { cs: "Mediaplány & marže", en: "Media planning" },
+        focusHighlight: {
+          cs: "Kalkulace mediaplánů a rozpočtů na základě historické výkonnosti kampaní",
+          en: "Media plan and budget calculations derived from historical campaign performance",
+        },
+      },
+      {
+        baseHours: 12,
+        shortLabel: { cs: "Datové propojení", en: "Ad platform sync" },
+        focusHighlight: {
+          cs: "Propojení Meta Ads, Google Ads, GA4 a CRM do jednoho přehledu pro tým",
+          en: "Syncing Meta Ads, Google Ads, GA4, and CRM into one unified operational dashboard",
+        },
+      },
+    ],
+  },
   general: {
     needs: [
       {
@@ -458,6 +524,11 @@ const SECTOR_AUDIT_FOCUS: Record<
       metric: "Spočítáme čas, který akviziční tým stráví dohledáváním podkladů.",
       takeaway: "Architektura jednotného systému pro stavby, nájemní smlouvy a reporting pro investory.",
     },
+    marketing: {
+      demo: "Automatické generování reportů z Meta Ads a Google Ads API a tvorba variant reklamních textů.",
+      metric: "Probereme, kolik hodin měsíčně pálíte na ručním reportingu a přípravě kreativních podkladů.",
+      takeaway: "Návrh architektury pro bezpečné napojení na reklamní účty a pilotní harmonogram automatizace.",
+    },
     general: {
       demo: "Privátní RAG asistent nad interními smlouvami/PDF a orchestrace manuálních tabulkových procesů.",
       metric: "Najdeme místo, kde administrativa zdržuje nejvíc, a odhadneme úsporu času.",
@@ -485,6 +556,11 @@ const SECTOR_AUDIT_FOCUS: Record<
       metric: "Estimate the time your acquisition team spends gathering documents.",
       takeaway: "Unified operating architecture covering development, lease agreements, and investor reporting.",
     },
+    marketing: {
+      demo: "Automated client reporting from Meta Ads & Google Ads APIs, plus 1-click ad copy variant generation.",
+      metric: "Review how many hours your team spends monthly on manual reporting and creative asset preparation.",
+      takeaway: "Architecture proposal for secure ad platform connectors and pilot deployment roadmap.",
+    },
     general: {
       demo: "Private on-premise RAG assistant over company contracts/PDFs and automated multi-system workflow pipelines.",
       metric: "Find where admin slows you down the most and estimate the time saved.",
@@ -500,7 +576,7 @@ const SECTOR_AUDIT_FOCUS: Record<
 export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<typeof getDictionary>; lang: Lang; compact?: boolean }) {
   const isCs = lang === "cs";
   const sectors = SECTOR_CONFIGS[lang];
-  const sectorKeys: SectorKey[] = ["general", "mfg", "hospitality", "ecommerce", "realestate"];
+  const sectorKeys: SectorKey[] = ["general", "marketing", "mfg", "hospitality", "ecommerce", "realestate"];
   const totalSteps = compact ? 2 : 3;
 
   const defaultSector: SectorKey = "general";

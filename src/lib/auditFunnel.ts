@@ -18,11 +18,12 @@ export function computeRoiNumbers(state: { employees: number; hoursPerDay: numbe
   return { savedHoursMonthly, hourlyRate, savedMonthly, savedYearly, fteSaved };
 }
 
-export type FocusKey = "mfg" | "realestate" | "hospitality" | "gastro" | "ecommerce" | "ops";
+export type FocusKey = "mfg" | "realestate" | "hospitality" | "gastro" | "ecommerce" | "ops" | "marketing";
 
 export const FOCUS_META: Record<Lang, { key: FocusKey; label: string }[]> = {
   cs: [
     { key: "mfg", label: "Strojírenství & Výroba (Vytěžování výkresů, poptávky, kusovníky BOM)" },
+    { key: "marketing", label: "Reklama & Marketing (Klientský reporting, varianty reklam, mediaplány)" },
     { key: "realestate", label: "Reality & Investiční development (Screening trhu, čistá výnosnost Yield)" },
     { key: "hospitality", label: "Hotelnictví, Rezorty & Wellness (odpovědi hostům, plánování směn, PMS)" },
     { key: "gastro", label: "Gastro & Restaurace (Vytěžování dodáků z fotky, směny, stoly, sklad)" },
@@ -31,6 +32,7 @@ export const FOCUS_META: Record<Lang, { key: FocusKey; label: string }[]> = {
   ],
   en: [
     { key: "mfg", label: "Manufacturing & Engineering (CAD/PDF Drawings, RFQs, BOM)" },
+    { key: "marketing", label: "Advertising & Marketing (Client Reporting, Ad Variations, Media Plans)" },
     { key: "realestate", label: "Real Estate & Investments (Market Screening, Net Yield / NOI)" },
     { key: "hospitality", label: "Hotels, Resorts & Wellness (Guest Replies, Shift Scheduling, PMS)" },
     { key: "gastro", label: "Restaurants & F&B (Delivery Note OCR, Table Flow, Inventory)" },
@@ -42,6 +44,7 @@ export const FOCUS_META: Record<Lang, { key: FocusKey; label: string }[]> = {
 export const FOCUS_LABEL_MAP: Record<Lang, Record<FocusKey, string>> = {
   cs: {
     mfg: "Strojírenství & Výroba",
+    marketing: "Reklama & Marketing",
     realestate: "Reality & Investice",
     hospitality: "Hotelnictví & Gastro",
     gastro: "Gastro & Restaurace",
@@ -50,6 +53,7 @@ export const FOCUS_LABEL_MAP: Record<Lang, Record<FocusKey, string>> = {
   },
   en: {
     mfg: "Manufacturing & Engineering",
+    marketing: "Advertising & Marketing",
     realestate: "Real Estate & Investments",
     hospitality: "Hotels & Restaurants",
     gastro: "Restaurants & F&B",
@@ -61,6 +65,7 @@ export const FOCUS_LABEL_MAP: Record<Lang, Record<FocusKey, string>> = {
 export const FOCUS_FINAL_NOTE_COPY: Record<Lang, Record<FocusKey, string>> = {
   cs: {
     mfg: "Popište stručně vaše CAD/PDF výkresy, ERP systém nebo kde vzniká největší manuální zpoždění…",
+    marketing: "Uveďte, jaké reklamní platformy spravujete a kde v reportingu či tvorbě ztrácíte nejvíc času…",
     realestate: "Popište vaši investiční strategii, lokalitu nebo specifické požadavky na screening a Yield…",
     hospitality: "Uveďte váš PMS systém, kapacitu resortu nebo co v komunikaci s hosty a směnách nejvíc hoří…",
     gastro: "Uveďte váš pokladní systém, počet provozů nebo jak dnes řešíte dodáky, směny a odpisy…",
@@ -69,6 +74,7 @@ export const FOCUS_FINAL_NOTE_COPY: Record<Lang, Record<FocusKey, string>> = {
   },
   en: {
     mfg: "Briefly describe your CAD/PDF drawings, ERP system, or where manual estimation delays occur…",
+    marketing: "Specify your ad platforms and where manual reporting or ad generation causes delays…",
     realestate: "Describe your investment criteria, asset types, or screening and Net Yield requirements…",
     hospitality: "Specify your hotel PMS, room capacity, or shift & guest communication bottlenecks…",
     gastro: "Specify your POS/inventory system, venue count, or current delivery note & food waste challenges…",
@@ -83,6 +89,11 @@ export const FOCUS_QUALIFY_QUESTIONS: Record<Lang, Record<FocusKey, { key: strin
       { key: "mfg_erp", question: "Jaké systémy / ERP dnes ve výrobě provozujete?", options: ["Standardní komerční ERP", "Robustní enterprise ERP", "Lokální výrobní a skladové ERP", "Vlastní systém / tabulky v Excelu"] },
       { key: "mfg_bottleneck", question: "Kde vzniká největší manuální rutina a zpoždění?", options: ["Vytěžování rozměrů a tolerancí z PDF/CAD výkresů", "Přepis zakázek do ERP & sestavování kusovníků (BOM)", "Kontrola skladových zásob a výrobních kapacit", "Manuální tvorba a schvalování cenových nabídek"] },
       { key: "mfg_volume", question: "Kolik technických poptávek / výkresů měsíčně odbavujete?", options: ["Do 50 výkresů / měsíc", "50–200 výkresů / měsíc", "200–500 výkresů / měsíc", "500+ výkresů / sériová výroba"] },
+    ],
+    marketing: [
+      { key: "mktg_platforms", question: "Které reklamní a analytické platformy primárně používáte?", options: ["Meta Ads & Instagram", "Google Ads & YouTube", "TikTok / LinkedIn Ads", "Mix platforem & interní CRM"] },
+      { key: "mktg_bottleneck", question: "Kde vzniká největší manuální zátěž?", options: ["Týdenní a měsíční klientský reporting", "Tvorba a testování desítek variant textů a vizuálů", "Kalkulace mediaplánů, marží a rozpočtů", "Schvalování podkladů a komunikace s klienty"] },
+      { key: "mktg_scale", question: "Kolik klientů či klientských rozpočtů spravujete?", options: ["Do 5 klientů / in-house značka", "5–20 klientů", "20–50 klientů", "50+ klientů / velká agentura"] },
     ],
     realestate: [
       { key: "re_sources", question: "Kde dnes sbíráte nabídky a monitorujete trh?", options: ["Realitní portály (Sreality, Bezrealitky…)", "Katastr nemovitostí & cenové mapy", "Aukce, insolvence & neveřejný trh", "Mix portálů a interní databáze"] },
@@ -115,6 +126,11 @@ export const FOCUS_QUALIFY_QUESTIONS: Record<Lang, Record<FocusKey, { key: strin
       { key: "mfg_erp", question: "Which ERP / operational system do you run today?", options: ["Standard commercial ERP", "Enterprise ERP system", "Local manufacturing & warehouse ERP", "Spreadsheets & internal tools"] },
       { key: "mfg_bottleneck", question: "Where is the biggest bottleneck?", options: ["PDF drawing parsing & quoting", "ERP order entry & BOM generation", "Inventory & production capacity tracking", "Manual quote approvals & calculations"] },
       { key: "mfg_volume", question: "How many technical RFQs / drawings do you process monthly?", options: ["Up to 50 / mo", "50–200 / mo", "200–500 / mo", "500+ / series production"] },
+    ],
+    marketing: [
+      { key: "mktg_platforms", question: "Which advertising and analytics platforms do you primarily run?", options: ["Meta Ads & Instagram", "Google Ads & YouTube", "TikTok / LinkedIn Ads", "Multi-platform mix & CRM"] },
+      { key: "mktg_bottleneck", question: "Where is the largest manual bottleneck?", options: ["Weekly & monthly client performance reporting", "Drafting & testing dozens of ad copy variants", "Media plan, margin & budget forecasting", "Client review & creative sign-off workflows"] },
+      { key: "mktg_scale", question: "How many clients or campaign budgets do you manage?", options: ["Up to 5 clients / in-house team", "5–20 clients", "20–50 clients", "50+ clients / enterprise agency"] },
     ],
     realestate: [
       { key: "re_sources", question: "Where do you source property listings today?", options: ["Real estate portals & aggregators", "Land registries & price maps", "Auctions & off-market deals", "Mixed sources & internal DB"] },
@@ -203,6 +219,7 @@ export function estimateFor(
   const headline = cs ? `Orientační odhad: ~${savedHoursMonthly} h měsíčně` : `Rough estimate: ~${savedHoursMonthly} hours a month`;
   const sublines: Record<FocusKey, { cs: string; en: string }> = {
     mfg: { cs: "Čtení výkresů a návrh kalkulace ke kontrole technologem", en: "Drawing reading and cost drafts for engineer review" },
+    marketing: { cs: "Klientský reporting a příprava variant reklam ke schválení", en: "Client reporting and ad variant drafts for sign-off" },
     realestate: { cs: "První přehled o parcelách z katastru a ISIR", en: "First plot overview from the land registry and ISIR" },
     hospitality: { cs: "Návrhy odpovědí hostům ke schválení recepcí", en: "Guest reply drafts for front-desk approval" },
     gastro: { cs: "Dodací listy z fotky a přehled skladu", en: "Delivery notes from photos and a stock overview" },

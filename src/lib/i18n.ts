@@ -44,7 +44,7 @@ const dict = {
     heroTitle1: "Operational AI automation.",
     heroTitle2: "Zero ERP migration required.",
     heroSub:
-      "Assistive AI for hotels, developers, e-commerce and manufacturing. AI prepares the work, a person approves it. A working pilot on your data within 14 business days.",
+      "Assistive AI for hotels, developers, e-commerce, manufacturing and advertising. AI prepares the work, a person approves it. A working pilot on your data within 14 business days.",
     ctaDeployAI: "Book 30-min consultation",
     ctaBuildMVP: "Select your industry ↓",
     heroTrust1: "Working pilot within 14 business days",
@@ -253,6 +253,13 @@ const dict = {
         systems: "Enterprise ERP · Industrial MES · CAD / CAM · SQL Databases",
         href: "/industries/machining-manufacturing",
       },
+      {
+        badge: "Advertising & Marketing",
+        title: "Advertising & Marketing",
+        text: "Automated weekly client performance reports, drafting dozens of ad copy variants for A/B testing, and media plan forecasting from historical ROAS.",
+        systems: "Meta Marketing API · Google Ads API · GA4 · HubSpot / CRM · Make / n8n",
+        href: "#audit",
+      },
     ],
   },
   cs: {
@@ -294,7 +301,7 @@ const dict = {
     heroTitle1: "AI automatizace firemních procesů.",
     heroTitle2: "Bez výměny vašeho ERP.",
     heroSub:
-      "Asistivní AI pro hotely, developery, e-commerce i výrobu. Práci připraví AI, schvaluje člověk. Funkční pilot na vašich datech do 14 pracovních dnů.",
+      "Asistivní AI pro hotely, developery, e-commerce, výrobu i reklamu. Práci připraví AI, schvaluje člověk. Funkční pilot na vašich datech do 14 pracovních dnů.",
     ctaDeployAI: "Domluvit 30min nezávaznou konzultaci",
     ctaBuildMVP: "Vybrat váš obor ↓",
     heroTrust1: "Funkční pilot do 14 pracovních dnů",
@@ -502,6 +509,13 @@ const dict = {
         text: "Poptávky z výkresů, normování materiálu, párování zakázek a plánování výroby.",
         systems: "Podnikové ERP · Výrobní MES · CAD/CAM · SQL databáze",
         href: "/obory/strojirenstvi-vyroba",
+      },
+      {
+        badge: "Reklama & Marketing",
+        title: "Reklama & Marketing",
+        text: "Automatický týdenní reporting výkonu klientům, návrhy desítek variant textů a vizuálů pro A/B testy a kalkulace mediaplánů z historické výkonnosti.",
+        systems: "Meta Marketing API · Google Ads API · GA4 · HubSpot / CRM · Make / n8n",
+        href: "#audit",
       },
     ],
   },

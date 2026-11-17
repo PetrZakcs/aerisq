@@ -61,12 +61,26 @@ const METRICS = {
     },
     demoHref: "#audit",
   },
+  marketing: {
+    cs: {
+      stat: "10 min",
+      kpi: "KLIENTSKÝ REPORT & KREATIVY",
+      label: "Týdenní klientský report a varianty reklam ke schválení",
+    },
+    en: {
+      stat: "10 min",
+      kpi: "CLIENT REPORTS & CREATIVES",
+      label: "Weekly client report and ad copy variants ready for sign-off",
+    },
+    demoHref: "#audit",
+  },
 };
 // Card badges differ per language, so map both to the same sector
 const BADGE_SECTOR: Record<string, keyof typeof METRICS> = {
   "E-Commerce & Logistika": "ecommerce", "E-Commerce & Logistics": "ecommerce",
   "Hotelnictví & Gastro": "hospitality", "Hotels & Restaurants": "hospitality",
   "Strojírenství & Výroba": "manufacturing", "Machining & Manufacturing": "manufacturing",
+  "Reklama & Marketing": "marketing", "Advertising & Marketing": "marketing",
   "Reality, Development & Stavby": "realestate", "Real Estate, Development & Construction": "realestate",
   "Developeři & Reality": "realestate", "Real Estate & Land": "realestate",
   "Realizace & Stavby": "realestate", "Construction & Delivery": "realestate",
