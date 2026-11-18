@@ -61,7 +61,7 @@ const MESSAGES: Message[] = [
     },
     facts: [
       { label: { cs: "Kategorie zprávy", en: "Category" }, value: { cs: "Firemní akce & konference", en: "Corporate event & conference" } },
-      { label: { cs: "Všední dny v PMS", en: "Weekday PMS Check" }, value: { cs: "Středa–Čtvrtek · volno 14 z 29 pokojů", en: "Wed–Thu · 14 of 29 rooms free" } },
+      { label: { cs: "Všední dny v PMS", en: "Weekday PMS Check" }, value: { cs: "Středa–Čtvrtek · volno 14 z 30 pokojů", en: "Wed–Thu · 14 of 30 rooms free" } },
       { label: { cs: "Konferenční sál", en: "Conference Hall" }, value: { cs: "Sál Panorama volný po oba dny", en: "Panorama hall open both days" } },
       { label: { cs: "Předběžná kalkulace", en: "Pre-budget" }, value: { cs: "112 000 Kč · postoupeno obchodu", en: "112,000 CZK · escalated to sales" }, flag: true },
     ],
@@ -457,8 +457,8 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
               {isEn ? "Resort Size" : "Velikost resortu"}
             </div>
             <div style={{ display: "flex", alignItems: "baseline", gap: 6, marginTop: 2 }}>
-              <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 14.5, fontWeight: 800, color: "#fafafa" }}>{isEn ? "29 rooms" : "29 pokojů"}</span>
-              <span style={{ fontSize: 11, color: "#8e8e98" }}>{isEn ? "72 beds" : "72 lůžek"}</span>
+              <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 14.5, fontWeight: 800, color: "#fafafa" }}>{isEn ? "cca 30 rooms" : "cca 30 pokojů"}</span>
+              <span style={{ fontSize: 11, color: "#8e8e98" }}>{isEn ? "Dining & halls" : "Restaurace & sály"}</span>
             </div>
           </div>
           <div>

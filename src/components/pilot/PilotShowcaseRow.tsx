@@ -91,8 +91,8 @@ export default function PilotShowcaseRow({ systems, lang }: PilotShowcaseRowProp
           />
           <span>
             {isEn
-              ? `${systems.length} live or active systems ready to explore`
-              : `${systems.length} nasazených systémů připravených k vyzkoušení`}
+              ? `${systems.length} interactive systems ready to explore`
+              : `${systems.length} nasazené systémy připravené k vyzkoušení`}
           </span>
         </div>
 
@@ -178,9 +178,18 @@ export default function PilotShowcaseRow({ systems, lang }: PilotShowcaseRowProp
               borderRadius: 14,
               display: "flex",
               flexDirection: "column",
+              position: "relative",
+              cursor: "pointer",
             }}
             contentStyle={{ display: "flex", flexDirection: "column", gap: 10, height: "100%" }}
           >
+            {/* Stretched clickable overlay for whole card */}
+            <Link
+              href={`/case-studies/${cs.slug}`}
+              aria-label={cs.title}
+              style={{ position: "absolute", inset: 0, zIndex: 1, borderRadius: 14 }}
+              tabIndex={-1}
+            />
             <div
               style={{
                 display: "flex",
@@ -302,6 +311,8 @@ export default function PilotShowcaseRow({ systems, lang }: PilotShowcaseRowProp
                 fontSize: 11,
                 fontWeight: 700,
                 marginTop: "auto",
+                position: "relative",
+                zIndex: 2,
               }}
             >
               <Link href={`/case-studies/${cs.slug}`} style={{ color: "#fafafa", textDecoration: "none" }}>

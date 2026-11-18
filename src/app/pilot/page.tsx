@@ -5,7 +5,6 @@ import { getDictionary, resolveLang } from "@/lib/i18n";
 import AuditCta from "@/components/home/AuditCta";
 import PilotShowcaseRow from "@/components/pilot/PilotShowcaseRow";
 import PilotStickyCta from "@/components/pilot/PilotStickyCta";
-import PilotHeroTerminal from "@/components/pilot/PilotHeroTerminal";
 import { caseStudyDetails } from "@/lib/caseStudiesContent";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
 
@@ -232,13 +231,33 @@ export default async function PilotPage({
       <div className="attio-mesh-glow" aria-hidden="true" />
 
       <div style={{ position: "relative", zIndex: 1 }}>
-        <div style={{ maxWidth: 1240, margin: "0 auto", padding: "clamp(68px, 8vw, 92px) clamp(16px, 4vw, 48px) clamp(44px, 5vw, 72px)" }}>
-          {/* ── BLOCK 1: HERO & SPLIT-SCREEN COCKPIT ── */}
-          <section className="pl-hero" style={{ marginBottom: "clamp(48px, 5.5vw, 76px)" }}>
-            <div className="pl-hero-text">
+        <div style={{ maxWidth: 1240, margin: "0 auto", padding: "clamp(60px, 7vw, 88px) clamp(16px, 4vw, 48px) clamp(44px, 5vw, 72px)" }}>
+          {/* ── BLOCK 1: HERO ── */}
+          <section
+            className="pl-hero"
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              textAlign: "center",
+              margin: "0 auto clamp(52px, 6vw, 80px)",
+              maxWidth: 960,
+            }}
+          >
+            <div
+              className="pl-hero-text"
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                textAlign: "center",
+                width: "100%",
+                margin: "0 auto",
+              }}
+            >
               <Eyebrow>{tx("14denní pilot · 25 000 Kč · 100% zápočet do implementace", "14-day pilot · 25,000 CZK · 100% credited to build")}</Eyebrow>
 
-              <h1 className="pl-h1">
+              <h1 className="pl-h1" style={{ textAlign: "center", margin: "0 auto 18px", maxWidth: 920 }}>
                 {isEn ? (
                   <>
                     Working assistive AI in your operations <span className="pl-hl">within 14 business days.</span>{" "}
@@ -252,14 +271,16 @@ export default async function PilotPage({
                 )}
               </h1>
 
-              <p className="pl-lead">
+              <p className="pl-lead" style={{ textAlign: "center", margin: "0 auto 28px", maxWidth: 680 }}>
                 {tx(
                   "Jeden proces, vaše data, vaše stávající systémy bez výměny ERP. Asistent připravuje strukturované podklady a váš člověk autorizuje každý krok jedním klikem.",
                   "One process, your real data, your existing systems without ERP replacement. The assistant drafts structured records and your staff approves each step in one click.",
                 )}
               </p>
 
-              <ConsultCta isEn={isEn} />
+              <div style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", width: "100%", margin: "0 auto" }}>
+                <ConsultCta isEn={isEn} />
+              </div>
 
               {/* High-Impact Proof & Credibility Grid */}
               <div
@@ -268,7 +289,8 @@ export default async function PilotPage({
                   gridTemplateColumns: "repeat(auto-fit, minmax(min(220px, 100%), 1fr))",
                   gap: 10,
                   width: "100%",
-                  marginTop: 22,
+                  maxWidth: 960,
+                  margin: "24px auto 0",
                 }}
               >
                 <div
@@ -280,7 +302,7 @@ export default async function PilotPage({
                     display: "flex",
                     flexDirection: "column",
                     gap: 3,
-                    textAlign: "left",
+                    textAlign: "center",
                   }}
                 >
                   <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 13.5, fontWeight: 800, color: accent }}>
@@ -300,7 +322,7 @@ export default async function PilotPage({
                     display: "flex",
                     flexDirection: "column",
                     gap: 3,
-                    textAlign: "left",
+                    textAlign: "center",
                   }}
                 >
                   <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 13.5, fontWeight: 800, color: "#fafafa" }}>
@@ -320,14 +342,14 @@ export default async function PilotPage({
                     display: "flex",
                     flexDirection: "column",
                     gap: 3,
-                    textAlign: "left",
+                    textAlign: "center",
                   }}
                 >
                   <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 13.5, fontWeight: 800, color: "#fafafa" }}>
-                    3 {tx("ostré provozy", "live systems")}
+                    4 {tx("ostré provozy", "live systems")}
                   </div>
                   <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 11.5, color: "#a1a1aa", lineHeight: 1.4 }}>
-                    {tx("Hotelnictví, strojírenství, reality", "Hotels, manufacturing, real estate")}
+                    {tx("Hotelnictví, renovace povrchů, reality, e-commerce", "Hotels, surface restoration, real estate, e-commerce")}
                   </div>
                 </div>
 
@@ -340,21 +362,17 @@ export default async function PilotPage({
                     display: "flex",
                     flexDirection: "column",
                     gap: 3,
-                    textAlign: "left",
+                    textAlign: "center",
                   }}
                 >
                   <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 13.5, fontWeight: 800, color: accent }}>
-                    {tx("Tým PhasQ & Speaso", "Team PhasQ & Speaso")}
+                    {tx("Praxe s vývojem produktů", "Product Experience")}
                   </div>
                   <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 11.5, color: "#a1a1aa", lineHeight: 1.4 }}>
-                    {tx("Vlastní B2B produkty v ostrém běhu", "Proprietary B2B platforms in production")}
+                    {tx("Reálná praxe z vlastních i klientských systémů", "Hands-on experience from proprietary & client systems")}
                   </div>
                 </div>
               </div>
-            </div>
-
-            <div className="pl-hero-visual" style={{ display: "flex", justifyContent: "center", alignItems: "center" }}>
-              <PilotHeroTerminal lang={lang} />
             </div>
           </section>
 

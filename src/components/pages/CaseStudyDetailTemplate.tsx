@@ -139,8 +139,8 @@ export default function CaseStudyDetailTemplate({
               }}
             >
               {isCs
-                ? "Systém je nasazený v ostrém každodenním provozu u klienta pro čištění povrchů a půjčovnu techniky, jehož jméno nezveřejňujeme (ochrana obchodního tajemství). Řešení běží na reálných datech zakázek po celé ČR."
-                : "The system is deployed in daily live production at a surface restoration and equipment rental client we do not disclose by name (protecting commercial privacy), operating on live business data across the Czech Republic."}
+                ? "Systém je nasazený v ostrém každodenním provozu u klienta pro čištění povrchů a koordinaci montážní techniky, jehož jméno nezveřejňujeme (ochrana obchodního tajemství). Řešení běží na reálných datech zakázek po celé ČR."
+                : "The system is deployed in daily live production at a surface restoration and equipment coordination client we do not disclose by name (protecting commercial privacy), operating on live business data across the Czech Republic."}
             </p>
           )}
 
@@ -567,10 +567,12 @@ export default function CaseStudyDetailTemplate({
           <section className="m-frame" style={{ marginBottom: "clamp(56px, 6vw, 80px)" }}>
             <div style={{ marginBottom: 20 }}>
               <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11.5, color: accent, letterSpacing: ".08em", textTransform: "uppercase", marginBottom: 6 }}>
-                {sectionNo()} · {isCs ? "CÍLOVÉ PARAMETRY ŘEŠENÍ" : "TARGET PARAMETERS"}
+                {sectionNo()} · {detail.live ? (isCs ? "ZAZNAMENANÉ VÝSLEDKY ŘEŠENÍ" : "MEASURED OPERATIONAL IMPACT") : (isCs ? "CÍLOVÉ PARAMETRY ŘEŠENÍ" : "TARGET PARAMETERS")}
               </div>
               <h2 style={{ fontFamily: "'Geist', -apple-system, sans-serif", fontSize: "clamp(22px, 2.5vw, 32px)", fontWeight: 800, letterSpacing: "-.02em", color: "#fafafa", margin: 0 }}>
-                {isCs ? "Modelové hodnoty, skutečný dopad změříme na vašich datech v pilotu" : "Modelled values; actual impact is measured on your data in the pilot"}
+                {detail.live
+                  ? (isCs ? "Dopad nasazení a provozní metriky v ostrém běhu" : "Operational impact and measured production metrics")
+                  : (isCs ? "Modelové hodnoty, skutečný dopad změříme na vašich datech v pilotu" : "Modelled values; actual impact is measured on your data in the pilot")}
               </h2>
             </div>
 

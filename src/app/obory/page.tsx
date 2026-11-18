@@ -177,8 +177,8 @@ export default async function SectorsHubPage({
                     <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#d4d4d8" }}>
                       {card.systems}
                     </span>
-                    <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#8e8e98" }}>
-                      PRODUKČNÍ PILOT
+                    <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: locked ? "#eab308" : "#8e8e98" }}>
+                      {locked ? (isCs ? "KONCEPT / PŘIPRAVUJEME" : "CONCEPT / UPCOMING") : (isCs ? "PRODUKČNÍ PILOT" : "PRODUCTION PILOT")}
                     </span>
                   </div>
                 </SpotlightCard>

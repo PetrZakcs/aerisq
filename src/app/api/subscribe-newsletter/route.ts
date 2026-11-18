@@ -1,9 +1,13 @@
 import { NextResponse } from 'next/server';
 import { newsletterSchema } from '@/server/validation';
 import { checkRateLimit } from '@/server/rateLimit';
+import { validateRequestSecurity } from '@/server/security';
 import { insertRow } from '@/server/supabase';
 
 export async function POST(request: Request) {
+  const securityError = validateRequestSecurity(request);
+  if (securityError) return securityError;
+
   if (!(await checkRateLimit(request, 'subscribe-newsletter'))) {
     return NextResponse.json({ error: 'rate_limited' }, { status: 429 });
   }

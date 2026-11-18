@@ -27,7 +27,7 @@ export const articles: Article[] = [
     sector: "Hotelnictví & Gastro",
     published: "2026-11-14",
     readMinutes: 6,
-    related: { label: "Případová studie: resort s 29 pokoji", href: "/case-studies/resort" },
+    related: { label: "Případová studie: horský resort", href: "/case-studies/resort" },
     body: [
       {
         type: "p",
@@ -111,7 +111,7 @@ export const articles: Article[] = [
       { type: "h2", text: "Co se dá automatizovat" },
       {
         type: "p",
-        text: "Data z katastru lze získávat strojově přes službu ČÚZK (WSDP), adresy a parcely přes RÚIAN, terén z digitálního modelu reliéfu a insolvence z ISIR. Systém ke každé nabídce stáhne podklady, porovná je s investičními kritérii a výsledek shrne do jednoho přehledu, třeba jako semafor: zelená, oranžová, červená. U nás tuhle geo-prověrku dělá technologie PhasQ, kterou sami vyvíjíme.",
+        text: "Data z katastru lze získávat strojově přes službu ČÚZK (WSDP), adresy a parcely přes RÚIAN, terén z digitálního modelu reliéfu a insolvence z ISIR. Systém ke každé nabídce stáhne podklady, porovná je s investičními kritérii a výsledek shrne do jednoho přehledu, třeba jako semafor: zelená, oranžová, červená. U nás tuhle geo-prověrku dělá technologie PhasQ (partnerská firma).",
       },
       { type: "h2", text: "Kde musí rozhodnout člověk" },
       {

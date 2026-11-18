@@ -4215,8 +4215,8 @@ mark.d-g,
 
 
 /* ── /pilot landing page ─────────────────────────────────────────── */
-.pl-hero { max-width: 900px; margin: 0 auto 72px; text-align: center; display: flex; flex-direction: column; align-items: center; }
-.pl-lead { font-family: 'Geist', sans-serif; font-size: clamp(15.5px, 1.3vw, 18px); line-height: 1.6; color: #a1a1aa; margin: 0 0 30px; max-width: 700px; }
+.pl-hero { max-width: 960px !important; margin: 0 auto clamp(48px, 6vw, 76px) !important; text-align: center !important; display: flex !important; flex-direction: column !important; align-items: center !important; }
+.pl-lead { font-family: 'Geist', sans-serif; font-size: clamp(15.5px, 1.3vw, 18px); line-height: 1.6; color: #a1a1aa; margin: 0 auto 30px !important; max-width: 700px; text-align: center !important; }
 .pl-hero-visual { width: 100%; max-width: 760px; margin: 0 0 28px; }
 .pl-board { text-align: left; border-radius: 18px; border: 1px solid rgba(52,211,153,.3); background: radial-gradient(120% 120% at 50% 0%, rgba(52,211,153,.08) 0%, rgba(10,14,12,.96) 60%); box-shadow: 0 30px 70px -30px rgba(0,0,0,.9), 0 0 50px rgba(52,211,153,.1); padding: 22px clamp(18px, 3vw, 28px); }
 .pl-board-head { display: flex; align-items: center; gap: 10px; font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: .07em; color: #a1a1aa; }
@@ -4379,18 +4379,18 @@ mark.d-g,
   .pl-video-frame.is-pip { bottom: 88px; }
 }
 .pl-h1, .pl-h2, .pl-guarantee-main, .pl-notfor-title { text-wrap: balance; }
-.pl-hero-text { display: flex; flex-direction: column; align-items: center; width: 100%; }
+.pl-hero-text { display: flex !important; flex-direction: column !important; align-items: center !important; text-align: center !important; width: 100% !important; margin: 0 auto !important; }
 .pl-cta.is-wide .pl-cta-btn { width: min(100%, 520px); }
 @media (min-width: 1024px) {
-  .pl-hero { max-width: 1180px; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 56px; align-items: center; text-align: left; margin-bottom: 96px; }
-  .pl-hero-text { align-items: flex-start; }
-  .pl-hero .pl-h1 { font-size: clamp(40px, 4.2vw, 58px); }
-  .pl-hero .pl-hl-soft { font-size: .44em; }
-  .pl-hero .pl-lead { max-width: 560px; }
-  .pl-hero .pl-cta { align-items: flex-start; width: auto; }
-  .pl-hero .pl-cta-note { text-align: left; }
-  .pl-hero .pl-trust { justify-content: flex-start; margin-top: 26px; }
-  .pl-hero-visual { margin: 0; max-width: none; }
+  .pl-hero { max-width: 1060px !important; display: flex !important; flex-direction: column !important; align-items: center !important; text-align: center !important; margin: 0 auto clamp(56px, 7vw, 84px) !important; gap: 0 !important; }
+  .pl-hero-text { align-items: center !important; text-align: center !important; width: 100% !important; margin: 0 auto !important; }
+  .pl-hero .pl-h1 { font-size: clamp(38px, 4.2vw, 58px); line-height: 1.06; margin-bottom: 18px; text-align: center !important; }
+  .pl-hero .pl-hl-soft { font-size: .44em; margin-top: 12px; text-align: center !important; }
+  .pl-hero .pl-lead { max-width: 680px; font-size: 17px; margin: 0 auto 28px !important; text-align: center !important; }
+  .pl-hero .pl-cta { align-items: center !important; width: auto; margin-left: auto !important; margin-right: auto !important; }
+  .pl-hero .pl-cta-note { text-align: center !important; }
+  .pl-hero .pl-trust { justify-content: center !important; margin-top: 26px; }
+  .pl-hero-visual { display: none !important; margin: 0; }
   .pl-sticky { left: auto; right: 24px; bottom: 24px; padding: 0; background: none; }
   .pl-sticky-btn { padding: 14px 26px; font-size: 15px; }
   .pilot-track { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)); overflow: visible !important; padding-bottom: 0 !important; }
@@ -4415,10 +4415,6 @@ mark.d-g,
   .pl-board-list li, .pl-board-list li .pl-board-check, .pl-board-bar > span { animation: none; }
 }
 @media (min-width: 1024px) {
-  .pl-hero { margin-top: 8px; gap: 48px; }
-  .pl-hero .pl-h1 { font-size: clamp(38px, 3.7vw, 54px); margin-bottom: 14px; }
-  .pl-hero .pl-lead { margin-bottom: 26px; }
-  .pl-hero .pl-pill { margin-bottom: 14px; }
   .pl-sticky { transform: translateY(calc(100% + 48px)); }
   .pl-sticky.is-visible { transform: none; }
 }

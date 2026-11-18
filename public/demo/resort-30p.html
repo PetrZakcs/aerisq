@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="/favicon.png">
+<title>Resort 30 pokojů: provoz, recepce, sklad & cenový radar · AerisQ</title>
+<meta name="description" content="Interaktivní modelová ukázka a obchodní kalkulátor pro resort s 30 pokoji: recepce, restaurace, sklad a řízení cen v jednom systému.">
+<meta property="og:site_name" content="AerisQ">
+<meta property="og:title" content="Resort 30 pokojů: provoz, recepce, sklad & cenový radar · AerisQ">
+<meta property="og:description" content="Interaktivní modelová ukázka a obchodní kalkulátor pro resort s 30 pokoji: recepce, restaurace, sklad a řízení cen v jednom systému.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aerisq.cz/demo/resort-30p">
+<meta property="og:image" content="https://aerisq.cz/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Resort 30 pokojů: provoz, recepce, sklad & cenový radar · AerisQ">
+<meta name="twitter:description" content="Interaktivní modelová ukázka a obchodní kalkulátor pro resort s 30 pokoji.">
+<meta name="twitter:image" content="https://aerisq.cz/og-image.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+/* VOICE: sebevědomé a věcné, jako provozní přehled a obchodní kalkulace v jednom
+   IDEA: ranní obrazovka provozní resortu: co se děje teď, co čeká na schválení a kde leží peníze
+   PICTURE: živý provozní panel (plán stolů, pozornost, pošta) a pod ním týdenní obsazenost s kalkulačkou
+   COLOUR and TYPE: AerisQ: tmavá #0a0a0b, text #fafafa, smaragd #34d399, jantar pro varování; Geist
+   LAYOUT: titul, panel, kalkulace, co nahrazuje, pilot, výzva */
+:root{
+  color-scheme:dark;
+  --bg:#0a0a0b;
+  --panel:#121216;
+  --panel2:#17171c;
+  --line:rgba(255,255,255,.08);
+  --ink:#fafafa;
+  --soft:#d4d4d8;
+  --mute:#a1a1aa;
+  --acc:#34d399;
+  --accbg:rgba(52,211,153,.09);
+  --warn:#fbbf24;
+  --warnbg:rgba(251,191,36,.1);
+  --bad:#f87171;
+  --badbg:rgba(248,113,113,.12);
+  --info:#93c5fd;
+}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Geist',-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+
+/* Top AerisQ Brand Bar */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:12px clamp(16px,4vw,32px);
+  background:rgba(10,10,11,.85);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.brand-dots{display:flex;align-items:center;gap:4px}
+.brand-dot{width:6px;height:6px;border-radius:50%;background:#52525b}
+.brand-bar{width:12px;height:1px;background:#52525b}
+.brand-dot.live{width:8px;height:8px;background:var(--acc);box-shadow:0 0 10px var(--acc)}
+.brand-name{font-family:'JetBrains Mono',monospace;font-weight:800;font-size:16px;letter-spacing:-.02em}
+.brand-badge{font-size:11px;font-family:'JetBrains Mono',monospace;color:var(--mute);background:rgba(255,255,255,.05);padding:3px 8px;border-radius:4px;border:1px solid var(--line)}
+.top-actions{display:flex;align-items:center;gap:10px}
+.top-btn{
+  background:var(--acc);color:#04120c;font-weight:700;font-size:13px;
+  padding:8px 16px;border-radius:999px;text-decoration:none;
+  display:inline-flex;align-items:center;gap:6px;transition:opacity .15s;
+}
+.top-btn:hover{opacity:.9}
+
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.tag{display:inline-block;font-size:12.5px;font-family:'JetBrains Mono',monospace;color:var(--acc);background:var(--accbg);border:1px solid rgba(52,211,153,.25);border-radius:999px;padding:4px 12px;margin-bottom:16px}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;font-weight:750;margin:0 0 14px;text-wrap:balance;max-width:22ch}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;font-weight:750;margin:0 0 12px;text-wrap:balance}
+h3{font-size:17px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch;color:var(--soft)}
+.note{font-size:13px;color:var(--mute)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2.2vw,24px)}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.nav a{font-size:14px;color:var(--soft);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:40px;display:inline-flex;align-items:center;transition:border-color .15s}
+.nav a:hover,.nav a:focus{border-color:var(--acc);color:var(--ink);outline:none}
+
+/* panel */
+.os{margin-top:24px;background:#0e0e12;border:1px solid var(--line);border-radius:20px;padding:clamp(12px,1.8vw,20px)}
+.osbar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-bottom:12px;font-family:'JetBrains Mono',monospace}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}
+.kpi small{display:block;font-size:12px;color:var(--mute)}
+.kpi strong{display:block;font-size:26px;font-weight:750;line-height:1.15;white-space:nowrap;font-family:'JetBrains Mono',monospace}
+.kpi span{font-size:12px;color:var(--mute)}
+.kpi.w strong{color:var(--warn)}
+.osgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px;margin-top:12px}
+.zones{display:flex;flex-wrap:wrap;gap:12px}
+.zone{flex:1 1 150px}
+.zone small{display:block;font-size:12px;color:var(--mute);margin-bottom:6px;font-family:'JetBrains Mono',monospace}
+.tables{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px}
+.t{min-height:54px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:inherit;padding:6px 8px;text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:center;transition:transform .12s}
+.t b{display:block;font-size:15px;line-height:1.2;font-family:'JetBrains Mono',monospace}.t span{display:block;font-size:12px;color:var(--mute);white-space:nowrap}
+.t.guests{border-color:rgba(147,197,253,.35)}
+.t.wait{border-color:rgba(251,191,36,.5);background:var(--warnbg)}
+.t.late{border-color:rgba(248,113,113,.6);background:var(--badbg)}
+.t.pay{border-color:rgba(52,211,153,.55);background:var(--accbg)}
+.t.res{border-style:dashed}
+.t:hover{transform:translateY(-1px)}
+.t:focus{outline:2px solid var(--acc);outline-offset:1px}
+.t.sel{box-shadow:0 0 0 2px var(--ink) inset}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--mute);margin-top:10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.detail{margin-top:10px;font-size:14px;color:var(--soft);background:var(--panel2);border-radius:10px;padding:10px 12px;min-height:44px}
+.list{display:flex;flex-direction:column;gap:8px}
+.item{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.item.hot{border-color:rgba(248,113,113,.5)}
+.item b{display:block;font-size:14px}
+.item p{font-size:13px;margin:2px 0 0;color:var(--mute)}
+.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+button.a{font:inherit;font-size:13px;min-height:36px;padding:0 12px;border-radius:9px;border:1px solid var(--line);background:#1c1c22;color:var(--ink);cursor:pointer;transition:background .15s}
+button.a.p{background:var(--acc);color:#04120c;border-color:var(--acc);font-weight:600}
+button.a:hover{background:#27272f}
+button.a.p:hover{background:#4ade9f}
+button.a:focus{outline:2px solid var(--acc);outline-offset:1px}
+.done{font-size:13px;color:var(--acc);font-family:'JetBrains Mono',monospace}
+.mail{margin-top:12px}
+.mail details{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px}
+.mail summary{cursor:pointer;font-size:14px;font-weight:600}
+.mail blockquote{margin:8px 0 0;padding:10px 12px;border-left:2px solid var(--acc);background:#0e0e12;border-radius:6px;font-size:14px;color:var(--soft)}
+.feed{margin-top:12px;font-size:13px}
+.feed div{display:grid;grid-template-columns:48px minmax(0,1fr);gap:8px;padding:6px 0;border-bottom:1px solid var(--line);color:var(--soft)}
+.feed time{color:var(--mute);white-space:nowrap;font-family:'JetBrains Mono',monospace}
+
+/* week + calc */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(16px,3vw,32px);margin-top:20px;align-items:start}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;height:220px;margin:6px 0}
+.col{display:flex;flex-direction:column;gap:6px;text-align:center;height:100%}
+.col b{font-size:13px;color:var(--soft);font-family:'JetBrains Mono',monospace}.col span{font-size:13px;color:var(--mute)}
+.track{flex:1;display:flex;align-items:flex-end;border:1px dashed rgba(52,211,153,.45);background:var(--accbg);border-radius:8px}
+.bar{width:100%;border-radius:7px;background:linear-gradient(180deg,#52525b,#3f3f46);transition:height .4s}
+.bar.we{background:linear-gradient(180deg,var(--acc),#0f9f6e)}
+.big{font-size:clamp(36px,6vw,56px);font-weight:750;line-height:1;color:var(--acc);white-space:nowrap;font-family:'JetBrains Mono',monospace}
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.res div{border-top:1px solid var(--line);padding-top:8px}
+.res strong{display:block;font-size:21px;font-weight:750;white-space:nowrap;font-family:'JetBrains Mono',monospace}
+.res small{font-size:13px;color:var(--mute)}
+.inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;margin-top:16px}
+label{font-size:13px;color:var(--mute);display:block}
+input{width:100%;margin-top:4px;font:16px 'Geist',sans-serif;color:var(--ink);background:#0e0e12;border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
+input:focus{outline:2px solid var(--acc);outline-offset:1px}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:15px}
+td,th{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--mute);font-weight:500;font-size:13px}
+td.n{text-align:right;white-space:nowrap;font-family:'JetBrains Mono',monospace}
+.cmp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+.cmp ul{margin:6px 0 0;padding-left:18px;font-size:14px;color:var(--soft)}
+.cmp .was{color:var(--mute);text-decoration:line-through;text-decoration-color:rgba(248,113,113,.6)}
+.cmp h4{font-size:12px;color:var(--mute);font-weight:500;margin:10px 0 0}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+.steps b{display:block;color:var(--acc);font-size:15px;margin-bottom:4px;white-space:nowrap;font-family:'JetBrains Mono',monospace}
+.steps p{font-size:15px;margin:0}
+.cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:16px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:12px;background:var(--acc);color:#04120c;font-weight:600;text-decoration:none;box-shadow:0 10px 30px rgba(52,211,153,.3)}
+.btn:focus{outline:2px solid #fff;outline-offset:2px}
+.final{background:linear-gradient(180deg,#0a0a0b,#08150f)}
+.pctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
+.seg.p{background:var(--acc);color:#04120c;border-color:var(--acc)}
+.scroll{overflow-x:auto;max-width:100%}
+.pt{min-width:640px}
+.pt td{vertical-align:middle}
+.occ{display:flex;align-items:center;gap:8px;min-width:140px}
+.occ i{display:block;height:8px;border-radius:4px;background:var(--acc)}
+.occ i.lo{background:#71717a}.occ i.hi{background:var(--warn)}
+.occ em{font-style:normal;font-size:13px;color:var(--soft);white-space:nowrap;font-family:'JetBrains Mono',monospace}
+.up{color:var(--acc)}.dn{color:var(--warn)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.grid2 p{font-size:15px;margin:0}
+@media(max-width:700px){.grid2{grid-template-columns:minmax(0,1fr)}}
+html{scroll-padding-top:72px}
+@media(max-width:1000px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.osgrid,.calc{grid-template-columns:minmax(0,1fr)}.cmp,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.res,.inputs,.cmp,.steps{grid-template-columns:minmax(0,1fr)}.week{gap:4px;height:180px}.col span,.col b{font-size:11px}table{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.bar{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a href="/" class="brand">
+    <span class="brand-dots">
+      <span class="brand-dot"></span>
+      <span class="brand-bar"></span>
+      <span class="brand-dot live"></span>
+      <span class="brand-bar"></span>
+      <span class="brand-dot"></span>
+    </span>
+    <span class="brand-name">Aeris<span style="color:#34d399">Q</span></span>
+    <span class="brand-badge">Hotel & Resort Demo</span>
+  </a>
+
+  <div class="top-actions">
+    <a href="https://www.aerisq.cz/pilot" class="top-btn">Domluvit 20 minut →</a>
+  </div>
+</header>
+
+<section class="band">
+<div class="wrap">
+<span class="tag">Modelová případová studie a živá ukázka · AerisQ</span>
+<h1>Resort s 30 pokoji: recepce, restaurace, sklad i sezona v jednom systému</h1>
+<p>Plný víkend, poloprázdný týden. Recepce odpovídá na stejné dotazy, kuchyň se s placem domlouvá přes výdejní okno a sklad se počítá od oka. Takhle vypadá provoz, když AI práci připraví a člověk jen schválí.</p>
+<p class="note">Ukázka i výpočty jsou modelové, ne data konkrétního klienta. Systém, ze kterého ukázka vychází, jsme postavili pro resort s 29 pokoji.</p>
+<nav class="nav"><a href="#provoz">Provoz teď</a><a href="#penize">Kde jsou peníze</a><a href="#ceny">Cenový radar</a><a href="#nahrazuje">Co nahrazuje</a><a href="#pilot">Pilot</a></nav>
+
+<div class="os" id="provoz">
+<div class="osbar"><span>Resort · provozní přehled · středa 12:40</span><span>Klikněte na stůl nebo schvalte návrh</span></div>
+<div class="kpis">
+<div class="kpi"><small>Pokoje dnes</small><strong>40 %</strong><span>12 z 30 · zítra 70 %</span></div>
+<div class="kpi"><small>Restaurace teď</small><strong>10 z 19</strong><span>36 hostů · 2 rezervace do 13:30</span></div>
+<div class="kpi w"><small>Objednávka → výdej</small><strong>12 min</strong><span>cíl 18 min · stůl 7 čeká 22 min</span></div>
+<div class="kpi"><small>Pošta dnes</small><strong id="mailKpi">38</strong><span id="mailSub">35 zařazeno samo · 3 návrhy čekají</span></div>
+<div class="kpi w"><small>Sklad</small><strong>7</strong><span>k objednání · 2 suroviny brzy projdou</span></div>
+</div>
+
+<div class="osgrid">
+<div class="card">
+<h3>Plán stolů</h3>
+<div class="zones" id="zones"></div>
+<div class="legend"><span><i style="background:#93c5fd"></i>Hosté u stolu</span><span><i style="background:var(--warn)"></i>Čeká na jídlo</span><span><i style="background:var(--bad)"></i>Déle než 18 min</span><span><i style="background:var(--acc)"></i>Chce platit</span><span><i style="border:1px dashed var(--mute)"></i>Rezervace</span></div>
+<div class="detail" id="detail">Vyberte stůl.</div>
+<div class="feed" id="feed"></div>
+</div>
+<div class="card">
+<h3>Vyžaduje pozornost</h3>
+<div class="list" id="att"></div>
+<div class="mail">
+<h3 style="margin-top:14px">Návrhy odpovědí čekají na recepci</h3>
+<div id="mails"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="penize">
+<div class="wrap">
+<h2>Pátek a sobota jsou plné. Peníze jsou v neděli až čtvrtku.</h2>
+<p>Modelový týden resortu s 30 pokoji. Zadejte vlastní čísla a uvidíte, kolik ročně leží ve volných pokojích, ve hostech, kteří se nevrátili, a v čase recepce.</p>
+<div class="calc">
+<div class="card">
+<p class="note" style="margin:0">Obsazenost podle dne · modelových 12 týdnů</p>
+<div class="week" id="week"></div>
+<p class="note" style="margin:0">Šedá: neděle až čtvrtek · zelená: pátek a sobota · čárkovaně: volné pokoje</p>
+<table><tbody id="tbl"></tbody></table>
+</div>
+<div class="card">
+<p class="note" style="margin:0">Modelová příležitost ročně</p>
+<div class="big" id="total">0 Kč</div>
+<div class="res">
+<div><strong id="r1">0 Kč</strong><small>zaplnění všedních dnů</small></div>
+<div><strong id="r2">0 Kč</strong><small>víc vracejících se hostů</small></div>
+<div><strong id="r3">0 h</strong><small>času recepce zpět</small></div>
+</div>
+<div class="inputs">
+<label>Počet pokojů<input id="rooms" type="number" inputmode="numeric" min="1" value="30"></label>
+<label>Průměrná cena pokoje za noc (Kč)<input id="adr" type="number" inputmode="numeric" min="0" step="100" value="3000"></label>
+<label>Obsazenost Ne–Čt (%)<input id="wd" type="number" min="0" max="100" value="54"></label>
+<label>Obsazenost Pá–So (%)<input id="we" type="number" min="0" max="100" value="85"></label>
+<label>Průměrná délka pobytu (noci)<input id="los" type="number" min="1" step="0.1" value="2.2"></label>
+<label>Zaplnit volné noci Ne–Čt (%)<input id="fill" type="number" min="0" max="100" value="5"></label>
+<label>Vracející se hosté dnes (%)<input id="ret" type="number" min="0" max="100" value="9"></label>
+<label>Vracející se hosté cíl (%)<input id="ret2" type="number" min="0" max="100" value="12"></label>
+<label>E-mailů a dotazů denně<input id="mailsN" type="number" min="0" value="38"></label>
+<label>Minut na jednu odpověď<input id="mins" type="number" min="0" value="5"></label>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="ceny">
+<div class="wrap">
+<h2>Cenový radar: cena na příští týdny podle trhu a poptávky</h2>
+<p>Systém každý den projde veřejně zveřejněné ceny hotelů a resortů v okolí, porovná je s vaší obsazeností a tempem rezervací a navrhne cenu na každý týden dopředu. Nic se nemění samo. Návrh schválí provozní nebo majitel a teprve pak se cena propíše na web.</p>
+<div class="card" style="margin-top:18px">
+<div class="pctl">
+<span class="note">Strategie:</span>
+<button class="a seg" data-s="0.97">Opatrná</button>
+<button class="a seg p" data-s="1">Vyvážená</button>
+<button class="a seg" data-s="1.04">Odvážná</button>
+<span class="note" style="margin-left:auto">Konkurence: 6 podobných resortů do 40 km · modelová data</span>
+</div>
+<div class="scroll"><table class="pt">
+<thead><tr><th>Týden</th><th>Předpověď obsazenosti</th><th style="text-align:right">Konkurence (medián)</th><th style="text-align:right">Vaše cena teď</th><th style="text-align:right">Návrh</th><th></th></tr></thead>
+<tbody id="ptb"></tbody>
+</table></div>
+<p class="note" style="margin:12px 0 0" id="psum"></p>
+</div>
+<div class="grid2">
+<div class="card"><h3>Z čeho model vychází</h3><p>Veřejné ceny konkurence na stejné termíny, vaše obsazenost a tempo rezervací v porovnání s loňskem, svátky, prázdniny a akce v okolí. Model hlídá spodní i horní hranici ceny, kterou si určíte.</p></div>
+<div class="card"><h3>Jak to děláme po právu</h3><p>Používáme jen veřejně dostupné ceny, nebo data od licencovaného poskytovatele. Ceny nastavuje každý resort sám za sebe, žádná data mezi konkurenty nesdílíme a nevolíme společný model pro konkurenty ve stejné lokalitě. Zákazník vidí vždy konečnou cenu.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="nahrazuje">
+<div class="wrap">
+<h2>Co systém nahrazuje a co přidává</h2>
+<p>Jeden systém pro hotel i restauraci, napojený na rezervační systém a pokladnu, které resort už má. Nic se nemění, jen ubude ruční práce.</p>
+<div class="cmp" id="cmp"></div>
+</div>
+</section>
+
+<section class="band" id="pilot">
+<div class="wrap">
+<h2>Jak začneme: pilot na 14 pracovních dní</h2>
+<p>Nestavíme všechno naráz. Vybereme jeden proces, který resort nejvíc pálí, obvykle poštu a poptávky, a do 14 pracovních dní ho spustíme na jeho datech.</p>
+<div class="steps">
+<div class="card"><b>Den 1–3</b><p>NDA, napojení na rezervační systém jen pro čtení, výběr procesu.</p></div>
+<div class="card"><b>Den 4–9</b><p>Naučíme AI na vašich historických dotazech a nabídkách.</p></div>
+<div class="card"><b>Den 10–13</b><p>Běží vedle recepce. Každý návrh schvaluje člověk.</p></div>
+<div class="card"><b>Den 14</b><p>Vyhodnotíme předem dohodnutá kritéria a vy se rozhodnete.</p></div>
+</div>
+<table style="margin-top:20px"><tbody>
+<tr><td>Cena pilotu</td><td class="n">25 000 Kč</td></tr>
+<tr><td>Kritéria úspěchu</td><td class="n">písemně předem</td></tr>
+<tr><td>Když pokračujete</td><td class="n">cena se celá odečte</td></tr>
+<tr><td>Kód a dokumentace</td><td class="n">po zaplacení vaše</td></tr>
+<tr><td>Data</td><td class="n">NDA předem, jen pro čtení</td></tr>
+</tbody></table>
+</div>
+</section>
+
+<section class="band final">
+<div class="wrap">
+<h2>Spočítáme to s vašimi čísly</h2>
+<p>Za 20 minut projdeme jeden proces ve vašem resortu. Odejdete s tím, co se dá automatizovat jako první a kolik by to stálo. I když s námi nakonec nepůjdete, budete to vědět.</p>
+<div class="cta"><a class="btn" href="https://www.aerisq.cz/pilot">Domluvit 20 minut</a><span class="note">aerisq.cz/pilot · petr@aerisq.cz</span></div>
+<p class="note" style="margin-top:20px">Modelový výpočet: obsazenost, cena, délka pobytu, podíl vracejících se hostů a počet dotazů jsou předpoklady, ne naměřená data. Tržby jsou hrubý příjem z ubytování bez jídla, wellness a akcí. Čas recepce počítá s tím, že AI připraví návrh a člověk ušetří polovinu práce. Jména a provozní údaje v ukázce jsou vymyšlené.</p>
+</div>
+</section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* ---- provoz ---- */
+const zones=[
+ ['U okna',[[1,'guests','4/4','4 hosté, hlavní jídlo vydáno 12:20.'],[2,'wait','16 min','2 hosté, menu 1 v přípravě.'],[3,'free','2 místa','Volný.'],[4,'pay','účet','Chtějí platit, účet 1 840 Kč připraven.']]],
+ ['Sál',[[5,'guests','4/4','4 hosté, dezerty.'],[6,'guests','2/4','2 hosté, polévka vydána.'],[8,'wait','9 min','3 hosté, objednávka #121.'],[9,'free','4 místa','Volný.'],[10,'guests','3/4','3 hosté, nápoje.'],[11,'free','2 místa','Volný.']]],
+ ['U krbu',[[14,'res','13:00','Rezervace na 13:00, 4 osoby, oslava narozenin.'],[15,'free','4 místa','Volný.'],[16,'free','2 místa','Volný.'],[17,'free','2 místa','Volný.']]],
+ ['Salonek',[[7,'late','22 min','7 hostů, alergie na lepek. Kuchyň má objednávku #118 rozpracovanou.'],[12,'guests','5/6','5 hostů, menu 2 vydáno.']]],
+ ['Bar',[[18,'res','13:30','Rezervace na 13:30, 2 osoby.'],[19,'guests','1/2','1 host, káva.'],[20,'free','2 místa','Volný.']]]
+];
+$('zones').innerHTML=zones.map(z=>`<div class="zone"><small>${z[0]}</small><div class="tables">${z[1].map(t=>`<button class="t ${t[1]}" data-id="${t[0]}" data-d="${esc(t[3])}" aria-label="Stůl ${t[0]}"><b>${t[0]}</b><span>${t[2]}</span></button>`).join('')}</div></div>`).join('');
+$('zones').addEventListener('click',e=>{const b=e.target.closest('.t');if(!b)return;document.querySelectorAll('.t.sel').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');$('detail').textContent='Stůl '+b.dataset.id+': '+b.dataset.d});
+const feed=[['12:32','Svíčková označena jako vyprodaná. Pokladna i obsluha vědí hned.'],['12:31','Nová poptávka pobytu zařazena, ověřeno volno 13.–15. 11.'],['11:52','Firemní poptávka na 28 osob předána obchodu.'],['07:00','Týdenní report odeslán majiteli a provozní.'],['06:30','Sklad přepočítán podle rezervací, spotřeba na svátek +20 %.']];
+const renderFeed=()=>{$('feed').innerHTML=feed.map(f=>`<div><time>${f[0]}</time><span>${esc(f[1])}</span></div>`).join('')};
+renderFeed();
+const att=[
+ {id:'a1',hot:1,t:'Stůl 7 čeká na jídlo 22 minut',d:'7 hostů, alergie na lepek. Kuchyň má objednávku #118 rozpracovanou.',a:['Upozornit kuchyň','Nabídnout předkrm']},
+ {id:'a2',t:'Hovězí na svíčkovou dojde zítra večer',d:'Řeznictví veze až v pátek. Objednat mimořádnou dodávku, nebo stáhnout svíčkovou z večerní nabídky.',a:['Objednat dodávku','Stáhnout z nabídky']},
+ {id:'a3',t:'Smetana a pstruh brzy projdou',d:'Smetana 6,6 l, pstruh 1,9 kg navíc. Návrh: tip dne a krémová polévka.',a:['Přidat tip dne','Odložit']},
+ {id:'a4',t:'Firemní poptávka: teambuilding pro 28 osob',d:'Březen, 2 noci, vaření piva. Návrh nabídky: sál, 14 pokojů, program a menu.',a:['Schválit nabídku','Upravit']},
+ {id:'a5',t:'Zimní sezona: rozhodnout o brigádnících do 15. 11.',d:'Doporučení: 13 stálých na celou sezonu a 7 výpomocí jen na špičky. Loni 22 na celou sezonu.',a:['Přijmout doporučení','Upravit plán']}
+];
+$('att').innerHTML=att.map(x=>`<div class="item${x.hot?' hot':''}" id="${x.id}"><b>${esc(x.t)}</b><p>${esc(x.d)}</p><div class="acts">${x.a.map((l,i)=>`<button class="a${i?'':' p'}" data-i="${x.id}" data-l="${esc(l)}">${esc(l)}</button>`).join('')}</div></div>`).join('');
+const now=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+$('att').addEventListener('click',e=>{const b=e.target.closest('button.a');if(!b)return;const box=$(b.dataset.i);const acts=box.querySelector('.acts');acts.innerHTML=`<span class="done">✓ ${esc(b.dataset.l)} (ukázka)</span>`;box.classList.remove('hot');feed.unshift([now(),b.dataset.l+': '+box.querySelector('b').textContent]);renderFeed()});
+const mails=[
+ {id:'m1',s:'Posun rezervace · host z Německa',q:'Können wir unseren Aufenthalt vom 13.–15. 11. auf 20.–22. 11. verschieben?',r:'Guten Tag, der Termin 20.–22. 11. ist frei. Wir haben Ihre Reservierung gerne verschoben, der Preis bleibt gleich. Wir freuen uns auf Sie!'},
+ {id:'m2',s:'Pes na pokoji',q:'Dobrý den, můžeme přijet se psem?',r:'Dobrý den, psi jsou u nás vítáni v pokojích v přízemí. Na 13.–15. 11. máme volný pokoj, rezervaci vám rovnou připravíme. Stačí potvrdit.'},
+ {id:'m3',s:'Nová poptávka na listopad',q:'Máte volno 13.–15. 11. pro 2 dospělé a dítě?',r:'Dobrý den, na 13.–15. 11. máme volný rodinný pokoj. Posíláme cenu se snídaní a vstupem do wellness. Chcete termín podržet do zítřka?'}
+];
+let pending=3;
+$('mails').innerHTML=mails.map(m=>`<details id="${m.id}"><summary>${esc(m.s)}</summary><p class="note" style="margin:8px 0 0">Host: „${esc(m.q)}“</p><blockquote>${esc(m.r)}</blockquote><div class="acts"><button class="a p" data-m="${m.id}">Schválit a odeslat</button><button class="a" data-m="${m.id}" data-x="1">Upravit</button></div></details>`).join('');
+$('mails').addEventListener('click',e=>{const b=e.target.closest('button.a');if(!b)return;const d=$(b.dataset.m);if(b.dataset.x){d.querySelector('blockquote').setAttribute('contenteditable','true');d.querySelector('blockquote').focus();return}d.querySelector('.acts').innerHTML='<span class="done">✓ Odesláno (ukázka)</span>';pending=Math.max(0,pending-1);$('mailSub').textContent=(38-pending)+' vyřízeno · '+pending+' návrhy čekají';feed.unshift([now(),'Odpověď odeslána: '+d.querySelector('summary').textContent]);renderFeed()});
+/* ---- kalkulace ---- */
+const num=v=>Math.round(v).toLocaleString('cs-CZ');
+const kc=v=>num(v)+' Kč';
+const cl=(v,a,b)=>Math.min(b,Math.max(a,v));
+const val=id=>{const v=parseFloat($(id).value);return isFinite(v)?v:0};
+const week=[['Po',44],['Út',61],['St',66],['Čt',59],['Pá',81],['So',88],['Ne',41]];
+function calc(){
+ const rooms=Math.max(0,val('rooms')),adr=Math.max(0,val('adr'));
+ const wd=cl(val('wd'),0,100)/100,we=cl(val('we'),0,100)/100;
+ const los=Math.max(1,val('los')),fill=cl(val('fill'),0,100)/100;
+ const ret=cl(val('ret'),0,100)/100,ret2=cl(val('ret2'),0,100)/100;
+ const occ=(5*wd+2*we)/7,cap=rooms*365,sold=cap*occ,book=sold/los;
+ const emptyWd=rooms*365*5/7*(1-wd);
+ const r1=emptyWd*fill*adr,r2=Math.max(0,ret2-ret)*book*los*adr;
+ const r3=Math.max(0,val('mailsN'))*Math.max(0,val('mins'))/60*365*0.5;
+ $('total').textContent=kc(r1+r2);$('r1').textContent=kc(r1);$('r2').textContent=kc(r2);$('r3').textContent=num(r3)+' h';
+ $('tbl').innerHTML=[['Kapacita pokojonocí',num(cap)],['Prodané pokojonoci (obsazenost '+Math.round(occ*100)+' %)',num(sold)],['Rezervace ročně',num(book)],['Volné pokojonoci Ne–Čt',num(emptyWd)],['Vracející se rezervace dnes',num(book*ret)]].map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td></tr>`).join('');
+ const base=(5*wd+2*we)/7||1,orig=(44+61+66+59+41+81*1+88)/7/100;
+ $('week').innerHTML=week.map(([d,p],i)=>{const isWe=i===4||i===5;const o=cl((p/100)*(isWe?we/0.845:wd/0.542),0,1);return `<div class="col"><b>${Math.round(o*100)} %</b><div class="track"><div class="bar${isWe?' we':''}" style="height:${o*100}%"></div></div><span>${d}</span></div>`}).join('');
+}
+['rooms','adr','wd','we','los','fill','ret','ret2','mailsN','mins'].forEach(id=>$(id).addEventListener('input',calc));
+calc();
+/* ---- cenový radar ---- */
+const wk=[['23.–29. 11.',46,2650,2900,''],['30. 11.–6. 12.',52,2700,2900,''],['7.–13. 12.',58,2800,2900,'advent'],['14.–20. 12.',55,2750,2900,''],['21.–27. 12.',88,3900,3400,'Vánoce'],['28. 12.–3. 1.',97,4800,3900,'Silvestr'],['4.–10. 1.',41,2550,2900,''],['11.–17. 1.',48,2650,2900,'']];
+let strat=1;const appr={};
+const r50=v=>Math.round(v/50)*50;
+function price(){
+ let up=0,dn=0;
+ $('ptb').innerHTML=wk.map((w,i)=>{
+  const [lab,occ,comp,cur,ev]=w;
+  const demand=occ>=80?1.06:occ<50?0.95:1;
+  const rec=Math.min(5500,Math.max(2400,r50(comp*demand*strat)));
+  const d=rec-cur;d>0?up++:d<0&&dn++;
+  const cls=occ>=80?'hi':occ<50?'lo':'';
+  const done=appr[i];
+  return `<tr><td>${lab}${ev?`<br><span class="note">${ev}</span>`:''}</td><td><div class="occ"><i class="${cls}" style="width:${occ}px"></i><em>${occ} %</em></div></td><td class="n">${kc(comp)}</td><td class="n">${kc(cur)}</td><td class="n"><b>${kc(rec)}</b><br><span class="note ${d>0?'up':d<0?'dn':''}">${d>0?'+':''}${num(d)} Kč</span></td><td class="n">${done?'<span class="done">✓ Na webu (ukázka)</span>':`<button class="a p" data-w="${i}">Schválit</button>`}</td></tr>`;
+ }).join('');
+ $('psum').textContent=`Návrh zdražit ${up} ${up===1?'týden':up<5?'týdny':'týdnů'} a zlevnit ${dn} ${dn===1?'týden':dn<5?'týdny':'týdnů'}. Ceny jsou za pokoj a noc, modelové. Hranice ceny: 2 400–5 500 Kč.`;
+}
+$('ptb').addEventListener('click',e=>{const b=e.target.closest('button[data-w]');if(!b)return;appr[b.dataset.w]=1;feed.unshift([now(),'Cena na týden '+wk[b.dataset.w][0]+' schválena a propsána na web.']);renderFeed();price()});
+document.querySelectorAll('.seg').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.seg').forEach(x=>x.classList.remove('p'));b.classList.add('p');strat=parseFloat(b.dataset.s);price()}));
+price();
+/* ---- co nahrazuje ---- */
+const cmp=[
+ ['Hotel',['ruční vyřizování pošty','poptávky v Excelu','obvolávání kvůli volným pokojům'],['třídění pošty a návrhy odpovědí','ověření volna v rezervačním systému','databáze hostů podle návštěv']],
+ ['Restaurace',['papírové bony do kuchyně','volání přes výdejní okno','obsazenost stolů jen v hlavě'],['objednávky s časem pro plac i kuchyň','vyprodané položky hned v pokladně','obsazenost stolů po hodinách']],
+ ['Sklad',['inventura od oka','objednávky podle paměti','prošlé suroviny zjištěné pozdě'],['co dojde podle rezervací','co prochází a jak to využít','seznam k objednání po dodavatelích']],
+ ['Směny a sezona',['plán směn v Excelu','brigádníci podle loňska','problémy směn ve zprávách'],['hlášení směny z telefonu','plán brigádníků po týdnech','týdenní report každé pondělí']]
+];
+$('cmp').innerHTML=cmp.map(c=>`<div class="card"><h3>${c[0]}</h3><h4>Místo</h4><ul>${c[1].map(x=>`<li class="was">${x}</li>`).join('')}</ul><h4>Navíc</h4><ul>${c[2].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+}
+</script>
+</body>
+</html>

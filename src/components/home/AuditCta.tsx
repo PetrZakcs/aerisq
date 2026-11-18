@@ -435,60 +435,60 @@ function computeForecast(
 
 const SECTOR_AUDIT_FOCUS: Record<
   Lang,
-  Record<SectorKey, { demo: string; metric: string; takeaway: string }>
+  Record<SectorKey, { analysis: string; demo: string; takeaway: string }>
 > = {
   cs: {
     mfg: {
-      demo: "Čtení výkresů (PDF/DWG), návrh kalkulace materiálu a nabídka v PDF ke kontrole.",
-      metric: "Probereme, kolik času dnes technologům zabere 1 nabídka a kolik z toho se dá ušetřit.",
-      takeaway: "Doporučení architektury: napojení na vaše stávající podnikové ERP a pilotní harmonogram.",
+      analysis: "Probereme, kolik času dnes technologové a obchodníci tráví naceněním z výkresů a ručním přepisováním do podnikového ERP.",
+      demo: "Ukážeme, jak v praxi funguje vytěžování PDF výkresů, vyhledávání v historických zakázkách a návrh kalkulace materiálu.",
+      takeaway: "Posouzení proveditelnosti pro vaše výkresy a výrobní postupy a návrh 14denního pilotu s jasnými parametry úspěchu.",
     },
     hospitality: {
-      demo: "Návrhy odpovědí hostům v jejich jazyce ke schválení recepcí a čtení papírových dodáků do pokladny.",
-      metric: "Spočítáme čas recepce i restaurace strávený rutinní administrativou.",
-      takeaway: "Návrh integrace na váš stávající PMS bez zásahu do každodenního provozu hostů.",
+      analysis: "Zmapujeme rutinní kroky na recepci, v restauraci a ve skladu, které vašim lidem berou čas od hostů a kde vznikají prodlevy.",
+      demo: "Ukážeme fungující systém z horského resortu: vícejazyčné návrhy odpovědí ověřené v PMS a mobilní čtení dodacích listů.",
+      takeaway: "Návrh integrace na váš stávající PMS (HotelTime, Previo, Mews) bez zásahu do chodu hotelu a přesné zadání 14denního pilotu.",
     },
     ecommerce: {
-      demo: "Samoobslužný portál vratek, tisk štítků a návrhy odpovědí na stav objednávek.",
-      metric: "Probereme, kde ve vratkách a expedici nejvíc ztrácíte čas a kde vznikají chyby.",
-      takeaway: "Konkrétní plán propojení s vaším e-shopem, skladem a ERP a orientační odhad úspory času.",
+      analysis: "Probereme, kde v zákaznické péči, vratkách a expedici vzniká nejvíc manuálního přepisování, dotazů na stav a chyb.",
+      demo: "Ukážeme fungující samoobslužný portál a automatizovanou asistenci napojenou na e-shop a sklad z reálného provozu.",
+      takeaway: "Konkrétní plán propojení s vaším e-shopem, skladem a ERP a orientační vyčíslení časové a finanční úspory.",
     },
     realestate: {
-      demo: "První přehled o parcele z ČÚZK, čtení faktur subdodavatelů a model cash-flow.",
-      metric: "Spočítáme čas, který akviziční tým stráví dohledáváním podkladů.",
-      takeaway: "Architektura jednotného systému pro stavby, nájemní smlouvy a reporting pro investory.",
+      analysis: "Zmapujeme, jak dnes řešíte prověrky parcel, rozpočty staveb či nájemní smlouvy a kde akviziční i technický tým ztrácí nejvíc hodin.",
+      demo: "Ukážeme vám na reálných projektech, jak v ostrém provozu funguje katastrální prověrka z ČÚZK, 3D stavby z fotek a vytěžování dokumentů.",
+      takeaway: "Řekneme na rovinu, zda má u vás automatizace smysl, jak by vypadalo napojení do stávajícího ERP a jaký 1 modul otestovat v pilotu.",
     },
     general: {
-      demo: "Privátní RAG asistent nad interními smlouvami/PDF a orchestrace manuálních tabulkových procesů.",
-      metric: "Najdeme místo, kde administrativa zdržuje nejvíc, a odhadneme úsporu času.",
-      takeaway: "Přesná specifikace pilotu, způsob ochrany dat (on-premise / privátní cloud) a doporučený model servisní podpory (SLA).",
+      analysis: "Zmapujeme administrativní procesy, kde vaši lidé tráví hodiny ručním přepisováním dat mezi tabulkami, e-maily a dokumenty.",
+      demo: "Ukážeme reálná řešení z provozu: privátní asistenty nad firemními PDF, OCR smluv a automatické validační pipeline.",
+      takeaway: "Řekneme na rovinu, zda má AI smysl, jak nastavit bezpečnost (on-premise / privátní cloud) a navrhneme rozsah 14denního pilotu.",
     },
   },
   en: {
     mfg: {
-      demo: "CAD/PDF drawing OCR, automated material cost calculation, and 1-click quotation PDF generation.",
-      metric: "Review how long one quote takes your engineers today and how much of that can be saved.",
-      takeaway: "Architecture roadmap: seamless integration with your existing enterprise ERP and pilot milestones.",
+      analysis: "We review how much time your engineers spend quoting from drawings and manually entering items into ERP.",
+      demo: "We showcase live drawing extraction, historical order retrieval, and automated quote generation from production.",
+      takeaway: "Feasibility assessment for your drawing formats and workflows, plus a 14-day pilot proposal with clear acceptance criteria.",
     },
     hospitality: {
-      demo: "Guest reply drafts in their language for front-desk approval, and paper delivery note reading into POS.",
-      metric: "Estimate staff hours spent on routine admin across reception and F&B.",
-      takeaway: "PMS integration blueprint for your existing property system with zero disruption to daily guest experiences.",
+      analysis: "We map repetitive admin across front-desk, dining, and stock taking staff time away from guest care.",
+      demo: "We walk through a live resort production system: multilingual reply drafts checked in the PMS and mobile delivery note OCR.",
+      takeaway: "PMS integration blueprint for your existing property software with zero disruption to guest experience, plus a clear pilot scope.",
     },
     ecommerce: {
-      demo: "Self-service returns portal, label printing, and reply drafts on order status.",
-      metric: "Review where returns and fulfillment lose the most time and where errors arise.",
-      takeaway: "Direct API integration plan with your e-commerce store, WMS, and ERP, plus a rough time-saving estimate.",
+      analysis: "We review where customer support, returns, and fulfillment generate the most manual retyping and delayed responses.",
+      demo: "We demonstrate live self-service returns and operational support connected to e-commerce and WMS.",
+      takeaway: "Direct API integration plan with your store, warehouse, and ERP, plus estimated time and cost savings.",
     },
     realestate: {
-      demo: "Automated Land Registry (CUZK) parcel due diligence, subcontractor invoice OCR, and cash-flow forecast.",
-      metric: "Estimate the time your acquisition team spends gathering documents.",
-      takeaway: "Unified operating architecture covering development, lease agreements, and investor reporting.",
+      analysis: "We review how your team handles land due-diligence, construction budgets, and lease contracts today, identifying where the biggest bottlenecks lie.",
+      demo: "We walk you through real production systems: cadastral screening, 3D site tracking from mobile photos, and automated document extraction.",
+      takeaway: "We evaluate whether automation makes sense for you, what ERP integration requires, and which single high-impact module to test in the pilot.",
     },
     general: {
-      demo: "Private on-premise RAG assistant over company contracts/PDFs and automated multi-system workflow pipelines.",
-      metric: "Find where admin slows you down the most and estimate the time saved.",
-      takeaway: "Concrete pilot scope, the data-protection setup (on-prem / enterprise cloud), and recommended support agreement (SLA) terms.",
+      analysis: "We map operational workflows where your team spends hours manually syncing data across spreadsheets, emails, and PDFs.",
+      demo: "We showcase live production systems: private document assistants, contract parsing, and automated validation pipelines.",
+      takeaway: "We candidly evaluate whether AI makes sense, define your security perimeter (on-premise / private cloud), and outline the 14-day pilot.",
     },
   },
 };
@@ -1300,19 +1300,19 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
           </div>
 
           <span>
-            <b>{isCs ? "1. Živá ukázka řešení" : "1. Live Interactive Walkthrough"}</b>
+            <b>{isCs ? "1. Analýza vašich procesů a potřeb" : "1. Process & Bottleneck Discovery"}</b>
+            <br />
+            {auditFocus.analysis}
+          </span>
+
+          <span>
+            <b>{isCs ? "2. Ukázka fungujícího systému z praxe" : "2. Real Production Walkthrough"}</b>
             <br />
             {auditFocus.demo}
           </span>
 
           <span>
-            <b>{isCs ? "2. Vaše data a možná úspora" : "2. Your data and possible savings"}</b>
-            <br />
-            {auditFocus.metric}
-          </span>
-
-          <span>
-            <b>{isCs ? "3. Konkrétní doporučení" : "3. Actionable Roadmap"}</b>
+            <b>{isCs ? "3. Doporučení a zadání 14denního pilotu" : "3. Actionable Roadmap & Pilot Scope"}</b>
             <br />
             {auditFocus.takeaway}
           </span>

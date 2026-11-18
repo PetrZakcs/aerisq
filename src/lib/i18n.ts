@@ -23,7 +23,7 @@ const dict = {
     pgFaqTitle: "Before you reach out",
     pgClosingTitle: "Want to see where you’re actually losing time?",
     pgClosingSub:
-      "A free, non-binding 30-minute consultation — we look at the real flow and tell you straight whether AI automation makes commercial sense.",
+      "A non-binding 20-minute consultation — we look at the real flow and tell you straight whether AI automation makes commercial sense.",
     pgRelatedOfferingEyebrow: "OTHER OFFERINGS",
     navCaseStudies: "Showcases",
     navCareers: "Careers",
@@ -81,8 +81,8 @@ const dict = {
     aboutBizdevRole: "BUSINESS DEVELOPMENT · BUSINESS PROCESSES · ADOPTION",
     aboutBizdevDesc:
       "An experienced business developer on the team knows how companies really run: sales, operations, purchasing and reporting. Before any code, we find where the process loses money and set it up so people actually use the new tool.",
-    aboutTrust1: "Background from STRV & Avast",
-    aboutTrust2: "Proprietary AI Products (Speaso, PhasQ)",
+    aboutTrust1: "STRV Academy graduate & Avast background",
+    aboutTrust2: "Proprietary Product Development (Speaso, PhasQ)",
     aboutTrust3: "Low monthly running costs",
     aboutTrust4: "On your server or a private EU cloud (GDPR)",
 
@@ -93,11 +93,11 @@ const dict = {
       {
         kicker: "LIVE IN PRODUCTION",
         tag: "SURFACE RESTORATION & FIELD SERVICES",
-        title: "Field Operations Dispatch, 3D Cadastral & LiDAR Area Calculation & Machinery Rental Hub",
+        title: "Field Operations Dispatch, 3D Cadastral & LiDAR Area Calculation & Equipment Logistics",
         subhead: "Live deployment for a nationwide contractor: lead scoring, true 3D roof and paving area calculation via GIS & LiDAR (slope, overhangs), crew route dispatch with lodging, and automated billing.",
         problem: "Estimators spent 5–10 minutes manually measuring in 2D map tools that ignored roof pitch, nationwide dispatch caused redundant mileage, and machinery rentals were tracked in spreadsheets.",
-        solution: "The system couples ČÚZK cadastre polygons with LiDAR elevation models (DMR 5G) to compute true 3D surface area with pitch and overhangs within 10 seconds, optimizes weekly crew routes with smart lodging, and automates staged billing.",
-        tagList: ["3D GIS & LiDAR Area Calculation", "Nationwide Route Planning", "Automated Billing & Follow-up", "Machinery & Scaffolding Rental"],
+        solution: "The system couples ČÚZK cadastre polygons with LiDAR surface models (DMP 1G & ALS) to compute true 3D surface area with pitch and overhangs within 10 seconds, optimizes weekly crew routes with smart lodging, and automates staged billing.",
+        tagList: ["3D GIS & LiDAR Area Calculation", "Nationwide Route Planning", "Automated Billing & Follow-up", "Jobsite Equipment Logistics"],
         safeUrl: "/case-studies/renovace-povrchu?lang=en",
       },
       {
@@ -106,16 +106,16 @@ const dict = {
         title: "From Listing to Building Site: Cadastre, Flood Risk, Terrain and Sites in 3D",
         subhead: "Showcase for real estate and construction: cadastre, flood zone, and terrain of a property in one overview, and ongoing builds visible in 3D.",
         problem: "The cadastre, insolvencies, flood maps and terrain are checked by hand, important risks show up only after the purchase, and management sees ongoing builds only through photos in a chat.",
-        solution: "The system screens listings and ISIR, pulls the title deed from ČÚZK, runs a geo-check with our PhasQ technology, and compiles an engineering review for your team. Sites are shown in 3D from phone photos.",
+        solution: "The system screens listings and ISIR, pulls the title deed from ČÚZK, runs a geo-check powered by PhasQ technology (partner company), and compiles an engineering review for your team. Sites are shown in 3D from phone photos.",
         tagList: ["Land Registry (ČÚZK)", "PhasQ geo-check", "Engineering review", "3D site view"],
         safeUrl: "/case-studies/developer?lang=en",
         demoUrl: "/demo/developer?lang=en",
       },
       {
-        kicker: "LIVE · 29-ROOM RESORT",
+        kicker: "LIVE · BOUTIQUE RESORT",
         tag: "HOTELS & RESTAURANTS",
         title: "The Whole Resort in One System: Front Desk, Restaurant, Spa, Shifts and Stock",
-        subhead: "A resort with 29 rooms, a restaurant, spa and event halls. Guest replies, upsell, shifts, stock with prediction and table service analytics on top of the PMS and POS.",
+        subhead: "A resort with approx. 30 rooms, a restaurant, spa and event halls. Guest replies, upsell, shifts, stock with prediction and table service analytics on top of the PMS and POS.",
         problem: "A small front desk answers guests in several languages, checks free rooms and assembles wedding and corporate event proposals by hand.",
         solution: "Assistive AI checks dates in the PMS and drafts a reply in the guest's language; for events it assembles a first proposal from hall, rooms and menu. The front desk sends it.",
         tagList: ["Hotel PMS", "Replies in the guest's language", "Staff approval", "Delivery notes from photos"],
@@ -210,7 +210,7 @@ const dict = {
       },
       {
         q: "How do you protect business data and prevent public AI model training?",
-        a: "We set up zero data retention with AI providers under enterprise data processing agreements and in line with GDPR. Your data is never used to train public models. For the most sensitive documents we can run open models on your own server behind your firewall, without any outbound connection.",
+        a: "Depending on your agreements and security policies, we configure zero data retention with AI providers under enterprise processing agreements and in full compliance with GDPR. Your data is never used to train public models. For the most sensitive documents we can run open-weight models directly on your server behind your firewall, with zero outbound connection.",
       },
       {
         q: "What prevents the AI from making costly errors in pricing or client messages?",
@@ -331,8 +331,8 @@ const dict = {
     aboutBizdevRole: "BUSINESS DEVELOPMENT · FIREMNÍ PROCESY · ZAVEDENÍ DO PRAXE",
     aboutBizdevDesc:
       "Zkušený business developer v týmu ví, jak firmy doopravdy fungují: obchod, provoz, nákup i reporting. Ještě před kódem najdeme, kde proces ztrácí peníze, a nastavíme to tak, aby lidé nový nástroj opravdu používali.",
-    aboutTrust1: "Zkušenosti z STRV & Avastu",
-    aboutTrust2: "Vlastní AI produkty (Speaso, PhasQ)",
+    aboutTrust1: "Absolvent STRV Academy & praxe v Avastu",
+    aboutTrust2: "Vývoj vlastních aplikací (Speaso, PhasQ)",
     aboutTrust3: "Nízké měsíční náklady na provoz",
     aboutTrust4: "Na vašem serveru nebo v privátním EU cloudu (GDPR)",
 
@@ -343,11 +343,11 @@ const dict = {
       {
         kicker: "V PROVOZU · OSTRÉ NASAZENÍ",
         tag: "RENOVACE POVRCHŮ & TERÉNNÍ SLUŽBY",
-        title: "Dispečink renovací, 3D výpočet ploch z GIS a LiDARu a správa půjčovny lešení",
-        subhead: "Ostré nasazení pro celorepublikovou firmu: scoring poptávek, skutečná 3D výměra střech ze znalosti GIS a LiDARu (sklon, přesahy), plánování tras montážních part s ubytováním, automatická fakturace a follow-up péče.",
+        title: "Dispečink renovací, 3D výpočet ploch z GIS a koordinace montážní techniky",
+        subhead: "Ostré nasazení pro celorepublikovou firmu: scoring poptávek, skutečná 3D výměra střech ze znalosti GIS a LiDARu (DMP 1G a ALS mračna bodů), plánování tras montážních part s ubytováním, automatická fakturace a koordinace techniky.",
         problem: "Obchodníci trávili 5–10 minut na poptávku ručním měřením v 2D mapách, které neznaly sklon a podstřelovaly plochu o 20–40 %, dispečink skládal trasy po republice ručně a pronájem techniky se evidoval v tabulkách.",
-        solution: "Systém z parcelního polygonu ČÚZK a laserového výškového modelu (LiDAR DMR 5G) spočítá reálnou 3D plochu se sklonem do 10 sekund, naplánuje optimální týdenní trasy part s ubytováním, automaticky vystavuje zálohové faktury a hlídá zápůjčky techniky.",
-        tagList: ["3D výpočet z GIS & LiDARu", "Plánování tras po ČR", "Automatická fakturace & follow-up", "Půjčovna lešení a strojů"],
+        solution: "Systém z parcelního polygonu ČÚZK a modelu povrchu (LiDAR DMP 1G a ALS) spočítá reálnou 3D plochu se sklonem do 10 sekund, naplánuje optimální týdenní trasy part s ubytováním, automaticky vystavuje zálohové faktury a hlídá zápůjčky techniky na zakázky.",
+        tagList: ["3D výpočet z GIS & LiDARu", "Plánování tras po ČR", "Automatická fakturace & follow-up", "Koordinace montážní techniky"],
         safeUrl: "/case-studies/renovace-povrchu",
       },
       {
@@ -356,16 +356,16 @@ const dict = {
         title: "Od inzerátu po stavbu: katastr, záplavy, terén a stavby ve 3D",
         subhead: "Ukázka pro investice a stavby: katastr, záplavové území a terén nemovitosti v jednom přehledu a každá rozpracovaná stavba vidět ve 3D.",
         problem: "Katastr, insolvence, záplavové mapy a terén se dohledávají ručně, podstatná rizika se ukážou až po koupi a stav rozpracovaných staveb zná vedení jen z fotek v chatu.",
-        solution: "Systém prověří nabídky a ISIR, stáhne list vlastnictví z ČÚZK, udělá geo-prověrku naší technologií PhasQ a připraví inženýrské posouzení pro váš tým. Stavby ukazuje ve 3D z fotek z mobilu.",
+        solution: "Systém prověří nabídky a ISIR, stáhne list vlastnictví z ČÚZK, udělá geo-prověrku technologií PhasQ (partnerská firma) a připraví inženýrské posouzení pro váš tým. Stavby ukazuje ve 3D z fotek z mobilu.",
         tagList: ["Katastr nemovitostí (ČÚZK)", "Geo-prověrka PhasQ", "Inženýrské posouzení", "Stavba ve 3D"],
         safeUrl: "/case-studies/developer",
         demoUrl: "/demo/developer",
       },
       {
-        kicker: "V PROVOZU · RESORT S 29 POKOJI",
+        kicker: "V PROVOZU · HORSKÝ RESORT",
         tag: "HOTELNICTVÍ & GASTRO",
         title: "Celý provoz resortu v jednom systému: recepce, restaurace, wellness, směny i sklad",
-        subhead: "Resort s 29 pokoji, restaurací, wellness a sály pro akce. Odpovědi hostům, upsell, směny, sklad s predikcí a přehled obsluhy stolů nad PMS a pokladnou.",
+        subhead: "Resort s cca 30 pokoji, restaurací, wellness a sály pro akce. Odpovědi hostům, upsell, směny, sklad s predikcí a přehled obsluhy stolů nad PMS a pokladnou.",
         problem: "Malá recepce odpovídá hostům v několika jazycích, kontroluje volné pokoje a ručně skládá nabídky na svatby a firemní akce.",
         solution: "Asistivní AI ověří termín v PMS a připraví odpověď v jazyce hosta, u akce poskládá první nabídku ze sálu, pokojů a menu. Odesílá recepce.",
         tagList: ["Hotelový PMS", "Odpovědi v jazyce hosta", "Schválení personálem", "Dodací listy z fotky"],
@@ -460,7 +460,7 @@ const dict = {
       },
       {
         q: "Jak chráníte firemní data a zajistíte, že se na nich nebudou trénovat modely?",
-        a: "S poskytovateli AI nastavujeme nulové ukládání dat (Zero Data Retention) na základě smluv o zpracování a v souladu s GDPR. Vaše data se nikdy nepoužijí k trénování veřejných modelů. Pro nejcitlivější dokumenty můžeme provozovat otevřené modely přímo na vašem serveru za firewallem, bez odchozího připojení.",
+        a: "Podle dohody a bezpečnostních požadavků nastavujeme s poskytovateli AI nulové ukládání dat (Zero Data Retention) na základě smluv o zpracování a v souladu s GDPR. Vaše data se nikdy nepoužijí k trénování veřejných modelů. Pro nejcitlivější dokumenty můžeme provozovat otevřené modely přímo na vašem serveru za firewallem, bez odchozího připojení.",
       },
       {
         q: "Co když AI udělá chybu v cenotvorbě nebo komunikaci s klienty?",

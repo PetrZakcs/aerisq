@@ -34,11 +34,11 @@ export default function AboutPeople({ t }: { t: ReturnType<typeof getDictionary>
         : ["Inženýrský vývoj", "Token Caching", "Rychlá odezva", "Nízké měsíční náklady"],
     },
     {
-      role: isEn ? "CORE TEAM & PROPRIETARY PLATFORMS" : "TÝM & VLASTNÍ PLATFORMY",
-      title: isEn ? "Team Behind Proprietary Systems PhasQ & Speaso" : "Tým stojící za technologickými platformami PhasQ a Speaso",
+      role: isEn ? "STARTUP ROOTS & PRODUCT PRAXIS" : "PRODUKTOVÁ PRAXE & VÝVOJ",
+      title: isEn ? "Team with Startup & Product Roots" : "Tým se zkušeností ze startupů a produktového vývoje",
       desc: isEn
-        ? "As an engineering core, we build and run proprietary B2B platforms PhasQ and Speaso in live production. We focus on direct cooperation with enterprise leadership, rapid operational delivery, and translating engineering innovations into measurable financial savings."
-        : "Jako stálý inženýrský tým stavíme a v ostrém provozu vedeme vlastní B2B platformy PhasQ a Speaso. Zaměřujeme se na přímou spolupráci s vedením firem, rychlé nasazení do reálného chodu a převod softwarových inovací do měřitelných finančních úspor.",
+        ? "We have hands-on experience building software products from scratch, from the Speaso speech-therapy mobile application to the partner geodata platform PhasQ. We work directly with business leadership, deploy rapidly, and focus on measurable financial return."
+        : "Máme reálnou zkušenost se stavbou softwarových produktů od nuly – od mobilní logopedické aplikace Speaso až po partnerský geodatový projekt PhasQ. S vedením firem pracujeme napřímo, nasazujeme v řádu dnů a soustředíme se na měřitelnou finanční návratnost.",
       icon: (
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke={accent} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <polygon points="12 2 2 7 12 12 22 7 12 2" />
@@ -47,8 +47,8 @@ export default function AboutPeople({ t }: { t: ReturnType<typeof getDictionary>
         </svg>
       ),
       tags: isEn
-        ? ["Team Behind PhasQ & Speaso", "Live Production Systems", "Direct Delivery", "Measurable ROI"]
-        : ["Tým za PhasQ & Speaso", "Systémy v ostrém provozu", "Přímá dodávka", "Měřitelná úspora"],
+        ? ["Product Roots", "Direct Delivery", "Tested in Production", "Measurable ROI"]
+        : ["Produktové zázemí", "Přímá dodávka", "Ověřeno v praxi", "Měřitelná úspora"],
     },
     {
       role: isEn ? "SECURITY & ERP INTEGRATION" : "BEZPEČNOST & INTEGRACE",
@@ -128,51 +128,51 @@ export default function AboutPeople({ t }: { t: ReturnType<typeof getDictionary>
       >
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 10, marginBottom: 10 }}>
           <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: "#a1a1aa", textTransform: "uppercase", letterSpacing: ".06em" }}>
-            {isEn ? "ENGINEERING BACKGROUND & PRODUCT ROOTS" : "INŽENÝRSKÉ ZKUŠENOSTI A VLASTNÍ VÝVOJ"}
+            {isEn ? "ENGINEERING BACKGROUND & PRODUCT ROOTS" : "ODBORNÉ ZÁZEMÍ A ZKUŠENOSTI Z VÝVOJE"}
           </span>
           <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: accent, background: "rgba(52,211,153,0.1)", border: "1px solid rgba(52,211,153,0.25)", padding: "2px 7px", borderRadius: 4 }}>
-            {isEn ? "PROVEN TEAM PEDIGREE" : "OVĚŘENÝ TÝM"}
+            {isEn ? "ENGINEERING TEAM" : "INŽENÝRSKÝ TÝM"}
           </span>
         </div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 8 }}>
           {/* STRV */}
           <div style={{ border: "1px solid rgba(255,255,255,0.06)", background: "rgba(255,255,255,0.02)", borderRadius: 8, padding: "8px 12px" }}>
             <div style={{ display: "flex", alignItems: "center", gap: 7, marginBottom: 2 }}>
-              <span style={{ fontWeight: 800, color: "#fff", fontFamily: "'Geist', sans-serif", fontSize: 13 }}>STRV</span>
-              <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10, color: "#a1a1aa", background: "rgba(255,255,255,0.05)", padding: "1px 5px", borderRadius: 3 }}>Design Academy</span>
+              <span style={{ fontWeight: 800, color: "#fff", fontFamily: "'Geist', sans-serif", fontSize: 13 }}>Produktový design</span>
+              <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10, color: "#a1a1aa", background: "rgba(255,255,255,0.05)", padding: "1px 5px", borderRadius: 3 }}>Absolvent STRV Academy</span>
             </div>
             <div style={{ fontSize: 11, color: "#8e8e98", fontFamily: "'Geist', sans-serif" }}>
-              {isEn ? "Product design & intuitive UI standards" : "Produktový design, přehledné UX a rychlá adopce"}
+              {isEn ? "Intuitive interfaces and rapid employee adoption in operations" : "Přehledné rozhraní, promyšlené UX a rychlá adopce v provozu"}
             </div>
           </div>
-          {/* Applied AI */}
+          {/* Geoinformatika */}
           <div style={{ border: "1px solid rgba(255,255,255,0.06)", background: "rgba(255,255,255,0.02)", borderRadius: 8, padding: "8px 12px" }}>
             <div style={{ display: "flex", alignItems: "center", gap: 7, marginBottom: 2 }}>
-              <span style={{ fontWeight: 800, color: "#fff", fontFamily: "'Geist', sans-serif", fontSize: 13 }}>Applied AI</span>
-              <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10, color: "#a1a1aa", background: "rgba(255,255,255,0.05)", padding: "1px 5px", borderRadius: 3 }}>Research</span>
+              <span style={{ fontWeight: 800, color: "#fff", fontFamily: "'Geist', sans-serif", fontSize: 13 }}>Geoinformatika & GIS</span>
+              <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10, color: "#a1a1aa", background: "rgba(255,255,255,0.05)", padding: "1px 5px", borderRadius: 3 }}>ČZU Praha</span>
             </div>
             <div style={{ fontSize: 11, color: "#8e8e98", fontFamily: "'Geist', sans-serif" }}>
-              {isEn ? "Model tuning, token caching & RAG" : "Strojové učení, prompt caching a ladění modelů"}
+              {isEn ? "Spatial data, remote sensing, Czech Cadastre (ČÚZK) and 3D surface models" : "Zázemí v prostorových datech, dálkovém průzkumu, datech ČÚZK a 3D modelech"}
             </div>
           </div>
           {/* Cybersec */}
           <div style={{ border: "1px solid rgba(255,255,255,0.06)", background: "rgba(255,255,255,0.02)", borderRadius: 8, padding: "8px 12px" }}>
             <div style={{ display: "flex", alignItems: "center", gap: 7, marginBottom: 2 }}>
-              <span style={{ fontWeight: 800, color: "#fff", fontFamily: "'Geist', sans-serif", fontSize: 13 }}>Enterprise Cyber</span>
-              <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10, color: "#a1a1aa", background: "rgba(255,255,255,0.05)", padding: "1px 5px", borderRadius: 3 }}>Security</span>
+              <span style={{ fontWeight: 800, color: "#fff", fontFamily: "'Geist', sans-serif", fontSize: 13 }}>Bezpečnost systémů</span>
+              <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10, color: "#a1a1aa", background: "rgba(255,255,255,0.05)", padding: "1px 5px", borderRadius: 3 }}>Praxe v kyberbezpečnosti</span>
             </div>
             <div style={{ fontSize: 11, color: "#8e8e98", fontFamily: "'Geist', sans-serif" }}>
-              {isEn ? "Perimeter defense & zero data retention" : "Ochrana perimetru, šifrování dat a nulové ukládání"}
+              {isEn ? "Perimeter defense, private inference and zero data retention" : "Ochrana perimetru, privátní běh a nulové ukládání citlivých dat"}
             </div>
           </div>
           {/* Speaso & PhasQ */}
           <div style={{ border: "1px solid rgba(255,255,255,0.06)", background: "rgba(255,255,255,0.02)", borderRadius: 8, padding: "8px 12px" }}>
             <div style={{ display: "flex", alignItems: "center", gap: 7, marginBottom: 2 }}>
               <span style={{ fontWeight: 800, color: accent, fontFamily: "'Geist', sans-serif", fontSize: 13 }}>Speaso · PhasQ</span>
-              <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10, color: "#a1a1aa", background: "rgba(255,255,255,0.05)", padding: "1px 5px", borderRadius: 3 }}>B2B Products</span>
+              <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10, color: "#a1a1aa", background: "rgba(255,255,255,0.05)", padding: "1px 5px", borderRadius: 3 }}>Vlastní vývoj</span>
             </div>
             <div style={{ fontSize: 11, color: "#8e8e98", fontFamily: "'Geist', sans-serif" }}>
-              {isEn ? "ERP integration layer & validated production workflows" : "Integrační vrstva do ERP a ověřené validační workflow v provozu"}
+              {isEn ? "Experience building Speaso app and partner geodata platform PhasQ" : "Zkušenosti se stavbou aplikace Speaso a partnerského geodatového projektu PhasQ"}
             </div>
           </div>
         </div>

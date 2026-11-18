@@ -41,7 +41,7 @@ export function buildOrganizationSchema() {
       "Asistivní AI",
       "Human-in-the-Loop systémy",
       "Integrace do ERP",
-      "3D LiDAR výpočet ploch střech a terénu (ČÚZK DMR 5G)",
+      "3D LiDAR výpočet ploch střech a povrchů (ČÚZK DMP 1G)",
       "Katastrální integrace ČÚZK a prověrka parcel",
       "Dispečink terénních služeb a mobilních montážních part",
       "3D fotogrammetrie a digitální dvojčata staveb",

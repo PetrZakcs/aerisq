@@ -322,6 +322,7 @@
               <a href="/demo/strojirenstvi.html" target="_blank" style="text-decoration:none;background:#18181b;color:#fafafa;border:1px solid rgba(52,211,153,.5);font-weight:600;font-size:12px;font-family:'JetBrains Mono',monospace;padding:9px 15px;border-radius:4px;display:inline-flex;align-items:center;gap:6px">⚙️ Strojírenství (Full VIP) ↗</a>
               <a href="/demo/developer.html" target="_blank" style="text-decoration:none;background:#18181b;color:#fafafa;border:1px solid rgba(255,255,255,.16);font-weight:600;font-size:12px;font-family:'JetBrains Mono',monospace;padding:9px 15px;border-radius:4px;display:inline-flex;align-items:center;gap:6px">🏢 Developer (Full VIP) ↗</a>
               <a href="/demo/resort.html" target="_blank" style="text-decoration:none;background:#18181b;color:#fafafa;border:1px solid rgba(255,255,255,.16);font-weight:600;font-size:12px;font-family:'JetBrains Mono',monospace;padding:9px 15px;border-radius:4px;display:inline-flex;align-items:center;gap:6px">🏨 Resort (Full VIP) ↗</a>
+              <a href="/demo/resort-30p.html" target="_blank" style="text-decoration:none;background:#18181b;color:#34d399;border:1px solid rgba(52,211,153,.5);font-weight:700;font-size:12px;font-family:'JetBrains Mono',monospace;padding:9px 15px;border-radius:4px;display:inline-flex;align-items:center;gap:6px">🏨 Resort 30p (Kalkulátor & Provoz) ↗</a>
             </div>
           </div>
         </sc-if>
@@ -3405,7 +3406,8 @@ Tým AerisQ`;
       strojirenstvi: 'Strojírenství & Výrobu',
       ecommerce: 'E-commerce & Logistiku',
       developer: 'Rezidenční Development',
-      resort: 'Hotel & Wellness Resort'
+      resort: 'Hotel & Wellness Resort',
+      'resort-30p': 'Resort (30 pokojů & Provozní kalkulátor)'
     };
     const sectorLabel = sectorLabels[sector] || 'vaše odvětví';
 
@@ -6816,7 +6818,8 @@ Vygenerováno z AerisQ Enterprise OS · https://www.aerisq.cz/admin`;
       { id: 'strojirenstvi', label: '⚙️ Strojírenství', style: s.vipDemoSector === 'strojirenstvi' ? 'background:#34d399;color:#000;border:1px solid #34d399;padding:9px 12px;border-radius:6px;font-family:\'JetBrains Mono\',monospace;font-size:12px;font-weight:700;cursor:pointer' : 'background:#18181b;color:#a1a1aa;border:1px solid rgba(255,255,255,.14);padding:9px 12px;border-radius:6px;font-family:\'JetBrains Mono\',monospace;font-size:12px;cursor:pointer', onSelect: () => this.setVipDemoSector('strojirenstvi') },
       { id: 'ecommerce', label: '📱 E-commerce', style: s.vipDemoSector === 'ecommerce' ? 'background:#34d399;color:#000;border:1px solid #34d399;padding:9px 12px;border-radius:6px;font-family:\'JetBrains Mono\',monospace;font-size:12px;font-weight:700;cursor:pointer' : 'background:#18181b;color:#a1a1aa;border:1px solid rgba(255,255,255,.14);padding:9px 12px;border-radius:6px;font-family:\'JetBrains Mono\',monospace;font-size:12px;cursor:pointer', onSelect: () => this.setVipDemoSector('ecommerce') },
       { id: 'developer', label: '🏢 Developer', style: s.vipDemoSector === 'developer' ? 'background:#34d399;color:#000;border:1px solid #34d399;padding:9px 12px;border-radius:6px;font-family:\'JetBrains Mono\',monospace;font-size:12px;font-weight:700;cursor:pointer' : 'background:#18181b;color:#a1a1aa;border:1px solid rgba(255,255,255,.14);padding:9px 12px;border-radius:6px;font-family:\'JetBrains Mono\',monospace;font-size:12px;cursor:pointer', onSelect: () => this.setVipDemoSector('developer') },
-      { id: 'resort', label: '🏨 Resort', style: s.vipDemoSector === 'resort' ? 'background:#34d399;color:#000;border:1px solid #34d399;padding:9px 12px;border-radius:6px;font-family:\'JetBrains Mono\',monospace;font-size:12px;font-weight:700;cursor:pointer' : 'background:#18181b;color:#a1a1aa;border:1px solid rgba(255,255,255,.14);padding:9px 12px;border-radius:6px;font-family:\'JetBrains Mono\',monospace;font-size:12px;cursor:pointer', onSelect: () => this.setVipDemoSector('resort') }
+      { id: 'resort', label: '🏨 Resort', style: s.vipDemoSector === 'resort' ? 'background:#34d399;color:#000;border:1px solid #34d399;padding:9px 12px;border-radius:6px;font-family:\'JetBrains Mono\',monospace;font-size:12px;font-weight:700;cursor:pointer' : 'background:#18181b;color:#a1a1aa;border:1px solid rgba(255,255,255,.14);padding:9px 12px;border-radius:6px;font-family:\'JetBrains Mono\',monospace;font-size:12px;cursor:pointer', onSelect: () => this.setVipDemoSector('resort') },
+      { id: 'resort-30p', label: '🏨 Resort 30p (Model)', style: s.vipDemoSector === 'resort-30p' ? 'background:#34d399;color:#000;border:1px solid #34d399;padding:9px 12px;border-radius:6px;font-family:\'JetBrains Mono\',monospace;font-size:12px;font-weight:700;cursor:pointer' : 'background:#18181b;color:#a1a1aa;border:1px solid rgba(255,255,255,.14);padding:9px 12px;border-radius:6px;font-family:\'JetBrains Mono\',monospace;font-size:12px;cursor:pointer', onSelect: () => this.setVipDemoSector('resort-30p') }
     ];
 
     const vipDemoExpiryOptions = [

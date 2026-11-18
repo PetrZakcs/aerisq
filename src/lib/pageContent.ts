@@ -332,7 +332,7 @@ export const offeringTrainingContent: ByLang<PgDetailContent> = {
       { val: "4 hodiny", lbl: "K funkčnímu prototypu", sub: "Přímo na workshopu postavíme funkční nástroj nad vašimi tabulkami či výkresy" },
       { val: "100 %", lbl: "Záruka kreditu na vývoj", sub: "Celá cena workshopu se v plné výši odečte z navazujícího 14denního pilotu" },
       { val: "Lokálně", lbl: "Privátní běh modelů", sub: "Ukázka lokálních open modelů (Llama / DeepSeek), kdy data neodcházejí na internet" },
-      { val: "ČVUT & UK", lbl: "Inženýři, ne teoretici", sub: "Přednáší inženýři, kteří AI systémy denně staví a integrují do podnikového ERP" },
+      { val: "Inženýři", lbl: "Praktici, ne teoretici", sub: "Přednáší inženýři, kteří AI systémy denně staví a integrují do podnikového ERP" },
     ],
     strip: [
       { k: "Žádné obecné kurzy", pre: "Žádné generické povídání o ChatGPT → ", bold: "práce s vašimi tabulkami, výkresy a ERP daty" },
@@ -348,7 +348,7 @@ export const offeringTrainingContent: ByLang<PgDetailContent> = {
       problem: "Typická situace: technolog ručně přepisuje rozměry a tolerance z každého výkresu do Excelu a zákazník na nabídku čeká několik dní. Kolik času to stojí právě vás, spočítáme na workshopu z vašich poptávek.",
       solution: "Cíl workshopu: funkční prototyp, který z PDF výkresu připraví strukturovaná data pro kalkulační modul ERP. Přesnost ověříme přímo na vašem vzorku a výsledek je podklad pro rozhodnutí o 14denním pilotu.",
       tags: [
-        "ČVUT & MFF UK inženýři",
+        "Praktičtí AI inženýři",
         "Lokální modely (Llama / DeepSeek)",
         "100% kredit na pilot",
         "Podpis NDA předem",
@@ -429,7 +429,7 @@ export const offeringTrainingContent: ByLang<PgDetailContent> = {
       { val: "4 Hours", lbl: "To a working prototype", sub: "Build a functional AI prototype on your spreadsheets or blueprints during the session" },
       { val: "100%", lbl: "Implementation Credit", sub: "The full workshop fee is credited toward subsequent production engineering" },
       { val: "Local", lbl: "Private model runtime", sub: "Demonstration of open local models (Llama / DeepSeek) with no data sent to the internet" },
-      { val: "CTU & UK", lbl: "Engineers, not theorists", sub: "Delivered by engineers who build and integrate production AI systems into ERP daily" },
+      { val: "Engineers", lbl: "Practitioners, not theorists", sub: "Delivered by engineers who build and integrate production AI systems into ERP daily" },
     ],
     strip: [
       { k: "Zero generic theory", pre: "No generic ChatGPT lectures → ", bold: "working with your spreadsheets, CAD drawings, and ERP data" },
@@ -445,7 +445,7 @@ export const offeringTrainingContent: ByLang<PgDetailContent> = {
       problem: "A typical situation: an engineer retypes dimensions and tolerances from every drawing into a spreadsheet and the customer waits days for a quote. How much time this costs you we calculate in the workshop from your own RFQs.",
       solution: "Workshop goal: a working prototype that turns a PDF drawing into structured data for the ERP quoting module. We check accuracy on your own sample, and the result is the basis for deciding on a 14-day pilot.",
       tags: [
-        "CTU & Charles University Engineers",
+        "Production AI Engineers",
         "Local Open Models (Llama / DeepSeek)",
         "100% Pilot Credit",
         "Bilateral NDA",
@@ -729,7 +729,7 @@ export const realestateContent: ByLang<PgDetailContent> = {
       { k: "Stavby ve 3D", pre: "Fotky z mobilu od lidí na stavbě se složí do 3D modelu → ", bold: "stav staveniště bez cesty na místo" },
     ],
     pillars: [
-      { tag: "Akvizice a katastr", title: "První prověření parcel a vyhledávání příležitostí", desc: "Kontinuální monitoring ČÚZK, insolvencí a dražeb. Automatické generování akvizičního listu s rozpadem vlastnických podílů, břemen, parcelních hranic a cenových map.", items: ["Stažení LV a geometrických plánů z ČÚZK", "Záplavové území, reliéf a sklon terénu přes naši technologii PhasQ", "Inženýrské vyhodnocení vhodnosti ke stavbě a akviziční list pro váš tým"] },
+      { tag: "Akvizice a katastr", title: "První prověření parcel a vyhledávání příležitostí", desc: "Kontinuální monitoring ČÚZK, insolvencí a dražeb. Automatické generování akvizičního listu s rozpadem vlastnických podílů, břemen, parcelních hranic a cenových map.", items: ["Stažení LV a geometrických plánů z ČÚZK", "Záplavové území, reliéf a sklon terénu přes technologii PhasQ (partnerská firma)", "Inženýrské vyhodnocení vhodnosti ke stavbě a akviziční list pro váš tým"] },
       { tag: "Rozpočty a stavba", title: "Výkazy výměr, kontrola subdodavatelů a mobilní deník", desc: "AI parser srovná výkazy výměr a nabídky subdodavatelů (RTS, KROS, Excel), odhalí chybějící položky a stavbyvedoucí diktuje deník hlasem přímo na staveništi.", items: ["Automatická extrakce položek rozpočtu z PDF a Excelu", "Porovnání nabídkových cen subdodavatelů a odchylek", "Hlasový stavební deník a 3D model z fotek z mobilu či dronu"] },
       { tag: "Poptávky a prodej", title: "AI agent pro zpracování poptávek zájemců", desc: "RAG nad kartami projektů, ceníky a dostupností jednotek. Připraví odpovědi na běžné dotazy a makléřům předává poptávky s doplněnými údaji.", items: ["Odpovědi na dispozice, standardy a ceny", "Kvalifikace poptávky před předáním makléři", "Automatická synchronizace s firemním CRM"] },
       { tag: "Dokumentace a právo", title: "AI agent nad projektovou a smluvní dokumentací", desc: "Sémantické vyhledávání ve smlouvách o dílo, stavebních povoleních a kolaudačních rozhodnutích. Právní i technický tým rychleji najde potřebné klauzule.", items: ["Vyhledávání ve smlouvách a stavebních povoleních", "Technické listy jednotek a subdodávek na jednom místě", "Historie verzí, dodatků a schvalovacích protokolů"] },
@@ -778,7 +778,7 @@ export const realestateContent: ByLang<PgDetailContent> = {
       { k: "Sites in 3D", pre: "Phone photos from the site are assembled into a 3D model → ", bold: "site status without a site visit" },
     ],
     pillars: [
-      { tag: "Acquisitions & Land", title: "Cadastral Due-Diligence and Parcel Scouting", desc: "Automated monitoring of public auctions, insolvencies, and land registry records. Instant generation of acquisition memos with owner breakdowns, zoning constraints, and spatial price trends.", items: ["Automated Land Registry (CUZK) extract & GIS polygon retrieval", "Flood zone, terrain relief and slope via our PhasQ technology", "Engineering suitability assessment and acquisition memo for your team"] },
+      { tag: "Acquisitions & Land", title: "Cadastral Due-Diligence and Parcel Scouting", desc: "Automated monitoring of public auctions, insolvencies, and land registry records. Instant generation of acquisition memos with owner breakdowns, zoning constraints, and spatial price trends.", items: ["Automated Land Registry (CUZK) extract & GIS polygon retrieval", "Flood zone, terrain relief and slope via PhasQ technology (partner company)", "Engineering suitability assessment and acquisition memo for your team"] },
       { tag: "Estimates & Jobsite", title: "Bill of Quantities, Sub-Contractor Audits & Mobile Logs", desc: "AI parser cross-checks sub-contractor estimates (RTS, KROS, Excel), flags omissions and budget deviations, and site managers dictate logs by voice directly on site.", items: ["Itemized extraction from PDF and Excel budget sheets", "Side-by-side comparison of contractor bids and variance detection", "Hands-free voice site log with 3D model from ordinary phone photos or drones"] },
       { tag: "Inquiries & Sales", title: "AI Inbound Qualifier for Buyer Inquiries", desc: "RAG over project spec books, unit price sheets, and real-time inventory. Prepares answers to common questions and hands brokers inquiries with the details filled in.", items: ["Instant answers on layout, standards, and finishing options", "Lead qualification before broker handoff", "Two-way synchronization with existing CRM systems"] },
       { tag: "Legal & Engineering", title: "Semantic Search Across Permits & Contracts", desc: "Instant RAG querying over building permits, contractor master agreements, and technical data sheets. Legal and project teams retrieve clauses without delaying site engineers.", items: ["Semantic retrieval across permits, contracts, and addenda", "Unified repository of unit technical spec sheets", "Comprehensive version history and change audit trails"] },

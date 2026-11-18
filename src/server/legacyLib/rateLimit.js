@@ -27,6 +27,31 @@ function hashIp(ip) {
   return crypto.createHash('sha256').update(ip).digest('hex');
 }
 
+const memoryHitMap = new Map();
+let lastCleanup = Date.now();
+
+function checkMemoryLimit(key, maxHits, windowMs) {
+  const now = Date.now();
+  if (now - lastCleanup > 300000) {
+    lastCleanup = now;
+    for (const [k, timestamps] of memoryHitMap.entries()) {
+      const active = timestamps.filter((t) => now - t < windowMs);
+      if (active.length === 0) {
+        memoryHitMap.delete(k);
+      } else {
+        memoryHitMap.set(k, active);
+      }
+    }
+  }
+  const timestamps = (memoryHitMap.get(key) || []).filter((t) => now - t < windowMs);
+  if (timestamps.length >= maxHits) {
+    return false;
+  }
+  timestamps.push(now);
+  memoryHitMap.set(key, timestamps);
+  return true;
+}
+
 // Core check, keyed by an arbitrary already-hashed string -- lets callers rate-limit by something
 // other than caller IP (see checkRateLimitByEmail below, used to stop someone email-bombing one
 // specific address from many different IPs, which plain IP-based limiting can't catch).
@@ -34,16 +59,21 @@ function hashIp(ip) {
 // Fails OPEN on any error talking to Supabase — a broken rate limiter must never itself take down
 // a public form that was working fine before this existed.
 async function checkRateLimitByKey(keyHash, action, { maxHits = DEFAULT_MAX_HITS, windowMinutes = DEFAULT_WINDOW_MINUTES } = {}) {
+  const windowMs = windowMinutes * 60000;
+  const cacheKey = `${action}:${keyHash}`;
+
+  // Layer 1: In-memory fast drop
+  if (!checkMemoryLimit(cacheKey, maxHits, windowMs)) {
+    return false;
+  }
+
   try {
-    const sinceIso = new Date(Date.now() - windowMinutes * 60000).toISOString();
+    const sinceIso = new Date(Date.now() - windowMs).toISOString();
     const recent = await selectRows(
       'rate_limit_hits',
       `select=id&key_hash=eq.${keyHash}&action=eq.${encodeURIComponent(action)}&created_at=gte.${encodeURIComponent(sinceIso)}`
     );
     if (recent.length >= maxHits) return false;
-    // Record this attempt regardless of outcome (including ones the caller's own validation later
-    // rejects as invalid input) -- a script hammering the endpoint with garbage payloads should
-    // still get throttled, not get a free pass because every individual payload was malformed.
     await insertRow('rate_limit_hits', { key_hash: keyHash, action });
     return true;
   } catch (e) {

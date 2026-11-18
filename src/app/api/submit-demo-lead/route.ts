@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { demoLeadSchema } from '@/server/validation';
 import { checkRateLimit } from '@/server/rateLimit';
+import { validateRequestSecurity } from '@/server/security';
 import { insertRow } from '@/server/supabase';
 import { sendEmail } from '@/server/resend';
 import { escapeHtml, formatTableRow } from '@/server/text';
@@ -8,6 +9,9 @@ import { syncLeadToGoogleSheets } from '@/server/googleSheets';
 import { extractGeoLocation } from '@/server/geo';
 
 export async function POST(request: Request) {
+  const securityError = validateRequestSecurity(request);
+  if (securityError) return securityError;
+
   if (!(await checkRateLimit(request, 'submit-demo-lead'))) {
     return NextResponse.json({ error: 'rate_limited' }, { status: 429 });
   }

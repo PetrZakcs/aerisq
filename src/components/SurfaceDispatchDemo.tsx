@@ -129,9 +129,9 @@ const SCENARIOS: RoofScenario[] = [
   {
     key: "hradec-rental",
     type: "scaffolding",
-    badge: { cs: "PŮJČOVNA LEŠENÍ", en: "SCAFFOLDING RENTAL" },
-    title: { cs: "Půjčovna lešení · Fasádní rámové 320 m²", en: "Scaffolding Rental · Modular facade set 320 m²" },
-    shortTitle: { cs: "Hradec · Rámové lešení 320 m²", en: "Hradec · Scaffolding 320 m²" },
+    badge: { cs: "ZÁPŮJČKA LEŠENÍ", en: "JOBSITE SCAFFOLDING" },
+    title: { cs: "Zápůjčka techniky na akci · Fasádní rámové 320 m²", en: "Jobsite Scaffolding Allocation · Modular facade set 320 m²" },
+    shortTitle: { cs: "Hradec · Zápůjčka lešení 320 m²", en: "Hradec · Scaffolding 320 m²" },
     address: "Hradec Králové – revitalizace fasády (#2026-03)",
     cadastreCode: "Městská zóna KÚ Hradec Králové · smlouva #2026-041",
     photoUrl: "/assets/dispatch/scaffolding-hradec.jpg",
@@ -712,8 +712,8 @@ export default function SurfaceDispatchDemo({ lang }: { lang: Lang }) {
                                 ? "Real Site Photograph + Calibrated 3D LiDAR Projection"
                                 : "Reálná fotografie objektu + Kalibrovaná 3D LiDAR projekce"
                               : isEn
-                                ? "LiDAR DMR 5G Elevation Mesh + Cadastral Polygon (True 3D Surface)"
-                                : "LiDAR DMR 5G Výškový model + Katastrální polygon (Reálná 3D plocha)"
+                                ? "LiDAR DMP 1G Surface Mesh + Cadastral Polygon (True 3D Surface)"
+                                : "LiDAR DMP 1G Model povrchu + Katastrální polygon (Reálná 3D plocha)"
                             : isEn
                               ? "Standard 2D Cadastral Footprint (Underestimated Flat Area)"
                               : "Standardní 2D půdorys z katastru (Podstřelená plochá výměra)"}
@@ -1100,7 +1100,7 @@ export default function SurfaceDispatchDemo({ lang }: { lang: Lang }) {
 
                               {/* Ridge label above photo */}
                               <text x="290" y="24" fill="#ffffff" fontSize="11" fontFamily="'Geist Mono', monospace" fontWeight="700">
-                                Hřeben střechy: 284 m n.m. (ČÚZK DMR 5G)
+                                Hřeben střechy: 284 m n.m. (ČÚZK DMP 1G)
                               </text>
                             </g>
                           ) : (
@@ -1257,7 +1257,7 @@ export default function SurfaceDispatchDemo({ lang }: { lang: Lang }) {
                         </>
                       )}
 
-                      {/* SCENARIO 3: SCAFFOLDING (Půjčovna lešení Hradec) - Calibrated to exact frontal scaffolding in scaffolding-hradec.jpg */}
+                      {/* SCENARIO 3: SCAFFOLDING (Zápůjčka lešení Hradec) - Calibrated to exact frontal scaffolding in scaffolding-hradec.jpg */}
                       {scenario.type === "scaffolding" && (
                         <g>
                           {/* 5 Working Platform Levels: Perfectly horizontal lines running across the real platforms from x:106 to x:615 */}
@@ -1782,7 +1782,7 @@ export default function SurfaceDispatchDemo({ lang }: { lang: Lang }) {
             </div>
 
             <div>
-              <dt>{isEn ? "3D LiDAR Area (DMR 5G)" : "Reálná 3D plocha (LiDAR)"}</dt>
+              <dt>{isEn ? "3D LiDAR Area (DMP 1G)" : "Reálná 3D plocha (LiDAR DMP 1G)"}</dt>
               <dd className="gi-fact is-flag" style={{ color: "#34d399", fontWeight: 700 }}>
                 {scenario.realArea3D} m² ({scenario.pitchAngle > 0 ? `sklon ${scenario.pitchAngle}°` : "sklon 2,0°"})
               </dd>
