@@ -238,31 +238,6 @@ export default async function CaseStudiesPage({
                         {t.readCaseStudyCta}
                       </Link>
                     )}
-                    {"demoUrl" in cs && cs.demoUrl && !isLockedHref(cs.demoUrl as string) && (
-                      <Link
-                        href={cs.demoUrl as string}
-                        className="card-link-above"
-                        style={{
-                          display: "inline-flex",
-                          alignItems: "center",
-                          gap: 8,
-                          padding: "9px 12px",
-                          borderRadius: 6,
-                          background: "rgba(52,211,153,.08)",
-                          border: "1px solid rgba(52,211,153,.35)",
-                          color: accent,
-                          fontWeight: 700,
-                          fontSize: 12.5,
-                          textDecoration: "none",
-                          fontFamily: "'Geist', sans-serif",
-                          boxShadow: "0 0 16px rgba(52,211,153,.15)",
-                          transition: "all .15s ease",
-                        }}
-                      >
-                        <span style={{ width: 6, height: 6, borderRadius: "50%", background: accent, boxShadow: `0 0 6px ${accent}` }} />
-                        <span>{t.liveDemoCta}</span>
-                      </Link>
-                    )}
                   </div>
                 </div>
               </SpotlightCard>

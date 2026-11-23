@@ -14,8 +14,8 @@ export default function AboutPeople({ t }: { t: ReturnType<typeof getDictionary>
       role: isEn ? "AI ARCHITECTURE & FINOPS" : "AI ARCHITEKTURA & FINOPS",
       title: isEn ? "Tailored Models & Token Cost Caching" : "Architektura modelů & Tokenová ekonomika",
       desc: isEn
-        ? "Architecture optimized for low monthly operating costs. We feed models only the necessary data, utilizing prompt-caching to return fast responses with predictable expenses."
-        : "Architektura optimalizovaná pro minimální měsíční náklady. Modelům předáváme pouze podstatná data a díky prompt-cachingu vracíme odpovědi během sekund s minimálními provozními náklady.",
+        ? "Architecture tuned for minimal operating costs. Prompt-caching delivers sub-second responses with predictable token expenses."
+        : "Architektura optimalizovaná pro minimální náklady. Díky prompt-cachingu vrací model odpovědi během sekund za zlomky běžné ceny.",
       icon: (
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke={accent} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <circle cx="12" cy="12" r="3" />
@@ -37,8 +37,8 @@ export default function AboutPeople({ t }: { t: ReturnType<typeof getDictionary>
       role: isEn ? "STARTUP ROOTS & PRODUCT PRAXIS" : "PRODUKTOVÁ PRAXE & VÝVOJ",
       title: isEn ? "Team with Startup & Product Roots" : "Tým se zkušeností ze startupů a produktového vývoje",
       desc: isEn
-        ? "We have hands-on experience building software products from scratch, from the Speaso speech-therapy mobile application to the partner geodata platform PhasQ. We work directly with business leadership, deploy rapidly, and focus on measurable financial return."
-        : "Máme reálnou zkušenost se stavbou softwarových produktů od nuly – od mobilní logopedické aplikace Speaso až po partnerský geodatový projekt PhasQ. S vedením firem pracujeme napřímo, nasazujeme v řádu dnů a soustředíme se na měřitelnou finanční návratnost.",
+        ? "Hands-on experience building software from scratch (Speaso, partner geodata platform PhasQ). Direct communication and fast delivery."
+        : "Reálná zkušenost se stavbou softwaru od nuly (Speaso, partnerský PhasQ). S vedením pracujeme napřímo, s důrazem na rychlost a návratnost.",
       icon: (
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke={accent} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <polygon points="12 2 2 7 12 12 22 7 12 2" />
@@ -54,8 +54,8 @@ export default function AboutPeople({ t }: { t: ReturnType<typeof getDictionary>
       role: isEn ? "SECURITY & ERP INTEGRATION" : "BEZPEČNOST & INTEGRACE",
       title: isEn ? "Enterprise Perimeter & Non-Invasive ERP Sync" : "Zabezpečení dat & Napojení do ERP",
       desc: isEn
-        ? "Secure connection to existing systems (Pohoda, Helios, Karl, POS, SQL). Enterprise perimeter defense, Zero Data Retention agreements, and strict GDPR adherence."
-        : "Zabezpečené propojení do stávajících systémů (Pohoda, Helios, Karl, POS, SQL). Ochrana podnikového perimetru, nulové ukládání dat a plný soulad s GDPR.",
+        ? "Secure connection to existing systems (Pohoda, Helios, Karl, POS, SQL). Zero Data Retention agreements and full GDPR compliance."
+        : "Zabezpečené konektory do stávajících systémů (Pohoda, Helios, Karl, POS, SQL). Ochrana perimetru, nulové ukládání dat a plný soulad s GDPR.",
       icon: (
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke={accent} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
@@ -69,8 +69,8 @@ export default function AboutPeople({ t }: { t: ReturnType<typeof getDictionary>
       role: isEn ? "DESIGN & TEAM ADOPTION" : "DESIGN & ADOPCE V PROVOZU",
       title: isEn ? "Interfaces Built for Staff Adoption" : "Rozhraní pro personál & Schvalování na 1 klik",
       desc: isEn
-        ? "Product standards from STRV Design Academy focused on intuitive, fast review interfaces. Staff approve actions in 1 click, minimizing training friction across field and office teams."
-        : "Standardy ze STRV Design Academy zaměřené na intuitivní schvalování. Pracovníci autorizují výstupy na 1 klik, což odstraňuje bariéry při zaškolení personálu v provozu.",
+        ? "UI standards from STRV Design Academy. Staff approve outputs in 1 click, minimizing training friction across operations."
+        : "Standardy ze STRV Design Academy pro intuitivní práci. Personál autorizuje výstupy na 1 klik bez zdlouhavého zaškolování.",
       icon: (
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke={accent} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <rect x="2" y="7" width="20" height="14" rx="2" />

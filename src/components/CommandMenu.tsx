@@ -50,58 +50,6 @@ export default function CommandMenu({
       tag: "ROI",
     },
 
-    // 2D Interactive Demos
-    {
-      id: "demo-mfg",
-      category: isCs ? "Interaktivní 2D dema" : "Interactive 2D Demos",
-      title: isCs ? "Strojírenství & CNC: Kalkulace a výkresy" : "Machining & CNC: Quoting & Drawing Parser",
-      subtitle: isCs ? "Vytěžování rozměrů z PDF výkresů a schvalovací panel" : "PDF blueprint extraction and technologist approval",
-      href: isCs ? "/demo/strojirenstvi" : "/demo/strojirenstvi?lang=en",
-      tag: "2D DEMO",
-    },
-    {
-      id: "demo-ecom",
-      category: isCs ? "Interaktivní 2D dema" : "Interactive 2D Demos",
-      title: isCs ? "E-commerce & Sklad: Balíkobot a expedice" : "E-Commerce: Courier Dispatch & Returns",
-      subtitle: isCs ? "Wave picking, ZPL tisk štítků a automatické vratky" : "Wave picking, 1.2s Zebra label print and returns",
-      href: isCs ? "/demo/ecommerce" : "/demo/ecommerce?lang=en",
-      tag: "2D DEMO",
-    },
-    {
-      id: "demo-resort",
-      category: isCs ? "Interaktivní 2D dema" : "Interactive 2D Demos",
-      title: isCs ? "Resort & Hotelnictví: AI concierge & Gastro" : "Hospitality & Resort: Multilingual Concierge",
-      subtitle: isCs ? "24/7 pošta pro hosty ve 30+ jazycích a OCR dodáků" : "24/7 guest communication and mobile delivery OCR",
-      href: isCs ? "/demo/resort" : "/demo/resort?lang=en",
-      tag: "2D DEMO",
-    },
-    {
-      id: "demo-dev",
-      category: isCs ? "Interaktivní 2D dema" : "Interactive 2D Demos",
-      title: isCs ? "Reality & Development: Akvizice & Katastr" : "Real Estate: Land Registry Screening",
-      subtitle: isCs ? "Due-diligence ČÚZK, vlastnická struktura a yield" : "Cadastral due diligence, easements and NOI yield",
-      href: isCs ? "/demo/developer" : "/demo/developer?lang=en",
-      tag: "2D DEMO",
-    },
-
-    // 3D Digital Twins (WebGL)
-    {
-      id: "twin-mfg",
-      category: isCs ? "3D digitální dvojčata (WebGL)" : "3D Digital Twins (WebGL)",
-      title: isCs ? "3D digitální dvojče CNC dílny" : "3D Digital Twin: CNC Machine Shop",
-      subtitle: isCs ? "Plnohodnotná 3D simulace strojírny v reálném čase" : "Full real-time 3D machine shop simulation",
-      href: "/demo/strojirenstvi-3d.html",
-      tag: "3D WEBGL",
-    },
-    {
-      id: "twin-ecom",
-      category: isCs ? "3D digitální dvojčata (WebGL)" : "3D Digital Twins (WebGL)",
-      title: isCs ? "3D digitální dvojče fulfillment skladu" : "3D Digital Twin: Fulfillment Warehouse",
-      subtitle: isCs ? "Simulace AMR robotů, balicích pásů a expedice" : "Simulation of AMR robots, conveyors and dispatch",
-      href: "/demo/ecommerce-3d.html",
-      tag: "3D WEBGL",
-    },
-
     // Sector Pages
     {
       id: "sec-mfg",

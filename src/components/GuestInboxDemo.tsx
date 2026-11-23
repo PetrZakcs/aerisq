@@ -404,31 +404,6 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
             >
               {isEn ? "3. Shifts, Capacity & Upsell" : "3. Směny, Obsazenost & Wellness"}
             </button>
-            <a
-              href={isEn ? "/demo/resort?lang=en" : "/demo/resort"}
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{
-                fontFamily: "'Geist Mono', monospace",
-                fontSize: 11.5,
-                padding: "7px 13px",
-                borderRadius: 8,
-                border: "1px solid rgba(52,211,153,0.5)",
-                background: "linear-gradient(135deg, rgba(52,211,153,0.18) 0%, rgba(16,185,129,0.08) 100%)",
-                color: "#34d399",
-                textDecoration: "none",
-                fontWeight: 700,
-                display: "inline-flex",
-                alignItems: "center",
-                gap: 6,
-                whiteSpace: "nowrap",
-                flexShrink: 0,
-                minHeight: 34,
-                transition: "all .15s ease",
-              }}
-            >
-              <span>{isEn ? "Open full app (8 modules) ↗" : "Celá aplikace (8 modulů) ↗"}</span>
-            </a>
           </div>
         </div>
 

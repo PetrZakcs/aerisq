@@ -83,11 +83,11 @@ export default async function PilotPage({
       tag: tx("KONEKTIVITA", "CONNECTIVITY"),
       title: tx("Bezpečné napojení na vaše ERP", "Secure connector to your ERP"),
       desc: tx(
-        "Žádná výměna softwaru ani migrace dat. Vytvoříme zabezpečené read-only rozhraní do vašeho stávajícího ERP (Pohoda, Helios, Karl, Gastro POS či interní SQL databáze). Data zůstávají plně pod vaší kontrolou.",
-        "No software replacement or data migration. We build a secure read-only interface to your existing ERP (Helios, Pohoda, POS or internal SQL). Your data remains strictly within your enterprise perimeter.",
+        "Přímé rozhraní do vašeho stávajícího ERP (Pohoda, Helios, Karl, POS, SQL). Bez výměny systémů, data zůstávají u vás.",
+        "Direct interface to your current ERP (Helios, Pohoda, POS, SQL). Zero migration required; data stays inside your perimeter.",
       ),
       points: [
-        tx("Běh v privátním cloudu nebo na vašem serveru", "Runs in private cloud or on-premise hardware"),
+        tx("Běh na vašem serveru nebo v privátním cloudu", "Runs in private cloud or on-premise hardware"),
         tx("GDPR & zero-retention smlouva", "GDPR compliance & zero data retention agreement"),
       ],
     },
@@ -96,12 +96,12 @@ export default async function PilotPage({
       tag: tx("OPTIMALIZACE", "OPTIMIZATION"),
       title: tx("Model vyladěný na 50–100 vašich dokladech", "Model tuned on 50–100 of your real documents"),
       desc: tx(
-        "Žádný obecný chatbot. AI asistenta natrénujeme na vašich reálných historických zakázkách, e-mailech nebo dodacích listech. Díky FinOps architektuře s token-cachingem dosahujeme rychlých odpovědí s minimálními provozními náklady.",
-        "Not a generic bot. The assistant is tuned on your actual historical jobs, inquiries or invoices. FinOps prompt-caching ensures fast responses with negligible token costs.",
+        "Model vyladíme na vašich reálných zakázkách a dokladech. Díky token-cachingu běží systém rychle a s minimálními náklady.",
+        "Tuned on your actual historical jobs and invoices. FinOps prompt-caching delivers fast replies with minimal token costs.",
       ),
       points: [
-        tx("Každé číslo kontrolují validační pravidla a schvaluje váš člověk", "Validation rules verify every number and your team approves it"),
-        tx("Token caching pro minimální měsíční náklady", "Token caching for minimal monthly operating costs"),
+        tx("Automatická validace čísel, schvaluje člověk", "Validation rules verify every number; your team approves"),
+        tx("Token caching pro minimální provozní náklady", "Token caching for minimal monthly operating costs"),
       ],
     },
     {
@@ -109,8 +109,8 @@ export default async function PilotPage({
       tag: tx("KONTROLA & KÓD", "HITL & CODE"),
       title: tx("Schvalovací rozhraní na 1 klik & 100% váš kód", "1-Click human review UI & 100% code ownership"),
       desc: tx(
-        "Člověk má vždy poslední slovo. Asistent připraví kompletní strukturovaný podklad a váš zaměstnanec ho jedním klikem autorizuje k zápisu do ERP. Po úhradě milníků přechází 100 % zdrojového kódu a dokumentace do vašeho vlastnictví bez licenčních poplatků za uživatele.",
-        "A person always keeps final authority. The assistant drafts the structured record and your staff signs off with a single click. After milestone settlement, 100% of source code and docs are yours.",
+        "Asistent připraví podklad, váš člověk ho schválí jedním klikem. Kód i dokumentace jsou po úhradě vaše — bez licencí za uživatele.",
+        "The assistant drafts records; your staff signs off in 1 click. Source code and docs are 100% yours with zero per-seat fees.",
       ),
       points: [
         tx("Human-in-the-loop (HITL) architektura", "Human-in-the-loop (HITL) control plane"),
@@ -134,7 +134,7 @@ export default async function PilotPage({
     {
       k: tx("Cena & Investice", "Cost & Terms"),
       them: tx("200 000+ Kč bez garance a s častými vícepracemi", "200,000+ CZK with frequent scope creep and budget overruns"),
-      us: tx("25 000 Kč fixně · 100% částky se odečte z implementace", "25,000 CZK fixed · 100% credited to full deployment"),
+      us: tx("25 000 Kč fixně · 100% zápočet do implementace", "25,000 CZK fixed · 100% credited to full deployment"),
     },
     {
       k: tx("Dopad na vaše systémy", "Impact on existing systems"),
@@ -144,7 +144,7 @@ export default async function PilotPage({
     {
       k: tx("Vlastnictví kódu a licencování", "Code ownership & Licences"),
       them: tx("Kód zůstává dodavateli, platíte licence za každého uživatele", "Vendor retains code; you pay perpetual per-user licences"),
-      us: tx("Kód i dokumentace jsou 100% vaše, žádné poplatky za uživatele", "Source code and docs are 100% yours; zero per-seat fees"),
+      us: tx("Kód je 100% váš, žádné poplatky za uživatele", "Source code and docs are 100% yours; zero per-seat fees"),
     },
   ];
 
@@ -155,8 +155,8 @@ export default async function PilotPage({
       tag: tx("INFRASTRUKTURA", "INFRASTRUCTURE"),
       title: tx("Bezpečné napojení na stávající systémy", "Secure connection to your existing systems"),
       desc: tx(
-        "Zřídíme zabezpečené read-only rozhraní k vašemu ERP / databázi a nastavíme privátní prostředí s nulovým ukládáním dat.",
-        "We set up a secure read-only interface to your ERP/database and configure an isolated zero-retention environment.",
+        "Zřídíme zabezpečené rozhraní k vašemu ERP a nastavíme privátní prostředí s nulovým ukládáním dat.",
+        "We set up a secure read-only interface to your ERP and configure an isolated zero-retention environment.",
       ),
     },
     {
@@ -164,8 +164,8 @@ export default async function PilotPage({
       tag: tx("LADĚNÍ", "TUNING"),
       title: tx("Vyladění asistenta na 50–100 vašich dokladech", "Tuning the assistant on 50–100 historical records"),
       desc: tx(
-        "Zprocesujeme vzorek vašich skutečných historických zakázek či dokladů a nastavíme validační pravidla a schvalovací UI.",
-        "We benchmark on your real historical orders or documents, establishing deterministic validation rules and the review UI.",
+        "Vyladíme model na vzorku vašich reálných dokladů a nastavíme schvalovací rozhraní.",
+        "We tune models on your real historical documents, establishing validation rules and the review UI.",
       ),
     },
     {
@@ -173,8 +173,8 @@ export default async function PilotPage({
       tag: tx("STÍNOVÝ PROVOZ", "SHADOW RUN"),
       title: tx("Testování v reálném provozu vedle vašeho týmu", "Live shadow testing alongside your operations team"),
       desc: tx(
-        "Asistent paralelně zpracovává živé zakázky, každá operace má auditní stopu a váš člověk kontroluje výstupy na 1 klik.",
-        "The assistant processes incoming jobs in parallel; every step has an audit log and your staff approves outputs in 1 click.",
+        "Asistent zpracovává živé zakázky vedle vašeho týmu. Výstupy kontrolujete na 1 klik.",
+        "The assistant processes incoming jobs in parallel; your staff approves outputs in 1 click.",
       ),
     },
     {
@@ -182,8 +182,8 @@ export default async function PilotPage({
       tag: tx("PŘEDÁNÍ", "HANDOVER"),
       title: tx("Vyhodnocení akceptačních kritérií & rozhodnutí", "Review against acceptance criteria & decision"),
       desc: tx(
-        "Projdeme přesnost a ušetřený čas. Pokud pokračujete, celých 25 000 Kč se odečte z ceny finální implementace.",
-        "We review accuracy and saved hours. If you continue, the entire 25,000 CZK is credited toward full implementation.",
+        "Vyhodnotíme přesnost a ušetřený čas. Při pokračování se celých 25 000 Kč odečte z implementace.",
+        "We review accuracy and saved hours. If you continue, the entire 25,000 CZK is credited toward implementation.",
       ),
     },
   ];
@@ -193,29 +193,29 @@ export default async function PilotPage({
     {
       q: tx("Co přesně se dá za 14 pracovních dnů postavit?", "What can genuinely be built in 14 business days?"),
       a: tx(
-        "Jeden konkrétní provozní proces: například vytěžování dodacích listů do Gastro POS, automatická kontrola katastrální parcely přes ČÚZK, odbavení vratek do ERP nebo kalkulace nabídky ze strojírenského výkresu. Výsledkem je funkční software na vašich datech, ne prezentace.",
-        "One specific business process: for example delivery note OCR into POS, automated cadastral screening via Czech land registry, customer return processing into ERP, or drawing quoting. The outcome is working production software on your data, not a presentation.",
+        "Jeden konkrétní proces na vašich datech — např. vytěžování dodacích listů do skladu, prověrka parcel z katastru ČÚZK nebo automatizace vratek. Funkční software, žádné slidy.",
+        "One specific business process on your real data: delivery note OCR into POS, cadastral screening via Czech cadastre, or return processing into ERP. Working software, not slides.",
       ),
     },
     {
       q: tx("Jak funguje cena 25 000 Kč a zápočet do implementace?", "How does the 25,000 CZK fee and implementation credit work?"),
       a: tx(
-        "Cena 25 000 Kč pokrývá analýzu vašich potřeb, napojení systémů a 14 dní vývoje. Pokud se po vyhodnocení rozhodnete systém nasadit trvale, celých 25 000 Kč vám 100% odečteme z ceny navazující implementace. Pokud nepokračujete, nemáte žádné další závazky.",
-        "The 25,000 CZK fee covers process mapping, ERP connection and 14 days of engineering. If you decide to roll out permanently, the full 25,000 CZK is credited against full implementation. If you stop, you have zero further obligation.",
+        "Fixních 25 000 Kč pokrývá analýzu, napojení systémů i 14 dní vývoje. Při navazující realizaci celou částku 100% odečteme. Pokud nepokračujete, nic dalšího neplatíte.",
+        "The 25,000 CZK fee covers analysis, ERP connection, and 14 days of engineering. The full amount is credited if you continue; if you stop, you owe nothing more.",
       ),
     },
     {
       q: tx("Musíme kvůli pilotu měnit naše stávající ERP?", "Do we need to replace our current ERP or software?"),
       a: tx(
-        "Nikoli. Asistivní AI stavíme na principech non-invasive integrace — napojujeme se na rozhraní stávajících systémů (Pohoda, Helios, Karl, Gastro POS, webové API či SQL). Vaše osvědčené procesy a zvyklosti týmu zůstávají.",
-        "No. We build assistive AI on non-invasive integration principles—connecting to existing APIs, databases, or exports (Helios, Pohoda, POS, SQL). Your team's established workflows remain undisturbed.",
+        "Ne. Napojujeme se přímo na rozhraní stávajícího softwaru (Pohoda, Helios, Karl, POS, SQL). Vaše osvědčené systémy i zvyklosti týmu zůstávají.",
+        "No. We connect directly to your existing systems (Helios, Pohoda, POS, SQL). Your team's established workflows remain undisturbed.",
       ),
     },
     {
       q: tx("Jak jsou chráněna naše firemní data?", "How is our proprietary business data protected?"),
       a: tx(
-        "Vaše data se nikdy nepoužívají k trénování veřejných jazykových modelů. Nasazujeme v privátním zabezpečeném prostředí s přísnou smlouvou o nulovém ukládání (zero-retention), případně přímo na vaší interní infrastruktuře. Podpis NDA před předáním jakýchkoliv podkladů je samozřejmostí.",
-        "Your data is never used to train public foundation models. We deploy in secure private environments with zero-retention guarantees, or directly on your own infrastructure. A bilateral NDA is signed before any data is shared.",
+        "Garantujeme nulové ukládání dat (Zero Data Retention) v souladu s GDPR. Modely se na vašich datech netrénují. Pro citlivá data provozujeme modely přímo na vašem serveru. Samozřejmostí je NDA.",
+        "We guarantee Zero Data Retention under GDPR; your data is never used to train public models. For sensitive data, models run on your server. An NDA is standard.",
       ),
     },
   ];

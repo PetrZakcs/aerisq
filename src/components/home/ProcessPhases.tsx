@@ -21,8 +21,8 @@ const PHASES: PhaseItem[] = [
     badge: { cs: "20 MIN", en: "20 MIN" },
     title: { cs: "Konzultace nad jedním procesem", en: "Consultation on One Process" },
     desc: {
-      cs: "Projdeme s vámi jeden konkrétní proces, který vás stojí nejvíc času, a na rovinu řekneme, zda má smysl ho automatizovat. Na hovoru mluvíte přímo s tím, kdo vám řešení postaví.",
-      en: "We go through one specific process that costs you the most time and tell you straight whether automating it makes sense. On the call, you talk directly with the engineer who builds your solution.",
+      cs: "Projdeme proces, který vás stojí nejvíc času, a na rovinu řekneme proveditelnost. Mluvíte přímo s inženýry, kteří řešení staví.",
+      en: "We review the process that costs you the most time and assess feasibility upfront. You talk directly with the engineers building it.",
     },
     output: {
       cs: "Jasné doporučení: pokračovat, nebo ne",
@@ -34,8 +34,8 @@ const PHASES: PhaseItem[] = [
     badge: { cs: "SOUČÁST PILOTU", en: "PART OF THE PILOT" },
     title: { cs: "Analýza potřeb", en: "Needs Analysis" },
     desc: {
-      cs: "Podíváme se na vaše data a na to, jak se napojit na systémy, které už používáte. Domluvíme se písemně, co má pilot umět a podle čeho ho převezmete.",
-      en: "We look at your data and at how to connect to the systems you already use. We agree in writing what the pilot must do and how you will accept it.",
+      cs: "Prověříme data a napojení na vaše systémy. Písemně stanovíme přesný rozsah pilotu a akceptační kritéria.",
+      en: "We inspect your data and system connectors, agreeing in writing on scope and exact acceptance criteria.",
     },
     output: {
       cs: "Rozsah pilotu a akceptační kritéria",
@@ -47,12 +47,12 @@ const PHASES: PhaseItem[] = [
     badge: { cs: "25 000 KČ · 14 DNÍ", en: "25,000 CZK · 14 DAYS" },
     title: { cs: "14denní pilot na vašich datech", en: "14-Day Pilot on Your Data" },
     desc: {
-      cs: "Postavíme asistivní AI pro jeden proces a napojíme ji na vaše stávající systémy bez jejich výměny. Pracuje vedle vašich lidí na skutečných zakázkách a každý výstup schvaluje člověk.",
-      en: "We build a working assistant for one process and connect it to your existing systems without replacing them. It works next to your people on real jobs, and a person approves every output.",
+      cs: "Postavíme asistivní AI pro 1 proces nad vaším ERP. Pracuje v ostrém provozu a každý výstup schvaluje člověk.",
+      en: "We deploy assistive AI for 1 process over your ERP. It runs live in shadow mode with 1-click human sign-off.",
     },
     output: {
-      cs: "Funkční automatizace, cena se odečte z implementace",
-      en: "A working automation, price credited to the build",
+      cs: "Funkční automatizace, 100% zápočet ceny",
+      en: "Working automation, 100% price credited",
     },
     highlight: true,
   },
@@ -61,12 +61,12 @@ const PHASES: PhaseItem[] = [
     badge: { cs: "KÓD JE VÁŠ", en: "YOUR CODE" },
     title: { cs: "Provoz a další procesy", en: "Operation and Further Processes" },
     desc: {
-      cs: "Když pilot splní dohodnutá kritéria, zaškolíme lidi a podle vašeho rozhodnutí přidáme další proces. Kód a dokumentace jsou po úhradě milníků vaše, pro provoz nabízíme doporučený model servisní podpory (SLA).",
-      en: "Once the pilot meets the agreed criteria, we train your people and, if you decide so, add the next process. Code and documentation are yours after milestone payment, with a recommended support contract (SLA) for production.",
+      cs: "Po splnění kritérií zaškolíme tým a nasadíme další proces. Kód je po úhradě 100% váš, pro provoz nabízíme SLA.",
+      en: "Once accepted, we onboard your team and scale. Source code is 100% yours, with an optional SLA for support.",
     },
     output: {
-      cs: "Zaškolený tým, váš kód a doporučené SLA",
-      en: "A trained team, your code and recommended SLA",
+      cs: "Zaškolený tým, váš kód a volitelné SLA",
+      en: "Trained team, full code ownership & SLA",
     },
   },
 ];

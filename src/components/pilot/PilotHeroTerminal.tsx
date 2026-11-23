@@ -84,7 +84,7 @@ const SCENARIOS: Scenario[] = [
     erpTarget: "ERP Zakázky · Fio Banka QR platba",
     extractedFields: [
       { label: { cs: "Kalkulace prací", en: "Cost Estimate" }, value: "48 500 Kč bez DPH (151 Kč/m²)", verified: true },
-      { label: { cs: "Doporučená technika", en: "Allocated Equipment" }, value: "Vysokotlaký čistič 250 bar + zvedací plošina", verified: true },
+      { label: { cs: "Doporučená technika", en: "Allocated Equipment" }, value: "Tlaková mycí souprava + zvedací plošina", verified: true },
       { label: { cs: "Generovaná záloha 50 %", en: "50% Advance Invoice" }, value: "27 160 Kč vč. DPH (QR SPAYD vygenerován)", verified: true },
       { label: { cs: "Slot v dispečinku", en: "Dispatch Slot" }, value: "14.–15. 4. 2026 (kapacita týmu B volná)", verified: true },
     ],

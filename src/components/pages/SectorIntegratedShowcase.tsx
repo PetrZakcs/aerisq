@@ -219,9 +219,7 @@ export default function SectorIntegratedShowcase({ sector, lang }: SectorIntegra
               </div>
 
               <a
-                href="/demo/strojirenstvi-3d.html"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="#audit"
                 style={{
                   display: "inline-flex",
                   alignItems: "center",
@@ -238,7 +236,7 @@ export default function SectorIntegratedShowcase({ sector, lang }: SectorIntegra
                   whiteSpace: "nowrap",
                 }}
               >
-                <span>{isEn ? "Launch Full 3D Twin (WebGL) →" : "Otevřít celoobrazovkové 3D demo →"}</span>
+                <span>{isEn ? "Book 20-min technical review →" : "Předvedeme na 20min konzultaci →"}</span>
               </a>
             </div>
 
@@ -389,9 +387,7 @@ export default function SectorIntegratedShowcase({ sector, lang }: SectorIntegra
               </div>
 
               <a
-                href="/demo/ecommerce-3d.html"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="#audit"
                 style={{
                   display: "inline-flex",
                   alignItems: "center",
@@ -408,7 +404,7 @@ export default function SectorIntegratedShowcase({ sector, lang }: SectorIntegra
                   whiteSpace: "nowrap",
                 }}
               >
-                <span>{isEn ? "Launch Full Warehouse 3D Twin →" : "Otevřít 3D skladové demo →"}</span>
+                <span>{isEn ? "Book 20-min technical review →" : "Předvedeme na 20min konzultaci →"}</span>
               </a>
             </div>
 

@@ -318,11 +318,6 @@ export default function PilotShowcaseRow({ systems, lang }: PilotShowcaseRowProp
               <Link href={`/case-studies/${cs.slug}`} style={{ color: "#fafafa", textDecoration: "none" }}>
                 {isEn ? "See solution →" : "Detail řešení →"}
               </Link>
-              {cs.demo2dUrl && (
-                <Link href={cs.demo2dUrl} style={{ color: accent, textDecoration: "none" }}>
-                  {isEn ? "Try demo →" : "Zkusit demo →"}
-                </Link>
-              )}
             </div>
           </SpotlightCard>
         ))}

@@ -798,11 +798,11 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
         <p style={{ color: "#a1a1aa", fontSize: 14, lineHeight: 1.55, margin: 0, maxWidth: 680 }}>
           {compact
             ? isCs
-              ? "Nechte kontakt a jedním klepnutím vyberte obor. Hned potom si zvolíte termín 20minutové konzultace."
-              : "Leave your contact and pick your industry in one tap. Right after, you choose a slot for the 20-minute consultation."
+              ? "Vyberte obor a termín 20minutové konzultace. Podíváme se na 1 váš proces a řekneme na rovinu, zda má AI smysl."
+              : "Pick your industry and choose a 20-minute consultation slot. We assess feasibility for 1 of your processes."
             : isCs
-              ? "Tři klepnutí a kontakt, hned potom si vyberete termín 20minutové konzultace. Připravíme ji přesně na to, co řešíte vy."
-              : "Answer three quick questions, leave your contact, and pick a calendar slot. We tailor the 20-minute consultation to your workflows."}
+              ? "Vyberte obor a termín 20minutové konzultace. Připravíme ji přesně na to, co v provozu řešíte vy."
+              : "Pick your industry and choose a slot for the 20-minute consultation tailored to your workflow."}
         </p>
       </div>
 
@@ -1163,8 +1163,8 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
                   <polyline points="20 6 9 17 4 12" />
                 </svg>
                 {isCs
-                  ? "20 minut, nezávazně · Podíváme se na 1 váš konkrétní proces a řekneme na rovinu, zda má smysl ho automatizovat a za kolik."
-                  : "20 minutes, non-binding · We will review 1 of your specific processes and tell you upfront whether and for how much it makes sense to automate."}
+                  ? "20 minut, nezávazně · Projdeme 1 konkrétní proces a na rovinu řekneme proveditelnost, úsporu i cenu."
+                  : "20 minutes, non-binding · We assess 1 specific process and give you an honest appraisal of ROI and cost."}
               </p>
               <p className="aqx-note" data-step={String(totalSteps)}>
                 {isCs ? (

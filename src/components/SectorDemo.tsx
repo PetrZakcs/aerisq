@@ -5,9 +5,9 @@ import Link, { useLang } from "@/components/LangLink";
 import { LockedTag } from "@/components/ui/LockedTag";
 import { isLockedHref } from "@/lib/nav";
 
-export type DemoSector = "mfg" | "hosp" | "ecom" | "real";
+export type DemoSector = "surf" | "mfg" | "hosp" | "ecom" | "real";
 
-const SECTOR_ORDER: DemoSector[] = ["hosp", "real", "ecom", "mfg"];
+const SECTOR_ORDER: DemoSector[] = ["surf", "hosp", "real", "ecom"];
 
 interface Field {
   key: string;
@@ -33,6 +33,25 @@ interface SectorConfig {
 }
 
 const SECTORS: Record<DemoSector, SectorConfig> = {
+  surf: {
+    tab: { cs: "Renovace & Analýza povrchů", en: "Surface Analysis & Restoration" },
+    source: { cs: "ČÚZK & 3D LiDAR · RD Brno (KÚ 412/1)", en: "Cadastre & 3D LiDAR · Brno House (Plot 412/1)" },
+    fields: [
+      { key: "area2d", cs: "2D průmět z mapy", en: "2D map footprint", value: "184 m² (katastr ČÚZK)", valueEn: "184 m² (cadastre)" },
+      { key: "pitch", cs: "Sklonitost střechy", en: "Roof pitch angle", value: "35° (sedlová krytina)", valueEn: "35° (pitched roof)" },
+      { key: "area3d", cs: "Reálná 3D plocha", en: "True 3D surface", value: "225 m² (+ vikýř a přesahy)", valueEn: "225 m² (+ dormer & overhangs)" },
+      { key: "mat", cs: "Krytina & Znečištění", en: "Material & Contamination", value: "Betonová taška · mech 40 %", valueEn: "Concrete tile · 40% moss" },
+      { key: "fleet", cs: "Alokace techniky", en: "Equipment allocated", value: "Iveco Daily · Servisní mycí souprava", valueEn: "Iveco Daily · Service wash rig", flag: { cs: "Před výjezdem ověřit příjezd a stání techniky", en: "Confirm vehicle access and staging before dispatch" } },
+      { key: "route", cs: "Dispečink & Přejezd", en: "Route & Transit saving", value: "Kuřim ➔ Rosice (úspora 190 km)", valueEn: "Kurim ➔ Rosice (saved 190 km)" },
+    ],
+    working: { cs: "Počítám 3D model z LiDARu", en: "Calculating 3D LiDAR elevation" },
+    result: { cs: "3D kalkulace krytiny & Výjezd party #2026-01", en: "3D Roof Area & Crew Dispatch #2026-01" },
+    resultMeta: { cs: "Z 3D LiDARu (DMP 1G), ČÚZK, skladové chemie a plánu přejezdů", en: "From 3D LiDAR (DMP 1G), Cadastre, chemical inventory and route planner" },
+    approved: { cs: "Schváleno dispečerem · zálohová faktura v Pohodě a posádka naplánována", en: "Approved by dispatcher · advance invoice in Pohoda and crew routed" },
+    outcome: { cs: "Cíl: přesná 3D plocha střechy z LiDARu do 10 s, optimalizace tras a fakturace bez podseknutých metrů", en: "Target: accurate 3D roof area from LiDAR in 10s, route optimization and zero underestimated square meters" },
+    demoUrl: "/demo/strojirenstvi",
+    caseUrl: "/case-studies/surface-dispatch",
+  },
   mfg: {
     tab: { cs: "Strojírenství & Výroba", en: "Machining & Manufacturing" },
     source: { cs: "Výkres Priruba_V4_A3.pdf · 42CrMo4", en: "Drawing Flange_V4_A3.pdf · 42CrMo4" },
@@ -113,6 +132,208 @@ const SECTORS: Record<DemoSector, SectorConfig> = {
 };
 
 type On = (key: string) => string;
+
+function SurfaceScene({ on, isEn }: { on: On; isEn: boolean }) {
+  return (
+    <svg viewBox="0 0 688 384" role="img" aria-label={isEn ? "Photometrically calibrated 3D surface LiDAR roof analysis" : "Fotometricky kalibrovaná 3D LiDAR analýza střechy"}>
+      <defs>
+        <linearGradient id="roofPlaneLeft" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#34d399" stopOpacity="0.45" />
+          <stop offset="50%" stopColor="#10b981" stopOpacity="0.25" />
+          <stop offset="100%" stopColor="#059669" stopOpacity="0.35" />
+        </linearGradient>
+        <linearGradient id="roofDormerGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#34d399" stopOpacity="0.55" />
+          <stop offset="100%" stopColor="#059669" stopOpacity="0.25" />
+        </linearGradient>
+        <linearGradient id="canopyGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.4" />
+          <stop offset="100%" stopColor="#0284c7" stopOpacity="0.15" />
+        </linearGradient>
+        <linearGradient id="photoVignette" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#080c0a" stopOpacity="0.3" />
+          <stop offset="50%" stopColor="#080c0a" stopOpacity="0.05" />
+          <stop offset="100%" stopColor="#080c0a" stopOpacity="0.65" />
+        </linearGradient>
+      </defs>
+
+      {/* Layer 1: Real Photograph of the roof */}
+      <image
+        href="/assets/dispatch/roof-brno.jpg"
+        x="0"
+        y="0"
+        width="688"
+        height="384"
+        preserveAspectRatio="none"
+        opacity="0.75"
+      />
+      <rect width="688" height="384" fill="url(#photoVignette)" />
+
+      {/* Main Pitched Roof Polygon with exact gutter geometry */}
+      <polygon
+        points="270,223 415,220 433,237 517,236 507,219 582,219 582,237 642,242 495,87 181,36"
+        fill="url(#roofPlaneLeft)"
+        stroke="#34d399"
+        strokeWidth="2.5"
+      />
+
+      {/* Ridge Line: apex to ridge-end */}
+      <line x1="181" y1="36" x2="495" y2="87" stroke="#ffffff" strokeWidth="3" />
+      <circle cx="181" cy="36" r="4" fill="#ffffff" />
+      <circle cx="495" cy="87" r="4" fill="#ffffff" />
+
+      {/* Left Verge: apex down to left eave corner */}
+      <line x1="181" y1="36" x2="270" y2="223" stroke="#34d399" strokeWidth="2.5" />
+
+      {/* Stepped Front Eaves & Gutters - aligned to physical gutters */}
+      <line x1="270" y1="223" x2="415" y2="220" stroke="#34d399" strokeWidth="2.5" />
+      <line x1="415" y1="220" x2="433" y2="237" stroke="#34d399" strokeWidth="2.5" />
+      <line x1="433" y1="237" x2="517" y2="236" stroke="#34d399" strokeWidth="2.5" />
+      <line x1="517" y1="236" x2="507" y2="219" stroke="#34d399" strokeWidth="2.5" />
+      <line x1="507" y1="219" x2="582" y2="219" stroke="#34d399" strokeWidth="2.5" />
+      <line x1="582" y1="219" x2="582" y2="237" stroke="#34d399" strokeWidth="2.5" />
+      <line x1="582" y1="237" x2="642" y2="242" stroke="#34d399" strokeWidth="2.5" />
+
+      {/* Right Verge: ridge-end down to right-eave corner */}
+      <line x1="495" y1="87" x2="642" y2="242" stroke="#34d399" strokeWidth="2.5" />
+      <circle cx="642" cy="242" r="3.5" fill="#34d399" />
+
+      {/* Entrance Canopy Protrusion */}
+      <polygon
+        points="416,182 485,185 517,236 433,237"
+        fill="url(#canopyGrad)"
+        stroke="#38bdf8"
+        strokeWidth="1.4"
+        strokeDasharray="3 2"
+      />
+      <text
+        x="475"
+        y="226"
+        textAnchor="middle"
+        fill="#38bdf8"
+        fontSize="8"
+        fontFamily="'Geist Mono', monospace"
+        fontWeight="700"
+      >
+        {isEn ? "Entrance canopy (+3.8 m²)" : "Vstupní stříška (+3,8 m²)"}
+      </text>
+
+      {/* Dormer (Vikýř) */}
+      <polygon
+        points="446,80 457,93 416,140 410,126"
+        fill="url(#roofDormerGrad)"
+        stroke="#34d399"
+        strokeWidth="1.8"
+      />
+      <polygon
+        points="446,80 457,93 496,156 486,142"
+        fill="url(#roofDormerGrad)"
+        stroke="#34d399"
+        strokeWidth="1.8"
+      />
+      <line x1="446" y1="80" x2="457" y2="93" stroke="#ffffff" strokeWidth="2.5" />
+      <circle cx="457" cy="93" r="3.5" fill="#ffffff" />
+      <polygon
+        points="457,93 416,140 496,156"
+        fill="rgba(52,211,153,0.22)"
+        stroke="#34d399"
+        strokeWidth="1.5"
+      />
+      {/* Dormer window cutout */}
+      <polygon
+        points="423,153 465,155 465,189 423,187"
+        fill="rgba(0,0,0,0.85)"
+        stroke="#38bdf8"
+        strokeWidth="1.5"
+      />
+      <line x1="444" y1="154" x2="444" y2="188" stroke="#38bdf8" strokeWidth="1" />
+      <line x1="423" y1="171" x2="465" y2="171" stroke="#38bdf8" strokeWidth="0.8" strokeDasharray="2 1" />
+
+      {/* Velux Skylights */}
+      <polygon
+        points="380,69 407,75 416,101 388,96"
+        fill="rgba(0,0,0,0.85)"
+        stroke="#38bdf8"
+        strokeWidth="1.4"
+      />
+      <polygon
+        points="492,155 524,163 555,208 523,200"
+        fill="rgba(0,0,0,0.85)"
+        stroke="#38bdf8"
+        strokeWidth="1.4"
+      />
+
+      {/* LiDAR Point Cloud: strictly along roof tiles */}
+      <g fill="#6ee7b7" opacity="0.9">
+        <circle cx="230" cy="47" r="2" />
+        <circle cx="285" cy="58" r="2" />
+        <circle cx="340" cy="68" r="2" />
+        <circle cx="380" cy="77" r="2" />
+        <circle cx="480" cy="90" r="2" />
+        <circle cx="250" cy="90" r="2" fill="#34d399" />
+        <circle cx="300" cy="102" r="2" fill="#34d399" />
+        <circle cx="350" cy="115" r="2" fill="#34d399" />
+        <circle cx="480" cy="130" r="2" fill="#34d399" />
+        <circle cx="270" cy="145" r="2" fill="#34d399" />
+        <circle cx="320" cy="158" r="2" fill="#34d399" />
+        <circle cx="370" cy="170" r="2" fill="#34d399" />
+        <circle cx="560" cy="170" r="2" fill="#34d399" />
+        <circle cx="600" cy="195" r="2" fill="#34d399" />
+        <circle cx="290" cy="205" r="2" fill="#10b981" />
+        <circle cx="340" cy="210" r="2" fill="#10b981" />
+        <circle cx="400" cy="214" r="2" fill="#10b981" />
+        <circle cx="535" cy="225" r="2" fill="#10b981" />
+        <circle cx="585" cy="230" r="2" fill="#10b981" />
+        <circle cx="630" cy="238" r="2" fill="#10b981" />
+      </g>
+
+      {/* Pitch Angle Arc at left eave */}
+      <path d="M 270,223 L 305,223 A 35 35 0 0 0 290,193 Z" fill="rgba(52,211,153,0.4)" stroke="#34d399" strokeWidth="1.5" />
+      <g className={on("pitch")}>
+        <text x="310" y="209" fill="#34d399" fontSize="12" fontFamily="'Geist Mono', monospace" fontWeight="800">
+          ∠ 35° sklon
+        </text>
+      </g>
+
+      {/* Overhang Callout */}
+      <line x1="270" y1="223" x2="245" y2="238" stroke="#34d399" strokeWidth="1.4" strokeDasharray="2 2" />
+
+      {/* Interactive Badges synced to data flow */}
+      <g className={on("area2d")}>
+        <rect className="sc-tag" x="12" y="12" width="168" height="26" rx="6" />
+        <text className="d-txt" x="22" y="29">{isEn ? "2D Map Area: 184 m²" : "2D z mapy: 184 m²"}</text>
+      </g>
+
+      <g className={on("area3d")}>
+        <rect className="sc-tag sc-tag-ok" x="480" y="12" width="196" height="32" rx="6" />
+        <text className="d-txt sc-ok" x="492" y="33" style={{ fontWeight: 750, fontSize: 13 }}>
+          {isEn ? "True 3D Area: 225 m²" : "Reálná 3D plocha: 225 m²"}
+        </text>
+      </g>
+
+      <g className={on("mat")}>
+        <rect className="sc-tag" x="480" y="48" width="196" height="26" rx="6" />
+        <text className="d-txt" x="492" y="65">
+          {isEn ? "Concrete tile · 40% moss" : "Betonová taška · mech 40 %"}
+        </text>
+      </g>
+
+      <g className={on("fleet")}>
+        <rect className="sc-tag" x="12" y="344" width="224" height="28" rx="6" />
+        <text className="d-txt" x="22" y="362">
+          {isEn ? "Crew A · Wash Rig" : "Parta A · Servisní souprava"}
+        </text>
+      </g>
+
+      <g className={on("route")}>
+        <rect className="sc-tag sc-tag-ok" x="382" y="344" width="294" height="28" rx="6" />
+        <text className="d-txt sc-ok" x="394" y="362">
+          {isEn ? "Route transit: -190 km / saved €150" : "Trasa: -190 km / úspora 3 800 Kč"}
+        </text>
+      </g>
+    </svg>
+  );
+}
 
 function DrawingScene({ on, isEn }: { on: On; isEn: boolean }) {
   return (
@@ -351,6 +572,7 @@ function ParcelScene({ on, isEn }: { on: On; isEn: boolean }) {
 }
 
 const SCENES: Record<DemoSector, (props: { on: On; isEn: boolean }) => ReactNode> = {
+  surf: SurfaceScene,
   mfg: DrawingScene,
   hosp: InboxScene,
   ecom: ReturnScene,
@@ -369,7 +591,7 @@ const HOLD_LOOP_MS = 5200;
  */
 export default function SectorDemo({ sector: fixedSector, showTabs = true }: { sector?: DemoSector; showTabs?: boolean }) {
   const isEn = useLang() === "en";
-  const [sector, setSector] = useState<DemoSector>(fixedSector ?? "hosp");
+  const [sector, setSector] = useState<DemoSector>(fixedSector ?? "surf");
   const [autoRotate, setAutoRotate] = useState(!fixedSector);
   const config = SECTORS[sector];
   const total = config.fields.length;
@@ -442,7 +664,7 @@ export default function SectorDemo({ sector: fixedSector, showTabs = true }: { s
     return classes.join(" ");
   };
   const Scene = SCENES[sector];
-  const showScan = !done && (sector === "mfg" || sector === "real");
+  const showScan = !done && (sector === "surf" || sector === "mfg" || sector === "real");
   const withLang = (url: string) => (isEn ? `${url}?lang=en` : url);
   const text = (value: { cs: string; en: string }) => (isEn ? value.en : value.cs);
   // Cursor spotlight, same as the panel on the live site; CSS variables avoid re-rendering the demo.
@@ -555,14 +777,9 @@ export default function SectorDemo({ sector: fixedSector, showTabs = true }: { s
             {isLockedHref(config.caseUrl) ? (
               <LockedTag isEn={isEn} />
             ) : (
-              <>
-                <Link href={withLang(config.demoUrl)} className="sd-link">
-                  {isEn ? "Open the live demo →" : "Otevřít živou ukázku →"}
-                </Link>
-                <Link href={withLang(config.caseUrl)} className="sd-link is-accent">
-                  {isEn ? "Explore the showcase →" : "Prozkoumat ukázkové řešení →"}
-                </Link>
-              </>
+              <Link href={withLang(config.caseUrl)} className="sd-link is-accent">
+                {isEn ? "Explore the showcase →" : "Prozkoumat ukázkové řešení →"}
+              </Link>
             )}
           </div>
         </div>

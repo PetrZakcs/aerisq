@@ -70,7 +70,7 @@ const SCENARIOS: RoofScenario[] = [
     },
     targetPrice: 45000,
     crewName: { cs: "Parta A (střechy & výškové práce)", en: "Crew A (roofs & high-reach)" },
-    vehicle: { cs: "Iveco Daily 35S18 #02 · Horkovodní mycí vlek", en: "Iveco Daily 35S18 #02 · Hot-water trailer" },
+    vehicle: { cs: "Iveco Daily 35S18 #02 · Servisní mycí vlek", en: "Iveco Daily 35S18 #02 · Service wash trailer" },
     fleetCode: "Vůz #02 (Flotila A)",
     transitKm: 14,
     transitSavedKm: 190,
@@ -80,12 +80,12 @@ const SCENARIOS: RoofScenario[] = [
     currentCity: "Brno",
     nextCity: "Rosice",
     lodgingRecommendation: { cs: "Penzion Brno-venkov (uzel pro páteční zakázku v Rosicích)", en: "Guesthouse Brno-environs (hub for Friday job in Rosice)" },
-    equipmentAllocated: { cs: "Vysokotlaký mycí stroj s ohřevem 90 °C #02 + airless stříkací jednotka", en: "90 °C hot-water washer #02 + airless sprayer unit" },
+    equipmentAllocated: { cs: "Tlaková mycí technika #02 + airless stříkací jednotka", en: "Pressure wash rig #02 + airless sprayer unit" },
     followupScheduled: { cs: "Automatická kontrola spokojenosti 14 dní po předání + nabídka impregnace za 2 roky", en: "Automated satisfaction check 14 days post-handover + 2-yr maintenance check" },
     pointsCloudCount: 18420,
     elevationMsl: 284,
-    waterTemp: "90 °C",
-    waterPressure: "250 bar",
+    waterTemp: "—",
+    waterPressure: "—",
     variableSymbol: "20260412",
   },
   {
@@ -108,7 +108,7 @@ const SCENARIOS: RoofScenario[] = [
     deductions: { cs: "Sekční vrata (-56 m²) a pásová okna (-84 m²) odpočtena", en: "Sectional dock gates (-56 m²) and ribbon windows (-84 m²) deducted" },
     targetPrice: 57600,
     crewName: { cs: "Parta B (průmyslové fasády & haly)", en: "Crew B (industrial facades & halls)" },
-    vehicle: { cs: "Mercedes Sprinter 316 #04 · Mobilní chemie 90 °C", en: "Mercedes Sprinter 316 #04 · Mobile wash chemistry 90 °C" },
+    vehicle: { cs: "Mercedes Sprinter 316 #04 · Mobilní aplikační souprava", en: "Mercedes Sprinter 316 #04 · Mobile application rig" },
     fleetCode: "Vůz #04 (Flotila B)",
     transitKm: 22,
     transitSavedKm: 140,
@@ -118,12 +118,12 @@ const SCENARIOS: RoofScenario[] = [
     currentCity: "Pardubice",
     nextCity: "Chrudim",
     lodgingRecommendation: { cs: "Návrat na základnu v rámci denního limitu (přejezd 22 km)", en: "Same-day return within transit limits (22 km drive)" },
-    equipmentAllocated: { cs: "Kloubová teleskopická plošina 16 m + Horkovodní agregát 90 °C / 250 bar + aktivní chemie", en: "16m articulated boom lift + 90 °C / 250 bar hot-water washer + biodegradable foam" },
+    equipmentAllocated: { cs: "Kloubová teleskopická plošina 16 m + Tlakový mycí agregát + aplikační chemie", en: "16m articulated boom lift + Pressure wash unit + application agent" },
     followupScheduled: { cs: "Automatické vygenerování předávacího protokolu a roční plán údržby fasády", en: "Automated handover protocol & annual facade maintenance plan" },
     pointsCloudCount: 14200,
     elevationMsl: 218,
-    waterTemp: "90 °C",
-    waterPressure: "220 bar",
+    waterTemp: "—",
+    waterPressure: "—",
     variableSymbol: "20260418",
   },
   {
@@ -1192,7 +1192,7 @@ export default function SurfaceDispatchDemo({ lang }: { lang: Lang }) {
                               {/* Articulated Boom Lift sweep circle - positioned on upper facade zone */}
                               <circle cx="490" cy="140" r="38" fill="rgba(52,211,153,0.15)" stroke="#34d399" strokeWidth="1.5" strokeDasharray="4 3" />
                               <text x="490" y="136" textAnchor="middle" fill="#34d399" fontSize="9" fontFamily="'Geist Mono', monospace" fontWeight="700">Kloubová plošina</text>
-                              <text x="490" y="147" textAnchor="middle" fill="#34d399" fontSize="8.5" fontFamily="'Geist Mono', monospace" fontWeight="700">16 m · 90 °C / 220 bar</text>
+                              <text x="490" y="147" textAnchor="middle" fill="#34d399" fontSize="8.5" fontFamily="'Geist Mono', monospace" fontWeight="700">16 m · Aplikační souprava</text>
                               <text x="490" y="158" textAnchor="middle" fill="#ffffff" fontSize="8" fontFamily="'Geist Mono', monospace">aktivní alkalická pěna</text>
 
                               {/* Height Gauge on Left */}

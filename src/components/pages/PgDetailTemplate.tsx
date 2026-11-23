@@ -375,66 +375,6 @@ export default function PgDetailTemplate({
                 >
                   {content.caseStudy.ctaText}
                 </Link>
-
-                {content.caseStudy.demoUrl && (
-                  <a
-                    href="#demo"
-                    onClick={(e) => {
-                      const el = document.getElementById("demo");
-                      if (el) {
-                        e.preventDefault();
-                        el.scrollIntoView({ behavior: "smooth" });
-                      }
-                    }}
-                    style={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: 8,
-                      padding: "11px 18px",
-                      border: "1px solid rgba(52,211,153,.4)",
-                      color: accent,
-                      fontWeight: 700,
-                      fontSize: 13.5,
-                      borderRadius: 9999,
-                      textDecoration: "none",
-                      background: "rgba(52,211,153,.08)",
-                      fontFamily: "'Geist', sans-serif",
-                      boxShadow: "0 0 16px rgba(52,211,153,.15)",
-                      cursor: "pointer",
-                    }}
-                  >
-                    <span style={{ width: 6, height: 6, borderRadius: "50%", background: accent, boxShadow: `0 0 6px ${accent}` }} />
-                    {content.caseStudy.demoText || (lang === "en" ? "Test live demo above ↑" : "Vyzkoušet živé demo výše ↑")}
-                  </a>
-                )}
-
-                {content.caseStudy.demo3dUrl && (
-                  <Link
-                    href={content.caseStudy.demo3dUrl}
-                    style={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: 8,
-                      padding: "11px 18px",
-                      border: "1px solid rgba(52,211,153,.6)",
-                      color: "#ffffff",
-                      fontWeight: 700,
-                      fontSize: 13.5,
-                      borderRadius: 9999,
-                      textDecoration: "none",
-                      background: "linear-gradient(135deg, rgba(52,211,153,0.22) 0%, rgba(16,185,129,0.12) 100%)",
-                      fontFamily: "'Geist', sans-serif",
-                      boxShadow: "0 0 22px rgba(52,211,153,.3)",
-                    }}
-                  >
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke={accent} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
-                      <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
-                      <line x1="12" y1="22.08" x2="12" y2="12" />
-                    </svg>
-                    {content.caseStudy.demo3dText || "3D digitální dvojče (WebGL) →"}
-                  </Link>
-                )}
               </div>
             </div>
           )}
