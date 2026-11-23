@@ -55,7 +55,7 @@ const PROJECTS: ProjectCase[] = [
       windowTitle: "Dispečink povrchů // RD Brno-venkov (Bramac Classic)",
       fileTag: "Katastr ČÚZK: st. parcela 412/1 · 3D LiDAR DMP 1G",
       rows: [
-        { label: { cs: "2D průmět vs. Reálná 3D plocha", en: "2D footprint vs. True 3D area" }, value: "184 m² (2D) ➔ 225 m² (3D plocha se sklonem 35°)" },
+        { label: { cs: "2D průmět vs. Reálná 3D plocha", en: "2D footprint vs. True 3D area" }, value: "184 m² 2D ➔ 225 m² celkem (čelní 118 m² + zadní 107 m²)" },
         { label: { cs: "Krytina & Znečištění", en: "Roofing & Contamination" }, value: "Betonová taška Bramac · Mech a lišejníky 40 %" },
         { label: { cs: "Alokace techniky & posádka", en: "Equipment allocated & Crew" }, value: "Parta A · Iveco Daily se servisní soupravou" },
         { label: { cs: "Optimalizace přejezdu", en: "Transit route saving" }, value: "Trasa Kuřim ➔ Rosice (úspora 190 km / 3 800 Kč)", highlight: true },

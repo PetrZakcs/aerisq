@@ -65,8 +65,8 @@ const SCENARIOS: RoofScenario[] = [
     material: { cs: "Betonová taška (Bramac Classic Protector)", en: "Concrete tile (Bramac Classic Protector)" },
     contamination: { cs: "Lišejníky a mech (střední znečištění 40 %)", en: "Lichen & moss (moderate 40%)" },
     deductions: {
-      cs: "Obě strany střechy (225 m²) vč. vikýře (+13,6 m²) a stříšky (+3,8 m²) · Odečteno okno (-1,4 m²) a 2× Velux (-3,2 m²)",
-      en: "Both roof slopes (225 m²) incl. dormer (+13.6 m²) & canopy (+3.8 m²) · Deducted dormer window (-1.4 m²) & 2x Velux (-3.2 m²)",
+      cs: "Celá střecha 225 m² (čelní 118 m² vč. vikýře + odvrácená zadní 107 m²) · Odečteno okno (-1,4 m²) a 2× Velux (-3,2 m²)",
+      en: "Full roof 225 m² (front 118 m² incl. dormer + rear 107 m²) · Deducted dormer window (-1.4 m²) & 2x Velux (-3.2 m²)",
     },
     targetPrice: 45000,
     crewName: { cs: "Parta A (střechy & výškové práce)", en: "Crew A (roofs & high-reach)" },

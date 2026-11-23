@@ -37,16 +37,16 @@ const SECTORS: Record<DemoSector, SectorConfig> = {
     tab: { cs: "Renovace & Analýza povrchů", en: "Surface Analysis & Restoration" },
     source: { cs: "ČÚZK & 3D LiDAR · RD Brno (KÚ 412/1)", en: "Cadastre & 3D LiDAR · Brno House (Plot 412/1)" },
     fields: [
-      { key: "area2d", cs: "2D průmět z mapy", en: "2D map footprint", value: "184 m² (katastr ČÚZK)", valueEn: "184 m² (cadastre)" },
-      { key: "pitch", cs: "Sklonitost střechy", en: "Roof pitch angle", value: "35° (sedlová krytina)", valueEn: "35° (pitched roof)" },
-      { key: "area3d", cs: "Reálná 3D plocha", en: "True 3D surface", value: "225 m² (+ vikýř a přesahy)", valueEn: "225 m² (+ dormer & overhangs)" },
+      { key: "area2d", cs: "2D průmět z katastru", en: "2D cadastre footprint", value: "184 m² (celý půdorys střechy)", valueEn: "184 m² (full roof footprint)" },
+      { key: "pitch", cs: "Sklonitost střechy", en: "Roof pitch angle", value: "35° (sedlová krytina ČÚZK)", valueEn: "35° (pitched roof ČÚZK)" },
+      { key: "area3d", cs: "Reálná 3D krytina", en: "True 3D roof area", value: "225 m² (čelní 118 m² + zadní 107 m²)", valueEn: "225 m² (front 118 m² + rear 107 m²)" },
       { key: "mat", cs: "Krytina & Znečištění", en: "Material & Contamination", value: "Betonová taška · mech 40 %", valueEn: "Concrete tile · 40% moss" },
       { key: "fleet", cs: "Alokace techniky", en: "Equipment allocated", value: "Iveco Daily · Servisní mycí souprava", valueEn: "Iveco Daily · Service wash rig", flag: { cs: "Před výjezdem ověřit příjezd a stání techniky", en: "Confirm vehicle access and staging before dispatch" } },
       { key: "route", cs: "Dispečink & Přejezd", en: "Route & Transit saving", value: "Kuřim ➔ Rosice (úspora 190 km)", valueEn: "Kurim ➔ Rosice (saved 190 km)" },
     ],
     working: { cs: "Počítám 3D model z LiDARu", en: "Calculating 3D LiDAR elevation" },
     result: { cs: "3D kalkulace krytiny & Výjezd party #2026-01", en: "3D Roof Area & Crew Dispatch #2026-01" },
-    resultMeta: { cs: "Z 3D LiDARu (DMP 1G), ČÚZK, skladové chemie a plánu přejezdů", en: "From 3D LiDAR (DMP 1G), Cadastre, chemical inventory and route planner" },
+    resultMeta: { cs: "Z 3D LiDARu (DMP 1G): čelní strana 118 m² + zadní 107 m² = 225 m² celkem k mytí & nátěru", en: "From 3D LiDAR (DMP 1G): front 118 m² + rear 107 m² = 225 m² total wash & coat" },
     approved: { cs: "Schváleno dispečerem · zálohová faktura v Pohodě a posádka naplánována", en: "Approved by dispatcher · advance invoice in Pohoda and crew routed" },
     outcome: { cs: "Cíl: přesná 3D plocha střechy z LiDARu do 10 s, optimalizace tras a fakturace bez podseknutých metrů", en: "Target: accurate 3D roof area from LiDAR in 10s, route optimization and zero underestimated square meters" },
     demoUrl: "/demo/strojirenstvi",
@@ -305,9 +305,9 @@ function SurfaceScene({ on, isEn }: { on: On; isEn: boolean }) {
       </g>
 
       <g className={on("area3d")}>
-        <rect className="sc-tag sc-tag-ok" x="480" y="12" width="196" height="32" rx="6" />
-        <text className="d-txt sc-ok" x="492" y="33" style={{ fontWeight: 750, fontSize: 13 }}>
-          {isEn ? "True 3D Area: 225 m²" : "Reálná 3D plocha: 225 m²"}
+        <rect className="sc-tag sc-tag-ok" x="420" y="12" width="256" height="32" rx="6" />
+        <text className="d-txt sc-ok" x="432" y="33" style={{ fontWeight: 750, fontSize: 12 }}>
+          {isEn ? "3D Total: 225 m² (Front 118 + Rear 107)" : "3D Celkem: 225 m² (Čelo 118 + Zadní 107)"}
         </text>
       </g>
 
