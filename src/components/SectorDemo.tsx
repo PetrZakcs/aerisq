@@ -7,7 +7,7 @@ import { isLockedHref } from "@/lib/nav";
 
 export type DemoSector = "surf" | "mfg" | "hosp" | "ecom" | "real";
 
-const SECTOR_ORDER: DemoSector[] = ["surf", "hosp", "real", "ecom"];
+const SECTOR_ORDER: DemoSector[] = ["hosp", "real", "surf", "ecom"];
 
 interface Field {
   key: string;
@@ -49,8 +49,8 @@ const SECTORS: Record<DemoSector, SectorConfig> = {
     resultMeta: { cs: "Z 3D LiDARu (DMP 1G): čelní strana 118 m² + zadní 107 m² = 225 m² celkem k mytí & nátěru", en: "From 3D LiDAR (DMP 1G): front 118 m² + rear 107 m² = 225 m² total wash & coat" },
     approved: { cs: "Schváleno dispečerem · zálohová faktura v Pohodě a posádka naplánována", en: "Approved by dispatcher · advance invoice in Pohoda and crew routed" },
     outcome: { cs: "Cíl: přesná 3D plocha střechy z LiDARu do 10 s, optimalizace tras a fakturace bez podseknutých metrů", en: "Target: accurate 3D roof area from LiDAR in 10s, route optimization and zero underestimated square meters" },
-    demoUrl: "/demo/strojirenstvi",
-    caseUrl: "/case-studies/surface-dispatch",
+    demoUrl: "/demo/cisteni-povrchu.html",
+    caseUrl: "/case-studies/renovace-povrchu",
   },
   mfg: {
     tab: { cs: "Strojírenství & Výroba", en: "Machining & Manufacturing" },
@@ -94,7 +94,7 @@ const SECTORS: Record<DemoSector, SectorConfig> = {
     tab: { cs: "E-Commerce & Logistika", en: "E-Commerce & Logistics" },
     source: { cs: "E-shop & ERP · Objednávka OBJ-88219", en: "E-Shop & ERP · Order ORD-88219" },
     fields: [
-      { key: "order", cs: "Objednávka & Zákazník", en: "Order & Customer", value: "OBJ-88219 · M. Dvořák", valueEn: "ORD-88219 · M. Dvorak" },
+      { key: "order", cs: "Objednávka & Zákazník", en: "Order & Customer", value: "OBJ-88219 · Koncový zákazník", valueEn: "ORD-88219 · Retail customer" },
       { key: "item", cs: "Položka vratky", en: "Returned item", value: "Bunda Softshell, vel. M", valueEn: "Softshell jacket, size M" },
       { key: "reason", cs: "Důvod vrácení", en: "Return reason", value: "Nesedí velikost (žádá L)", valueEn: "Wrong size (requests L)" },
       { key: "window", cs: "Zákonná lhůta 14 dnů", en: "14-day statutory window", value: "Den 6 ze 14 · V pořádku", valueEn: "Day 6 of 14 · Valid" },
@@ -591,7 +591,7 @@ const HOLD_LOOP_MS = 5200;
  */
 export default function SectorDemo({ sector: fixedSector, showTabs = true }: { sector?: DemoSector; showTabs?: boolean }) {
   const isEn = useLang() === "en";
-  const [sector, setSector] = useState<DemoSector>(fixedSector ?? "surf");
+  const [sector, setSector] = useState<DemoSector>(fixedSector ?? "hosp");
   const [autoRotate, setAutoRotate] = useState(!fixedSector);
   const config = SECTORS[sector];
   const total = config.fields.length;

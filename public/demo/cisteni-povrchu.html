@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="/favicon.png">
+<title>Ukázka systému pro renovaci a čištění povrchů — AerisQ</title>
+<meta name="description" content="Interaktivní prototyp pro firmy na čištění a renovaci střech a fasád: 3D LiDAR & ČÚZK kalkulace, mobilní aplikace party na střeše, dispečink výjezdových čet a zálohy.">
+<meta property="og:site_name" content="AerisQ">
+<meta property="og:title" content="Ukázka systému pro renovaci a čištění povrchů — AerisQ">
+<meta property="og:description" content="Interaktivní prototyp pro firmy na čištění a renovaci střech a fasád: 3D LiDAR & ČÚZK kalkulace, mobilní aplikace party na střeše, dispečink výjezdových čet a zálohy.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aerisq.cz/demo/cisteni-povrchu">
+<meta property="og:image" content="https://aerisq.cz/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ukázka systému pro renovaci a čištění povrchů — AerisQ">
+<meta name="twitter:description" content="Interaktivní prototyp pro firmy na čištění a renovaci střech a fasád: 3D LiDAR & ČÚZK kalkulace, mobilní aplikace party na střeše, dispečink výjezdových čet a zálohy.">
+<meta name="twitter:image" content="https://aerisq.cz/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Unbounded:wght@600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+<script src="/demo/demo-auth.js"></script>
+<script src="/demo/demo-i18n.js"></script>
+<style>
+:root{
+  --bg:#FFFFFF; --panel:#F4F4F2; --panel-2:#EBEBE8; --surface:#FFFFFF; --surface-2:#F4F4F2;
+  --ink:#0B0B0B; --ink-2:#3A3A38; --muted:#6F6F6B; --faint:#A6A6A1;
+  --line:#E4E4E0; --line-2:#EEEEEB;
+  --accent:#0B0B0B; --accent-ink:#FFFFFF; --accent-soft:#EBEBE8; --accent-line:#D6D6D2;
+  --good:#17804A; --good-soft:#E6F2EB; --warn:#A86200; --warn-soft:#F6EEDF; --bad:#C2341B; --bad-soft:#F8E7E3;
+  --data:#0B0B0B; --track:#E4E4E0;
+  --overlay:rgba(11,11,11,.32);
+  --f-ui:"Geist",ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-num:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --f-head:"Unbounded",sans-serif;
+  --r:8px; --r-lg:12px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0A0A0A; --panel:#151515; --panel-2:#1E1E1E; --surface:#0A0A0A; --surface-2:#151515;
+  --ink:#F3F3F1; --ink-2:#C9C9C5; --muted:#8E8E89; --faint:#5C5C58;
+  --line:#262624; --line-2:#1D1D1C;
+  --accent:#F3F3F1; --accent-ink:#0A0A0A; --accent-soft:#222221; --accent-line:#3A3A38;
+  --good:#34d399; --good-soft:#132419; --warn:#E0A14A; --warn-soft:#2A2012; --bad:#F07A62; --bad-soft:#2E1712;
+  --data:#F3F3F1; --track:#2A2A28; --overlay:rgba(0,0,0,.65); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0A0A0A; --panel:#151515; --panel-2:#1E1E1E; --surface:#0A0A0A; --surface-2:#151515;
+  --ink:#F3F3F1; --ink-2:#C9C9C5; --muted:#8E8E89; --faint:#5C5C58;
+  --line:#262624; --line-2:#1D1D1C;
+  --accent:#F3F3F1; --accent-ink:#0A0A0A; --accent-soft:#222221; --accent-line:#3A3A38;
+  --good:#34d399; --good-soft:#132419; --warn:#E0A14A; --warn-soft:#2A2012; --bad:#F07A62; --bad-soft:#2E1712;
+  --data:#F3F3F1; --track:#2A2A28; --overlay:rgba(0,0,0,.65); color-scheme:dark}
+
+*{box-sizing:border-box}
+html,body{min-height:100%;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-ui);font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+.num{font-family:var(--f-num);font-variant-numeric:tabular-nums}
+.mono{font-family:var(--f-num);font-size:11px;letter-spacing:.04em;text-transform:uppercase}
+.muted{color:var(--muted)}
+.good{color:var(--good)}
+.bad{color:var(--bad)}
+.warn{color:var(--warn)}
+
+.app{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:18px;padding:22px 16px;border-right:1px solid var(--line);background:var(--bg);z-index:10}
+.brand{display:flex;align-items:center;gap:10px;padding:0 8px}
+.brand-mark{width:28px;height:28px;border-radius:6px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:13px;font-weight:800;font-family:var(--f-head)}
+.brand-name{font-weight:700;font-size:17px;letter-spacing:-.03em}
+.ws{padding:0 8px;display:flex;flex-direction:column;gap:3px}
+.ws small{font-family:var(--f-num);font-size:10px;color:var(--muted);letter-spacing:.05em;text-transform:uppercase}
+.ws span{font-weight:600;font-size:13px;letter-spacing:-.01em}
+.sync{display:flex;align-items:center;gap:8px;font-family:var(--f-num);font-size:10.5px;color:var(--muted);padding:0 8px}
+.sync i{width:6px;height:6px;border-radius:50%;background:var(--good);display:inline-block;box-shadow:0 0 6px var(--good)}
+
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav-label{font-family:var(--f-num);font-size:10px;color:var(--faint);text-transform:uppercase;letter-spacing:.06em;padding:6px 8px 4px}
+.nav button{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:6px;color:var(--muted);font-weight:500;font-size:13.5px;text-align:left;width:100%;transition:all .15s}
+.nav button:hover{color:var(--ink);background:var(--panel)}
+.nav button.on{color:var(--ink);background:var(--panel);font-weight:600}
+.nav button.on .count{color:var(--ink);background:var(--surface)}
+.nav .count{margin-left:auto;font-family:var(--f-num);font-size:10.5px;color:var(--faint);padding:2px 6px;border-radius:4px;background:var(--panel-2)}
+
+.side-foot{margin-top:auto;display:flex;align-items:center;gap:10px;padding:12px 8px 0;border-top:1px solid var(--line)}
+.avatar{width:32px;height:32px;border-radius:50%;background:var(--panel-2);display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--ink-2);flex:none}
+.side-foot div{display:flex;flex-direction:column;line-height:1.25}
+.side-foot span{font-weight:600;font-size:12.5px}
+.side-foot small{color:var(--muted);font-size:11px}
+
+.main{min-width:0;display:flex;flex-direction:column}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 36px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top-title h1{margin:0;font-size:21px;font-weight:700;letter-spacing:-.03em;font-family:var(--f-head)}
+.top-title .sub{color:var(--muted);font-size:12.5px;margin-top:2px}
+.top-r{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+
+.seg{display:inline-flex;padding:3px;border-radius:999px;background:var(--panel);gap:2px}
+.seg button{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;font-size:12.5px;font-weight:500;color:var(--muted);white-space:nowrap;transition:all .15s}
+.seg button:hover{color:var(--ink)}
+.seg button.on{background:var(--ink);color:var(--bg);font-weight:600}
+
+.btn{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:6px;font-weight:600;font-size:12.5px;background:var(--panel);color:var(--ink);border:1px solid var(--line);cursor:pointer;transition:all .15s;text-decoration:none}
+.btn:hover{background:var(--panel-2)}
+.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.primary:hover{opacity:.88}
+
+.content{padding:24px 36px 64px;display:flex;flex-direction:column;gap:24px}
+.grid-2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:20px;display:flex;flex-direction:column;gap:16px;position:relative}
+.card-h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line-2)}
+.card-h h2{margin:0;font-size:15.5px;font-weight:700;letter-spacing:-.015em}
+
+/* Viewport photo & 3D mesh */
+.viewport{position:relative;background:#090d14;border-radius:var(--r);overflow:hidden;border:1px solid #1f293d;aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;cursor:crosshair}
+.viewport img{width:100%;height:100%;object-fit:cover;display:block}
+.viewport-hud{position:absolute;inset:0;pointer-events:none}
+.viewport-toggles{position:absolute;bottom:10px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;pointer-events:auto}
+.badge-hud{background:rgba(9,13,20,.85);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.16);color:#fff;padding:4px 9px;border-radius:999px;font-family:var(--f-num);font-size:10.5px;font-weight:600}
+
+/* Stats / KPI Strip */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kpi{background:var(--panel);border:1px solid var(--line-2);border-radius:var(--r);padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.kpi .l{font-family:var(--f-num);font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.kpi .v{font-size:24px;font-weight:700;letter-spacing:-.03em;font-family:var(--f-num)}
+.kpi .s{font-size:11.5px;color:var(--muted)}
+
+/* Locked overlay */
+.aq-locked-overlay{position:absolute;inset:0;background:rgba(10,10,10,.78);backdrop-filter:blur(10px);border-radius:var(--r-lg);z-index:15;display:none;flex-direction:column;align-items:center;justify-content:center;padding:28px;text-align:center;gap:10px}
+.aq-locked-icon{width:40px;height:40px;border-radius:50%;background:#182820;border:1px solid rgba(52,211,153,.3);display:grid;place-items:center;color:#34d399;margin-bottom:4px}
+.aq-locked-title{font-size:16px;font-weight:700;color:#fff}
+.aq-locked-desc{font-size:12.5px;color:#a1a1aa;max-width:320px;line-height:1.45;margin:0}
+.aq-locked-cta{margin-top:6px;background:#34d399;color:#04140d;font-weight:700;font-size:12.5px;padding:9px 18px;border-radius:999px;border:none;cursor:pointer}
+.aq-locked-cta:hover{opacity:.9}
+
+/* When locked */
+.is-locked .aq-locked-overlay{display:flex}
+.is-locked .aq-blur-target{filter:blur(5px);pointer-events:none;user-select:none;opacity:.6}
+
+/* Parameter row */
+.param-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.param-box{background:var(--panel);border:1px solid var(--line-2);border-radius:6px;padding:9px 12px;display:flex;flex-direction:column;gap:2px}
+.param-lbl{font-size:10px;color:var(--muted);font-family:var(--f-num);text-transform:uppercase}
+.param-val{font-size:13px;font-weight:600;color:var(--ink)}
+
+/* Calculator sliders */
+.slider-group{display:flex;flex-direction:column;gap:14px}
+.slider-item{background:var(--panel);border:1px solid var(--line-2);border-radius:var(--r);padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.slider-top{display:flex;justify-content:space-between;align-items:center}
+.slider-top label{font-size:13px;font-weight:600}
+.slider-top span{font-family:var(--f-num);font-weight:700;font-size:13.5px;color:var(--good)}
+input[type=range]{width:100%;accent-color:#10b981;cursor:pointer}
+
+/* Weather & Radar status badge */
+.meteo-badge{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:6px;background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.3);font-size:12.5px}
+.meteo-badge.warn{background:rgba(245,158,11,.1);border-color:rgba(245,158,11,.3);color:var(--warn)}
+
+/* Interactive Budget Checklist */
+.budget-item{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border-radius:6px;background:var(--panel);border:1px solid var(--line-2);font-size:12.5px;cursor:pointer;transition:all .15s}
+.budget-item:hover{border-color:var(--accent-line)}
+.budget-item input{cursor:pointer;accent-color:#10b981}
+
+/* Mobile iPhone Showcase */
+.mobile-showcase{display:flex;gap:36px;align-items:flex-start;justify-content:center;padding:12px 0}
+.device-frame{width:360px;height:720px;border-radius:44px;background:#000;padding:12px;box-shadow:0 25px 60px rgba(0,0,0,.35),0 0 0 4px #262624;display:flex;flex-direction:column;position:relative;flex:none}
+.device-screen{width:100%;height:100%;background:var(--bg);border-radius:34px;overflow-y:auto;display:flex;flex-direction:column;position:relative}
+.dynamic-island{width:110px;height:24px;background:#000;border-radius:14px;position:sticky;top:8px;margin:0 auto;z-index:30}
+.mobile-sbar{display:flex;justify-content:space-between;padding:6px 18px 2px;font-family:var(--f-num);font-size:11px;font-weight:600;color:var(--muted)}
+.mobile-content{padding:14px;display:flex;flex-direction:column;gap:12px}
+
+/* Digital Signature Canvas */
+.sig-canvas{width:100%;height:100px;background:var(--panel);border:1px dashed var(--line);border-radius:6px;touch-action:none;cursor:crosshair}
+
+/* Toast */
+.aq-toast{position:fixed;bottom:24px;right:24px;background:#0b0b0b;color:#fff;padding:12px 20px;border-radius:8px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:10px;box-shadow:0 10px 30px rgba(0,0,0,.3);z-index:999;transform:translateY(80px);opacity:0;transition:all .25s ease}
+.aq-toast.show{transform:translateY(0);opacity:1}
+
+/* Modal */
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.65);backdrop-filter:blur(6px);z-index:99;display:none;align-items:center;justify-content:center;padding:20px}
+.modal-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);width:100%;max-width:580px;box-shadow:0 20px 40px rgba(0,0,0,.3);overflow:hidden;display:flex;flex-direction:column}
+.modal-h{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line-2)}
+.modal-h h3{margin:0;font-size:16px;font-weight:700}
+.modal-b{padding:18px 20px;display:flex;flex-direction:column;gap:14px;font-size:13px;line-height:1.45}
+.modal-f{padding:14px 20px;border-top:1px solid var(--line-2);background:var(--panel);display:flex;justify-content:flex-end;gap:10px}
+
+@media(max-width:960px){
+  .app{grid-template-columns:1fr}
+  .side{display:none}
+  .grid-2{grid-template-columns:1fr}
+  .kpis{grid-template-columns:1fr 1fr}
+  .top{padding:14px 18px;flex-direction:column;align-items:stretch}
+  .top-r{justify-content:space-between}
+  .content{padding:16px 14px 40px}
+  .mobile-showcase{flex-direction:column;align-items:center}
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <!-- Sidebar -->
+  <aside class="side">
+    <div class="brand">
+      <div class="brand-mark">AQ</div>
+      <div class="brand-name">AerisQ <b>Surface</b></div>
+    </div>
+    
+    <div class="ws">
+      <small>Pracoviště & Centrála</small>
+      <span>Dispečink renovací · Brno</span>
+    </div>
+
+    <div class="sync">
+      <i></i>
+      <span>ČÚZK 3D LiDAR & GPS aktivní</span>
+    </div>
+
+    <nav class="nav">
+      <div class="nav-label">Dispečerské moduly</div>
+      <button type="button" class="on" onclick="setModule('kalkulator')" id="nav-kalkulator">
+        <span>📐 3D LiDAR & Katastr</span>
+        <span class="count">3</span>
+      </button>
+      <button type="button" onclick="setModule('dispecink')" id="nav-dispecink">
+        <span>🚐 Trasy čet & Telemetrie</span>
+        <span class="count">2</span>
+      </button>
+      <button type="button" onclick="setModule('fakturace')" id="nav-fakturace">
+        <span>💳 Zálohy, Kauce & Retence</span>
+        <span class="count">50%</span>
+      </button>
+      <button type="button" onclick="setModule('roi')" id="nav-roi">
+        <span>📊 Provozní ROI kalkulačka</span>
+        <span class="count">CZK</span>
+      </button>
+
+      <div class="nav-label" style="margin-top:10px">Terén & Mobil</div>
+      <button type="button" onclick="setModule('mobil')" id="nav-mobil">
+        <span>📱 Mobilní aplikace party</span>
+        <span class="count" style="color:#34d399">ONLINE</span>
+      </button>
+    </nav>
+
+    <div class="side-foot">
+      <div class="avatar">DP</div>
+      <div>
+        <span>Dispečer výjezdů</span>
+        <small>Centrála renovací AerisQ</small>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main View -->
+  <main class="main">
+    <!-- Top Bar -->
+    <header class="top">
+      <div class="top-title">
+        <h1 id="top-header-title">3D LiDAR & Katastrální kalkulátor</h1>
+        <div class="sub" id="top-header-sub">Sedlové střechy, fasády a přesné zaměření bez podcenění skutečné plochy</div>
+      </div>
+      <div class="top-r">
+        <!-- Scenario Selector -->
+        <div class="seg" id="scenario-selector">
+          <button type="button" class="on" onclick="switchScenario('brno-roof')">RD Brno (Střecha)</button>
+          <button type="button" onclick="switchScenario('pardubice-hall')">Hala Pardubice (Fasáda)</button>
+          <button type="button" onclick="switchScenario('hradec-rental')">Lešení Hradec (Kauce)</button>
+        </div>
+        <button type="button" class="btn primary" onclick="openOfferModal()">
+          <span>Položková nabídka PDF</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="content">
+      <!-- KPI Summary Strip -->
+      <div class="kpis">
+        <div class="kpi">
+          <span class="l">Skutečná plocha 3D</span>
+          <span class="v" id="kpi-3d-area">225 m²</span>
+          <span class="s" id="kpi-3d-sub">+22.3 % oproti půdorysu (184 m²)</span>
+        </div>
+        <div class="kpi">
+          <span class="l">Zabráněná ztráta</span>
+          <span class="v good" id="kpi-saved-loss">+8 200 Kč</span>
+          <span class="s">Eliminováno podcenění sklonu</span>
+        </div>
+        <div class="kpi">
+          <span class="l">Úspora přejezdu trasy</span>
+          <span class="v good" id="kpi-transit-saved">190 km</span>
+          <span class="s" id="kpi-transit-sub">Úspora 3 800 Kč (vlek & ubytování)</span>
+        </div>
+        <div class="kpi">
+          <span class="l">Stav zálohy</span>
+          <span class="v" id="kpi-deposit-status" style="color:var(--good)">50 % Zaplaceno</span>
+          <span class="s" id="kpi-deposit-sub">22 500 Kč připsáno na účtu</span>
+        </div>
+      </div>
+
+      <!-- Module 1: Katastr & 3D LiDAR -->
+      <section id="mod-kalkulator" class="grid-2">
+        <!-- Visual Viewport Card -->
+        <div class="card">
+          <div class="card-h">
+            <h2>Digitální zaměření povrchu</h2>
+            <div class="seg" style="font-size:11px">
+              <button type="button" class="on" id="btn-view-photo" onclick="setVisualMode('photo')">Foto + HUD</button>
+              <button type="button" id="btn-view-lidar" onclick="setVisualMode('lidar')">3D LiDAR síť</button>
+              <button type="button" id="btn-view-cadastre" onclick="setVisualMode('cadastre')">2D Katastr</button>
+              <button type="button" id="btn-view-profile" onclick="setVisualMode('profile')">Řez pláštěm</button>
+            </div>
+          </div>
+
+          <!-- Interactive Viewport Canvas -->
+          <div class="viewport" id="viewport-box" style="position:relative;width:100%;aspect-ratio:688/384;background:#090d14;border-radius:var(--r);overflow:hidden;border:1px solid #1f293d" onmousemove="handleViewportInspect(event)">
+            <svg class="viewport-hud" id="viewport-svg" viewBox="0 0 688 384" style="width:100%;height:100%;display:block">
+              <defs>
+                <linearGradient id="roofPlaneLeft" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stopColor="#34d399" stopOpacity="0.38" />
+                  <stop offset="100%" stopColor="#059669" stopOpacity="0.18" />
+                </linearGradient>
+                <linearGradient id="roofDormerGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#34d399" stopOpacity="0.45" />
+                  <stop offset="100%" stopColor="#047857" stopOpacity="0.2" />
+                </linearGradient>
+                <linearGradient id="canopyGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#34d399" stopOpacity="0.45" />
+                  <stop offset="100%" stopColor="#059669" stopOpacity="0.22" />
+                </linearGradient>
+                <linearGradient id="hallFacadeMain" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stopColor="#34d399" stopOpacity="0.32" />
+                  <stop offset="100%" stopColor="#059669" stopOpacity="0.14" />
+                </linearGradient>
+                <linearGradient id="photoVignette" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#080c0a" stopOpacity="0.35" />
+                  <stop offset="50%" stopColor="#080c0a" stopOpacity="0.08" />
+                  <stop offset="100%" stopColor="#080c0a" stopOpacity="0.65" />
+                </linearGradient>
+              </defs>
+
+              <!-- Layer 1: Real photo inside SVG for 100% pixel-perfect vector alignment -->
+              <image id="svg-bg-image" href="/assets/dispatch/roof-brno.jpg" x="0" y="0" width="688" height="384" preserveAspectRatio="none" opacity="0.82" />
+              <rect width="688" height="384" fill="url(#photoVignette)" />
+
+              <!-- Scenario HUD group -->
+              <g id="svg-hud-content">
+                <polygon points="270,223 415,220 433,237 517,236 507,219 582,219 582,237 642,242 495,87 181,36" fill="url(#roofPlaneLeft)" stroke="#34d399" stroke-width="2.5" />
+                <line x1="181" y1="36" x2="495" y2="87" stroke="#ffffff" stroke-width="3" />
+                <circle cx="181" cy="36" r="4" fill="#ffffff" />
+                <circle cx="495" cy="87" r="4" fill="#ffffff" />
+                <line x1="181" y1="36" x2="270" y2="223" stroke="#34d399" stroke-width="2.5" />
+                <line x1="270" y1="223" x2="415" y2="220" stroke="#34d399" stroke-width="2.5" />
+                <line x1="415" y1="220" x2="433" y2="237" stroke="#34d399" stroke-width="2.5" />
+                <line x1="433" y1="237" x2="517" y2="236" stroke="#34d399" stroke-width="2.5" />
+                <line x1="517" y1="236" x2="507" y2="219" stroke="#34d399" stroke-width="2.5" />
+                <line x1="507" y1="219" x2="582" y2="219" stroke="#34d399" stroke-width="2.5" />
+                <line x1="582" y1="219" x2="582" y2="237" stroke="#34d399" stroke-width="2.5" />
+                <line x1="582" y1="237" x2="642" y2="242" stroke="#34d399" stroke-width="2.5" />
+                <line x1="495" y1="87" x2="642" y2="242" stroke="#34d399" stroke-width="2.5" />
+                <circle cx="642" cy="242" r="3.5" fill="#34d399" />
+                <polygon points="416,182 485,185 517,236 433,237" fill="url(#canopyGrad)" stroke="#38bdf8" stroke-width="1.4" stroke-dasharray="3 2" />
+                <text x="475" y="226" text-anchor="middle" fill="#38bdf8" font-size="8" font-family="'JetBrains Mono', monospace" font-weight="700">Vstupní stříška (+3,8 m²)</text>
+                <polygon points="446,80 457,93 416,140 410,126" fill="url(#roofDormerGrad)" stroke="#34d399" stroke-width="1.8" />
+                <polygon points="446,80 457,93 496,156 486,142" fill="url(#roofDormerGrad)" stroke="#34d399" stroke-width="1.8" />
+                <line x1="446" y1="80" x2="457" y2="93" stroke="#ffffff" stroke-width="2.5" />
+                <circle cx="457" cy="93" r="3.5" fill="#ffffff" />
+                <polygon points="457,93 416,140 496,156" fill="rgba(52,211,153,0.22)" stroke="#34d399" stroke-width="1.5" />
+                <polygon points="423,153 465,155 465,189 423,187" fill="rgba(0,0,0,0.85)" stroke="#38bdf8" stroke-width="1.5" />
+                <line x1="444" y1="154" x2="444" y2="188" stroke="#38bdf8" stroke-width="1" />
+                <text x="444" y="167" text-anchor="middle" fill="#38bdf8" font-size="8" font-family="'JetBrains Mono', monospace" font-weight="700">Okno -1,4 m²</text>
+                <polygon points="380,69 407,75 416,101 388,96" fill="rgba(0,0,0,0.85)" stroke="#38bdf8" stroke-width="1.4" />
+                <polygon points="492,155 524,163 555,208 523,200" fill="rgba(0,0,0,0.85)" stroke="#38bdf8" stroke-width="1.4" />
+                <text x="541" y="186" fill="#38bdf8" font-size="8.5" font-family="'JetBrains Mono', monospace" font-weight="700">Velux 2× (-3,2 m²)</text>
+                <g fill="#6ee7b7" opacity="0.9">
+                  <circle cx="230" cy="47" r="2" /><circle cx="285" cy="58" r="2" /><circle cx="340" cy="68" r="2" /><circle cx="380" cy="77" r="2" /><circle cx="480" cy="90" r="2" />
+                  <circle cx="250" cy="90" r="2" fill="#34d399" /><circle cx="300" cy="102" r="2" fill="#34d399" /><circle cx="350" cy="115" r="2" fill="#34d399" /><circle cx="480" cy="130" r="2" fill="#34d399" />
+                  <circle cx="270" cy="145" r="2" fill="#34d399" /><circle cx="320" cy="158" r="2" fill="#34d399" /><circle cx="370" cy="170" r="2" fill="#34d399" /><circle cx="560" cy="170" r="2" fill="#34d399" />
+                  <circle cx="290" cy="205" r="2" fill="#10b981" /><circle cx="340" cy="210" r="2" fill="#10b981" /><circle cx="400" cy="214" r="2" fill="#10b981" /><circle cx="535" cy="225" r="2" fill="#10b981" /><circle cx="585" cy="230" r="2" fill="#10b981" /><circle cx="630" cy="238" r="2" fill="#10b981" />
+                </g>
+                <path d="M 270,223 L 305,223 A 35 35 0 0 0 290,193 Z" fill="rgba(52,211,153,0.4)" stroke="#34d399" stroke-width="1.5" />
+                <text x="310" y="209" fill="#34d399" font-size="12" font-family="'JetBrains Mono', monospace" font-weight="800">∠ 35° sklon</text>
+                <line x1="270" y1="223" x2="245" y2="238" stroke="#34d399" stroke-width="1.4" stroke-dasharray="2 2" />
+                <text x="165" y="252" fill="#ffffff" font-size="10" font-family="'JetBrains Mono', monospace" font-weight="700">Přesah okapu: +0,5 m</text>
+                <line x1="665" y1="36" x2="665" y2="244" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" stroke-dasharray="2 2" />
+                <line x1="658" y1="36" x2="672" y2="36" stroke="#34d399" stroke-width="2" />
+                <text x="653" y="29" text-anchor="end" fill="#34d399" font-size="10" font-family="'JetBrains Mono', monospace" font-weight="700">284 m (hřeben)</text>
+                <line x1="658" y1="244" x2="672" y2="244" stroke="rgba(255,255,255,0.4)" stroke-width="2" />
+                <text x="653" y="256" text-anchor="end" fill="#a1a1aa" font-size="10" font-family="'JetBrains Mono', monospace">280 m (okap)</text>
+                <text x="290" y="24" fill="#ffffff" font-size="11" font-family="'JetBrains Mono', monospace" font-weight="700">Hřeben střechy: 284 m n.m. (ČÚZK DMP 1G)</text>
+              </g>
+            </svg>
+
+            <!-- Bottom Floating HUD Badge -->
+            <div class="viewport-toggles">
+              <span class="badge-hud" id="hud-elevation">ČÚZK DMP 1G: 18 420 bodů sítě</span>
+              <span class="badge-hud" id="hud-inspector-probe" style="background:#10b981;color:#04140d">Inspekce: Pohybujte kurzorem</span>
+              <span class="badge-hud" id="hud-slope" style="border-color:rgba(52,211,153,.5);color:#34d399">Sklon 35° · 3D korekce +22.3 %</span>
+            </div>
+          </div>
+
+          <!-- Meteo & Application Window Guard -->
+          <div class="meteo-badge" id="meteo-banner">
+            <span style="font-size:16px">☀️</span>
+            <div>
+              <strong>Aktivní okno pro aplikaci nátěru (Brno-venkov):</strong>
+              <div class="muted" style="font-size:11.5px">Teplota 18.2 °C · Vlhkost 54 % · Vítr 2.2 m/s · Srážky 0 mm (vhodné pro airless nástřik)</div>
+            </div>
+          </div>
+
+          <!-- Surface Details Grid -->
+          <div class="param-grid">
+            <div class="param-box">
+              <span class="param-lbl">Katastrální území & Parcela</span>
+              <span class="param-val" id="val-cadastre">KÚ Brno-venkov · st. 412/1</span>
+            </div>
+            <div class="param-box">
+              <span class="param-lbl">Detekovaný materiál (OCR Vision)</span>
+              <span class="param-val" id="val-material">Betonová taška (Bramac Protector)</span>
+            </div>
+            <div class="param-box">
+              <span class="param-lbl">Stupeň kontaminace</span>
+              <span class="param-val" id="val-contamination">Lišejníky a mech (střední 40 %)</span>
+            </div>
+            <div class="param-box">
+              <span class="param-lbl">Doporučená chemie & Tlak</span>
+              <span class="param-val" id="val-tech">Horkovodní mytí 80 °C + Biocidní nátěr</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Calculation & Approval Card (Protected with AerisQDemoAuth) -->
+        <div class="card" id="card-pricing">
+          <div class="card-h">
+            <h2>Položková kalkulace & Schválení</h2>
+            <span class="mono" id="badge-offer-status" style="background:rgba(52,211,153,.15);color:var(--good);padding:3px 8px;border-radius:4px">PRIPRAVENO K ODESLANI</span>
+          </div>
+
+          <!-- Locked Overlay for Public Visitors (Unlocked for Super Admin & VIP Clients) -->
+          <div class="aq-locked-overlay">
+            <div class="aq-locked-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            </div>
+            <div class="aq-locked-title">Výpočet marže, chemie a kalkulace</div>
+            <p class="aq-locked-desc">Citlivé cenové parametry a kalkulační jádro ve veřejné ukázce zamykáme. Projdeme je s vámi na online konzultaci nad vašimi reálnými zakázkami.</p>
+            <button type="button" class="aq-locked-cta" onclick="window.AerisQDemoAuth.showLockModal('Kalkulační jádro renovace povrchů')">
+              Domluvit 20 minut konzultace →
+            </button>
+          </div>
+
+          <div class="aq-blur-target" style="display:flex;flex-direction:column;gap:14px">
+            <!-- Area breakdown summary -->
+            <div style="background:var(--panel);border:1px solid var(--line-2);border-radius:var(--r);padding:12px;display:flex;flex-direction:column;gap:6px;font-size:12.5px">
+              <div style="display:flex;justify-content:space-between">
+                <span class="muted">Půdorys 2D katastru:</span>
+                <span class="num" id="calc-flat-area">184.0 m²</span>
+              </div>
+              <div style="display:flex;justify-content:space-between">
+                <span class="muted">Korekce sklonu střechy (35°):</span>
+                <span class="num good" id="calc-pitch-correction">+38.5 m²</span>
+              </div>
+              <div style="display:flex;justify-content:space-between">
+                <span class="muted">Přesahy říms & okapů:</span>
+                <span class="num good" id="calc-overhang">+18.0 m²</span>
+              </div>
+              <div style="display:flex;justify-content:space-between">
+                <span class="muted">Odpočet oken, komínů a vikýřů:</span>
+                <span class="num bad" id="calc-deductions">-4.6 m²</span>
+              </div>
+              <div style="border-top:1px dashed var(--line);padding-top:6px;display:flex;justify-content:space-between;font-weight:700">
+                <span>Skutečná čistá plocha 3D:</span>
+                <span class="num" id="calc-real-3d" style="color:var(--good);font-size:15px">225.0 m²</span>
+              </div>
+            </div>
+
+            <!-- Itemized Checklist with Checkboxes -->
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <label class="budget-item">
+                <span style="display:flex;align-items:center;gap:8px">
+                  <input type="checkbox" id="item-wash" checked onchange="recalculateItemizedBudget()">
+                  <span>Tlakové mytí 250 bar (80 °C)</span>
+                </span>
+                <span class="num" id="cost-item-wash">10 125 Kč</span>
+              </label>
+
+              <label class="budget-item">
+                <span style="display:flex;align-items:center;gap:8px">
+                  <input type="checkbox" id="item-biocide" checked onchange="recalculateItemizedBudget()">
+                  <span>Fungicidní biocidní hloubková penetrace</span>
+                </span>
+                <span class="num" id="cost-item-biocide">7 875 Kč</span>
+              </label>
+
+              <label class="budget-item">
+                <span style="display:flex;align-items:center;gap:8px">
+                  <input type="checkbox" id="item-layer1" checked onchange="recalculateItemizedBudget()">
+                  <span>1. vrstva: základní elastický nátěr</span>
+                </span>
+                <span class="num" id="cost-item-layer1">13 500 Kč</span>
+              </label>
+
+              <label class="budget-item">
+                <span style="display:flex;align-items:center;gap:8px">
+                  <input type="checkbox" id="item-layer2" checked onchange="recalculateItemizedBudget()">
+                  <span>2. vrstva: UV hydrofobní nano-vosk</span>
+                </span>
+                <span class="num" id="cost-item-layer2">13 500 Kč</span>
+              </label>
+
+              <label class="budget-item">
+                <span style="display:flex;align-items:center;gap:8px">
+                  <input type="checkbox" id="item-gutters" onchange="recalculateItemizedBudget()">
+                  <span>Čištění a chemická pasivace okapových žlabů</span>
+                </span>
+                <span class="num">+4 200 Kč</span>
+              </label>
+
+              <label class="budget-item">
+                <span style="display:flex;align-items:center;gap:8px">
+                  <input type="checkbox" id="item-paving" onchange="recalculateItemizedBudget()">
+                  <span>Impregnace zámkové dlažby kolem domu</span>
+                </span>
+                <span class="num">+7 650 Kč</span>
+              </label>
+            </div>
+
+            <!-- Total Price Summary -->
+            <div style="background:var(--panel-2);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;gap:5px">
+              <div style="display:flex;justify-content:space-between;align-items:baseline">
+                <span style="font-size:11.5px;font-weight:600;text-transform:uppercase" class="muted">Cena nabídky (bez DPH):</span>
+                <span class="num" id="calc-total-czk" style="font-size:24px;font-weight:800;color:var(--ink)">45 000 Kč</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted)">
+                <span>Tradiční 2D ocenění (ztráta):</span>
+                <span class="num" id="calc-traditional-czk">36 800 Kč (-8 200 Kč)</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--good);font-weight:600">
+                <span>Požadovaná 50% záloha předem:</span>
+                <span class="num" id="calc-advance-czk">22 500 Kč</span>
+              </div>
+            </div>
+
+            <!-- CTA Actions -->
+            <div style="display:flex;gap:10px">
+              <button type="button" class="btn primary" style="flex:1;justify-content:center" onclick="approveAndSendOffer()">
+                Odeslat nabídku klientovi
+              </button>
+              <button type="button" class="btn" style="flex:1;justify-content:center" onclick="openOfferModal()">
+                Položkový rozpad
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Module 2: Trasy & Telemetrie -->
+      <section id="mod-dispecink" class="grid-2" style="display:none">
+        <div class="card">
+          <div class="card-h">
+            <h2>Optimalizace trasy & Uzel pro přenocování</h2>
+            <span class="mono good">ÚSPORA 190 KM</span>
+          </div>
+
+          <div class="timeline">
+            <div style="display:flex;gap:12px;align-items:flex-start">
+              <div style="width:24px;height:24px;border-radius:50%;background:var(--panel-2);border:2px solid var(--good);display:grid;place-items:center;font-weight:700;font-size:11px;flex:none">1</div>
+              <div>
+                <strong style="font-size:13.5px">Předchozí zakázka: Kuřim</strong>
+                <div class="muted" style="font-size:12px" id="disp-prev-job">Dokončení mytí 08:45 · Vůz Iveco Daily #02 s mycí nástavbou</div>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:12px;align-items:flex-start;margin-top:12px">
+              <div style="width:24px;height:24px;border-radius:50%;background:var(--good);color:#04140d;display:grid;place-items:center;font-weight:700;font-size:11px;flex:none">2</div>
+              <div>
+                <strong style="font-size:13.5px;color:var(--good)">Aktuální zakázka: Brno-venkov (14 km přejezd)</strong>
+                <div class="muted" style="font-size:12px" id="disp-curr-job">Příjezd 09:15 · Zahájení penetrace a mytí krytiny (RD 225 m²)</div>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:12px;align-items:flex-start;margin-top:12px">
+              <div style="width:24px;height:24px;border-radius:50%;background:var(--panel-2);border:2px solid var(--line);display:grid;place-items:center;font-weight:700;font-size:11px;flex:none">3</div>
+              <div>
+                <strong style="font-size:13.5px">Následující zakázka: Rosice (pátek 08:00)</strong>
+                <div class="muted" style="font-size:12px" id="disp-next-job">Doporučené ubytování posádky: Penzion Brno-venkov (12 km)</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="background:var(--panel);border-radius:var(--r);padding:14px;border:1px solid var(--line-2);margin-top:8px">
+            <strong style="font-size:13px;display:block;margin-bottom:4px">Strategie snižování prázdných přejezdů:</strong>
+            <p style="margin:0;font-size:12px;color:var(--muted);line-height:1.45" id="disp-lodging-note">
+              Posádka se nevrací na centrální bázi do Prahy/Ostravy (eliminace 190 km zbytečného přejezdu). Ubytování v penzionu v ceně 1 200 Kč šetří 3 800 Kč na pohonných hmotách a 2,5 hodiny únavy party.
+            </p>
+          </div>
+        </div>
+
+        <!-- Fleet Telematics Card -->
+        <div class="card">
+          <div class="card-h">
+            <h2>Telemetrie výjezdové techniky v reálném čase</h2>
+            <span class="mono good">GPS & IOT AKTIVNÍ</span>
+          </div>
+
+          <div class="param-grid">
+            <div class="param-box">
+              <span class="param-lbl">Přidělená parta & Vůz</span>
+              <span class="param-val" id="disp-crew-name">Parta A · Iveco Daily 35S18 #02</span>
+            </div>
+            <div class="param-box">
+              <span class="param-lbl">Nádrž na vodu (IBC kontejner)</span>
+              <span class="param-val good">820 / 1 000 l (82 %)</span>
+            </div>
+            <div class="param-box">
+              <span class="param-lbl">Tlakový ohřevný agregát</span>
+              <span class="param-val">245 bar · 84 °C (stabilní)</span>
+            </div>
+            <div class="param-box">
+              <span class="param-lbl">Stav nafty & Dojezd</span>
+              <span class="param-val">68 % · Dojezd 480 km</span>
+            </div>
+          </div>
+
+          <div style="background:var(--panel-2);border-radius:var(--r);padding:12px;display:flex;justify-content:space-between;align-items:center;font-size:12px">
+            <span>Ubytovací voucher: <b>Penzion Brno-venkov (2× lůžko)</b></span>
+            <span class="mono good">REZERVOVÁNO</span>
+          </div>
+
+          <button type="button" class="btn primary" style="justify-content:center" onclick="showToast('Trasa výjezdu a ubytovací voucher byly odeslány do mobilu party.')">
+            Odeslat trasu a podklady posádce do vozu
+          </button>
+        </div>
+      </section>
+
+      <!-- Module 3: Fakturace, Kauce & Poprodejní péče -->
+      <section id="mod-fakturace" class="grid-2" style="display:none">
+        <div class="card">
+          <div class="card-h">
+            <h2>Párování 50% zálohy & Kauce na mechanizaci</h2>
+            <span class="mono good">BANKA SPÁROVÁNA</span>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div style="background:var(--panel);border:1px solid var(--line-2);border-radius:var(--r);padding:14px;display:flex;justify-content:space-between;align-items:center">
+              <div>
+                <strong style="display:block;font-size:13.5px">Zálohová faktura ZF-2026-0412</strong>
+                <span class="muted" style="font-size:12px">Variabilní symbol: <span class="num" id="disp-vs">20260412</span> · Fio banka API</span>
+              </div>
+              <span class="num good" style="font-size:18px;font-weight:700" id="disp-adv-amt">22 500 Kč</span>
+            </div>
+
+            <div style="background:var(--panel);border:1px solid var(--line-2);border-radius:var(--r);padding:14px;display:flex;justify-content:space-between;align-items:center">
+              <div>
+                <strong style="display:block;font-size:13.5px">Vratná kauce na techniku / lešení</strong>
+                <span class="muted" style="font-size:12px">Vázaný depozitní účet · Automatické uvolnění po předání</span>
+              </div>
+              <span class="num" style="font-size:18px;font-weight:700" id="disp-deposit-amt">30 000 Kč</span>
+            </div>
+          </div>
+
+          <div style="border-top:1px solid var(--line-2);padding-top:14px;display:flex;flex-direction:column;gap:8px">
+            <span style="font-size:11.5px;font-weight:600;text-transform:uppercase" class="muted">Automatické pravidlo systému:</span>
+            <p style="margin:0;font-size:12px;color:var(--muted);line-height:1.4">
+              Výjezd montážní party a blokace termínu v dispečinku je systémem uzamčena až do okamžiku, kdy bankovní webhook potvrdí připsání 50% zálohy. Žádné výjezdy na dobré slovo.
+            </p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-h">
+            <h2>Automatizovaný poprodejní cyklus</h2>
+            <span class="mono">RETENCE KLIENTA</span>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div style="background:var(--panel);border-radius:var(--r);padding:12px;border:1px solid var(--line-2)">
+              <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+                <strong style="font-size:13px">14 dní po dokončení zakázky:</strong>
+                <span class="mono good">AUTOMATICKY</span>
+              </div>
+              <span style="font-size:12px;color:var(--muted)">SMS dotazník spokojenosti + žádost o fotku po zaschnutí krytiny + Google recenze.</span>
+            </div>
+
+            <div style="background:var(--panel);border-radius:var(--r);padding:12px;border:1px solid var(--line-2)">
+              <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+                <strong style="font-size:13px">24 měsíců po dokončení zakázky:</strong>
+                <span class="mono good">NAPLÁNOVÁNO</span>
+              </div>
+              <span style="font-size:12px;color:var(--muted)">Automatická nabídka inspekce hydrofobní nano-impregnace a mytí dlažby/fasády se slevou 15 % pro stávajícího klienta.</span>
+            </div>
+          </div>
+
+          <button type="button" class="btn" style="margin-top:auto;justify-content:center" onclick="showToast('Generování předávacího protokolu...')">
+            Vystavit konečný předávací protokol
+          </button>
+        </div>
+      </section>
+
+      <!-- Module 4: ROI Kalkulačka -->
+      <section id="mod-roi" class="grid-2" style="display:none">
+        <div class="card">
+          <div class="card-h">
+            <h2>Kalkulátor provozních úspor a marže</h2>
+            <span class="mono good">MODEL NÁVRATNOSTI</span>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-item">
+              <div class="slider-top">
+                <label for="roi-crews">Počet aktivních výjezdových čet:</label>
+                <span id="roi-disp-crews">3 party</span>
+              </div>
+              <input type="range" id="roi-crews" min="1" max="10" step="1" value="3" oninput="updateRoiCalc()">
+            </div>
+
+            <div class="slider-item">
+              <div class="slider-top">
+                <label for="roi-rfqs">Kalkulovaných střech & fasád za měsíc:</label>
+                <span id="roi-disp-rfqs">40 zakázek</span>
+              </div>
+              <input type="range" id="roi-rfqs" min="10" max="120" step="5" value="40" oninput="updateRoiCalc()">
+            </div>
+
+            <div class="slider-item">
+              <div class="slider-top">
+                <label for="roi-km">Průměrná úspora přejezdu na zakázku:</label>
+                <span id="roi-disp-km">120 km</span>
+              </div>
+              <input type="range" id="roi-km" min="40" max="250" step="10" value="120" oninput="updateRoiCalc()">
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="background:var(--panel);border-color:rgba(52,211,153,.3)">
+          <div class="card-h">
+            <h2>Finanční přínos nasazení AerisQ</h2>
+            <span class="mono good">ROČNÍ BILANCE</span>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:16px;padding:8px 0">
+            <div>
+              <span class="muted" style="font-size:12px;text-transform:uppercase;font-family:var(--f-num)">Zabráněná ztráta z podcenění m²:</span>
+              <div class="num good" id="roi-annual-area-czk" style="font-size:26px;font-weight:800;margin-top:2px">+3 936 000 Kč / rok</div>
+              <span class="muted" style="font-size:11.5px">Díky 3D LiDAR přepočtu sklonu střech (+18-25 % m²)</span>
+            </div>
+
+            <div>
+              <span class="muted" style="font-size:12px;text-transform:uppercase;font-family:var(--f-num)">Úspora nafty a opotřebení dodávek:</span>
+              <div class="num good" id="roi-annual-transit-czk" style="font-size:22px;font-weight:700;margin-top:2px">+1 152 000 Kč / rok</div>
+              <span class="muted" style="font-size:11.5px">Optimalizace tras a ubytování na přejezdech</span>
+            </div>
+
+            <div style="border-top:1px solid var(--line);padding-top:14px">
+              <span class="muted" style="font-size:12px;text-transform:uppercase;font-family:var(--f-num)">Celkový čistý přínos dispečinku:</span>
+              <div class="num" id="roi-annual-total-czk" style="font-size:30px;font-weight:800;color:var(--ink);margin-top:4px">+5 088 000 Kč / rok</div>
+            </div>
+
+            <a href="/case-studies/renovace-povrchu#audit" class="btn primary" style="justify-content:center;padding:12px;margin-top:6px">
+              Domluvit 20 minut konzultace pro vaši firmu →
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Module 5: Mobilní aplikace party na střeše (Top Strop Feature) -->
+      <section id="mod-mobil" style="display:none">
+        <div class="mobile-showcase">
+          <!-- Text explanation -->
+          <div style="max-width:440px;display:flex;flex-direction:column;gap:14px">
+            <span class="mono good">APLIKACE DO TERÉNU · IOS & ANDROID</span>
+            <h2 style="font-size:24px;font-weight:700;margin:0;font-family:var(--f-head)">Žádné papírování na střeše ani v autě</h2>
+            <p style="margin:0;font-size:13.5px;color:var(--muted);line-height:1.5">
+              Montážní parta má v mobilu kompletní podklady k zakázce: přesné zaměření 3D, bezpečnostní BOZP checklist, Bluetooth odečet vlhkoměru krytiny a digitální předávací protokol s podpisem zákazníka přímo na displeji telefonu.
+            </p>
+            <div style="background:var(--panel);border-radius:var(--r);padding:14px;border:1px solid var(--line-2);display:flex;flex-direction:column;gap:8px">
+              <strong style="font-size:13px">Klíčové funkce pro techniky v terénu:</strong>
+              <div style="font-size:12.5px;color:var(--muted);display:flex;flex-direction:column;gap:4px">
+                <div>✓ <b>Kontrola vlhkosti podkladu:</b> Automatické blokování aplikace při vlhkosti > 4.0 %</div>
+                <div>✓ <b>Před / Po foto-dokumentace:</b> Okamžité uložení do cloudu pro pojišťovnu a archiv</div>
+                <div>✓ <b>Digitální podpis protokolu:</b> Faktura se vystaví automaticky v okamžiku podpisu</div>
+              </div>
+            </div>
+            <button type="button" class="btn primary" onclick="simulateFieldSignature()" style="align-self:flex-start">
+              Vyzkoušet podpis předávacího protokolu
+            </button>
+          </div>
+
+          <!-- iPhone Frame -->
+          <div class="device-frame">
+            <div class="device-screen">
+              <div class="dynamic-island"></div>
+              <div class="mobile-sbar">
+                <span>09:42</span>
+                <span>5G · 98%</span>
+              </div>
+
+              <div class="mobile-content">
+                <!-- Mobile Header -->
+                <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line-2);padding-bottom:10px">
+                  <div>
+                    <span class="mono" style="font-size:9.5px;color:var(--good)">ZAKÁZKA V REALIZACI</span>
+                    <strong style="display:block;font-size:13px">RD Brno-venkov (225 m²)</strong>
+                  </div>
+                  <span class="badge-hud" style="font-size:9.5px">Parta A</span>
+                </div>
+
+                <!-- Bluetooth Moisture Meter -->
+                <div style="background:var(--panel);border-radius:8px;padding:10px;border:1px solid var(--line-2);display:flex;justify-content:space-between;align-items:center">
+                  <div>
+                    <span style="font-size:10px;text-transform:uppercase" class="muted">Bluetooth vlhkoměr krytiny:</span>
+                    <strong style="display:block;font-size:13px;color:var(--good)">2.4 % vlhkost (OK)</strong>
+                  </div>
+                  <span style="background:rgba(52,211,153,.15);color:var(--good);padding:2px 8px;border-radius:4px;font-size:10px;font-weight:700">VHODNÉ</span>
+                </div>
+
+                <!-- Field checklist -->
+                <div style="display:flex;flex-direction:column;gap:6px;font-size:11.5px">
+                  <label style="display:flex;align-items:center;gap:6px">
+                    <input type="checkbox" checked> <span>BOZP postroj a jisticí lano ukotveno</span>
+                  </label>
+                  <label style="display:flex;align-items:center;gap:6px">
+                    <input type="checkbox" checked> <span>Zakrytí oken a fasády ochrannou fólií</span>
+                  </label>
+                  <label style="display:flex;align-items:center;gap:6px">
+                    <input type="checkbox" checked> <span>Horkovodní odmaštění 80 °C dokončeno</span>
+                  </label>
+                  <label style="display:flex;align-items:center;gap:6px">
+                    <input type="checkbox" checked id="chk-layer1"> <span>1. vrstva: penetrační nástřik nanesen</span>
+                  </label>
+                  <label style="display:flex;align-items:center;gap:6px">
+                    <input type="checkbox" id="chk-layer2"> <span>2. vrstva: finální nano-nátěr nanesen</span>
+                  </label>
+                </div>
+
+                <!-- Digital Handover Signature -->
+                <div style="display:flex;flex-direction:column;gap:4px">
+                  <span style="font-size:10.5px;font-weight:700;text-transform:uppercase" class="muted">Podpis zákazníka na místě:</span>
+                  <canvas id="mobile-signature-canvas" class="sig-canvas"></canvas>
+                  <span style="font-size:10px;color:var(--muted);text-align:center">Podepište se prstem nebo myší do rámečku výše</span>
+                </div>
+
+                <button type="button" class="btn primary" style="justify-content:center;font-size:12px;padding:8px" onclick="saveSignatureAndFinish()">
+                  Potvrdit předání a uzavřít zakázku
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<!-- Modal: Offer Breakdown PDF Preview -->
+<div class="modal-backdrop" id="modal-offer">
+  <div class="modal-box">
+    <div class="modal-h">
+      <h3 id="modal-title">Položkový rozpočet zakázky</h3>
+      <button type="button" class="btn" style="padding:4px 8px" onclick="closeOfferModal()">✕</button>
+    </div>
+    <div class="modal-b" id="modal-body">
+      <div>
+        <strong id="m-obj-name" style="font-size:15px">RD Brno-venkov · Čištění a 2× ochranný nátěr</strong>
+        <div class="muted" id="m-obj-cadastre" style="font-size:12px">KÚ Brno-venkov · st. parcela 412/1</div>
+      </div>
+      <div style="background:var(--panel);border-radius:6px;padding:12px;display:flex;flex-direction:column;gap:6px;font-size:13px">
+        <div style="display:flex;justify-content:space-between">
+          <span>Skutečná čistá plocha (3D LiDAR):</span>
+          <strong class="num" id="m-area">225 m²</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between">
+          <span>Aplikovaný materiál:</span>
+          <span id="m-mat">Betonová taška (Bramac Classic Protector)</span>
+        </div>
+        <div style="display:flex;justify-content:space-between">
+          <span>Technologický postup:</span>
+          <span>Horkovodní odmaštění + 2× airless hydrofobní nátěr</span>
+        </div>
+        <div style="border-top:1px dashed var(--line);padding-top:6px;display:flex;justify-content:space-between;font-weight:700">
+          <span>Celková cena bez DPH:</span>
+          <span class="num good" id="m-price">45 000 Kč</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted)">
+          <span>Záloha 50% k úhradě předem:</span>
+          <span class="num" id="m-advance">22 500 Kč</span>
+        </div>
+      </div>
+      <p style="margin:0;font-size:12px;color:var(--muted)">
+        Rozpočet byl vygenerován automaticky na základě 3D mračna bodů ČÚZK DMP 1G a satelitního spektra.
+      </p>
+    </div>
+    <div class="modal-f">
+      <button type="button" class="btn" onclick="closeOfferModal()">Zavřít</button>
+      <button type="button" class="btn primary" onclick="sendOfferFromModal()">Odeslat PDF klientovi</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast notification element -->
+<div class="aq-toast" id="toast-el">
+  <span>✓</span>
+  <span id="toast-text">Zpráva dispečinku</span>
+</div>
+
+<script>
+// Data scenarios
+const SCENARIOS = {
+  'brno-roof': {
+    badge: 'ČÚZK & 3D LIDAR · STŘECHA',
+    title: 'RD Brno-venkov · Sedlová střecha s vikýřem',
+    sub: 'Čištění a 2× ochranný nátěr krytiny · Korekce sklonu 35°',
+    cadastre: 'KÚ Brno-venkov · st. 412/1',
+    photoUrl: '/assets/dispatch/roof-brno.jpg',
+    flat2D: 184,
+    pitch: 35,
+    overhang: 18,
+    deductions: -4.6,
+    real3D: 225,
+    unitPrice: 200,
+    targetPrice: 45000,
+    material: 'Betonová taška (Bramac Classic Protector)',
+    contamination: 'Lišejníky a mech (střední 40 %)',
+    tech: 'Horkovodní mytí 80 °C + Biocidní nátěr',
+    crew: 'Parta A (střechy & výškové práce)',
+    vehicle: 'Iveco Daily 35S18 #02 · Servisní mycí vlek',
+    fleetCode: 'VŮZ #02 (FLOTILA A)',
+    transitKm: 14,
+    transitSavedKm: 190,
+    transitSavingsCz: 3800,
+    prevJob: 'Kuřim (dokončení mytí 08:45)',
+    currJob: 'Příjezd 09:15 · Zahájení penetrace a mytí krytiny (RD 225 m²)',
+    nextJob: 'Rosice (pátek 08:00) · Ubytování penzion Brno-venkov',
+    lodgingNote: 'Posádka se nevrací na centrální bázi do Prahy/Ostravy (eliminace 190 km zbytečného přejezdu). Ubytování v penzionu v ceně 1 200 Kč šetří 3 800 Kč na pohonných hmotách a 2,5 hodiny únavy party.',
+    equipment: 'Tlaková horkovodní jednotka 250 bar + Airless stříkací aparát',
+    vs: '20260412',
+    depositAmt: '30 000 Kč',
+    pointsCount: '18 420 bodů sítě',
+    slopeText: 'Sklon 35° · 3D korekce +22.3 %',
+    hudSvg: `<polygon points="270,223 415,220 433,237 517,236 507,219 582,219 582,237 642,242 495,87 181,36" fill="url(#roofPlaneLeft)" stroke="#34d399" stroke-width="2.5" />
+             <line x1="181" y1="36" x2="495" y2="87" stroke="#ffffff" stroke-width="3" />
+             <circle cx="181" cy="36" r="4" fill="#ffffff" />
+             <circle cx="495" cy="87" r="4" fill="#ffffff" />
+             <line x1="181" y1="36" x2="270" y2="223" stroke="#34d399" stroke-width="2.5" />
+             <line x1="270" y1="223" x2="415" y2="220" stroke="#34d399" stroke-width="2.5" />
+             <line x1="415" y1="220" x2="433" y2="237" stroke="#34d399" stroke-width="2.5" />
+             <line x1="433" y1="237" x2="517" y2="236" stroke="#34d399" stroke-width="2.5" />
+             <line x1="517" y1="236" x2="507" y2="219" stroke="#34d399" stroke-width="2.5" />
+             <line x1="507" y1="219" x2="582" y2="219" stroke="#34d399" stroke-width="2.5" />
+             <line x1="582" y1="219" x2="582" y2="237" stroke="#34d399" stroke-width="2.5" />
+             <line x1="582" y1="237" x2="642" y2="242" stroke="#34d399" stroke-width="2.5" />
+             <line x1="495" y1="87" x2="642" y2="242" stroke="#34d399" stroke-width="2.5" />
+             <circle cx="642" cy="242" r="3.5" fill="#34d399" />
+             <polygon points="416,182 485,185 517,236 433,237" fill="url(#canopyGrad)" stroke="#38bdf8" stroke-width="1.4" stroke-dasharray="3 2" />
+             <text x="475" y="226" text-anchor="middle" fill="#38bdf8" font-size="8" font-family="'JetBrains Mono', monospace" font-weight="700">Vstupní stříška (+3,8 m²)</text>
+             <polygon points="446,80 457,93 416,140 410,126" fill="url(#roofDormerGrad)" stroke="#34d399" stroke-width="1.8" />
+             <polygon points="446,80 457,93 496,156 486,142" fill="url(#roofDormerGrad)" stroke="#34d399" stroke-width="1.8" />
+             <line x1="446" y1="80" x2="457" y2="93" stroke="#ffffff" stroke-width="2.5" />
+             <circle cx="457" cy="93" r="3.5" fill="#ffffff" />
+             <polygon points="457,93 416,140 496,156" fill="rgba(52,211,153,0.22)" stroke="#34d399" stroke-width="1.5" />
+             <polygon points="423,153 465,155 465,189 423,187" fill="rgba(0,0,0,0.85)" stroke="#38bdf8" stroke-width="1.5" />
+             <line x1="444" y1="154" x2="444" y2="188" stroke="#38bdf8" stroke-width="1" />
+             <text x="444" y="167" text-anchor="middle" fill="#38bdf8" font-size="8" font-family="'JetBrains Mono', monospace" font-weight="700">Okno -1,4 m²</text>
+             <polygon points="380,69 407,75 416,101 388,96" fill="rgba(0,0,0,0.85)" stroke="#38bdf8" stroke-width="1.4" />
+             <polygon points="492,155 524,163 555,208 523,200" fill="rgba(0,0,0,0.85)" stroke="#38bdf8" stroke-width="1.4" />
+             <text x="541" y="186" fill="#38bdf8" font-size="8.5" font-family="'JetBrains Mono', monospace" font-weight="700">Velux 2× (-3,2 m²)</text>
+             <g fill="#6ee7b7" opacity="0.9">
+               <circle cx="230" cy="47" r="2" /><circle cx="285" cy="58" r="2" /><circle cx="340" cy="68" r="2" /><circle cx="380" cy="77" r="2" /><circle cx="480" cy="90" r="2" />
+               <circle cx="250" cy="90" r="2" fill="#34d399" /><circle cx="300" cy="102" r="2" fill="#34d399" /><circle cx="350" cy="115" r="2" fill="#34d399" /><circle cx="480" cy="130" r="2" fill="#34d399" />
+               <circle cx="270" cy="145" r="2" fill="#34d399" /><circle cx="320" cy="158" r="2" fill="#34d399" /><circle cx="370" cy="170" r="2" fill="#34d399" /><circle cx="560" cy="170" r="2" fill="#34d399" />
+               <circle cx="290" cy="205" r="2" fill="#10b981" /><circle cx="340" cy="210" r="2" fill="#10b981" /><circle cx="400" cy="214" r="2" fill="#10b981" /><circle cx="535" cy="225" r="2" fill="#10b981" /><circle cx="585" cy="230" r="2" fill="#10b981" /><circle cx="630" cy="238" r="2" fill="#10b981" />
+             </g>
+             <path d="M 270,223 L 305,223 A 35 35 0 0 0 290,193 Z" fill="rgba(52,211,153,0.4)" stroke="#34d399" stroke-width="1.5" />
+             <text x="310" y="209" fill="#34d399" font-size="12" font-family="'JetBrains Mono', monospace" font-weight="800">∠ 35° sklon</text>
+             <line x1="270" y1="223" x2="245" y2="238" stroke="#34d399" stroke-width="1.4" stroke-dasharray="2 2" />
+             <text x="165" y="252" fill="#ffffff" font-size="10" font-family="'JetBrains Mono', monospace" font-weight="700">Přesah okapu: +0,5 m</text>
+             <line x1="665" y1="36" x2="665" y2="244" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" stroke-dasharray="2 2" />
+             <line x1="658" y1="36" x2="672" y2="36" stroke="#34d399" stroke-width="2" />
+             <text x="653" y="29" text-anchor="end" fill="#34d399" font-size="10" font-family="'JetBrains Mono', monospace" font-weight="700">284 m (hřeben)</text>
+             <line x1="658" y1="244" x2="672" y2="244" stroke="rgba(255,255,255,0.4)" stroke-width="2" />
+             <text x="653" y="256" text-anchor="end" fill="#a1a1aa" font-size="10" font-family="'JetBrains Mono', monospace">280 m (okap)</text>
+             <text x="290" y="24" fill="#ffffff" font-size="11" font-family="'JetBrains Mono', monospace" font-weight="700">Hřeben střechy: 284 m n.m. (ČÚZK DMP 1G)</text>`
+  },
+  'pardubice-hall': {
+    badge: 'ČÚZK & 3D LIDAR · FASÁDA',
+    title: 'Logistický areál Pardubice · Průmyslová fasáda',
+    sub: 'Tlakové mytí fasády a PUR panelů haly · Teleskopická plošina 16 m',
+    cadastre: 'KÚ Pardubice · parcela 1205/3',
+    photoUrl: '/assets/dispatch/hall-pardubice.jpg',
+    flat2D: 980,
+    pitch: 90,
+    overhang: 120,
+    deductions: -140,
+    real3D: 1280,
+    unitPrice: 45,
+    targetPrice: 57600,
+    material: 'Sendvičové PUR/PIR panely (antracit RAL 7016)',
+    contamination: 'Průmyslový prach, saze z kamionů (střední 45 %)',
+    tech: 'Alkalické mytí aktivní pěnou + teleskopické trysky',
+    crew: 'Parta B (průmyslové fasády & haly)',
+    vehicle: 'Mercedes Sprinter 316 #04 · Mobilní chemická stanice',
+    fleetCode: 'VŮZ #04 (FLOTILA B)',
+    transitKm: 22,
+    transitSavedKm: 140,
+    transitSavingsCz: 2800,
+    prevJob: 'Hradec Králové (mytí opláštění do 11:30)',
+    currJob: 'Příjezd 12:15 · Mytí čelní fasády 1 280 m² haly',
+    nextJob: 'Chrudim (čtvrtek 07:30) · Přejezd 18 km',
+    lodgingNote: 'Využití návratu na základnu v rámci denního limitu přejezdu (22 km). Ušetřeno 140 km díky sloučení zakázek v pardubickém koridoru.',
+    equipment: 'Kloubová teleskopická plošina 16 m + mycí agregát 300 bar',
+    vs: '20260418',
+    depositAmt: '40 000 Kč',
+    pointsCount: '24 800 bodů sítě',
+    slopeText: 'Svislá fasáda 90° · Výška 12 m',
+    hudSvg: `<polygon points="28,59 660,59 660,296 28,296" fill="url(#hallFacadeMain)" stroke="#34d399" stroke-width="2.5" />
+             <line x1="28" y1="59" x2="660" y2="59" stroke="#ffffff" stroke-width="3" />
+             <circle cx="28" cy="59" r="4" fill="#ffffff" /><circle cx="660" cy="59" r="4" fill="#ffffff" />
+             <rect x="28" y="59" width="632" height="27" fill="rgba(30,35,33,0.55)" stroke="none" />
+             <g stroke="rgba(255,255,255,0.3)" stroke-width="1.2" stroke-dasharray="6 4">
+               <line x1="28" y1="86" x2="660" y2="86" />
+               <line x1="28" y1="130" x2="660" y2="130" />
+               <line x1="28" y1="173" x2="660" y2="173" />
+               <line x1="28" y1="216" x2="660" y2="216" />
+             </g>
+             <g fill="rgba(8,10,9,0.78)" stroke="#38bdf8" stroke-width="1.6">
+               <rect x="55" y="216" width="100" height="80" rx="4" />
+               <rect x="193" y="216" width="100" height="80" rx="4" />
+               <rect x="331" y="216" width="100" height="80" rx="4" />
+               <rect x="469" y="216" width="100" height="80" rx="4" />
+             </g>
+             <circle cx="490" cy="140" r="38" fill="rgba(52,211,153,0.15)" stroke="#34d399" stroke-width="1.5" stroke-dasharray="4 3" />
+             <text x="490" y="136" text-anchor="middle" fill="#34d399" font-size="9" font-family="'JetBrains Mono', monospace" font-weight="700">Kloubová plošina</text>
+             <text x="490" y="147" text-anchor="middle" fill="#34d399" font-size="8.5" font-family="'JetBrains Mono', monospace" font-weight="700">16 m · Aplikační souprava</text>
+             <text x="344" y="46" text-anchor="middle" fill="#ffffff" font-size="11.5" font-family="'JetBrains Mono', monospace" font-weight="800">Fasáda logistické haly: 1 280 m² (PUR panely · výška 8,5 m)</text>
+             <text x="344" y="322" text-anchor="middle" fill="#38bdf8" font-size="9" font-family="'JetBrains Mono', monospace" font-weight="600">4× sekční vrata s límci (-56 m²) · odpočtena</text>`
+  },
+  'hradec-rental': {
+    badge: 'ZÁPŮJČKA LEŠENÍ · KAUCE',
+    title: 'Hradec Králové · Fasádní rámové lešení 320 m²',
+    sub: 'Zápůjčka techniky, montáž a vázaná kauce 30 000 Kč',
+    cadastre: 'KÚ Hradec Králové · smlouva #2026-041',
+    photoUrl: '/assets/dispatch/scaffolding-hradec.jpg',
+    flat2D: 320,
+    pitch: 0,
+    overhang: 0,
+    deductions: 0,
+    real3D: 320,
+    unitPrice: 50,
+    targetPrice: 16000,
+    material: 'Ocelové pozinkované rámové dílce (šířka 0,73 m)',
+    contamination: 'Technický stav: zkontrolováno, platná revize',
+    tech: 'Montážní sada + kotvy do zdiva + záchytné sítě',
+    crew: 'Svoz začleněn do trasy Parta B (pátek 15:30)',
+    vehicle: 'MAN TGL 8.180 Valník #03 · Hydraulické čelo',
+    fleetCode: 'VŮZ #03 (FLOTILA B)',
+    transitKm: 8,
+    transitSavedKm: 85,
+    transitSavingsCz: 1700,
+    prevJob: 'Pardubice (skládka materiálu 14:00)',
+    currJob: 'Hradec Králové (instalace lešení 320 m²)',
+    nextJob: 'Základna Hradec (15:45)',
+    lodgingNote: 'Svoz zapůjčeného lešení byl přesně načasován na zpáteční trasu valníku z Pardubic. Nulový prázdný nájezd navíc.',
+    equipment: '320 m² rámové lešení + hydraulické čelo',
+    vs: '20260424',
+    depositAmt: '30 000 Kč (Složeno)',
+    pointsCount: '8 400 bodů sítě',
+    slopeText: 'Modulární rámový set 320 m²',
+    hudSvg: `<g>
+               <line x1="106" y1="64" x2="615" y2="64" stroke="#34d399" stroke-width="2.8" />
+               <line x1="106" y1="117" x2="615" y2="117" stroke="#34d399" stroke-width="2.8" />
+               <line x1="106" y1="170" x2="615" y2="170" stroke="#34d399" stroke-width="2.8" />
+               <line x1="106" y1="222" x2="615" y2="222" stroke="#34d399" stroke-width="2.8" />
+               <line x1="106" y1="250" x2="615" y2="250" stroke="#34d399" stroke-width="2.8" />
+               <line x1="106" y1="350" x2="106" y2="18" stroke="#ffffff" stroke-width="2" />
+               <line x1="163" y1="350" x2="163" y2="18" stroke="#ffffff" stroke-width="2" />
+               <line x1="265" y1="350" x2="265" y2="18" stroke="#ffffff" stroke-width="2" />
+               <line x1="317" y1="350" x2="317" y2="18" stroke="#ffffff" stroke-width="2" />
+               <line x1="368" y1="350" x2="368" y2="18" stroke="#ffffff" stroke-width="2" />
+               <line x1="420" y1="350" x2="420" y2="18" stroke="#ffffff" stroke-width="2" />
+               <line x1="522" y1="350" x2="522" y2="18" stroke="#ffffff" stroke-width="2" />
+               <line x1="615" y1="350" x2="615" y2="18" stroke="#ffffff" stroke-width="2" />
+               <rect x="175" y="45" width="245" height="197" fill="rgba(52,211,153,0.08)" stroke="rgba(52,211,153,0.3)" stroke-width="1" stroke-dasharray="4 4" />
+               <text x="360" y="24" text-anchor="middle" fill="#34d399" font-size="12" font-family="'JetBrains Mono', monospace" font-weight="800">Fasádní rámová sestava: 40 m × 8 m = 320 m²</text>
+               <text x="360" y="372" text-anchor="middle" fill="#ffffff" font-size="10.5" font-family="'JetBrains Mono', monospace" font-weight="700">Kauce 30 000 Kč spárována · Revize ČSN EN 12811-1</text>
+             </g>`
+  }
+};
+
+let currentScenarioKey = 'brno-roof';
+
+function showToast(msg) {
+  const t = document.getElementById('toast-el');
+  const txt = document.getElementById('toast-text');
+  if (!t || !txt) return;
+  txt.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3200);
+}
+
+function switchScenario(key) {
+  currentScenarioKey = key;
+  const s = SCENARIOS[key];
+  if (!s) return;
+
+  const seg = document.getElementById('scenario-selector');
+  if (seg) {
+    const btns = seg.getElementsByTagName('button');
+    btns[0].className = key === 'brno-roof' ? 'on' : '';
+    btns[1].className = key === 'pardubice-hall' ? 'on' : '';
+    btns[2].className = key === 'hradec-rental' ? 'on' : '';
+  }
+
+  document.getElementById('top-header-title').textContent = s.title;
+  document.getElementById('top-header-sub').textContent = s.sub;
+
+  document.getElementById('kpi-3d-area').textContent = s.real3D + ' m²';
+  document.getElementById('kpi-3d-sub').textContent = '+' + (((s.real3D - s.flat2D) / s.flat2D) * 100).toFixed(1) + ' % oproti půdorysu (' + s.flat2D + ' m²)';
+  
+  const savedLoss = (s.real3D - s.flat2D) * s.unitPrice;
+  document.getElementById('kpi-saved-loss').textContent = '+' + savedLoss.toLocaleString('cs-CZ') + ' Kč';
+  document.getElementById('kpi-transit-saved').textContent = s.transitSavedKm + ' km';
+  document.getElementById('kpi-transit-sub').textContent = 'Úspora ' + s.transitSavingsCz.toLocaleString('cs-CZ') + ' Kč';
+  
+  const depositAmtVal = Math.round(s.targetPrice * 0.5);
+  document.getElementById('kpi-deposit-sub').textContent = depositAmtVal.toLocaleString('cs-CZ') + ' Kč připsáno';
+
+  const bgImg = document.getElementById('svg-bg-image');
+  if (bgImg) bgImg.setAttribute('href', s.photoUrl);
+  const hudContent = document.getElementById('svg-hud-content');
+  if (hudContent) hudContent.innerHTML = s.hudSvg;
+  document.getElementById('hud-elevation').textContent = s.pointsCount;
+  document.getElementById('hud-slope').textContent = s.slopeText;
+
+  document.getElementById('val-cadastre').textContent = s.cadastre;
+  document.getElementById('val-material').textContent = s.material;
+  document.getElementById('val-contamination').textContent = s.contamination;
+  document.getElementById('val-tech').textContent = s.tech;
+
+  document.getElementById('calc-flat-area').textContent = s.flat2D.toFixed(1) + ' m²';
+  document.getElementById('calc-pitch-correction').textContent = '+' + (s.real3D - s.flat2D - s.overhang - s.deductions).toFixed(1) + ' m²';
+  document.getElementById('calc-overhang').textContent = '+' + s.overhang.toFixed(1) + ' m²';
+  document.getElementById('calc-deductions').textContent = s.deductions.toFixed(1) + ' m²';
+  document.getElementById('calc-real-3d').textContent = s.real3D.toFixed(1) + ' m²';
+
+  // Recalculate itemized budget
+  recalculateItemizedBudget();
+
+  // Dispatch / Module 2
+  document.getElementById('disp-prev-job').textContent = s.prevJob;
+  document.getElementById('disp-curr-job').textContent = s.currJob;
+  document.getElementById('disp-next-job').textContent = s.nextJob;
+  document.getElementById('disp-lodging-note').textContent = s.lodgingNote;
+  document.getElementById('disp-crew-name').textContent = s.crew;
+  document.getElementById('disp-fleet-code').textContent = s.fleetCode;
+
+  // Banking / Module 3
+  document.getElementById('disp-vs').textContent = s.vs;
+  document.getElementById('disp-adv-amt').textContent = depositAmtVal.toLocaleString('cs-CZ') + ' Kč';
+  document.getElementById('disp-deposit-amt').textContent = s.depositAmt;
+
+  showToast('Scénář přepnut: ' + s.title);
+}
+
+function recalculateItemizedBudget() {
+  const s = SCENARIOS[currentScenarioKey];
+  const m2 = s.real3D;
+
+  const wWash = document.getElementById('item-wash').checked ? Math.round(m2 * 45) : 0;
+  const wBiocide = document.getElementById('item-biocide').checked ? Math.round(m2 * 35) : 0;
+  const wLayer1 = document.getElementById('item-layer1').checked ? Math.round(m2 * 60) : 0;
+  const wLayer2 = document.getElementById('item-layer2').checked ? Math.round(m2 * 60) : 0;
+  const wGutters = document.getElementById('item-gutters').checked ? 4200 : 0;
+  const wPaving = document.getElementById('item-paving').checked ? 7650 : 0;
+
+  document.getElementById('cost-item-wash').textContent = wWash.toLocaleString('cs-CZ') + ' Kč';
+  document.getElementById('cost-item-biocide').textContent = wBiocide.toLocaleString('cs-CZ') + ' Kč';
+  document.getElementById('cost-item-layer1').textContent = wLayer1.toLocaleString('cs-CZ') + ' Kč';
+  document.getElementById('cost-item-layer2').textContent = wLayer2.toLocaleString('cs-CZ') + ' Kč';
+
+  const total = wWash + wBiocide + wLayer1 + wLayer2 + wGutters + wPaving;
+  const traditional = Math.round(s.flat2D * (total / Math.max(1, m2)));
+  const diff = Math.max(0, total - traditional);
+  const advance = Math.round(total * 0.5);
+
+  document.getElementById('calc-total-czk').textContent = total.toLocaleString('cs-CZ') + ' Kč';
+  document.getElementById('calc-traditional-czk').textContent = traditional.toLocaleString('cs-CZ') + ' Kč (-' + diff.toLocaleString('cs-CZ') + ' Kč)';
+  document.getElementById('calc-advance-czk').textContent = advance.toLocaleString('cs-CZ') + ' Kč';
+  document.getElementById('kpi-saved-loss').textContent = '+' + diff.toLocaleString('cs-CZ') + ' Kč';
+}
+
+function setModule(modId) {
+  ['kalkulator', 'dispecink', 'fakturace', 'roi', 'mobil'].forEach(m => {
+    const el = document.getElementById('mod-' + m);
+    const nav = document.getElementById('nav-' + m);
+    if (el) el.style.display = m === modId ? (m === 'mobil' ? 'block' : 'grid') : 'none';
+    if (nav) nav.className = m === modId ? 'on' : '';
+  });
+  if (modId === 'mobil') {
+    initSignatureCanvas();
+  }
+}
+
+function setVisualMode(mode) {
+  const btnP = document.getElementById('btn-view-photo');
+  const btnL = document.getElementById('btn-view-lidar');
+  const btnC = document.getElementById('btn-view-cadastre');
+  const btnProf = document.getElementById('btn-view-profile');
+  const bgImg = document.getElementById('svg-bg-image');
+  const hudContent = document.getElementById('svg-hud-content');
+  const s = SCENARIOS[currentScenarioKey];
+
+  btnP.className = mode === 'photo' ? 'on' : '';
+  btnL.className = mode === 'lidar' ? 'on' : '';
+  btnC.className = mode === 'cadastre' ? 'on' : '';
+  btnProf.className = mode === 'profile' ? 'on' : '';
+
+  if (mode === 'photo') {
+    if (bgImg) { bgImg.style.display = 'block'; bgImg.style.filter = 'none'; }
+    if (hudContent) hudContent.innerHTML = s.hudSvg;
+  } else if (mode === 'lidar') {
+    if (bgImg) { bgImg.style.display = 'block'; bgImg.style.filter = 'contrast(190%) invert(100%) hue-rotate(120deg) brightness(60%)'; }
+    if (hudContent) hudContent.innerHTML = `
+      <defs>
+        <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+          <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(52,211,153,0.35)" stroke-width="0.8"/>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#grid)" />
+      ${s.hudSvg}
+      <text x="20" y="40" fill="#34d399" font-family="'JetBrains Mono',monospace" font-size="12" font-weight="700">ČÚZK DMP 1G LIDAR CLOUD · ELEVATION 284.2 m</text>
+    `;
+  } else if (mode === 'cadastre') {
+    if (bgImg) bgImg.style.display = 'none';
+    if (hudContent) hudContent.innerHTML = `
+      <rect width="100%" height="100%" fill="#0a0a0a"/>
+      <polygon points="270,223 642,242 495,175 181,165" fill="rgba(245,158,11,0.22)" stroke="#f59e0b" stroke-width="2.5" />
+      <line x1="270" y1="223" x2="642" y2="242" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4 4" />
+      <text x="360" y="195" fill="#f59e0b" font-size="14" font-family="'JetBrains Mono', monospace" font-weight="800">2D Katastr: ${s.flat2D} m²</text>
+      <text x="250" y="215" fill="#fca5a5" font-size="11" font-family="'JetBrains Mono', monospace" font-weight="700">Chybí sklon střechy ${s.pitch}° → Podstřelení o ${(s.real3D - s.flat2D)} m² (-22 %)</text>
+    `;
+  } else if (mode === 'profile') {
+    if (bgImg) bgImg.style.display = 'none';
+    if (hudContent) hudContent.innerHTML = `
+      <rect width="100%" height="100%" fill="#090d14"/>
+      <line x1="80" y1="320" x2="340" y2="90" stroke="#34d399" stroke-width="3"/>
+      <line x1="340" y1="90" x2="600" y2="320" stroke="#34d399" stroke-width="3"/>
+      <circle cx="80" cy="320" r="5" fill="#34d399"/>
+      <circle cx="340" cy="90" r="5" fill="#34d399"/>
+      <circle cx="600" cy="320" r="5" fill="#34d399"/>
+      <text x="70" y="345" fill="#a1a1aa" font-family="'JetBrains Mono',monospace" font-size="11">Okap (0 m)</text>
+      <text x="300" y="75" fill="#34d399" font-family="'JetBrains Mono',monospace" font-size="12" font-weight="700">Hřeben: 284 m n.m.</text>
+      <text x="560" y="345" fill="#a1a1aa" font-family="'JetBrains Mono',monospace" font-size="11">Zadní okap (7.8 m délka)</text>
+      <text x="180" y="190" fill="#34d399" font-family="'JetBrains Mono',monospace" font-size="11" transform="rotate(-40 180 190)">Délka krokve: 7.82 m (Sklon 35°)</text>
+    `;
+  }
+}
+
+function handleViewportInspect(e) {
+  const box = document.getElementById('viewport-box');
+  const probe = document.getElementById('hud-inspector-probe');
+  if (!box || !probe) return;
+  const rect = box.getBoundingClientRect();
+  const x = Math.round(((e.clientX - rect.left) / rect.width) * 16);
+  const y = Math.round(((e.clientY - rect.top) / rect.height) * 12);
+  const elev = (282.0 + (x * 0.15) - (y * 0.1)).toFixed(1);
+  probe.textContent = `3D Bod: X:${x}m · Y:${y}m · Z:${elev}m (Bramac taška)`;
+}
+
+function updateRoiCalc() {
+  const crews = Number(document.getElementById('roi-crews').value);
+  const rfqs = Number(document.getElementById('roi-rfqs').value);
+  const kmSaved = Number(document.getElementById('roi-km').value);
+
+  document.getElementById('roi-disp-crews').textContent = crews + (crews === 1 ? ' parta' : (crews < 5 ? ' party' : ' part'));
+  document.getElementById('roi-disp-rfqs').textContent = rfqs + ' zakázek';
+  document.getElementById('roi-disp-km').textContent = kmSaved + ' km';
+
+  const avgSavedAreaVal = 41 * 200;
+  const wonJobsPerYear = Math.round(rfqs * 12 * 0.45);
+  const annualAreaSavings = wonJobsPerYear * avgSavedAreaVal;
+  const annualTransitSavings = wonJobsPerYear * kmSaved * 20;
+  const totalRoi = annualAreaSavings + annualTransitSavings;
+
+  document.getElementById('roi-annual-area-czk').textContent = '+' + annualAreaSavings.toLocaleString('cs-CZ') + ' Kč / rok';
+  document.getElementById('roi-annual-transit-czk').textContent = '+' + annualTransitSavings.toLocaleString('cs-CZ') + ' Kč / rok';
+  document.getElementById('roi-annual-total-czk').textContent = '+' + totalRoi.toLocaleString('cs-CZ') + ' Kč / rok';
+}
+
+function openOfferModal() {
+  const s = SCENARIOS[currentScenarioKey];
+  document.getElementById('m-obj-name').textContent = s.title;
+  document.getElementById('m-obj-cadastre').textContent = s.cadastre;
+  document.getElementById('m-area').textContent = s.real3D + ' m²';
+  document.getElementById('m-mat').textContent = s.material;
+  const totalText = document.getElementById('calc-total-czk').textContent;
+  const advanceText = document.getElementById('calc-advance-czk').textContent;
+  document.getElementById('m-price').textContent = totalText;
+  document.getElementById('m-advance').textContent = advanceText;
+  document.getElementById('modal-offer').style.display = 'flex';
+}
+
+function closeOfferModal() {
+  document.getElementById('modal-offer').style.display = 'none';
+}
+
+function sendOfferFromModal() {
+  if (window.AerisQDemoAuth && !window.AerisQDemoAuth.isUnlocked()) {
+    closeOfferModal();
+    window.AerisQDemoAuth.showLockModal(
+      'Odeslání položkové nabídky PDF klientovi',
+      'Ve veřejné ukázce je přímé odesílání nabídek uzamčeno. Celý proces od zaměření po zálohovou fakturaci vám rádi ukážeme na 20minutovém online hovoru.'
+    );
+    return;
+  }
+  closeOfferModal();
+  showToast('Položková nabídka v PDF a odkaz na schválení byly odeslány klientovi.');
+}
+
+function approveAndSendOffer() {
+  if (window.AerisQDemoAuth && !window.AerisQDemoAuth.isUnlocked()) {
+    window.AerisQDemoAuth.showLockModal(
+      'Schválení nabídky a vystavení zálohy',
+      'Ve veřejné ukázce je generování ostrých nabídek a párování plateb uzamčeno. Rádi vám celý workflow ukážeme na 20minutovém online hovoru.'
+    );
+    return;
+  }
+  showToast('Nabídka schválena · Vystavena zálohová faktura na 50 %.');
+}
+
+// Digital Signature Canvas
+let isDrawing = false;
+function initSignatureCanvas() {
+  const canvas = document.getElementById('mobile-signature-canvas');
+  if (!canvas || canvas.dataset.inited) return;
+  canvas.dataset.inited = 'true';
+  const ctx = canvas.getContext('2d');
+  canvas.width = canvas.offsetWidth;
+  canvas.height = canvas.offsetHeight;
+  ctx.strokeStyle = '#0b0b0b';
+  ctx.lineWidth = 2;
+  ctx.lineCap = 'round';
+
+  function getPos(e) {
+    const rect = canvas.getBoundingClientRect();
+    const cx = e.touches ? e.touches[0].clientX : e.clientX;
+    const cy = e.touches ? e.touches[0].clientY : e.clientY;
+    return { x: cx - rect.left, y: cy - rect.top };
+  }
+
+  canvas.addEventListener('mousedown', (e) => { isDrawing = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); });
+  canvas.addEventListener('mousemove', (e) => { if (!isDrawing) return; const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); });
+  window.addEventListener('mouseup', () => { isDrawing = false; });
+
+  canvas.addEventListener('touchstart', (e) => { isDrawing = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); e.preventDefault(); });
+  canvas.addEventListener('touchmove', (e) => { if (!isDrawing) return; const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); e.preventDefault(); });
+  window.addEventListener('touchend', () => { isDrawing = false; });
+}
+
+function simulateFieldSignature() {
+  setModule('mobil');
+  const canvas = document.getElementById('mobile-signature-canvas');
+  if (canvas) {
+    const ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.beginPath();
+    ctx.moveTo(30, 60);
+    ctx.bezierCurveTo(60, 30, 90, 80, 140, 45);
+    ctx.bezierCurveTo(170, 75, 200, 30, 240, 55);
+    ctx.stroke();
+    showToast('Podpis zákazníka simulován');
+  }
+}
+
+function saveSignatureAndFinish() {
+  showToast('Předávací protokol podepsán · Konečná faktura odeslána do účetnictví!');
+}
+
+// Initial scenario load
+switchScenario('brno-roof');
+updateRoiCalc();
+
+// Integration with AerisQDemoAuth
+function checkDemoAuthLock() {
+  const pricingCard = document.getElementById('card-pricing');
+  if (!pricingCard) return;
+
+  if (window.AerisQDemoAuth && window.AerisQDemoAuth.isUnlocked()) {
+    pricingCard.classList.remove('is-locked');
+  } else {
+    pricingCard.classList.add('is-locked');
+  }
+}
+
+window.addEventListener('load', () => {
+  setTimeout(checkDemoAuthLock, 150);
+});
+window.addEventListener('aerisq-auth-changed', checkDemoAuthLock);
+</script>
+
+</body>
+</html>

@@ -48,8 +48,8 @@ export function sectorMenuItems(t: ReturnType<typeof getDictionary>, lang: Lang)
   const isCs = lang === "cs";
   const soon = isCs ? "brzy" : "soon";
   const items = [
-    { idx: "01", key: "realestate", label: isCs ? "Reality, development & stavby" : "Real Estate, Development & Construction" },
-    { idx: "02", key: "hospitality", label: isCs ? "Hotelnictví & Gastro" : "Hotels & Restaurants" },
+    { idx: "01", key: "hospitality", label: isCs ? "Hotelnictví & Gastro" : "Hotels & Restaurants" },
+    { idx: "02", key: "realestate", label: isCs ? "Reality, development & stavby" : "Real Estate, Development & Construction" },
     { idx: "03", key: "ecommerce", label: isCs ? "E-commerce & Logistika" : "E-commerce & Logistics" },
     { idx: "04", key: "manufacturing", label: isCs ? "Strojírenství & Výroba" : "Machining & Manufacturing" },
   ];

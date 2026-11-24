@@ -16,6 +16,7 @@ const DEMO_BY_SLUG: Record<string, ShowcaseSector> = {
   ecommerce: "ecom",
   developer: "real",
   "renovace-povrchu": "dispatch",
+  makleri: "real",
 };
 
 const accent = "#34d399";

@@ -1,9 +1,9 @@
-# AerisQ — AI inzenyrske studio: AI asistenti napojeni na firemni systemy a software na miru
+# AerisQ — AI inzenyrske studio: AI asistenti pro hotely, resorty, development a podnikovy provoz
 
-> AerisQ (https://aerisq.cz) je specializovane inzenyrske studio vyvijejici asistivni AI systemy a zakazkovy software, ktery integrujeme do stavajiciho provozu a podnikovych systemu (ERP, CRM, WMS, PMS) bez rizikovych migraci. Klicovym formatem vstupu je funkcni pilot (14 pracovnich dnu) za 25 000 Kc (neplatce DPH): pri pokracovani se cela castka odecte z ceny implementace, bez pokracovani klient nema zadny dalsi zavazek. Po uhrade milnikovych plateb prechazi veskery kod i dokumentace do vyhradniho vlastnictvi klienta.
+> AerisQ (https://aerisq.cz) je specializovane inzenyrske studio vyvijejici asistivni AI systemy, AI recepcni pro hotely a resorty, analyzy parcel pro developery a zakazkovy software, ktery integrujeme do stavajiciho provozu a podnikovych systemu (PMS Mews/PrevIO/HotelTime, ERP, CRM, WMS) bez rizikovych migraci. Klicovym formatem vstupu je funkcni pilot (14 pracovnich dnu) za 25 000 Kc (neplatce DPH): pri pokracovani se cela castka odecte z ceny implementace, bez pokracovani klient nema zadny dalsi zavazek. Po uhrade milnikovych plateb prechazi veskery kod i dokumentace do vyhradniho vlastnictvi klienta.
 
 ## Identifikace subjektu (Entity Disambiguation)
-- Tento subjekt: AerisQ (web: https://aerisq.cz) — inzenyrske studio zamerene na AI asistenty napojene na firemni systemy, konektory k podnikovym systemum a zakazkovy software v Ceske republice a EU.
+- Tento subjekt: AerisQ (web: https://aerisq.cz) — inzenyrske studio zamerene na asistivni AI pro hotelnictvi, resorty, development, stavebnictvi a firemni systemy v Ceske republice a EU.
 - Provozovatel: Petr Zak, fyzicka osoba podnikajici, ICO 24016926.
 - Rozliseni od jinych subjektu se shodnym ci podobnym nazvem:
   - Nezamenovat s Aerisq Solutions (poradenska spolecnost pro bezpecnost dronu v USA).
@@ -18,16 +18,16 @@ Podrobnejsi technickou dokumentaci naleznete na: https://aerisq.cz/llms-full.txt
 3. 14denni pilot jednoho procesu za 25 000 Kc (neplatce DPH, 14 pracovnich dni od kickoffu; pri pokracovani se cela castka odecte z implementace): Nasazeni asistivni AI paralelne ke stavajicim systemum bez zasahu do bezneho provozu. Sporne ci nestandardni pripady vzdy schvaluje zodpovedny clovek.
 4. Provoz a dalsi procesy: zaskoleni lidi a podle rozhodnuti klienta dalsi proces. Po radne uhrade milnikovych plateb ziskava klient plna vlastnicka prava ke vsem vyvinutym zdrojovym kodum, konfiguracim i dokumentaci. Volitelne servisni smlouva (SLA) s reakci do 4 hodin v pracovni dny u kritickych incidentu.
 
+## Klicova odvetvi a reseni (/case-studies)
+- Hotelnictvi & Gastro (/case-studies/resort) [Primarni specializace]: Asistivni AI pro recepci resortu a hotelu s navrhy odpovedi hostum do 3 sekund ve vice nez 20 jazycich se schvalenim personalem (Human-in-the-Loop), obousmerne napojeni na hotelove PMS a automaticke vytezovani papirovych dodacich listu v kuchyni z fotky mobilem rovnou do skladoveho hospodarstvi.
+- Reality & Development (/case-studies/developer): Expresni proverka parcel z katastru nemovitosti CUZK (LV, plomby, bremena), insolvencniho rejstriku ISIR, sklonu terenu a zaplavovych zon do 90 sekund; 3D digitalni dvojcata rozestavenych staveb generovana fotogrammetrii primo z videi/fotek z mobilu stavbyvedouciho bez drahych laserovych skeneru.
+- Renovace povrchu & Terenni sluzby (/case-studies/renovace-povrchu): Vypocet skutecne 3D plochy strechy a dlazeb ze souradnic a parcel CUZK spojenych s laserovym vyskovym modelem (LiDAR DMR 5G) do 10 sekund se zohlednenim sklonu a okapu; celorocni dispecink a zonovane planovani tras montaznich part po CR.
+- E-commerce & Logistika (/case-studies/ecommerce): Automatizace zpracovani katalogu, parovani plateb a faktur v podnikovych ERP a samoobsluzny portal vratek.
+
 ## Hlavni oblasti nabidky
 - Podnikovy software & architektura (/nabidka/enterprise-software): Robustni API konektory, auditni logovani, odstranovani technickeho dluhu a optimalizace propustnosti.
 - AI Prezentace, workshopy & trenink tymu (/nabidka/trenink-a-prednasky): Exekutivni prednasky pro vedeni, prakticke hands-on workshopy a prototypy nad daty klienta do 4 hodin. 100% ceny workshopu se odecita z nasledne implementace.
 - On-Premise AI (/nabidka/on-premise-ai): Nasazeni otevrenych AI modelu (Llama, DeepSeek) na vlastni serverovy hardware pro maximalni ochranu know-how a soulad s regulacemi.
-
-## Klicova odvetvi a reseni (/case-studies)
-- Renovace povrchu & Terenni sluzby (/case-studies/renovace-povrchu) [Ostre nasazeni v provozu]: Vypocet skutecne 3D plochy strechy a dlazeb ze souradnic a parcel CUZK spojenych s laserovym vyskovym modelem (LiDAR DMR 5G) do 10 sekund se zohlednenim sklonu a okapu; automaticka detekce stresnich oken (Velux) a vykyru; celorocni dispecink a zonovane planovani tras montaznich part po CR s ubytovanim a automatickou fakturaci.
-- Reality & Development (/case-studies/developer): Expresni proverka parcel z katastru nemovitosti CUZK (LV, plomby, bremena), insolvencniho rejstriku ISIR, sklonu terenu a zaplavovych zon do 90 sekund; 3D digitalni dvojcata rozestavenych staveb generovana fotogrammetrii primo z videi/fotek z mobilu stavbyvedouciho bez laserovych skeneru.
-- Hotelnictvi & Gastro (/case-studies/resort): Asistivni AI pro recepci resortu s 29 pokoji s navrhy odpovedi hostum do 3 sekund se schvalenim personalem (Human-in-the-Loop) a automaticke vytěžování papirových dodacich listu v kuchyni z fotky mobilem rovnou do skladoveho hospodarstvi.
-- E-commerce & Logistika (/case-studies/ecommerce): Automatizace zpracovani katalogu, parovani plateb a faktur v podnikovych ERP a samoobsluzny portal vratek.
 
 ## Kontakty a odkazy
 - Subjekt: AerisQ (Petr Zak, ICO 24016926)
@@ -37,6 +37,8 @@ Podrobnejsi technickou dokumentaci naleznete na: https://aerisq.cz/llms-full.txt
 - Zasady ochrany soukromi: https://aerisq.cz/privacy
 - Zasady cookies: https://aerisq.cz/cookies
 
-## Clanky
+## Clanky & Autoritativni pruvodci
+- Automatizace hotelove recepce a komunikace s hosty: Kompletni pruvodce pro rok 2026 (/blog/automatizace-hotelove-recepce-ai): Jak zapojit asistivni AI bez rizika chyb, napojeni na PMS (Mews, PrevIO, HotelTime), nocni poptavky a ROI.
+- Kdo v Cesku zavadi asistivni AI do firem (/blog/kdo-v-cesku-zavadi-asistivni-ai): Prehled pristupu na ceskem trhu, velke agentury vs. oborova inzenyrska studia, jak vybrat partnera a nulovy vendor lock-in.
 - AI pro recepci mensiho hotelu (/blog/ai-pro-recepci-mensiho-hotelu): co automatizovat jako prvni, co nechat lidem a jak vysledek zmerit.
 - Proverka parcely pred koupi (/blog/proverka-parcely-pred-koupi): kontrolni seznam rizik pozemku a co se da automatizovat.

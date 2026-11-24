@@ -33,7 +33,7 @@ const SCENARIOS: Scenario[] = [
       "Položka: Mrkev karotka praná — 40 kg @ 22,00 Kč/kg",
       "Položka: Cibule žlutá kuchyňská — 30 kg @ 16,00 Kč/kg",
       "Celkem bez DPH: 3 580,00 Kč | DPH 12 %: 429,60 Kč",
-      "Datum dodání: Dnes 06:45 | Převzal: Šéfkuchař M. Novák",
+      "Datum dodání: Dnes 06:45 | Převzal: Službukonající šéfkuchař",
     ],
     erpTarget: "Pohoda / Helios · Skladová příjemka",
     extractedFields: [

@@ -11,6 +11,7 @@ const CASE_STUDY_TO_SECTOR: Record<string, string> = {
   developer: "realestate",
   resort: "hospitality",
   ecommerce: "ecommerce",
+  makleri: "realestate",
 };
 import {
   JsonLd,
@@ -37,7 +38,13 @@ const SLUG_ALIASES: Record<string, string> = {
   "renovace-povrchu": "renovace-povrchu",
   renovace: "renovace-povrchu",
   "cisteni-povrchu": "renovace-povrchu",
+  "surface-dispatch": "renovace-povrchu",
   "dispecink-a-mechanizace": "renovace-povrchu",
+  makleri: "makleri",
+  "realitni-makleri": "makleri",
+  "reality-makleri": "makleri",
+  makler: "makleri",
+  brokers: "makleri",
 };
 
 export async function generateStaticParams() {

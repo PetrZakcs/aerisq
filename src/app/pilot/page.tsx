@@ -221,7 +221,7 @@ export default async function PilotPage({
   ];
 
   // Built production systems proof
-  const PILOT_ORDER = ["renovace-povrchu", "developer", "resort", "ecommerce"];
+  const PILOT_ORDER = ["resort", "developer", "renovace-povrchu", "makleri", "ecommerce"];
   const builtSystems = PILOT_ORDER
     .map((slug) => caseStudyDetails[slug]?.[lang])
     .filter(Boolean);

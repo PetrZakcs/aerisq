@@ -7,21 +7,59 @@ import { COOKIE_CONSENT_EVENT, getStoredConsent } from "@/lib/cookies";
 /** Google tag container; it carries the GA4 stream G-W8RLN0B8E4. */
 const GOOGLE_TAG_ID = "GTM-KNDSCCDJ";
 
+/** Meta Pixel ID (configured via NEXT_PUBLIC_META_PIXEL_ID) */
+const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID || "";
+
 type Gtag = (...args: unknown[]) => void;
+type Fbq = (...args: unknown[]) => void;
+
+interface AnalyticsWindow extends Window {
+  va?: Gtag;
+  vaq?: unknown[][];
+  gtag?: Gtag;
+  fbq?: Fbq;
+  _fbq?: Fbq;
+}
 
 /**
- * Keeps the ad source from the landing URL and loads Vercel Web Analytics and the Google tag
- * once analytics consent exists. The consent defaults are set in the root layout's head.
+ * Initializes the Meta Pixel stub on window if not already present.
+ */
+function initMetaPixelStub(w: AnalyticsWindow) {
+  if (w.fbq) return;
+  const fbq: Fbq = function (...args: unknown[]) {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const n = fbq as any;
+    if (n.callMethod) {
+      n.callMethod.apply(n, args);
+    } else {
+      n.queue.push(args);
+    }
+  };
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const anyFbq = fbq as any;
+  if (!w._fbq) w._fbq = fbq;
+  anyFbq.push = fbq;
+  anyFbq.loaded = true;
+  anyFbq.version = "2.0";
+  anyFbq.queue = [];
+  w.fbq = fbq;
+}
+
+/**
+ * Keeps the ad source from the landing URL, loads Vercel Web Analytics, Google tag,
+ * and Meta Pixel in strict compliance with EU Cookie Consent regulations.
  */
 export default function SiteAnalytics() {
   useEffect(() => {
     captureUtm();
 
+    const w = window as unknown as AnalyticsWindow;
+    initMetaPixelStub(w);
+
     const load = () => {
       const consent = getStoredConsent();
-      const w = window as unknown as { va?: Gtag; vaq?: unknown[][]; gtag?: Gtag };
 
-      // Revoked consent must reach a tag that is already running
+      // Revoked consent must reach Google tag if already running
       if (w.gtag && consent) {
         w.gtag("consent", "update", {
           analytics_storage: consent.analytics ? "granted" : "denied",
@@ -30,25 +68,49 @@ export default function SiteAnalytics() {
           ad_personalization: consent.marketing ? "granted" : "denied",
         });
       }
-      if (!consent?.analytics) return;
 
-      if (!document.getElementById("vercel-analytics")) {
-        w.va = w.va || ((...args: unknown[]) => (w.vaq = w.vaq || []).push(args));
-        const script = document.createElement("script");
-        script.id = "vercel-analytics";
-        script.defer = true;
-        script.src = "/_vercel/insights/script.js";
-        document.head.appendChild(script);
+      // Meta Pixel Consent Mode (EU compliance)
+      if (w.fbq) {
+        if (consent?.marketing) {
+          w.fbq("consent", "grant");
+        } else {
+          w.fbq("consent", "revoke");
+        }
       }
 
-      if (w.gtag && !document.getElementById("google-tag")) {
-        // After the consent update, so the first page view already counts as consented
-        w.gtag("js", new Date());
-        const script = document.createElement("script");
-        script.id = "google-tag";
-        script.async = true;
-        script.src = `https://www.googletagmanager.com/gtm.js?id=${GOOGLE_TAG_ID}`;
-        document.head.appendChild(script);
+      // 1. Analytics consent -> Vercel Web Analytics & Google Tag Manager
+      if (consent?.analytics) {
+        if (!document.getElementById("vercel-analytics")) {
+          w.va = w.va || ((...args: unknown[]) => (w.vaq = w.vaq || []).push(args));
+          const script = document.createElement("script");
+          script.id = "vercel-analytics";
+          script.defer = true;
+          script.src = "/_vercel/insights/script.js";
+          document.head.appendChild(script);
+        }
+
+        if (w.gtag && !document.getElementById("google-tag")) {
+          w.gtag("js", new Date());
+          const script = document.createElement("script");
+          script.id = "google-tag";
+          script.async = true;
+          script.src = `https://www.googletagmanager.com/gtm.js?id=${GOOGLE_TAG_ID}`;
+          document.head.appendChild(script);
+        }
+      }
+
+      // 2. Marketing consent -> Meta Pixel script & PageView
+      if (consent?.marketing && META_PIXEL_ID && w.fbq) {
+        if (!document.getElementById("meta-pixel-script")) {
+          const script = document.createElement("script");
+          script.id = "meta-pixel-script";
+          script.async = true;
+          script.src = "https://connect.facebook.net/en_US/fbevents.js";
+          document.head.appendChild(script);
+
+          w.fbq("init", META_PIXEL_ID);
+          w.fbq("track", "PageView");
+        }
       }
     };
 

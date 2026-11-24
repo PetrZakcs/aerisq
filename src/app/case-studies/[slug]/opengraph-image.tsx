@@ -12,6 +12,13 @@ const ALIASES: Record<string, string> = {
   "hotelnictvi-restaurace": "resort",
   hospitality: "resort",
   "developer-akvizice": "developer",
+  "realitni-makleri": "makleri",
+  "reality-makleri": "makleri",
+  makler: "makleri",
+  brokers: "makleri",
+  "surface-dispatch": "renovace-povrchu",
+  "cisteni-povrchu": "renovace-povrchu",
+  renovace: "renovace-povrchu",
 };
 
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {

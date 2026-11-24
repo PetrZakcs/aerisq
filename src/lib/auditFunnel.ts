@@ -22,17 +22,17 @@ export type FocusKey = "mfg" | "realestate" | "hospitality" | "gastro" | "ecomme
 
 export const FOCUS_META: Record<Lang, { key: FocusKey; label: string }[]> = {
   cs: [
-    { key: "mfg", label: "Strojírenství & Výroba (Vytěžování výkresů, poptávky, kusovníky BOM)" },
-    { key: "realestate", label: "Reality & Investiční development (Screening trhu, čistá výnosnost Yield)" },
     { key: "hospitality", label: "Hotelnictví, Rezorty & Wellness (odpovědi hostům, plánování směn, PMS)" },
+    { key: "realestate", label: "Reality & Investiční development (Screening trhu, čistá výnosnost Yield)" },
+    { key: "mfg", label: "Strojírenství & Výroba (Vytěžování výkresů, poptávky, kusovníky BOM)" },
     { key: "gastro", label: "Gastro & Restaurace (Vytěžování dodáků z fotky, směny, stoly, sklad)" },
     { key: "ecommerce", label: "E-commerce & Logistika (synchronizace skladů, automatizace vratek, WMS)" },
     { key: "ops", label: "Back-office, Finance & Právo (Vytěžování smluv, fakturace, reporting)" },
   ],
   en: [
-    { key: "mfg", label: "Manufacturing & Engineering (CAD/PDF Drawings, RFQs, BOM)" },
-    { key: "realestate", label: "Real Estate & Investments (Market Screening, Net Yield / NOI)" },
     { key: "hospitality", label: "Hotels, Resorts & Wellness (Guest Replies, Shift Scheduling, PMS)" },
+    { key: "realestate", label: "Real Estate & Investments (Market Screening, Net Yield / NOI)" },
+    { key: "mfg", label: "Manufacturing & Engineering (CAD/PDF Drawings, RFQs, BOM)" },
     { key: "gastro", label: "Restaurants & F&B (Delivery Note OCR, Table Flow, Inventory)" },
     { key: "ecommerce", label: "E-commerce & Logistics (Warehouse Sync, Automated Returns, WMS)" },
     { key: "ops", label: "Back-office, Finance & Legal (Contracts, Invoices, Reporting)" },
@@ -262,10 +262,29 @@ export function onCalendlyBooked(callback: () => void) {
 
 export function trackEvent(name: string, data?: Record<string, string | number | boolean>) {
   try {
-    const w = window as unknown as { va?: (...args: unknown[]) => void; gtag?: (...args: unknown[]) => void };
+    const w = window as unknown as {
+      va?: (...args: unknown[]) => void;
+      gtag?: (...args: unknown[]) => void;
+      fbq?: (...args: unknown[]) => void;
+    };
     if (w.va) w.va("event", data ? { name, data } : { name });
     // Queued until the Google tag loads, which happens only with analytics consent
     if (w.gtag) w.gtag("event", name, data ?? {});
+
+    // Meta Pixel events (only active when visitor granted marketing consent)
+    if (typeof w.fbq === "function") {
+      if (name === "audit_lead_submitted") {
+        w.fbq("track", "Lead", {
+          content_name: "Pilot 25k",
+          content_category: String(data?.sector || "general"),
+        });
+      } else if (name === "audit_step1_continue") {
+        w.fbq("track", "InitiateCheckout", {
+          content_name: "Pilot 25k",
+          content_category: String(data?.sector || "general"),
+        });
+      }
+    }
   } catch {
     // ignore
   }

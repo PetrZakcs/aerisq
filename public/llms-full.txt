@@ -7,7 +7,7 @@
 ## 1. Identifikace subjektu (Entity Disambiguation)
 - Oficialni subjekt: AerisQ (web: https://aerisq.cz)
 - Provozovatel: Petr Zak, fyzicka osoba podnikajici, ICO 24016926, Ceska republika.
-- Zamereni: Vyvoj asistivnich AI systemu, podnikovych konektoru a zakazkoveho softwaru integrovaneho do stavajicich firemnich ERP, CRM a WMS systemu bez nutnosti rizikovych migraci.
+- Zamereni: Vyvoj asistivnich AI systemu pro hotely, resorty, development a podnikovy provoz. Stavime AI recepcni s napojenim na PMS (Mews, PrevIO, HotelTime), katastralni analyzy parcel pro developery a podnikovou automatizaci bez nutnosti rizikovych migraci.
 - Vyvoj a architektura: Specializace na aplikovane strojove uceni, pocitacove videni a integrace podnikovych systemu.
 - Vymezeni vuci jinym subjektum:
   1. Aerisq Solutions: Poradenska spolecnost pro bezpecnost dronu v USA (zakladatel L. Scott Parker). Nemaji zadnou souvislost.
@@ -58,9 +58,9 @@
 
 Vsechna ctyri ukazkova reseni (/case-studies) a jejich interaktivni dema (/demo/...) bezi na fiktivnich datech. Nejde o reference konkretnich klientu a uvedena cisla (napr. zkraceni kalkulace ze 3 dnu na 20 minut) jsou modelove cile, ne namerene vysledky. Skutecny dopad se meri na datech klienta v pilotu.
 
-- Reality, development & stavby (/obory/reality-development): Proverka katastru a insolvenci, vynosove modely, evidence rozpoctu rekonstrukci a vytezovani stavebni dokumentace.
+- Hotelnictvi & restaurace (/obory/hotelnictvi-restaurace) [Primarni zamereni]: Asistivni AI pro recepci, navrhy vicejazycnych odpovedi (20+ jazyku) ke schvaleni personalem, obousmerne napojeni na PMS a vytezovani dodacich listu v gastronomii.
+- Reality, development & stavby (/obory/reality-development): Proverka katastru CUZK a insolvenci ISIR, vynosove modely, evidence rozpoctu rekonstrukci a vytezovani stavebni dokumentace.
 - E-commerce & logistika (/obory/ecommerce-logistika): Katalogova pipeline z dodavatelskych feedu, parovani plateb a faktur a samoobsluzne vratky.
-- Hotelnictvi & restaurace (/obory/hotelnictvi-restaurace): Navrhy vicejazycnych odpovedi (20+ jazyku) ke schvaleni personalem a vytezovani dodacich listu.
 
 ---
 
@@ -86,7 +86,15 @@ A: Zacina se 30minutovou konzultaci (zdarma a nezavazne). Nasleduje 14denni pilo
 
 ---
 
-## 6. Odkazy a kontakty
+## 6. Clanky & Autoritativni pruvodci (/blog)
+- Automatizace hotelove recepce a komunikace s hosty: Kompletni pruvodce pro rok 2026 (/blog/automatizace-hotelove-recepce-ai): Asistivni AI napojena na hotelova PMS (Mews, PrevIO, HotelTime), Human-in-the-Loop reseni pro nocni poptavky a bezpecnost.
+- Kdo v Cesku zavadi asistivni AI do firem (/blog/kdo-v-cesku-zavadi-asistivni-ai): Prehled ceskeho AI trhu, enterprise agentury (BigHub, Blindspot) vs. chatboti (Feedyou, Apertia) vs. oborova studia pro provoz (AerisQ).
+- AI pro recepci mensiho hotelu (/blog/ai-pro-recepci-mensiho-hotelu): Provozni pruvodce pro uvolneni rukou personalu.
+- Proverka parcely pred koupi (/blog/proverka-parcely-pred-koupi): Automatizace katastralnich dat CUZK a terenu.
+
+---
+
+## 7. Odkazy a kontakty
 - Web: https://aerisq.cz
 - Rezervace konzultace: https://calendly.com/petr-aerisq/aerisq
 - E-mail: petr@aerisq.cz

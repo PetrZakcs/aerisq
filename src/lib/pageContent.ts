@@ -607,11 +607,11 @@ export const hospitalityContent: ByLang<PgDetailContent> = {
     heroSub:
       "Zmapujeme provoz recepce, obchodu, kuchyně i skladu a napojíme asistivní AI přímo na vaše hotelové systémy (PMS HotelTime, Previo, Mews) a gastro pokladny: od návrhu odpovědi hostovi za 3 sekundy přes nabídky na svatby a firemní akce až po dodací listy z fotky z mobilu.",
     caseStudy: {
-      kicker: "PŘÍPADOVÁ STUDIE · RESORT S 29 POKOJI",
+      kicker: "PŘÍPADOVÁ STUDIE · PŘIPRAVENO K PILOTU (30 POKOJŮ)",
       title: "Celý provoz resortu v jednom systému: recepce, restaurace, wellness, směny i sklad",
       desc: "Odpověď hostovi v jeho jazyce za 3 sekundy s termínem ověřeným v PMS, první verze nabídky na svatbu či firemní akci a příjemka do skladu z fotky dodacího listu. Odesílá a schvaluje váš personál.",
       kpi: "3 SEKUNDY",
-      kpiLabel: "Cíl: návrh odpovědi hostovi v jeho jazyce za 3 sekundy, recepce jen schválí",
+      kpiLabel: "Návrh odpovědi z PMS v jazyce hosta za 3 sekundy, recepce odesílá jedním klikem",
       problem: "V menším resortu dělá recepce všechno: odpovídá hostům v několika jazycích, kontroluje volné pokoje a skládá nabídky na svatby a firemní akce. Každá nabídka znamená ručně dohledat sál, pokoje i menu a poptávka zodpovězená až druhý den často odchází jinam.",
       solution: "Asistivní AI napojená na PMS ověří termín a volné pokoje a do 3 sekund připraví odpověď v jazyce hosta. U poptávky na akci rovnou poskládá první verzi nabídky ze sálu, pokojů a menu a kuchař vytěžuje dodací listy fotkou z mobilu. Odesílá vždy člověk.",
       tags: ["Odpověď hostovi za 3 s", "Upsell restaurace a wellness", "Směny a sklad s predikcí", "Obsluha stolů"],
@@ -657,11 +657,11 @@ export const hospitalityContent: ByLang<PgDetailContent> = {
     heroSub:
       "We map front-desk, dining floor, kitchen, and inventory workflows, then connect assistive AI directly to your PMS (HotelTime, Previo, Mews) and POS: from a guest reply draft in 3 seconds through wedding and corporate event proposals to delivery notes from a phone photo.",
     caseStudy: {
-      kicker: "CASE STUDY · 29-ROOM RESORT",
+      kicker: "CASE STUDY · READY FOR PILOT (30 ROOMS)",
       title: "The Whole Resort in One System: Front Desk, Restaurant, Spa, Shifts and Stock",
       desc: "A reply in the guest's language within 3 seconds with dates verified in the PMS, a first proposal for a wedding or corporate event, and stock receipts from phone photos. Your staff always review and approve.",
       kpi: "3 SECONDS",
-      kpiLabel: "Target: guest reply drafted in their language in 3 seconds, front desk approves in one click",
+      kpiLabel: "PMS guest reply drafted in their language in 3 seconds, front desk sends with one click",
       problem: "In a smaller resort the front desk does everything: answers guests in several languages, checks free rooms and builds proposals for weddings and corporate events. Each proposal means finding a hall, rooms and a menu by hand, and an inquiry answered the next day often goes elsewhere.",
       solution: "Assistive AI connected to the PMS checks dates and free rooms and drafts a reply in the guest's language within 3 seconds. For an event inquiry it assembles a first proposal from hall, rooms and menu, and the chef captures delivery notes with a phone photo. A person always sends.",
       tags: ["Guest reply in 3 s", "Restaurant & spa upsell", "Shifts and stock prediction", "Table service"],

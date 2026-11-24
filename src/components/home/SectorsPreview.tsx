@@ -27,44 +27,6 @@ interface ProjectCase {
 
 const PROJECTS: ProjectCase[] = [
   {
-    id: "surface",
-    badge: {
-      cs: "REÁLNÁ REFERENCE // RENOVACE POVRCHŮ & PRŮMYSLOVÝ SERVIS (ČR)",
-      en: "LIVE DEPLOYMENT // SURFACE RESTORATION & FIELD SERVICES (CZ)",
-    },
-    metric: "10 sekund",
-    metricLabel: {
-      cs: "3D výpočet skutečné plochy krytiny z laserového skenování ČÚZK",
-      en: "3D roof area calculated from LiDAR elevation point cloud",
-    },
-    title: {
-      cs: "3D LiDAR analýza skutečné plochy střechy, kalkulace & dispečink posádek",
-      en: "3D LiDAR True Roof Area Calculation, Costing & Crew Dispatch",
-    },
-    before: {
-      cs: "Obchodníci měřili střechy ve 2D mapách, které ignorovaly sklon – plocha byla podseknutá o 20–40 %, materiál chyběl a přejezdy se řešily v tabulkách.",
-      en: "Sales reps measured roofs in 2D map tools that ignored pitch – area was underestimated by 20–40%, materials ran short, and crew transit was tracked in spreadsheets.",
-    },
-    after: {
-      cs: "Systém z adresy vyčte 3D bodové mračno (LiDAR DMP 1G), spočítá reálnou 3D plochu za 10 s, naplánuje týdenní trasu s ubytováním a vystaví zálohovou fakturu.",
-      en: "From address, AI pulls 3D point cloud (LiDAR DMP 1G), calculates true 3D area in 10s, plans weekly crew routing with lodging, and issues advance billing in ERP.",
-    },
-    systems: ["ČÚZK Katastr & 3D LiDAR (DMP 1G)", "GIS Geodata", "Pohoda ERP (Faktury)", "Dispečink techniky & Servisní vozy"],
-    href: "/case-studies/surface-dispatch",
-    ui: {
-      windowTitle: "Dispečink povrchů // RD Brno-venkov (Bramac Classic)",
-      fileTag: "Katastr ČÚZK: st. parcela 412/1 · 3D LiDAR DMP 1G",
-      rows: [
-        { label: { cs: "2D průmět vs. Reálná 3D plocha", en: "2D footprint vs. True 3D area" }, value: "184 m² 2D ➔ 225 m² celkem (čelní 118 m² + zadní 107 m²)" },
-        { label: { cs: "Krytina & Znečištění", en: "Roofing & Contamination" }, value: "Betonová taška Bramac · Mech a lišejníky 40 %" },
-        { label: { cs: "Alokace techniky & posádka", en: "Equipment allocated & Crew" }, value: "Parta A · Iveco Daily se servisní soupravou" },
-        { label: { cs: "Optimalizace přejezdu", en: "Transit route saving" }, value: "Trasa Kuřim ➔ Rosice (úspora 190 km / 3 800 Kč)", highlight: true },
-      ],
-      actionBtn: { cs: "✓ Schválit trasu & Vystavit zálohu v Pohodě", en: "✓ Sign-off route & Issue invoice in Pohoda" },
-      statusText: { cs: "● Hotovo za 10 sekund · Sklon 35° ověřen z LiDARu", en: "● Completed in 10 seconds · 35° pitch verified from LiDAR" },
-    },
-  },
-  {
     id: "hospitality",
     badge: {
       cs: "ANONYMIZOVANÁ REALIZACE // BUTIKOVÝ HOTEL & WELLNESS (30 POKOJŮ)",
@@ -103,44 +65,6 @@ const PROJECTS: ProjectCase[] = [
     },
   },
   {
-    id: "ecommerce",
-    badge: {
-      cs: "ANONYMIZOVANÁ REALIZACE // E-COMMERCE & LOGISTIKA (TEXTIL A SPORT)",
-      en: "ANONYMIZED CASE // E-COMMERCE & LOGISTICS (OUTDOOR APPAREL)",
-    },
-    metric: "140 hod/měs",
-    metricLabel: {
-      cs: "Ušetřený čas podpory a skladu při zpracování vratek a reklamací",
-      en: "Support and warehouse hours saved monthly on return processing",
-    },
-    title: {
-      cs: "Samoobslužná kontrola vratek & automatické dobropisy v ERP",
-      en: "Self-Service Return Auditing & Automated Credit Notes in ERP",
-    },
-    before: {
-      cs: "Zákaznická podpora ručně dohledávala objednávky, ověřovala lhůtu 14 dní a po kontrole skladu ručně vystavovala dobropisy v účetnictví.",
-      en: "Customer support hunted through orders, calculated the 14-day window, and hand-typed credit notes into the accounting system.",
-    },
-    after: {
-      cs: "Zákazník zadá číslo zásilky, skladník čtečkou potvrdí stav položky a systém vystaví dobropis a odešle platbu do banky na 1 klik.",
-      en: "Customer enters tracking, warehouse scans barcode condition, and the system drafts the credit note and refund for 1-click execution.",
-    },
-    systems: ["Shoptet / WooCommerce", "Pohoda / Helios ERP", "WMS Sklad", "Zásilkovna / PPL"],
-    href: "/obory/ecommerce",
-    ui: {
-      windowTitle: "WMS Vratky // Objednávka OBJ-88219",
-      fileTag: "Zákazník: M. Dvořák · Zásilkovna #Z77192",
-      rows: [
-        { label: { cs: "Vrácená položka", en: "Returned item" }, value: "Bunda Softshell vel. M (žádá výměnu za L)" },
-        { label: { cs: "Ověření lhůty", en: "Return window check" }, value: "Den 6 ze 14 · Splňuje obchodní podmínky ✓" },
-        { label: { cs: "Skladová kontrola", en: "Warehouse check" }, value: "Čárový kód sedí · Zboží nepoškozeno, visačka OK" },
-        { label: { cs: "Účetní akce", en: "Accounting action" }, value: "Dobropis předvyplněn v ERP · Výměnný kus rezervován", highlight: true },
-      ],
-      actionBtn: { cs: "✓ Vystavit dobropis & Expedovat vel. L", en: "✓ Issue credit note & Dispatch size L" },
-      statusText: { cs: "● Zkontrolováno za 4 minuty · Čeká na potvrzení", en: "● Verified in 4 minutes · Awaiting final click" },
-    },
-  },
-  {
     id: "realestate",
     badge: {
       cs: "ANONYMIZOVANÁ REALIZACE // INVESTICE DO POZEMKŮ & STAVBY (ČR)",
@@ -176,6 +100,82 @@ const PROJECTS: ProjectCase[] = [
       ],
       actionBtn: { cs: "✓ Exportovat kompletní PDF due-diligence", en: "✓ Export complete PDF due-diligence report" },
       statusText: { cs: "● Hotovo za 84 sekund · 100% ověřená data", en: "● Completed in 84 seconds · Verified public records" },
+    },
+  },
+  {
+    id: "surface",
+    badge: {
+      cs: "REÁLNÁ REFERENCE // RENOVACE POVRCHŮ & PRŮMYSLOVÝ SERVIS (ČR)",
+      en: "LIVE DEPLOYMENT // SURFACE RESTORATION & FIELD SERVICES (CZ)",
+    },
+    metric: "10 sekund",
+    metricLabel: {
+      cs: "3D výpočet skutečné plochy krytiny z laserového skenování ČÚZK",
+      en: "3D roof area calculated from LiDAR elevation point cloud",
+    },
+    title: {
+      cs: "3D LiDAR analýza skutečné plochy střechy, kalkulace & dispečink posádek",
+      en: "3D LiDAR True Roof Area Calculation, Costing & Crew Dispatch",
+    },
+    before: {
+      cs: "Obchodníci měřili střechy ve 2D mapách, které ignorovaly sklon – plocha byla podseknutá o 20–40 %, materiál chyběl a přejezdy se řešily v tabulkách.",
+      en: "Sales reps measured roofs in 2D map tools that ignored pitch – area was underestimated by 20–40%, materials ran short, and crew transit was tracked in spreadsheets.",
+    },
+    after: {
+      cs: "Systém z adresy vyčte 3D bodové mračno (LiDAR DMP 1G), spočítá reálnou 3D plochu za 10 s, naplánuje týdenní trasu s ubytováním a vystaví zálohovou fakturu.",
+      en: "From address, AI pulls 3D point cloud (LiDAR DMP 1G), calculates true 3D area in 10s, plans weekly crew routing with lodging, and issues advance billing in ERP.",
+    },
+    systems: ["ČÚZK Katastr & 3D LiDAR (DMP 1G)", "GIS Geodata", "Pohoda ERP (Faktury)", "Dispečink techniky & Servisní vozy"],
+    href: "/case-studies/surface-dispatch",
+    ui: {
+      windowTitle: "Dispečink povrchů // RD Brno-venkov (Bramac Classic)",
+      fileTag: "Katastr ČÚZK: st. parcela 412/1 · 3D LiDAR DMP 1G",
+      rows: [
+        { label: { cs: "2D průmět vs. Reálná 3D plocha", en: "2D footprint vs. True 3D area" }, value: "184 m² 2D ➔ 225 m² celkem (čelní 118 m² + zadní 107 m²)" },
+        { label: { cs: "Krytina & Znečištění", en: "Roofing & Contamination" }, value: "Betonová taška Bramac · Mech a lišejníky 40 %" },
+        { label: { cs: "Alokace techniky & posádka", en: "Equipment allocated & Crew" }, value: "Parta A · Iveco Daily se servisní soupravou" },
+        { label: { cs: "Optimalizace přejezdu", en: "Transit route saving" }, value: "Trasa Kuřim ➔ Rosice (úspora 190 km / 3 800 Kč)", highlight: true },
+      ],
+      actionBtn: { cs: "✓ Schválit trasu & Vystavit zálohu v Pohodě", en: "✓ Sign-off route & Issue invoice in Pohoda" },
+      statusText: { cs: "● Hotovo za 10 sekund · Sklon 35° ověřen z LiDARu", en: "● Completed in 10 seconds · 35° pitch verified from LiDAR" },
+    },
+  },
+  {
+    id: "ecommerce",
+    badge: {
+      cs: "ANONYMIZOVANÁ REALIZACE // E-COMMERCE & LOGISTIKA (TEXTIL A SPORT)",
+      en: "ANONYMIZED CASE // E-COMMERCE & LOGISTICS (OUTDOOR APPAREL)",
+    },
+    metric: "140 hod/měs",
+    metricLabel: {
+      cs: "Ušetřený čas podpory a skladu při zpracování vratek a reklamací",
+      en: "Support and warehouse hours saved monthly on return processing",
+    },
+    title: {
+      cs: "Samoobslužná kontrola vratek & automatické dobropisy v ERP",
+      en: "Self-Service Return Auditing & Automated Credit Notes in ERP",
+    },
+    before: {
+      cs: "Zákaznická podpora ručně dohledávala objednávky, ověřovala lhůtu 14 dní a po kontrole skladu ručně vystavovala dobropisy v účetnictví.",
+      en: "Customer support hunted through orders, calculated the 14-day window, and hand-typed credit notes into the accounting system.",
+    },
+    after: {
+      cs: "Zákazník zadá číslo zásilky, skladník čtečkou potvrdí stav položky a systém vystaví dobropis a odešle platbu do banky na 1 klik.",
+      en: "Customer enters tracking, warehouse scans barcode condition, and the system drafts the credit note and refund for 1-click execution.",
+    },
+    systems: ["Shoptet / WooCommerce", "Pohoda / Helios ERP", "WMS Sklad", "Zásilkovna / PPL"],
+    href: "/obory/ecommerce",
+    ui: {
+      windowTitle: "WMS Vratky // Objednávka OBJ-88219",
+      fileTag: "Zákazník: M. Dvořák · Zásilkovna #Z77192",
+      rows: [
+        { label: { cs: "Vrácená položka", en: "Returned item" }, value: "Bunda Softshell vel. M (žádá výměnu za L)" },
+        { label: { cs: "Ověření lhůty", en: "Return window check" }, value: "Den 6 ze 14 · Splňuje obchodní podmínky ✓" },
+        { label: { cs: "Skladová kontrola", en: "Warehouse check" }, value: "Čárový kód sedí · Zboží nepoškozeno, visačka OK" },
+        { label: { cs: "Účetní akce", en: "Accounting action" }, value: "Dobropis předvyplněn v ERP · Výměnný kus rezervován", highlight: true },
+      ],
+      actionBtn: { cs: "✓ Vystavit dobropis & Expedovat vel. L", en: "✓ Issue credit note & Dispatch size L" },
+      statusText: { cs: "● Zkontrolováno za 4 minuty · Čeká na potvrzení", en: "● Verified in 4 minutes · Awaiting final click" },
     },
   },
 ];

@@ -58,16 +58,16 @@ const accent = "#34d399";
 
 const CASE_METRICS: Record<string, Record<"cs" | "en", { kpi: string; label: string; payback: string }>> = {
   resort: {
-    cs: { kpi: "NÁVRH DO 3 S", label: "Cíl: odpověď hostovi ke schválení recepcí", payback: "Návratnost spočítáme v pilotu" },
-    en: { kpi: "DRAFT IN 3 S", label: "Target: guest reply for front-desk approval", payback: "Payback calculated in the pilot" },
+    cs: { kpi: "NÁVRH DO 3 S", label: "Odpověď z PMS v jazyce hosta ke schválení recepcí", payback: "Návratnost spočítáme v pilotu" },
+    en: { kpi: "DRAFT IN 3 S", label: "PMS guest reply draft for 1-click desk sign-off", payback: "Payback calculated in the pilot" },
   },
   developer: {
     cs: { kpi: "RIZIKA PŘED KOUPÍ", label: "Cíl: katastr, záplavy a terén v jednom přehledu", payback: "Návratnost spočítáme v pilotu" },
     en: { kpi: "RISKS BEFORE PURCHASE", label: "Target: cadastre, flood risk and terrain in one overview", payback: "Payback calculated in the pilot" },
   },
   ecommerce: {
-    cs: { kpi: "VRATKA KE SCHVÁLENÍ", label: "Cíl: vratka zkontrolovaná, dobropis připravený", payback: "Návratnost spočítáme v pilotu" },
-    en: { kpi: "RETURN FOR APPROVAL", label: "Target: return checked, credit note prepared", payback: "Payback calculated in the pilot" },
+    cs: { kpi: "VRATKA DO 3 MIN", label: "Prověrka nákupu, stavu a vystavení dobropisu v ERP", payback: "Návratnost spočítáme v pilotu" },
+    en: { kpi: "RETURN IN 3 MIN", label: "Purchase audit, condition check & ERP credit note", payback: "Payback calculated in the pilot" },
   },
   strojirenstvi: {
     cs: { kpi: "NÁVRH DO 20 MIN", label: "Cíl: kalkulace běžného dílu ke kontrole", payback: "Návratnost spočítáme v pilotu" },
@@ -76,6 +76,10 @@ const CASE_METRICS: Record<string, Record<"cs" | "en", { kpi: string; label: str
   "renovace-povrchu": {
     cs: { kpi: "3D PLOCHA DO 10 S", label: "Cíl: přesný výpočet ze sklonu a GIS, týdenní plán tras", payback: "Návratnost do 2 měsíců" },
     en: { kpi: "3D AREA IN 10 S", label: "Target: true 3D surface area from GIS & LiDAR, crew routing", payback: "Payback within 2 months" },
+  },
+  makleri: {
+    cs: { kpi: "PROVĚŘENÍ DO 60 S", label: "Prověrka LV z ČÚZK, odhad tržní ceny a třídění zájemců", payback: "Návratnost spočítáme v pilotu" },
+    en: { kpi: "AUDIT IN 60 SEC", label: "Title deed audit, CMA valuation & buyer triage", payback: "Payback calculated in the pilot" },
   },
 };
 

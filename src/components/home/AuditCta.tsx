@@ -501,16 +501,16 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
   const isCs = lang === "cs";
   const sectors = SECTOR_CONFIGS[lang];
   const sectorKeys: SectorKey[] = compact
-    ? ["realestate", "hospitality", "ecommerce", "general"]
-    : ["realestate", "hospitality", "ecommerce", "mfg", "general"];
+    ? ["hospitality", "realestate", "ecommerce", "general"]
+    : ["hospitality", "realestate", "ecommerce", "mfg", "general"];
   const totalSteps = compact ? 2 : 3;
 
-  const [activeSector, setActiveSector] = useState<SectorKey>("realestate");
+  const [activeSector, setActiveSector] = useState<SectorKey>("hospitality");
   const [selectedNeeds, setSelectedNeeds] = useState<string[]>([
-    sectors.realestate.needs[0],
-    sectors.realestate.needs[1],
+    sectors.hospitality.needs[0],
+    sectors.hospitality.needs[1],
   ]);
-  const [selectedSize, setSelectedSize] = useState<string>(sectors.realestate.sizes[1]);
+  const [selectedSize, setSelectedSize] = useState<string>(sectors.hospitality.sizes[1]);
   const [selectedWhen, setSelectedWhen] = useState<string>(WHEN_OPTIONS[lang][0]);
 
   const [name, setName] = useState("");
@@ -702,7 +702,7 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
             setName(e.target.value);
             setErrorMsg("");
           }}
-          placeholder={isCs ? "Jan Novák" : "John Doe"}
+          placeholder={isCs ? "Jméno a příjmení" : "Full name"}
         />
       </label>
       <label className="aqx-f" htmlFor="aqx-email">
@@ -1135,6 +1135,9 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
                       if (!compact && step === 1 && !selectedNeeds.length) {
                         setErrorMsg(isCs ? "Vyberte prosím alespoň jednu možnost." : "Please select at least one option.");
                         return;
+                      }
+                      if (step === 1) {
+                        trackEvent("audit_step1_continue", { sector: activeSector });
                       }
                       goToStep(step + 1);
                     }}

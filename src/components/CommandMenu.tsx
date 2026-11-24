@@ -59,13 +59,6 @@ export default function CommandMenu({
       href: isCs ? "/obory/strojirenstvi-vyroba" : "/industries/machining-manufacturing",
     },
     {
-      id: "sec-ecom",
-      category: isCs ? "Sektory & Odvětví" : "Industry Sectors",
-      title: isCs ? "E-commerce & Logistika" : "E-Commerce & Logistics",
-      subtitle: isCs ? "Propojení e-shopu s ERP a dopravci" : "Syncing e-commerce store with ERP and couriers",
-      href: isCs ? "/obory/ecommerce-logistika" : "/industries/ecommerce",
-    },
-    {
       id: "sec-hosp",
       category: isCs ? "Sektory & Odvětví" : "Industry Sectors",
       title: isCs ? "Hotelnictví & Gastro" : "Hotels & Restaurants",
@@ -85,6 +78,13 @@ export default function CommandMenu({
       title: isCs ? "Realizace & Stavby" : "Construction & Delivery",
       subtitle: isCs ? "Výkazy výměr, stavební deník a vícepráce" : "BOQ parsing, voice site logs and change orders",
       href: isCs ? "/obory/realizace-stavby" : "/industries/construction",
+    },
+    {
+      id: "sec-ecom",
+      category: isCs ? "Sektory & Odvětví" : "Industry Sectors",
+      title: isCs ? "E-commerce & Logistika" : "E-Commerce & Logistics",
+      subtitle: isCs ? "Propojení e-shopu s ERP a dopravci" : "Syncing e-commerce store with ERP and couriers",
+      href: isCs ? "/obory/ecommerce-logistika" : "/industries/ecommerce",
     },
 
     // Core Offerings
