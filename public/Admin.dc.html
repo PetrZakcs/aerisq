@@ -283,7 +283,7 @@
             <span style="font-size:18px">🏨</span>
             <div>
               <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399;font-weight:700;letter-spacing:.04em">// PŘÍPRAVA NA SCHŮZKU · RESORT &amp; GASTRO DEMO</div>
-              <strong style="font-size:16px;color:#fafafa">Konfigurátor živého dema (Klášter Želiv &amp; na míru)</strong>
+              <strong style="font-size:16px;color:#fafafa">Konfigurátor živého dema (Zámecký Resort &amp; na míru)</strong>
             </div>
           </div>
           <button onClick="{{ closeResortDemoModal }}" style="background:none;border:none;color:#71717a;font-size:18px;cursor:pointer">✕</button>
@@ -298,7 +298,7 @@
           <div>
             <label style="display:block;font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;margin-bottom:8px">RYCHLÉ PŘEDVOLBY (KLIKNUTÍM NAČTETE DATA)</label>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <button type="button" onClick="{{ loadResortPresetZeliv }}" style="background:rgba(52,211,153,.15);border:1px solid rgba(52,211,153,.5);color:#34d399;padding:8px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;cursor:pointer">🏨 Klášter Želiv (Hotel, Pivovar, Sál České nebe)</button>
+              <button type="button" onClick="{{ loadResortPresetBrewery }}" style="background:rgba(52,211,153,.15);border:1px solid rgba(52,211,153,.5);color:#34d399;padding:8px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;cursor:pointer">🏨 Zámecký Resort (Hotel, Pivovar, Velký sál)</button>
               <button type="button" onClick="{{ loadResortPresetDefault }}" style="background:#18181b;border:1px solid rgba(255,255,255,.14);color:#a1a1aa;padding:8px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:12px;cursor:pointer">🏔️ Výchozí model (Alpský resort 30p)</button>
             </div>
           </div>
@@ -306,13 +306,13 @@
           <!-- Client / Resort Name -->
           <div>
             <label style="display:block;font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;margin-bottom:6px">1. NÁZEV RESORTU / KLIENTA</label>
-            <input type="text" value="{{ resortCustomClientName }}" onInput="{{ setResortCustomClientName }}" placeholder="např. Klášter Želiv" style="width:100%;box-sizing:border-box;background:#000;border:1px solid rgba(255,255,255,.18);color:#fafafa;padding:10px 14px;border-radius:6px;font-size:13px;outline:none" />
+            <input type="text" value="{{ resortCustomClientName }}" onInput="{{ setResortCustomClientName }}" placeholder="např. Zámecký Resort" style="width:100%;box-sizing:border-box;background:#000;border:1px solid rgba(255,255,255,.18);color:#fafafa;padding:10px 14px;border-radius:6px;font-size:13px;outline:none" />
           </div>
 
           <!-- Facilities -->
           <div>
             <label style="display:block;font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;margin-bottom:6px">2. PROVOZNÍ STŘEDISKA &amp; VYBAVENÍ</label>
-            <input type="text" value="{{ resortCustomFacilities }}" onInput="{{ setResortCustomFacilities }}" placeholder="např. Hotel (72 lůžek), Klášterní pivovar, Pivní lázně, Sál České nebe" style="width:100%;box-sizing:border-box;background:#000;border:1px solid rgba(255,255,255,.18);color:#fafafa;padding:10px 14px;border-radius:6px;font-size:13px;outline:none" />
+            <input type="text" value="{{ resortCustomFacilities }}" onInput="{{ setResortCustomFacilities }}" placeholder="např. Hotel (72 lůžek), Řemeslný pivovar, Pivní lázně, Velký sál" style="width:100%;box-sizing:border-box;background:#000;border:1px solid rgba(255,255,255,.18);color:#fafafa;padding:10px 14px;border-radius:6px;font-size:13px;outline:none" />
           </div>
 
           <!-- BEO Event Details (Grid) -->
@@ -331,7 +331,7 @@
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
               <div>
                 <span style="font-size:11px;color:#71717a;display:block;margin-bottom:4px">Rezervované pokoje</span>
-                <input type="text" value="{{ resortCustomRooms }}" onInput="{{ setResortCustomRooms }}" placeholder="např. 28 pokojů v opatském křídle" style="width:100%;box-sizing:border-box;background:#000;border:1px solid rgba(255,255,255,.18);color:#fafafa;padding:8px 12px;border-radius:6px;font-size:12.5px;outline:none" />
+                <input type="text" value="{{ resortCustomRooms }}" onInput="{{ setResortCustomRooms }}" placeholder="např. 28 pokojů v historickém křídle" style="width:100%;box-sizing:border-box;background:#000;border:1px solid rgba(255,255,255,.18);color:#fafafa;padding:8px 12px;border-radius:6px;font-size:12.5px;outline:none" />
               </div>
               <div>
                 <span style="font-size:11px;color:#71717a;display:block;margin-bottom:4px">Rozpočet akce</span>
@@ -343,7 +343,7 @@
           <!-- Catering note -->
           <div>
             <label style="display:block;font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;margin-bottom:6px">4. GASTRO &amp; CATERING POZNÁMKA</label>
-            <input type="text" value="{{ resortCustomCatering }}" onInput="{{ setResortCustomCatering }}" placeholder="např. Klášterní kančí guláš na želivském pivu Siard Falco, karlovarský knedlík" style="width:100%;box-sizing:border-box;background:#000;border:1px solid rgba(255,255,255,.18);color:#fafafa;padding:10px 14px;border-radius:6px;font-size:13px;outline:none" />
+            <input type="text" value="{{ resortCustomCatering }}" onInput="{{ setResortCustomCatering }}" placeholder="např. Zámecký kančí guláš na řemeslném pivu, karlovarský knedlík" style="width:100%;box-sizing:border-box;background:#000;border:1px solid rgba(255,255,255,.18);color:#fafafa;padding:10px 14px;border-radius:6px;font-size:13px;outline:none" />
           </div>
 
           <!-- Crisis Scenario -->
@@ -359,7 +359,7 @@
             <button type="button" onClick="{{ copyResortDemoLink }}" style="background:rgba(255,255,255,.08);color:#d4d4d8;border:1px solid rgba(255,255,255,.14);border-radius:6px;padding:9px 14px;font-family:'JetBrains Mono',monospace;font-size:12px;cursor:pointer">📋 Zkopírovat odkaz</button>
           </div>
           <div style="display:flex;align-items:center;gap:8px">
-            <a href="/case-studies/resort?client=zeliv" target="_blank" rel="noopener" style="background:#18181b;color:#34d399;border:1px solid rgba(52,211,153,.4);border-radius:6px;padding:9px 14px;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:6px">🚀 Otevřít demo Klášter Želiv ↗</a>
+            <a href="/case-studies/resort?client=brewery" target="_blank" rel="noopener" style="background:#18181b;color:#34d399;border:1px solid rgba(52,211,153,.4);border-radius:6px;padding:9px 14px;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:6px">🚀 Otevřít demo Zámecký Resort ↗</a>
             <button type="button" onClick="{{ closeResortDemoModal }}" style="background:transparent;border:1px solid rgba(255,255,255,.16);color:#a1a1aa;border-radius:4px;padding:8px 16px;font-family:'JetBrains Mono',monospace;font-size:12px;cursor:pointer">Zavřít</button>
           </div>
         </div>
@@ -380,7 +380,7 @@
     </div>
     <div style="display:flex;align-items:center;gap:12px">
       <button onClick="{{ openResortDemoModal }}" style="background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.35);color:#34d399;border-radius:4px;padding:6px 12px;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px">
-        <span>🏨 Demo Želiv / Resort</span>
+        <span>🏨 Demo Zámecký Resort</span>
       </button>
       <button onClick="{{ openVipDemoModal }}" style="background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.35);color:#34d399;border-radius:4px;padding:6px 12px;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px">
         <span>🔗 VIP Demo pro klienta</span>
@@ -456,7 +456,7 @@
               <a href="/demo/resort.html" target="_blank" style="text-decoration:none;background:#18181b;color:#fafafa;border:1px solid rgba(255,255,255,.16);font-weight:600;font-size:12px;font-family:'JetBrains Mono',monospace;padding:9px 15px;border-radius:4px;display:inline-flex;align-items:center;gap:6px">🏨 Resort (Full VIP) ↗</a>
               <a href="/demo/cisteni-povrchu.html" target="_blank" style="text-decoration:none;background:#18181b;color:#fafafa;border:1px solid rgba(255,255,255,.16);font-weight:600;font-size:12px;font-family:'JetBrains Mono',monospace;padding:9px 15px;border-radius:4px;display:inline-flex;align-items:center;gap:6px">🧼 Čištění povrchů (Full VIP) ↗</a>
               <a href="/demo/resort-30p.html" target="_blank" style="text-decoration:none;background:#18181b;color:#34d399;border:1px solid rgba(52,211,153,.5);font-weight:700;font-size:12px;font-family:'JetBrains Mono',monospace;padding:9px 15px;border-radius:4px;display:inline-flex;align-items:center;gap:6px">🏨 Resort 30p (Kalkulátor & Provoz) ↗</a>
-              <button onClick="{{ openResortDemoModal }}" style="background:#18181b;color:#34d399;border:1px solid rgba(52,211,153,.5);font-weight:700;font-size:12px;font-family:'JetBrains Mono',monospace;padding:9px 15px;border-radius:4px;display:inline-flex;align-items:center;gap:6px;cursor:pointer">🏨 Demo Želiv na míru ⚙️</button>
+              <button onClick="{{ openResortDemoModal }}" style="background:#18181b;color:#34d399;border:1px solid rgba(52,211,153,.5);font-weight:700;font-size:12px;font-family:'JetBrains Mono',monospace;padding:9px 15px;border-radius:4px;display:inline-flex;align-items:center;gap:6px;cursor:pointer">🏨 Demo Zámecký Resort na míru ⚙️</button>
             </div>
           </div>
         </sc-if>
@@ -3364,13 +3364,13 @@ class Component extends DCLogic {
     vipDemoEmailSent: false,
     vipDemoEmailError: '',
     isResortDemoModalOpen: false,
-    resortCustomClientName: 'Klášter Želiv',
-    resortCustomFacilities: 'Hotel (72 lůžek, 29 pokojů), Klášterní pivovar, Pivní lázně, Sál České nebe (124 m²)',
-    resortCustomEventName: 'Krajská konference & Teambuilding · Sál České nebe',
+    resortCustomClientName: 'Zámecký Resort',
+    resortCustomFacilities: 'Hotel (72 lůžek, 29 pokojů), Řemeslný pivovar, Pivní lázně, Velký sál (124 m²)',
+    resortCustomEventName: 'Krajská konference & Teambuilding · Velký sál',
     resortCustomPax: '65',
-    resortCustomRooms: '28 pokojů v opatském křídle',
+    resortCustomRooms: '28 pokojů v historickém křídle',
     resortCustomBudget: '198 500 Kč bez DPH',
-    resortCustomCatering: 'Klášterní kančí guláš na želivském pivu Siard Falco, karlovarský knedlík',
+    resortCustomCatering: 'Zámecký kančí guláš na řemeslném pivu, karlovarský knedlík',
     resortCustomCrisis: 'Telefonát 3 h před akcí: +8 účastníků ze zahraničí a 2x celiakie u guláše',
     monthlyRevenueTarget: Number(localStorage.getItem('aerisq_monthly_target') || 1000000),
     quarterlyRevenueTarget: Number(localStorage.getItem('aerisq_quarterly_target') || 3000000),
@@ -3708,30 +3708,30 @@ petr@aerisq.cz`;
   setResortCustomCatering = (e) => this.setState({ resortCustomCatering: e.target.value });
   setResortCustomCrisis = (e) => this.setState({ resortCustomCrisis: e.target.value });
 
-  loadResortPresetZeliv = () => {
-    const zelivCfg = {
-      clientName: 'Klášter Želiv',
-      facilities: 'Hotel (72 lůžek, 29 pokojů), Klášterní pivovar, Pivní lázně, Sál České nebe (124 m²)',
-      eventName: 'Krajská konference & Teambuilding · Sál České nebe',
+  loadResortPresetBrewery = () => {
+    const breweryCfg = {
+      clientName: 'Zámecký Resort',
+      facilities: 'Hotel (72 lůžek, 29 pokojů), Řemeslný pivovar, Pivní lázně, Velký sál (124 m²)',
+      eventName: 'Krajská konference & Teambuilding · Velký sál',
       eventPax: '65',
-      eventRooms: '28 pokojů v opatském křídle',
+      eventRooms: '28 pokojů v historickém křídle',
       eventBudget: '198 500 Kč bez DPH',
-      cateringNote: 'Klášterní kančí guláš na želivském pivu Siard Falco, karlovarský knedlík',
+      cateringNote: 'Zámecký kančí guláš na řemeslném pivu, karlovarský knedlík',
       crisisDesc: 'Telefonát 3 h před akcí: +8 účastníků ze zahraničí a 2x celiakie u guláše',
       autoApply: true
     };
     this.setState({
-      resortCustomClientName: zelivCfg.clientName,
-      resortCustomFacilities: zelivCfg.facilities,
-      resortCustomEventName: zelivCfg.eventName,
-      resortCustomPax: zelivCfg.eventPax,
-      resortCustomRooms: zelivCfg.eventRooms,
-      resortCustomBudget: zelivCfg.eventBudget,
-      resortCustomCatering: zelivCfg.cateringNote,
-      resortCustomCrisis: zelivCfg.crisisDesc
+      resortCustomClientName: breweryCfg.clientName,
+      resortCustomFacilities: breweryCfg.facilities,
+      resortCustomEventName: breweryCfg.eventName,
+      resortCustomPax: breweryCfg.eventPax,
+      resortCustomRooms: breweryCfg.eventRooms,
+      resortCustomBudget: breweryCfg.eventBudget,
+      resortCustomCatering: breweryCfg.cateringNote,
+      resortCustomCrisis: breweryCfg.crisisDesc
     });
-    localStorage.setItem('aerisq_resort_custom_config', JSON.stringify(zelivCfg));
-    this.showToast('🏨 Načten preset Klášter Želiv a uložen do dema!');
+    localStorage.setItem('aerisq_resort_custom_config', JSON.stringify(breweryCfg));
+    this.showToast('🏨 Načten preset Zámecký Resort a uložen do dema!');
   };
 
   loadResortPresetDefault = () => {
@@ -3779,7 +3779,7 @@ petr@aerisq.cz`;
 
   copyResortDemoLink = () => {
     const origin = (typeof window !== 'undefined' && window.location && window.location.origin && window.location.origin !== 'null') ? window.location.origin : 'https://www.aerisq.cz';
-    const url = `${origin}/case-studies/resort?client=zeliv`;
+    const url = `${origin}/case-studies/resort?client=brewery`;
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(url);
     }
@@ -6431,7 +6431,7 @@ petr@aerisq.cz`;
     const cmdQuery = (s.commandBarQuery || '').toLowerCase().trim();
     const commandBarActions = [
       { label: '🔗 Poslat odemčené VIP demo klientovi', badge: 'VIP DEMO', onRun: () => { this.setState({ isCommandBarOpen: false }); this.openVipDemoModal(); } },
-      { label: '🏨 Konfigurátor živého dema resortu (Klášter Želiv / na míru)', badge: 'RESORT DEMO', onRun: () => { this.setState({ isCommandBarOpen: false }); this.openResortDemoModal(); } },
+      { label: '🏨 Konfigurátor živého dema resortu (Zámecký Resort / na míru)', badge: 'RESORT DEMO', onRun: () => { this.setState({ isCommandBarOpen: false }); this.openResortDemoModal(); } },
       { label: '📱 Otevřít Ranní briefing (CEO Digest)', badge: 'PŘEHLED', onRun: () => { this.setState({ isCommandBarOpen: false }); this.openDigestModal(); } },
       { label: '➕ Založit nového klienta', badge: 'KLIENT', onRun: () => { this.setState({ isCommandBarOpen: false }); this.quickNewClient(); } },
       { label: '💰 Zadat odměnu obchodníkovi', badge: 'ODMĚNY', onRun: () => { this.setState({ isCommandBarOpen: false }); this.quickAddReward(); } },
@@ -7191,7 +7191,7 @@ Vygenerováno z AerisQ Enterprise OS · https://www.aerisq.cz/admin`;
       setResortCustomCatering: this.setResortCustomCatering,
       resortCustomCrisis: s.resortCustomCrisis,
       setResortCustomCrisis: this.setResortCustomCrisis,
-      loadResortPresetZeliv: this.loadResortPresetZeliv,
+      loadResortPresetBrewery: this.loadResortPresetBrewery,
       loadResortPresetDefault: this.loadResortPresetDefault,
       saveResortDemoConfig: this.saveResortDemoConfig,
       copyResortDemoLink: this.copyResortDemoLink,
