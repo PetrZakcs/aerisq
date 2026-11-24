@@ -91,7 +91,7 @@ const dict = {
     solutionLabel: "SOLUTION",
     homeCaseStudies: [
       {
-        kicker: "READY FOR PILOT · BOUTIQUE RESORT",
+        kicker: "READY FOR PILOT · RESORT",
         tag: "HOTELS & RESTAURANTS",
         title: "The Whole Resort in One System: Front Desk, Restaurant, Spa, Shifts and Stock",
         subhead: "Resort with 30 rooms, restaurant, and spa. Guest replies, upsell, shifts, predictive stock, and table service over PMS and POS.",
@@ -347,7 +347,7 @@ const dict = {
     solutionLabel: "ŘEŠENÍ",
     homeCaseStudies: [
       {
-        kicker: "PŘIPRAVENO K PILOTU · HORSKÝ RESORT",
+        kicker: "PŘIPRAVENO K PILOTU · RESORT",
         tag: "HOTELNICTVÍ & GASTRO",
         title: "Celý provoz resortu v jednom systému: recepce, restaurace, wellness, směny i sklad",
         subhead: "Resort s 30 pokoji, restaurací a wellness. Rychlé odpovědi hostům, směny, sklad s predikcí a obsluha nad PMS a POS.",

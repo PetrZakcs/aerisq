@@ -445,7 +445,7 @@ const SECTOR_AUDIT_FOCUS: Record<
     },
     hospitality: {
       analysis: "Zmapujeme rutinní kroky na recepci, v restauraci a ve skladu, které vašim lidem berou čas od hostů a kde vznikají prodlevy.",
-      demo: "Ukážeme fungující systém z horského resortu: vícejazyčné návrhy odpovědí ověřené v PMS a mobilní čtení dodacích listů.",
+      demo: "Ukážeme fungující systém z resortu: vícejazyčné návrhy odpovědí ověřené v PMS a mobilní čtení dodacích listů.",
       takeaway: "Návrh integrace na váš stávající PMS (HotelTime, Previo, Mews) bez zásahu do chodu hotelu a přesné zadání 14denního pilotu.",
     },
     ecommerce: {

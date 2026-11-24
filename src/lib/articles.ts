@@ -27,7 +27,7 @@ export const articles: Article[] = [
     sector: "Hotelnictví & Gastro",
     published: "2026-11-14",
     readMinutes: 6,
-    related: { label: "Případová studie: horský resort", href: "/case-studies/resort" },
+    related: { label: "Případová studie: Resort", href: "/case-studies/resort" },
     body: [
       {
         type: "p",
@@ -89,7 +89,7 @@ export const articles: Article[] = [
     sector: "Hotelnictví & Gastro",
     published: "2026-11-24",
     readMinutes: 7,
-    related: { label: "Případová studie: Horský resort", href: "/case-studies/resort" },
+    related: { label: "Případová studie: Resort", href: "/case-studies/resort" },
     body: [
       {
         type: "p",
@@ -98,7 +98,7 @@ export const articles: Article[] = [
       { type: "h2", text: "Proč hloupé chatboty v hotelu selhávají" },
       {
         type: "p",
-        text: "Většina hoteliérů má špatnou zkušenost s univerzálními chatboty z let 2023–2024. Běžný generativní model bez přísných mantinelů může hostovi slíbit neexistující pokoj, vymyslet si slevu nebo podat mylné informace o parkování či domácích mazlíčcích. Pro luxusní boutique hotel nebo horský resort je taková chyba nepřijatelná.",
+        text: "Většina hoteliérů má špatnou zkušenost s univerzálními chatboty z let 2023–2024. Běžný generativní model bez přísných mantinelů může hostovi slíbit neexistující pokoj, vymyslet si slevu nebo podat mylné informace o parkování či domácích mazlíčcích. Pro boutique hotel nebo resort je taková chyba nepřijatelná.",
       },
       {
         type: "p",

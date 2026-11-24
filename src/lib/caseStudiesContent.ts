@@ -346,7 +346,7 @@ export const caseStudyDetails: Record<string, ByLang<CaseStudyDetail>> = {
       sectorHref: "/obory/hotelnictvi-restaurace",
       kicker: "PŘÍPADOVÁ STUDIE · PŘIPRAVENO K PILOTU (30 POKOJŮ)",
       title: "Celý provoz resortu v jednom systému: recepce, restaurace, wellness, směny i sklad",
-      subhead: "Horský resort s cca 30 pokoji, restaurací, wellness a multifunkčními sály pro firemní akce i svatby. Jeden systém nad PMS a pokladnou: odpovědi hostům, nabídky na akce, upsell restaurace a wellness, plán směn, sklad s predikcí, co dojde, a přehled obsluhy stolů. Odesílá a schvaluje vždy personál.",
+      subhead: "Resort s cca 30 pokoji, restaurací, wellness a multifunkčními sály pro firemní akce i svatby. Jeden systém nad PMS a pokladnou: odpovědi hostům, nabídky na akce, upsell restaurace a wellness, plán směn, sklad s predikcí, co dojde, a přehled obsluhy stolů. Odesílá a schvaluje vždy personál.",
       kpi: "3 SEKUNDY",
       kpiLabel: "Návrh odpovědi z PMS v jazyce hosta za 3 sekundy, recepce odesílá jedním klikem",
       payback: "Návratnost spočítáme z dat vašeho provozu v pilotu",

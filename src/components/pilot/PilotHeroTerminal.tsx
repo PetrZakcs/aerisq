@@ -74,7 +74,7 @@ const SCENARIOS: Scenario[] = [
     sourceTitle: { cs: "Formulář poptávky · Čištění střechy 320 m²", en: "Inquiry Form · Roof Restoration 320 m²" },
     sourceBadge: "ZÁKAZNICKÝ INBOX",
     sourceText: [
-      "Zákazník: Ing. Pavel Sýkora (Benešov)",
+      "Zákazník: Majitel nemovitosti (Benešov)",
       "Objekt: Rodinný dům, střešní krytina Bramac Classic",
       "Plocha: cca 320 m² | Sklon: 35° | Silné znečištění mechem",
       "Požadavek: Tlakové mytí + biocidní impregnace + nátěr",

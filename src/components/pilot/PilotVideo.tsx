@@ -11,7 +11,7 @@ interface PilotVideoProps {
 const accent = "#34d399";
 
 /**
- * High-conversion cinematic video component inspired by Chief of Speed (David Semerád).
+ * High-conversion cinematic video component.
  * - Autoplays on page load (starts muted per browser autoplay standards)
  * - Prominent "🔊 Zapnout zvuk" (Unmute) pill so visitors immediately engage with sound
  * - Full 16:9 cinematic frame with emerald edge glow and dark glassmorphism
