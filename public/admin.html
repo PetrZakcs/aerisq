@@ -163,8 +163,9 @@
   </sc-if>
 
   <sc-if value="{{ isVipDemoModalOpen }}" hint-placeholder-val="{{ false }}">
-    <div style="position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(8px);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px" onClick="{{ closeVipDemoModal }}">
-      <div style="background:#0d0d0f;border:1px solid rgba(52,211,153,.35);border-radius:12px;width:100%;max-width:680px;max-height:92vh;overflow-y:auto;box-shadow:0 25px 60px rgba(0,0,0,.9);color:#fafafa" onClick="event.stopPropagation()">
+    <div style="position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px">
+      <div style="position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(8px)" onClick="{{ closeVipDemoModal }}"></div>
+      <div style="position:relative;z-index:1;background:#0d0d0f;border:1px solid rgba(52,211,153,.35);border-radius:12px;width:100%;max-width:680px;max-height:92vh;overflow-y:auto;box-shadow:0 25px 60px rgba(0,0,0,.9);color:#fafafa">
         <div style="display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid rgba(255,255,255,.1);background:#0a0a0a">
           <div style="display:flex;align-items:center;gap:10px">
             <span style="font-size:18px">🔗</span>
@@ -279,8 +280,9 @@
   </sc-if>
 
   <sc-if value="{{ isResortDemoModalOpen }}" hint-placeholder-val="{{ false }}">
-    <div style="position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(8px);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px" onClick="{{ closeResortDemoModal }}">
-      <div style="background:#0d0d0f;border:1px solid rgba(52,211,153,.35);border-radius:12px;width:100%;max-width:720px;max-height:92vh;overflow-y:auto;box-shadow:0 25px 60px rgba(0,0,0,.9);color:#fafafa" onClick="event.stopPropagation()">
+    <div style="position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px">
+      <div style="position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(8px)" onClick="{{ closeResortDemoModal }}"></div>
+      <div style="position:relative;z-index:1;background:#0d0d0f;border:1px solid rgba(52,211,153,.35);border-radius:12px;width:100%;max-width:720px;max-height:92vh;overflow-y:auto;box-shadow:0 25px 60px rgba(0,0,0,.9);color:#fafafa">
         <div style="display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid rgba(255,255,255,.1);background:#0a0a0a">
           <div style="display:flex;align-items:center;gap:10px">
             <span style="font-size:18px">🏨</span>
