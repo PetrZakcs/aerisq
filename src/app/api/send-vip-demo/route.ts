@@ -13,29 +13,49 @@ interface SendVipDemoBody {
   expDateStr: string;
 }
 
+const CORS_HEADERS = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Methods': 'POST, OPTIONS',
+  'Access-Control-Allow-Headers': 'Content-Type, Authorization',
+};
+
+function jsonWithCors(data: unknown, init?: { status?: number }) {
+  return NextResponse.json(data, {
+    status: init?.status ?? 200,
+    headers: CORS_HEADERS,
+  });
+}
+
+export async function OPTIONS() {
+  return new NextResponse(null, {
+    status: 204,
+    headers: CORS_HEADERS,
+  });
+}
+
 export async function POST(request: Request) {
   const securityError = validateRequestSecurity(request);
   if (securityError) return securityError;
 
   if (!(await checkRateLimit(request, 'send-vip-demo'))) {
-    return NextResponse.json({ error: 'rate_limited', message: 'Příliš mnoho požadavků. Zkuste to za chvíli.' }, { status: 429 });
+    return jsonWithCors({ error: 'rate_limited', message: 'Příliš mnoho požadavků. Zkuste to za chvíli.' }, { status: 429 });
   }
 
   let body: SendVipDemoBody;
   try {
     body = await request.json();
   } catch {
-    return NextResponse.json({ error: 'invalid_json', message: 'Neplatný formát dat.' }, { status: 400 });
+    return jsonWithCors({ error: 'invalid_json', message: 'Neplatný formát dat.' }, { status: 400 });
   }
 
   const { to, client, sectorLabel, url, expDateStr } = body;
 
   if (!to || typeof to !== 'string' || !to.includes('@')) {
-    return NextResponse.json({ error: 'invalid_email', message: 'Zadejte platnou e-mailovou adresu příjemce.' }, { status: 400 });
+    return jsonWithCors({ error: 'invalid_email', message: 'Zadejte platnou e-mailovou adresu příjemce.' }, { status: 400 });
   }
 
   if (!url || typeof url !== 'string' || !url.startsWith('http')) {
-    return NextResponse.json({ error: 'invalid_url', message: 'Neplatný odkaz na demo.' }, { status: 400 });
+    return jsonWithCors({ error: 'invalid_url', message: 'Neplatný odkaz na demo.' }, { status: 400 });
   }
 
   const cleanClient = (client || 'Vážený klient').slice(0, 100);
@@ -158,16 +178,16 @@ export async function POST(request: Request) {
     });
 
     if (!sent) {
-      return NextResponse.json({
+      return jsonWithCors({
         error: 'send_failed',
         message: 'E-mail se nepodařilo odeslat. Zkontrolujte prosím RESEND_API_KEY nebo použijte odkaz na Mailto / WhatsApp.',
       }, { status: 500 });
     }
 
-    return NextResponse.json({ ok: true, message: `VIP demo bylo úspěšně odesláno na ${to}` });
+    return jsonWithCors({ ok: true, message: `VIP demo bylo úspěšně odesláno na ${to}` });
   } catch (err: unknown) {
     const errMsg = err instanceof Error ? err.message : String(err);
     console.error('[send-vip-demo] Error sending email:', errMsg);
-    return NextResponse.json({ error: 'server_error', message: errMsg }, { status: 500 });
+    return jsonWithCors({ error: 'server_error', message: errMsg }, { status: 500 });
   }
 }

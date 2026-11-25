@@ -621,203 +621,6 @@ const EVENT_PROJECTS: EventProject[] = [
   },
 ];
 
-const BREWERY_MESSAGE: Message = {
-  key: "resort-brewery-spa",
-  guest: "Poptávka pobytu (DE) · Zámecké pivní lázně",
-  channel: "Booking.com",
-  language: "DE",
-  received: { cs: "dnes 21:15 (mimo provoz recepce)", en: "today 9:15 pm (after hours)" },
-  original: "Guten Tag, wir reisen am Freitag an. Haben Sie noch freie Plätze in den Schlossbierbädern und können wir an einer Führung durch die Schlossbrauerei teilnehmen?",
-  gloss: {
-    cs: "Zahraniční host poptává Zámecké pivní lázně a prohlídku pivovaru. AI ověřila volnou dubovou káď v PMS a za 3 s sestavila odpověď.",
-    en: "Guest requests Château Beer Baths and brewery tour. AI checked open oak tub slots in PMS and drafted reply in 3 seconds.",
-  },
-  facts: [
-    { label: { cs: "Příjem zprávy", en: "Received" }, value: { cs: "21:15 · Po zavíračce recepce", en: "9:15 pm · After hours" } },
-    { label: { cs: "Rezervace", en: "Booking" }, value: { cs: "BK-49210 · Pokoj Superior", en: "BK-49210 · Superior Room" } },
-    { label: { cs: "Zámecké pivní lázně", en: "Beer Baths" }, value: { cs: "Volná káď v So 10:30 (+1 800 Kč upsell)", en: "Free tub Sat 10:30 am (+1,800 CZK)" } },
-    { label: { cs: "Exkurze pivovaru", en: "Brewery Tour" }, value: { cs: "Varna So 14:00 (vč. degustace zámeckého ležáku)", en: "Brewery Sat 2:00 pm (tasting included)" } },
-  ],
-  draft:
-    "Guten Tag,\n\nvielen Dank für Ihre Anfrage. Sehr gerne reservieren wir für Sie die Schlossbierbäder am Samstag um 10:30 Uhr sowie die Führung durch unsere historische Schlossbrauerei um 14:00 Uhr inklusive Verkostung unserer Bierspezialitäten (Zámecký ležák 12°). Die Reservierung ist in unserem System hinterlegt.\n\nWir freuen uns auf Ihren Besuch im Château Resort!\nRezeption Château Resort & Brauerei",
-};
-
-const BREWERY_DELIVERY_NOTE: DeliveryNote = {
-  key: "resort-brewery-kitchen",
-  supplier: "Sladovny & Pivovarské suroviny a.s.",
-  docNumber: "DL-2026/0914-RES",
-  date: { cs: "Dnes 06:15 · Závoz varna & restaurace", en: "Today 06:15 am · Brewery & kitchen delivery" },
-  items: [
-    { name: { cs: "Slad Plzeňský humnový (pytle 50 kg)", en: "Floor-malted Pilsner malt (50 kg)" }, qty: "500,00 kg", unitPrice: "24 Kč", vat: "12 %", total: "12 000,00 Kč" },
-    { name: { cs: "Chmel Žatecký poloraný červeňák (pelety)", en: "Saaz hops pellets (vacuum pack)" }, qty: "10,00 kg", unitPrice: "890 Kč", vat: "12 %", total: "8 900,00 Kč" },
-    { name: { cs: "Zvěřina na zámecký kančí guláš (chlaz.)", en: "Wild boar haunch (chilled)" }, qty: "25,00 kg", unitPrice: "320 Kč", vat: "12 %", total: "8 000,00 Kč" },
-    { name: { cs: "Čerstvé máslo a smetana z lokální mlékárny", en: "Fresh local butter & cream" }, qty: "15,00 kg", unitPrice: "185 Kč", vat: "12 %", total: "2 775,00 Kč" },
-  ],
-  subtotal: "31 675,00 Kč",
-  totalWithVat: "35 476,00 Kč",
-  storageTarget: { cs: "Varna řemeslného pivovaru + Chladicí box restaurace", en: "Craft brewery mash house + Restaurant walk-in fridge" },
-  alert: {
-    cs: "Surovina 'Slad Plzeňský' spárována s varným listem zámeckého ležáku 12°. Zvěřina zapsána na sklad restaurace pro banket ve Velkém sále.",
-    en: "Malt matched with craft lager 12° brew sheet. Wild boar posted to kitchen inventory for Grand Hall banquet.",
-  },
-};
-
-const BREWERY_OPERATIONS_DAY: OperationsDay = {
-  key: "resort-brewery-saturday",
-  dayLabel: { cs: "Sobota · Velký sál (65 osob) + Pivní lázně 100 %", en: "Saturday · Grand Hall (65 pax) + Beer Baths 100%" },
-  hotelOccupancy: "98 %",
-  hotelRooms: "28 z 29 pokojů",
-  restaurantCovers: "86 večeří",
-  peakHour: "17:30 – 21:00",
-  wellnessUsage: "100 % (všechny kádě obsazeny)",
-  shifts: [
-    { role: { cs: "Obsluha Velkého sálu & restaurace", en: "Hall & restaurant service" }, count: "5 číšníků + 1 barman", desc: { cs: "Raut ve Velkém sále + provoz pivovarského baru", en: "Banquet in hall + brewery bar" } },
-    { role: { cs: "Kuchyň a příprava zvěřiny", en: "Kitchen line & prep" }, count: "4 kuchaři + 2 pomocníci", desc: { cs: "Zámecký kančí guláš na pivu a večerní pečená kolena", en: "Wild boar goulash and roast pork knuckles" } },
-    { role: { cs: "Pivovar & Pivní lázně", en: "Brewery & Beer Baths" }, count: "1 sládek + 2 lázeňští", desc: { cs: "2 řízené prohlídky varny s degustací + plný provoz kádí", en: "2 guided tastings + full beer bath schedule" } },
-  ],
-  shoppingList: [
-    { cs: "Slad a chmel pro várku zámeckého ležáku 12°: naskladněno", en: "Malt & hops for craft lager batch: staged" },
-    { cs: "Čerstvé pečivo a karlovarské knedlíky z pekárny: 140 ks", en: "Fresh bakery dumplings: 140 pcs" },
-    { cs: "Degustační sklenice a dárková balení piva: 80 ks", en: "Tasting beer glasses & gift 3-packs: 80 pcs" },
-  ],
-  upsellConfirmed: { cs: "Všechny termíny v Pivních lázních i prohlídky pivovaru obsazeny automatickou zprávou před příjezdem.", en: "All beer bath slots and brewery tours booked via automated pre-arrival SMS, zero wasted slots." },
-};
-
-const BREWERY_EVENT_PROJECT: EventProject = {
-  key: "resort-brewery-conference",
-  badge: { cs: "Krajská konference & Teambuilding · 65 osob", en: "Regional Conference & Retreat · 65 pax" },
-  client: "Výjezdní zasedání v Zámeckém Resortu · Velký sál",
-  contactPerson: "Eventová a svatební koordinátorka resortu",
-  eventType: { cs: "2denní výjezdní zasedání s ubytováním v historickém křídle, exkurzí do řemeslného pivovaru a večerními Pivními lázněmi", en: "2-day conference retreat with Château lodging, Craft brewery tour and evening Beer Baths" },
-  dateRange: { cs: "Čtvrtek 21. – Pátek 22. května 2026", en: "Thursday 21 – Friday 22 May 2026" },
-  pax: "65 osob",
-  roomsCount: "28 pokojů (Superior & De Luxe v historickém křídle)",
-  budgetTotal: "198 500 Kč bez DPH",
-  depositStatus: { cs: "Záloha 50 % (99 250 Kč) spárována s bankou", en: "50% advance (99,250 CZK) matched in bank" },
-  summary: {
-    cs: "Multikanálové sjednocení: 2 telefonáty, videokonference o technice ve Velkém sále a rooming list pro 28 pokojů historického křídla.",
-    en: "Multichannel synthesis: 2 calls, video conference AV notes for Grand Hall and rooming list for 28 rooms in historic wing.",
-  },
-  aiChangeAlert: {
-    cs: "Změna z hovoru v 10:20: exkurze do varny řemeslného pivovaru posunuta na 16:00 a doplněna nealko degustace pro řidiče — sládek i průvodce notifikováni.",
-    en: "Change from 10:20 call: Craft brewery tour moved to 16:00 with non-alcoholic tasting added for drivers — brewmaster and guide notified.",
-  },
-  timeline: [
-    {
-      channel: "call",
-      channelTag: "TEL",
-      channelLabel: { cs: "Příchozí telefonát · Přepis hovoru", en: "Inbound Call · Audio Transcript" },
-      timestamp: { cs: "Dnes 10:20 (délka 4:10 min)", en: "Today 10:20 am (4:10 min)" },
-      sender: "Asistentka vedení klienta",
-      excerpt: {
-        cs: "„Dobrý den, potřebujeme posunout prohlídku pivovaru na 16:00, protože dopolední blok ve Velkém sále se protáhne. A prosím pro 6 lidí připravit nealko degustaci.“",
-        en: "\"Good morning, please move the brewery tour to 16:00 as the morning session in Grand Hall will run longer. And please provide non-alcoholic tasting for 6 drivers.\"",
-      },
-      extractedTags: [
-        { cs: "Pivovar: Exkurze ➔ 16:00", en: "Brewery: Tour ➔ 16:00" },
-        { cs: "Degustace: 6x nealko sladový nápoj", en: "Tasting: 6x non-alcoholic malt" },
-      ],
-    },
-    {
-      channel: "meet",
-      channelTag: "MEET",
-      channelLabel: { cs: "Videohovor · Zápis požadavků na sál", en: "Video Call · Hall Requirements" },
-      timestamp: { cs: "Včera 15:30 (délka 25 min)", en: "Yesterday 3:30 pm (25 min)" },
-      sender: "Organizátor akce & Event manažerka resortu",
-      excerpt: {
-        cs: "„Velký sál (124 m²) uspořádání do U-shape pro 65 osob. Promítací plátno, 2 bezdrátové mikrofony a večer od 19:30 privátní rezervace Zámeckých pivních lázní.“",
-        en: "\"Grand Hall (124 m²) in U-shape for 65 pax. Projection screen, 2 wireless mics and private Beer Baths from 19:30.\"",
-      },
-      extractedTags: [
-        { cs: "Sál: Velký sál (U-shape 65 osob)", en: "Hall: Grand Hall (U-shape 65 pax)" },
-        { cs: "Wellness: Pivní lázně od 19:30", en: "Wellness: Beer Baths from 19:30" },
-        { cs: "Rozpočet schválen: 198 500 Kč", en: "Budget approved: 198,500 CZK" },
-      ],
-    },
-    {
-      channel: "email",
-      channelTag: "MAIL",
-      channelLabel: { cs: "E-mail · Jmenný seznam pokojů v resortu", en: "Email · Rooming List" },
-      timestamp: { cs: "Včera 17:10", en: "Yesterday 5:10 pm" },
-      sender: "Kancelář organizátora <akce@firma.cz>",
-      excerpt: {
-        cs: "„V příloze zasílám rozdělení 28 pokojů. 24x Superior (oddělená lůžka), 4x De Luxe v historickém křídle. Pro ředitele prosím klidný pokoj s výhledem do zámeckého parku.“",
-        en: "\"Attached rooming for 28 rooms: 24x Superior (twin), 4x De Luxe in historic wing. Quiet room facing park for director.\"",
-      },
-      extractedTags: [
-        { cs: "Ubytování: 24x Superior, 4x De Luxe", en: "Rooms: 24x Superior, 4x De Luxe" },
-        { cs: "VIP pokoj: Historické křídlo (park)", en: "VIP Room: Historic wing (park view)" },
-      ],
-    },
-    {
-      channel: "chat",
-      channelTag: "BANK",
-      channelLabel: { cs: "Fakturační kanál · Úhrada zálohy", en: "Billing Channel · Advance Payment" },
-      timestamp: { cs: "Dnes 09:00", en: "Today 09:00 am" },
-      sender: "Finanční účtárna klienta & Recepce resortu",
-      excerpt: {
-        cs: "„Zálohová faktura 99 250 Kč uhrazena. Noční pivovarský bar: firma hradí zámecké ležáky 12° a speciály do limitu 20 000 Kč.“",
-        en: "\"Advance invoice 99,250 CZK paid. Night brewery bar: company covers craft lagers up to 20,000 CZK limit.\"",
-      },
-      extractedTags: [
-        { cs: "Záloha 50 % uhrazena", en: "50% Advance paid" },
-        { cs: "Pivovarský bar limit: 20 000 Kč", en: "Brewery bar limit: 20,000 CZK" },
-      ],
-    },
-  ],
-  tasks: [
-    {
-      deptCode: "F&B",
-      deptName: { cs: "Zámecká restaurace & Pivovar", en: "Château Restaurant & Brewery" },
-      items: [
-        { text: { cs: "Čt 13:00: Zámecký kančí guláš na řemeslném pivu, karlovarský knedlík (59x klasický, 6x bezlepkový)", en: "Thu 13:00: Wild boar goulash on dark craft beer (59x standard, 6x gluten-free)" }, highlight: true },
-        { text: { cs: "Čt 16:00: Řízená degustace pivovaru (zámecký ležák 12°, jantarový a svrchně kvašený speciál)", en: "Thu 16:00: Guided brewery tasting (craft lagers and specialty ales)" }, highlight: true },
-        { text: { cs: "Čt 19:30: Večerní raut – pečená vepřová kolena na pivu, regionální uzeniny, lokální sýry", en: "Thu 19:30: Evening buffet – roast pork knuckles, regional charcuterie, local cheeses" } },
-      ],
-    },
-    {
-      deptCode: "ROOMS",
-      deptName: { cs: "Historické křídlo & Pokoje", en: "Historic Wing & Rooms" },
-      items: [
-        { text: { cs: "24x Superior: rozdělení lůžek na samostatné postele připraveno před 12:00", en: "24x Superior: twin single beds arranged before 12:00 pm" }, highlight: true },
-        { text: { cs: "4x De Luxe (historické křídlo): uvítací dárková láhev zámeckého speciálu & minerálka", en: "4x De Luxe (historic wing): welcome bottle of craft special & mineral water" } },
-        { text: { cs: "Pátek 10:30: hromadný check-out, úschova zavazadel v salónku", en: "Friday 10:30: group check-out, luggage stored in lounge" } },
-      ],
-    },
-    {
-      deptCode: "CONF",
-      deptName: { cs: "Velký sál (124 m²)", en: "Grand Hall (124 m²)" },
-      items: [
-        { text: { cs: "Uspořádání U-shape pro 65 osob, plátno, 4K projektor, HDMI & bezdrátová prezentace", en: "U-shape setup for 65 pax, screen, 4K projector, wireless clicker" }, highlight: true },
-        { text: { cs: "2x bezdrátový klopový mikrofon, audio přenos do přísálí vyzkoušen", en: "2x wireless lapel mic, sound system verified" } },
-      ],
-    },
-    {
-      deptCode: "LÁZNĚ",
-      deptName: { cs: "Zámecké pivní lázně", en: "Château Beer Baths" },
-      items: [
-        { text: { cs: "Čt 18:00 – 21:00: privátní blok pro 4 skupiny (horké pivní kádě, neomezené pivo na čepu)", en: "Thu 18:00 – 21:00: private block for 4 groups (oak beer tubs, self-service tap)" }, highlight: true },
-        { text: { cs: "Froté osušky, bylinné čaje a odpočinková zóna s relaxační hudbou připraveny", en: "Towels, herbal tea and relaxation loungers staged" } },
-      ],
-    },
-  ],
-  chaos: {
-    triggerLabel: { cs: "Simulovat změnu 3 h před akcí (+8 lidí ze zahraničí & 2x celiakie)", en: "Simulate change 3h prior (+8 pax & 2x celiac)" },
-    resetLabel: { cs: "Vrátit na původní stav smlouvy", en: "Reset to original contract" },
-    crisisTitle: { cs: "Krizový telefonát od organizátorky (3 hodiny před příjezdem do resortu):", en: "Emergency call from organizer (3 hours prior to arrival at resort):" },
-    crisisDesc: {
-      cs: "„Na poslední chvíli dorazí dalších 8 účastníků včetně zahraničních hostů. Potřebujeme doalokovat 4 pokoje v historickém křídle a 2 lidé mají přísnou bezlepkovou dietu (celiakii) u kančího guláše!“",
-      en: "\"8 extra attendees arriving last minute including foreign executives. We need 4 extra rooms in historic wing and 2 people have severe celiac gluten-free diet for the wild boar goulash!\"",
-    },
-    pmsAction: { cs: "Previo PMS: ověřena kapacita · okamžitě zarezervovány pokoje #310 až #313 v historickém křídle", en: "Previo PMS: verified capacity · rooms #310–313 in historic wing booked instantly" },
-    kitchenAction: { cs: "Kuchyň: navýšeno na 73 porcí guláše · 2 porce připraveny se speciální bezlepkovou jíškou", en: "Kitchen: scaled to 73 goulash portions · 2 portions switched to certified gluten-free base" },
-    billingAction: { cs: "Pohoda ERP: rozpočet navýšen na 223 300 Kč (+24 800 Kč) · vystaven zálohový dodatek", en: "Pohoda ERP: budget recalculated to 223,300 CZK (+24,800 CZK) · addendum invoice drafted" },
-    guestSmsAction: { cs: "SMS koordinátorce: „Vše v resortu zajištěno. Pokoje 310–313 jsou připraveny, šéfkuchař o celiakii ví, v pivovaru je pro ně připraveno místo. Těšíme se na vás.“", en: "SMS to organizer: \"All set at the resort. Rooms 310–313 ready, chef briefed on celiac meals, extra brewery seats reserved.\"" },
-    paxAfter: "73 osob (28 Superior + 4 De Luxe)",
-    budgetAfter: "223 300 Kč bez DPH (+24 800 Kč)",
-  },
-};
-
 const ROTATE_MS = 9000;
 const DRAFT_DELAY_MS = 700;
 
@@ -826,7 +629,7 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
   const rootRef = useRef<HTMLDivElement>(null);
 
   // Demo client preset mode ("default" | "brewery" | "custom")
-  const [activePreset, setActivePreset] = useState<"default" | "brewery" | "custom">("default");
+  const [activePreset, setActivePreset] = useState<"default" | "custom">("default");
   const [customConfig, setCustomConfig] = useState<any>(null);
 
   // Top level operational module tabs
@@ -857,10 +660,6 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
     if (typeof window !== "undefined") {
       const params = new URLSearchParams(window.location.search);
       const client = params.get("client") || params.get("preset");
-      if (client === "brewery" || client === "resort-brewery") {
-        setActivePreset("brewery");
-        return;
-      }
       try {
         const raw = localStorage.getItem("aerisq_resort_custom_config");
         if (raw) {
@@ -899,16 +698,10 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
         }
       : null;
 
-  // Compute active datasets based on preset
-  const messagesList: Message[] =
-    activePreset === "brewery"
-      ? [BREWERY_MESSAGE, ...MESSAGES]
-      : customMessage
-      ? [customMessage, ...MESSAGES]
-      : MESSAGES;
-
-  const deliveryList = activePreset === "brewery" ? [BREWERY_DELIVERY_NOTE, ...DELIVERY_NOTES] : DELIVERY_NOTES;
-  const opsList = activePreset === "brewery" ? [BREWERY_OPERATIONS_DAY, ...OPERATIONS_FORECAST] : OPERATIONS_FORECAST;
+  // Compute active datasets
+  const messagesList: Message[] = customMessage ? [customMessage, ...MESSAGES] : MESSAGES;
+  const deliveryList = DELIVERY_NOTES;
+  const opsList = OPERATIONS_FORECAST;
 
   const customEventProject: EventProject | null =
     activePreset === "custom" && customConfig
@@ -980,12 +773,9 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
         }
       : null;
 
-  const eventsList =
-    activePreset === "brewery"
-      ? [BREWERY_EVENT_PROJECT, ...EVENT_PROJECTS]
-      : customEventProject
-      ? [customEventProject, ...EVENT_PROJECTS]
-      : EVENT_PROJECTS;
+  const eventsList = customEventProject
+    ? [customEventProject, ...EVENT_PROJECTS]
+    : EVENT_PROJECTS;
 
   const message = messagesList[index] || messagesList[0];
   const activeDelivery = deliveryList[deliveryIdx] || deliveryList[0];
@@ -1043,50 +833,28 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
               </span>
             </div>
 
-            {/* Client Preset Switcher */}
-            <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
-              <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "rgba(255,255,255,0.4)", textTransform: "uppercase", letterSpacing: "0.06em", marginRight: 2 }}>
-                {isEn ? "Data Profile:" : "Profil dat:"}
-              </span>
-              <button
-                type="button"
-                onClick={() => { setActivePreset("default"); setIndex(0); setDeliveryIdx(0); setOpsIdx(0); setEventIdx(0); }}
-                style={{
-                  fontFamily: "'Geist Mono', monospace",
-                  fontSize: 11,
-                  padding: "5px 10px",
-                  borderRadius: 6,
-                  border: "1px solid",
-                  borderColor: activePreset === "default" ? "rgba(52,211,153,0.5)" : "rgba(255,255,255,0.1)",
-                  background: activePreset === "default" ? "rgba(52,211,153,0.14)" : "rgba(255,255,255,0.02)",
-                  color: activePreset === "default" ? "#34d399" : "#a1a1aa",
-                  cursor: "pointer",
-                  fontWeight: activePreset === "default" ? 700 : 500,
-                  transition: "all .15s ease",
-                }}
-              >
-                {isEn ? "Standard Model" : "Výchozí model"}
-              </button>
-              <button
-                type="button"
-                onClick={() => { setActivePreset("brewery"); setIndex(0); setDeliveryIdx(0); setOpsIdx(0); setEventIdx(0); }}
-                style={{
-                  fontFamily: "'Geist Mono', monospace",
-                  fontSize: 11,
-                  padding: "5px 10px",
-                  borderRadius: 6,
-                  border: "1px solid",
-                  borderColor: activePreset === "brewery" ? "rgba(52,211,153,0.6)" : "rgba(255,255,255,0.1)",
-                  background: activePreset === "brewery" ? "rgba(52,211,153,0.18)" : "rgba(255,255,255,0.02)",
-                  color: activePreset === "brewery" ? "#34d399" : "#a1a1aa",
-                  cursor: "pointer",
-                  fontWeight: activePreset === "brewery" ? 700 : 500,
-                  transition: "all .15s ease",
-                }}
-              >
-                🏨 {isEn ? "Château Resort (Brewery & Hall)" : "Zámecký Resort (Pivovar & Sál)"}
-              </button>
-              {customConfig && (
+            {/* Client Preset Switcher (only shown when custom data configured) */}
+            {customConfig && (
+              <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
+                <button
+                  type="button"
+                  onClick={() => { setActivePreset("default"); setIndex(0); setDeliveryIdx(0); setOpsIdx(0); setEventIdx(0); }}
+                  style={{
+                    fontFamily: "'Geist Mono', monospace",
+                    fontSize: 11,
+                    padding: "5px 10px",
+                    borderRadius: 6,
+                    border: "1px solid",
+                    borderColor: activePreset === "default" ? "rgba(52,211,153,0.5)" : "rgba(255,255,255,0.1)",
+                    background: activePreset === "default" ? "rgba(52,211,153,0.14)" : "rgba(255,255,255,0.02)",
+                    color: activePreset === "default" ? "#34d399" : "#a1a1aa",
+                    cursor: "pointer",
+                    fontWeight: activePreset === "default" ? 700 : 500,
+                    transition: "all .15s ease",
+                  }}
+                >
+                  🏨 {isEn ? "Resort (Standard)" : "Resort"}
+                </button>
                 <button
                   type="button"
                   onClick={() => { setActivePreset("custom"); setIndex(0); setDeliveryIdx(0); setOpsIdx(0); setEventIdx(0); }}
@@ -1104,10 +872,10 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
                     transition: "all .15s ease",
                   }}
                 >
-                  ⚙️ {customConfig.clientName || (isEn ? "Custom (Admin)" : "Vlastní (Admin)")}
+                  ⚙️ {customConfig.clientName || (isEn ? "Custom" : "Vlastní")}
                 </button>
-              )}
-            </div>
+              </div>
+            )}
           </div>
 
           {/* Module Switcher Tabs */}

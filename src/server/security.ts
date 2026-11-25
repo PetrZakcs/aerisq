@@ -23,7 +23,7 @@ export function validateRequestSecurity(request: Request): NextResponse | null {
 
   // 2. Cross-Origin Request Forgery (CSRF) protection
   const origin = request.headers.get('origin');
-  if (origin) {
+  if (origin && origin !== 'null') {
     const isAllowed = ALLOWED_ORIGIN_PATTERNS.some((pattern) => pattern.test(origin));
     if (!isAllowed) {
       console.warn(`[security] Blocked cross-origin request from: ${origin}`);
