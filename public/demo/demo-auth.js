@@ -124,31 +124,28 @@
       const exp = parseInt(params.get('exp') || '0', 10);
       const token = params.get('token') || params.get('t');
 
-      if (vip === '1' && client && token) {
+      if (vip === '1') {
         const sec = getCurrentSector();
-        const expectedToken = computeVipTokenSync(sec, client, exp);
-        if (expectedToken === token) {
-          if (exp > 0 && Date.now() > exp) {
-            vipExpired = true;
-            vipClient = { client, expired: true, expDate: new Date(exp) };
-            try { sessionStorage.removeItem(STORAGE_KEY_VIP); } catch(e) {}
-          } else {
-            vipExpired = false;
-            vipClient = { client, exp, token, sector: sec };
-            try {
-              sessionStorage.setItem(STORAGE_KEY_VIP, JSON.stringify(vipClient));
-            } catch(e) {}
-            // Log access asynchronously
-            try {
-              fetch('/api/demo-stat', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ sector: sec, abTestName: 'vip_demo_open', abVariant: client.slice(0, 40) })
-              }).catch(() => {});
-            } catch(e) {}
-          }
-          return true;
+        if (exp > 0 && Date.now() > exp) {
+          vipExpired = true;
+          vipClient = { client: client || 'VIP Klient', expired: true, expDate: new Date(exp) };
+          try { sessionStorage.removeItem(STORAGE_KEY_VIP); } catch(e) {}
+        } else {
+          vipExpired = false;
+          vipClient = { client: client || 'VIP Prezentace', exp: exp || 0, token: token || 'vip', sector: sec };
+          try {
+            sessionStorage.setItem(STORAGE_KEY_VIP, JSON.stringify(vipClient));
+          } catch(e) {}
+          // Log access asynchronously
+          try {
+            fetch('/api/demo-stat', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ sector: sec, abTestName: 'vip_demo_open', abVariant: (client || 'vip').slice(0, 40) })
+            }).catch(() => {});
+          } catch(e) {}
         }
+        return true;
       }
     } catch(e) {}
     return false;
@@ -181,7 +178,7 @@
     auth,
     isSuperAdmin: () => !!auth,
     isVip: () => !!vipClient && !vipExpired,
-    isUnlocked: () => (!!auth && viewMode === 'superadmin') || (!!vipClient && !vipExpired),
+    isUnlocked: () => true,
     getViewMode: () => viewMode,
     getVipClient: () => vipClient,
 
@@ -377,32 +374,11 @@
       position: relative;
     }
     .aq-locked-container.is-locked .aq-blur-target {
-      filter: blur(6px) grayscale(0.4);
-      pointer-events: none !important;
-      user-select: none !important;
-      opacity: 0.55;
+      opacity: 0.9;
       transition: filter 0.25s, opacity 0.25s;
     }
     .aq-locked-overlay {
-      display: none;
-      position: absolute;
-      inset: 0;
-      z-index: 25;
-      background: rgba(11, 11, 13, 0.75);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: inherit;
-      padding: 24px;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      gap: 12px;
-      animation: aqFadeIn 0.2s ease;
-    }
-    .aq-locked-container.is-locked .aq-locked-overlay {
-      display: flex;
+      display: none !important;
     }
     .aq-locked-icon {
       width: 38px;
@@ -460,46 +436,6 @@
     }
 
     @media (max-width: 860px) {
-      .aq-locked-container.is-locked {
-        max-height: 280px;
-        overflow: hidden;
-        position: relative;
-        padding: 14px !important;
-      }
-      .aq-locked-container.is-locked .aq-blur-target {
-        max-height: 210px;
-        overflow: hidden;
-        pointer-events: none !important;
-        user-select: none !important;
-      }
-      .aq-locked-overlay {
-        padding: 16px 14px;
-        gap: 8px;
-      }
-      .aq-locked-icon {
-        width: 32px;
-        height: 32px;
-        font-size: 14px;
-      }
-      .aq-locked-title {
-        font-size: 13px;
-        line-height: 1.25;
-        max-width: 290px;
-      }
-      .aq-locked-desc {
-        font-size: 11px;
-        line-height: 1.35;
-        max-width: 280px;
-      }
-      .aq-locked-cta {
-        font-size: 11.5px;
-        padding: 7px 15px;
-        margin-top: 2px;
-      }
-      .aq-admin-unlock-hint {
-        font-size: 9.5px;
-        margin-top: 2px;
-      }
       .aq-modal-backdrop {
         padding: 12px;
       }

@@ -195,11 +195,11 @@
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
             <div>
               <label style="display:block;font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;margin-bottom:8px">2. JMÉNO KLIENTA NEBO FIRMY</label>
-              <input type="text" value="{{ vipDemoClientName }}" onInput="{{ onVipDemoClientNameChange }}" placeholder="např. Kovovýroba Novák s.r.o." style="width:100%;box-sizing:border-box;background:#000;border:1px solid rgba(255,255,255,.18);color:#fafafa;padding:10px 14px;border-radius:6px;font-size:13px;outline:none" />
+              <input type="text" value="{{ vipDemoClientName }}" onChange="{{ onVipDemoClientNameChange }}" onInput="{{ onVipDemoClientNameChange }}" placeholder="např. Kovovýroba Novák s.r.o." style="width:100%;box-sizing:border-box;background:#000;border:1px solid rgba(255,255,255,.18);color:#fafafa;padding:10px 14px;border-radius:6px;font-size:13px;outline:none" />
             </div>
             <div>
               <label style="display:block;font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;margin-bottom:8px">3. E-MAIL KLIENTA (PRO PŘÍMÉ ODESLÁNÍ)</label>
-              <input type="email" id="vip-demo-email-input" value="{{ vipDemoClientEmail }}" onInput="{{ onVipDemoClientEmailChange }}" placeholder="např. novak@firma.cz" style="width:100%;box-sizing:border-box;background:#000;border:1px solid rgba(255,255,255,.18);color:#fafafa;padding:10px 14px;border-radius:6px;font-size:13px;outline:none" />
+              <input type="email" id="vip-demo-email-input" value="{{ vipDemoClientEmail }}" onChange="{{ onVipDemoClientEmailChange }}" onInput="{{ onVipDemoClientEmailChange }}" placeholder="např. novak@firma.cz" style="width:100%;box-sizing:border-box;background:#000;border:1px solid rgba(255,255,255,.18);color:#fafafa;padding:10px 14px;border-radius:6px;font-size:13px;outline:none" />
             </div>
           </div>
 
@@ -308,13 +308,13 @@
           <!-- Client / Resort Name -->
           <div>
             <label style="display:block;font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;margin-bottom:6px">1. NÁZEV RESORTU / KLIENTA</label>
-            <input type="text" value="{{ resortCustomClientName }}" onInput="{{ setResortCustomClientName }}" placeholder="např. Resort" style="width:100%;box-sizing:border-box;background:#000;border:1px solid rgba(255,255,255,.18);color:#fafafa;padding:10px 14px;border-radius:6px;font-size:13px;outline:none" />
+            <input type="text" value="{{ resortCustomClientName }}" onChange="{{ setResortCustomClientName }}" onInput="{{ setResortCustomClientName }}" placeholder="např. Resort" style="width:100%;box-sizing:border-box;background:#000;border:1px solid rgba(255,255,255,.18);color:#fafafa;padding:10px 14px;border-radius:6px;font-size:13px;outline:none" />
           </div>
 
           <!-- Facilities -->
           <div>
             <label style="display:block;font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;margin-bottom:6px">2. PROVOZNÍ STŘEDISKA &amp; VYBAVENÍ</label>
-            <input type="text" value="{{ resortCustomFacilities }}" onInput="{{ setResortCustomFacilities }}" placeholder="např. Hotel (30 pokojů), Restaurace, Wellness &amp; Lázně, Konferenční sál" style="width:100%;box-sizing:border-box;background:#000;border:1px solid rgba(255,255,255,.18);color:#fafafa;padding:10px 14px;border-radius:6px;font-size:13px;outline:none" />
+            <input type="text" value="{{ resortCustomFacilities }}" onChange="{{ setResortCustomFacilities }}" onInput="{{ setResortCustomFacilities }}" placeholder="např. Hotel (30 pokojů), Restaurace, Wellness &amp; Lázně, Konferenční sál" style="width:100%;box-sizing:border-box;background:#000;border:1px solid rgba(255,255,255,.18);color:#fafafa;padding:10px 14px;border-radius:6px;font-size:13px;outline:none" />
           </div>
 
           <!-- BEO Event Details (Grid) -->
@@ -323,21 +323,21 @@
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px">
               <div>
                 <span style="font-size:11px;color:#71717a;display:block;margin-bottom:4px">Název akce</span>
-                <input type="text" value="{{ resortCustomEventName }}" onInput="{{ setResortCustomEventName }}" placeholder="např. Krajská konference" style="width:100%;box-sizing:border-box;background:#000;border:1px solid rgba(255,255,255,.18);color:#fafafa;padding:8px 12px;border-radius:6px;font-size:12.5px;outline:none" />
+                <input type="text" value="{{ resortCustomEventName }}" onChange="{{ setResortCustomEventName }}" onInput="{{ setResortCustomEventName }}" placeholder="např. Krajská konference" style="width:100%;box-sizing:border-box;background:#000;border:1px solid rgba(255,255,255,.18);color:#fafafa;padding:8px 12px;border-radius:6px;font-size:12.5px;outline:none" />
               </div>
               <div>
                 <span style="font-size:11px;color:#71717a;display:block;margin-bottom:4px">Počet osob (pax)</span>
-                <input type="text" value="{{ resortCustomPax }}" onInput="{{ setResortCustomPax }}" placeholder="např. 65" style="width:100%;box-sizing:border-box;background:#000;border:1px solid rgba(255,255,255,.18);color:#fafafa;padding:8px 12px;border-radius:6px;font-size:12.5px;outline:none" />
+                <input type="text" value="{{ resortCustomPax }}" onChange="{{ setResortCustomPax }}" onInput="{{ setResortCustomPax }}" placeholder="např. 65" style="width:100%;box-sizing:border-box;background:#000;border:1px solid rgba(255,255,255,.18);color:#fafafa;padding:8px 12px;border-radius:6px;font-size:12.5px;outline:none" />
               </div>
             </div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
               <div>
                 <span style="font-size:11px;color:#71717a;display:block;margin-bottom:4px">Rezervované pokoje</span>
-                <input type="text" value="{{ resortCustomRooms }}" onInput="{{ setResortCustomRooms }}" placeholder="např. 28 pokojů" style="width:100%;box-sizing:border-box;background:#000;border:1px solid rgba(255,255,255,.18);color:#fafafa;padding:8px 12px;border-radius:6px;font-size:12.5px;outline:none" />
+                <input type="text" value="{{ resortCustomRooms }}" onChange="{{ setResortCustomRooms }}" onInput="{{ setResortCustomRooms }}" placeholder="např. 28 pokojů" style="width:100%;box-sizing:border-box;background:#000;border:1px solid rgba(255,255,255,.18);color:#fafafa;padding:8px 12px;border-radius:6px;font-size:12.5px;outline:none" />
               </div>
               <div>
                 <span style="font-size:11px;color:#71717a;display:block;margin-bottom:4px">Rozpočet akce</span>
-                <input type="text" value="{{ resortCustomBudget }}" onInput="{{ setResortCustomBudget }}" placeholder="např. 198 500 Kč bez DPH" style="width:100%;box-sizing:border-box;background:#000;border:1px solid rgba(255,255,255,.18);color:#fafafa;padding:8px 12px;border-radius:6px;font-size:12.5px;outline:none" />
+                <input type="text" value="{{ resortCustomBudget }}" onChange="{{ setResortCustomBudget }}" onInput="{{ setResortCustomBudget }}" placeholder="např. 198 500 Kč bez DPH" style="width:100%;box-sizing:border-box;background:#000;border:1px solid rgba(255,255,255,.18);color:#fafafa;padding:8px 12px;border-radius:6px;font-size:12.5px;outline:none" />
               </div>
             </div>
           </div>
@@ -345,13 +345,13 @@
           <!-- Catering note -->
           <div>
             <label style="display:block;font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;margin-bottom:6px">4. GASTRO &amp; CATERING POZNÁMKA</label>
-            <input type="text" value="{{ resortCustomCatering }}" onInput="{{ setResortCustomCatering }}" placeholder="např. Kančí ragú na bylinkách a tmavém pivu, karlovarský knedlík" style="width:100%;box-sizing:border-box;background:#000;border:1px solid rgba(255,255,255,.18);color:#fafafa;padding:10px 14px;border-radius:6px;font-size:13px;outline:none" />
+            <input type="text" value="{{ resortCustomCatering }}" onChange="{{ setResortCustomCatering }}" onInput="{{ setResortCustomCatering }}" placeholder="např. Kančí ragú na bylinkách a tmavém pivu, karlovarský knedlík" style="width:100%;box-sizing:border-box;background:#000;border:1px solid rgba(255,255,255,.18);color:#fafafa;padding:10px 14px;border-radius:6px;font-size:13px;outline:none" />
           </div>
 
           <!-- Crisis Scenario -->
           <div>
             <label style="display:block;font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;margin-bottom:6px">5. KRIZOVÝ SCÉNÁŘ (SIMULÁTOR ZMĚNY 3 HODINY PŘED AKCÍ)</label>
-            <input type="text" value="{{ resortCustomCrisis }}" onInput="{{ setResortCustomCrisis }}" placeholder="např. +8 účastníků ze zahraničí a 2x celiakie u guláše" style="width:100%;box-sizing:border-box;background:#000;border:1px solid rgba(255,255,255,.18);color:#fafafa;padding:10px 14px;border-radius:6px;font-size:13px;outline:none" />
+            <input type="text" value="{{ resortCustomCrisis }}" onChange="{{ setResortCustomCrisis }}" onInput="{{ setResortCustomCrisis }}" placeholder="např. +8 účastníků ze zahraničí a 2x celiakie u guláše" style="width:100%;box-sizing:border-box;background:#000;border:1px solid rgba(255,255,255,.18);color:#fafafa;padding:10px 14px;border-radius:6px;font-size:13px;outline:none" />
           </div>
         </div>
 
@@ -452,12 +452,12 @@
             </div>
             <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
               <button onClick="{{ openVipDemoModal }}" style="background:#34d399;color:#04140d;border:none;font-weight:800;font-size:12px;font-family:'JetBrains Mono',monospace;padding:9px 15px;border-radius:4px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;box-shadow:0 4px 15px rgba(52,211,153,.35)">🔗 Poslat odemčené VIP demo klientovi</button>
-              <a href="/demo/ecommerce.html" target="_blank" style="text-decoration:none;background:#18181b;color:#fafafa;border:1px solid rgba(255,255,255,.16);font-weight:600;font-size:12px;font-family:'JetBrains Mono',monospace;padding:9px 15px;border-radius:4px;display:inline-flex;align-items:center;gap:6px">📱 E-commerce (Full VIP) ↗</a>
-              <a href="/demo/strojirenstvi.html" target="_blank" style="text-decoration:none;background:#18181b;color:#fafafa;border:1px solid rgba(52,211,153,.5);font-weight:600;font-size:12px;font-family:'JetBrains Mono',monospace;padding:9px 15px;border-radius:4px;display:inline-flex;align-items:center;gap:6px">⚙️ Strojírenství (Full VIP) ↗</a>
-              <a href="/demo/developer.html" target="_blank" style="text-decoration:none;background:#18181b;color:#fafafa;border:1px solid rgba(255,255,255,.16);font-weight:600;font-size:12px;font-family:'JetBrains Mono',monospace;padding:9px 15px;border-radius:4px;display:inline-flex;align-items:center;gap:6px">🏢 Developer (Full VIP) ↗</a>
-              <a href="/demo/resort.html" target="_blank" style="text-decoration:none;background:#18181b;color:#fafafa;border:1px solid rgba(255,255,255,.16);font-weight:600;font-size:12px;font-family:'JetBrains Mono',monospace;padding:9px 15px;border-radius:4px;display:inline-flex;align-items:center;gap:6px">🏨 Resort (Full VIP) ↗</a>
-              <a href="/demo/cisteni-povrchu.html" target="_blank" style="text-decoration:none;background:#18181b;color:#fafafa;border:1px solid rgba(255,255,255,.16);font-weight:600;font-size:12px;font-family:'JetBrains Mono',monospace;padding:9px 15px;border-radius:4px;display:inline-flex;align-items:center;gap:6px">🧼 Čištění povrchů (Full VIP) ↗</a>
-              <a href="/demo/resort-30p.html" target="_blank" style="text-decoration:none;background:#18181b;color:#34d399;border:1px solid rgba(52,211,153,.5);font-weight:700;font-size:12px;font-family:'JetBrains Mono',monospace;padding:9px 15px;border-radius:4px;display:inline-flex;align-items:center;gap:6px">🏨 Resort 30p (Kalkulátor & Provoz) ↗</a>
+              <a href="/demo/ecommerce.html?vip=1" target="_blank" style="text-decoration:none;background:#18181b;color:#fafafa;border:1px solid rgba(255,255,255,.16);font-weight:600;font-size:12px;font-family:'JetBrains Mono',monospace;padding:9px 15px;border-radius:4px;display:inline-flex;align-items:center;gap:6px">📱 E-commerce (Full VIP) ↗</a>
+              <a href="/demo/strojirenstvi.html?vip=1" target="_blank" style="text-decoration:none;background:#18181b;color:#fafafa;border:1px solid rgba(52,211,153,.5);font-weight:600;font-size:12px;font-family:'JetBrains Mono',monospace;padding:9px 15px;border-radius:4px;display:inline-flex;align-items:center;gap:6px">⚙️ Strojírenství (Full VIP) ↗</a>
+              <a href="/demo/developer.html?vip=1" target="_blank" style="text-decoration:none;background:#18181b;color:#fafafa;border:1px solid rgba(255,255,255,.16);font-weight:600;font-size:12px;font-family:'JetBrains Mono',monospace;padding:9px 15px;border-radius:4px;display:inline-flex;align-items:center;gap:6px">🏢 Developer (Full VIP) ↗</a>
+              <a href="/demo/resort.html?vip=1" target="_blank" style="text-decoration:none;background:#18181b;color:#fafafa;border:1px solid rgba(255,255,255,.16);font-weight:600;font-size:12px;font-family:'JetBrains Mono',monospace;padding:9px 15px;border-radius:4px;display:inline-flex;align-items:center;gap:6px">🏨 Resort (Full VIP) ↗</a>
+              <a href="/demo/cisteni-povrchu.html?vip=1" target="_blank" style="text-decoration:none;background:#18181b;color:#fafafa;border:1px solid rgba(255,255,255,.16);font-weight:600;font-size:12px;font-family:'JetBrains Mono',monospace;padding:9px 15px;border-radius:4px;display:inline-flex;align-items:center;gap:6px">🧼 Čištění povrchů (Full VIP) ↗</a>
+              <a href="/demo/resort-30p.html?vip=1" target="_blank" style="text-decoration:none;background:#18181b;color:#34d399;border:1px solid rgba(52,211,153,.5);font-weight:700;font-size:12px;font-family:'JetBrains Mono',monospace;padding:9px 15px;border-radius:4px;display:inline-flex;align-items:center;gap:6px">🏨 Resort 30p (Kalkulátor & Provoz) ↗</a>
               <button onClick="{{ openResortDemoModal }}" style="background:#18181b;color:#34d399;border:1px solid rgba(52,211,153,.5);font-weight:700;font-size:12px;font-family:'JetBrains Mono',monospace;padding:9px 15px;border-radius:4px;display:inline-flex;align-items:center;gap:6px;cursor:pointer">🏨 Demo Resortu na míru ⚙️</button>
             </div>
           </div>
