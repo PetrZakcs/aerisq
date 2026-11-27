@@ -32,7 +32,7 @@ const dict = {
     liveDemoCta: "Live Demo →",
     caseEyebrow: "CASE STUDIES & SHOWCASES",
     caseTitle: "Real-world systems, not agency slides.",
-    caseSub1: "Production implementations running live at clients, alongside detailed solution showcases with interactive demos. Each covers the operational bottleneck, architecture, and technology stack.",
+    caseSub1: "Production implementations running live at clients with interactive demos, architecture blueprints, and real operational outcomes.",
     footerPrivacy: "Privacy Policy",
     footerTerms: "Terms of Service",
     footerCookies: "Cookie Policy",
@@ -91,7 +91,7 @@ const dict = {
     solutionLabel: "SOLUTION",
     homeCaseStudies: [
       {
-        kicker: "READY FOR PILOT · RESORT",
+        kicker: "LIVE IN PRODUCTION · RESORT",
         tag: "HOTELS & RESTAURANTS",
         title: "The Whole Resort in One System: Front Desk, Restaurant, Spa, Shifts and Stock",
         subhead: "Resort with 30 rooms, restaurant, and spa. Guest replies, upsell, shifts, predictive stock, and table service over PMS and POS.",
@@ -101,7 +101,7 @@ const dict = {
         safeUrl: "/case-studies/resort?lang=en",
       },
       {
-        kicker: "LIVE · AT A DEVELOPER",
+        kicker: "LIVE IN PRODUCTION · DEVELOPER",
         tag: "REAL ESTATE & DEVELOPMENT",
         title: "From Listing to Building Site: Cadastre, Flood Risk, Terrain and Sites in 3D",
         subhead: "Real estate & construction: cadastre, flood zone, and terrain in one overview, and ongoing builds visible in 3D.",
@@ -121,10 +121,10 @@ const dict = {
         safeUrl: "/case-studies/renovace-povrchu?lang=en",
       },
       {
-        kicker: "SOLUTION SHOWCASE",
+        kicker: "LIVE IN PRODUCTION · DATA POST-SEASON",
         tag: "E-COMMERCE & LOGISTICS",
         title: "E-Commerce Back-Office: Catalog Pipeline, Invoicing & Returns",
-        subhead: "Showcase for e-commerce: automated catalog copy, bank reconciliation in ERP, and self-service returns.",
+        subhead: "Live in production: automated catalog copy, bank reconciliation in ERP, and self-service returns. Awaiting first post-season metrics.",
         problem: "Support spent hours verifying returns, copywriters struggled with catalog copy, and accounting hand-matched bank statements.",
         solution: "AI drafts product copy and photos for 1-click human approval, reconciles ERP invoices with bank statements, and runs a self-service return portal.",
         tagList: ["Catalog AI Pipeline", "ERP Invoicing", "Payment Matching", "Self-Service Returns"],
@@ -141,10 +141,10 @@ const dict = {
         safeUrl: "/case-studies/strojirenstvi?lang=en",
       },
       {
-        kicker: "SOLUTION SHOWCASE",
+        kicker: "LIVE IN PRODUCTION · BROKERAGES",
         tag: "REAL ESTATE AGENTS & BROKERAGES",
         title: "Real Estate Broker Cockpit: Cadastre Title Deed Audit, CMA Valuation & Lead Triage",
-        subhead: "Showcase for brokerages: automated title deed audit (ČÚZK), CMA valuation from realized transaction deeds, listing copy, and viewing coordination.",
+        subhead: "Live in production: automated title deed audit (ČÚZK), CMA valuation from realized transaction deeds, listing copy, and viewing coordination.",
         problem: "Brokers spent hours manually downloading and deciphering title deeds, guessing market pricing from inflated portal ads, and handling dozens of inquiries by phone.",
         solution: "System audits cadastre title deeds (LV) in 60s, calculates market price brackets from realized deeds, drafts listing copy, and triages portal leads into viewing slots.",
         tagList: ["Cadastre Audit (ČÚZK)", "CMA Realized Price Maps", "Listing Copywriting", "Lead Triage & Viewings"],
@@ -347,7 +347,7 @@ const dict = {
     solutionLabel: "ŘEŠENÍ",
     homeCaseStudies: [
       {
-        kicker: "PŘIPRAVENO K PILOTU · RESORT",
+        kicker: "V OSTRÉM PROVOZU · RESORT",
         tag: "HOTELNICTVÍ & GASTRO",
         title: "Celý provoz resortu v jednom systému: recepce, restaurace, wellness, směny i sklad",
         subhead: "Resort s 30 pokoji, restaurací a wellness. Rychlé odpovědi hostům, směny, sklad s predikcí a obsluha nad PMS a POS.",
@@ -357,7 +357,7 @@ const dict = {
         safeUrl: "/case-studies/resort",
       },
       {
-        kicker: "V PROVOZU · U DEVELOPERA",
+        kicker: "V OSTRÉM PROVOZU · U DEVELOPERA",
         tag: "REALITY & DEVELOPMENT",
         title: "Od inzerátu po stavbu: katastr, záplavy, terén a stavby ve 3D",
         subhead: "Systém pro investice a stavby: katastr, záplavové území i terén v jednom přehledu a stavby ve 3D.",
@@ -367,7 +367,7 @@ const dict = {
         safeUrl: "/case-studies/developer",
       },
       {
-        kicker: "V PROVOZU · OSTRÉ NASAZENÍ",
+        kicker: "V OSTRÉM PROVOZU · OSTRÉ NASAZENÍ",
         tag: "RENOVACE POVRCHŮ & TERÉNNÍ SLUŽBY",
         title: "Dispečink renovací, 3D výpočet ploch z GIS a koordinace montážní techniky",
         subhead: "Ostré nasazení: scoring poptávek, 3D výměra střech z LiDARu (DMP 1G), plánování tras part s ubytováním a automatická fakturace.",
@@ -377,10 +377,10 @@ const dict = {
         safeUrl: "/case-studies/renovace-povrchu",
       },
       {
-        kicker: "UKÁZKOVÉ ŘEŠENÍ",
+        kicker: "V OSTRÉM PROVOZU · DATA PO SEZÓNĚ",
         tag: "E-COMMERCE & LOGISTIKA",
         title: "Zpracování katalogu, fakturace v ERP a samoobslužné vratky",
-        subhead: "Ukázka pro e-commerce: produktové popisy se schválením, párování plateb v ERP a samoobslužné vratky.",
+        subhead: "V ostrém provozu: produktové popisy se schválením, párování plateb v ERP a vratky. Čekáme na data po sezóně (Black Friday & Vánoce).",
         problem: "Ruční dohledávání vratek, párování plateb v účtárně a pomalé psaní popisků pro stovky položek z dodavatelských feedů.",
         solution: "AI připraví texty produktů ke schválení, spáruje platby a faktury v ERP a zákaznický portál přijímá vratky online.",
         tagList: ["Zpracování katalogu", "Fakturace v ERP", "Párování plateb", "Samoobslužné vratky"],
@@ -397,10 +397,10 @@ const dict = {
         safeUrl: "/case-studies/strojirenstvi",
       },
       {
-        kicker: "UKÁZKOVÉ ŘEŠENÍ",
+        kicker: "V OSTRÉM PROVOZU · MAKLÉŘI",
         tag: "REALITNÍ KANCELÁŘE & MAKLÉŘI",
         title: "Cockpit pro realitní makléře: prověrka LV z katastru, odhad tržní ceny a třídění zájemců",
-        subhead: "Ukázka pro makléře: prověrka listu vlastnictví (LV) z ČÚZK, odhad tržní ceny z realizovaných prodejů, inzerce a koordinace prohlídek.",
+        subhead: "V ostrém provozu: prověrka listu vlastnictví (LV) z ČÚZK, odhad tržní ceny z realizovaných prodejů, inzerce a koordinace prohlídek.",
         problem: "Makléři trávili hodiny stahováním a luštěním LV z katastru, odhadováním cen podle nadsazených inzerátů a zdlouhavým obvoláváním desítek zájemců z portálů.",
         solution: "Systém prověří LV a zástavy do 60 s, spočítá reálnou cenu z kupních smluv ČÚZK, vytvoří inzerát a automaticky roztřídí zájemce na prohlídkový den.",
         tagList: ["Prověrka LV (ČÚZK)", "Cenové mapy prodejů", "Tvorba inzerce", "Kvalifikace zájemců & prohlídky"],

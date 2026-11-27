@@ -471,7 +471,7 @@ const SECTOR_AUDIT_FOCUS: Record<
       takeaway: "Feasibility assessment for your drawing formats and workflows, plus a 14-day pilot proposal with clear acceptance criteria.",
     },
     hospitality: {
-      analysis: "We map repetitive admin across front-desk, dining, and stock taking staff time away from guest care.",
+      analysis: "We map repetitive admin across front desk, dining, and inventory that takes your staff away from guests.",
       demo: "We walk through a live resort production system: multilingual reply drafts checked in the PMS and mobile delivery note OCR.",
       takeaway: "PMS integration blueprint for your existing property software with zero disruption to guest experience, plus a clear pilot scope.",
     },
@@ -481,9 +481,9 @@ const SECTOR_AUDIT_FOCUS: Record<
       takeaway: "Direct API integration plan with your store, warehouse, and ERP, plus estimated time and cost savings.",
     },
     realestate: {
-      analysis: "We review how your team handles land due-diligence, construction budgets, and lease contracts today, identifying where the biggest bottlenecks lie.",
+      analysis: "We map how your team handles site screening, construction budgets, and leases to pinpoint where hours are lost.",
       demo: "We walk you through real production systems: cadastral screening, 3D site tracking from mobile photos, and automated document extraction.",
-      takeaway: "We evaluate whether automation makes sense for you, what ERP integration requires, and which single high-impact module to test in the pilot.",
+      takeaway: "Honest feasibility review, legacy ERP integration requirements, and 1 high-impact module for the 14-day pilot.",
     },
     general: {
       analysis: "We map operational workflows where your team spends hours manually syncing data across spreadsheets, emails, and PDFs.",
@@ -986,121 +986,54 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
                     </div>
                   </fieldset>
 
-                  {/* Apple & Mobile AutoFill Helper Badge */}
-                  <div
-                    data-step="3"
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
-                      gap: 6,
-                      padding: "5px 10px",
-                      background: "rgba(255, 255, 255, 0.03)",
-                      border: "1px solid rgba(255, 255, 255, 0.08)",
-                      borderRadius: 6,
-                      fontSize: 11,
-                      color: "#a1a1aa",
-                      fontFamily: "'Geist Mono', monospace",
-                      marginBottom: 10,
-                    }}
-                  >
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                      <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.63-.79 1.06-1.88.94-2.99-.97.04-2.12.65-2.8 1.44-.59.68-1.11 1.77-.97 2.85 1.07.08 2.19-.55 2.83-1.3" />
-                    </svg>
-                    <span>{isCs ? "Podpora Apple & Android 1-klik AutoFill" : "Apple & Android 1-Tap AutoFill supported"}</span>
-                  </div>
-
                   {contactFields(3)}
 
 
-                  {/* Dynamic Real-time Predictive ROI Calculation Card */}
-                  <div
-                    data-step="3"
-                    style={{
-                      margin: "18px 0 10px",
-                      border: "1px solid rgba(52, 211, 153, 0.3)",
-                      borderRadius: 14,
-                      background: "linear-gradient(180deg, rgba(52, 211, 153, 0.08) 0%, rgba(10, 14, 12, 0.75) 100%)",
-                      padding: "16px 20px",
-                      display: "flex",
-                      flexDirection: "column",
-                      gap: 13,
-                      boxShadow: "0 0 32px rgba(52, 211, 153, 0.08)",
-                    }}
-                  >
-                    {/* Header row: Live indicator + Focus Highlight */}
-                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: 10 }}>
-                      <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                        <span style={{ width: 7, height: 7, borderRadius: "50%", background: "#34d399", boxShadow: "0 0 10px #34d399" }} />
-                        <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#34d399", letterSpacing: ".06em", textTransform: "uppercase", fontWeight: 700 }}>
-                          {isCs ? "Orientační odhad úspory času" : "Rough time-saving estimate"}
-                        </span>
-                      </div>
-                    </div>
-
-                    {/* Focus highlight line */}
-                    <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 13.5, color: "#e4e4e7", lineHeight: 1.45 }}>
-                      <strong style={{ color: "#ffffff", fontWeight: 600 }}>{isCs ? "Na co se zaměřit:" : "Focus:"}</strong>{" "}
-                      {roiForecast.highlight}
-                    </div>
-
-                    {/* 3 Metric Cards Grid */}
+                  {/* Sleek Teaser: Calculation unlocks upon submission */}
+                  {roiForecast.hasSelection && (
                     <div
-                      className="roi-metrics-grid"
+                      data-step="3"
                       style={{
-                        display: "grid",
-                        gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))",
+                        margin: "14px 0 8px",
+                        border: "1px dashed rgba(52, 211, 153, 0.35)",
+                        borderRadius: 12,
+                        background: "rgba(52, 211, 153, 0.04)",
+                        padding: "12px 16px",
+                        display: "flex",
+                        alignItems: "center",
                         gap: 12,
-                        padding: "12px 0",
-                        borderTop: "1px solid rgba(255,255,255,0.08)",
-                        borderBottom: "1px solid rgba(255,255,255,0.08)",
                       }}
                     >
-                      {/* Metric 1: Capacity Hours */}
-                      <div>
-                        <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#a1a1aa", textTransform: "uppercase", letterSpacing: ".04em", marginBottom: 3 }}>
-                          {isCs ? "Možná úspora času" : "Possible time saved"}
+                      <div
+                        style={{
+                          width: 32,
+                          height: 32,
+                          borderRadius: "50%",
+                          background: "rgba(52, 211, 153, 0.12)",
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          flexShrink: 0,
+                          color: "#34d399",
+                        }}
+                      >
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                          <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                          <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                        </svg>
+                      </div>
+                      <div style={{ flex: 1, minWidth: 0 }}>
+                        <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#34d399", fontWeight: 700, letterSpacing: ".04em", textTransform: "uppercase" }}>
+                          {isCs ? "Orientační odhad úspory je připraven" : "Time-saving estimate is ready"}
                         </div>
-                        <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 17, fontWeight: 800, color: "#34d399", letterSpacing: "-.02em" }}>
-                          ~{roiForecast.hoursText}
-                        </div>
-                        <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 11, color: "#8e8e98", marginTop: 2 }}>
-                          {isCs ? "podle vašich odpovědí" : "based on your answers"}
+                        <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 12.5, color: "#a1a1aa", marginTop: 2, lineHeight: 1.4 }}>
+                          {isCs
+                            ? "Vyčíslení ušetřených hodin a rozpad procesů se vám odemkne ihned po odeslání."
+                            : "Your estimated hours saved and process breakdown will unlock immediately upon submitting."}
                         </div>
                       </div>
                     </div>
-
-                    {/* Itemized breakdown chips */}
-                    {roiForecast.breakdowns.length > 0 && (
-                      <div className="aqx-roi-chips" style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 6 }}>
-                        <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#8e8e98", textTransform: "uppercase", marginRight: 4 }}>
-                          {isCs ? "Rozklad: " : "Breakdown: "}
-                        </span>
-                        {roiForecast.breakdowns.map((b, idx) => (
-                          <span
-                            key={idx}
-                            style={{
-                              fontFamily: "'Geist Mono', monospace",
-                              fontSize: 11,
-                              color: "#d4d4d8",
-                              background: "rgba(255,255,255,0.05)",
-                              border: "1px solid rgba(255,255,255,0.1)",
-                              padding: "2px 8px",
-                              borderRadius: 6,
-                            }}
-                          >
-                            +{b.hours} {isCs ? "h/měs" : "hrs/mo"} · {b.label}
-                          </span>
-                        ))}
-                      </div>
-                    )}
-
-                    {/* Methodology footnote */}
-                    <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 11, color: "#8e8e98", lineHeight: 1.4 }}>
-                      {isCs
-                        ? "* Orientační model, ne závazek ani změřený výsledek. Skutečnou úsporu změříme na vašich datech."
-                        : "* Rough model, not a commitment or a measured result. Actual savings are measured on your data."}
-                    </div>
-                  </div>
+                  )}
 
                 </>
               )}
@@ -1155,8 +1088,8 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
                       ? "Odesílám…"
                       : "Submitting…"
                     : isCs
-                      ? "Domluvit 20 minut →"
-                      : "Book 20 minutes →"}
+                      ? "Odeslat a zobrazit odhad úspory →"
+                      : "Submit & reveal savings estimate →"}
                 </button>
                 {errorMsg && <p className="aqx-err" role="alert">{errorMsg}</p>}
               </div>
@@ -1217,47 +1150,83 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
               <h3>
                 {isCs
                   ? `Díky, ${firstName}. Vyberte si termín.`
-                  : `Thank you, ${firstName}. Select your calendar slot.`}
+                  : `Thank you, ${firstName}. Choose your slot.`}
               </h3>
               <p>
                 {isCs
                   ? `Hovor trvá 20 minut a připravíme ho na to, co jste vybrali. Potvrzení vám přijde na ${email}.`
-                  : `The consultation takes 20 minutes and is strictly tailored to your selection. Confirmation has been sent to ${email}.`}
+                  : `The call takes 20 minutes and is tailored to your workflow. Confirmation has been sent to ${email}.`}
               </p>
 
               {roiForecast.hasSelection && (
                 <div
                   style={{
-                    margin: "16px 0 20px",
-                    padding: "14px 18px",
-                    background: "rgba(52, 211, 153, 0.08)",
-                    border: "1px solid rgba(52, 211, 153, 0.25)",
+                    margin: "16px 0 22px",
+                    padding: "18px 22px",
+                    background: "linear-gradient(180deg, rgba(52, 211, 153, 0.09) 0%, rgba(10, 14, 12, 0.8) 100%)",
+                    border: "1px solid rgba(52, 211, 153, 0.35)",
                     borderRadius: 14,
                     display: "flex",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                    flexWrap: "wrap",
-                    gap: 12,
+                    flexDirection: "column",
+                    gap: 13,
+                    boxShadow: "0 0 32px rgba(52, 211, 153, 0.08)",
                   }}
                 >
-                  <div style={{ maxWidth: 360 }}>
-                    <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: accent, textTransform: "uppercase", letterSpacing: ".06em", fontWeight: 700 }}>
-                      {isCs ? "VÁŠ SPOČÍTANÝ POTENCIÁL ÚSPORY" : "YOUR CALCULATED TIME SAVINGS"}
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: 12 }}>
+                    <div>
+                      <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
+                        <span style={{ width: 7, height: 7, borderRadius: "50%", background: "#34d399", boxShadow: "0 0 10px #34d399" }} />
+                        <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: accent, textTransform: "uppercase", letterSpacing: ".06em", fontWeight: 700 }}>
+                          {isCs ? "VÁŠ SPOČÍTANÝ POTENCIÁL ÚSPORY" : "YOUR CALCULATED TIME SAVINGS"}
+                        </span>
+                      </div>
+                      <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 14, color: "#fafafa", fontWeight: 600 }}>
+                        {currentCfg.label} · {selectedSize}
+                      </div>
                     </div>
-                    <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 13.5, color: "#fafafa", fontWeight: 600, marginTop: 2 }}>
-                      {currentCfg.label} · {selectedSize}
-                    </div>
-                    <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 12, color: "#a1a1aa", marginTop: 2 }}>
-                      {roiForecast.highlight}
+                    <div style={{ textAlign: "right" }}>
+                      <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 22, color: accent, fontWeight: 800, letterSpacing: "-.02em" }}>
+                        ~{roiForecast.hoursText}
+                      </div>
+                      <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#8e8e98" }}>
+                        {isCs ? "orientační měsíční úspora času" : "estimated monthly time saved"}
+                      </div>
                     </div>
                   </div>
-                  <div style={{ textAlign: "right" }}>
-                    <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 20, color: accent, fontWeight: 800, letterSpacing: "-.02em" }}>
-                      {roiForecast.hoursText}
+
+                  <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 13.5, color: "#e4e4e7", lineHeight: 1.45, paddingTop: 8, borderTop: "1px solid rgba(255,255,255,0.08)" }}>
+                    <strong style={{ color: "#ffffff", fontWeight: 600 }}>{isCs ? "Na co se zaměřit:" : "Focus area:"}</strong>{" "}
+                    {roiForecast.highlight}
+                  </div>
+
+                  {roiForecast.breakdowns.length > 0 && (
+                    <div className="aqx-roi-chips" style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 6, paddingTop: 4 }}>
+                      <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#8e8e98", textTransform: "uppercase", marginRight: 4 }}>
+                        {isCs ? "Rozklad: " : "Breakdown: "}
+                      </span>
+                      {roiForecast.breakdowns.map((b, idx) => (
+                        <span
+                          key={idx}
+                          style={{
+                            fontFamily: "'Geist Mono', monospace",
+                            fontSize: 11,
+                            color: "#d4d4d8",
+                            background: "rgba(255,255,255,0.05)",
+                            border: "1px solid rgba(255,255,255,0.1)",
+                            padding: "2px 8px",
+                            borderRadius: 6,
+                          }}
+                        >
+                          +{b.hours} {isCs ? "h/měs" : "hrs/mo"} · {b.label}
+                        </span>
+                      ))}
                     </div>
-                    <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#8e8e98" }}>
-                      {isCs ? "odhadovaná měsíční úspora" : "estimated monthly savings"}
-                    </div>
+                  )}
+
+                  <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 11.5, color: "#8e8e98", lineHeight: 1.4, paddingTop: 4 }}>
+                    {isCs
+                      ? "* Skutečnou úsporu a návratnost přesně propočítáme na vašich reálných procesech během 20minutového hovoru. Níže si prosím vyberte termín:"
+                      : "* Exact savings and ROI are calculated on your live data during the 20-minute call. Please choose a slot below:"}
                   </div>
                 </div>
               )}

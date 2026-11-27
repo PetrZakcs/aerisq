@@ -146,9 +146,9 @@ export async function POST(request: Request) {
                 <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
                   <tr>
                     <td>
-                      <strong style="color:#ffffff;font-size:14px;">Petr Žák</strong><br>
-                      <span style="color:#a1a1aa;font-size:12px;">CEO &amp; Solution Architect &middot; AerisQ</span><br>
-                      <a href="mailto:petr@aerisq.cz" style="color:#34d399;font-size:12px;text-decoration:none;">petr@aerisq.cz</a> &middot;
+                      <strong style="color:#ffffff;font-size:14px;">Inženýrský tým AerisQ</strong><br>
+                      <span style="color:#a1a1aa;font-size:12px;">Engineering &amp; Solutions &middot; AerisQ</span><br>
+                      <a href="mailto:info@aerisq.cz" style="color:#34d399;font-size:12px;text-decoration:none;">info@aerisq.cz</a> &middot;
                       <a href="https://aerisq.cz" style="color:#a1a1aa;font-size:12px;text-decoration:none;">aerisq.cz</a>
                     </td>
                     <td align="right" valign="bottom">

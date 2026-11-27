@@ -346,10 +346,10 @@ export default async function PilotPage({
                   }}
                 >
                   <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 13.5, fontWeight: 800, color: "#fafafa" }}>
-                    4 {tx("ostré provozy", "live systems")}
+                    5 {tx("ostrých provozů", "live systems")}
                   </div>
                   <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 11.5, color: "#a1a1aa", lineHeight: 1.4 }}>
-                    {tx("Hotelnictví, renovace povrchů, reality, e-commerce", "Hotels, surface restoration, real estate, e-commerce")}
+                    {tx("Resort, renovace povrchů, developer, makléři, e-shop", "Resort, surface restoration, developer, brokers, e-commerce")}
                   </div>
                 </div>
 

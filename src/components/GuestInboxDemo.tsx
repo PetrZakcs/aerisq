@@ -1005,7 +1005,7 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
               {isEn ? "Response Time (PMS)" : "Doba návrhu odpovědi"}
             </div>
             <div style={{ display: "flex", alignItems: "baseline", gap: 6, marginTop: 2 }}>
-              <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 14.5, fontWeight: 800, color: "#34d399" }}>3 sekundy</span>
+              <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 14.5, fontWeight: 800, color: "#34d399" }}>{isEn ? "3 seconds" : "3 sekundy"}</span>
               <span style={{ fontSize: 11, color: "#8e8e98" }}>{isEn ? "5 languages (EN, CS, DE, PL, IT)" : "5 jazyků (CS, EN, DE, PL, IT)"}</span>
             </div>
           </div>

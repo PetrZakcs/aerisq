@@ -227,7 +227,7 @@ export const offeringEnterpriseContent: ByLang<PgDetailContent> = {
       { k: "Optimalizace cloudu", pre: "Efektivnější instance a dotazy → ", bold: "Možná úspora provozních nákladů" },
     ],
     caseStudy: {
-      kicker: "UKÁZKOVÉ ŘEŠENÍ · E-COMMERCE & RETAIL",
+      kicker: "OSTRÝ PROVOZ · ČEKÁME NA DATA PO SEZÓNĚ",
       title: "Systém pro e-shop: Katalogová AI pipeline, fakturace a expedice",
       desc: "Ukázka: automatické zalistování z feedů, úprava fotek, fakturace s bankovním API a vratkový portál. Navazující návrh: skladový wave picking a expedice přes Balíkobot.",
       kpi: "ASISTIVNÍ PROVOZ",
@@ -607,7 +607,7 @@ export const hospitalityContent: ByLang<PgDetailContent> = {
     heroSub:
       "Zmapujeme provoz recepce, obchodu, kuchyně i skladu a napojíme asistivní AI přímo na vaše hotelové systémy (PMS HotelTime, Previo, Mews) a gastro pokladny: od návrhu odpovědi hostovi za 3 sekundy přes nabídky na svatby a firemní akce až po dodací listy z fotky z mobilu.",
     caseStudy: {
-      kicker: "PŘÍPADOVÁ STUDIE · PŘIPRAVENO K PILOTU (30 POKOJŮ)",
+      kicker: "PŘÍPADOVÁ STUDIE · OSTRÝ PROVOZ (30 POKOJŮ)",
       title: "Celý provoz resortu v jednom systému: recepce, restaurace, wellness, směny i sklad",
       desc: "Odpověď hostovi v jeho jazyce za 3 sekundy s termínem ověřeným v PMS, první verze nabídky na svatbu či firemní akci a příjemka do skladu z fotky dodacího listu. Odesílá a schvaluje váš personál.",
       kpi: "3 SEKUNDY",
@@ -811,7 +811,7 @@ export const ecommerceContent: ByLang<PgDetailContent> = {
     heroSub:
       "Zmapujeme vaše objednávkové a skladové toky a nasadíme AI agenty přímo nad váš e-shop a účetní ERP — automatizovaná správa produktového katalogu z feedů, příprava faktur, párování plateb z banky a samoobslužné vratky pro zákazníky. Jako navazující krok můžeme navrhnout chytrou expedici a wave picking.",
     caseStudy: {
-      kicker: "UKÁZKOVÉ ŘEŠENÍ · E-COMMERCE & LOGISTIKA",
+      kicker: "OSTRÝ PROVOZ · ČEKÁME NA DATA PO SEZÓNĚ",
       title: "Systém pro e-shop: zpracování katalogu, fakturace, párování plateb a portál vratek",
       desc: "Příprava na sezónní špičky: čištění produktových fotek i textů z dodavatelských feedů, příprava faktur, párování plateb z banky a samoobslužný portál vratek. Navazující návrh: optimalizace expedice přes Balíkobot.",
       kpi: "VRATKA KE SCHVÁLENÍ",

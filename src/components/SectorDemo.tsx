@@ -706,13 +706,13 @@ export default function SectorDemo({ sector: fixedSector, showTabs = true }: { s
             <div className="sd-pane-head">
               <span className="sd-file">{text(config.source)}</span>{" "}
               <span className="sd-sample">
-                {sector === "mfg"
+                {sector === "ecom"
                   ? isEn
-                    ? "Design proposal · not a live pilot"
-                    : "Koncepční návrh · nejedná se o pilot"
+                    ? "Live in production · awaiting post-season data (BF & holidays)"
+                    : "V ostrém provozu · čekáme na data po sezóně (BF & Vánoce)"
                   : isEn
-                    ? "In operation · data being measured"
-                    : "V provozu · data měříme"}
+                    ? "Live in production"
+                    : "V ostrém provozu"}
               </span>
             </div>
             <div className="sd-scene" key={sector}>

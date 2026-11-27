@@ -237,7 +237,7 @@ export default function PilotVideo({
 
               <div style={{ textAlign: "center" }}>
                 <div style={{ fontFamily: "'Geist', sans-serif", fontSize: "clamp(15px, 1.8vw, 19px)", fontWeight: 800, color: "#fafafa", marginBottom: 3 }}>
-                  {isEn ? "Petr Žák: What happens during the 14-day pilot" : "Petr Žák: Co přesně vznikne během 14denního pilotu"}
+                  {isEn ? "AerisQ Engineering: What happens during the 14-day pilot" : "Inženýrský tým AerisQ: Co přesně vznikne během 14denního pilotu"}
                 </div>
                 <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 12, color: "#a1a1aa", maxWidth: 520, margin: "0 auto" }}>
                   {isEn

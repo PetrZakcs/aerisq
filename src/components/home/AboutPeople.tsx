@@ -138,8 +138,8 @@ export default function AboutPeople({ t }: { t: ReturnType<typeof getDictionary>
           {/* STRV */}
           <div style={{ border: "1px solid rgba(255,255,255,0.06)", background: "rgba(255,255,255,0.02)", borderRadius: 8, padding: "8px 12px" }}>
             <div style={{ display: "flex", alignItems: "center", gap: 7, marginBottom: 2 }}>
-              <span style={{ fontWeight: 800, color: "#fff", fontFamily: "'Geist', sans-serif", fontSize: 13 }}>Produktový design</span>
-              <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10, color: "#a1a1aa", background: "rgba(255,255,255,0.05)", padding: "1px 5px", borderRadius: 3 }}>Absolvent STRV Academy</span>
+              <span style={{ fontWeight: 800, color: "#fff", fontFamily: "'Geist', sans-serif", fontSize: 13 }}>{isEn ? "Product Design" : "Produktový design"}</span>
+              <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10, color: "#a1a1aa", background: "rgba(255,255,255,0.05)", padding: "1px 5px", borderRadius: 3 }}>{isEn ? "STRV Design Academy" : "Absolvent STRV Academy"}</span>
             </div>
             <div style={{ fontSize: 11, color: "#8e8e98", fontFamily: "'Geist', sans-serif" }}>
               {isEn ? "Intuitive interfaces and rapid employee adoption in operations" : "Přehledné rozhraní, promyšlené UX a rychlá adopce v provozu"}
@@ -148,8 +148,8 @@ export default function AboutPeople({ t }: { t: ReturnType<typeof getDictionary>
           {/* Geoinformatika */}
           <div style={{ border: "1px solid rgba(255,255,255,0.06)", background: "rgba(255,255,255,0.02)", borderRadius: 8, padding: "8px 12px" }}>
             <div style={{ display: "flex", alignItems: "center", gap: 7, marginBottom: 2 }}>
-              <span style={{ fontWeight: 800, color: "#fff", fontFamily: "'Geist', sans-serif", fontSize: 13 }}>Geoinformatika & GIS</span>
-              <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10, color: "#a1a1aa", background: "rgba(255,255,255,0.05)", padding: "1px 5px", borderRadius: 3 }}>ČZU Praha</span>
+              <span style={{ fontWeight: 800, color: "#fff", fontFamily: "'Geist', sans-serif", fontSize: 13 }}>{isEn ? "Geoinformatics & GIS" : "Geoinformatika & GIS"}</span>
+              <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10, color: "#a1a1aa", background: "rgba(255,255,255,0.05)", padding: "1px 5px", borderRadius: 3 }}>{isEn ? "CZU Prague" : "ČZU Praha"}</span>
             </div>
             <div style={{ fontSize: 11, color: "#8e8e98", fontFamily: "'Geist', sans-serif" }}>
               {isEn ? "Spatial data, remote sensing, Czech Cadastre (ČÚZK) and 3D surface models" : "Zázemí v prostorových datech, dálkovém průzkumu, datech ČÚZK a 3D modelech"}
@@ -158,8 +158,8 @@ export default function AboutPeople({ t }: { t: ReturnType<typeof getDictionary>
           {/* Cybersec */}
           <div style={{ border: "1px solid rgba(255,255,255,0.06)", background: "rgba(255,255,255,0.02)", borderRadius: 8, padding: "8px 12px" }}>
             <div style={{ display: "flex", alignItems: "center", gap: 7, marginBottom: 2 }}>
-              <span style={{ fontWeight: 800, color: "#fff", fontFamily: "'Geist', sans-serif", fontSize: 13 }}>Bezpečnost systémů</span>
-              <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10, color: "#a1a1aa", background: "rgba(255,255,255,0.05)", padding: "1px 5px", borderRadius: 3 }}>Praxe v kyberbezpečnosti</span>
+              <span style={{ fontWeight: 800, color: "#fff", fontFamily: "'Geist', sans-serif", fontSize: 13 }}>{isEn ? "System Security" : "Bezpečnost systémů"}</span>
+              <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10, color: "#a1a1aa", background: "rgba(255,255,255,0.05)", padding: "1px 5px", borderRadius: 3 }}>{isEn ? "Cybersecurity background" : "Praxe v kyberbezpečnosti"}</span>
             </div>
             <div style={{ fontSize: 11, color: "#8e8e98", fontFamily: "'Geist', sans-serif" }}>
               {isEn ? "Perimeter defense, private inference and zero data retention" : "Ochrana perimetru, privátní běh a nulové ukládání citlivých dat"}
@@ -169,7 +169,7 @@ export default function AboutPeople({ t }: { t: ReturnType<typeof getDictionary>
           <div style={{ border: "1px solid rgba(255,255,255,0.06)", background: "rgba(255,255,255,0.02)", borderRadius: 8, padding: "8px 12px" }}>
             <div style={{ display: "flex", alignItems: "center", gap: 7, marginBottom: 2 }}>
               <span style={{ fontWeight: 800, color: accent, fontFamily: "'Geist', sans-serif", fontSize: 13 }}>Speaso · PhasQ</span>
-              <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10, color: "#a1a1aa", background: "rgba(255,255,255,0.05)", padding: "1px 5px", borderRadius: 3 }}>Vlastní vývoj</span>
+              <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10, color: "#a1a1aa", background: "rgba(255,255,255,0.05)", padding: "1px 5px", borderRadius: 3 }}>{isEn ? "In-house development" : "Vlastní vývoj"}</span>
             </div>
             <div style={{ fontSize: 11, color: "#8e8e98", fontFamily: "'Geist', sans-serif" }}>
               {isEn ? "Experience building Speaso app and partner geodata platform PhasQ" : "Zkušenosti se stavbou aplikace Speaso a partnerského geodatového projektu PhasQ"}

@@ -9,7 +9,7 @@ const accent = "#34d399";
 interface ProjectCase {
   id: string;
   badge: { cs: string; en: string };
-  metric: string;
+  metric: { cs: string; en: string };
   metricLabel: { cs: string; en: string };
   title: { cs: string; en: string };
   before: { cs: string; en: string };
@@ -32,7 +32,10 @@ const PROJECTS: ProjectCase[] = [
       cs: "ANONYMIZOVANÁ REALIZACE // BUTIKOVÝ HOTEL & WELLNESS (30 POKOJŮ)",
       en: "ANONYMIZED CASE // BOUTIQUE HOTEL & WELLNESS RESORT (30 ROOMS)",
     },
-    metric: "3 sekundy",
+    metric: {
+      cs: "3 sekundy",
+      en: "3 seconds",
+    },
     metricLabel: {
       cs: "Reakce hostovi ve 4 jazycích a automatické naskladnění gastro dodáků",
       en: "Multilingual guest response and kitchen delivery receipt entry",
@@ -70,7 +73,10 @@ const PROJECTS: ProjectCase[] = [
       cs: "ANONYMIZOVANÁ REALIZACE // INVESTICE DO POZEMKŮ & STAVBY (ČR)",
       en: "ANONYMIZED CASE // LAND INVESTMENTS & DEVELOPMENT (CZ)",
     },
-    metric: "90 sekund",
+    metric: {
+      cs: "90 sekund",
+      en: "90 seconds",
+    },
     metricLabel: {
       cs: "Kompletní prověrka stavební parcely z katastru a 3D LiDARu místo 3 dnů",
       en: "Comprehensive parcel due-diligence report in 90 seconds instead of 3 days",
@@ -108,7 +114,10 @@ const PROJECTS: ProjectCase[] = [
       cs: "REÁLNÁ REFERENCE // RENOVACE POVRCHŮ & PRŮMYSLOVÝ SERVIS (ČR)",
       en: "LIVE DEPLOYMENT // SURFACE RESTORATION & FIELD SERVICES (CZ)",
     },
-    metric: "10 sekund",
+    metric: {
+      cs: "10 sekund",
+      en: "10 seconds",
+    },
     metricLabel: {
       cs: "3D výpočet skutečné plochy krytiny z laserového skenování ČÚZK",
       en: "3D roof area calculated from LiDAR elevation point cloud",
@@ -146,7 +155,10 @@ const PROJECTS: ProjectCase[] = [
       cs: "ANONYMIZOVANÁ REALIZACE // E-COMMERCE & LOGISTIKA (TEXTIL A SPORT)",
       en: "ANONYMIZED CASE // E-COMMERCE & LOGISTICS (OUTDOOR APPAREL)",
     },
-    metric: "140 hod/měs",
+    metric: {
+      cs: "140 hod/měs",
+      en: "140 hrs/mo",
+    },
     metricLabel: {
       cs: "Ušetřený čas podpory a skladu při zpracování vratek a reklamací",
       en: "Support and warehouse hours saved monthly on return processing",
@@ -330,7 +342,7 @@ export default function SectorsPreview({ t }: { t: ReturnType<typeof getDictiona
                     lineHeight: 1,
                   }}
                 >
-                  {project.metric}
+                  {project.metric[isEn ? "en" : "cs"]}
                 </span>
                 <span
                   style={{
