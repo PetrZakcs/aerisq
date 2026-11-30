@@ -6,11 +6,11 @@ import LangLink from "@/components/LangLink";
 
 /** `plain` uses next/link: needed in the Suspense fallback, where LangLink (useSearchParams) cannot render. */
 
-type Item = { href: string; cs: string; en: string };
+type Item = { href: string; cs: string; en: string; csShort?: string; enShort?: string };
 
 const ITEMS: Item[] = [
   { href: "/obory", cs: "Obory", en: "Sectors" },
-  { href: "/pilot", cs: "14denní pilot", en: "14-day pilot" },
+  { href: "/pilot", cs: "14denní pilot", en: "14-day pilot", csShort: "Pilot", enShort: "Pilot" },
   { href: "/case-studies", cs: "Řešení", en: "Solutions" },
 ];
 
@@ -25,7 +25,8 @@ export function LightNavLinks({ en, plain = false }: { en: boolean; plain?: bool
         const active = path === it.href || path.startsWith(`${it.href}/`);
         return (
           <Link key={it.href} href={it.href} className={active ? "is-active" : undefined} aria-current={active ? "page" : undefined}>
-            {en ? it.en : it.cs}
+            <span className="lx-l-full">{en ? it.en : it.cs}</span>
+            <span className="lx-l-short">{(en ? it.enShort : it.csShort) || (en ? it.en : it.cs)}</span>
           </Link>
         );
       })}
@@ -40,7 +41,8 @@ export function LightNavCta({ en, plain = false }: { en: boolean; plain?: boolea
   const onHome = pathname === "/" || pathname === "/en";
   const label = (
     <>
-      {en ? "Book 20 minutes" : "Domluvit 20 minut"} <i aria-hidden="true">→</i>
+      <span className="lx-l-full">{en ? "Book 20 minutes" : "Domluvit 20 minut"}</span>
+      <span className="lx-l-short">{en ? "20 min" : "20 minut"}</span> <i aria-hidden="true">→</i>
     </>
   );
   return onHome ? (
