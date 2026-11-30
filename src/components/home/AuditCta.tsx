@@ -1237,6 +1237,11 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
                 src={calUrl}
                 loading="lazy"
               />
+              <p style={{ marginTop: 12, textAlign: "center", fontFamily: "'Geist Mono', monospace", fontSize: 11.5 }}>
+                <a href={calUrl.replace("embed_type=Inline&", "")} target="_blank" rel="noopener noreferrer" style={{ color: accent, textDecoration: "underline" }}>
+                  {isCs ? "Nezobrazuje se kalendář? Otevřít výběr termínu v nové záložce ↗" : "Calendar not loading? Open the slot picker in a new tab ↗"}
+                </a>
+              </p>
             </div>
           )}
         </div>

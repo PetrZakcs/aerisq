@@ -656,6 +656,12 @@ export default function AuditModal({
               }}
               loading="lazy"
             />
+            {/* Ad blockers and strict privacy settings sometimes hide the embed */}
+            <p style={{ marginTop: 8, textAlign: "center", fontFamily: "'Geist Mono', monospace", fontSize: 11.5 }}>
+              <a href={calUrl.replace("embed_type=Inline&", "")} target="_blank" rel="noopener noreferrer" style={{ color: accent, textDecoration: "underline" }}>
+                {isEn ? "Calendar not loading? Open the slot picker in a new tab ↗" : "Nezobrazuje se kalendář? Otevřít výběr termínu v nové záložce ↗"}
+              </a>
+            </p>
 
             <div style={{ marginTop: 14, display: "flex", justifyContent: "flex-end" }}>
               <button

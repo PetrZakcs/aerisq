@@ -266,6 +266,7 @@ export function trackEvent(name: string, data?: Record<string, string | number |
       va?: (...args: unknown[]) => void;
       gtag?: (...args: unknown[]) => void;
       fbq?: (...args: unknown[]) => void;
+      lintrk?: (...args: unknown[]) => void;
     };
     if (w.va) w.va("event", data ? { name, data } : { name });
     // Queued until the Google tag loads, which happens only with analytics consent
@@ -278,6 +279,8 @@ export function trackEvent(name: string, data?: Record<string, string | number |
           content_name: "Pilot 25k",
           content_category: String(data?.sector || "general"),
         });
+      } else if (name === "consultation_booked") {
+        w.fbq("track", "Schedule", { content_name: "Konzultace 20 min" });
       } else if (name === "audit_step1_continue") {
         w.fbq("track", "InitiateCheckout", {
           content_name: "Pilot 25k",
@@ -285,10 +288,21 @@ export function trackEvent(name: string, data?: Record<string, string | number |
         });
       }
     }
+
+    // LinkedIn Insight conversions; each id comes from Campaign Manager and is optional
+    const liConversion = LINKEDIN_CONVERSIONS[name];
+    if (typeof w.lintrk === "function" && liConversion) {
+      w.lintrk("track", { conversion_id: Number(liConversion) });
+    }
   } catch {
     // ignore
   }
 }
+
+const LINKEDIN_CONVERSIONS: Record<string, string | undefined> = {
+  audit_lead_submitted: process.env.NEXT_PUBLIC_LINKEDIN_CONVERSION_LEAD,
+  consultation_booked: process.env.NEXT_PUBLIC_LINKEDIN_CONVERSION_BOOKED,
+};
 
 export async function postToApi(path: string, payload: unknown) {
   try {

@@ -10,6 +10,9 @@ const GOOGLE_TAG_ID = "GTM-KNDSCCDJ";
 /** Meta Pixel ID (configured via NEXT_PUBLIC_META_PIXEL_ID) */
 const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID || "";
 
+/** LinkedIn Insight partner ID (configured via NEXT_PUBLIC_LINKEDIN_PARTNER_ID) */
+const LINKEDIN_PARTNER_ID = process.env.NEXT_PUBLIC_LINKEDIN_PARTNER_ID || "";
+
 type Gtag = (...args: unknown[]) => void;
 type Fbq = (...args: unknown[]) => void;
 
@@ -19,6 +22,8 @@ interface AnalyticsWindow extends Window {
   gtag?: Gtag;
   fbq?: Fbq;
   _fbq?: Fbq;
+  lintrk?: Gtag & { q?: unknown[] };
+  _linkedin_data_partner_ids?: string[];
 }
 
 /**
@@ -111,6 +116,23 @@ export default function SiteAnalytics() {
           w.fbq("init", META_PIXEL_ID);
           w.fbq("track", "PageView");
         }
+      }
+
+      // 3. Marketing consent -> LinkedIn Insight tag
+      if (consent?.marketing && LINKEDIN_PARTNER_ID && !document.getElementById("linkedin-insight")) {
+        w._linkedin_data_partner_ids = w._linkedin_data_partner_ids || [];
+        w._linkedin_data_partner_ids.push(LINKEDIN_PARTNER_ID);
+        if (!w.lintrk) {
+          const q: unknown[] = [];
+          const lintrk = ((...args: unknown[]) => q.push(args)) as Gtag & { q?: unknown[] };
+          lintrk.q = q;
+          w.lintrk = lintrk;
+        }
+        const script = document.createElement("script");
+        script.id = "linkedin-insight";
+        script.async = true;
+        script.src = "https://snap.licdn.com/li.lms-analytics/insight.min.js";
+        document.head.appendChild(script);
       }
     };
 
