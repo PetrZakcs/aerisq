@@ -110,7 +110,7 @@ a.lx-sector:hover { border-color: #cfcfca; transform: translateY(-2px); }
 .lx-sector .lx-more { margin-top: 22px; font-size: 14px; font-weight: 600; }
 
 /* Demo frame */
-.lx-demo { padding: clamp(10px, 1.4vw, 16px); border-radius: 30px; background: #0b0d0c; box-shadow: 0 40px 80px -40px rgba(12,12,13,.55); }
+.lx-demo { padding: clamp(10px, 1.4vw, 16px); border-radius: 30px; background: #ecece8; border: 1px solid var(--lx-line); }
 
 /* Steps */
 .lx-step { position: relative; padding: 26px 24px 28px; border-radius: var(--lx-radius); background: var(--lx-surface); border: 1px solid var(--lx-line); }
@@ -141,7 +141,7 @@ a.lx-sector:hover { border-color: #cfcfca; transform: translateY(-2px); }
 .lx-cta .lx-sub { color: #c9c9cf; max-width: 600px; margin: 0 auto 28px; }
 .lx-cta .lx-btn-dark { background: #fff; color: var(--lx-ink); }
 .lx-cta .lx-btn-dark i { background: var(--lx-ink); color: #fff; }
-.lx-form { margin-top: 18px; border-radius: 32px; overflow: hidden; background: #0b0d0c; }
+.lx-form { margin-top: 18px; border-radius: 32px; overflow: hidden; background: var(--lx-surface); border: 1px solid var(--lx-line); }
 
 /* Footer */
 .lx-footer { padding: 48px 0 40px; border-top: 1px solid var(--lx-line); font-size: 14px; color: var(--lx-ink-3); }

@@ -5,7 +5,7 @@ import Link from "@/components/LangLink";
 import type { getDictionary, Lang } from "@/lib/i18n";
 import { attributionNote, captureUtm, onCalendlyBooked, postToApi, trackEvent } from "@/lib/auditFunnel";
 
-const accent = "#34d399";
+const accent = "#047857";
 
 type SectorKey = "mfg" | "hospitality" | "ecommerce" | "realestate" | "general";
 
@@ -758,7 +758,7 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
         maxWidth: 1280,
         margin: "0 auto",
         padding: "clamp(48px,6vw,76px) clamp(20px,4vw,48px)",
-        borderTop: "1px solid rgba(255,255,255,.08)",
+        borderTop: "1px solid rgba(12, 12, 13,.08)",
         scrollMarginTop: 80,
         boxSizing: "border-box",
       }}
@@ -788,14 +788,14 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
             letterSpacing: "-.03em",
             margin: "0 0 10px",
             lineHeight: 1.25,
-            color: "#fafafa",
+            color: "#0c0c0d",
           }}
         >
           {compact
             ? isCs ? "Kam vám máme zavolat?" : "Where should we reach you?"
             : isCs ? "Ukážeme vám to nad vaším provozem." : "See it modeled around your operations."}
         </h2>
-        <p style={{ color: "#a1a1aa", fontSize: 14, lineHeight: 1.55, margin: 0, maxWidth: 680 }}>
+        <p style={{ color: "#4b4b55", fontSize: 14, lineHeight: 1.55, margin: 0, maxWidth: 680 }}>
           {compact
             ? isCs
               ? "Vyberte obor a termín 20minutové konzultace. Podíváme se na 1 váš proces a řekneme na rovinu, zda má AI smysl."
@@ -813,7 +813,7 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
             style={{
               fontFamily: "'Geist Mono', monospace",
               fontSize: 11,
-              color: "#8e8e98",
+              color: "#74747f",
               letterSpacing: ".06em",
               textTransform: "uppercase",
               marginBottom: 10,
@@ -831,10 +831,10 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
                   onClick={() => handleSectorChange(sKey)}
                   style={{
                     padding: "8px 16px",
-                    border: isActive ? `1px solid ${accent}` : "1px solid rgba(255,255,255,.14)",
+                    border: isActive ? `1px solid ${accent}` : "1px solid rgba(12, 12, 13,.14)",
                     borderRadius: 9999,
-                    background: isActive ? "rgba(52,211,153,.12)" : "rgba(255,255,255,.03)",
-                    color: isActive ? "#fafafa" : "#a1a1aa",
+                    background: isActive ? "rgba(4, 120, 87,.12)" : "rgba(12, 12, 13,.03)",
+                    color: isActive ? "#0c0c0d" : "#4b4b55",
                     fontFamily: "'Geist', sans-serif",
                     fontSize: 13.5,
                     fontWeight: isActive ? 600 : 500,
@@ -867,8 +867,8 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
                       fontSize: 11,
                       color: accent,
                       letterSpacing: ".04em",
-                      background: "rgba(52,211,153,.08)",
-                      border: "1px solid rgba(52,211,153,.25)",
+                      background: "rgba(4, 120, 87,.08)",
+                      border: "1px solid rgba(4, 120, 87,.25)",
                       padding: "3px 8px",
                       borderRadius: 4,
                     }}
@@ -995,9 +995,9 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
                       data-step="3"
                       style={{
                         margin: "14px 0 8px",
-                        border: "1px dashed rgba(52, 211, 153, 0.35)",
+                        border: "1px dashed rgba(4, 120, 87, 0.35)",
                         borderRadius: 12,
-                        background: "rgba(52, 211, 153, 0.04)",
+                        background: "rgba(4, 120, 87, 0.04)",
                         padding: "12px 16px",
                         display: "flex",
                         alignItems: "center",
@@ -1009,12 +1009,12 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
                           width: 32,
                           height: 32,
                           borderRadius: "50%",
-                          background: "rgba(52, 211, 153, 0.12)",
+                          background: "rgba(4, 120, 87, 0.12)",
                           display: "flex",
                           alignItems: "center",
                           justifyContent: "center",
                           flexShrink: 0,
-                          color: "#34d399",
+                          color: "#047857",
                         }}
                       >
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
@@ -1023,10 +1023,10 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
                         </svg>
                       </div>
                       <div style={{ flex: 1, minWidth: 0 }}>
-                        <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#34d399", fontWeight: 700, letterSpacing: ".04em", textTransform: "uppercase" }}>
+                        <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#047857", fontWeight: 700, letterSpacing: ".04em", textTransform: "uppercase" }}>
                           {isCs ? "Orientační odhad úspory je připraven" : "Time-saving estimate is ready"}
                         </div>
-                        <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 12.5, color: "#a1a1aa", marginTop: 2, lineHeight: 1.4 }}>
+                        <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 12.5, color: "#4b4b55", marginTop: 2, lineHeight: 1.4 }}>
                           {isCs
                             ? "Vyčíslení ušetřených hodin a rozpad procesů se vám odemkne ihned po odeslání."
                             : "Your estimated hours saved and process breakdown will unlock immediately upon submitting."}
@@ -1127,7 +1127,7 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
                     width: 28,
                     height: 28,
                     borderRadius: "50%",
-                    background: "rgba(52,211,153,.15)",
+                    background: "rgba(4, 120, 87,.15)",
                     color: accent,
                   }}
                 >
@@ -1163,24 +1163,24 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
                   style={{
                     margin: "16px 0 22px",
                     padding: "18px 22px",
-                    background: "linear-gradient(180deg, rgba(52, 211, 153, 0.09) 0%, rgba(10, 14, 12, 0.8) 100%)",
-                    border: "1px solid rgba(52, 211, 153, 0.35)",
+                    background: "linear-gradient(180deg, rgba(4, 120, 87, 0.09) 0%, #ffffff 100%)",
+                    border: "1px solid rgba(4, 120, 87, 0.35)",
                     borderRadius: 14,
                     display: "flex",
                     flexDirection: "column",
                     gap: 13,
-                    boxShadow: "0 0 32px rgba(52, 211, 153, 0.08)",
+                    boxShadow: "0 0 32px rgba(4, 120, 87, 0.08)",
                   }}
                 >
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: 12 }}>
                     <div>
                       <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
-                        <span style={{ width: 7, height: 7, borderRadius: "50%", background: "#34d399", boxShadow: "0 0 10px #34d399" }} />
+                        <span style={{ width: 7, height: 7, borderRadius: "50%", background: "#047857", boxShadow: "0 0 10px #047857" }} />
                         <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: accent, textTransform: "uppercase", letterSpacing: ".06em", fontWeight: 700 }}>
                           {isCs ? "VÁŠ SPOČÍTANÝ POTENCIÁL ÚSPORY" : "YOUR CALCULATED TIME SAVINGS"}
                         </span>
                       </div>
-                      <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 14, color: "#fafafa", fontWeight: 600 }}>
+                      <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 14, color: "#0c0c0d", fontWeight: 600 }}>
                         {currentCfg.label} · {selectedSize}
                       </div>
                     </div>
@@ -1188,20 +1188,20 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
                       <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 22, color: accent, fontWeight: 800, letterSpacing: "-.02em" }}>
                         ~{roiForecast.hoursText}
                       </div>
-                      <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#8e8e98" }}>
+                      <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#74747f" }}>
                         {isCs ? "orientační měsíční úspora času" : "estimated monthly time saved"}
                       </div>
                     </div>
                   </div>
 
-                  <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 13.5, color: "#e4e4e7", lineHeight: 1.45, paddingTop: 8, borderTop: "1px solid rgba(255,255,255,0.08)" }}>
-                    <strong style={{ color: "#ffffff", fontWeight: 600 }}>{isCs ? "Na co se zaměřit:" : "Focus area:"}</strong>{" "}
+                  <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 13.5, color: "#4b4b55", lineHeight: 1.45, paddingTop: 8, borderTop: "1px solid rgba(12, 12, 13,0.08)" }}>
+                    <strong style={{ color: "#0c0c0d", fontWeight: 600 }}>{isCs ? "Na co se zaměřit:" : "Focus area:"}</strong>{" "}
                     {roiForecast.highlight}
                   </div>
 
                   {roiForecast.breakdowns.length > 0 && (
                     <div className="aqx-roi-chips" style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 6, paddingTop: 4 }}>
-                      <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#8e8e98", textTransform: "uppercase", marginRight: 4 }}>
+                      <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#74747f", textTransform: "uppercase", marginRight: 4 }}>
                         {isCs ? "Rozklad: " : "Breakdown: "}
                       </span>
                       {roiForecast.breakdowns.map((b, idx) => (
@@ -1210,9 +1210,9 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
                           style={{
                             fontFamily: "'Geist Mono', monospace",
                             fontSize: 11,
-                            color: "#d4d4d8",
-                            background: "rgba(255,255,255,0.05)",
-                            border: "1px solid rgba(255,255,255,0.1)",
+                            color: "#4b4b55",
+                            background: "rgba(12, 12, 13,0.05)",
+                            border: "1px solid rgba(12, 12, 13,0.1)",
                             padding: "2px 8px",
                             borderRadius: 6,
                           }}
@@ -1223,7 +1223,7 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
                     </div>
                   )}
 
-                  <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 11.5, color: "#8e8e98", lineHeight: 1.4, paddingTop: 4 }}>
+                  <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 11.5, color: "#74747f", lineHeight: 1.4, paddingTop: 4 }}>
                     {isCs
                       ? "* Skutečnou úsporu a návratnost přesně propočítáme na vašich reálných procesech během 20minutového hovoru. Níže si prosím vyberte termín:"
                       : "* Exact savings and ROI are calculated on your live data during the 20-minute call. Please choose a slot below:"}
@@ -1265,9 +1265,9 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
               style={{
                 fontFamily: "'Geist Mono', monospace",
                 fontSize: 11,
-                color: "#34d399",
-                background: "rgba(52,211,153,.1)",
-                border: "1px solid rgba(52,211,153,.25)",
+                color: "#047857",
+                background: "rgba(4, 120, 87,.1)",
+                border: "1px solid rgba(4, 120, 87,.25)",
                 padding: "2px 7px",
                 borderRadius: 4,
               }}
@@ -1298,8 +1298,8 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
             style={{
               marginTop: 6,
               paddingTop: 10,
-              borderTop: "1px solid rgba(255,255,255,0.08)",
-              color: "#8e8e98",
+              borderTop: "1px solid rgba(12, 12, 13,0.08)",
+              color: "#74747f",
               fontSize: 12.5,
               lineHeight: 1.45,
             }}

@@ -81,7 +81,7 @@ export default function HomeFaq({ t }: { t: ReturnType<typeof getDictionary> }) 
         style={{
           marginTop: 36,
           padding: "20px 24px",
-          background: "linear-gradient(180deg, rgba(52, 211, 153, 0.05) 0%, rgba(10, 14, 12, 0.8) 100%)",
+          background: "linear-gradient(180deg, rgba(4, 120, 87, 0.05) 0%, #ffffff 100%)",
           border: "1px solid rgba(52, 211, 153, 0.2)",
           borderRadius: 16,
           display: "flex",

@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import type { Lang } from "@/lib/i18n";
 import { attributionNote, captureUtm, onCalendlyBooked, trackEvent } from "@/lib/auditFunnel";
 
-const accent = "#34d399";
+const accent = "#047857";
 
 interface AuditModalProps {
   isOpen: boolean;
@@ -200,7 +200,7 @@ export default function AuditModal({
         position: "fixed",
         inset: 0,
         zIndex: 9999,
-        background: "rgba(0, 0, 0, 0.8)",
+        background: "#ffffff",
         backdropFilter: "blur(12px)",
         WebkitBackdropFilter: "blur(12px)",
         display: "flex",
@@ -217,13 +217,13 @@ export default function AuditModal({
           maxWidth: 640,
           maxHeight: "min(92vh, calc(100dvh - 24px))",
           overflowY: "auto",
-          background: "linear-gradient(180deg, rgba(20, 22, 28, 0.98) 0%, rgba(10, 11, 14, 0.99) 100%)",
-          border: "1px solid rgba(52, 211, 153, 0.35)",
+          background: "linear-gradient(180deg, #ffffff 0%, #ffffff 100%)",
+          border: "1px solid rgba(4, 120, 87, 0.35)",
           borderRadius: 20,
-          boxShadow: "0 25px 60px -15px rgba(0, 0, 0, 0.9), 0 0 40px rgba(52, 211, 153, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.12)",
+          boxShadow: "0 25px 60px -15px rgba(12, 12, 13, 0.16), 0 0 40px rgba(4, 120, 87, 0.15), inset 0 1px 0 rgba(12, 12, 13, 0.12)",
           padding: "clamp(20px, 3.5vw, 36px)",
           paddingBottom: "calc(clamp(20px, 3.5vw, 36px) + env(safe-area-inset-bottom, 0px))",
-          color: "#fafafa",
+          color: "#0c0c0d",
           boxSizing: "border-box",
         }}
       >
@@ -235,15 +235,15 @@ export default function AuditModal({
             position: "absolute",
             top: 20,
             right: 20,
-            background: "rgba(255, 255, 255, 0.05)",
-            border: "1px solid rgba(255, 255, 255, 0.12)",
+            background: "rgba(12, 12, 13, 0.05)",
+            border: "1px solid rgba(12, 12, 13, 0.12)",
             borderRadius: 8,
             width: 36,
             height: 36,
             display: "inline-flex",
             alignItems: "center",
             justifyContent: "center",
-            color: "#a1a1aa",
+            color: "#4b4b55",
             cursor: "pointer",
             transition: "all .15s ease",
           }}
@@ -270,9 +270,9 @@ export default function AuditModal({
                   style={{
                     fontFamily: "'Geist Mono', monospace",
                     fontSize: 11,
-                    color: "#d4d4d8",
-                    background: "rgba(255, 255, 255, 0.05)",
-                    border: "1px solid rgba(255, 255, 255, 0.1)",
+                    color: "#4b4b55",
+                    background: "rgba(12, 12, 13, 0.05)",
+                    border: "1px solid rgba(12, 12, 13, 0.1)",
                     padding: "2px 7px",
                     borderRadius: 4,
                   }}
@@ -286,14 +286,14 @@ export default function AuditModal({
                   fontSize: "clamp(22px, 2.6vw, 30px)",
                   fontWeight: 800,
                   letterSpacing: "-.02em",
-                  color: "#fafafa",
+                  color: "#0c0c0d",
                   margin: "0 0 8px",
                   lineHeight: 1.25,
                 }}
               >
                 {isEn ? "Book 20 minutes" : "Domluvit 20 minut"}
               </h2>
-              <p style={{ color: "#a1a1aa", fontSize: 13.5, lineHeight: 1.55, margin: 0, fontFamily: "'Geist', sans-serif" }}>
+              <p style={{ color: "#4b4b55", fontSize: 13.5, lineHeight: 1.55, margin: 0, fontFamily: "'Geist', sans-serif" }}>
                 {isEn
                   ? "Enter your details and immediately pick a 20-minute calendar slot. On the call, you talk directly with the engineer who builds the solution."
                   : "Zadejte kontakt a obratem si níže vyberete termín 20minutového hovoru. Na hovoru mluvíte přímo s tím, kdo vám řešení postaví."}
@@ -317,11 +317,11 @@ export default function AuditModal({
                   flexWrap: "wrap",
                   gap: 8,
                   padding: "7px 12px",
-                  background: "rgba(255, 255, 255, 0.03)",
-                  border: "1px solid rgba(255, 255, 255, 0.08)",
+                  background: "rgba(12, 12, 13, 0.03)",
+                  border: "1px solid rgba(12, 12, 13, 0.08)",
                   borderRadius: 8,
                   fontSize: 11,
-                  color: "#a1a1aa",
+                  color: "#4b4b55",
                   fontFamily: "'Geist Mono', monospace",
                 }}
               >
@@ -336,8 +336,8 @@ export default function AuditModal({
                     type="button"
                     onClick={handlePickContact}
                     style={{
-                      background: "rgba(52, 211, 153, 0.15)",
-                      border: "1px solid rgba(52, 211, 153, 0.35)",
+                      background: "rgba(4, 120, 87, 0.15)",
+                      border: "1px solid rgba(4, 120, 87, 0.35)",
                       color: accent,
                       fontSize: 11,
                       padding: "2px 7px",
@@ -364,7 +364,7 @@ export default function AuditModal({
 
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(240px, 100%), 1fr))", gap: 12 }}>
                 <div>
-                  <label htmlFor="audit_name" style={{ display: "block", fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#d4d4d8", marginBottom: 5 }}>
+                  <label htmlFor="audit_name" style={{ display: "block", fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#4b4b55", marginBottom: 5 }}>
                     {isEn ? "Full Name *" : "Jméno a příjmení *"}
                   </label>
                   <input
@@ -381,10 +381,10 @@ export default function AuditModal({
                     style={{
                       width: "100%",
                       padding: "10px 12px",
-                      background: "rgba(10, 10, 14, 0.7)",
-                      border: "1px solid rgba(255, 255, 255, 0.12)",
+                      background: "#ffffff",
+                      border: "1px solid rgba(12, 12, 13, 0.12)",
                       borderRadius: 8,
-                      color: "#fafafa",
+                      color: "#0c0c0d",
                       fontSize: 14,
                       outline: "none",
                       boxSizing: "border-box",
@@ -394,7 +394,7 @@ export default function AuditModal({
                 </div>
 
                 <div>
-                  <label htmlFor="audit_email" style={{ display: "block", fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#d4d4d8", marginBottom: 5 }}>
+                  <label htmlFor="audit_email" style={{ display: "block", fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#4b4b55", marginBottom: 5 }}>
                     {isEn ? "Work Email *" : "Pracovní e-mail *"}
                   </label>
                   <input
@@ -413,10 +413,10 @@ export default function AuditModal({
                     style={{
                       width: "100%",
                       padding: "10px 12px",
-                      background: "rgba(10, 10, 14, 0.7)",
-                      border: "1px solid rgba(255, 255, 255, 0.12)",
+                      background: "#ffffff",
+                      border: "1px solid rgba(12, 12, 13, 0.12)",
                       borderRadius: 8,
-                      color: "#fafafa",
+                      color: "#0c0c0d",
                       fontSize: 14,
                       outline: "none",
                       boxSizing: "border-box",
@@ -428,7 +428,7 @@ export default function AuditModal({
 
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(240px, 100%), 1fr))", gap: 12 }}>
                 <div>
-                  <label htmlFor="audit_phone" style={{ display: "block", fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#d4d4d8", marginBottom: 5 }}>
+                  <label htmlFor="audit_phone" style={{ display: "block", fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#4b4b55", marginBottom: 5 }}>
                     {isEn ? "Phone Number *" : "Telefon *"}
                   </label>
                   <input
@@ -444,10 +444,10 @@ export default function AuditModal({
                     style={{
                       width: "100%",
                       padding: "10px 12px",
-                      background: "rgba(10, 10, 14, 0.7)",
-                      border: "1px solid rgba(255, 255, 255, 0.12)",
+                      background: "#ffffff",
+                      border: "1px solid rgba(12, 12, 13, 0.12)",
                       borderRadius: 8,
-                      color: "#fafafa",
+                      color: "#0c0c0d",
                       fontSize: 14,
                       outline: "none",
                       boxSizing: "border-box",
@@ -457,7 +457,7 @@ export default function AuditModal({
                 </div>
 
                 <div>
-                  <label htmlFor="audit_company" style={{ display: "block", fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#d4d4d8", marginBottom: 5 }}>
+                  <label htmlFor="audit_company" style={{ display: "block", fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#4b4b55", marginBottom: 5 }}>
                     {isEn ? "Company / Organization" : "Firma / Společnost"}
                   </label>
                   <input
@@ -472,10 +472,10 @@ export default function AuditModal({
                     style={{
                       width: "100%",
                       padding: "10px 12px",
-                      background: "rgba(10, 10, 14, 0.7)",
-                      border: "1px solid rgba(255, 255, 255, 0.12)",
+                      background: "#ffffff",
+                      border: "1px solid rgba(12, 12, 13, 0.12)",
                       borderRadius: 8,
-                      color: "#fafafa",
+                      color: "#0c0c0d",
                       fontSize: 14,
                       outline: "none",
                       boxSizing: "border-box",
@@ -486,7 +486,7 @@ export default function AuditModal({
               </div>
 
               <div>
-                <label style={{ display: "block", fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#d4d4d8", marginBottom: 5 }}>
+                <label style={{ display: "block", fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#4b4b55", marginBottom: 5 }}>
                   {serviceTitle.toLowerCase().includes("přednášk") || serviceTitle.toLowerCase().includes("workshop") || serviceTitle.toLowerCase().includes("training")
                     ? isEn
                       ? "Which format or topics are you interested in?"
@@ -523,9 +523,9 @@ export default function AuditModal({
                           fontSize: 11,
                           padding: "3px 9px",
                           borderRadius: 9999,
-                          border: problem.includes(fmt) ? "1px solid #34d399" : "1px solid rgba(255,255,255,0.12)",
-                          background: problem.includes(fmt) ? "rgba(52,211,153,0.15)" : "rgba(255,255,255,0.03)",
-                          color: problem.includes(fmt) ? "#34d399" : "#a1a1aa",
+                          border: problem.includes(fmt) ? "1px solid #047857" : "1px solid rgba(12, 12, 13,0.12)",
+                          background: problem.includes(fmt) ? "rgba(4, 120, 87,0.15)" : "rgba(12, 12, 13,0.03)",
+                          color: problem.includes(fmt) ? "#047857" : "#4b4b55",
                           cursor: "pointer",
                           transition: "all .15s ease",
                         }}
@@ -552,10 +552,10 @@ export default function AuditModal({
                   style={{
                     width: "100%",
                     padding: "10px 12px",
-                    background: "rgba(10, 10, 14, 0.7)",
-                    border: "1px solid rgba(255, 255, 255, 0.12)",
+                    background: "#ffffff",
+                    border: "1px solid rgba(12, 12, 13, 0.12)",
                     borderRadius: 8,
-                    color: "#fafafa",
+                    color: "#0c0c0d",
                     fontSize: 13.5,
                     outline: "none",
                     boxSizing: "border-box",
@@ -582,13 +582,13 @@ export default function AuditModal({
                     gap: 8,
                     padding: "12px 24px",
                     background: accent,
-                    color: "#04140d",
+                    color: "#ffffff",
                     fontWeight: 750,
                     fontSize: 14,
                     borderRadius: 9999,
                     border: "none",
                     cursor: submitting ? "wait" : "pointer",
-                    boxShadow: "0 4px 18px rgba(52, 211, 153, 0.35)",
+                    boxShadow: "0 4px 18px rgba(4, 120, 87, 0.35)",
                     transition: "all .15s ease",
                     fontFamily: "'Geist', sans-serif",
                   }}
@@ -598,16 +598,16 @@ export default function AuditModal({
                     : (isEn ? "Continue to Calendar & Select Slot →" : "Pokračovat na výběr termínu v kalendáři →")}
                 </button>
 
-                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: 6, marginTop: 4, paddingTop: 10, borderTop: "1px solid rgba(255, 255, 255, 0.08)" }}>
-                  <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 11, color: "#a1a1aa", fontFamily: "'Geist', sans-serif" }}>
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: 6, marginTop: 4, paddingTop: 10, borderTop: "1px solid rgba(12, 12, 13, 0.08)" }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 11, color: "#4b4b55", fontFamily: "'Geist', sans-serif" }}>
                     <span style={{ color: accent, fontWeight: 700 }}>✓</span>
                     <span>{isEn ? "20 min directly with engineer" : "20 min přímo s architektem"}</span>
                   </div>
-                  <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 11, color: "#a1a1aa", fontFamily: "'Geist', sans-serif" }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 11, color: "#4b4b55", fontFamily: "'Geist', sans-serif" }}>
                     <span style={{ color: accent, fontWeight: 700 }}>✓</span>
                     <span>{isEn ? "Zero sales pitch or slides" : "Žádný nátlak ani obecné slidy"}</span>
                   </div>
-                  <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 11, color: "#a1a1aa", fontFamily: "'Geist', sans-serif" }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 11, color: "#4b4b55", fontFamily: "'Geist', sans-serif" }}>
                     <span style={{ color: accent, fontWeight: 700 }}>✓</span>
                     <span>{isEn ? "A straight answer on whether it pays off" : "Na rovinu, jestli se to vyplatí"}</span>
                   </div>
@@ -619,7 +619,7 @@ export default function AuditModal({
           /* STEP 2: Calendly Inline Booking */
           <div>
             <div style={{ marginBottom: 16 }}>
-              <div style={{ display: "inline-flex", alignItems: "center", gap: 6, background: "rgba(52, 211, 153, 0.1)", border: "1px solid rgba(52, 211, 153, 0.3)", padding: "3px 8px", borderRadius: 4, marginBottom: 8 }}>
+              <div style={{ display: "inline-flex", alignItems: "center", gap: 6, background: "rgba(4, 120, 87, 0.1)", border: "1px solid rgba(4, 120, 87, 0.3)", padding: "3px 8px", borderRadius: 4, marginBottom: 8 }}>
                 <span style={{ width: 6, height: 6, borderRadius: "50%", background: accent }} />
                 <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: accent, fontWeight: 700, letterSpacing: ".06em", textTransform: "uppercase" }}>
                   {isEn ? "CONTACT SAVED · SELECT DATE & TIME" : "KONTAKT ULOŽEN · VYBERTE TERMÍN"}
@@ -631,13 +631,13 @@ export default function AuditModal({
                   fontSize: "clamp(20px, 2.4vw, 26px)",
                   fontWeight: 800,
                   letterSpacing: "-.02em",
-                  color: "#ffffff",
+                  color: "#0c0c0d",
                   margin: "0 0 6px",
                 }}
               >
                 {isEn ? `Thank you, ${firstName}! Pick your 20-min slot.` : `Díky, ${firstName}! Vyberte si termín hovoru.`}
               </h2>
-              <p style={{ color: "#a1a1aa", fontSize: 13, lineHeight: 1.5, margin: 0, fontFamily: "'Geist', sans-serif" }}>
+              <p style={{ color: "#4b4b55", fontSize: 13, lineHeight: 1.5, margin: 0, fontFamily: "'Geist', sans-serif" }}>
                 {isEn
                   ? `Your inquiry is saved in our system. Pick a date below to reserve a 20-minute slot.`
                   : `Vaše poptávka je zaevidována v administraci. Níže si prosím vyberte čas 20minutové konzultace, který vám nejlépe vyhovuje.`}
@@ -668,10 +668,10 @@ export default function AuditModal({
                 onClick={onClose}
                 style={{
                   padding: "8px 18px",
-                  background: "rgba(255, 255, 255, 0.06)",
-                  border: "1px solid rgba(255, 255, 255, 0.14)",
+                  background: "rgba(12, 12, 13, 0.06)",
+                  border: "1px solid rgba(12, 12, 13, 0.14)",
                   borderRadius: 9999,
-                  color: "#fafafa",
+                  color: "#0c0c0d",
                   fontFamily: "'Geist', sans-serif",
                   fontSize: 12.5,
                   cursor: "pointer",

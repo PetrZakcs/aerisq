@@ -821,14 +821,14 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
 
   return (
     <div className="sd sm gi" ref={rootRef} style={{ width: "100%" }}>
-      <div className="sd-window" style={{ background: "#0b0f0d", border: "1px solid rgba(255,255,255,0.12)", borderRadius: 16 }}>
+      <div className="sd-window" style={{ background: "#ffffff", border: "1px solid rgba(12, 12, 13,0.12)", borderRadius: 16 }}>
         {/* Top Window Bar with Operational Domain Tabs & Preset Switcher */}
-        <div className="sd-bar" style={{ display: "flex", flexDirection: "column", gap: 12, padding: "14px 18px", borderBottom: "1px solid rgba(255,255,255,0.08)", background: "rgba(255,255,255,0.02)" }}>
+        <div className="sd-bar" style={{ display: "flex", flexDirection: "column", gap: 12, padding: "14px 18px", borderBottom: "1px solid rgba(12, 12, 13,0.08)", background: "rgba(12, 12, 13,0.02)" }}>
           {/* Top Tier: Title & Client Preset Selector */}
           <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 12, width: "100%" }}>
             <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-              <span style={{ display: "inline-block", width: 8, height: 8, borderRadius: "50%", background: "#34d399", boxShadow: "0 0 8px rgba(52,211,153,0.6)" }} />
-              <span className="sd-bar-title" style={{ fontFamily: "'Geist', sans-serif", fontSize: 13.5, fontWeight: 700, color: "#fafafa" }}>
+              <span style={{ display: "inline-block", width: 8, height: 8, borderRadius: "50%", background: "#047857", boxShadow: "0 0 8px rgba(4, 120, 87,0.6)" }} />
+              <span className="sd-bar-title" style={{ fontFamily: "'Geist', sans-serif", fontSize: 13.5, fontWeight: 700, color: "#0c0c0d" }}>
                 {isEn ? "Resort Operations Suite · AerisQ" : "Operační systém resortu · AerisQ"}
               </span>
             </div>
@@ -845,9 +845,9 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
                     padding: "5px 10px",
                     borderRadius: 6,
                     border: "1px solid",
-                    borderColor: activePreset === "default" ? "rgba(52,211,153,0.5)" : "rgba(255,255,255,0.1)",
-                    background: activePreset === "default" ? "rgba(52,211,153,0.14)" : "rgba(255,255,255,0.02)",
-                    color: activePreset === "default" ? "#34d399" : "#a1a1aa",
+                    borderColor: activePreset === "default" ? "rgba(4, 120, 87,0.5)" : "rgba(12, 12, 13,0.1)",
+                    background: activePreset === "default" ? "rgba(4, 120, 87,0.14)" : "rgba(12, 12, 13,0.02)",
+                    color: activePreset === "default" ? "#047857" : "#4b4b55",
                     cursor: "pointer",
                     fontWeight: activePreset === "default" ? 700 : 500,
                     transition: "all .15s ease",
@@ -864,9 +864,9 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
                     padding: "5px 10px",
                     borderRadius: 6,
                     border: "1px solid",
-                    borderColor: activePreset === "custom" ? "rgba(52,211,153,0.6)" : "rgba(255,255,255,0.1)",
-                    background: activePreset === "custom" ? "rgba(52,211,153,0.18)" : "rgba(255,255,255,0.02)",
-                    color: activePreset === "custom" ? "#34d399" : "#a1a1aa",
+                    borderColor: activePreset === "custom" ? "rgba(4, 120, 87,0.6)" : "rgba(12, 12, 13,0.1)",
+                    background: activePreset === "custom" ? "rgba(4, 120, 87,0.18)" : "rgba(12, 12, 13,0.02)",
+                    color: activePreset === "custom" ? "#047857" : "#4b4b55",
                     cursor: "pointer",
                     fontWeight: activePreset === "custom" ? 700 : 500,
                     transition: "all .15s ease",
@@ -889,9 +889,9 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
                 padding: "7px 13px",
                 borderRadius: 8,
                 border: "1px solid",
-                borderColor: activeModule === "inbox" ? "rgba(52,211,153,0.4)" : "rgba(255,255,255,0.08)",
-                background: activeModule === "inbox" ? "rgba(52,211,153,0.12)" : "rgba(255,255,255,0.02)",
-                color: activeModule === "inbox" ? "#34d399" : "#a1a1aa",
+                borderColor: activeModule === "inbox" ? "rgba(4, 120, 87,0.4)" : "rgba(12, 12, 13,0.08)",
+                background: activeModule === "inbox" ? "rgba(4, 120, 87,0.12)" : "rgba(12, 12, 13,0.02)",
+                color: activeModule === "inbox" ? "#047857" : "#4b4b55",
                 cursor: "pointer",
                 fontWeight: 600,
                 whiteSpace: "nowrap",
@@ -911,9 +911,9 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
                 padding: "7px 13px",
                 borderRadius: 8,
                 border: "1px solid",
-                borderColor: activeModule === "kitchen" ? "rgba(52,211,153,0.4)" : "rgba(255,255,255,0.08)",
-                background: activeModule === "kitchen" ? "rgba(52,211,153,0.12)" : "rgba(255,255,255,0.02)",
-                color: activeModule === "kitchen" ? "#34d399" : "#a1a1aa",
+                borderColor: activeModule === "kitchen" ? "rgba(4, 120, 87,0.4)" : "rgba(12, 12, 13,0.08)",
+                background: activeModule === "kitchen" ? "rgba(4, 120, 87,0.12)" : "rgba(12, 12, 13,0.02)",
+                color: activeModule === "kitchen" ? "#047857" : "#4b4b55",
                 cursor: "pointer",
                 fontWeight: 600,
                 whiteSpace: "nowrap",
@@ -933,9 +933,9 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
                 padding: "7px 13px",
                 borderRadius: 8,
                 border: "1px solid",
-                borderColor: activeModule === "ops" ? "rgba(52,211,153,0.4)" : "rgba(255,255,255,0.08)",
-                background: activeModule === "ops" ? "rgba(52,211,153,0.12)" : "rgba(255,255,255,0.02)",
-                color: activeModule === "ops" ? "#34d399" : "#a1a1aa",
+                borderColor: activeModule === "ops" ? "rgba(4, 120, 87,0.4)" : "rgba(12, 12, 13,0.08)",
+                background: activeModule === "ops" ? "rgba(4, 120, 87,0.12)" : "rgba(12, 12, 13,0.02)",
+                color: activeModule === "ops" ? "#047857" : "#4b4b55",
                 cursor: "pointer",
                 fontWeight: 600,
                 whiteSpace: "nowrap",
@@ -955,9 +955,9 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
                 padding: "7px 13px",
                 borderRadius: 8,
                 border: "1px solid",
-                borderColor: activeModule === "events" ? "rgba(52,211,153,0.4)" : "rgba(255,255,255,0.08)",
-                background: activeModule === "events" ? "rgba(52,211,153,0.12)" : "rgba(255,255,255,0.02)",
-                color: activeModule === "events" ? "#34d399" : "#a1a1aa",
+                borderColor: activeModule === "events" ? "rgba(4, 120, 87,0.4)" : "rgba(12, 12, 13,0.08)",
+                background: activeModule === "events" ? "rgba(4, 120, 87,0.12)" : "rgba(12, 12, 13,0.02)",
+                color: activeModule === "events" ? "#047857" : "#4b4b55",
                 cursor: "pointer",
                 fontWeight: 600,
                 whiteSpace: "nowrap",
@@ -978,44 +978,44 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
             gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))",
             gap: 12,
             padding: "10px 18px",
-            background: "linear-gradient(90deg, rgba(52,211,153,0.06) 0%, rgba(52,211,153,0.02) 100%)",
-            borderBottom: "1px solid rgba(255,255,255,0.08)",
+            background: "linear-gradient(90deg, rgba(4, 120, 87,0.06) 0%, rgba(4, 120, 87,0.02) 100%)",
+            borderBottom: "1px solid rgba(12, 12, 13,0.08)",
           }}
         >
           <div>
-            <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#a1a1aa", textTransform: "uppercase", letterSpacing: ".04em" }}>
+            <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#4b4b55", textTransform: "uppercase", letterSpacing: ".04em" }}>
               {isEn ? "Weddings & Events" : "Svatby & akce"}
             </div>
             <div style={{ display: "flex", alignItems: "baseline", gap: 6, marginTop: 2 }}>
-              <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 14.5, fontWeight: 800, color: "#34d399" }}>{isEn ? "1 proposal" : "1 nabídka"}</span>
-              <span style={{ fontSize: 11, color: "#8e8e98" }}>{isEn ? "right after the inquiry" : "hned po poptávce"}</span>
+              <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 14.5, fontWeight: 800, color: "#047857" }}>{isEn ? "1 proposal" : "1 nabídka"}</span>
+              <span style={{ fontSize: 11, color: "#74747f" }}>{isEn ? "right after the inquiry" : "hned po poptávce"}</span>
             </div>
           </div>
           <div>
-            <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#a1a1aa", textTransform: "uppercase", letterSpacing: ".04em" }}>
+            <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#4b4b55", textTransform: "uppercase", letterSpacing: ".04em" }}>
               {isEn ? "Resort Size" : "Velikost resortu"}
             </div>
             <div style={{ display: "flex", alignItems: "baseline", gap: 6, marginTop: 2 }}>
-              <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 14.5, fontWeight: 800, color: "#fafafa" }}>{isEn ? "cca 30 rooms" : "cca 30 pokojů"}</span>
-              <span style={{ fontSize: 11, color: "#8e8e98" }}>{isEn ? "Dining & halls" : "Restaurace & sály"}</span>
+              <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 14.5, fontWeight: 800, color: "#0c0c0d" }}>{isEn ? "cca 30 rooms" : "cca 30 pokojů"}</span>
+              <span style={{ fontSize: 11, color: "#74747f" }}>{isEn ? "Dining & halls" : "Restaurace & sály"}</span>
             </div>
           </div>
           <div>
-            <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#a1a1aa", textTransform: "uppercase", letterSpacing: ".04em" }}>
+            <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#4b4b55", textTransform: "uppercase", letterSpacing: ".04em" }}>
               {isEn ? "Response Time (PMS)" : "Doba návrhu odpovědi"}
             </div>
             <div style={{ display: "flex", alignItems: "baseline", gap: 6, marginTop: 2 }}>
-              <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 14.5, fontWeight: 800, color: "#34d399" }}>{isEn ? "3 seconds" : "3 sekundy"}</span>
-              <span style={{ fontSize: 11, color: "#8e8e98" }}>{isEn ? "5 languages (EN, CS, DE, PL, IT)" : "5 jazyků (CS, EN, DE, PL, IT)"}</span>
+              <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 14.5, fontWeight: 800, color: "#047857" }}>{isEn ? "3 seconds" : "3 sekundy"}</span>
+              <span style={{ fontSize: 11, color: "#74747f" }}>{isEn ? "5 languages (EN, CS, DE, PL, IT)" : "5 jazyků (CS, EN, DE, PL, IT)"}</span>
             </div>
           </div>
           <div>
-            <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#a1a1aa", textTransform: "uppercase", letterSpacing: ".04em" }}>
+            <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#4b4b55", textTransform: "uppercase", letterSpacing: ".04em" }}>
               {isEn ? "Event Halls" : "Sály pro akce"}
             </div>
             <div style={{ display: "flex", alignItems: "baseline", gap: 6, marginTop: 2 }}>
-              <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 14.5, fontWeight: 800, color: "#fafafa" }}>{isEn ? "up to 150" : "do 150"}</span>
-              <span style={{ fontSize: 11, color: "#8e8e98" }}>{isEn ? "guests per event" : "lidí na akci"}</span>
+              <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 14.5, fontWeight: 800, color: "#0c0c0d" }}>{isEn ? "up to 150" : "do 150"}</span>
+              <span style={{ fontSize: 11, color: "#74747f" }}>{isEn ? "guests per event" : "lidí na akci"}</span>
             </div>
           </div>
         </div>
@@ -1067,7 +1067,7 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
                 {ready && (
                   <div className="gi-actions">
                     {isSent ? (
-                      <span className="gi-sent" style={{ color: "#34d399", fontWeight: 700 }}>
+                      <span className="gi-sent" style={{ color: "#047857", fontWeight: 700 }}>
                         {message.handoff
                           ? isEn ? "Sent and passed to manager" : "Odesláno a předáno vedoucí recepce"
                           : isEn ? "Approved and sent by front desk" : "Schváleno a odesláno recepcí"}
@@ -1078,8 +1078,8 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
                         className="gi-approve"
                         onClick={() => { setTouched(true); setSent((current) => ({ ...current, [message.key]: true })); }}
                         style={{
-                          background: "#34d399",
-                          color: "#04140d",
+                          background: "#047857",
+                          color: "#ffffff",
                           fontWeight: 700,
                           fontSize: 12.5,
                           padding: "8px 16px",
@@ -1132,7 +1132,7 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
                   className={i === deliveryIdx ? "sm-item is-active" : "sm-item"}
                   onClick={() => setDeliveryIdx(i)}
                 >
-                  <span className="gi-lang" aria-hidden="true" style={{ background: "rgba(52,211,153,0.15)", color: "#34d399" }}>
+                  <span className="gi-lang" aria-hidden="true" style={{ background: "rgba(4, 120, 87,0.15)", color: "#047857" }}>
                     OCR
                   </span>
                   <span className="sm-item-text">
@@ -1145,25 +1145,25 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
 
             {/* Central OCR Scanned Document & Extraction */}
             <div className="gi-view" style={{ padding: "18px 20px", display: "flex", flexDirection: "column", gap: 14 }}>
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", borderBottom: "1px solid rgba(255,255,255,0.08)", paddingBottom: 10 }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", borderBottom: "1px solid rgba(12, 12, 13,0.08)", paddingBottom: 10 }}>
                 <div>
-                  <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#34d399", textTransform: "uppercase", letterSpacing: ".06em" }}>
+                  <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#047857", textTransform: "uppercase", letterSpacing: ".06em" }}>
                     {isEn ? "Mobile Camera OCR · POS Stock Intake" : "Mobilní fotoaparát kuchaře · Příjemka Gastro POS"}
                   </div>
-                  <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 15, fontWeight: 700, color: "#fafafa" }}>
+                  <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 15, fontWeight: 700, color: "#0c0c0d" }}>
                     {activeDelivery.supplier}
                   </div>
                 </div>
-                <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#a1a1aa", background: "rgba(255,255,255,0.05)", padding: "3px 8px", borderRadius: 4 }}>
+                <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#4b4b55", background: "rgba(12, 12, 13,0.05)", padding: "3px 8px", borderRadius: 4 }}>
                   {activeDelivery.docNumber}
                 </span>
               </div>
 
               {/* Scanned Line Items Table */}
-              <div style={{ background: "rgba(0,0,0,0.3)", borderRadius: 10, border: "1px solid rgba(255,255,255,0.08)", overflowX: "auto", WebkitOverflowScrolling: "touch" }}>
+              <div style={{ background: "#f4f4f1", borderRadius: 10, border: "1px solid rgba(12, 12, 13,0.08)", overflowX: "auto", WebkitOverflowScrolling: "touch" }}>
                 <table style={{ width: "100%", minWidth: 490, borderCollapse: "collapse", fontSize: 12.5, fontFamily: "'Geist', sans-serif" }}>
                   <thead>
-                    <tr style={{ borderBottom: "1px solid rgba(255,255,255,0.08)", color: "#a1a1aa", textAlign: "left" }}>
+                    <tr style={{ borderBottom: "1px solid rgba(12, 12, 13,0.08)", color: "#4b4b55", textAlign: "left" }}>
                       <th style={{ padding: "8px 12px", fontWeight: 600, whiteSpace: "nowrap" }}>{isEn ? "Item / Specification" : "Položka / Surovina"}</th>
                       <th style={{ padding: "8px 12px", fontWeight: 600, whiteSpace: "nowrap" }}>{isEn ? "Delivered" : "Množství"}</th>
                       <th style={{ padding: "8px 12px", fontWeight: 600, whiteSpace: "nowrap" }}>{isEn ? "Unit Price" : "Jedn. cena"}</th>
@@ -1173,15 +1173,15 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
                   </thead>
                   <tbody>
                     {activeDelivery.items.map((row, rIdx) => (
-                      <tr key={rIdx} style={{ borderBottom: "1px solid rgba(255,255,255,0.04)" }}>
-                        <td style={{ padding: "8px 12px", color: "#fafafa", fontWeight: 500, whiteSpace: "nowrap" }}>
-                          <span style={{ display: "inline-block", width: 6, height: 6, borderRadius: "50%", background: "#34d399", marginRight: 8 }} />
+                      <tr key={rIdx} style={{ borderBottom: "1px solid rgba(12, 12, 13,0.04)" }}>
+                        <td style={{ padding: "8px 12px", color: "#0c0c0d", fontWeight: 500, whiteSpace: "nowrap" }}>
+                          <span style={{ display: "inline-block", width: 6, height: 6, borderRadius: "50%", background: "#047857", marginRight: 8 }} />
                           {text(row.name)}
                         </td>
-                        <td style={{ padding: "8px 12px", fontFamily: "'Geist Mono', monospace", color: "#e4e4e7", whiteSpace: "nowrap" }}>{row.qty}</td>
-                        <td style={{ padding: "8px 12px", fontFamily: "'Geist Mono', monospace", color: "#a1a1aa", whiteSpace: "nowrap" }}>{row.unitPrice}</td>
-                        <td style={{ padding: "8px 12px", fontFamily: "'Geist Mono', monospace", color: "#a1a1aa", whiteSpace: "nowrap" }}>{row.vat}</td>
-                        <td style={{ padding: "8px 12px", fontFamily: "'Geist Mono', monospace", color: "#fafafa", textAlign: "right", fontWeight: 600, whiteSpace: "nowrap" }}>{row.total}</td>
+                        <td style={{ padding: "8px 12px", fontFamily: "'Geist Mono', monospace", color: "#4b4b55", whiteSpace: "nowrap" }}>{row.qty}</td>
+                        <td style={{ padding: "8px 12px", fontFamily: "'Geist Mono', monospace", color: "#4b4b55", whiteSpace: "nowrap" }}>{row.unitPrice}</td>
+                        <td style={{ padding: "8px 12px", fontFamily: "'Geist Mono', monospace", color: "#4b4b55", whiteSpace: "nowrap" }}>{row.vat}</td>
+                        <td style={{ padding: "8px 12px", fontFamily: "'Geist Mono', monospace", color: "#0c0c0d", textAlign: "right", fontWeight: 600, whiteSpace: "nowrap" }}>{row.total}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -1192,12 +1192,12 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10 }}>
                 <div style={{ display: "flex", gap: 14 }}>
                   <div>
-                    <span style={{ fontSize: 11, color: "#a1a1aa", textTransform: "uppercase" }}>{isEn ? "Total excl. VAT" : "Celkem bez DPH"}: </span>
-                    <strong style={{ fontFamily: "'Geist Mono', monospace", color: "#fafafa" }}>{activeDelivery.subtotal}</strong>
+                    <span style={{ fontSize: 11, color: "#4b4b55", textTransform: "uppercase" }}>{isEn ? "Total excl. VAT" : "Celkem bez DPH"}: </span>
+                    <strong style={{ fontFamily: "'Geist Mono', monospace", color: "#0c0c0d" }}>{activeDelivery.subtotal}</strong>
                   </div>
                   <div>
-                    <span style={{ fontSize: 11, color: "#a1a1aa", textTransform: "uppercase" }}>{isEn ? "Total incl. VAT" : "Celkem s DPH"}: </span>
-                    <strong style={{ fontFamily: "'Geist Mono', monospace", color: "#34d399" }}>{activeDelivery.totalWithVat}</strong>
+                    <span style={{ fontSize: 11, color: "#4b4b55", textTransform: "uppercase" }}>{isEn ? "Total incl. VAT" : "Celkem s DPH"}: </span>
+                    <strong style={{ fontFamily: "'Geist Mono', monospace", color: "#047857" }}>{activeDelivery.totalWithVat}</strong>
                   </div>
                 </div>
               </div>
@@ -1212,7 +1212,7 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
               {/* Action Button */}
               <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 12, marginTop: 4 }}>
                 {isDelivConfirmed ? (
-                  <span style={{ fontFamily: "'Geist', sans-serif", fontSize: 13, fontWeight: 700, color: "#34d399" }}>
+                  <span style={{ fontFamily: "'Geist', sans-serif", fontSize: 13, fontWeight: 700, color: "#047857" }}>
                     {isEn ? "Stock receipt booked in POS · Quantities live for dining floor" : "Příjemka zaúčtována do skladu POS · Zásoby synchronizovány s placem"}
                   </span>
                 ) : (
@@ -1220,8 +1220,8 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
                     type="button"
                     onClick={() => setDeliveryConfirmed((c) => ({ ...c, [activeDelivery.key]: true }))}
                     style={{
-                      background: "#34d399",
-                      color: "#04140d",
+                      background: "#047857",
+                      color: "#ffffff",
                       fontWeight: 700,
                       fontSize: 12.5,
                       padding: "8px 18px",
@@ -1233,7 +1233,7 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
                     {isEn ? "Sign off receipt to POS inventory" : "Schválit příjemku k zápisu do pokladního skladu"}
                   </button>
                 )}
-                <span style={{ fontSize: 11.5, color: "#a1a1aa" }}>
+                <span style={{ fontSize: 11.5, color: "#4b4b55" }}>
                   {isEn ? "Chef signs off before inventory commit" : "Kuchař zkontroluje před zápisem do skladu"}
                 </span>
               </div>
@@ -1258,7 +1258,7 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
               </div>
               <div>
                 <dt>{isEn ? "OCR Confidence" : "Spolehlivost vytěžení"}</dt>
-                <dd style={{ color: "#34d399", fontWeight: 600 }}>100 % (čitelné řádky dokladu)</dd>
+                <dd style={{ color: "#047857", fontWeight: 600 }}>100 % (čitelné řádky dokladu)</dd>
               </div>
               <div>
                 <dt>{isEn ? "POS sync" : "Napojení na pokladnu"}</dt>
@@ -1282,7 +1282,7 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
                   className={i === opsIdx ? "sm-item is-active" : "sm-item"}
                   onClick={() => setOpsIdx(i)}
                 >
-                  <span className="gi-lang" aria-hidden="true" style={{ background: "rgba(52,211,153,0.15)", color: "#34d399" }}>
+                  <span className="gi-lang" aria-hidden="true" style={{ background: "rgba(4, 120, 87,0.15)", color: "#047857" }}>
                     RST
                   </span>
                   <span className="sm-item-text">
@@ -1295,49 +1295,49 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
 
             {/* Central Capacity & Shift Dispatch Cockpit */}
             <div className="gi-view" style={{ padding: "18px 20px", display: "flex", flexDirection: "column", gap: 14 }}>
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", borderBottom: "1px solid rgba(255,255,255,0.08)", paddingBottom: 10 }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", borderBottom: "1px solid rgba(12, 12, 13,0.08)", paddingBottom: 10 }}>
                 <div>
-                  <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#34d399", textTransform: "uppercase", letterSpacing: ".06em" }}>
+                  <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#047857", textTransform: "uppercase", letterSpacing: ".06em" }}>
                     {isEn ? "Predictive Capacity & Roster Engine" : "Předpověď obsazenosti & Plánovač směn"}
                   </div>
-                  <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 15, fontWeight: 700, color: "#fafafa" }}>
+                  <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 15, fontWeight: 700, color: "#0c0c0d" }}>
                     {text(activeOps.dayLabel)}
                   </div>
                 </div>
-                <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#34d399", background: "rgba(52,211,153,0.1)", border: "1px solid rgba(52,211,153,0.3)", padding: "3px 8px", borderRadius: 4 }}>
+                <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#047857", background: "rgba(4, 120, 87,0.1)", border: "1px solid rgba(4, 120, 87,0.3)", padding: "3px 8px", borderRadius: 4 }}>
                   {activeOps.hotelOccupancy} {isEn ? "Hotel Booked" : "Obsazenost hotelu"}
                 </span>
               </div>
 
               {/* 3 Capacity Metric Chips */}
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", gap: 8 }}>
-                <div style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 8, padding: "10px 12px" }}>
-                  <div style={{ fontSize: 11, color: "#a1a1aa", textTransform: "uppercase" }}>{isEn ? "Room Booking" : "Rezervace pokojů"}</div>
-                  <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 14, fontWeight: 700, color: "#fafafa", marginTop: 2 }}>{activeOps.hotelRooms}</div>
+                <div style={{ background: "rgba(12, 12, 13,0.03)", border: "1px solid rgba(12, 12, 13,0.08)", borderRadius: 8, padding: "10px 12px" }}>
+                  <div style={{ fontSize: 11, color: "#4b4b55", textTransform: "uppercase" }}>{isEn ? "Room Booking" : "Rezervace pokojů"}</div>
+                  <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 14, fontWeight: 700, color: "#0c0c0d", marginTop: 2 }}>{activeOps.hotelRooms}</div>
                 </div>
-                <div style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 8, padding: "10px 12px" }}>
-                  <div style={{ fontSize: 11, color: "#a1a1aa", textTransform: "uppercase" }}>{isEn ? "Dining Covers" : "Restaurace večeře"}</div>
-                  <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 14, fontWeight: 700, color: "#fafafa", marginTop: 2 }}>{activeOps.restaurantCovers}</div>
+                <div style={{ background: "rgba(12, 12, 13,0.03)", border: "1px solid rgba(12, 12, 13,0.08)", borderRadius: 8, padding: "10px 12px" }}>
+                  <div style={{ fontSize: 11, color: "#4b4b55", textTransform: "uppercase" }}>{isEn ? "Dining Covers" : "Restaurace večeře"}</div>
+                  <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 14, fontWeight: 700, color: "#0c0c0d", marginTop: 2 }}>{activeOps.restaurantCovers}</div>
                 </div>
-                <div style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 8, padding: "10px 12px" }}>
-                  <div style={{ fontSize: 11, color: "#a1a1aa", textTransform: "uppercase" }}>{isEn ? "Peak Service Window" : "Provozní špička"}</div>
-                  <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 14, fontWeight: 700, color: "#34d399", marginTop: 2 }}>{activeOps.peakHour}</div>
+                <div style={{ background: "rgba(12, 12, 13,0.03)", border: "1px solid rgba(12, 12, 13,0.08)", borderRadius: 8, padding: "10px 12px" }}>
+                  <div style={{ fontSize: 11, color: "#4b4b55", textTransform: "uppercase" }}>{isEn ? "Peak Service Window" : "Provozní špička"}</div>
+                  <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 14, fontWeight: 700, color: "#047857", marginTop: 2 }}>{activeOps.peakHour}</div>
                 </div>
               </div>
 
               {/* Shift Roster Recommendations */}
               <div>
-                <div style={{ fontSize: 11, fontFamily: "'Geist Mono', monospace", color: "#a1a1aa", textTransform: "uppercase", marginBottom: 6 }}>
+                <div style={{ fontSize: 11, fontFamily: "'Geist Mono', monospace", color: "#4b4b55", textTransform: "uppercase", marginBottom: 6 }}>
                   {isEn ? "Algorithmic Shift Allocation (No Overtime / Zero Bottlenecks):" : "Navržený rozpis směn (optimální obsluha bez prostojů):"}
                 </div>
                 <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
                   {activeOps.shifts.map((s, sIdx) => (
-                    <div key={sIdx} style={{ background: "rgba(0,0,0,0.25)", border: "1px solid rgba(255,255,255,0.06)", borderRadius: 6, padding: "8px 12px", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 8 }}>
+                    <div key={sIdx} style={{ background: "#f4f4f1", border: "1px solid rgba(12, 12, 13,0.06)", borderRadius: 6, padding: "8px 12px", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 8 }}>
                       <div>
-                        <strong style={{ fontSize: 12.5, color: "#fafafa", marginRight: 8 }}>{text(s.role)}:</strong>
-                        <span style={{ fontSize: 12, color: "#a1a1aa" }}>{text(s.desc)}</span>
+                        <strong style={{ fontSize: 12.5, color: "#0c0c0d", marginRight: 8 }}>{text(s.role)}:</strong>
+                        <span style={{ fontSize: 12, color: "#4b4b55" }}>{text(s.desc)}</span>
                       </div>
-                      <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 12, fontWeight: 600, color: "#34d399", background: "rgba(52,211,153,0.1)", padding: "2px 8px", borderRadius: 4 }}>
+                      <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 12, fontWeight: 600, color: "#047857", background: "rgba(4, 120, 87,0.1)", padding: "2px 8px", borderRadius: 4 }}>
                         {s.count}
                       </span>
                     </div>
@@ -1346,15 +1346,15 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
               </div>
 
               {/* Pre-arrival Wellness & Ancillary Upsell Banner */}
-              <div style={{ background: "rgba(52,211,153,0.06)", border: "1px solid rgba(52,211,153,0.2)", borderRadius: 8, padding: "10px 14px", fontSize: 12, color: "#d1fae5", lineHeight: 1.5 }}>
-                <strong style={{ color: "#34d399", marginRight: 6 }}>{isEn ? "Automated Ancillary Upsell:" : "Chytrý upsell wellness & degustačních stolů:"}</strong>
+              <div style={{ background: "rgba(4, 120, 87,0.06)", border: "1px solid rgba(4, 120, 87,0.2)", borderRadius: 8, padding: "10px 14px", fontSize: 12, color: "#d1fae5", lineHeight: 1.5 }}>
+                <strong style={{ color: "#047857", marginRight: 6 }}>{isEn ? "Automated Ancillary Upsell:" : "Chytrý upsell wellness & degustačních stolů:"}</strong>
                 {text(activeOps.upsellConfirmed)}
               </div>
 
               {/* Action Button */}
               <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 12, marginTop: 4 }}>
                 {isOpsApproved ? (
-                  <span style={{ fontFamily: "'Geist', sans-serif", fontSize: 13, fontWeight: 700, color: "#34d399" }}>
+                  <span style={{ fontFamily: "'Geist', sans-serif", fontSize: 13, fontWeight: 700, color: "#047857" }}>
                     {isEn ? "Shift roster published to team · Order draft sent to suppliers" : "Směny potvrzeny a rozeslány týmu · Nákupní seznam odeslán dodavatelům"}
                   </span>
                 ) : (
@@ -1362,8 +1362,8 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
                     type="button"
                     onClick={() => setOpsApproved((o) => ({ ...o, [activeOps.key]: true }))}
                     style={{
-                      background: "#34d399",
-                      color: "#04140d",
+                      background: "#047857",
+                      color: "#ffffff",
                       fontWeight: 700,
                       fontSize: 12.5,
                       padding: "8px 18px",
@@ -1375,7 +1375,7 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
                     {isEn ? "Approve shifts and submit procurement list" : "Potvrdit rozpis směn a odeslat nákup surovin"}
                   </button>
                 )}
-                <span style={{ fontSize: 11.5, color: "#a1a1aa" }}>
+                <span style={{ fontSize: 11.5, color: "#4b4b55" }}>
                   {isEn ? "Manager signs off roster before staff notification" : "Vedoucí provozu autorizuje rozpis před odesláním"}
                 </span>
               </div>
@@ -1392,7 +1392,7 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
               </div>
               <div>
                 <dt>{isEn ? "Procurement list" : "Doporučený nákup surovin"}</dt>
-                <dd style={{ fontSize: 11.5, color: "#e4e4e7", lineHeight: 1.5 }}>
+                <dd style={{ fontSize: 11.5, color: "#4b4b55", lineHeight: 1.5 }}>
                   {activeOps.shoppingList.map((item, idx) => (
                     <div key={idx}>• {text(item)}</div>
                   ))}
@@ -1404,7 +1404,7 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
               </div>
               <div>
                 <dt>{isEn ? "Wellness uptake" : "Využití wellness"}</dt>
-                <dd style={{ color: "#34d399", fontWeight: 600 }}>{activeOps.wellnessUsage}</dd>
+                <dd style={{ color: "#047857", fontWeight: 600 }}>{activeOps.wellnessUsage}</dd>
               </div>
             </dl>
           </div>
@@ -1428,8 +1428,8 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
                     className="gi-lang"
                     aria-hidden="true"
                     style={{
-                      background: i === 0 ? "rgba(52,211,153,0.15)" : i === 1 ? "rgba(244,114,182,0.15)" : "rgba(96,165,250,0.15)",
-                      color: i === 0 ? "#34d399" : i === 1 ? "#f472b6" : "#60a5fa",
+                      background: i === 0 ? "rgba(4, 120, 87,0.15)" : i === 1 ? "rgba(244,114,182,0.15)" : "rgba(96,165,250,0.15)",
+                      color: i === 0 ? "#047857" : i === 1 ? "#f472b6" : "#60a5fa",
                       fontSize: 10,
                       fontWeight: 800,
                     }}
@@ -1447,20 +1447,20 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
             {/* Central Event Orchestration Workspace */}
             <div className="gi-view" style={{ padding: "18px 20px", display: "flex", flexDirection: "column", gap: 14 }}>
               {/* Event Header Card */}
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", borderBottom: "1px solid rgba(255,255,255,0.08)", paddingBottom: 10, flexWrap: "wrap", gap: 8 }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", borderBottom: "1px solid rgba(12, 12, 13,0.08)", paddingBottom: 10, flexWrap: "wrap", gap: 8 }}>
                 <div>
-                  <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#34d399", textTransform: "uppercase", letterSpacing: ".06em" }}>
+                  <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#047857", textTransform: "uppercase", letterSpacing: ".06em" }}>
                     {text(activeEvent.badge)} · {text(activeEvent.dateRange)}
                   </div>
-                  <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 16, fontWeight: 700, color: "#fafafa" }}>
+                  <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 16, fontWeight: 700, color: "#0c0c0d" }}>
                     {activeEvent.client}
                   </div>
-                  <div style={{ fontSize: 12, color: "#a1a1aa", marginTop: 2 }}>
-                    {isEn ? "Lead contact: " : "Objednatel / kontakt: "}<span style={{ color: "#e4e4e7" }}>{activeEvent.contactPerson}</span>
+                  <div style={{ fontSize: 12, color: "#4b4b55", marginTop: 2 }}>
+                    {isEn ? "Lead contact: " : "Objednatel / kontakt: "}<span style={{ color: "#4b4b55" }}>{activeEvent.contactPerson}</span>
                   </div>
                 </div>
                 <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                  <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#34d399", background: "rgba(52,211,153,0.1)", border: "1px solid rgba(52,211,153,0.3)", padding: "4px 8px", borderRadius: 4 }}>
+                  <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#047857", background: "rgba(4, 120, 87,0.1)", border: "1px solid rgba(4, 120, 87,0.3)", padding: "4px 8px", borderRadius: 4 }}>
                     {text(activeEvent.depositStatus)}
                   </span>
                 </div>
@@ -1468,27 +1468,27 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
 
               {/* Live Metric Strip (Dynamic with Chaos Sim) */}
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(130px, 1fr))", gap: 8 }}>
-                <div style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 8, padding: "8px 12px" }}>
-                  <div style={{ fontSize: 10.5, color: "#a1a1aa", textTransform: "uppercase" }}>{isEn ? "Guests / Covers" : "Počet hostů"}</div>
-                  <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 13.5, fontWeight: 700, color: isEventChaos && activeEvent.chaos ? "#fbbf24" : "#fafafa", marginTop: 2 }}>
+                <div style={{ background: "rgba(12, 12, 13,0.03)", border: "1px solid rgba(12, 12, 13,0.08)", borderRadius: 8, padding: "8px 12px" }}>
+                  <div style={{ fontSize: 10.5, color: "#4b4b55", textTransform: "uppercase" }}>{isEn ? "Guests / Covers" : "Počet hostů"}</div>
+                  <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 13.5, fontWeight: 700, color: isEventChaos && activeEvent.chaos ? "#fbbf24" : "#0c0c0d", marginTop: 2 }}>
                     {isEventChaos && activeEvent.chaos ? activeEvent.chaos.paxAfter : activeEvent.pax}
                   </div>
                 </div>
-                <div style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 8, padding: "8px 12px" }}>
-                  <div style={{ fontSize: 10.5, color: "#a1a1aa", textTransform: "uppercase" }}>{isEn ? "Room allotment" : "Kapacita pokojů"}</div>
-                  <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 13.5, fontWeight: 700, color: isEventChaos && activeEvent.chaos ? "#fbbf24" : "#fafafa", marginTop: 2 }}>
+                <div style={{ background: "rgba(12, 12, 13,0.03)", border: "1px solid rgba(12, 12, 13,0.08)", borderRadius: 8, padding: "8px 12px" }}>
+                  <div style={{ fontSize: 10.5, color: "#4b4b55", textTransform: "uppercase" }}>{isEn ? "Room allotment" : "Kapacita pokojů"}</div>
+                  <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 13.5, fontWeight: 700, color: isEventChaos && activeEvent.chaos ? "#fbbf24" : "#0c0c0d", marginTop: 2 }}>
                     {isEventChaos && activeEvent.chaos ? "20 pokojů (+2)" : activeEvent.roomsCount}
                   </div>
                 </div>
-                <div style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 8, padding: "8px 12px" }}>
-                  <div style={{ fontSize: 10.5, color: "#a1a1aa", textTransform: "uppercase" }}>{isEn ? "Calculated budget" : "Rozpočet akce"}</div>
-                  <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 13.5, fontWeight: 700, color: isEventChaos && activeEvent.chaos ? "#34d399" : "#fafafa", marginTop: 2 }}>
+                <div style={{ background: "rgba(12, 12, 13,0.03)", border: "1px solid rgba(12, 12, 13,0.08)", borderRadius: 8, padding: "8px 12px" }}>
+                  <div style={{ fontSize: 10.5, color: "#4b4b55", textTransform: "uppercase" }}>{isEn ? "Calculated budget" : "Rozpočet akce"}</div>
+                  <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 13.5, fontWeight: 700, color: isEventChaos && activeEvent.chaos ? "#047857" : "#0c0c0d", marginTop: 2 }}>
                     {isEventChaos && activeEvent.chaos ? activeEvent.chaos.budgetAfter : activeEvent.budgetTotal}
                   </div>
                 </div>
-                <div style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 8, padding: "8px 12px" }}>
-                  <div style={{ fontSize: 10.5, color: "#a1a1aa", textTransform: "uppercase" }}>{isEn ? "BEO Status" : "Stav schválení"}</div>
-                  <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 12, fontWeight: 700, color: isEventApproved ? "#34d399" : "#f59e0b", marginTop: 3 }}>
+                <div style={{ background: "rgba(12, 12, 13,0.03)", border: "1px solid rgba(12, 12, 13,0.08)", borderRadius: 8, padding: "8px 12px" }}>
+                  <div style={{ fontSize: 10.5, color: "#4b4b55", textTransform: "uppercase" }}>{isEn ? "BEO Status" : "Stav schválení"}</div>
+                  <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 12, fontWeight: 700, color: isEventApproved ? "#047857" : "#f59e0b", marginTop: 3 }}>
                     {isEventApproved ? (isEn ? "APPROVED" : "SCHVÁLENO") : (isEn ? "DRAFT PENDING" : "K AUTORIZACI")}
                   </div>
                 </div>
@@ -1498,8 +1498,8 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
               {activeEvent.chaos && (
                 <div
                   style={{
-                    background: isEventChaos ? "rgba(245,158,11,0.08)" : "rgba(255,255,255,0.02)",
-                    border: isEventChaos ? "1px solid rgba(245,158,11,0.4)" : "1px solid rgba(255,255,255,0.1)",
+                    background: isEventChaos ? "rgba(245,158,11,0.08)" : "rgba(12, 12, 13,0.02)",
+                    border: isEventChaos ? "1px solid rgba(245,158,11,0.4)" : "1px solid rgba(12, 12, 13,0.1)",
                     borderRadius: 10,
                     padding: 14,
                     transition: "all .2s ease",
@@ -1514,14 +1514,14 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
                           fontWeight: 700,
                           padding: "2px 7px",
                           borderRadius: 4,
-                          background: isEventChaos ? "rgba(245,158,11,0.25)" : "rgba(255,255,255,0.06)",
-                          color: isEventChaos ? "#fbbf24" : "#a1a1aa",
-                          border: isEventChaos ? "1px solid rgba(245,158,11,0.5)" : "1px solid rgba(255,255,255,0.1)",
+                          background: isEventChaos ? "rgba(245,158,11,0.25)" : "rgba(12, 12, 13,0.06)",
+                          color: isEventChaos ? "#fbbf24" : "#4b4b55",
+                          border: isEventChaos ? "1px solid rgba(245,158,11,0.5)" : "1px solid rgba(12, 12, 13,0.1)",
                         }}
                       >
                         [TEST KRIZOVÉ ZMĚNY · 3 HODINY PŘED AKCÍ]
                       </span>
-                      <span style={{ fontSize: 12.5, fontWeight: 600, color: "#fafafa" }}>
+                      <span style={{ fontSize: 12.5, fontWeight: 600, color: "#0c0c0d" }}>
                         {text(activeEvent.chaos.crisisTitle)}
                       </span>
                     </div>
@@ -1536,9 +1536,9 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
                         padding: "6px 14px",
                         borderRadius: 6,
                         cursor: "pointer",
-                        border: isEventChaos ? "1px solid rgba(245,158,11,0.4)" : "1px solid rgba(52,211,153,0.4)",
-                        background: isEventChaos ? "rgba(245,158,11,0.18)" : "rgba(52,211,153,0.12)",
-                        color: isEventChaos ? "#fbbf24" : "#34d399",
+                        border: isEventChaos ? "1px solid rgba(245,158,11,0.4)" : "1px solid rgba(4, 120, 87,0.4)",
+                        background: isEventChaos ? "rgba(245,158,11,0.18)" : "rgba(4, 120, 87,0.12)",
+                        color: isEventChaos ? "#fbbf24" : "#047857",
                         transition: "all .15s ease",
                       }}
                     >
@@ -1546,7 +1546,7 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
                     </button>
                   </div>
 
-                  <p style={{ fontSize: 12, color: "#a1a1aa", margin: "8px 0 0 0", lineHeight: 1.45 }}>
+                  <p style={{ fontSize: 12, color: "#4b4b55", margin: "8px 0 0 0", lineHeight: 1.45 }}>
                     {text(activeEvent.chaos.crisisDesc)}
                   </p>
 
@@ -1556,19 +1556,19 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
                       <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: "#fbbf24", textTransform: "uppercase", letterSpacing: ".04em", marginBottom: 2 }}>
                         {isEn ? "Automatic real-time sync across departments (3 seconds):" : "Automatická synchronizace hotelových středisek v reálném čase (3 sekundy):"}
                       </div>
-                      <div style={{ fontSize: 11.5, color: "#e4e4e7", display: "flex", alignItems: "flex-start", gap: 8, background: "rgba(0,0,0,0.25)", padding: "6px 10px", borderRadius: 6 }}>
-                        <span style={{ fontFamily: "'Geist Mono', monospace", color: "#34d399", fontWeight: 700, flexShrink: 0 }}>[PMS PREVIO]</span>
+                      <div style={{ fontSize: 11.5, color: "#4b4b55", display: "flex", alignItems: "flex-start", gap: 8, background: "#f4f4f1", padding: "6px 10px", borderRadius: 6 }}>
+                        <span style={{ fontFamily: "'Geist Mono', monospace", color: "#047857", fontWeight: 700, flexShrink: 0 }}>[PMS PREVIO]</span>
                         <span>{text(activeEvent.chaos.pmsAction)}</span>
                       </div>
-                      <div style={{ fontSize: 11.5, color: "#e4e4e7", display: "flex", alignItems: "flex-start", gap: 8, background: "rgba(0,0,0,0.25)", padding: "6px 10px", borderRadius: 6 }}>
+                      <div style={{ fontSize: 11.5, color: "#4b4b55", display: "flex", alignItems: "flex-start", gap: 8, background: "#f4f4f1", padding: "6px 10px", borderRadius: 6 }}>
                         <span style={{ fontFamily: "'Geist Mono', monospace", color: "#fbbf24", fontWeight: 700, flexShrink: 0 }}>[KUCHYŇ F&B]</span>
                         <span>{text(activeEvent.chaos.kitchenAction)}</span>
                       </div>
-                      <div style={{ fontSize: 11.5, color: "#e4e4e7", display: "flex", alignItems: "flex-start", gap: 8, background: "rgba(0,0,0,0.25)", padding: "6px 10px", borderRadius: 6 }}>
+                      <div style={{ fontSize: 11.5, color: "#4b4b55", display: "flex", alignItems: "flex-start", gap: 8, background: "#f4f4f1", padding: "6px 10px", borderRadius: 6 }}>
                         <span style={{ fontFamily: "'Geist Mono', monospace", color: "#60a5fa", fontWeight: 700, flexShrink: 0 }}>[POHODA ERP]</span>
                         <span>{text(activeEvent.chaos.billingAction)}</span>
                       </div>
-                      <div style={{ fontSize: 11.5, color: "#e4e4e7", display: "flex", alignItems: "flex-start", gap: 8, background: "rgba(0,0,0,0.25)", padding: "6px 10px", borderRadius: 6 }}>
+                      <div style={{ fontSize: 11.5, color: "#4b4b55", display: "flex", alignItems: "flex-start", gap: 8, background: "#f4f4f1", padding: "6px 10px", borderRadius: 6 }}>
                         <span style={{ fontFamily: "'Geist Mono', monospace", color: "#a78bfa", fontWeight: 700, flexShrink: 0 }}>[SMS KLIENT]</span>
                         <span>{text(activeEvent.chaos.guestSmsAction)}</span>
                       </div>
@@ -1579,8 +1579,8 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
 
               {/* Alert pill if present and not simulating chaos */}
               {!isEventChaos && activeEvent.aiChangeAlert && (
-                <div style={{ background: "rgba(52,211,153,0.06)", border: "1px solid rgba(52,211,153,0.25)", borderRadius: 8, padding: "8px 12px", display: "flex", alignItems: "flex-start", gap: 8 }}>
-                  <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#34d399", fontWeight: 700 }}>[AUTODETEKCE ZMĚN]</span>
+                <div style={{ background: "rgba(4, 120, 87,0.06)", border: "1px solid rgba(4, 120, 87,0.25)", borderRadius: 8, padding: "8px 12px", display: "flex", alignItems: "flex-start", gap: 8 }}>
+                  <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#047857", fontWeight: 700 }}>[AUTODETEKCE ZMĚN]</span>
                   <span style={{ fontSize: 12, color: "#d1fae5" }}>{text(activeEvent.aiChangeAlert)}</span>
                 </div>
               )}
@@ -1588,10 +1588,10 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
               {/* Section 1: Multichannel Chrono-Stream (Calls, Meet, Emails) */}
               <div>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 8 }}>
-                  <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#a1a1aa", textTransform: "uppercase", letterSpacing: ".06em" }}>
+                  <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#4b4b55", textTransform: "uppercase", letterSpacing: ".06em" }}>
                     {isEn ? "1. Multichannel Communication Stream (Calls, Meet, Emails)" : "1. Sjednocená komunikace z hovorů, Meetu a e-mailů"}
                   </div>
-                  <span style={{ fontSize: 11, color: "#8e8e98" }}>
+                  <span style={{ fontSize: 11, color: "#74747f" }}>
                     {isEn ? "Audio transcriptions & rooming lists" : "Přepisy audia & rooming listy"}
                   </span>
                 </div>
@@ -1601,8 +1601,8 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
                     <div
                       key={idx}
                       style={{
-                        background: "rgba(0,0,0,0.3)",
-                        border: "1px solid rgba(255,255,255,0.06)",
+                        background: "#f4f4f1",
+                        border: "1px solid rgba(12, 12, 13,0.06)",
                         borderRadius: 8,
                         padding: "10px 12px",
                         display: "flex",
@@ -1619,13 +1619,11 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
                               fontWeight: 800,
                               padding: "2px 6px",
                               borderRadius: 4,
-                              background:
-                                item.channelTag === "TEL" ? "rgba(52,211,153,0.15)"
+                              background: item.channelTag === "TEL" ? "rgba(4, 120, 87,0.15)"
                                 : item.channelTag === "MEET" ? "rgba(96,165,250,0.15)"
                                 : item.channelTag === "BANK" ? "rgba(245,158,11,0.15)"
                                 : "rgba(255,255,255,0.08)",
-                              color:
-                                item.channelTag === "TEL" ? "#34d399"
+                              color: item.channelTag === "TEL" ? "#047857"
                                 : item.channelTag === "MEET" ? "#60a5fa"
                                 : item.channelTag === "BANK" ? "#fbbf24"
                                 : "#e4e4e7",
@@ -1633,19 +1631,19 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
                           >
                             [{item.channelTag}]
                           </span>
-                          <span style={{ fontSize: 12, fontWeight: 600, color: "#fafafa" }}>
+                          <span style={{ fontSize: 12, fontWeight: 600, color: "#0c0c0d" }}>
                             {text(item.channelLabel)}
                           </span>
-                          <span style={{ fontSize: 11, color: "#a1a1aa" }}>
+                          <span style={{ fontSize: 11, color: "#4b4b55" }}>
                             ({item.sender})
                           </span>
                         </div>
-                        <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: "#8e8e98" }}>
+                        <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: "#74747f" }}>
                           {text(item.timestamp)}
                         </span>
                       </div>
 
-                      <p style={{ fontSize: 12, color: "#d4d4d8", margin: 0, fontStyle: "italic", lineHeight: 1.4 }}>
+                      <p style={{ fontSize: 12, color: "#4b4b55", margin: 0, fontStyle: "italic", lineHeight: 1.4 }}>
                         {text(item.excerpt)}
                       </p>
 
@@ -1656,9 +1654,9 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
                             style={{
                               fontFamily: "'Geist Mono', monospace",
                               fontSize: 10.5,
-                              color: "#34d399",
-                              background: "rgba(52,211,153,0.08)",
-                              border: "1px solid rgba(52,211,153,0.2)",
+                              color: "#047857",
+                              background: "rgba(4, 120, 87,0.08)",
+                              border: "1px solid rgba(4, 120, 87,0.2)",
                               padding: "1px 6px",
                               borderRadius: 4,
                             }}
@@ -1675,10 +1673,10 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
               {/* Section 2: Department BEO Breakdown (F&B, Rooms, Conference, Billing) */}
               <div>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 8 }}>
-                  <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#a1a1aa", textTransform: "uppercase", letterSpacing: ".06em" }}>
+                  <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#4b4b55", textTransform: "uppercase", letterSpacing: ".06em" }}>
                     {isEn ? "2. Department Action Sheet (BEO / Function Sheet)" : "2. Rozpis pro střediska (BEO příkaz pro směny)"}
                   </div>
-                  <span style={{ fontSize: 11, color: "#8e8e98" }}>
+                  <span style={{ fontSize: 11, color: "#74747f" }}>
                     {isEn ? "Synced to POS & Housekeeping" : "Synchronizováno s POS a pokoji"}
                   </span>
                 </div>
@@ -1688,17 +1686,17 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
                     <div
                       key={tIdx}
                       style={{
-                        background: "rgba(0,0,0,0.25)",
-                        border: "1px solid rgba(255,255,255,0.06)",
+                        background: "#f4f4f1",
+                        border: "1px solid rgba(12, 12, 13,0.06)",
                         borderRadius: 8,
                         padding: "10px 12px",
                       }}
                     >
-                      <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 8, borderBottom: "1px solid rgba(255,255,255,0.06)", paddingBottom: 6 }}>
-                        <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10, fontWeight: 700, color: "#34d399", background: "rgba(52,211,153,0.12)", padding: "2px 5px", borderRadius: 3 }}>
+                      <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 8, borderBottom: "1px solid rgba(12, 12, 13,0.06)", paddingBottom: 6 }}>
+                        <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10, fontWeight: 700, color: "#047857", background: "rgba(4, 120, 87,0.12)", padding: "2px 5px", borderRadius: 3 }}>
                           [{task.deptCode}]
                         </span>
-                        <span style={{ fontSize: 12, fontWeight: 700, color: "#fafafa" }}>
+                        <span style={{ fontSize: 12, fontWeight: 700, color: "#0c0c0d" }}>
                           {text(task.deptName)}
                         </span>
                       </div>
@@ -1709,13 +1707,13 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
                             style={{
                               fontSize: 11.5,
                               lineHeight: 1.4,
-                              color: it.alert ? "#fca5a5" : it.highlight ? "#34d399" : "#d4d4d8",
+                              color: it.alert ? "#fca5a5" : it.highlight ? "#047857" : "#4b4b55",
                               display: "flex",
                               alignItems: "flex-start",
                               gap: 6,
                             }}
                           >
-                            <span style={{ color: it.alert ? "#ef4444" : "#34d399", flexShrink: 0 }}>•</span>
+                            <span style={{ color: it.alert ? "#ef4444" : "#047857", flexShrink: 0 }}>•</span>
                             <span>{text(it.text)}</span>
                           </div>
                         ))}
@@ -1728,7 +1726,7 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
               {/* Action Button: BEO Sign-off */}
               <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 12, marginTop: 4 }}>
                 {isEventApproved ? (
-                  <span style={{ fontFamily: "'Geist', sans-serif", fontSize: 13, fontWeight: 700, color: "#34d399" }}>
+                  <span style={{ fontFamily: "'Geist', sans-serif", fontSize: 13, fontWeight: 700, color: "#047857" }}>
                     {isEn ? "BEO Sheet signed off · Operating instructions pushed to all departments" : "BEO příkaz autorizován · Pokyny odeslány do kuchyně, na pokoje, sál i recepci"}
                   </span>
                 ) : (
@@ -1736,8 +1734,8 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
                     type="button"
                     onClick={() => setEventApproved((a) => ({ ...a, [activeEvent.key]: true }))}
                     style={{
-                      background: "#34d399",
-                      color: "#04140d",
+                      background: "#047857",
+                      color: "#ffffff",
                       fontWeight: 700,
                       fontSize: 12.5,
                       padding: "8px 18px",
@@ -1749,7 +1747,7 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
                     {isEn ? "Sign off BEO & distribute to departments" : "Autorizovat BEO příkaz a rozeslat střediskům"}
                   </button>
                 )}
-                <span style={{ fontSize: 11.5, color: "#a1a1aa" }}>
+                <span style={{ fontSize: 11.5, color: "#4b4b55" }}>
                   {isEn ? "Event manager approval publishes function sheet to POS & displays" : "Autorizace manažerem propíše instrukce do POS terminálů a kuchyňského KDS"}
                 </span>
               </div>
@@ -1766,7 +1764,7 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
               </div>
               <div>
                 <dt>{isEn ? "Multichannel ingestion" : "Sloučení komunikačních kanálů"}</dt>
-                <dd style={{ fontSize: 11.5, color: "#e4e4e7", lineHeight: 1.5 }}>
+                <dd style={{ fontSize: 11.5, color: "#4b4b55", lineHeight: 1.5 }}>
                   {text(activeEvent.summary)}
                 </dd>
               </div>
@@ -1778,7 +1776,7 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
               </div>
               <div>
                 <dt>{isEn ? "PMS & ERP integration" : "Integrace systémů"}</dt>
-                <dd style={{ color: "#34d399", fontWeight: 600, fontSize: 11.5 }}>
+                <dd style={{ color: "#047857", fontWeight: 600, fontSize: 11.5 }}>
                   Previo / Mews PMS · Pohoda ERP · Dotykačka / Vectron POS · KDS
                 </dd>
               </div>

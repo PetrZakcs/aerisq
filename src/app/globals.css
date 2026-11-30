@@ -7,19 +7,19 @@
 
 /* AerisQ design tokens — see DESIGN_SYSTEM.md. This site has no light mode, matching legacy. */
 :root {
-  --bg-primary: #0a0a0b;
-  --bg-secondary: #0a0a0a;
-  --bg-deep: #050505;
-  --panel-bg: #111113;
-  --text-primary: #fafafa;
-  --text-secondary: #a1a1aa;
-  --text-muted: #8e8e98;
-  --text-faint: #52525b;
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-default: rgba(255, 255, 255, 0.1);
-  --border-strong: rgba(255, 255, 255, 0.14);
-  --accent: #34d399;
-  --accent-ink: #04140d;
+  --bg-primary: #f7f7f5;
+  --bg-secondary: #f4f4f1;
+  --bg-deep: #efefeb;
+  --panel-bg: #ffffff;
+  --text-primary: #0c0c0d;
+  --text-secondary: #4b4b55;
+  --text-muted: #74747f;
+  --text-faint: #9a9aa3;
+  --border-subtle: rgba(12, 12, 13, 0.08);
+  --border-default: rgba(12, 12, 13, 0.1);
+  --border-strong: rgba(12, 12, 13, 0.16);
+  --accent: #047857;
+  --accent-ink: #ffffff;
 }
 
 *,
@@ -1230,23 +1230,23 @@ h6 {
 }
 
 .side-card {
-  border: 1px solid rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(12, 12, 13, 0.09);
   border-radius: 18px;
   padding: 20px;
-  background: rgba(14, 14, 18, 0.75);
+  background: #ffffff;
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 20px 50px -15px rgba(0, 0, 0, 0.7);
+  box-shadow: inset 0 1px 0 rgba(12, 12, 13, 0.08), 0 20px 50px -15px rgba(12, 12, 13, 0.16);
   display: flex;
   flex-direction: column;
   gap: 11px;
   font-size: 13px;
-  color: #a1a1aa;
+  color: #4b4b55;
   line-height: 1.5;
 }
 
 .side-card b {
-  color: #fafafa;
+  color: #0c0c0d;
 }
 
 .side-card .eyebrow {
@@ -1254,21 +1254,21 @@ h6 {
   font-size: 11px;
   letter-spacing: .08em;
   text-transform: uppercase;
-  color: #34d399;
+  color: #047857;
 }
 
 .aqx {
-  border: 1px solid rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(12, 12, 13, 0.09);
   border-radius: 20px;
-  background: rgba(14, 14, 18, 0.78);
+  background: #ffffff;
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 24px 60px -15px rgba(0, 0, 0, 0.8);
+  box-shadow: inset 0 1px 0 rgba(12, 12, 13, 0.08), 0 24px 60px -15px rgba(12, 12, 13, 0.16);
   overflow: hidden;
   font-family: 'Geist', system-ui, sans-serif;
   line-height: 1.5;
   letter-spacing: normal;
-  color: #fafafa;
+  color: #0c0c0d;
   max-width: 760px;
   width: 100%;
   box-sizing: border-box;
@@ -1293,7 +1293,7 @@ h6 {
   font-size: 11px;
   letter-spacing: .08em;
   text-transform: uppercase;
-  color: #34d399;
+  color: #047857;
 }
 
 .aqx-q {
@@ -1311,11 +1311,11 @@ h6 {
   margin-bottom: 6px;
   font-weight: 600;
   font-size: 14px;
-  color: #fafafa;
+  color: #0c0c0d;
 }
 
 .aqx-q legend small {
-  color: #8e8e98;
+  color: #74747f;
   font-weight: 400;
   font-size: 12px;
 }
@@ -1341,26 +1341,26 @@ h6 {
 .aqx-opt span {
   display: inline-block;
   padding: 6px 14px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(12, 12, 13, 0.12);
   border-radius: 9999px;
   font-size: 12.5px;
-  color: #d4d4d8;
-  background: rgba(255, 255, 255, 0.03);
+  color: #4b4b55;
+  background: rgba(12, 12, 13, 0.03);
   transition: all .15s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .aqx-opt:hover span {
-  border-color: rgba(255, 255, 255, 0.28);
-  background: rgba(255, 255, 255, 0.06);
-  color: #fafafa;
+  border-color: rgba(12, 12, 13, 0.28);
+  background: rgba(12, 12, 13, 0.06);
+  color: #0c0c0d;
 }
 
 .aqx-opt.active span,
 .aqx-opt input:checked+span {
-  border-color: #34d399;
-  color: #fafafa;
-  background: rgba(52, 211, 153, 0.14);
-  box-shadow: 0 0 16px rgba(52, 211, 153, 0.15);
+  border-color: #047857;
+  color: #0c0c0d;
+  background: rgba(4, 120, 87, 0.14);
+  box-shadow: 0 0 16px rgba(4, 120, 87, 0.15);
 }
 
 .aqx-grid {
@@ -1384,7 +1384,7 @@ h6 {
 }
 
 .aqx-f small {
-  color: #8e8e98;
+  color: #74747f;
   font-weight: 400;
 }
 
@@ -1393,9 +1393,9 @@ h6 {
   font: inherit;
   font-weight: 400;
   font-size: 13.5px;
-  color: #fafafa;
-  background: rgba(10, 10, 14, 0.65);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #0c0c0d;
+  background: #ffffff;
+  border: 1px solid rgba(12, 12, 13, 0.12);
   border-radius: 10px;
   padding: 10px 12px;
   outline: none;
@@ -1403,8 +1403,8 @@ h6 {
 }
 
 .aqx-f input:focus {
-  border-color: #34d399;
-  box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.2);
+  border-color: #047857;
+  box-shadow: 0 0 0 2px rgba(4, 120, 87, 0.2);
 }
 
 .aqx-f input.bad {
@@ -1437,19 +1437,19 @@ h6 {
   padding: 12px 24px;
   border: 0;
   border-radius: 9999px;
-  background: #34d399;
-  color: #04140d;
+  background: #047857;
+  color: #ffffff;
   font: inherit;
   font-weight: 700;
   font-size: 14px;
   cursor: pointer;
-  box-shadow: 0 4px 18px rgba(52, 211, 153, 0.28);
+  box-shadow: 0 4px 18px rgba(4, 120, 87, 0.28);
   transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .aqx-btn:hover {
   transform: translateY(-1.5px);
-  box-shadow: 0 6px 28px rgba(52, 211, 153, 0.4);
+  box-shadow: 0 6px 28px rgba(4, 120, 87, 0.4);
 }
 
 .aqx-btn[disabled] {
@@ -1475,7 +1475,7 @@ h6 {
 
 .aqx-guarantee {
   margin: -8px 0 0;
-  color: #34d399;
+  color: #047857;
   font-size: 12.5px;
   font-weight: 500;
   line-height: 1.5;
@@ -1483,12 +1483,12 @@ h6 {
 
 .aqx-note {
   margin: -6px 0 0;
-  color: #8e8e98;
+  color: #74747f;
   font-size: 12px;
 }
 
 .aqx-note a {
-  color: #a1a1aa;
+  color: #4b4b55;
   text-decoration: underline;
 }
 
@@ -1509,7 +1509,7 @@ h6 {
 
 .aqx-done p {
   margin: 0;
-  color: #a1a1aa;
+  color: #4b4b55;
   font-size: 14.5px;
 }
 
@@ -1518,7 +1518,7 @@ h6 {
   height: 680px;
   border: 0;
   border-radius: 8px;
-  background: #fff;
+  background: #ffffff;
   margin-top: 10px;
 }
 
@@ -2276,7 +2276,7 @@ html {
 .aqx-progress {
   font-family: 'Geist Mono', monospace;
   font-size: 11.5px;
-  color: #a1a1aa;
+  color: #4b4b55;
 }
 
 .aqx-stepnav {
@@ -2287,10 +2287,10 @@ html {
 .aqx-stepback {
   min-height: 44px;
   padding: 0 16px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(12, 12, 13, 0.14);
   border-radius: 10px;
   background: transparent;
-  color: #d4d4d8;
+  color: #4b4b55;
   font: 600 13.5px 'Geist', sans-serif;
   cursor: pointer;
 }
@@ -2302,10 +2302,10 @@ html {
   padding: 0 14px;
   align-items: center;
   justify-content: space-between;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(12, 12, 13, 0.12);
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.03);
-  color: #fafafa;
+  background: rgba(12, 12, 13, 0.03);
+  color: #0c0c0d;
   font: 600 13.5px 'Geist', sans-serif;
   cursor: pointer;
 }
@@ -2345,15 +2345,15 @@ html {
 }
 
 .sd {
-  --paper: #0a0a0b;
-  --ink: #fafafa;
-  --ink-2: #a1a1aa;
-  --ink-3: #8e8e98;
-  --hair: rgba(255, 255, 255, 0.08);
-  --hair-strong: rgba(255, 255, 255, 0.14);
-  --signal: #34d399;
-  --signal-tint: rgba(52, 211, 153, 0.1);
-  --check: #fbbf24;
+  --paper: #ffffff;
+  --ink: #0c0c0d;
+  --ink-2: #4b4b55;
+  --ink-3: #74747f;
+  --hair: rgba(12, 12, 13, 0.09);
+  --hair-strong: rgba(12, 12, 13, 0.16);
+  --signal: #047857;
+  --signal-tint: rgba(4, 120, 87, 0.08);
+  --check: #b45309;
   font-family: "Geist", system-ui, sans-serif;
 }
 
@@ -2364,10 +2364,10 @@ html {
 
 .sd-window {
   position: relative;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(12, 12, 13, 0.1);
   border-radius: 20px;
-  background: linear-gradient(180deg, #0e0e13 0%, #070709 100%);
-  box-shadow: 0 40px 100px -20px rgba(0, 0, 0, 0.95), 0 0 70px -15px rgba(52, 211, 153, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  background: linear-gradient(180deg, #ffffff 0%, #ffffff 100%);
+  box-shadow: 0 40px 100px -20px rgba(12, 12, 13, 0.16), 0 0 70px -15px rgba(4, 120, 87, 0.12), inset 0 1px 0 rgba(12, 12, 13, 0.12);
   overflow: hidden;
 }
 
@@ -2376,7 +2376,7 @@ html {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: radial-gradient(650px circle at var(--mx, 50%) var(--my, 0), rgba(52, 211, 153, 0.08), transparent 70%);
+  background: radial-gradient(650px circle at var(--mx, 50%) var(--my, 0), rgba(4, 120, 87, 0.08), transparent 70%);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.25s ease;
@@ -2395,7 +2395,7 @@ html {
   gap: 16px;
   padding: 10px 16px 10px 10px;
   border-bottom: 1px solid var(--hair);
-  background: rgba(0, 0, 0, 0.65);
+  background: #ffffff;
 }
 
 .sd-bar-title {
@@ -2433,8 +2433,8 @@ html {
 }
 
 .sd-tabs button:hover {
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.04);
+  color: #0c0c0d;
+  background: rgba(12, 12, 13, 0.04);
 }
 
 .sd-tabs button:focus-visible {
@@ -2443,8 +2443,8 @@ html {
 }
 
 .sd-tabs button.is-active {
-  background: rgba(255, 255, 255, 0.07);
-  color: #ffffff;
+  background: rgba(12, 12, 13, 0.07);
+  color: #0c0c0d;
 }
 
 .sd-tab-bar {
@@ -2467,7 +2467,7 @@ html {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(12, 12, 13, 0.07) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
@@ -2520,7 +2520,7 @@ html {
   right: 0;
   height: 1px;
   background: var(--signal);
-  box-shadow: 0 0 14px 2px rgba(52, 211, 153, 0.4);
+  box-shadow: 0 0 14px 2px rgba(4, 120, 87, 0.4);
   transition: top 0.68s linear;
   pointer-events: none;
 }
@@ -2988,7 +2988,7 @@ mark.d-g,
   flex-direction: column;
   min-width: 0;
   border-left: 1px solid var(--hair);
-  background: rgba(0, 0, 0, 0.35);
+  background: #f4f4f1;
 }
 
 .sd-working {
@@ -3084,7 +3084,7 @@ mark.d-g,
   width: 72px;
   height: 10px;
   border-radius: 4px;
-  background: rgba(255, 255, 255, 0.07);
+  background: rgba(12, 12, 13, 0.07);
 }
 
 .sd-result {
@@ -3132,7 +3132,7 @@ mark.d-g,
 }
 
 .sd-result.is-approved {
-  background: rgba(52, 211, 153, 0.06);
+  background: rgba(4, 120, 87, 0.06);
 }
 
 .sd-result .sd-result-note.is-done {
@@ -3152,7 +3152,7 @@ mark.d-g,
   font-family: "Geist", sans-serif;
   font-size: 13px;
   font-weight: 600;
-  color: #0a0a0b;
+  color: #0c0c0d;
   cursor: pointer;
   transition: opacity 0.2s ease, transform 0.15s ease;
 }
@@ -3181,7 +3181,7 @@ mark.d-g,
   gap: 14px;
   padding: 12px 16px;
   border-top: 1px solid var(--hair);
-  background: rgba(0, 0, 0, 0.7);
+  background: #ffffff;
 }
 
 .sd-outcome {
@@ -3206,7 +3206,7 @@ mark.d-g,
   padding: 8px 14px;
   border: 1px solid var(--hair-strong);
   border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(12, 12, 13, 0.04);
   font-size: 13px;
   font-weight: 500;
   color: var(--ink);
@@ -3215,19 +3215,19 @@ mark.d-g,
 }
 
 .sd-link:hover {
-  border-color: rgba(255, 255, 255, 0.3);
-  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(12, 12, 13, 0.3);
+  background: rgba(12, 12, 13, 0.08);
 }
 
 .sd-link.is-accent {
-  border-color: rgba(52, 211, 153, 0.25);
-  background: rgba(52, 211, 153, 0.08);
+  border-color: rgba(4, 120, 87, 0.25);
+  background: rgba(4, 120, 87, 0.08);
   color: var(--signal);
 }
 
 .sd-link.is-accent:hover {
-  border-color: rgba(52, 211, 153, 0.5);
-  background: rgba(52, 211, 153, 0.14);
+  border-color: rgba(4, 120, 87, 0.5);
+  background: rgba(4, 120, 87, 0.14);
 }
 
 .pg-demo {
@@ -3644,7 +3644,7 @@ mark.d-g,
   margin: 0;
   padding: 18px 18px;
   border-left: 1px solid var(--hair);
-  background: rgba(0, 0, 0, 0.35);
+  background: #f4f4f1;
   animation: sm-info-in 0.4s ease-out both;
 }
 
@@ -3694,7 +3694,7 @@ mark.d-g,
   height: 5px;
   margin: 6px 0 6px;
   border-radius: 99px;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(12, 12, 13, 0.08);
   overflow: hidden;
 }
 
@@ -3721,7 +3721,7 @@ mark.d-g,
   gap: 4px;
   padding: 12px;
   border-right: 1px solid var(--hair);
-  background: rgba(0, 0, 0, 0.35);
+  background: #f4f4f1;
 }
 
 .sm-item {
@@ -3739,7 +3739,7 @@ mark.d-g,
 }
 
 .sm-item:hover {
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(12, 12, 13, 0.04);
 }
 
 .sm-item:focus-visible {
@@ -3749,7 +3749,7 @@ mark.d-g,
 
 .sm-item.is-active {
   background: var(--signal-tint);
-  border-color: rgba(52, 211, 153, 0.25);
+  border-color: rgba(4, 120, 87, 0.25);
 }
 
 .sm-pin {
@@ -3788,8 +3788,7 @@ mark.d-g,
   position: relative;
   min-height: 380px;
   /* A lit studio floor, so scans sit on something instead of floating in the dark */
-  background:
-    radial-gradient(120% 75% at 50% 62%, #34383f 0%, #22252a 42%, #131418 78%, #0c0d10 100%);
+  background: radial-gradient(120% 75% at 50% 62%, #34383f 0%, #22252a 42%, #ffffff 78%, #ffffff 100%);
 }
 
 .sm-model-viewer {
@@ -3825,7 +3824,7 @@ mark.d-g,
   padding: 5px 10px;
   border: 1px solid var(--hair-strong);
   border-radius: 999px;
-  background: rgba(8, 8, 10, 0.85);
+  background: #ffffff;
   font-family: "Geist Mono", monospace;
   font-size: 11px;
   color: var(--ink-2);
@@ -3862,7 +3861,7 @@ mark.d-g,
   padding: 5px 12px;
   border: 1px solid var(--hair-strong);
   border-radius: 999px;
-  background: rgba(8, 8, 10, 0.85);
+  background: #ffffff;
   font-family: "Geist Mono", monospace;
   font-size: 11px;
   color: var(--ink);
@@ -4044,7 +4043,7 @@ mark.d-g,
 }
 
 .sm-item.is-active .gi-lang {
-  border-color: rgba(52, 211, 153, 0.5);
+  border-color: rgba(4, 120, 87, 0.5);
   color: var(--signal);
 }
 
@@ -4060,7 +4059,7 @@ mark.d-g,
   gap: 10px;
   min-width: 0;
   padding: 16px 18px;
-  background: radial-gradient(120% 80% at 50% 0%, #1b1d22 0%, #111215 70%);
+  background: radial-gradient(120% 80% at 50% 0%, #ffffff 0%, #ffffff 70%);
 }
 
 .gi-label {
@@ -4077,7 +4076,7 @@ mark.d-g,
   padding: 16px 18px;
   border: 1px solid var(--hair);
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(12, 12, 13, 0.03);
   animation: sm-info-in 0.35s ease-out both;
 }
 
@@ -4103,8 +4102,8 @@ mark.d-g,
 
 .gi-draft {
   flex: 1;
-  border-color: rgba(52, 211, 153, 0.28);
-  background: linear-gradient(180deg, rgba(52, 211, 153, 0.06) 0%, rgba(255, 255, 255, 0.02) 100%);
+  border-color: rgba(4, 120, 87, 0.28);
+  background: linear-gradient(180deg, rgba(4, 120, 87, 0.06) 0%, rgba(12, 12, 13, 0.02) 100%);
 }
 
 .gi-draft .gi-label {
@@ -4113,7 +4112,7 @@ mark.d-g,
 
 .gi-draft.is-flag {
   border-color: rgba(251, 191, 36, 0.35);
-  background: linear-gradient(180deg, rgba(251, 191, 36, 0.06) 0%, rgba(255, 255, 255, 0.02) 100%);
+  background: linear-gradient(180deg, rgba(251, 191, 36, 0.06) 0%, rgba(12, 12, 13, 0.02) 100%);
 }
 
 .gi-draft.is-flag .gi-label {
@@ -4157,11 +4156,11 @@ mark.d-g,
   padding: 8px 16px;
   border: 0;
   border-radius: 999px;
-  background: #fafafa;
+  background: #ffffff;
   font-family: "Geist", sans-serif;
   font-size: 13px;
   font-weight: 600;
-  color: #0a0a0b;
+  color: #0c0c0d;
   cursor: pointer;
 }
 

@@ -92,7 +92,7 @@ export default function CareersForm({ lang, tracks }: { lang: Lang; tracks: Trac
               key={t.title}
               type="button"
               onClick={() => pickRole(t.title)}
-              style={{ textAlign: "left", padding: "20px 20px 22px", background: role === t.title ? "rgba(52,211,153,.08)" : "#0a0a0b", border: `1px solid ${role === t.title ? accent : "rgba(12, 12, 13,.1)"}`, borderRadius: 8, cursor: "pointer", color: "#0c0c0d" }}
+              style={{ textAlign: "left", padding: "20px 20px 22px", background: role === t.title ? "rgba(4,120,87,.06)" : "#ffffff", border: `1px solid ${role === t.title ? accent : "rgba(12, 12, 13,.1)"}`, borderRadius: 8, cursor: "pointer", color: "#0c0c0d" }}
             >
               <div style={{ fontSize: 16, fontWeight: 700, marginBottom: 8, fontFamily: "'Geist', sans-serif" }}>{t.title}</div>
               <div style={{ fontSize: 12.5, color: "#4b4b55", fontFamily: "'JetBrains Mono', monospace" }}>{t.stack}</div>
@@ -101,7 +101,7 @@ export default function CareersForm({ lang, tracks }: { lang: Lang; tracks: Trac
         </div>
       </section>
 
-      <section id="apply-form" style={{ scrollMarginTop: 90, border: "1px solid rgba(12, 12, 13,.1)", borderRadius: 10, background: "#0a0a0a", padding: "clamp(22px,4vw,40px)" }}>
+      <section id="apply-form" style={{ scrollMarginTop: 90, border: "1px solid rgba(12, 12, 13,.1)", borderRadius: 10, background: "#ffffff", padding: "clamp(22px,4vw,40px)" }}>
         {submitted ? (
           <div role="status">
             <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 12, color: accent, letterSpacing: ".06em", marginBottom: 10 }}>{c.receivedLabel}</div>

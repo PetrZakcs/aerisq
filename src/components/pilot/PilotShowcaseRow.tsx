@@ -172,7 +172,7 @@ export default function PilotShowcaseRow({ systems, lang }: PilotShowcaseRowProp
               scrollSnapAlign: "start",
               padding: "16px 16px 14px",
               background: cs.live
-                ? "linear-gradient(180deg, rgba(52,211,153,0.07) 0%, rgba(10,14,12,0.85) 100%)"
+                ? "linear-gradient(180deg, rgba(4,120,87,0.06) 0%, #ffffff 100%)"
                 : "rgba(14, 14, 18, 0.75)",
               border: cs.live ? "1px solid rgba(52,211,153,0.3)" : "1px solid rgba(255,255,255,0.08)",
               borderRadius: 14,
