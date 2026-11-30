@@ -13,20 +13,20 @@ export function Badge({ children, variant = "emerald", className = "", style }: 
 
   const colorStyles: React.CSSProperties = isLive
     ? {
-        color: "#34d399",
-        background: "rgba(52, 211, 153, 0.08)",
-        border: "1px solid rgba(52, 211, 153, 0.25)",
+        color: "#047857",
+        background: "rgba(4, 120, 87, 0.08)",
+        border: "1px solid rgba(4, 120, 87, 0.25)",
       }
     : isEmerald
     ? {
-        color: "#34d399",
-        background: "rgba(52, 211, 153, 0.06)",
-        border: "1px solid rgba(52, 211, 153, 0.2)",
+        color: "#047857",
+        background: "rgba(4, 120, 87, 0.06)",
+        border: "1px solid rgba(4, 120, 87, 0.2)",
       }
     : {
-        color: "#a1a1aa",
-        background: "rgba(255, 255, 255, 0.04)",
-        border: "1px solid rgba(255, 255, 255, 0.1)",
+        color: "#4b4b55",
+        background: "rgba(12, 12, 13, 0.04)",
+        border: "1px solid rgba(12, 12, 13, 0.1)",
       };
 
   return (
@@ -53,9 +53,9 @@ export function Badge({ children, variant = "emerald", className = "", style }: 
             width: 6,
             height: 6,
             borderRadius: "50%",
-            background: "#34d399",
+            background: "#047857",
             display: "inline-block",
-            boxShadow: "0 0 8px #34d399",
+            boxShadow: "0 0 8px #047857",
             animation: "pulseDot 2s cubic-bezier(0.4, 0, 0.6, 1) infinite",
           }}
         />

@@ -5,7 +5,7 @@ import Link from "@/components/LangLink";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import type { Lang } from "@/lib/i18n";
 
-const accent = "#34d399";
+const accent = "#047857";
 
 export interface BuiltSystemItem {
   slug: string;
@@ -75,7 +75,7 @@ export default function PilotShowcaseRow({ systems, lang }: PilotShowcaseRowProp
           style={{
             fontFamily: "'Geist Mono', monospace",
             fontSize: 11,
-            color: "#8e8e98",
+            color: "#74747f",
             display: "flex",
             alignItems: "center",
             gap: 6,
@@ -107,7 +107,7 @@ export default function PilotShowcaseRow({ systems, lang }: PilotShowcaseRowProp
               width: 32,
               height: 32,
               borderRadius: "50%",
-              border: "1px solid rgba(255,255,255,0.12)",
+              border: "1px solid rgba(12, 12, 13,0.12)",
               background: canScrollLeft ? "rgba(255,255,255,0.06)" : "rgba(255,255,255,0.02)",
               color: canScrollLeft ? "#fafafa" : "#52525b",
               display: "flex",
@@ -130,7 +130,7 @@ export default function PilotShowcaseRow({ systems, lang }: PilotShowcaseRowProp
               width: 32,
               height: 32,
               borderRadius: "50%",
-              border: "1px solid rgba(255,255,255,0.12)",
+              border: "1px solid rgba(12, 12, 13,0.12)",
               background: canScrollRight ? "rgba(255,255,255,0.06)" : "rgba(255,255,255,0.02)",
               color: canScrollRight ? "#fafafa" : "#52525b",
               display: "flex",
@@ -229,7 +229,7 @@ export default function PilotShowcaseRow({ systems, lang }: PilotShowcaseRowProp
                   fontFamily: "'Geist', sans-serif",
                   fontSize: 14.5,
                   fontWeight: 700,
-                  color: "#ffffff",
+                  color: "#0c0c0d",
                   margin: 0,
                   lineHeight: 1.3,
                 }}
@@ -242,8 +242,8 @@ export default function PilotShowcaseRow({ systems, lang }: PilotShowcaseRowProp
               style={{
                 padding: "8px 10px",
                 borderRadius: 8,
-                background: "rgba(0,0,0,0.3)",
-                border: "1px solid rgba(255,255,255,0.06)",
+                background: "#f4f4f1",
+                border: "1px solid rgba(12, 12, 13,0.06)",
               }}
             >
               <div
@@ -261,7 +261,7 @@ export default function PilotShowcaseRow({ systems, lang }: PilotShowcaseRowProp
                 style={{
                   fontFamily: "'Geist', sans-serif",
                   fontSize: 11.5,
-                  color: "#a1a1aa",
+                  color: "#4b4b55",
                   lineHeight: 1.35,
                 }}
               >
@@ -288,7 +288,7 @@ export default function PilotShowcaseRow({ systems, lang }: PilotShowcaseRowProp
                     gap: 7,
                     fontFamily: "'Geist', sans-serif",
                     fontSize: 12,
-                    color: "#d4d4d8",
+                    color: "#4b4b55",
                     lineHeight: 1.4,
                   }}
                 >
@@ -306,7 +306,7 @@ export default function PilotShowcaseRow({ systems, lang }: PilotShowcaseRowProp
                 flexWrap: "wrap",
                 gap: "6px 14px",
                 paddingTop: 10,
-                borderTop: "1px solid rgba(255,255,255,0.08)",
+                borderTop: "1px solid rgba(12, 12, 13,0.08)",
                 fontFamily: "'Geist Mono', monospace",
                 fontSize: 11,
                 fontWeight: 700,
@@ -315,7 +315,7 @@ export default function PilotShowcaseRow({ systems, lang }: PilotShowcaseRowProp
                 zIndex: 2,
               }}
             >
-              <Link href={`/case-studies/${cs.slug}`} style={{ color: "#fafafa", textDecoration: "none" }}>
+              <Link href={`/case-studies/${cs.slug}`} style={{ color: "#0c0c0d", textDecoration: "none" }}>
                 {isEn ? "See solution →" : "Detail řešení →"}
               </Link>
             </div>

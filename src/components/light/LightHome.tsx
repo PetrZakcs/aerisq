@@ -2,6 +2,7 @@ import Link from "@/components/LangLink";
 import SectorDemo from "@/components/SectorDemo";
 import AuditCta from "@/components/home/AuditCta";
 import type { getDictionary, Lang } from "@/lib/i18n";
+import { LightHeader, LightFooter } from "./LightChrome";
 import "./light.css";
 
 type Dict = ReturnType<typeof getDictionary>;
@@ -49,17 +50,17 @@ export default function LightHome({ t, lang }: { t: Dict; lang: Lang }) {
 
   const pains = [
     {
-      icon: "⇄",
+      widget: "flow",
       title: tx("Ruční přepisování mezi systémy", "Retyping between systems"),
       text: tx("Údaje z e-mailů, PDF a tabulek se ručně přenášejí do PMS, ERP a skladu.", "Data from emails, PDFs and spreadsheets is copied by hand into the PMS, ERP and stock."),
     },
     {
-      icon: "✉",
+      widget: "inbox",
       title: tx("Pošta a poptávky čekají", "Mail and inquiries wait"),
       text: tx("Odpověď hostovi nebo nabídka na akci se píše až druhý den a zákazník mezitím odejde jinam.", "A guest reply or event proposal goes out the next day, and the customer has moved on."),
     },
     {
-      icon: "◎",
+      widget: "status",
       title: tx("Data máte, přehled ne", "Plenty of data, no overview"),
       text: tx("Rezervace, pokladna a sklad žijí odděleně, takže směny i nákupy se plánují odhadem.", "Bookings, POS and stock live apart, so shifts and purchasing are planned by guesswork."),
     },
@@ -115,25 +116,7 @@ export default function LightHome({ t, lang }: { t: Dict; lang: Lang }) {
         <span />
       </div>
 
-      <header className="lx-nav">
-        <div className="lx-wrap lx-nav-inner">
-          <Link href="/" className="lx-logo">
-            Aeris<b>Q</b>
-          </Link>
-          <nav className="lx-links" aria-label={tx("Hlavní navigace", "Main navigation")}>
-            <a href="#projekty">{tx("Projekty", "Projects")}</a>
-            <a href="#obory">{tx("Obory", "Sectors")}</a>
-            <a href="#postup">{tx("Jak pracujeme", "How we work")}</a>
-            <Link href="/pilot" className="is-strong">
-              {tx("14denní pilot", "14-day pilot")}
-            </Link>
-            <Link href="/blog">{tx("Články", "Articles")}</Link>
-          </nav>
-          <a href="#audit" className="lx-btn lx-btn-dark lx-btn-sm">
-            {tx("Domluvit 20 minut", "Book 20 minutes")} <i aria-hidden="true">→</i>
-          </a>
-        </div>
-      </header>
+      <LightHeader lang={lang} />
 
       <main>
         <section className="lx-hero">
@@ -172,12 +155,20 @@ export default function LightHome({ t, lang }: { t: Dict; lang: Lang }) {
               <li>{tx("Kód je po úhradě váš", "The code is yours")}</li>
               <li>{tx("Data zůstávají pod vaší kontrolou", "Your data stays under your control")}</li>
             </ul>
+            <div className="lx-systems">
+              <span>{tx("Napojujeme se na", "We connect to")}</span>
+              <ul>
+                {[tx("Hotelové PMS", "Hotel PMS"), tx("Pokladny", "POS"), "ERP", tx("Účetnictví", "Accounting"), tx("Katastr ČÚZK", "Land registry"), tx("E-shopy", "E-shops"), tx("E-mail a WhatsApp", "Email & WhatsApp")].map((x) => (
+                  <li key={x}>{x}</li>
+                ))}
+              </ul>
+            </div>
           </div>
         </section>
 
         <section id="projekty" className="lx-section">
           <div className="lx-wrap">
-            <div className="lx-head">
+            <div className="lx-head is-left">
               <span className="lx-eyebrow">{tx("Systémy v provozu", "Systems in operation")}</span>
               <h2 className="lx-h2">
                 {en ? (
@@ -238,10 +229,8 @@ export default function LightHome({ t, lang }: { t: Dict; lang: Lang }) {
             </div>
             <div className="lx-grid-3">
               {pains.map((p) => (
-                <div key={p.title} className="lx-card">
-                  <span className="lx-icon" aria-hidden="true">
-                    {p.icon}
-                  </span>
+                <div key={p.title} className="lx-card lx-pain">
+                  <PainWidget kind={p.widget} en={en} />
                   <h3>{p.title}</h3>
                   <p>{p.text}</p>
                 </div>
@@ -285,7 +274,7 @@ export default function LightHome({ t, lang }: { t: Dict; lang: Lang }) {
 
         <section id="postup" className="lx-section">
           <div className="lx-wrap">
-            <div className="lx-head">
+            <div className="lx-head is-left">
               <span className="lx-eyebrow">{tx("Jak pracujeme", "How we work")}</span>
               <h2 className="lx-h2">{tx("Od prvního hovoru k ostrému provozu za týdny", "From the first call to live operation in weeks")}</h2>
               <p className="lx-sub">{tx("Po každém kroku se rozhodujete, zda pokračovat.", "After every step you decide whether to continue.")}</p>
@@ -359,28 +348,67 @@ export default function LightHome({ t, lang }: { t: Dict; lang: Lang }) {
         </section>
       </main>
 
-      <footer className="lx-footer">
-        <div className="lx-wrap">
-          <div className="lx-footer-top">
-            <div>
-              <Link href="/" className="lx-logo">
-                Aeris<b>Q</b>
-              </Link>
-              <p>{tx("Asistivní AI napojená na systémy, které už ve firmě běží.", "Assistive AI connected to the systems your company already runs.")}</p>
-            </div>
-            <nav aria-label={tx("Odkazy v patičce", "Footer links")}>
-              <Link href="/obory">{tx("Obory", "Sectors")}</Link>
-              <Link href="/pilot">{tx("14denní pilot", "14-day pilot")}</Link>
-              <Link href="/case-studies">{tx("Projekty", "Projects")}</Link>
-              <Link href="/blog">{tx("Články", "Articles")}</Link>
-              <Link href="/careers">{tx("Kariéra", "Careers")}</Link>
-              <Link href="/terms">{tx("Obchodní podmínky", "Terms")}</Link>
-              <Link href="/privacy">{tx("Zásady soukromí", "Privacy")}</Link>
-            </nav>
-          </div>
-          <span>AerisQ © 2026 · Petr Žák · IČO: 24016926</span>
+      <LightFooter lang={lang} />
+    </div>
+  );
+}
+
+/** Small product-like illustrations for the "why it gets stuck" cards. */
+function PainWidget({ kind, en }: { kind: string; en: boolean }) {
+  const tx = (cs: string, enText: string) => (en ? enText : cs);
+  if (kind === "flow") {
+    return (
+      <div className="lx-w lx-w-flow" aria-hidden="true">
+        <div className="lx-w-col">
+          <span className="lx-chip">faktura.pdf</span>
+          <span className="lx-chip">poptavka.eml</span>
+          <span className="lx-chip">dodaci-list.jpg</span>
         </div>
-      </footer>
+        <span className="lx-w-arrow">→</span>
+        <div className="lx-w-col">
+          <span className="lx-chip is-sys">PMS</span>
+          <span className="lx-chip is-sys">ERP</span>
+          <span className="lx-chip is-sys">{tx("Sklad", "Stock")}</span>
+        </div>
+      </div>
+    );
+  }
+  if (kind === "inbox") {
+    return (
+      <div className="lx-w lx-w-inbox" aria-hidden="true">
+        <div className="lx-w-msg">
+          <b>{tx("Poptávka svatby, 80 hostů", "Wedding inquiry, 80 guests")}</b>
+          <span className="lx-w-late">{tx("čeká 19 h", "waiting 19 h")}</span>
+        </div>
+        <div className="lx-w-msg">
+          <b>{tx("Volno 13.–15. 11.?", "Free on 13–15 Nov?")}</b>
+          <span className="lx-w-late">{tx("čeká 6 h", "waiting 6 h")}</span>
+        </div>
+        <div className="lx-w-msg is-ok">
+          <b>{tx("Pozdní check-in", "Late check-in")}</b>
+          <span className="lx-w-ok">{tx("návrh připraven", "draft ready")}</span>
+        </div>
+      </div>
+    );
+  }
+  return (
+    <div className="lx-w lx-w-status" aria-hidden="true">
+      <div className="lx-w-head">
+        <span>{tx("Propojená data", "Connected data")}</span>
+        <b>1 / 3</b>
+      </div>
+      <div className="lx-w-row">
+        <span>{tx("Rezervace", "Bookings")}</span>
+        <i className="is-done">{tx("propojeno", "connected")}</i>
+      </div>
+      <div className="lx-w-row">
+        <span>{tx("Pokladna", "POS")}</span>
+        <i>{tx("ručně", "manual")}</i>
+      </div>
+      <div className="lx-w-row">
+        <span>{tx("Sklad", "Stock")}</span>
+        <i>{tx("v Excelu", "in Excel")}</i>
+      </div>
     </div>
   );
 }

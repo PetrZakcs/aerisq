@@ -6,13 +6,13 @@ import { CAREERS_COPY, type Track } from "@/lib/careersCopy";
 import { postToApi } from "@/lib/auditFunnel";
 import { PUBLIC_SUPABASE_ANON_KEY, PUBLIC_SUPABASE_URL } from "@/lib/publicSupabase";
 
-const accent = "#34d399";
+const accent = "#047857";
 const MAX_CV_BYTES = 8 * 1024 * 1024;
 const EMAIL_RE = /\S+@\S+\.\S+/;
 
 const inputStyle: React.CSSProperties = {
-  width: "100%", boxSizing: "border-box", background: "#0a0a0b", border: "1px solid rgba(255,255,255,.12)", borderRadius: 6,
-  color: "#fafafa", padding: "13px 14px", fontSize: 15, fontFamily: "'Geist', sans-serif", outline: "none", minHeight: 46,
+  width: "100%", boxSizing: "border-box", background: "#ffffff", border: "1px solid rgba(12, 12, 13,.12)", borderRadius: 6,
+  color: "#0c0c0d", padding: "13px 14px", fontSize: 15, fontFamily: "'Geist', sans-serif", outline: "none", minHeight: 46,
 };
 
 // Applicants often type "linkedin.com/in/…" without a scheme; the API only accepts http(s) URLs.
@@ -85,23 +85,23 @@ export default function CareersForm({ lang, tracks }: { lang: Lang; tracks: Trac
   return (
     <>
       <section style={{ marginBottom: 56 }}>
-        <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 12, color: "#8e8e98", letterSpacing: ".06em", marginBottom: 16 }}>{c.tracksLabel}</div>
+        <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 12, color: "#74747f", letterSpacing: ".06em", marginBottom: 16 }}>{c.tracksLabel}</div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(240px,100%),1fr))", gap: 12 }}>
           {tracks.map((t) => (
             <button
               key={t.title}
               type="button"
               onClick={() => pickRole(t.title)}
-              style={{ textAlign: "left", padding: "20px 20px 22px", background: role === t.title ? "rgba(52,211,153,.08)" : "#0a0a0b", border: `1px solid ${role === t.title ? accent : "rgba(255,255,255,.1)"}`, borderRadius: 8, cursor: "pointer", color: "#fafafa" }}
+              style={{ textAlign: "left", padding: "20px 20px 22px", background: role === t.title ? "rgba(52,211,153,.08)" : "#0a0a0b", border: `1px solid ${role === t.title ? accent : "rgba(12, 12, 13,.1)"}`, borderRadius: 8, cursor: "pointer", color: "#0c0c0d" }}
             >
               <div style={{ fontSize: 16, fontWeight: 700, marginBottom: 8, fontFamily: "'Geist', sans-serif" }}>{t.title}</div>
-              <div style={{ fontSize: 12.5, color: "#a1a1aa", fontFamily: "'JetBrains Mono', monospace" }}>{t.stack}</div>
+              <div style={{ fontSize: 12.5, color: "#4b4b55", fontFamily: "'JetBrains Mono', monospace" }}>{t.stack}</div>
             </button>
           ))}
         </div>
       </section>
 
-      <section id="apply-form" style={{ scrollMarginTop: 90, border: "1px solid rgba(255,255,255,.1)", borderRadius: 10, background: "#0a0a0a", padding: "clamp(22px,4vw,40px)" }}>
+      <section id="apply-form" style={{ scrollMarginTop: 90, border: "1px solid rgba(12, 12, 13,.1)", borderRadius: 10, background: "#0a0a0a", padding: "clamp(22px,4vw,40px)" }}>
         {submitted ? (
           <div role="status">
             <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 12, color: accent, letterSpacing: ".06em", marginBottom: 10 }}>{c.receivedLabel}</div>
@@ -111,11 +111,11 @@ export default function CareersForm({ lang, tracks }: { lang: Lang; tracks: Trac
           <form onSubmit={submit} autoComplete="on" noValidate>
             <h3 style={{ fontSize: 22, margin: "0 0 22px" }}>{c.formTitle}</h3>
             <fieldset style={{ border: 0, padding: 0, margin: "0 0 20px" }}>
-              <legend style={{ fontSize: 13.5, color: "#a1a1aa", marginBottom: 10 }}>{c.roleLabel}</legend>
+              <legend style={{ fontSize: 13.5, color: "#4b4b55", marginBottom: 10 }}>{c.roleLabel}</legend>
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(220px,100%),1fr))", gap: 8 }}>
                 {roles.map((r) => (
                   <button key={r} type="button" aria-pressed={role === r} onClick={() => setRole(r)}
-                    style={{ textAlign: "left", padding: "12px 14px", minHeight: 44, background: role === r ? "rgba(52,211,153,.1)" : "transparent", color: role === r ? "#fafafa" : "#a1a1aa", border: `1px solid ${role === r ? accent : "rgba(255,255,255,.12)"}`, borderRadius: 6, fontSize: 13.5, cursor: "pointer" }}>
+                    style={{ textAlign: "left", padding: "12px 14px", minHeight: 44, background: role === r ? "rgba(52,211,153,.1)" : "transparent", color: role === r ? "#fafafa" : "#a1a1aa", border: `1px solid ${role === r ? accent : "rgba(12, 12, 13,.12)"}`, borderRadius: 6, fontSize: 13.5, cursor: "pointer" }}>
                     {r}
                   </button>
                 ))}
@@ -129,12 +129,12 @@ export default function CareersForm({ lang, tracks }: { lang: Lang; tracks: Trac
             </div>
             <div style={{ margin: "14px 0" }}>
               <label style={{ display: "inline-flex", alignItems: "center", gap: 12, cursor: "pointer", flexWrap: "wrap" }}>
-                <span style={{ fontSize: 13.5, color: "#a1a1aa" }}>{cvFile ? cvFile.name : c.cvUpload}</span>
+                <span style={{ fontSize: 13.5, color: "#4b4b55" }}>{cvFile ? cvFile.name : c.cvUpload}</span>
                 <span style={{ padding: "9px 14px", border: `1px solid ${accent}`, color: accent, borderRadius: 6, fontSize: 13, fontWeight: 600 }}>{c.cvCta}</span>
                 <input type="file" accept="application/pdf" onChange={onFile} style={{ position: "absolute", width: 1, height: 1, opacity: 0 }} />
               </label>
               {cvError && <p role="alert" style={{ color: "#f87171", fontSize: 13, margin: "8px 0 0" }}>{cvError}</p>}
-              <p style={{ color: "#8e8e98", fontSize: 12.5, margin: "8px 0 0" }}>{c.cvHint}</p>
+              <p style={{ color: "#74747f", fontSize: 12.5, margin: "8px 0 0" }}>{c.cvHint}</p>
             </div>
             <div style={{ display: "grid", gap: 12 }}>
               <input aria-label={c.comp} autoComplete="off" placeholder={c.comp} value={comp} onChange={(e) => setComp(e.target.value)} style={inputStyle} />
@@ -151,7 +151,7 @@ export default function CareersForm({ lang, tracks }: { lang: Lang; tracks: Trac
               style={{ marginTop: 20, padding: "14px 24px", minHeight: 48, background: canSubmit ? accent : "rgba(255,255,255,.08)", color: canSubmit ? "#06281c" : "#8e8e98", border: 0, borderRadius: 6, fontWeight: 700, fontSize: 15, cursor: canSubmit ? "pointer" : "not-allowed" }}>
               {submitting ? c.sending : c.submit}
             </button>
-            <p style={{ color: "#52525b", fontSize: 12, margin: "12px 0 0" }}>{c.privacy}</p>
+            <p style={{ color: "#74747f", fontSize: 12, margin: "12px 0 0" }}>{c.privacy}</p>
           </form>
         )}
       </section>

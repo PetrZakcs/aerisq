@@ -5,10 +5,11 @@ import { getDictionary, resolveLang } from "@/lib/i18n";
 import AuditCta from "@/components/home/AuditCta";
 import PilotShowcaseRow from "@/components/pilot/PilotShowcaseRow";
 import PilotStickyCta from "@/components/pilot/PilotStickyCta";
+import { LightPage } from "@/components/light/LightChrome";
 import { caseStudyDetails } from "@/lib/caseStudiesContent";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
 
-const accent = "#34d399";
+const accent = "#047857";
 
 export const metadata: Metadata = {
   title: "Funkční AI pilot do 14 pracovních dnů | AerisQ",
@@ -227,8 +228,8 @@ export default async function PilotPage({
     .filter(Boolean);
 
   return (
-    <main className="attio-grid-bg pl-page" style={{ minHeight: "100vh", position: "relative" }}>
-      <div className="attio-mesh-glow" aria-hidden="true" />
+    <LightPage lang={lang}>
+    <main className="pl-page" style={{ minHeight: "100vh", position: "relative" }}>
 
       <div style={{ position: "relative", zIndex: 1 }}>
         <div style={{ maxWidth: 1240, margin: "0 auto", padding: "clamp(60px, 7vw, 88px) clamp(16px, 4vw, 48px) clamp(44px, 5vw, 72px)" }}>
@@ -295,8 +296,8 @@ export default async function PilotPage({
               >
                 <div
                   style={{
-                    background: "rgba(255,255,255,0.025)",
-                    border: "1px solid rgba(255,255,255,0.08)",
+                    background: "rgba(12, 12, 13,0.025)",
+                    border: "1px solid rgba(12, 12, 13,0.08)",
                     borderRadius: 12,
                     padding: "11px 14px",
                     display: "flex",
@@ -308,15 +309,15 @@ export default async function PilotPage({
                   <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 13.5, fontWeight: 800, color: accent }}>
                     14 {tx("pracovních dnů", "business days")}
                   </div>
-                  <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 11.5, color: "#a1a1aa", lineHeight: 1.4 }}>
+                  <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 11.5, color: "#4b4b55", lineHeight: 1.4 }}>
                     {tx("Spuštění na vašich datech · jinak pracujeme bez navýšení ceny", "Launch on your real data · or we keep working at no extra cost")}
                   </div>
                 </div>
 
                 <div
                   style={{
-                    background: "rgba(255,255,255,0.025)",
-                    border: "1px solid rgba(255,255,255,0.08)",
+                    background: "rgba(12, 12, 13,0.025)",
+                    border: "1px solid rgba(12, 12, 13,0.08)",
                     borderRadius: 12,
                     padding: "11px 14px",
                     display: "flex",
@@ -325,18 +326,18 @@ export default async function PilotPage({
                     textAlign: "center",
                   }}
                 >
-                  <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 13.5, fontWeight: 800, color: "#fafafa" }}>
+                  <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 13.5, fontWeight: 800, color: "#0c0c0d" }}>
                     100% {tx("zápočet ceny", "credit guarantee")}
                   </div>
-                  <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 11.5, color: "#a1a1aa", lineHeight: 1.4 }}>
+                  <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 11.5, color: "#4b4b55", lineHeight: 1.4 }}>
                     {tx("25 000 Kč se odečte z implementace", "25,000 CZK credited to build")}
                   </div>
                 </div>
 
                 <div
                   style={{
-                    background: "rgba(255,255,255,0.025)",
-                    border: "1px solid rgba(255,255,255,0.08)",
+                    background: "rgba(12, 12, 13,0.025)",
+                    border: "1px solid rgba(12, 12, 13,0.08)",
                     borderRadius: 12,
                     padding: "11px 14px",
                     display: "flex",
@@ -345,18 +346,18 @@ export default async function PilotPage({
                     textAlign: "center",
                   }}
                 >
-                  <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 13.5, fontWeight: 800, color: "#fafafa" }}>
+                  <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 13.5, fontWeight: 800, color: "#0c0c0d" }}>
                     5 {tx("ostrých provozů", "live systems")}
                   </div>
-                  <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 11.5, color: "#a1a1aa", lineHeight: 1.4 }}>
+                  <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 11.5, color: "#4b4b55", lineHeight: 1.4 }}>
                     {tx("Resort, renovace povrchů, developer, makléři, e-shop", "Resort, surface restoration, developer, brokers, e-commerce")}
                   </div>
                 </div>
 
                 <div
                   style={{
-                    background: "rgba(255,255,255,0.025)",
-                    border: "1px solid rgba(255,255,255,0.08)",
+                    background: "rgba(12, 12, 13,0.025)",
+                    border: "1px solid rgba(12, 12, 13,0.08)",
                     borderRadius: 12,
                     padding: "11px 14px",
                     display: "flex",
@@ -368,7 +369,7 @@ export default async function PilotPage({
                   <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 13.5, fontWeight: 800, color: accent }}>
                     {tx("Praxe s vývojem produktů", "Product Experience")}
                   </div>
-                  <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 11.5, color: "#a1a1aa", lineHeight: 1.4 }}>
+                  <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 11.5, color: "#4b4b55", lineHeight: 1.4 }}>
                     {tx("Reálná praxe z vlastních i klientských systémů", "Hands-on experience from proprietary & client systems")}
                   </div>
                 </div>
@@ -407,8 +408,8 @@ export default async function PilotPage({
                   key={d.num}
                   style={{
                     borderRadius: 14,
-                    background: "rgba(14, 14, 18, 0.75)",
-                    border: "1px solid rgba(255,255,255,0.08)",
+                    background: "#ffffff",
+                    border: "1px solid rgba(12, 12, 13,0.08)",
                     padding: "20px 20px 18px",
                     display: "flex",
                     flexDirection: "column",
@@ -427,8 +428,8 @@ export default async function PilotPage({
                           fontSize: 10,
                           fontWeight: 700,
                           color: accent,
-                          background: "rgba(52,211,153,0.1)",
-                          border: "1px solid rgba(52,211,153,0.3)",
+                          background: "rgba(4, 120, 87,0.1)",
+                          border: "1px solid rgba(4, 120, 87,0.3)",
                           padding: "2px 7px",
                           borderRadius: 4,
                           letterSpacing: ".06em",
@@ -438,17 +439,17 @@ export default async function PilotPage({
                       </span>
                     </div>
 
-                    <h3 style={{ fontFamily: "'Geist', sans-serif", fontSize: 16, fontWeight: 700, color: "#ffffff", margin: "0 0 8px", lineHeight: 1.35 }}>
+                    <h3 style={{ fontFamily: "'Geist', sans-serif", fontSize: 16, fontWeight: 700, color: "#0c0c0d", margin: "0 0 8px", lineHeight: 1.35 }}>
                       {d.title}
                     </h3>
-                    <p style={{ fontFamily: "'Geist', sans-serif", fontSize: 12.5, color: "#a1a1aa", lineHeight: 1.55, margin: 0 }}>
+                    <p style={{ fontFamily: "'Geist', sans-serif", fontSize: 12.5, color: "#4b4b55", lineHeight: 1.55, margin: 0 }}>
                       {d.desc}
                     </p>
                   </div>
 
-                  <ul style={{ listStyle: "none", margin: 0, padding: "10px 0 0", borderTop: "1px solid rgba(255,255,255,0.06)", display: "flex", flexDirection: "column", gap: 6 }}>
+                  <ul style={{ listStyle: "none", margin: 0, padding: "10px 0 0", borderTop: "1px solid rgba(12, 12, 13,0.06)", display: "flex", flexDirection: "column", gap: 6 }}>
                     {d.points.map((p) => (
-                      <li key={p} style={{ display: "flex", gap: 7, fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#d4d4d8", lineHeight: 1.4 }}>
+                      <li key={p} style={{ display: "flex", gap: 7, fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#4b4b55", lineHeight: 1.4 }}>
                         <span style={{ color: accent }} aria-hidden="true">✓</span>
                         {p}
                       </li>
@@ -522,9 +523,9 @@ export default async function PilotPage({
                 <div
                   key={s.days}
                   style={{
-                    border: "1px solid rgba(255,255,255,0.08)",
+                    border: "1px solid rgba(12, 12, 13,0.08)",
                     borderRadius: 14,
-                    background: "rgba(255,255,255,0.02)",
+                    background: "rgba(12, 12, 13,0.02)",
                     padding: "18px 18px",
                     display: "flex",
                     flexDirection: "column",
@@ -537,15 +538,15 @@ export default async function PilotPage({
                       <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 13, fontWeight: 800, color: accent }}>
                         {s.days}
                       </span>
-                      <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 9.5, color: "#8e8e98", letterSpacing: ".06em" }}>
+                      <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 9.5, color: "#74747f", letterSpacing: ".06em" }}>
                         {s.tag}
                       </span>
                     </div>
 
-                    <h3 style={{ fontFamily: "'Geist', sans-serif", fontSize: 15, fontWeight: 700, color: "#ffffff", margin: "0 0 6px", lineHeight: 1.35 }}>
+                    <h3 style={{ fontFamily: "'Geist', sans-serif", fontSize: 15, fontWeight: 700, color: "#0c0c0d", margin: "0 0 6px", lineHeight: 1.35 }}>
                       {s.title}
                     </h3>
-                    <p style={{ fontFamily: "'Geist', sans-serif", fontSize: 12, color: "#a1a1aa", lineHeight: 1.5, margin: 0 }}>
+                    <p style={{ fontFamily: "'Geist', sans-serif", fontSize: 12, color: "#4b4b55", lineHeight: 1.5, margin: 0 }}>
                       {s.desc}
                     </p>
                   </div>
@@ -580,15 +581,15 @@ export default async function PilotPage({
           <section className="pl-section m-frame" style={{ marginBottom: "clamp(48px, 5vw, 68px)" }}>
             <div
               style={{
-                border: "1px solid rgba(52,211,153,0.35)",
+                border: "1px solid rgba(4, 120, 87,0.35)",
                 borderRadius: 16,
-                background: "linear-gradient(180deg, rgba(52,211,153,0.08) 0%, rgba(10,14,12,0.92) 100%)",
+                background: "linear-gradient(180deg, rgba(4, 120, 87,0.08) 0%, #ffffff 100%)",
                 padding: "clamp(22px, 3.5vw, 32px)",
                 display: "flex",
                 flexDirection: "column",
                 gap: 14,
                 marginBottom: 36,
-                boxShadow: "0 20px 50px -15px rgba(0,0,0,0.8), inset 0 1px 0 rgba(52,211,153,0.25)",
+                boxShadow: "0 20px 50px -15px rgba(12, 12, 13, 0.16), inset 0 1px 0 rgba(4, 120, 87,0.25)",
               }}
             >
               <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
@@ -598,14 +599,14 @@ export default async function PilotPage({
                 </span>
               </div>
 
-              <h3 style={{ fontFamily: "'Geist', sans-serif", fontSize: "clamp(18px, 2.2vw, 24px)", fontWeight: 800, color: "#fafafa", margin: 0, lineHeight: 1.3 }}>
+              <h3 style={{ fontFamily: "'Geist', sans-serif", fontSize: "clamp(18px, 2.2vw, 24px)", fontWeight: 800, color: "#0c0c0d", margin: 0, lineHeight: 1.3 }}>
                 {tx(
                   "Při pokračování celých 25 000 Kč odečteme z ceny navazující implementace.",
                   "If you proceed, the entire 25,000 CZK is credited against follow-up implementation.",
                 )}
               </h3>
 
-              <p style={{ fontFamily: "'Geist', sans-serif", fontSize: 14, color: "#d4d4d8", lineHeight: 1.6, margin: 0, maxWidth: 840 }}>
+              <p style={{ fontFamily: "'Geist', sans-serif", fontSize: 14, color: "#4b4b55", lineHeight: 1.6, margin: 0, maxWidth: 840 }}>
                 {tx(
                   "Když pokračujete, pilot vás nestojí nic navíc: celá částka se započte jako záloha. Pokud se rozhodnete nepokračovat, máte hotovou analýzu, přesná měření a nulové další závazky. Kód je po úhradě milníků váš.",
                   "When you proceed, the pilot costs you nothing extra: the full fee is credited against implementation. If you decide not to proceed, you retain the analysis, operational metrics, and zero further commitments. Source code is yours upon settlement.",
@@ -635,5 +636,6 @@ export default async function PilotPage({
 
       <PilotStickyCta isEn={isEn} />
     </main>
+    </LightPage>
   );
 }

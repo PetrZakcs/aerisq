@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { articles } from "@/lib/articles";
+import { LightPage } from "@/components/light/LightChrome";
 
-const accent = "#34d399";
+const accent = "#047857";
 
 export const metadata: Metadata = {
   title: "Články: asistivní AI v provozu firmy | AerisQ",
@@ -12,7 +13,8 @@ export const metadata: Metadata = {
 
 export default function BlogIndex() {
   return (
-    <main className="attio-grid-bg" style={{ minHeight: "100vh" }}>
+    <LightPage lang={"cs"}>
+    <main style={{ minHeight: "100vh" }}>
       <div style={{ maxWidth: 880, margin: "0 auto", padding: "clamp(110px, 12vw, 140px) clamp(20px, 4vw, 40px) 80px" }}>
         <div className="pl-pill">
           <span className="pl-pill-dot" aria-hidden="true" />
@@ -36,5 +38,6 @@ export default function BlogIndex() {
         </div>
       </div>
     </main>
+    </LightPage>
   );
 }

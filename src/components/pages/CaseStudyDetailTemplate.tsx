@@ -19,7 +19,7 @@ const DEMO_BY_SLUG: Record<string, ShowcaseSector> = {
   makleri: "real",
 };
 
-const accent = "#34d399";
+const accent = "#047857";
 
 export default function CaseStudyDetailTemplate({
   t,
@@ -73,7 +73,7 @@ export default function CaseStudyDetailTemplate({
               gap: 6,
               fontFamily: "'Geist Mono', monospace",
               fontSize: 12,
-              color: "#a1a1aa",
+              color: "#4b4b55",
               textDecoration: "none",
               letterSpacing: ".04em",
               transition: "color .15s ease",
@@ -81,7 +81,7 @@ export default function CaseStudyDetailTemplate({
           >
             ← {isFromSector ? (isCs ? "Všechny obory" : "All Sectors") : (isCs ? "Všechny projekty" : "All Projects")}
           </Link>
-          <span style={{ color: "#52525b" }}>/</span>
+          <span style={{ color: "#74747f" }}>/</span>
           <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 12, color: accent }}>
             {detail.sectorLabel}
           </span>
@@ -115,7 +115,7 @@ export default function CaseStudyDetailTemplate({
               fontWeight: 800,
               letterSpacing: "-.03em",
               lineHeight: 1.15,
-              color: "#fafafa",
+              color: "#0c0c0d",
               margin: "0 0 16px",
               maxWidth: 960,
             }}
@@ -130,10 +130,10 @@ export default function CaseStudyDetailTemplate({
                 fontFamily: "'Geist Mono', monospace",
                 fontSize: 12,
                 lineHeight: 1.55,
-                color: "#a1a1aa",
-                border: "1px solid rgba(255,255,255,0.1)",
+                color: "#4b4b55",
+                border: "1px solid rgba(12, 12, 13,0.1)",
                 borderRadius: 10,
-                background: "rgba(255,255,255,0.02)",
+                background: "rgba(12, 12, 13,0.02)",
                 padding: "10px 14px",
                 margin: "0 0 16px",
                 maxWidth: 820,
@@ -147,7 +147,7 @@ export default function CaseStudyDetailTemplate({
 
           <p
             style={{
-              color: "#a1a1aa",
+              color: "#4b4b55",
               fontSize: 16.5,
               lineHeight: 1.65,
               fontFamily: "'Geist', sans-serif",
@@ -170,64 +170,64 @@ export default function CaseStudyDetailTemplate({
           >
             <div
               style={{
-                border: "1px solid rgba(52,211,153,0.35)",
+                border: "1px solid rgba(4, 120, 87,0.35)",
                 borderRadius: 14,
-                background: "linear-gradient(180deg, rgba(52,211,153,0.1) 0%, rgba(10,16,13,0.8) 100%)",
+                background: "linear-gradient(180deg, rgba(4, 120, 87,0.1) 0%, #ffffff 100%)",
                 padding: "16px 20px",
                 backdropFilter: "blur(14px)",
-                boxShadow: "0 0 30px rgba(52,211,153,0.12)",
+                boxShadow: "0 0 30px rgba(4, 120, 87,0.12)",
               }}
             >
               <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: "clamp(22px, 2.5vw, 30px)", fontWeight: 800, color: accent, letterSpacing: "-.02em", lineHeight: 1.1, marginBottom: 4 }}>
                 {detail.kpi}
               </div>
-              <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#d4d4d8", letterSpacing: ".04em", textTransform: "uppercase" }}>
+              <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#4b4b55", letterSpacing: ".04em", textTransform: "uppercase" }}>
                 {detail.kpiLabel}
               </div>
             </div>
 
             <div
               style={{
-                border: "1px solid rgba(255,255,255,0.1)",
+                border: "1px solid rgba(12, 12, 13,0.1)",
                 borderRadius: 14,
-                background: "rgba(255,255,255,0.02)",
+                background: "rgba(12, 12, 13,0.02)",
                 padding: "16px 20px",
                 backdropFilter: "blur(14px)",
               }}
             >
-              <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 18, fontWeight: 750, color: "#fafafa", lineHeight: 1.2, marginBottom: 6 }}>
+              <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 18, fontWeight: 750, color: "#0c0c0d", lineHeight: 1.2, marginBottom: 6 }}>
                 {detail.payback}
               </div>
-              <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#8e8e98", letterSpacing: ".04em", textTransform: "uppercase" }}>
+              <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#74747f", letterSpacing: ".04em", textTransform: "uppercase" }}>
                 {isCs ? "Návratnost" : "Payback"}
               </div>
             </div>
 
             <div
               style={{
-                border: "1px solid rgba(255,255,255,0.1)",
+                border: "1px solid rgba(12, 12, 13,0.1)",
                 borderRadius: 14,
-                background: "rgba(255,255,255,0.02)",
+                background: "rgba(12, 12, 13,0.02)",
                 padding: "16px 20px",
                 backdropFilter: "blur(14px)",
               }}
             >
               <div style={{ display: "flex", alignItems: "center", gap: 7, marginBottom: 6 }}>
                 <span style={{ width: 6, height: 6, borderRadius: "50%", background: accent, boxShadow: `0 0 6px ${accent}` }} />
-                <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 14, fontWeight: 700, color: "#fafafa" }}>
+                <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 14, fontWeight: 700, color: "#0c0c0d" }}>
                   {detail.status}
                 </span>
               </div>
-              <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#8e8e98", letterSpacing: ".04em", textTransform: "uppercase" }}>
+              <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#74747f", letterSpacing: ".04em", textTransform: "uppercase" }}>
                 {isCs ? "Stav" : "Status"}
               </div>
             </div>
 
             <div
               style={{
-                border: "1px solid rgba(255,255,255,0.1)",
+                border: "1px solid rgba(12, 12, 13,0.1)",
                 borderRadius: 14,
-                background: "rgba(255,255,255,0.02)",
+                background: "rgba(12, 12, 13,0.02)",
                 padding: "16px 20px",
                 backdropFilter: "blur(14px)",
               }}
@@ -243,7 +243,7 @@ export default function CaseStudyDetailTemplate({
               >
                 {detail.sectorLabel}
               </div>
-              <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#8e8e98", letterSpacing: ".04em", textTransform: "uppercase" }}>
+              <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#74747f", letterSpacing: ".04em", textTransform: "uppercase" }}>
                 {isCs ? "Cílové odvětví" : "Target Industry"}
               </div>
             </div>
@@ -297,24 +297,24 @@ export default function CaseStudyDetailTemplate({
             {/* Problem Card */}
             <SpotlightCard
               style={{
-                border: "1px solid rgba(255,255,255,0.08)",
+                border: "1px solid rgba(12, 12, 13,0.08)",
                 borderLeft: "3px solid #8e8e98",
                 borderRadius: 16,
-                background: "rgba(12, 12, 16, 0.7)",
+                background: "#ffffff",
                 padding: "clamp(24px, 3vw, 32px)",
               }}
             >
-              <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#8e8e98", letterSpacing: ".06em", textTransform: "uppercase", fontWeight: 700, marginBottom: 8 }}>
+              <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#74747f", letterSpacing: ".06em", textTransform: "uppercase", fontWeight: 700, marginBottom: 8 }}>
                 {detail.problemTitle}
               </div>
-              <p style={{ fontFamily: "'Geist', sans-serif", fontSize: 14.5, color: "#a1a1aa", lineHeight: 1.65, margin: "0 0 20px" }}>
+              <p style={{ fontFamily: "'Geist', sans-serif", fontSize: 14.5, color: "#4b4b55", lineHeight: 1.65, margin: "0 0 20px" }}>
                 {detail.problemDesc}
               </p>
               <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
                 {detail.problemPoints.map((point, idx) => (
                   <div key={idx} style={{ display: "flex", alignItems: "flex-start", gap: 10 }}>
-                    <span style={{ color: "#8e8e98", fontFamily: "'Geist Mono', monospace", fontSize: 12, flexShrink: 0, marginTop: 1 }}>×</span>
-                    <span style={{ fontFamily: "'Geist', sans-serif", fontSize: 13.5, color: "#d4d4d8", lineHeight: 1.5 }}>{point}</span>
+                    <span style={{ color: "#74747f", fontFamily: "'Geist Mono', monospace", fontSize: 12, flexShrink: 0, marginTop: 1 }}>×</span>
+                    <span style={{ fontFamily: "'Geist', sans-serif", fontSize: 13.5, color: "#4b4b55", lineHeight: 1.5 }}>{point}</span>
                   </div>
                 ))}
               </div>
@@ -323,18 +323,18 @@ export default function CaseStudyDetailTemplate({
             {/* Solution Card */}
             <SpotlightCard
               style={{
-                border: "1px solid rgba(52,211,153,0.3)",
+                border: "1px solid rgba(4, 120, 87,0.3)",
                 borderLeft: `3px solid ${accent}`,
                 borderRadius: 16,
-                background: "linear-gradient(180deg, rgba(52,211,153,0.06) 0%, rgba(10,14,12,0.85) 100%)",
+                background: "linear-gradient(180deg, rgba(4, 120, 87,0.06) 0%, #ffffff 100%)",
                 padding: "clamp(24px, 3vw, 32px)",
-                boxShadow: "0 0 30px rgba(52,211,153,0.08)",
+                boxShadow: "0 0 30px rgba(4, 120, 87,0.08)",
               }}
             >
               <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: accent, letterSpacing: ".06em", textTransform: "uppercase", fontWeight: 700, marginBottom: 8 }}>
                 {detail.solutionTitle}
               </div>
-              <p style={{ fontFamily: "'Geist', sans-serif", fontSize: 14.5, color: "#e4e4e7", lineHeight: 1.65, margin: "0 0 20px" }}>
+              <p style={{ fontFamily: "'Geist', sans-serif", fontSize: 14.5, color: "#4b4b55", lineHeight: 1.65, margin: "0 0 20px" }}>
                 {detail.solutionDesc}
               </p>
               <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
@@ -343,7 +343,7 @@ export default function CaseStudyDetailTemplate({
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke={accent} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, marginTop: 3 }}>
                       <polyline points="20 6 9 17 4 12" />
                     </svg>
-                    <span style={{ fontFamily: "'Geist', sans-serif", fontSize: 13.5, color: "#fafafa", lineHeight: 1.5 }}>{point}</span>
+                    <span style={{ fontFamily: "'Geist', sans-serif", fontSize: 13.5, color: "#0c0c0d", lineHeight: 1.5 }}>{point}</span>
                   </div>
                 ))}
               </div>
@@ -357,7 +357,7 @@ export default function CaseStudyDetailTemplate({
             <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11.5, color: accent, letterSpacing: ".08em", textTransform: "uppercase", marginBottom: 6 }}>
               {isCs ? "02 · TECHNICKÁ ARCHITEKTURA" : "02 · TECHNICAL ARCHITECTURE"}
             </div>
-            <h2 style={{ fontFamily: "'Geist', -apple-system, sans-serif", fontSize: "clamp(22px, 2.5vw, 32px)", fontWeight: 800, letterSpacing: "-.02em", color: "#fafafa", margin: 0 }}>
+            <h2 style={{ fontFamily: "'Geist', -apple-system, sans-serif", fontSize: "clamp(22px, 2.5vw, 32px)", fontWeight: 800, letterSpacing: "-.02em", color: "#0c0c0d", margin: 0 }}>
               {detail.architectureTitle}
             </h2>
           </div>
@@ -372,9 +372,9 @@ export default function CaseStudyDetailTemplate({
               <div
                 key={idx}
                 style={{
-                  border: "1px solid rgba(255,255,255,0.08)",
+                  border: "1px solid rgba(12, 12, 13,0.08)",
                   borderRadius: 14,
-                  background: "rgba(255,255,255,0.02)",
+                  background: "rgba(12, 12, 13,0.02)",
                   padding: "20px 22px",
                   display: "flex",
                   flexDirection: "column",
@@ -384,7 +384,7 @@ export default function CaseStudyDetailTemplate({
               >
                 <div>
                   <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 12 }}>
-                    <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#8e8e98", fontWeight: 700 }}>
+                    <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#74747f", fontWeight: 700 }}>
                       {s.step}
                     </span>
                     <span
@@ -402,16 +402,16 @@ export default function CaseStudyDetailTemplate({
                       {s.tag}
                     </span>
                   </div>
-                  <h3 style={{ fontFamily: "'Geist', sans-serif", fontSize: 16, fontWeight: 700, color: "#ffffff", margin: "0 0 8px", lineHeight: 1.3 }}>
+                  <h3 style={{ fontFamily: "'Geist', sans-serif", fontSize: 16, fontWeight: 700, color: "#0c0c0d", margin: "0 0 8px", lineHeight: 1.3 }}>
                     {s.title}
                   </h3>
-                  <p style={{ fontFamily: "'Geist', sans-serif", fontSize: 13, color: "#a1a1aa", lineHeight: 1.6, margin: 0 }}>
+                  <p style={{ fontFamily: "'Geist', sans-serif", fontSize: 13, color: "#4b4b55", lineHeight: 1.6, margin: 0 }}>
                     {s.desc}
                   </p>
                   {s.checks && (
-                    <ul style={{ listStyle: "none", margin: "14px 0 0", padding: "12px 0 0", borderTop: "1px solid rgba(255,255,255,0.06)", display: "flex", flexDirection: "column", gap: 6 }}>
+                    <ul style={{ listStyle: "none", margin: "14px 0 0", padding: "12px 0 0", borderTop: "1px solid rgba(12, 12, 13,0.06)", display: "flex", flexDirection: "column", gap: 6 }}>
                       {s.checks.map((check) => (
-                        <li key={check} style={{ display: "flex", gap: 8, fontFamily: "'Geist Mono', monospace", fontSize: 11.5, color: "#d4d4d8", lineHeight: 1.45 }}>
+                        <li key={check} style={{ display: "flex", gap: 8, fontFamily: "'Geist Mono', monospace", fontSize: 11.5, color: "#4b4b55", lineHeight: 1.45 }}>
                           <span style={{ color: accent }} aria-hidden="true">→</span>
                           {check}
                         </li>
@@ -429,7 +429,7 @@ export default function CaseStudyDetailTemplate({
             ))}
           </div>
           {detail.architectureNote && (
-            <p style={{ fontFamily: "'Geist', sans-serif", fontSize: 13.5, color: "#a1a1aa", lineHeight: 1.6, margin: "16px 0 0", maxWidth: 820 }}>
+            <p style={{ fontFamily: "'Geist', sans-serif", fontSize: 13.5, color: "#4b4b55", lineHeight: 1.6, margin: "16px 0 0", maxWidth: 820 }}>
               {detail.architectureNote}
             </p>
           )}
@@ -441,11 +441,11 @@ export default function CaseStudyDetailTemplate({
               <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11.5, color: accent, letterSpacing: ".08em", textTransform: "uppercase", marginBottom: 6 }}>
                 {sectionNo()} · {isCs ? "DŘÍV A TEĎ" : "BEFORE AND NOW"}
               </div>
-              <h2 style={{ fontFamily: "'Geist', -apple-system, sans-serif", fontSize: "clamp(22px, 2.5vw, 32px)", fontWeight: 800, letterSpacing: "-.02em", color: "#fafafa", margin: "0 0 8px" }}>
+              <h2 style={{ fontFamily: "'Geist', -apple-system, sans-serif", fontSize: "clamp(22px, 2.5vw, 32px)", fontWeight: 800, letterSpacing: "-.02em", color: "#0c0c0d", margin: "0 0 8px" }}>
                 {detail.beforeAfter.title}
               </h2>
               {detail.beforeAfter.sub && (
-                <p style={{ fontFamily: "'Geist', sans-serif", fontSize: 14.5, color: "#a1a1aa", lineHeight: 1.6, margin: 0, maxWidth: 760 }}>
+                <p style={{ fontFamily: "'Geist', sans-serif", fontSize: 14.5, color: "#4b4b55", lineHeight: 1.6, margin: 0, maxWidth: 760 }}>
                   {detail.beforeAfter.sub}
                 </p>
               )}
@@ -482,7 +482,7 @@ export default function CaseStudyDetailTemplate({
               <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11.5, color: accent, letterSpacing: ".08em", textTransform: "uppercase", marginBottom: 6 }}>
                 {sectionNo()} · {detail.live ? (isCs ? "ZAZNAMENANÉ VÝSLEDKY ŘEŠENÍ" : "MEASURED OPERATIONAL IMPACT") : (isCs ? "CÍLOVÉ PARAMETRY ŘEŠENÍ" : "TARGET PARAMETERS")}
               </div>
-              <h2 style={{ fontFamily: "'Geist', -apple-system, sans-serif", fontSize: "clamp(22px, 2.5vw, 32px)", fontWeight: 800, letterSpacing: "-.02em", color: "#fafafa", margin: 0 }}>
+              <h2 style={{ fontFamily: "'Geist', -apple-system, sans-serif", fontSize: "clamp(22px, 2.5vw, 32px)", fontWeight: 800, letterSpacing: "-.02em", color: "#0c0c0d", margin: 0 }}>
                 {detail.live
                   ? (isCs ? "Dopad nasazení a provozní metriky v ostrém běhu" : "Operational impact and measured production metrics")
                   : (isCs ? "Modelové hodnoty, skutečný dopad změříme na vašich datech v pilotu" : "Modelled values; actual impact is measured on your data in the pilot")}
@@ -504,20 +504,20 @@ export default function CaseStudyDetailTemplate({
                 <div
                   key={idx}
                   style={{
-                    border: "1px solid rgba(255,255,255,0.08)",
+                    border: "1px solid rgba(12, 12, 13,0.08)",
                     borderRadius: 14,
-                    background: "radial-gradient(120% 120% at 50% 0%, rgba(255,255,255,0.03) 0%, rgba(8,8,10,0.9) 100%)",
+                    background: "radial-gradient(120% 120% at 50% 0%, rgba(12, 12, 13,0.03) 0%, #ffffff 100%)",
                     padding: "24px 22px",
                   }}
                 >
                   <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: "clamp(26px, 3vw, 36px)", fontWeight: 800, color: accent, letterSpacing: "-.02em", lineHeight: 1.1, marginBottom: 8 }}>
                     {m.value}
                   </div>
-                  <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 14, fontWeight: 700, color: "#ffffff", marginBottom: 4 }}>
+                  <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 14, fontWeight: 700, color: "#0c0c0d", marginBottom: 4 }}>
                     {m.label}
                   </div>
                   {m.sub && (
-                    <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 12.5, color: "#8e8e98" }}>
+                    <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 12.5, color: "#74747f" }}>
                       {m.sub}
                     </div>
                   )}
@@ -532,11 +532,11 @@ export default function CaseStudyDetailTemplate({
           <section className="m-frame" style={{ marginBottom: "clamp(56px, 6vw, 80px)" }}>
             <SpotlightCard
               style={{
-                border: "1px solid rgba(52,211,153,0.35)",
+                border: "1px solid rgba(4, 120, 87,0.35)",
                 borderRadius: 18,
-                background: "linear-gradient(180deg, rgba(52,211,153,0.08) 0%, rgba(12,18,14,0.92) 100%)",
+                background: "linear-gradient(180deg, rgba(4, 120, 87,0.08) 0%, #ffffff 100%)",
                 padding: "clamp(24px, 3.5vw, 36px)",
-                boxShadow: "0 20px 45px -15px rgba(0,0,0,0.8), inset 0 1px 0 rgba(52,211,153,0.2)",
+                boxShadow: "0 20px 45px -15px rgba(12, 12, 13, 0.16), inset 0 1px 0 rgba(4, 120, 87,0.2)",
               }}
             >
               <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 14, flexWrap: "wrap" }}>
@@ -544,25 +544,25 @@ export default function CaseStudyDetailTemplate({
                   {isCs ? "REFERENCE KLIENTA" : "CLIENT REFERENCE"}
                 </span>
                 {detail.clientName && (
-                  <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#d4d4d8", border: "1px solid rgba(255,255,255,0.12)", background: "rgba(255,255,255,0.04)", padding: "2px 8px", borderRadius: 4 }}>
+                  <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#4b4b55", border: "1px solid rgba(12, 12, 13,0.12)", background: "rgba(12, 12, 13,0.04)", padding: "2px 8px", borderRadius: 4 }}>
                     {detail.clientName}
                   </span>
                 )}
               </div>
               <blockquote style={{ margin: "0 0 18px", padding: 0, border: "none" }}>
-                <p style={{ fontFamily: "'Geist', sans-serif", fontSize: "clamp(15.5px, 1.4vw, 18px)", lineHeight: 1.65, color: "#fafafa", fontStyle: "italic", margin: 0 }}>
+                <p style={{ fontFamily: "'Geist', sans-serif", fontSize: "clamp(15.5px, 1.4vw, 18px)", lineHeight: 1.65, color: "#0c0c0d", fontStyle: "italic", margin: 0 }}>
                   &ldquo;{detail.testimonial.quote}&rdquo;
                 </p>
               </blockquote>
               <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-                <div style={{ width: 40, height: 40, borderRadius: "50%", background: "rgba(52,211,153,0.15)", border: "1px solid rgba(52,211,153,0.4)", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "'Geist Mono', monospace", fontSize: 14, fontWeight: 700, color: accent, flexShrink: 0 }}>
+                <div style={{ width: 40, height: 40, borderRadius: "50%", background: "rgba(4, 120, 87,0.15)", border: "1px solid rgba(4, 120, 87,0.4)", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "'Geist Mono', monospace", fontSize: 14, fontWeight: 700, color: accent, flexShrink: 0 }}>
                   {detail.clientName ? detail.clientName.charAt(0) : "R"}
                 </div>
                 <div>
-                  <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 14, fontWeight: 700, color: "#ffffff" }}>
+                  <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 14, fontWeight: 700, color: "#0c0c0d" }}>
                     {detail.testimonial.author}
                   </div>
-                  <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11.5, color: "#a1a1aa" }}>
+                  <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11.5, color: "#4b4b55" }}>
                     {detail.testimonial.role} {detail.clientType ? `· ${detail.clientType}` : ""}
                   </div>
                 </div>
@@ -572,9 +572,9 @@ export default function CaseStudyDetailTemplate({
         )}
 
         {/* Tech Stack Chips */}
-        <section style={{ marginBottom: "clamp(48px, 5.5vw, 68px)", padding: "22px 26px", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 14, background: "rgba(255,255,255,0.02)" }}>
+        <section style={{ marginBottom: "clamp(48px, 5.5vw, 68px)", padding: "22px 26px", border: "1px solid rgba(12, 12, 13,0.08)", borderRadius: 14, background: "rgba(12, 12, 13,0.02)" }}>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 12 }}>
-            <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#8e8e98", textTransform: "uppercase", letterSpacing: ".06em", fontWeight: 700 }}>
+            <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#74747f", textTransform: "uppercase", letterSpacing: ".06em", fontWeight: 700 }}>
               {isCs ? "TECHNOLOGICKÝ STACK:" : "TECH STACK:"}
             </span>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
@@ -584,9 +584,9 @@ export default function CaseStudyDetailTemplate({
                   style={{
                     fontFamily: "'Geist Mono', monospace",
                     fontSize: 11,
-                    color: "#d4d4d8",
-                    background: "rgba(255,255,255,0.04)",
-                    border: "1px solid rgba(255,255,255,0.08)",
+                    color: "#4b4b55",
+                    background: "rgba(12, 12, 13,0.04)",
+                    border: "1px solid rgba(12, 12, 13,0.08)",
                     borderRadius: 9999,
                     padding: "4px 11px",
                   }}
@@ -605,7 +605,7 @@ export default function CaseStudyDetailTemplate({
               <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11.5, color: accent, letterSpacing: ".08em", textTransform: "uppercase", marginBottom: 6 }}>
                 {sectionNo()} · {isCs ? "ČASTÉ DOTAZY K ZAVEDENÍ" : "FREQUENTLY ASKED QUESTIONS"}
               </div>
-              <h2 style={{ fontFamily: "'Geist', -apple-system, sans-serif", fontSize: "clamp(22px, 2.5vw, 32px)", fontWeight: 800, letterSpacing: "-.02em", color: "#fafafa", margin: 0 }}>
+              <h2 style={{ fontFamily: "'Geist', -apple-system, sans-serif", fontSize: "clamp(22px, 2.5vw, 32px)", fontWeight: 800, letterSpacing: "-.02em", color: "#0c0c0d", margin: 0 }}>
                 {isCs ? "Vše, co potřebujete vědět před pilotem" : "Everything to know before the pilot"}
               </h2>
             </div>
@@ -628,12 +628,12 @@ export default function CaseStudyDetailTemplate({
           id="audit"
           style={{
             marginBottom: "clamp(56px, 6vw, 80px)",
-            border: "1px solid rgba(52,211,153,0.3)",
+            border: "1px solid rgba(4, 120, 87,0.3)",
             borderRadius: 18,
-            background: "radial-gradient(120% 120% at 50% 0%, rgba(52,211,153,0.08) 0%, rgba(10,14,12,0.95) 70%, #060807 100%)",
+            background: "radial-gradient(120% 120% at 50% 0%, rgba(4, 120, 87,0.08) 0%, #ffffff 70%, #060807 100%)",
             padding: "clamp(28px, 4vw, 44px)",
             textAlign: "center",
-            boxShadow: "0 24px 60px -20px rgba(0,0,0,0.85), 0 0 40px rgba(52,211,153,0.12)",
+            boxShadow: "0 24px 60px -20px rgba(12, 12, 13, 0.16), 0 0 40px rgba(4, 120, 87,0.12)",
           }}
         >
           <div style={{ display: "inline-flex", alignItems: "center", gap: 7, marginBottom: 12 }}>
@@ -642,10 +642,10 @@ export default function CaseStudyDetailTemplate({
               {isCs ? "OVĚŘTE PROVEDITELNOST VE VAŠEM PROVOZU" : "VERIFY FEASIBILITY IN YOUR OPERATIONS"}
             </span>
           </div>
-          <h2 style={{ fontFamily: "'Geist', -apple-system, sans-serif", fontSize: "clamp(24px, 3.2vw, 36px)", fontWeight: 800, color: "#fafafa", margin: "0 0 12px", lineHeight: 1.25 }}>
+          <h2 style={{ fontFamily: "'Geist', -apple-system, sans-serif", fontSize: "clamp(24px, 3.2vw, 36px)", fontWeight: 800, color: "#0c0c0d", margin: "0 0 12px", lineHeight: 1.25 }}>
             {isCs ? "Chcete podobné řešení nasadit i ve vaší firmě?" : "Want to deploy a similar system in your company?"}
           </h2>
-          <p style={{ fontFamily: "'Geist', sans-serif", fontSize: 15, color: "#a1a1aa", lineHeight: 1.6, maxWidth: 640, margin: "0 auto 24px" }}>
+          <p style={{ fontFamily: "'Geist', sans-serif", fontSize: 15, color: "#4b4b55", lineHeight: 1.6, maxWidth: 640, margin: "0 auto 24px" }}>
             {isCs
               ? "Během 20minutové konzultace zmapujeme 1 váš konkrétní proces a řekneme na rovinu, zda má smysl ho automatizovat a za kolik."
               : "In a 20-minute consultation, we review 1 of your specific processes and tell you upfront whether and for how much it makes sense to automate."}
@@ -672,7 +672,7 @@ export default function CaseStudyDetailTemplate({
               <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: accent, letterSpacing: ".08em", textTransform: "uppercase", marginBottom: 4 }}>
                 {sectionNo()} · {isCs ? "DALŠÍ UKÁZKOVÁ ŘEŠENÍ" : "OTHER SHOWCASES"}
               </div>
-              <h2 style={{ fontFamily: "'Geist', -apple-system, sans-serif", fontSize: 22, fontWeight: 800, color: "#fafafa", margin: 0 }}>
+              <h2 style={{ fontFamily: "'Geist', -apple-system, sans-serif", fontSize: 22, fontWeight: 800, color: "#0c0c0d", margin: 0 }}>
                 {isCs ? "Co umíme postavit v dalších oborech" : "What we can build in other sectors"}
               </h2>
             </div>
@@ -708,9 +708,9 @@ export default function CaseStudyDetailTemplate({
                 style={{
                   display: "block",
                   textDecoration: "none",
-                  border: "1px solid rgba(255,255,255,0.08)",
+                  border: "1px solid rgba(12, 12, 13,0.08)",
                   borderRadius: 14,
-                  background: "rgba(255,255,255,0.02)",
+                  background: "rgba(12, 12, 13,0.02)",
                   padding: "18px 20px",
                   transition: "all .15s ease",
                 }}
@@ -719,11 +719,11 @@ export default function CaseStudyDetailTemplate({
                   <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: accent, textTransform: "uppercase", fontWeight: 700 }}>
                     {rc.sectorLabel}
                   </span>
-                  <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 12, fontWeight: 750, color: "#fafafa" }}>
+                  <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 12, fontWeight: 750, color: "#0c0c0d" }}>
                     {rc.kpi}
                   </span>
                 </div>
-                <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 14, fontWeight: 700, color: "#ffffff", lineHeight: 1.35, marginBottom: 8 }}>
+                <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 14, fontWeight: 700, color: "#0c0c0d", lineHeight: 1.35, marginBottom: 8 }}>
                   {rc.title}
                 </div>
                 <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: accent }}>

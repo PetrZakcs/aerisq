@@ -10,7 +10,7 @@ import SectorDemo, { type DemoSector } from "@/components/SectorDemo";
 import SectorIntegratedShowcase from "@/components/pages/SectorIntegratedShowcase";
 import WorkshopShowcase from "@/components/pages/WorkshopShowcase";
 
-const accent = "#34d399";
+const accent = "#047857";
 
 export default function PgDetailTemplate({
   t,
@@ -76,13 +76,13 @@ export default function PgDetailTemplate({
                 fontWeight: 800,
                 letterSpacing: "-.03em",
                 lineHeight: 1.12,
-                color: "#fafafa",
+                color: "#0c0c0d",
                 margin: "0 0 16px",
               }}
             >
               {content.title}
             </h1>
-            <p style={{ color: "#a1a1aa", fontSize: 15.5, lineHeight: 1.65, fontFamily: "'Geist', sans-serif", margin: "0 0 24px", maxWidth: 640 }}>
+            <p style={{ color: "#4b4b55", fontSize: 15.5, lineHeight: 1.65, fontFamily: "'Geist', sans-serif", margin: "0 0 24px", maxWidth: 640 }}>
               {content.heroSub}
             </p>
             <div className="pg-hero-ctas">
@@ -123,9 +123,9 @@ export default function PgDetailTemplate({
             {content.strip.map((item) => (
               <div className="pg-strip-item" key={item.k}>
                 <div className="k" style={{ fontFamily: "'Geist Mono', monospace", color: accent, fontSize: 11, letterSpacing: ".06em" }}>{item.k}</div>
-                <div className="v" style={{ fontFamily: "'Geist', sans-serif", fontSize: 14, color: "#d4d4d8" }}>
+                <div className="v" style={{ fontFamily: "'Geist', sans-serif", fontSize: 14, color: "#4b4b55" }}>
                   {item.pre}
-                  <span className="bold" style={{ color: "#ffffff", fontWeight: 700, marginLeft: item.pre ? 4 : 0 }}>{item.bold}</span>
+                  <span className="bold" style={{ color: "#0c0c0d", fontWeight: 700, marginLeft: item.pre ? 4 : 0 }}>{item.bold}</span>
                 </div>
               </div>
             ))}
@@ -147,16 +147,16 @@ export default function PgDetailTemplate({
                 <div
                   key={m.lbl}
                   style={{
-                    border: "1px solid rgba(255, 255, 255, 0.08)",
+                    border: "1px solid rgba(12, 12, 13, 0.08)",
                     borderRadius: 16,
-                    background: "radial-gradient(100% 100% at 50% 0%, rgba(52,211,153,0.06) 0%, rgba(14, 16, 20, 0.7) 100%)",
+                    background: "radial-gradient(100% 100% at 50% 0%, rgba(4, 120, 87,0.06) 0%, #ffffff 100%)",
                     backdropFilter: "blur(16px)",
                     WebkitBackdropFilter: "blur(16px)",
                     padding: "clamp(14px, 2.5vw, 22px)",
                     display: "flex",
                     flexDirection: "column",
                     gap: 6,
-                    boxShadow: "0 10px 30px -10px rgba(0,0,0,0.5)",
+                    boxShadow: "0 10px 30px -10px rgba(12, 12, 13, 0.12)",
                     position: "relative",
                     overflow: "hidden",
                   }}
@@ -175,11 +175,11 @@ export default function PgDetailTemplate({
                   <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: "clamp(26px, 2.8vw, 36px)", fontWeight: 800, color: accent, letterSpacing: "-.03em", lineHeight: 1.1 }}>
                     {m.val}
                   </div>
-                  <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 13.5, fontWeight: 700, color: "#fafafa", letterSpacing: "-.01em" }}>
+                  <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 13.5, fontWeight: 700, color: "#0c0c0d", letterSpacing: "-.01em" }}>
                     {m.lbl}
                   </div>
                   {m.sub && (
-                    <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 12, color: "#a1a1aa", lineHeight: 1.5 }}>
+                    <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 12, color: "#4b4b55", lineHeight: 1.5 }}>
                       {m.sub}
                     </div>
                   )}
@@ -193,13 +193,13 @@ export default function PgDetailTemplate({
               style={{
                 marginTop: 32,
                 marginBottom: 32,
-                border: "1px solid rgba(52,211,153,.3)",
+                border: "1px solid rgba(4, 120, 87,.3)",
                 borderRadius: 20,
-                background: "radial-gradient(120% 120% at 50% 0%, rgba(52,211,153,0.06) 0%, rgba(10,14,12,0.95) 60%, #060807 100%)",
+                background: "radial-gradient(120% 120% at 50% 0%, rgba(4, 120, 87,0.06) 0%, #ffffff 60%, #060807 100%)",
                 backdropFilter: "blur(24px)",
                 WebkitBackdropFilter: "blur(24px)",
                 padding: "clamp(24px, 3.5vw, 40px)",
-                boxShadow: "0 24px 60px -20px rgba(0,0,0,0.85), 0 0 50px rgba(52,211,153,0.12), inset 0 1px 0 rgba(52,211,153,0.25)",
+                boxShadow: "0 24px 60px -20px rgba(12, 12, 13, 0.16), 0 0 50px rgba(4, 120, 87,0.12), inset 0 1px 0 rgba(4, 120, 87,0.25)",
                 position: "relative",
                 overflow: "hidden",
               }}
@@ -213,7 +213,7 @@ export default function PgDetailTemplate({
                   left: "20%",
                   right: "20%",
                   height: 1,
-                  background: "linear-gradient(90deg, transparent 0%, rgba(52,211,153,0.6) 50%, transparent 100%)",
+                  background: "linear-gradient(90deg, transparent 0%, rgba(4, 120, 87,0.6) 50%, transparent 100%)",
                 }}
               />
 
@@ -243,7 +243,7 @@ export default function PgDetailTemplate({
                       fontFamily: "'Geist', -apple-system, sans-serif",
                       fontSize: "clamp(22px, 2.5vw, 32px)",
                       fontWeight: 800,
-                      color: "#fafafa",
+                      color: "#0c0c0d",
                       margin: "0 0 10px",
                       lineHeight: 1.25,
                       letterSpacing: "-.02em",
@@ -252,7 +252,7 @@ export default function PgDetailTemplate({
                   >
                     {content.caseStudy.title}
                   </h2>
-                  <p style={{ fontSize: 14.5, color: "#a1a1aa", lineHeight: 1.65, fontFamily: "'Geist', sans-serif", margin: 0, maxWidth: 740 }}>
+                  <p style={{ fontSize: 14.5, color: "#4b4b55", lineHeight: 1.65, fontFamily: "'Geist', sans-serif", margin: 0, maxWidth: 740 }}>
                     {content.caseStudy.desc}
                   </p>
                 </div>
@@ -261,22 +261,22 @@ export default function PgDetailTemplate({
                   <div
                     className="pg-kpi"
                     style={{
-                      border: "1px solid rgba(52,211,153,0.35)",
-                      background: "rgba(52,211,153,0.06)",
+                      border: "1px solid rgba(4, 120, 87,0.35)",
+                      background: "rgba(4, 120, 87,0.06)",
                       borderRadius: 14,
                       padding: "12px 18px",
                       textAlign: "right",
                       alignSelf: "flex-start",
                       flexShrink: 0,
                       backdropFilter: "blur(12px)",
-                      boxShadow: "0 0 24px rgba(52,211,153,0.12)",
+                      boxShadow: "0 0 24px rgba(4, 120, 87,0.12)",
                     }}
                   >
                     <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: "clamp(20px, 2.2vw, 28px)", fontWeight: 800, color: accent, letterSpacing: "-.02em", lineHeight: 1.1 }}>
                       {content.caseStudy.kpi}
                     </div>
                     {content.caseStudy.kpiLabel && (
-                      <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#a1a1aa", marginTop: 4, letterSpacing: ".04em", textTransform: "uppercase" }}>
+                      <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#4b4b55", marginTop: 4, letterSpacing: ".04em", textTransform: "uppercase" }}>
                         {content.caseStudy.kpiLabel}
                       </div>
                     )}
@@ -299,15 +299,15 @@ export default function PgDetailTemplate({
                     <div
                       style={{
                         borderLeft: "2px solid #8e8e98",
-                        background: "rgba(255, 255, 255, 0.02)",
+                        background: "rgba(12, 12, 13, 0.02)",
                         borderRadius: "0 12px 12px 0",
                         padding: "16px 18px",
                       }}
                     >
-                      <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#8e8e98", marginBottom: 6, textTransform: "uppercase", letterSpacing: ".05em", fontWeight: 700 }}>
+                      <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#74747f", marginBottom: 6, textTransform: "uppercase", letterSpacing: ".05em", fontWeight: 700 }}>
                         {t.problemLabel || "PROBLÉM V BĚŽNÉM PROVOZU"}
                       </div>
-                      <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 13.5, color: "#a1a1aa", lineHeight: 1.6 }}>
+                      <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 13.5, color: "#4b4b55", lineHeight: 1.6 }}>
                         {content.caseStudy.problem}
                       </div>
                     </div>
@@ -316,7 +316,7 @@ export default function PgDetailTemplate({
                     <div
                       style={{
                         borderLeft: `2px solid ${accent}`,
-                        background: "rgba(52, 211, 153, 0.04)",
+                        background: "rgba(4, 120, 87, 0.04)",
                         borderRadius: "0 12px 12px 0",
                         padding: "16px 18px",
                       }}
@@ -324,7 +324,7 @@ export default function PgDetailTemplate({
                       <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: accent, marginBottom: 6, textTransform: "uppercase", letterSpacing: ".05em", fontWeight: 700 }}>
                         {t.solutionLabel || "ŘEŠENÍ S AERISQ"}
                       </div>
-                      <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 13.5, color: "#e4e4e7", lineHeight: 1.6 }}>
+                      <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 13.5, color: "#4b4b55", lineHeight: 1.6 }}>
                         {content.caseStudy.solution}
                       </div>
                     </div>
@@ -334,18 +334,18 @@ export default function PgDetailTemplate({
 
               {/* Architecture & Integration Tags */}
               {content.caseStudy.tags && content.caseStudy.tags.length > 0 && (
-                <div style={{ display: "flex", flexWrap: "wrap", gap: 7, marginBottom: 26, paddingTop: 14, borderTop: "1px solid rgba(255,255,255,0.06)" }}>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: 7, marginBottom: 26, paddingTop: 14, borderTop: "1px solid rgba(12, 12, 13,0.06)" }}>
                   {content.caseStudy.tags.map((tag) => (
                     <span
                       key={tag}
                       style={{
-                        border: "1px solid rgba(255,255,255,0.09)",
+                        border: "1px solid rgba(12, 12, 13,0.09)",
                         borderRadius: 9999,
                         padding: "4px 11px",
                         fontFamily: "'Geist Mono', monospace",
                         fontSize: 11,
-                        color: "#d4d4d8",
-                        background: "rgba(255,255,255,0.02)",
+                        color: "#4b4b55",
+                        background: "rgba(12, 12, 13,0.02)",
                       }}
                     >
                       {tag}
@@ -364,13 +364,13 @@ export default function PgDetailTemplate({
                     gap: 8,
                     padding: "11px 20px",
                     background: accent,
-                    color: "#04140d",
+                    color: "#ffffff",
                     fontWeight: 700,
                     fontSize: 13.5,
                     borderRadius: 9999,
                     textDecoration: "none",
                     fontFamily: "'Geist', sans-serif",
-                    boxShadow: "0 2px 16px rgba(52,211,153,.35)",
+                    boxShadow: "0 2px 16px rgba(4, 120, 87,.35)",
                   }}
                 >
                   {content.caseStudy.ctaText}

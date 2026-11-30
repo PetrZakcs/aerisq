@@ -5,6 +5,7 @@ import { caseStudyDetails } from "@/lib/caseStudiesContent";
 import { LOCKED_CASE_STUDIES } from "@/lib/nav";
 import { sectorPages } from "@/lib/pageContent";
 import CaseStudyDetailTemplate from "@/components/pages/CaseStudyDetailTemplate";
+import { LightPage } from "@/components/light/LightChrome";
 
 const CASE_STUDY_TO_SECTOR: Record<string, string> = {
   strojirenstvi: "manufacturing",
@@ -145,6 +146,7 @@ export default async function CaseStudyDetailPage({
   const faq = sectorKey ? sectorPages[sectorKey]?.[lang]?.faq : undefined;
 
   return (
+    <LightPage lang={lang}>
     <>
       <JsonLd data={[caseStudySchema, breadcrumbSchema]} />
       <CaseStudyDetailTemplate
@@ -156,5 +158,6 @@ export default async function CaseStudyDetailPage({
         isFromSector={false}
       />
     </>
+    </LightPage>
   );
 }

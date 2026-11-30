@@ -3,8 +3,9 @@ import { resolveLang } from "@/lib/i18n";
 import { PUBLIC_SUPABASE_ANON_KEY, PUBLIC_SUPABASE_URL } from "@/lib/publicSupabase";
 import CareersForm from "@/components/pages/CareersForm";
 import { CAREERS_COPY, type Track } from "@/lib/careersCopy";
+import { LightPage } from "@/components/light/LightChrome";
 
-const accent = "#34d399";
+const accent = "#047857";
 
 export async function generateMetadata({ searchParams }: { searchParams: Promise<{ [key: string]: string | string[] | undefined }> }): Promise<Metadata> {
   const c = CAREERS_COPY[resolveLang((await searchParams).lang)];
@@ -83,9 +84,10 @@ export default async function CareersPage({
   const tracks = await loadTracks(lang);
 
   return (
-    <main className="attio-grid-bg" style={{ minHeight: "100vh", position: "relative" }}>
+    <LightPage lang={lang}>
+    <main style={{ minHeight: "100vh", position: "relative" }}>
       {/* Ambient Top Glow */}
-      <div className="attio-mesh-glow" aria-hidden="true" />
+      
 
       <div style={{ position: "relative", zIndex: 1, maxWidth: 1080, margin: "0 auto", padding: "clamp(36px,5vw,60px) clamp(20px,4vw,48px) clamp(48px,6vw,72px)" }}>
         <section style={{ marginBottom: 36, maxWidth: 720 }}>
@@ -93,15 +95,16 @@ export default async function CareersPage({
             <span style={{ width: 6, height: 6, borderRadius: "50%", background: accent, boxShadow: `0 0 8px ${accent}` }} />
             {c.eyebrow}
           </div>
-          <h1 style={{ fontFamily: "'Geist', -apple-system, sans-serif", fontSize: "clamp(28px,4vw,48px)", fontWeight: 800, letterSpacing: "-.03em", lineHeight: 1.12, margin: "0 0 16px", color: "#fafafa" }}>
+          <h1 style={{ fontFamily: "'Geist', -apple-system, sans-serif", fontSize: "clamp(28px,4vw,48px)", fontWeight: 800, letterSpacing: "-.03em", lineHeight: 1.12, margin: "0 0 16px", color: "#0c0c0d" }}>
             {c.title}
           </h1>
-          <p style={{ color: "#a1a1aa", fontSize: 15.5, lineHeight: 1.6, maxWidth: 640, margin: 0, fontFamily: "'Geist', sans-serif" }}>
+          <p style={{ color: "#4b4b55", fontSize: 15.5, lineHeight: 1.6, maxWidth: 640, margin: 0, fontFamily: "'Geist', sans-serif" }}>
             {c.sub}
           </p>
         </section>
         <CareersForm lang={lang} tracks={tracks} />
       </div>
     </main>
+    </LightPage>
   );
 }

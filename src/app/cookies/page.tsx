@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { resolveLang } from "@/lib/i18n";
 import CookieSettingsTrigger from "@/components/ui/CookieSettingsTrigger";
+import { LightPage } from "@/components/light/LightChrome";
 
 export const metadata: Metadata = {
   title: "Zásady používání souborů cookies — AerisQ",
@@ -39,6 +40,7 @@ export default async function CookiesPage({
   const isEn = lang === "en";
 
   return (
+    <LightPage lang={lang}>
     <main style={{ maxWidth: 860, margin: "0 auto", padding: "40px 24px 80px", width: "100%", boxSizing: "border-box" }}>
       <div style={{ marginBottom: 32 }}>
         <Link
@@ -46,7 +48,7 @@ export default async function CookiesPage({
           style={{
             fontFamily: "'Geist Mono', monospace",
             fontSize: 12,
-            color: "#34d399",
+            color: "#047857",
             textDecoration: "none",
             display: "inline-flex",
             alignItems: "center",
@@ -60,7 +62,7 @@ export default async function CookiesPage({
           style={{
             fontFamily: "'Geist Mono', monospace",
             fontSize: 12,
-            color: "#8e8e98",
+            color: "#74747f",
             letterSpacing: ".06em",
             textTransform: "uppercase",
             marginBottom: 8,
@@ -75,7 +77,7 @@ export default async function CookiesPage({
             fontWeight: 800,
             letterSpacing: "-.03em",
             margin: 0,
-            color: "#fafafa",
+            color: "#0c0c0d",
           }}
         >
           {isEn ? "Cookie Policy & Telemetry" : "Zásady používání souborů cookies"}
@@ -84,7 +86,7 @@ export default async function CookiesPage({
           style={{
             fontFamily: "'Geist Mono', monospace",
             fontSize: 12,
-            color: "#a1a1aa",
+            color: "#4b4b55",
             marginTop: 12,
           }}
         >
@@ -96,13 +98,13 @@ export default async function CookiesPage({
 
       <div
         style={{
-          background: "rgba(255, 255, 255, 0.02)",
-          border: "1px solid rgba(255, 255, 255, 0.08)",
+          background: "rgba(12, 12, 13, 0.02)",
+          border: "1px solid rgba(12, 12, 13, 0.08)",
           borderRadius: 12,
           padding: "clamp(24px, 4vw, 40px)",
           lineHeight: 1.75,
           fontSize: 15,
-          color: "#d4d4d8",
+          color: "#4b4b55",
           display: "flex",
           flexDirection: "column",
           gap: 32,
@@ -111,8 +113,8 @@ export default async function CookiesPage({
         {/* Interactive Consent Trigger Banner */}
         <div
           style={{
-            background: "rgba(52, 211, 153, 0.06)",
-            border: "1px solid rgba(52, 211, 153, 0.25)",
+            background: "rgba(4, 120, 87, 0.06)",
+            border: "1px solid rgba(4, 120, 87, 0.25)",
             borderRadius: 10,
             padding: "20px 24px",
             display: "flex",
@@ -123,10 +125,10 @@ export default async function CookiesPage({
           }}
         >
           <div style={{ flex: "1 1 340px" }}>
-            <div style={{ fontSize: 16, fontWeight: 700, color: "#fafafa", marginBottom: 4 }}>
+            <div style={{ fontSize: 16, fontWeight: 700, color: "#0c0c0d", marginBottom: 4 }}>
               {isEn ? "Current Cookie Consent Settings" : "Vaše aktuální nastavení souhlasu"}
             </div>
-            <div style={{ fontSize: 13, color: "#a1a1aa", lineHeight: 1.55 }}>
+            <div style={{ fontSize: 13, color: "#4b4b55", lineHeight: 1.55 }}>
               {isEn
                 ? "You can change or revoke your cookie choices at any time directly in our interactive panel."
                 : "Své preference můžete kdykoliv zkontrolovat, upravit nebo odvolat přímo v interaktivním dialogu."}
@@ -137,13 +139,13 @@ export default async function CookiesPage({
               fontFamily: "'Geist Mono', monospace",
               fontSize: 12.5,
               fontWeight: 700,
-              color: "#09090b",
-              background: "#34d399",
-              border: "1px solid #34d399",
+              color: "#ffffff",
+              background: "#047857",
+              border: "1px solid #047857",
               borderRadius: 8,
               padding: "10px 18px",
               cursor: "pointer",
-              boxShadow: "0 0 16px rgba(52, 211, 153, 0.2)",
+              boxShadow: "0 0 16px rgba(4, 120, 87, 0.2)",
             }}
           >
             {isEn ? "Open Cookie Settings ↗" : "Změnit nastavení cookies ↗"}
@@ -152,7 +154,7 @@ export default async function CookiesPage({
 
         {/* Section 1 */}
         <section>
-          <h2 style={{ color: "#fafafa", fontSize: 19, fontWeight: 700, margin: "0 0 12px", letterSpacing: "-.01em" }}>
+          <h2 style={{ color: "#0c0c0d", fontSize: 19, fontWeight: 700, margin: "0 0 12px", letterSpacing: "-.01em" }}>
             {isEn ? "1. What Are Cookies" : "1. Co jsou soubory cookies"}
           </h2>
           <p>
@@ -176,7 +178,7 @@ export default async function CookiesPage({
 
         {/* Section 2 */}
         <section>
-          <h2 style={{ color: "#fafafa", fontSize: 19, fontWeight: 700, margin: "0 0 12px", letterSpacing: "-.01em" }}>
+          <h2 style={{ color: "#0c0c0d", fontSize: 19, fontWeight: 700, margin: "0 0 12px", letterSpacing: "-.01em" }}>
             {isEn ? "2. Categories of Cookies We Use" : "2. Kategorie souborů cookies na webu AerisQ"}
           </h2>
           <p>
@@ -186,33 +188,33 @@ export default async function CookiesPage({
           </p>
 
           <div style={{ display: "flex", flexDirection: "column", gap: 16, marginTop: 12 }}>
-            <div style={{ background: "rgba(255, 255, 255, 0.03)", padding: 18, borderRadius: 8, border: "1px solid rgba(255, 255, 255, 0.08)" }}>
-              <div style={{ color: "#34d399", fontWeight: 700, fontSize: 15, marginBottom: 4 }}>
+            <div style={{ background: "rgba(12, 12, 13, 0.03)", padding: 18, borderRadius: 8, border: "1px solid rgba(12, 12, 13, 0.08)" }}>
+              <div style={{ color: "#047857", fontWeight: 700, fontSize: 15, marginBottom: 4 }}>
                 {isEn ? "A) Essential (Technical) Cookies — Always Active" : "A) Nezbytné (technické) cookies — Vždy aktivní"}
               </div>
-              <p style={{ margin: 0, fontSize: 13.5, color: "#d4d4d8", lineHeight: 1.6 }}>
+              <p style={{ margin: 0, fontSize: 13.5, color: "#4b4b55", lineHeight: 1.6 }}>
                 {isEn
                   ? "Crucial for fundamental security and usability. They enable page navigation, protect web endpoints against DDoS abuse, preserve your language choice (CS/EN), and remember your cookie consent preferences. These cookies cannot be deactivated as the website cannot operate without them."
                   : "Nezbytné pro základní bezpečnost a provoz webu. Umožňují spolehlivou navigaci, chrání formuláře před zneužitím, uchovávají volbu jazyka (CS/EN) a zaznamenávají stav vašeho souhlasu s cookies. Tyto cookies nelze vypnout, protože bez nich by web nemohl správně fungovat."}
               </p>
             </div>
 
-            <div style={{ background: "rgba(255, 255, 255, 0.03)", padding: 18, borderRadius: 8, border: "1px solid rgba(255, 255, 255, 0.08)" }}>
-              <div style={{ color: "#fafafa", fontWeight: 700, fontSize: 15, marginBottom: 4 }}>
+            <div style={{ background: "rgba(12, 12, 13, 0.03)", padding: 18, borderRadius: 8, border: "1px solid rgba(12, 12, 13, 0.08)" }}>
+              <div style={{ color: "#0c0c0d", fontWeight: 700, fontSize: 15, marginBottom: 4 }}>
                 {isEn ? "B) Analytics & Telemetry Cookies — Optional" : "B) Analytické cookies & telemetrie — Volitelné"}
               </div>
-              <p style={{ margin: 0, fontSize: 13.5, color: "#d4d4d8", lineHeight: 1.6 }}>
+              <p style={{ margin: 0, fontSize: 13.5, color: "#4b4b55", lineHeight: 1.6 }}>
                 {isEn
                   ? "Help us measure traffic volume, session duration, and page responsiveness in an aggregated, pseudonymous manner (Vercel Web Analytics, Google Analytics 4). They allow us to optimize server rendering speed, fix layout issues, and improve technical documentation. They are stored only if you grant explicit consent."
                   : "Pomáhají nám agregovaně a pseudonymizovaně měřit návštěvnost, dobu zobrazení a odezvu stránek (Vercel Web Analytics, Google Analytics 4). Slouží k technické optimalizaci rychlosti načítání a ergonomie rozhraní. Tyto cookies jsou ukládány výhradně na základě vašeho výslovného souhlasu."}
               </p>
             </div>
 
-            <div style={{ background: "rgba(255, 255, 255, 0.03)", padding: 18, borderRadius: 8, border: "1px solid rgba(255, 255, 255, 0.08)" }}>
-              <div style={{ color: "#fafafa", fontWeight: 700, fontSize: 15, marginBottom: 4 }}>
+            <div style={{ background: "rgba(12, 12, 13, 0.03)", padding: 18, borderRadius: 8, border: "1px solid rgba(12, 12, 13, 0.08)" }}>
+              <div style={{ color: "#0c0c0d", fontWeight: 700, fontSize: 15, marginBottom: 4 }}>
                 {isEn ? "C) Marketing Cookies — Optional" : "C) Marketingové cookies — Volitelné"}
               </div>
-              <p style={{ margin: 0, fontSize: 13.5, color: "#d4d4d8", lineHeight: 1.6 }}>
+              <p style={{ margin: 0, fontSize: 13.5, color: "#4b4b55", lineHeight: 1.6 }}>
                 {isEn
                   ? "Used to gauge the effectiveness of educational content and campaigns. AerisQ currently runs zero external advertising retargeting pixels (e.g. Meta Pixel, TikTok). Any future marketing integrations remain strictly opt-in."
                   : "Slouží k vyhodnocení dosahu a efektivity odborných článků a ukázkových řešení. Na webu aerisq.cz v současné době neprovozujeme žádné sledovací reklamní sítě třetích stran (Meta Pixel apod.). Tyto cookies jsou ukládány pouze s vaším souhlasem."}
@@ -223,7 +225,7 @@ export default async function CookiesPage({
 
         {/* Section 3: Exact Table of Cookies */}
         <section>
-          <h2 style={{ color: "#fafafa", fontSize: 19, fontWeight: 700, margin: "0 0 12px", letterSpacing: "-.01em" }}>
+          <h2 style={{ color: "#0c0c0d", fontSize: 19, fontWeight: 700, margin: "0 0 12px", letterSpacing: "-.01em" }}>
             {isEn ? "3. Exact List of Cookies Used on aerisq.cz" : "3. Konkrétní přehled souborů cookies na webu"}
           </h2>
           <div style={{ overflowX: "auto" }}>
@@ -237,31 +239,31 @@ export default async function CookiesPage({
               }}
             >
               <thead>
-                <tr style={{ borderBottom: "1px solid rgba(255, 255, 255, 0.15)", textAlign: "left" }}>
-                  <th style={{ padding: "10px 12px", color: "#fafafa", fontFamily: "'Geist Mono', monospace" }}>{isEn ? "Name" : "Název"}</th>
-                  <th style={{ padding: "10px 12px", color: "#fafafa" }}>{isEn ? "Category" : "Kategorie"}</th>
-                  <th style={{ padding: "10px 12px", color: "#fafafa" }}>{isEn ? "Provider" : "Poskytovatel"}</th>
-                  <th style={{ padding: "10px 12px", color: "#fafafa" }}>{isEn ? "Duration" : "Expirace"}</th>
-                  <th style={{ padding: "10px 12px", color: "#fafafa" }}>{isEn ? "Purpose" : "Účel"}</th>
+                <tr style={{ borderBottom: "1px solid rgba(12, 12, 13, 0.15)", textAlign: "left" }}>
+                  <th style={{ padding: "10px 12px", color: "#0c0c0d", fontFamily: "'Geist Mono', monospace" }}>{isEn ? "Name" : "Název"}</th>
+                  <th style={{ padding: "10px 12px", color: "#0c0c0d" }}>{isEn ? "Category" : "Kategorie"}</th>
+                  <th style={{ padding: "10px 12px", color: "#0c0c0d" }}>{isEn ? "Provider" : "Poskytovatel"}</th>
+                  <th style={{ padding: "10px 12px", color: "#0c0c0d" }}>{isEn ? "Duration" : "Expirace"}</th>
+                  <th style={{ padding: "10px 12px", color: "#0c0c0d" }}>{isEn ? "Purpose" : "Účel"}</th>
                 </tr>
               </thead>
               <tbody>
-                <tr style={{ borderBottom: "1px solid rgba(255, 255, 255, 0.06)" }}>
-                  <td style={{ padding: "10px 12px", fontFamily: "'Geist Mono', monospace", color: "#34d399" }}>aerisq_cookie_consent</td>
+                <tr style={{ borderBottom: "1px solid rgba(12, 12, 13, 0.06)" }}>
+                  <td style={{ padding: "10px 12px", fontFamily: "'Geist Mono', monospace", color: "#047857" }}>aerisq_cookie_consent</td>
                   <td style={{ padding: "10px 12px" }}>{isEn ? "Essential" : "Nezbytné"}</td>
                   <td style={{ padding: "10px 12px" }}>AerisQ (1st party)</td>
                   <td style={{ padding: "10px 12px" }}>{isEn ? "12 months" : "12 měsíců"}</td>
                   <td style={{ padding: "10px 12px" }}>{isEn ? "Saves your cookie consent choices" : "Uchovává stav vašeho souhlasu s cookies"}</td>
                 </tr>
-                <tr style={{ borderBottom: "1px solid rgba(255, 255, 255, 0.06)" }}>
-                  <td style={{ padding: "10px 12px", fontFamily: "'Geist Mono', monospace", color: "#34d399" }}>aerisq_lang</td>
+                <tr style={{ borderBottom: "1px solid rgba(12, 12, 13, 0.06)" }}>
+                  <td style={{ padding: "10px 12px", fontFamily: "'Geist Mono', monospace", color: "#047857" }}>aerisq_lang</td>
                   <td style={{ padding: "10px 12px" }}>{isEn ? "Essential" : "Nezbytné"}</td>
                   <td style={{ padding: "10px 12px" }}>AerisQ (1st party)</td>
                   <td style={{ padding: "10px 12px" }}>{isEn ? "12 months" : "12 měsíců"}</td>
                   <td style={{ padding: "10px 12px" }}>{isEn ? "Remembers language preference (CS/EN)" : "Pamatuje si zvolený jazyk rozhraní (CS/EN)"}</td>
                 </tr>
-                <tr style={{ borderBottom: "1px solid rgba(255, 255, 255, 0.06)" }}>
-                  <td style={{ padding: "10px 12px", fontFamily: "'Geist Mono', monospace", color: "#a1a1aa" }}>_ga, _ga_*</td>
+                <tr style={{ borderBottom: "1px solid rgba(12, 12, 13, 0.06)" }}>
+                  <td style={{ padding: "10px 12px", fontFamily: "'Geist Mono', monospace", color: "#4b4b55" }}>_ga, _ga_*</td>
                   <td style={{ padding: "10px 12px" }}>{isEn ? "Analytics" : "Analytické"}</td>
                   <td style={{ padding: "10px 12px" }}>Google Analytics</td>
                   <td style={{ padding: "10px 12px" }}>{isEn ? "24h – 2 years" : "24 h – 2 roky"}</td>
@@ -274,7 +276,7 @@ export default async function CookiesPage({
 
         {/* Section 4 */}
         <section>
-          <h2 style={{ color: "#fafafa", fontSize: 19, fontWeight: 700, margin: "0 0 12px", letterSpacing: "-.01em" }}>
+          <h2 style={{ color: "#0c0c0d", fontSize: 19, fontWeight: 700, margin: "0 0 12px", letterSpacing: "-.01em" }}>
             {isEn ? "4. Legal Grounds for Processing" : "4. Právní základy zpracování"}
           </h2>
           <ul style={{ paddingLeft: 20, margin: 0 }}>
@@ -295,7 +297,7 @@ export default async function CookiesPage({
 
         {/* Section 5 */}
         <section>
-          <h2 style={{ color: "#fafafa", fontSize: 19, fontWeight: 700, margin: "0 0 12px", letterSpacing: "-.01em" }}>
+          <h2 style={{ color: "#0c0c0d", fontSize: 19, fontWeight: 700, margin: "0 0 12px", letterSpacing: "-.01em" }}>
             {isEn ? "5. How to Manage Cookies in Your Browser" : "5. Správa souborů cookies ve vašem prohlížeči"}
           </h2>
           <p>
@@ -319,7 +321,7 @@ export default async function CookiesPage({
             <li>Apple Safari: Předvolby → Soukromí → Blokovat všechny cookies</li>
             <li>Microsoft Edge: Nastavení → Oprávnění pro soubory cookie a data webu</li>
           </ul>
-          <p style={{ fontSize: 13, color: "#a1a1aa", marginTop: 8 }}>
+          <p style={{ fontSize: 13, color: "#4b4b55", marginTop: 8 }}>
             {isEn
               ? "Note: Disabling technical cookies entirely in your browser may degrade site layout or prevent forms from submitting properly."
               : "Upozornění: Úplné zablokování technických cookies v prohlížeči může způsobit nestabilitu formulářů nebo nesprávné zobrazení rozhraní."}
@@ -328,7 +330,7 @@ export default async function CookiesPage({
 
         {/* Section 6 */}
         <section>
-          <h2 style={{ color: "#fafafa", fontSize: 19, fontWeight: 700, margin: "0 0 12px", letterSpacing: "-.01em" }}>
+          <h2 style={{ color: "#0c0c0d", fontSize: 19, fontWeight: 700, margin: "0 0 12px", letterSpacing: "-.01em" }}>
             {isEn ? "6. Data Controller Contact" : "6. Kontakt na správce"}
           </h2>
           <p>
@@ -337,7 +339,7 @@ export default async function CookiesPage({
                 Controller: <strong>Petr Žák</strong>, ID (IČO): 24016926, registered sole proprietor in the Czech Republic.
                 <br />
                 For any questions regarding cookie handling or privacy, email:{" "}
-                <a href="mailto:petr@aerisq.cz" style={{ color: "#34d399", textDecoration: "none" }}>
+                <a href="mailto:petr@aerisq.cz" style={{ color: "#047857", textDecoration: "none" }}>
                   petr@aerisq.cz
                 </a>.
               </>
@@ -346,7 +348,7 @@ export default async function CookiesPage({
                 Správce: <strong>Petr Žák</strong>, IČO: 24016926, podnikající fyzická osoba se sídlem v Praze, Česká republika.
                 <br />
                 S dotazy k používání cookies a ochraně soukromí se obraťte na:{" "}
-                <a href="mailto:petr@aerisq.cz" style={{ color: "#34d399", textDecoration: "none" }}>
+                <a href="mailto:petr@aerisq.cz" style={{ color: "#047857", textDecoration: "none" }}>
                   petr@aerisq.cz
                 </a>.
               </>
@@ -355,6 +357,7 @@ export default async function CookiesPage({
         </section>
       </div>
     </main>
+    </LightPage>
   );
 }
 

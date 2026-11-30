@@ -3,8 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { articles, articleBySlug } from "@/lib/articles";
 import { JsonLd, buildBreadcrumbSchema } from "@/components/seo/JsonLd";
+import { LightPage } from "@/components/light/LightChrome";
 
-const accent = "#34d399";
+const accent = "#047857";
 
 export function generateStaticParams() {
   return articles.map((a) => ({ slug: a.slug }));
@@ -40,7 +41,8 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   };
 
   return (
-    <main className="attio-grid-bg" style={{ minHeight: "100vh" }}>
+    <LightPage lang={"cs"}>
+    <main style={{ minHeight: "100vh" }}>
       <JsonLd
         data={[
           articleSchema,
@@ -91,5 +93,6 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         </aside>
       </article>
     </main>
+    </LightPage>
   );
 }

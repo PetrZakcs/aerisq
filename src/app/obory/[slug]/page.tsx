@@ -7,6 +7,7 @@ import { caseStudyDetails } from "@/lib/caseStudiesContent";
 import CaseStudyDetailTemplate from "@/components/pages/CaseStudyDetailTemplate";
 import PgDetailTemplate from "@/components/pages/PgDetailTemplate";
 import type { DemoSector } from "@/components/SectorDemo";
+import { LightPage } from "@/components/light/LightChrome";
 import {
   JsonLd,
   buildServiceSchema,
@@ -162,6 +163,7 @@ export default async function SectorDetailPage({
       });
 
     return (
+      <LightPage lang={lang}>
       <>
         <JsonLd data={pageSchemas} />
         <CaseStudyDetailTemplate
@@ -173,10 +175,12 @@ export default async function SectorDetailPage({
           isFromSector={true}
         />
       </>
+      </LightPage>
     );
   }
 
   return (
+    <LightPage lang={lang}>
     <>
       <JsonLd data={pageSchemas} />
       <PgDetailTemplate
@@ -190,6 +194,7 @@ export default async function SectorDetailPage({
         demoSector={DEMO_FOR_SECTOR[key]}
       />
     </>
+    </LightPage>
   );
 }
 

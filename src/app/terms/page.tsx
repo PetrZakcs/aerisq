@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { resolveLang } from "@/lib/i18n";
+import { LightPage } from "@/components/light/LightChrome";
 
 export const metadata: Metadata = {
   title: "Obchodní podmínky — AerisQ",
@@ -38,6 +39,7 @@ export default async function TermsPage({
   const isEn = lang === "en";
 
   return (
+    <LightPage lang={lang}>
     <main style={{ maxWidth: 860, margin: "0 auto", padding: "40px 24px 80px", width: "100%", boxSizing: "border-box" }}>
         <div style={{ marginBottom: 32 }}>
           <Link
@@ -45,7 +47,7 @@ export default async function TermsPage({
             style={{
               fontFamily: "'Geist Mono', monospace",
               fontSize: 12,
-              color: "#34d399",
+              color: "#047857",
               textDecoration: "none",
               display: "inline-flex",
               alignItems: "center",
@@ -59,7 +61,7 @@ export default async function TermsPage({
             style={{
               fontFamily: "'Geist Mono', monospace",
               fontSize: 12,
-              color: "#8e8e98",
+              color: "#74747f",
               letterSpacing: ".06em",
               textTransform: "uppercase",
               marginBottom: 8,
@@ -74,7 +76,7 @@ export default async function TermsPage({
               fontWeight: 800,
               letterSpacing: "-.03em",
               margin: 0,
-              color: "#fafafa",
+              color: "#0c0c0d",
             }}
           >
             {isEn ? "Terms of Service & Engineering Agreement" : "Obchodní podmínky inženýrských služeb"}
@@ -83,7 +85,7 @@ export default async function TermsPage({
             style={{
               fontFamily: "'Geist Mono', monospace",
               fontSize: 12,
-              color: "#a1a1aa",
+              color: "#4b4b55",
               marginTop: 12,
             }}
           >
@@ -93,13 +95,13 @@ export default async function TermsPage({
 
         <div
           style={{
-            background: "rgba(255, 255, 255, 0.02)",
-            border: "1px solid rgba(255, 255, 255, 0.08)",
+            background: "rgba(12, 12, 13, 0.02)",
+            border: "1px solid rgba(12, 12, 13, 0.08)",
             borderRadius: 12,
             padding: "clamp(24px, 4vw, 40px)",
             lineHeight: 1.75,
             fontSize: 15,
-            color: "#d4d4d8",
+            color: "#4b4b55",
             display: "flex",
             flexDirection: "column",
             gap: 32,
@@ -107,7 +109,7 @@ export default async function TermsPage({
         >
           {/* Section 1 */}
           <section>
-            <h2 style={{ color: "#fafafa", fontSize: 19, fontWeight: 700, margin: "0 0 12px", letterSpacing: "-.01em" }}>
+            <h2 style={{ color: "#0c0c0d", fontSize: 19, fontWeight: 700, margin: "0 0 12px", letterSpacing: "-.01em" }}>
               {isEn ? "1. Introductory Provisions & Provider Identification" : "1. Úvodní ustanovení a identifikace poskytovatele"}
             </h2>
             <p>
@@ -116,7 +118,7 @@ export default async function TermsPage({
                   These Terms of Service govern the delivery of software development, artificial intelligence systems integration,
                   feasibility audits, pilot deployments, and technical advisory provided by <strong>Petr Žák</strong> (operator of the
                   AerisQ technology platform and engineering services, registered sole proprietor / independent contractor under Czech law, ID (IČO): 24016926,
-                  email: <a href="mailto:petr@aerisq.cz" style={{ color: "#34d399", textDecoration: "none" }}>petr@aerisq.cz</a>,
+                  email: <a href="mailto:petr@aerisq.cz" style={{ color: "#047857", textDecoration: "none" }}>petr@aerisq.cz</a>,
                   hereinafter &quot;AerisQ&quot; or &quot;Provider&quot;) to corporate clients (&quot;Client&quot;).
                   AerisQ engages exclusively in B2B engineering services; our offerings are not directed at retail consumers.
                 </>
@@ -125,7 +127,7 @@ export default async function TermsPage({
                   Tyto Všeobecné obchodní podmínky upravují poskytování softwarového vývoje, integrace systémů umělé inteligence,
                   posouzení proveditelnosti, pilotních implementací a technických konzultací poskytovaných <strong>Petrem Žákem</strong> (provozovatel
                   technologické platformy a inženýrských služeb AerisQ, fyzická osoba podnikající dle živnostenského zákona, IČO: 24016926,
-                  kontaktní e-mail: <a href="mailto:petr@aerisq.cz" style={{ color: "#34d399", textDecoration: "none" }}>petr@aerisq.cz</a>,
+                  kontaktní e-mail: <a href="mailto:petr@aerisq.cz" style={{ color: "#047857", textDecoration: "none" }}>petr@aerisq.cz</a>,
                   dále jen „AerisQ“ nebo „Poskytovatel“) firemním zákazníkům („Objednatel“).
                   Všechny smluvní vztahy jsou uzavírány výhradně v režimu B2B (mezi podnikateli).
                 </>
@@ -134,8 +136,8 @@ export default async function TermsPage({
           </section>
 
           {/* Section 2: Consultation, Pilot & Price Credit */}
-          <section style={{ background: "rgba(52, 211, 153, 0.04)", border: "1px solid rgba(52, 211, 153, 0.2)", borderRadius: 8, padding: 22 }}>
-            <h2 style={{ color: "#34d399", fontSize: 18, fontWeight: 700, margin: "0 0 10px" }}>
+          <section style={{ background: "rgba(4, 120, 87, 0.04)", border: "1px solid rgba(4, 120, 87, 0.2)", borderRadius: 8, padding: 22 }}>
+            <h2 style={{ color: "#047857", fontSize: 18, fontWeight: 700, margin: "0 0 10px" }}>
               {isEn ? "2. Consultation, 14-Day Pilot & Credit of the Pilot Price" : "2. Konzultace, 14denní pilot a započtení ceny pilotu"}
             </h2>
             <div style={{ margin: 0, lineHeight: 1.6, display: "flex", flexDirection: "column", gap: 12 }}>
@@ -197,7 +199,7 @@ export default async function TermsPage({
 
           {/* Section 3: 100% IP & Code Ownership */}
           <section>
-            <h2 style={{ color: "#fafafa", fontSize: 19, fontWeight: 700, margin: "0 0 12px", letterSpacing: "-.01em" }}>
+            <h2 style={{ color: "#0c0c0d", fontSize: 19, fontWeight: 700, margin: "0 0 12px", letterSpacing: "-.01em" }}>
               {isEn ? "3. Intellectual Property & 100% Client Code Ownership" : "3. Práva k duševnímu vlastnictví a vlastnictví kódu"}
             </h2>
             <p>
@@ -217,7 +219,7 @@ export default async function TermsPage({
 
           {/* Section 4: Strict Confidentiality & NDA */}
           <section>
-            <h2 style={{ color: "#fafafa", fontSize: 19, fontWeight: 700, margin: "0 0 12px", letterSpacing: "-.01em" }}>
+            <h2 style={{ color: "#0c0c0d", fontSize: 19, fontWeight: 700, margin: "0 0 12px", letterSpacing: "-.01em" }}>
               {isEn ? "4. Non-Disclosure Agreement (NDA) & Trade Secrets" : "4. Mlčenlivost (NDA) a ochrana obchodního tajemství"}
             </h2>
             <p>
@@ -229,7 +231,7 @@ export default async function TermsPage({
 
           {/* Section 5: Delivery & Milestones */}
           <section>
-            <h2 style={{ color: "#fafafa", fontSize: 19, fontWeight: 700, margin: "0 0 12px", letterSpacing: "-.01em" }}>
+            <h2 style={{ color: "#0c0c0d", fontSize: 19, fontWeight: 700, margin: "0 0 12px", letterSpacing: "-.01em" }}>
               {isEn ? "5. Delivery Milestones & Acceptance" : "5. Fázování vývoje a předávací řízení"}
             </h2>
             <ul style={{ paddingLeft: 20, margin: "10px 0" }}>
@@ -250,7 +252,7 @@ export default async function TermsPage({
 
           {/* Section 6: Payment & Warranty */}
           <section>
-            <h2 style={{ color: "#fafafa", fontSize: 19, fontWeight: 700, margin: "0 0 12px", letterSpacing: "-.01em" }}>
+            <h2 style={{ color: "#0c0c0d", fontSize: 19, fontWeight: 700, margin: "0 0 12px", letterSpacing: "-.01em" }}>
               {isEn ? "6. Payment Terms & SLA Support" : "6. Platební podmínky a servisní podpora (SLA)"}
             </h2>
             <p>
@@ -261,8 +263,8 @@ export default async function TermsPage({
           </section>
 
           {/* Section 7: Limitation of Liability */}
-          <section style={{ background: "rgba(255, 255, 255, 0.03)", border: "1px solid rgba(255, 255, 255, 0.12)", borderRadius: 8, padding: 22 }}>
-            <h2 style={{ color: "#fafafa", fontSize: 19, fontWeight: 700, margin: "0 0 12px", letterSpacing: "-.01em" }}>
+          <section style={{ background: "rgba(12, 12, 13, 0.03)", border: "1px solid rgba(12, 12, 13, 0.12)", borderRadius: 8, padding: 22 }}>
+            <h2 style={{ color: "#0c0c0d", fontSize: 19, fontWeight: 700, margin: "0 0 12px", letterSpacing: "-.01em" }}>
               {isEn ? "7. Limitation of Liability" : "7. Omezení odpovědnosti za škodu"}
             </h2>
             <div style={{ margin: 0, lineHeight: 1.65, display: "flex", flexDirection: "column", gap: 10 }}>
@@ -306,7 +308,7 @@ export default async function TermsPage({
 
           {/* Section 8: Governing Law */}
           <section>
-            <h2 style={{ color: "#fafafa", fontSize: 19, fontWeight: 700, margin: "0 0 12px", letterSpacing: "-.01em" }}>
+            <h2 style={{ color: "#0c0c0d", fontSize: 19, fontWeight: 700, margin: "0 0 12px", letterSpacing: "-.01em" }}>
               {isEn ? "8. Governing Law & Dispute Resolution" : "8. Rozhodné právo a řešení sporů"}
             </h2>
             <p>
@@ -317,5 +319,6 @@ export default async function TermsPage({
           </section>
         </div>
       </main>
+    </LightPage>
   );
 }

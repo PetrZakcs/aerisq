@@ -4,6 +4,7 @@ import { getDictionary, resolveLang } from "@/lib/i18n";
 import { offeringMenuItems, OFFERING_SLUGS_CS, OFFERING_SLUGS_EN } from "@/lib/nav";
 import { offeringPages } from "@/lib/pageContent";
 import PgDetailTemplate from "@/components/pages/PgDetailTemplate";
+import { LightPage } from "@/components/light/LightChrome";
 import {
   JsonLd,
   buildServiceSchema,
@@ -112,6 +113,7 @@ export default async function OfferingDetailPage({
   const pageSchemas = [serviceSchema, faqSchema, breadcrumbSchema].filter(Boolean) as Record<string, unknown>[];
 
   return (
+    <LightPage lang={lang}>
     <>
       <JsonLd data={pageSchemas} />
       <PgDetailTemplate
@@ -125,5 +127,6 @@ export default async function OfferingDetailPage({
         isTraining={key === "training"}
       />
     </>
+    </LightPage>
   );
 }

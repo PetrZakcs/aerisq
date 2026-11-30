@@ -4,6 +4,7 @@ import { LockedTag } from "@/components/ui/LockedTag";
 import { getDictionary, resolveLang } from "@/lib/i18n";
 import { SECTOR_SLUGS_CS, SECTOR_SLUGS_EN, isLockedHref } from "@/lib/nav";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
+import { LightPage } from "@/components/light/LightChrome";
 
 export async function generateMetadata({
   searchParams,
@@ -53,7 +54,7 @@ export async function generateMetadata({
   };
 }
 
-const accent = "#34d399";
+const accent = "#047857";
 
 const CARD_LINKS: Record<string, { cs: string; en: string }> = {
   "E-Commerce & Logistika": { cs: `/obory/${SECTOR_SLUGS_CS.ecommerce}`, en: `/industries/${SECTOR_SLUGS_EN.ecommerce}` },
@@ -79,9 +80,10 @@ export default async function SectorsHubPage({
   const isCs = lang === "cs";
 
   return (
-    <main className="attio-grid-bg" style={{ minHeight: "100vh", position: "relative" }}>
+    <LightPage lang={lang}>
+    <main style={{ minHeight: "100vh", position: "relative" }}>
       {/* Ambient Top Glow */}
-      <div className="attio-mesh-glow" aria-hidden="true" />
+      
 
       <div style={{ position: "relative", zIndex: 1, maxWidth: 1220, margin: "0 auto", padding: "clamp(36px,5vw,60px) clamp(20px,4vw,48px) clamp(48px,6vw,72px)" }}>
         <div style={{ maxWidth: 760, marginBottom: 32 }}>
@@ -109,12 +111,12 @@ export default async function SectorsHubPage({
               letterSpacing: "-.03em",
               margin: "0 0 14px",
               lineHeight: 1.15,
-              color: "#fafafa",
+              color: "#0c0c0d",
             }}
           >
             {t.navSectors}
           </h1>
-          <p style={{ color: "#a1a1aa", fontSize: 15, lineHeight: 1.6, maxWidth: 660, margin: 0, fontFamily: "'Geist', sans-serif" }}>
+          <p style={{ color: "#4b4b55", fontSize: 15, lineHeight: 1.6, maxWidth: 660, margin: 0, fontFamily: "'Geist', sans-serif" }}>
             {isCs
               ? "AI agenti a systémová integrace nasazená přímo do vašeho oborového provozu — bez zdlouhavých migrací a bez výměny zaběhnutých ERP systémů."
               : "Specialized AI agents and automated workflow layers deployed directly into your production ERP and operational software."}
@@ -133,9 +135,9 @@ export default async function SectorsHubPage({
                     flexDirection: "column",
                     justifyContent: "space-between",
                     padding: "24px 22px",
-                    border: "1px solid rgba(255,255,255,.09)",
+                    border: "1px solid rgba(12, 12, 13,.09)",
                     borderRadius: 16,
-                    background: "rgba(14, 14, 18, 0.75)",
+                    background: "#ffffff",
                     gap: 16,
                   }}
                 >
@@ -150,7 +152,7 @@ export default async function SectorsHubPage({
                           textTransform: "uppercase",
                           padding: "3px 8px",
                           borderRadius: 4,
-                          background: "rgba(52,211,153,.1)",
+                          background: "rgba(4, 120, 87,.1)",
                           border: `1px solid ${accent}44`,
                           fontWeight: 700,
                         }}
@@ -165,16 +167,16 @@ export default async function SectorsHubPage({
                         </span>
                       )}
                     </div>
-                    <h2 style={{ fontFamily: "'Geist', -apple-system, sans-serif", fontSize: 19, fontWeight: 700, margin: "0 0 10px", color: "#fafafa", lineHeight: 1.3 }}>
+                    <h2 style={{ fontFamily: "'Geist', -apple-system, sans-serif", fontSize: 19, fontWeight: 700, margin: "0 0 10px", color: "#0c0c0d", lineHeight: 1.3 }}>
                       {card.title}
                     </h2>
-                    <p style={{ color: "#a1a1aa", fontSize: 13.5, lineHeight: 1.6, margin: 0, fontFamily: "'Geist', sans-serif" }}>
+                    <p style={{ color: "#4b4b55", fontSize: 13.5, lineHeight: 1.6, margin: 0, fontFamily: "'Geist', sans-serif" }}>
                       {card.text}
                     </p>
                   </div>
 
-                  <div style={{ paddingTop: 14, borderTop: "1px solid rgba(255,255,255,.08)", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, flexWrap: "wrap" }}>
-                    <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#d4d4d8" }}>
+                  <div style={{ paddingTop: 14, borderTop: "1px solid rgba(12, 12, 13,.08)", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, flexWrap: "wrap" }}>
+                    <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#4b4b55" }}>
                       {card.systems}
                     </span>
                     <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: locked ? "#eab308" : "#8e8e98" }}>
@@ -200,5 +202,6 @@ export default async function SectorsHubPage({
         </div>
       </div>
     </main>
+    </LightPage>
   );
 }

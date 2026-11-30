@@ -130,7 +130,7 @@ export default function CookieConsent() {
           style={{
             position: "fixed",
             inset: 0,
-            background: "rgba(0, 0, 0, 0.75)",
+            background: "#ffffff",
             backdropFilter: "blur(6px)",
             WebkitBackdropFilter: "blur(6px)",
             zIndex: 9998,
@@ -163,14 +163,13 @@ export default function CookieConsent() {
                 transform: "translateX(-50%)",
                 width: "min(920px, calc(100vw - 32px))",
               }),
-          background: "rgba(13, 13, 16, 0.96)",
+          background: "#ffffff",
           backdropFilter: "blur(20px)",
           WebkitBackdropFilter: "blur(20px)",
-          border: "1px solid rgba(255, 255, 255, 0.12)",
+          border: "1px solid rgba(12, 12, 13, 0.12)",
           borderRadius: 14,
-          boxShadow:
-            "0 24px 60px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(52, 211, 153, 0.15)",
-          color: "#fafafa",
+          boxShadow: "0 24px 60px rgba(12, 12, 13, 0.16), 0 0 0 1px rgba(4, 120, 87, 0.15)",
+          color: "#0c0c0d",
           fontFamily: "'Geist', -apple-system, sans-serif",
           padding: showDetails ? "28px 28px 24px" : "20px 24px",
           animation: showDetails
@@ -207,7 +206,7 @@ export default function CookieConsent() {
                     fontFamily: "'Geist Mono', monospace",
                     fontSize: 11,
                     letterSpacing: ".06em",
-                    color: "#34d399",
+                    color: "#047857",
                     textTransform: "uppercase",
                     fontWeight: 600,
                   }}
@@ -217,9 +216,9 @@ export default function CookieConsent() {
                       width: 6,
                       height: 6,
                       borderRadius: "50%",
-                      background: "#34d399",
+                      background: "#047857",
                       display: "inline-block",
-                      boxShadow: "0 0 8px #34d399",
+                      boxShadow: "0 0 8px #047857",
                     }}
                   />
                   {isEn ? "DATA PRIVACY & COOKIES" : "OCHRANA SOUKROMÍ & COOKIES"}
@@ -228,7 +227,7 @@ export default function CookieConsent() {
                   style={{
                     fontSize: 14,
                     lineHeight: 1.6,
-                    color: "#d4d4d8",
+                    color: "#4b4b55",
                   }}
                 >
                   {isEn ? (
@@ -236,14 +235,14 @@ export default function CookieConsent() {
                       We use essential technical cookies to ensure our site operates reliably and optional analytics cookies to measure visits anonymously. Read our{" "}
                       <Link
                         href={cookiesUrl}
-                        style={{ color: "#34d399", textDecoration: "underline", textUnderlineOffset: 3 }}
+                        style={{ color: "#047857", textDecoration: "underline", textUnderlineOffset: 3 }}
                       >
                         Cookie Policy
                       </Link>{" "}
                       and{" "}
                       <Link
                         href={privacyUrl}
-                        style={{ color: "#34d399", textDecoration: "underline", textUnderlineOffset: 3 }}
+                        style={{ color: "#047857", textDecoration: "underline", textUnderlineOffset: 3 }}
                       >
                         Privacy Policy
                       </Link>.
@@ -253,14 +252,14 @@ export default function CookieConsent() {
                       Tento web využívá nezbytné technické cookies pro spolehlivý chod rozhraní a volitelné analytické cookies pro pseudonymizované měření návštěvnosti. Více v{" "}
                       <Link
                         href={cookiesUrl}
-                        style={{ color: "#34d399", textDecoration: "underline", textUnderlineOffset: 3 }}
+                        style={{ color: "#047857", textDecoration: "underline", textUnderlineOffset: 3 }}
                       >
                         Zásadách cookies
                       </Link>{" "}
                       a{" "}
                       <Link
                         href={privacyUrl}
-                        style={{ color: "#34d399", textDecoration: "underline", textUnderlineOffset: 3 }}
+                        style={{ color: "#047857", textDecoration: "underline", textUnderlineOffset: 3 }}
                       >
                         Zásadách soukromí
                       </Link>.
@@ -286,9 +285,9 @@ export default function CookieConsent() {
                   style={{
                     fontFamily: "'Geist Mono', monospace",
                     fontSize: 12,
-                    color: "#a1a1aa",
+                    color: "#4b4b55",
                     background: "transparent",
-                    border: "1px solid rgba(255, 255, 255, 0.14)",
+                    border: "1px solid rgba(12, 12, 13, 0.14)",
                     borderRadius: 8,
                     padding: "9px 14px",
                     cursor: "pointer",
@@ -312,9 +311,9 @@ export default function CookieConsent() {
                   style={{
                     fontFamily: "'Geist Mono', monospace",
                     fontSize: 12,
-                    color: "#fafafa",
-                    background: "rgba(255, 255, 255, 0.06)",
-                    border: "1px solid rgba(255, 255, 255, 0.18)",
+                    color: "#0c0c0d",
+                    background: "rgba(12, 12, 13, 0.06)",
+                    border: "1px solid rgba(12, 12, 13, 0.18)",
                     borderRadius: 8,
                     padding: "9px 16px",
                     cursor: "pointer",
@@ -337,13 +336,13 @@ export default function CookieConsent() {
                     fontFamily: "'Geist Mono', monospace",
                     fontSize: 12,
                     fontWeight: 700,
-                    color: "#09090b",
-                    background: "#34d399",
-                    border: "1px solid #34d399",
+                    color: "#ffffff",
+                    background: "#047857",
+                    border: "1px solid #047857",
                     borderRadius: 8,
                     padding: "9px 20px",
                     cursor: "pointer",
-                    boxShadow: "0 0 16px rgba(52, 211, 153, 0.25)",
+                    boxShadow: "0 0 16px rgba(4, 120, 87, 0.25)",
                     transition: "all .15s ease",
                   }}
                   onMouseEnter={(e) => {
@@ -374,7 +373,7 @@ export default function CookieConsent() {
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "space-between",
-                borderBottom: "1px solid rgba(255, 255, 255, 0.08)",
+                borderBottom: "1px solid rgba(12, 12, 13, 0.08)",
                 paddingBottom: 16,
               }}
             >
@@ -384,7 +383,7 @@ export default function CookieConsent() {
                     fontFamily: "'Geist Mono', monospace",
                     fontSize: 11,
                     letterSpacing: ".06em",
-                    color: "#34d399",
+                    color: "#047857",
                     textTransform: "uppercase",
                     marginBottom: 4,
                   }}
@@ -396,7 +395,7 @@ export default function CookieConsent() {
                     fontSize: 20,
                     fontWeight: 700,
                     margin: 0,
-                    color: "#fafafa",
+                    color: "#0c0c0d",
                     letterSpacing: "-.02em",
                   }}
                 >
@@ -410,7 +409,7 @@ export default function CookieConsent() {
                 style={{
                   background: "transparent",
                   border: "none",
-                  color: "#a1a1aa",
+                  color: "#4b4b55",
                   cursor: "pointer",
                   padding: 8,
                   fontSize: 18,
@@ -426,7 +425,7 @@ export default function CookieConsent() {
             </div>
 
             {/* Description */}
-            <p style={{ margin: 0, fontSize: 13.5, color: "#a1a1aa", lineHeight: 1.6 }}>
+            <p style={{ margin: 0, fontSize: 13.5, color: "#4b4b55", lineHeight: 1.6 }}>
               {isEn
                 ? "Here you can choose which categories of cookies you permit. Essential cookies are required for fundamental site operation and cannot be disabled. We do not use third-party behavioral advertising or sell personal data."
                 : "Zde si můžete zvolit, které kategorie cookies nám umožníte ukládat. Nezbytné technické cookies jsou klíčové pro bezpečné fungování webu a nelze je deaktivovat. Neukládáme žádné sledovací reklamní sítě třetích stran."}
@@ -437,8 +436,8 @@ export default function CookieConsent() {
               {/* Category 1: Essential */}
               <div
                 style={{
-                  background: "rgba(255, 255, 255, 0.03)",
-                  border: "1px solid rgba(255, 255, 255, 0.08)",
+                  background: "rgba(12, 12, 13, 0.03)",
+                  border: "1px solid rgba(12, 12, 13, 0.08)",
                   borderRadius: 10,
                   padding: "16px 18px",
                 }}
@@ -451,16 +450,16 @@ export default function CookieConsent() {
                     marginBottom: 6,
                   }}
                 >
-                  <div style={{ fontSize: 15, fontWeight: 600, color: "#fafafa" }}>
+                  <div style={{ fontSize: 15, fontWeight: 600, color: "#0c0c0d" }}>
                     {isEn ? "Essential (Technical) Cookies" : "Nezbytné (technické) cookies"}
                   </div>
                   <span
                     style={{
                       fontFamily: "'Geist Mono', monospace",
                       fontSize: 11,
-                      color: "#34d399",
-                      background: "rgba(52, 211, 153, 0.12)",
-                      border: "1px solid rgba(52, 211, 153, 0.3)",
+                      color: "#047857",
+                      background: "rgba(4, 120, 87, 0.12)",
+                      border: "1px solid rgba(4, 120, 87, 0.3)",
                       padding: "3px 8px",
                       borderRadius: 6,
                       fontWeight: 600,
@@ -469,7 +468,7 @@ export default function CookieConsent() {
                     {isEn ? "ALWAYS ACTIVE" : "VŽDY AKTIVNÍ"}
                   </span>
                 </div>
-                <div style={{ fontSize: 12.5, color: "#a1a1aa", lineHeight: 1.55 }}>
+                <div style={{ fontSize: 12.5, color: "#4b4b55", lineHeight: 1.55 }}>
                   {isEn
                     ? "Essential for core website operation, security enforcement, maintaining your preferred language (CS/EN), and recording your cookie consent status."
                     : "Klíčové pro základní chod webu, bezpečnost sítě, zapamatování zvoleného jazyka (CS/EN) a uložení vašeho souhlasu. Bez těchto cookies by web nemohl správně fungovat."}
@@ -479,8 +478,8 @@ export default function CookieConsent() {
               {/* Category 2: Analytics */}
               <div
                 style={{
-                  background: "rgba(255, 255, 255, 0.03)",
-                  border: "1px solid rgba(255, 255, 255, 0.08)",
+                  background: "rgba(12, 12, 13, 0.03)",
+                  border: "1px solid rgba(12, 12, 13, 0.08)",
                   borderRadius: 10,
                   padding: "16px 18px",
                 }}
@@ -493,7 +492,7 @@ export default function CookieConsent() {
                     marginBottom: 6,
                   }}
                 >
-                  <div style={{ fontSize: 15, fontWeight: 600, color: "#fafafa" }}>
+                  <div style={{ fontSize: 15, fontWeight: 600, color: "#0c0c0d" }}>
                     {isEn ? "Analytics & Telemetry Cookies" : "Analytické cookies & telemetrie"}
                   </div>
                   <label
@@ -535,7 +534,7 @@ export default function CookieConsent() {
                     </span>
                   </label>
                 </div>
-                <div style={{ fontSize: 12.5, color: "#a1a1aa", lineHeight: 1.55 }}>
+                <div style={{ fontSize: 12.5, color: "#4b4b55", lineHeight: 1.55 }}>
                   {isEn
                     ? "Help us anonymously measure traffic volume and interaction patterns to improve rendering speed, structure, and readability across devices."
                     : "Pomáhají nám anonymně sledovat návštěvnost a odezvu stránek, abychom mohli průběžně optimalizovat rychlost načítání a ergonomii webu."}
@@ -545,8 +544,8 @@ export default function CookieConsent() {
               {/* Category 3: Marketing */}
               <div
                 style={{
-                  background: "rgba(255, 255, 255, 0.03)",
-                  border: "1px solid rgba(255, 255, 255, 0.08)",
+                  background: "rgba(12, 12, 13, 0.03)",
+                  border: "1px solid rgba(12, 12, 13, 0.08)",
                   borderRadius: 10,
                   padding: "16px 18px",
                 }}
@@ -559,7 +558,7 @@ export default function CookieConsent() {
                     marginBottom: 6,
                   }}
                 >
-                  <div style={{ fontSize: 15, fontWeight: 600, color: "#fafafa" }}>
+                  <div style={{ fontSize: 15, fontWeight: 600, color: "#0c0c0d" }}>
                     {isEn ? "Marketing & Campaign Cookies" : "Marketingové cookies"}
                   </div>
                   <label
@@ -601,7 +600,7 @@ export default function CookieConsent() {
                     </span>
                   </label>
                 </div>
-                <div style={{ fontSize: 12.5, color: "#a1a1aa", lineHeight: 1.55 }}>
+                <div style={{ fontSize: 12.5, color: "#4b4b55", lineHeight: 1.55 }}>
                   {isEn
                     ? "Used to evaluate campaign performance and conversions. Currently no third-party ad retargeting pixels are active."
                     : "Slouží k vyhodnocení dosahu našich odborných sdělení. V současné době na webu nepoužíváme žádné remarketingové pixely třetích stran."}
@@ -617,7 +616,7 @@ export default function CookieConsent() {
                 justifyContent: "space-between",
                 gap: 12,
                 flexWrap: "wrap",
-                borderTop: "1px solid rgba(255, 255, 255, 0.08)",
+                borderTop: "1px solid rgba(12, 12, 13, 0.08)",
                 paddingTop: 18,
                 marginTop: 6,
               }}
@@ -627,7 +626,7 @@ export default function CookieConsent() {
                 style={{
                   fontFamily: "'Geist Mono', monospace",
                   fontSize: 12,
-                  color: "#34d399",
+                  color: "#047857",
                   textDecoration: "underline",
                   textUnderlineOffset: 3,
                 }}
@@ -642,9 +641,9 @@ export default function CookieConsent() {
                   style={{
                     fontFamily: "'Geist Mono', monospace",
                     fontSize: 12,
-                    color: "#fafafa",
-                    background: "rgba(255, 255, 255, 0.08)",
-                    border: "1px solid rgba(255, 255, 255, 0.2)",
+                    color: "#0c0c0d",
+                    background: "rgba(12, 12, 13, 0.08)",
+                    border: "1px solid rgba(12, 12, 13, 0.2)",
                     borderRadius: 8,
                     padding: "9px 16px",
                     cursor: "pointer",
@@ -660,9 +659,9 @@ export default function CookieConsent() {
                     fontFamily: "'Geist Mono', monospace",
                     fontSize: 12,
                     fontWeight: 700,
-                    color: "#09090b",
-                    background: "#34d399",
-                    border: "1px solid #34d399",
+                    color: "#ffffff",
+                    background: "#047857",
+                    border: "1px solid #047857",
                     borderRadius: 8,
                     padding: "9px 20px",
                     cursor: "pointer",

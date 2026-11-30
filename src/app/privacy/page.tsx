@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { resolveLang } from "@/lib/i18n";
 import CookieSettingsTrigger from "@/components/ui/CookieSettingsTrigger";
+import { LightPage } from "@/components/light/LightChrome";
 
 export const metadata: Metadata = {
   title: "Zásady ochrany osobních údajů — AerisQ",
@@ -39,6 +40,7 @@ export default async function PrivacyPage({
   const isEn = lang === "en";
 
   return (
+    <LightPage lang={lang}>
     <main style={{ maxWidth: 860, margin: "0 auto", padding: "40px 24px 80px", width: "100%", boxSizing: "border-box" }}>
       <div style={{ marginBottom: 32 }}>
         <Link
@@ -46,7 +48,7 @@ export default async function PrivacyPage({
           style={{
             fontFamily: "'Geist Mono', monospace",
             fontSize: 12,
-            color: "#34d399",
+            color: "#047857",
             textDecoration: "none",
             display: "inline-flex",
             alignItems: "center",
@@ -60,7 +62,7 @@ export default async function PrivacyPage({
           style={{
             fontFamily: "'Geist Mono', monospace",
             fontSize: 12,
-            color: "#8e8e98",
+            color: "#74747f",
             letterSpacing: ".06em",
             textTransform: "uppercase",
             marginBottom: 8,
@@ -75,7 +77,7 @@ export default async function PrivacyPage({
             fontWeight: 800,
             letterSpacing: "-.03em",
             margin: 0,
-            color: "#fafafa",
+            color: "#0c0c0d",
           }}
         >
           {isEn ? "Privacy Policy & Data Processing" : "Zásady zpracování osobních údajů"}
@@ -84,7 +86,7 @@ export default async function PrivacyPage({
           style={{
             fontFamily: "'Geist Mono', monospace",
             fontSize: 12,
-            color: "#a1a1aa",
+            color: "#4b4b55",
             marginTop: 12,
           }}
         >
@@ -96,13 +98,13 @@ export default async function PrivacyPage({
 
       <div
         style={{
-          background: "rgba(255, 255, 255, 0.02)",
-          border: "1px solid rgba(255, 255, 255, 0.08)",
+          background: "rgba(12, 12, 13, 0.02)",
+          border: "1px solid rgba(12, 12, 13, 0.08)",
           borderRadius: 12,
           padding: "clamp(24px, 4vw, 40px)",
           lineHeight: 1.75,
           fontSize: 15,
-          color: "#d4d4d8",
+          color: "#4b4b55",
           display: "flex",
           flexDirection: "column",
           gap: 32,
@@ -110,7 +112,7 @@ export default async function PrivacyPage({
       >
         {/* Section 1 */}
         <section>
-          <h2 style={{ color: "#fafafa", fontSize: 19, fontWeight: 700, margin: "0 0 12px", letterSpacing: "-.01em" }}>
+          <h2 style={{ color: "#0c0c0d", fontSize: 19, fontWeight: 700, margin: "0 0 12px", letterSpacing: "-.01em" }}>
             {isEn ? "1. Data Controller" : "1. Správce osobních údajů"}
           </h2>
           <p>
@@ -120,7 +122,7 @@ export default async function PrivacyPage({
                 operating under the Czech Trade Licensing Act (&quot;Controller&quot; or &quot;AerisQ&quot;).
                 <br />
                 Direct contact for privacy inquiries:{" "}
-                <a href="mailto:petr@aerisq.cz" style={{ color: "#34d399", textDecoration: "none" }}>
+                <a href="mailto:petr@aerisq.cz" style={{ color: "#047857", textDecoration: "none" }}>
                   petr@aerisq.cz
                 </a>.
               </>
@@ -131,7 +133,7 @@ export default async function PrivacyPage({
                 (dále jen „správce“ nebo „AerisQ“).
                 <br />
                 Přímý kontakt pro záležitosti ochrany osobních údajů:{" "}
-                <a href="mailto:petr@aerisq.cz" style={{ color: "#34d399", textDecoration: "none" }}>
+                <a href="mailto:petr@aerisq.cz" style={{ color: "#047857", textDecoration: "none" }}>
                   petr@aerisq.cz
                 </a>.
               </>
@@ -141,7 +143,7 @@ export default async function PrivacyPage({
 
         {/* Section 2 */}
         <section>
-          <h2 style={{ color: "#fafafa", fontSize: 19, fontWeight: 700, margin: "0 0 12px", letterSpacing: "-.01em" }}>
+          <h2 style={{ color: "#0c0c0d", fontSize: 19, fontWeight: 700, margin: "0 0 12px", letterSpacing: "-.01em" }}>
             {isEn ? "2. Scope of Processed Data" : "2. Rozsah zpracovávaných údajů"}
           </h2>
           <p>
@@ -171,7 +173,7 @@ export default async function PrivacyPage({
 
         {/* Section 3 */}
         <section>
-          <h2 style={{ color: "#fafafa", fontSize: 19, fontWeight: 700, margin: "0 0 12px", letterSpacing: "-.01em" }}>
+          <h2 style={{ color: "#0c0c0d", fontSize: 19, fontWeight: 700, margin: "0 0 12px", letterSpacing: "-.01em" }}>
             {isEn ? "3. Purposes and Legal Grounds" : "3. Účel a právní důvody zpracování"}
           </h2>
           <ul style={{ paddingLeft: 20, margin: 0 }}>
@@ -196,7 +198,7 @@ export default async function PrivacyPage({
 
         {/* Section 4: Data Recipients & Transfers */}
         <section>
-          <h2 style={{ color: "#fafafa", fontSize: 19, fontWeight: 700, margin: "0 0 12px", letterSpacing: "-.01em" }}>
+          <h2 style={{ color: "#0c0c0d", fontSize: 19, fontWeight: 700, margin: "0 0 12px", letterSpacing: "-.01em" }}>
             {isEn ? "4. Data Recipients & International Transfers (Art. 13 GDPR)" : "4. Příjemci osobních údajů a předávání do třetích zemí"}
           </h2>
           <p>
@@ -228,7 +230,7 @@ export default async function PrivacyPage({
               {isEn ? "OpenAI LLC, Anthropic PBC, or Microsoft Azure EU. We use commercial/enterprise API endpoints where vendors contractually guarantee that client data is not used for model training. Based on client requirements, we configure zero data retention policies or deploy self-hosted open-weight models (e.g. Llama) directly on the client's isolated on-premise infrastructure with zero external data transfer." : "OpenAI LLC, Anthropic PBC nebo Microsoft Azure EU. Využíváme komerční business API rozhraní, u kterých poskytovatelé smluvně garantují vyloučení klientských dat z trénování modelů. Dle bezpečnostních požadavků klienta nastavujeme Zero Data Retention pravidla nebo nasazujeme lokální open-weight modely (např. Llama) přímo na privátní on-premise infrastruktuře klienta s nulovým přenosem dat ven."}
             </li>
           </ul>
-          <p style={{ fontSize: 13.5, color: "#a1a1aa", marginTop: 8 }}>
+          <p style={{ fontSize: 13.5, color: "#4b4b55", marginTop: 8 }}>
             {isEn
               ? "For data transfers to sub-processors based in the United States, compliance is ensured pursuant to the EU-U.S. Data Privacy Framework (DPF) adequacy decision and European Commission Standard Contractual Clauses (SCCs)."
               : "Předávání osobních údajů zpracovatelům v USA je právně podloženo certifikací v rámci EU-U.S. Data Privacy Framework (DPF) nebo Standardními smluvními doložkami Evropské komise (SCC), které zaručují odpovídající úroveň ochrany."}
@@ -236,8 +238,8 @@ export default async function PrivacyPage({
         </section>
 
         {/* Section 5: Zero Retention */}
-        <section style={{ background: "rgba(52, 211, 153, 0.04)", border: "1px solid rgba(52, 211, 153, 0.2)", borderRadius: 8, padding: 20 }}>
-          <h2 style={{ color: "#34d399", fontSize: 18, fontWeight: 700, margin: "0 0 10px" }}>
+        <section style={{ background: "rgba(4, 120, 87, 0.04)", border: "1px solid rgba(4, 120, 87, 0.2)", borderRadius: 8, padding: 20 }}>
+          <h2 style={{ color: "#047857", fontSize: 18, fontWeight: 700, margin: "0 0 10px" }}>
             {isEn ? "5. Zero Data Retention & AI Inference Security" : "5. Zásada Zero Data Retention a ochrana firemních dat"}
           </h2>
           <p style={{ margin: 0 }}>
@@ -255,7 +257,7 @@ export default async function PrivacyPage({
 
         {/* Section 6 */}
         <section>
-          <h2 style={{ color: "#fafafa", fontSize: 19, fontWeight: 700, margin: "0 0 12px", letterSpacing: "-.01em" }}>
+          <h2 style={{ color: "#0c0c0d", fontSize: 19, fontWeight: 700, margin: "0 0 12px", letterSpacing: "-.01em" }}>
             {isEn ? "6. Data Retention Period" : "6. Doba uchovávání údajů"}
           </h2>
           <p>
@@ -267,7 +269,7 @@ export default async function PrivacyPage({
 
         {/* Section 7 */}
         <section>
-          <h2 style={{ color: "#fafafa", fontSize: 19, fontWeight: 700, margin: "0 0 12px", letterSpacing: "-.01em" }}>
+          <h2 style={{ color: "#0c0c0d", fontSize: 19, fontWeight: 700, margin: "0 0 12px", letterSpacing: "-.01em" }}>
             {isEn ? "7. Your Rights Under GDPR" : "7. Vaše práva podle GDPR"}
           </h2>
           <p>
@@ -317,14 +319,14 @@ export default async function PrivacyPage({
             {isEn ? (
               <>
                 To exercise any of these rights, contact the Controller at{" "}
-                <a href="mailto:petr@aerisq.cz" style={{ color: "#34d399", textDecoration: "none" }}>
+                <a href="mailto:petr@aerisq.cz" style={{ color: "#047857", textDecoration: "none" }}>
                   petr@aerisq.cz
                 </a>.
               </>
             ) : (
               <>
                 Pro uplatnění kteréhokoliv z výše uvedených práv se obraťte na správce prostřednictvím e-mailu{" "}
-                <a href="mailto:petr@aerisq.cz" style={{ color: "#34d399", textDecoration: "none" }}>
+                <a href="mailto:petr@aerisq.cz" style={{ color: "#047857", textDecoration: "none" }}>
                   petr@aerisq.cz
                 </a>.
               </>
@@ -334,7 +336,7 @@ export default async function PrivacyPage({
 
         {/* Section 8: Cookies */}
         <section>
-          <h2 style={{ color: "#fafafa", fontSize: 19, fontWeight: 700, margin: "0 0 12px", letterSpacing: "-.01em" }}>
+          <h2 style={{ color: "#0c0c0d", fontSize: 19, fontWeight: 700, margin: "0 0 12px", letterSpacing: "-.01em" }}>
             {isEn ? "8. Cookies & Web Telemetry" : "8. Soubory cookies a telemetrie"}
           </h2>
           <p>
@@ -342,11 +344,11 @@ export default async function PrivacyPage({
               <>
                 Our website uses essential technical cookies for reliable operation and optional analytics cookies to measure visits in an aggregated and pseudonymous manner (Google Analytics 4).
                 You can review, modify, or revoke your consent at any time via{" "}
-                <CookieSettingsTrigger style={{ color: "#34d399", textDecoration: "underline", textUnderlineOffset: 3 }}>
+                <CookieSettingsTrigger style={{ color: "#047857", textDecoration: "underline", textUnderlineOffset: 3 }}>
                   Cookie Settings
                 </CookieSettingsTrigger>{" "}
                 or read our comprehensive{" "}
-                <Link href={isEn ? "/cookies?lang=en" : "/cookies"} style={{ color: "#34d399", textDecoration: "underline", textUnderlineOffset: 3 }}>
+                <Link href={isEn ? "/cookies?lang=en" : "/cookies"} style={{ color: "#047857", textDecoration: "underline", textUnderlineOffset: 3 }}>
                   Cookie Policy
                 </Link>.
               </>
@@ -354,11 +356,11 @@ export default async function PrivacyPage({
               <>
                 Web aerisq.cz využívá nezbytné technické cookies pro spolehlivé fungování rozhraní a volitelné analytické cookies pro agregované a pseudonymizované měření návštěvnosti (Google Analytics 4).
                 Svůj souhlas můžete kdykoliv změnit či odvolat v{" "}
-                <CookieSettingsTrigger style={{ color: "#34d399", textDecoration: "underline", textUnderlineOffset: 3 }}>
+                <CookieSettingsTrigger style={{ color: "#047857", textDecoration: "underline", textUnderlineOffset: 3 }}>
                   Nastavení cookies
                 </CookieSettingsTrigger>{" "}
                 nebo si přečíst podrobné informace v samostatných{" "}
-                <Link href={isEn ? "/cookies?lang=en" : "/cookies"} style={{ color: "#34d399", textDecoration: "underline", textUnderlineOffset: 3 }}>
+                <Link href={isEn ? "/cookies?lang=en" : "/cookies"} style={{ color: "#047857", textDecoration: "underline", textUnderlineOffset: 3 }}>
                   Zásadách souborů cookies
                 </Link>.
               </>
@@ -367,5 +369,6 @@ export default async function PrivacyPage({
         </section>
       </div>
     </main>
+    </LightPage>
   );
 }

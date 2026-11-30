@@ -5,6 +5,7 @@ import { isLockedHref } from "@/lib/nav";
 import { getDictionary, resolveLang } from "@/lib/i18n";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import { Badge } from "@/components/ui/Badge";
+import { LightPage } from "@/components/light/LightChrome";
 
 export async function generateMetadata({
   searchParams,
@@ -54,7 +55,7 @@ export async function generateMetadata({
   };
 }
 
-const accent = "#34d399";
+const accent = "#047857";
 
 const CASE_METRICS: Record<string, Record<"cs" | "en", { kpi: string; label: string; payback: string }>> = {
   resort: {
@@ -92,9 +93,10 @@ export default async function CaseStudiesPage({
   const t = getDictionary(lang);
 
   return (
-    <main className="attio-grid-bg" style={{ minHeight: "100vh", position: "relative" }}>
+    <LightPage lang={lang}>
+    <main style={{ minHeight: "100vh", position: "relative" }}>
       {/* Ambient Top Glow */}
-      <div className="attio-mesh-glow" aria-hidden="true" />
+      
 
       <div style={{ position: "relative", zIndex: 1, maxWidth: 1280, margin: "0 auto", padding: "clamp(36px,5vw,60px) clamp(20px,4vw,48px) clamp(48px,6vw,72px)" }}>
         {/* Header section */}
@@ -104,10 +106,10 @@ export default async function CaseStudiesPage({
               {t.caseEyebrow}
             </Badge>
           </div>
-          <h1 style={{ fontFamily: "'Geist', -apple-system, sans-serif", fontSize: "clamp(28px,4vw,48px)", fontWeight: 800, lineHeight: 1.12, letterSpacing: "-.03em", margin: "0 0 16px", color: "#fafafa" }}>
+          <h1 style={{ fontFamily: "'Geist', -apple-system, sans-serif", fontSize: "clamp(28px,4vw,48px)", fontWeight: 800, lineHeight: 1.12, letterSpacing: "-.03em", margin: "0 0 16px", color: "#0c0c0d" }}>
             {t.caseTitle}
           </h1>
-          <p style={{ color: "#a1a1aa", fontSize: 15, lineHeight: 1.6, maxWidth: 680, margin: 0, fontFamily: "'Geist', sans-serif" }}>
+          <p style={{ color: "#4b4b55", fontSize: 15, lineHeight: 1.6, maxWidth: 680, margin: 0, fontFamily: "'Geist', sans-serif" }}>
             {t.caseSub1}
           </p>
         </section>
@@ -124,9 +126,9 @@ export default async function CaseStudiesPage({
                 key={cs.title}
                 className="case-study-card"
                 style={{
-                  border: "1px solid rgba(255,255,255,.09)",
+                  border: "1px solid rgba(12, 12, 13,.09)",
                   borderRadius: 18,
-                  background: "linear-gradient(180deg, rgba(20,20,25,0.6) 0%, rgba(8,8,10,0.95) 100%)",
+                  background: "linear-gradient(180deg, #ffffff 0%, #ffffff 100%)",
                   padding: 20,
                 }}
                 contentStyle={{ display: "flex", flexDirection: "column", justifyContent: "space-between", gap: 18 }}
@@ -153,22 +155,22 @@ export default async function CaseStudiesPage({
                       >
                         {cs.kicker}
                       </span>
-                      <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#8e8e98", letterSpacing: ".04em" }}>
+                      <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#74747f", letterSpacing: ".04em" }}>
                         {cs.tag}
                       </span>
                     </div>
 
                     <div>
-                      <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 13, fontWeight: 700, color: "#fafafa" }}>
+                      <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 13, fontWeight: 700, color: "#0c0c0d" }}>
                         {metric.kpi}
                       </div>
-                      <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#8e8e98" }}>
+                      <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#74747f" }}>
                         {metric.label}
                       </div>
                     </div>
                   </div>
 
-                  <h2 style={{ fontFamily: "'Geist', -apple-system, sans-serif", fontSize: 18, fontWeight: 700, margin: "0 0 10px", lineHeight: 1.35, letterSpacing: "-.02em", color: "#fafafa" }}>
+                  <h2 style={{ fontFamily: "'Geist', -apple-system, sans-serif", fontSize: 18, fontWeight: 700, margin: "0 0 10px", lineHeight: 1.35, letterSpacing: "-.02em", color: "#0c0c0d" }}>
                     {cs.title}
                   </h2>
                   <div style={{ fontSize: 12, color: accent, fontFamily: "'Geist Mono', monospace", marginBottom: 18, lineHeight: 1.5 }}>
@@ -178,10 +180,10 @@ export default async function CaseStudiesPage({
                   {/* Problem & Solution Comparison */}
                   <div style={{ display: "flex", flexDirection: "column", gap: 14, marginBottom: 20 }}>
                     <div style={{ borderLeft: "2px solid #3f3f46", paddingLeft: 14 }}>
-                      <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#8e8e98", marginBottom: 4, textTransform: "uppercase", letterSpacing: ".04em" }}>
+                      <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#74747f", marginBottom: 4, textTransform: "uppercase", letterSpacing: ".04em" }}>
                         {t.problemLabel}
                       </div>
-                      <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 13, color: "#a1a1aa", lineHeight: 1.55 }}>
+                      <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 13, color: "#4b4b55", lineHeight: 1.55 }}>
                         {cs.problem}
                       </div>
                     </div>
@@ -189,7 +191,7 @@ export default async function CaseStudiesPage({
                       <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: accent, marginBottom: 4, textTransform: "uppercase", letterSpacing: ".04em" }}>
                         {t.solutionLabel}
                       </div>
-                      <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 13, color: "#e4e4e7", lineHeight: 1.55 }}>
+                      <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 13, color: "#4b4b55", lineHeight: 1.55 }}>
                         {cs.solution}
                       </div>
                     </div>
@@ -198,18 +200,18 @@ export default async function CaseStudiesPage({
 
                 <div>
                   {cs.tagList.length > 0 && (
-                    <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginBottom: 18, paddingTop: 14, borderTop: "1px solid rgba(255,255,255,.06)" }}>
+                    <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginBottom: 18, paddingTop: 14, borderTop: "1px solid rgba(12, 12, 13,.06)" }}>
                       {cs.tagList.map((tag) => (
                         <span
                           key={tag}
                           style={{
-                            border: "1px solid rgba(255,255,255,.08)",
+                            border: "1px solid rgba(12, 12, 13,.08)",
                             borderRadius: 4,
                             padding: "4px 8px",
                             fontFamily: "'Geist Mono', monospace",
                             fontSize: 11,
-                            color: "#d4d4d8",
-                            background: "rgba(255,255,255,0.02)",
+                            color: "#4b4b55",
+                            background: "rgba(12, 12, 13,0.02)",
                           }}
                         >
                           {tag}
@@ -231,12 +233,12 @@ export default async function CaseStudiesPage({
                           padding: "9px 12px",
                           borderRadius: 6,
                           background: accent,
-                          color: "#04261b",
+                          color: "#ffffff",
                           fontWeight: 700,
                           fontSize: 12.5,
                           textDecoration: "none",
                           fontFamily: "'Geist', sans-serif",
-                          boxShadow: "0 2px 14px rgba(52,211,153,.25)",
+                          boxShadow: "0 2px 14px rgba(4, 120, 87,.25)",
                         }}
                       >
                         {t.readCaseStudyCta}
@@ -251,5 +253,6 @@ export default async function CaseStudiesPage({
       </section>
       </div>
     </main>
+    </LightPage>
   );
 }
