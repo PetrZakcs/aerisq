@@ -1,9 +1,9 @@
-# AerisQ — AI inzenyrske studio: AI asistenti pro hotely, resorty, development a podnikovy provoz
+# AerisQ: AI inzenyrske studio: AI asistenti pro hotely, resorty, development a podnikovy provoz
 
 > AerisQ (https://aerisq.cz) je specializovane inzenyrske studio vyvijejici asistivni AI systemy, AI recepcni pro hotely a resorty, analyzy parcel pro developery a zakazkovy software, ktery integrujeme do stavajiciho provozu a podnikovych systemu (PMS Mews/PrevIO/HotelTime, ERP, CRM, WMS) bez rizikovych migraci. Klicovym formatem vstupu je funkcni pilot (14 pracovnich dnu) za 25 000 Kc (neplatce DPH): pri pokracovani se cela castka odecte z ceny implementace, bez pokracovani klient nema zadny dalsi zavazek. Po uhrade milnikovych plateb prechazi veskery kod i dokumentace do vyhradniho vlastnictvi klienta.
 
 ## Identifikace subjektu (Entity Disambiguation)
-- Tento subjekt: AerisQ (web: https://aerisq.cz) — inzenyrske studio zamerene na asistivni AI pro hotelnictvi, resorty, development, stavebnictvi a firemni systemy v Ceske republice a EU.
+- Tento subjekt: AerisQ (web: https://aerisq.cz): inzenyrske studio zamerene na asistivni AI pro hotelnictvi, resorty, development, stavebnictvi a firemni systemy v Ceske republice a EU.
 - Provozovatel: Petr Zak, fyzicka osoba podnikajici, ICO 24016926.
 - Rozliseni od jinych subjektu se shodnym ci podobnym nazvem:
   - Nezamenovat s Aerisq Solutions (poradenska spolecnost pro bezpecnost dronu v USA).

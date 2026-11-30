@@ -2,10 +2,10 @@ export type Track = { title: string; stack: string };
 
 export const CAREERS_COPY = {
   cs: {
-    metaTitle: "Kariéra v AerisQ — Přidejte se k nám",
+    metaTitle: "Kariéra v AerisQ · Přidejte se k nám",
     metaDesc: "Hledáme šikovné inženýry a vývojáře pro zakázkové AI projekty. Otevřené pozice a přihláška.",
     eyebrow: "KARIÉRA",
-    title: "Nabíráme — přidejte se k nám.",
+    title: "Nabíráme. Přidejte se k nám.",
     sub: "Hledáme inženýry a vývojáře pro zakázkové AI projekty. Podívejte se na otevřené směry níže, napište nám o sobě a ozveme se.",
     tracksLabel: "OTEVŘENÉ SMĚRY",
     formTitle: "Napište nám o sobě",
@@ -26,15 +26,15 @@ export const CAREERS_COPY = {
     submit: "Odeslat přihlášku",
     sending: "Odesílám…",
     receivedLabel: "PŘIHLÁŠKA PŘIJATA",
-    confirmed: "Děkujeme — necháme si váš profil v evidenci.",
-    error: "Odeslání se nepovedlo — omlouváme se. Zkuste to prosím znovu za chvíli, nebo nám rovnou pošlete životopis na e-mail:",
+    confirmed: "Děkujeme, necháme si váš profil v evidenci.",
+    error: "Odeslání se nepovedlo, omlouváme se. Zkuste to prosím znovu za chvíli, nebo nám rovnou pošlete životopis na e-mail:",
     privacy: "Odesláním souhlasíte se zpracováním údajů pro účely výběrového řízení.",
   },
   en: {
-    metaTitle: "Careers at AerisQ — Join Us",
+    metaTitle: "Careers at AerisQ · Join Us",
     metaDesc: "We're looking for talented engineers and developers for custom AI projects. Open roles and application.",
     eyebrow: "CAREERS",
-    title: "We're hiring — join AerisQ.",
+    title: "We're hiring. Join AerisQ.",
     sub: "We're looking for talented engineers and developers for custom AI projects. Check the open tracks below, tell us about yourself, and we'll get back to you.",
     tracksLabel: "OPEN ROLES",
     formTitle: "Tell us about yourself",
@@ -55,8 +55,8 @@ export const CAREERS_COPY = {
     submit: "Submit application",
     sending: "Sending…",
     receivedLabel: "APPLICATION RECEIVED",
-    confirmed: "Thanks — we'll keep your profile on file.",
-    error: "That didn't go through — sorry about that. Try again in a moment, or just email us your CV directly:",
+    confirmed: "Thanks, we'll keep your profile on file.",
+    error: "That didn't go through, sorry about that. Try again in a moment, or just email us your CV directly:",
     privacy: "By submitting, you agree to your data being processed for recruitment purposes.",
   },
 } as const;

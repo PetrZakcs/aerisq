@@ -84,8 +84,8 @@ const SCENARIOS: RoofScenario[] = [
     followupScheduled: { cs: "Automatická kontrola spokojenosti 14 dní po předání + nabídka impregnace za 2 roky", en: "Automated satisfaction check 14 days post-handover + 2-yr maintenance check" },
     pointsCloudCount: 18420,
     elevationMsl: 284,
-    waterTemp: "—",
-    waterPressure: "—",
+    waterTemp: "–",
+    waterPressure: "–",
     variableSymbol: "20260412",
   },
   {
@@ -122,8 +122,8 @@ const SCENARIOS: RoofScenario[] = [
     followupScheduled: { cs: "Automatické vygenerování předávacího protokolu a roční plán údržby fasády", en: "Automated handover protocol & annual facade maintenance plan" },
     pointsCloudCount: 14200,
     elevationMsl: 218,
-    waterTemp: "—",
-    waterPressure: "—",
+    waterTemp: "–",
+    waterPressure: "–",
     variableSymbol: "20260418",
   },
   {

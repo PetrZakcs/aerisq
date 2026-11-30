@@ -5,7 +5,7 @@ import CookieSettingsTrigger from "@/components/ui/CookieSettingsTrigger";
 import { LightPage } from "@/components/light/LightChrome";
 
 export const metadata: Metadata = {
-  title: "Zásady ochrany osobních údajů — AerisQ",
+  title: "Zásady ochrany osobních údajů · AerisQ",
   description:
     "Zásady zpracování a ochrany osobních údajů AerisQ v souladu s nařízením GDPR a platnými právními předpisy ČR.",
   alternates: {
@@ -16,16 +16,16 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Zásady ochrany osobních údajů — AerisQ",
+    title: "Zásady ochrany osobních údajů · AerisQ",
     description: "Zásady zpracování a ochrany osobních údajů AerisQ v souladu s nařízením GDPR a platnými právními předpisy ČR.",
     url: "https://aerisq.cz/privacy",
     siteName: "AerisQ",
     type: "website",
-    images: [{ url: "https://aerisq.cz/og-image.png", width: 1200, height: 630, alt: "Zásady ochrany osobních údajů — AerisQ" }],
+    images: [{ url: "https://aerisq.cz/og-image.png", width: 1200, height: 630, alt: "Zásady ochrany osobních údajů · AerisQ" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Zásady ochrany osobních údajů — AerisQ",
+    title: "Zásady ochrany osobních údajů · AerisQ",
     description: "Zásady zpracování a ochrany osobních údajů AerisQ v souladu s nařízením GDPR a platnými právními předpisy ČR.",
     images: ["https://aerisq.cz/og-image.png"],
   },
@@ -208,22 +208,22 @@ export default async function PrivacyPage({
           </p>
           <ul style={{ paddingLeft: 20, margin: "10px 0" }}>
             <li>
-              <strong>Vercel Inc.</strong> (USA / EU) — {isEn ? "Hosting platform, Edge computing, web delivery, and, with your consent, aggregated traffic measurement without cookies (Vercel Web Analytics)." : "Platforma pro hosting webové aplikace, Edge compute, doručování obsahu a se souhlasem souhrnné měření návštěvnosti bez cookies (Vercel Web Analytics)."}
+              <strong>Vercel Inc.</strong> (USA / EU): {isEn ? "Hosting platform, Edge computing, web delivery, and, with your consent, aggregated traffic measurement without cookies (Vercel Web Analytics)." : "Platforma pro hosting webové aplikace, Edge compute, doručování obsahu a se souhlasem souhrnné měření návštěvnosti bez cookies (Vercel Web Analytics)."}
             </li>
             <li>
-              <strong>Supabase Inc.</strong> (AWS Frankfurt, EU) — {isEn ? "Relational database, secure authentication, and storage (EU Frankfurt region)." : "Databázové úložiště, správa autentizace a zabezpečené úložiště dat v regionu Frankfurt (Německo)."}
+              <strong>Supabase Inc.</strong> (AWS Frankfurt, EU): {isEn ? "Relational database, secure authentication, and storage (EU Frankfurt region)." : "Databázové úložiště, správa autentizace a zabezpečené úložiště dat v regionu Frankfurt (Německo)."}
             </li>
             <li>
-              <strong>Google Ireland Ltd. / Google LLC</strong> (EU / USA) — {isEn ? "Google Analytics 4 for aggregated, pseudonymous usage measurement." : "Měření návštěvnosti a agregované telemetrie (Google Analytics 4)."}
+              <strong>Google Ireland Ltd. / Google LLC</strong> (EU / USA): {isEn ? "Google Analytics 4 for aggregated, pseudonymous usage measurement." : "Měření návštěvnosti a agregované telemetrie (Google Analytics 4)."}
             </li>
             <li>
-              <strong>Resend, Inc.</strong> (USA) — {isEn ? "Delivery of transactional and notification e-mails." : "Doručování transakčních a notifikačních e-mailů."}
+              <strong>Resend, Inc.</strong> (USA): {isEn ? "Delivery of transactional and notification e-mails." : "Doručování transakčních a notifikačních e-mailů."}
             </li>
             <li>
-              <strong>Google Ireland Ltd. / Google LLC</strong> (EU / USA) — {isEn ? "Google Sheets for internal lead records." : "Google Sheets pro interní evidenci poptávek."}
+              <strong>Google Ireland Ltd. / Google LLC</strong> (EU / USA): {isEn ? "Google Sheets for internal lead records." : "Google Sheets pro interní evidenci poptávek."}
             </li>
             <li>
-              <strong>Calendly LLC</strong> (USA) — {isEn ? "Consultation scheduling." : "Nástroj pro online rezervaci termínů technických konzultací a auditů."}
+              <strong>Calendly LLC</strong> (USA): {isEn ? "Consultation scheduling." : "Nástroj pro online rezervaci termínů technických konzultací a auditů."}
             </li>
             <li>
               <strong>{isEn ? "Enterprise AI Providers (solely per client agreement & specification):" : "Poskytovatelé cloudových AI modelů (výhradně dle konkrétního zadání klienta):"}</strong>{" "}

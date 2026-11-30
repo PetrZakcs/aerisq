@@ -110,11 +110,6 @@ export default function LightHome({ t, lang }: { t: Dict; lang: Lang }) {
 
   return (
     <div className="lx-page">
-      <div className="lx-aura" aria-hidden="true">
-        <span />
-        <span />
-        <span />
-      </div>
 
       <LightHeader lang={lang} />
 

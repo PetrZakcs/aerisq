@@ -29,9 +29,9 @@ const SCENARIOS: Scenario[] = [
     sourceBadge: "OCR 300 DPI · SCAN",
     sourceText: [
       "Dodavatel: Zelenina Čerstvá s.r.o. (IČO: 28491021)",
-      "Položka: Brambory Agria výběr — 120 kg @ 18,50 Kč/kg",
-      "Položka: Mrkev karotka praná — 40 kg @ 22,00 Kč/kg",
-      "Položka: Cibule žlutá kuchyňská — 30 kg @ 16,00 Kč/kg",
+      "Položka: Brambory Agria výběr, 120 kg @ 18,50 Kč/kg",
+      "Položka: Mrkev karotka praná, 40 kg @ 22,00 Kč/kg",
+      "Položka: Cibule žlutá kuchyňská, 30 kg @ 16,00 Kč/kg",
       "Celkem bez DPH: 3 580,00 Kč | DPH 12 %: 429,60 Kč",
       "Datum dodání: Dnes 06:45 | Převzal: Službukonající šéfkuchař",
     ],
@@ -62,7 +62,7 @@ const SCENARIOS: Scenario[] = [
     extractedFields: [
       { label: { cs: "Čistá zastavitelnost", en: "Net Buildable Area" }, value: "639 m² (koeficient max. 45 %)", verified: true },
       { label: { cs: "Právní břemena", en: "Legal Liens" }, value: "1 věcné břemeno (příjezdová komunikace)", verified: true },
-      { label: { cs: "Inženýrské sítě", en: "Utility Restrictions" }, value: "STL plynovod — vyžaduje 4m odstup", verified: true },
+      { label: { cs: "Inženýrské sítě", en: "Utility Restrictions" }, value: "STL plynovod, vyžaduje 4m odstup", verified: true },
       { label: { cs: "Rizikový rating", en: "Risk Score" }, value: "NÍZKÉ RIZIKO · Vhodné pro akvizici", verified: true },
     ],
     actionLabel: { cs: "Schválit & Exportovat PDF prověrku", en: "Approve & Export Cadastre PDF" },

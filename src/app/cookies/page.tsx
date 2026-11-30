@@ -5,7 +5,7 @@ import CookieSettingsTrigger from "@/components/ui/CookieSettingsTrigger";
 import { LightPage } from "@/components/light/LightChrome";
 
 export const metadata: Metadata = {
-  title: "Zásady používání souborů cookies — AerisQ",
+  title: "Zásady používání souborů cookies · AerisQ",
   description:
     "Podrobný přehled souborů cookies využívaných na webu AerisQ, jejich účel, doba uložení a možnosti správy souhlasu v souladu s GDPR a českou legislativou.",
   alternates: {
@@ -16,16 +16,16 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Zásady používání souborů cookies — AerisQ",
+    title: "Zásady používání souborů cookies · AerisQ",
     description: "Podrobný přehled souborů cookies využívaných na webu AerisQ, jejich účel, doba uložení a možnosti správy souhlasu v souladu s GDPR a českou legislativou.",
     url: "https://aerisq.cz/cookies",
     siteName: "AerisQ",
     type: "website",
-    images: [{ url: "https://aerisq.cz/og-image.png", width: 1200, height: 630, alt: "Zásady používání souborů cookies — AerisQ" }],
+    images: [{ url: "https://aerisq.cz/og-image.png", width: 1200, height: 630, alt: "Zásady používání souborů cookies · AerisQ" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Zásady používání souborů cookies — AerisQ",
+    title: "Zásady používání souborů cookies · AerisQ",
     description: "Podrobný přehled souborů cookies využívaných na webu AerisQ, jejich účel, doba uložení a možnosti správy souhlasu v souladu s GDPR a českou legislativou.",
     images: ["https://aerisq.cz/og-image.png"],
   },
@@ -168,8 +168,8 @@ export default async function CookiesPage({
             ) : (
               <>
                 Cookies jsou malé textové soubory, které se ukládají do vašeho počítače, telefonu nebo jiného zařízení
-                při návštěvě webových stránek. Umožňují webu zapamatovat si informace o vaší návštěvě — například
-                zvolený jazyk rozhraní, nastavení soukromí a technické stavové informace —, což usnadňuje a zabezpečuje
+                při návštěvě webových stránek. Umožňují webu zapamatovat si informace o vaší návštěvě, například
+                zvolený jazyk rozhraní, nastavení soukromí a technické stavové informace , což usnadňuje a zabezpečuje
                 vaše další prohlížení webu.
               </>
             )}
@@ -190,7 +190,7 @@ export default async function CookiesPage({
           <div style={{ display: "flex", flexDirection: "column", gap: 16, marginTop: 12 }}>
             <div style={{ background: "rgba(12, 12, 13, 0.03)", padding: 18, borderRadius: 8, border: "1px solid rgba(12, 12, 13, 0.08)" }}>
               <div style={{ color: "#047857", fontWeight: 700, fontSize: 15, marginBottom: 4 }}>
-                {isEn ? "A) Essential (Technical) Cookies — Always Active" : "A) Nezbytné (technické) cookies — Vždy aktivní"}
+                {isEn ? "A) Essential (Technical) Cookies · always Active" : "A) Nezbytné (technické) cookies · vždy aktivní"}
               </div>
               <p style={{ margin: 0, fontSize: 13.5, color: "#4b4b55", lineHeight: 1.6 }}>
                 {isEn
@@ -201,7 +201,7 @@ export default async function CookiesPage({
 
             <div style={{ background: "rgba(12, 12, 13, 0.03)", padding: 18, borderRadius: 8, border: "1px solid rgba(12, 12, 13, 0.08)" }}>
               <div style={{ color: "#0c0c0d", fontWeight: 700, fontSize: 15, marginBottom: 4 }}>
-                {isEn ? "B) Analytics & Telemetry Cookies — Optional" : "B) Analytické cookies & telemetrie — Volitelné"}
+                {isEn ? "B) Analytics & Telemetry Cookies · optional" : "B) Analytické cookies & telemetrie · volitelné"}
               </div>
               <p style={{ margin: 0, fontSize: 13.5, color: "#4b4b55", lineHeight: 1.6 }}>
                 {isEn
@@ -212,7 +212,7 @@ export default async function CookiesPage({
 
             <div style={{ background: "rgba(12, 12, 13, 0.03)", padding: 18, borderRadius: 8, border: "1px solid rgba(12, 12, 13, 0.08)" }}>
               <div style={{ color: "#0c0c0d", fontWeight: 700, fontSize: 15, marginBottom: 4 }}>
-                {isEn ? "C) Marketing Cookies — Optional" : "C) Marketingové cookies — Volitelné"}
+                {isEn ? "C) Marketing Cookies · optional" : "C) Marketingové cookies · volitelné"}
               </div>
               <p style={{ margin: 0, fontSize: 13.5, color: "#4b4b55", lineHeight: 1.6 }}>
                 {isEn

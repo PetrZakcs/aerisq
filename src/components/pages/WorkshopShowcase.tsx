@@ -408,9 +408,6 @@ export default function WorkshopShowcase({ lang }: { lang: Lang }) {
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-          <span style={{ width: 28, height: 28, borderRadius: "50%", background: "rgba(4, 120, 87,0.2)", border: `1px solid ${accent}`, display: "flex", alignItems: "center", justifyContent: "center", color: accent, fontWeight: 800, flexShrink: 0 }}>
-            ⚡
-          </span>
           <div>
             <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 14, fontWeight: 700, color: "#0c0c0d" }}>
               {isEn

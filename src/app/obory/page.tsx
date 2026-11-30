@@ -17,7 +17,7 @@ export async function generateMetadata({
   return {
     title: isCs ? "Specializovaná odvětví & Oborová řešení · AerisQ" : "Specialized Industry Verticals · AerisQ",
     description: isCs
-      ? "AI agenti a systémová integrace nasazená přímo do vašeho oborového provozu — bez zdlouhavých migrací a bez výměny zaběhnutých ERP systémů."
+      ? "AI agenti a systémová integrace nasazená přímo do vašeho oborového provozu, bez zdlouhavých migrací a bez výměny zaběhnutých ERP systémů."
       : "Specialized AI agents and automated workflow layers deployed directly into your production ERP and operational software.",
     alternates: {
       canonical: isCs ? "https://aerisq.cz/obory" : "https://aerisq.cz/industries",
@@ -118,7 +118,7 @@ export default async function SectorsHubPage({
           </h1>
           <p style={{ color: "#4b4b55", fontSize: 15, lineHeight: 1.6, maxWidth: 660, margin: 0, fontFamily: "'Geist', sans-serif" }}>
             {isCs
-              ? "AI agenti a systémová integrace nasazená přímo do vašeho oborového provozu — bez zdlouhavých migrací a bez výměny zaběhnutých ERP systémů."
+              ? "AI agenti a systémová integrace nasazená přímo do vašeho oborového provozu, bez zdlouhavých migrací a bez výměny zaběhnutých ERP systémů."
               : "Specialized AI agents and automated workflow layers deployed directly into your production ERP and operational software."}
           </p>
         </div>

@@ -294,7 +294,7 @@ export default function PilotVideo({
                   <line x1="23" y1="9" x2="17" y2="15" />
                   <line x1="17" y1="9" x2="23" y2="15" />
                 </svg>
-                <span>{isEn ? "CLICK FOR SOUND 🔊" : "ZAPNOUT ZVUK 🔊"}</span>
+                <span>{isEn ? "Click for sound" : "Zapnout zvuk"}</span>
               </>
             ) : (
               <>

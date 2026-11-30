@@ -13,7 +13,7 @@ const dict = {
     offeringTrainingLabel: "AI Keynotes & Workshops",
     bookCallBtn: "Book a consultation",
     pgApproachEyebrow: "APPROACH",
-    pgApproachTitle: "What we actually deploy — not slides in a strategy deck",
+    pgApproachTitle: "What we actually deploy. Not slides in a strategy deck",
     pgApproachSub: "We pick one pain point we can fix in weeks, not quarters, and connect it to what already works in your business.",
     pgProcessEyebrow: "HOW IT PLAYS OUT",
     pgProcessTitle: "What working together looks like",
@@ -23,7 +23,7 @@ const dict = {
     pgFaqTitle: "Before you reach out",
     pgClosingTitle: "Want to see where you’re actually losing time?",
     pgClosingSub:
-      "A non-binding 20-minute consultation — we look at the real flow and tell you straight whether AI automation makes commercial sense.",
+      "A non-binding 20-minute consultation. We look at the real flow and tell you straight whether AI automation makes commercial sense.",
     pgRelatedOfferingEyebrow: "OTHER OFFERINGS",
     navCaseStudies: "Showcases",
     navCareers: "Careers",
@@ -44,7 +44,7 @@ const dict = {
     heroTitle1: "Assistive AI for Hospitality, Resorts & Operations.",
     heroTitle2: "Live in Production Within 14 Days.",
     heroSub:
-      "We build AI concierge systems connected to hotel PMS, automated parcel checks for developers, and operations automation. Seamlessly over your existing systems — 100% human-approved.",
+      "We build AI concierge systems connected to hotel PMS, automated parcel checks for developers, and operations automation. Seamlessly over your existing systems, 100% human-approved.",
     ctaDeployAI: "Book 20-min consultation",
     ctaBuildMVP: "View delivered projects ↓",
     heroTrust1: "Working pilot in 14 days with guarantee",
@@ -269,7 +269,7 @@ const dict = {
     offeringTrainingLabel: "AI Prezentace & Workshopy",
     bookCallBtn: "Domluvit 20 minut",
     pgApproachEyebrow: "PŘÍSTUP",
-    pgApproachTitle: "Co skutečně nasadíme — ne slidy ve strategii",
+    pgApproachTitle: "Co skutečně nasadíme, ne slidy ve strategii",
     pgApproachSub: "Vybíráme jednu bolest, kterou umíme vyřešit za týdny, ne kvartály, a napojíme ji na to, co už ve firmě funguje.",
     pgProcessEyebrow: "PRŮBĚH",
     pgProcessTitle: "Jak vypadá spolupráce v čase",
@@ -279,7 +279,7 @@ const dict = {
     pgFaqTitle: "Než napíšete zprávu",
     pgClosingTitle: "Chcete vidět, kde konkrétně u vás mizí čas?",
     pgClosingSub:
-      "Nezávazná 20minutová konzultace — podíváme se na reálný tok a řekneme na rovinu, zda a jak má AI automatizace smysl.",
+      "Nezávazná 20minutová konzultace, podíváme se na reálný tok a řekneme na rovinu, zda a jak má AI automatizace smysl.",
     pgRelatedOfferingEyebrow: "DALŠÍ NABÍDKA",
     navCaseStudies: "Ukázky řešení",
     navCareers: "Kariéra",
@@ -300,7 +300,7 @@ const dict = {
     heroTitle1: "Asistivní AI pro hotely, resorty a provoz firem.",
     heroTitle2: "Výsledky v ostrém provozu do 14 dnů.",
     heroSub:
-      "Stavíme AI recepční napojené na hotelové PMS, expresní prověrky parcel pro development a provozní automatizaci. Bezpečně nad vašimi systémy — výstupy schvaluje člověk na 1 klik.",
+      "Stavíme AI recepční napojené na hotelové PMS, expresní prověrky parcel pro development a provozní automatizaci. Bezpečně nad vašimi systémy, výstupy schvaluje člověk na 1 klik.",
     ctaDeployAI: "Domluvit 20min konzultaci",
     ctaBuildMVP: "Zobrazit realizované projekty ↓",
     heroTrust1: "Funkční pilot do 14 dnů s garancí",

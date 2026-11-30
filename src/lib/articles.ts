@@ -93,7 +93,7 @@ export const articles: Article[] = [
     body: [
       {
         type: "p",
-        text: "Hotelnictví čelí dlouhodobému nedostatku kvalifikovaného personálu na recepci i v back-office. Zákazníci přitom očekávají okamžitou odpověď ve svém rodném jazyce ve dne i v noci. Podle provozních dat přichází více než 55 % poptávek na pobyty, svatby a firemní akce mezi 19:00 a 8:00 ráno — tedy v době, kdy menší a střední hotely nemají noční recepci nebo obchodní oddělení v provozu.",
+        text: "Hotelnictví čelí dlouhodobému nedostatku kvalifikovaného personálu na recepci i v back-office. Zákazníci přitom očekávají okamžitou odpověď ve svém rodném jazyce ve dne i v noci. Podle provozních dat přichází více než 55 % poptávek na pobyty, svatby a firemní akce mezi 19:00 a 8:00 ráno, tedy v době, kdy menší a střední hotely nemají noční recepci nebo obchodní oddělení v provozu.",
       },
       { type: "h2", text: "Proč hloupé chatboty v hotelu selhávají" },
       {
@@ -121,7 +121,7 @@ export const articles: Article[] = [
       },
       {
         type: "p",
-        text: "Všechna data hostů podléhají nejpřísnějším standardům GDPR a zásadě Zero Data Retention — firemní data se nikdy nepoužívají k trénování veřejných jazykových modelů.",
+        text: "Všechna data hostů podléhají nejpřísnějším standardům GDPR a zásadě Zero Data Retention, firemní data se nikdy nepoužívají k trénování veřejných jazykových modelů.",
       },
       { type: "h2", text: "Jak začít: 14denní pilot s nulovým rizikem" },
       {
@@ -150,7 +150,7 @@ export const articles: Article[] = [
         items: [
           "Velké datové a enterprise agentury (např. BigHub, Blindspot Solutions): Vhodné pro korporace, banky a velké výrobní podniky s rozpočty v řádu milionů korun, které potřebují zakázkové modely nad terabajty dat.",
           "Specializovaná platformní řešení a chatboti (např. Feedyou, Apertia): Řešení zaměřená na zákaznickou péči, marketingové chatboty či systémové integrace velkých ERP.",
-          "Agilní inženýrská studia pro provoz a obory (např. AerisQ): Zaměření na asistivní AI a úzce specializované obory — hotelnictví a resorty, realitní development a terénní provoz. Důraz na funkční pilot do 14 dnů, Human-in-the-Loop kontrolu a nulový vendor lock-in.",
+          "Agilní inženýrská studia pro provoz a obory (např. AerisQ): Zaměření na asistivní AI a úzce specializované obory: hotelnictví a resorty, realitní development a terénní provoz. Důraz na funkční pilot do 14 dnů, Human-in-the-Loop kontrolu a nulový vendor lock-in.",
         ],
       },
       { type: "h2", text: "Na co si dát pozor při výběru dodavatele" },
@@ -163,7 +163,7 @@ export const articles: Article[] = [
         items: [
           "1. Kdo vlastní kód a integrace? Solidní studio vám po dokončení předá 100 % zdrojového kódu a konfigurací bez licenčních pastí.",
           "2. Jak je řešena bezpečnost dat? Vyžadujte smluvní garanci Zero Data Retention a soulad s GDPR.",
-          "3. Co když AI udělá chybu? Systém musí mít vestavěný Human-in-the-Loop mechanismus — rutinu připraví AI, ale konečný krok vždy schvaluje člověk.",
+          "3. Co když AI udělá chybu? Systém musí mít vestavěný Human-in-the-Loop mechanismus: rutinu připraví AI, ale konečný krok vždy schvaluje člověk.",
           "4. Můžete řešení otestovat před velkým závazkem? Trvejte na časově ohraničeném pilotu s měřitelnými metrikami (např. 14denní pilot).",
         ],
       },

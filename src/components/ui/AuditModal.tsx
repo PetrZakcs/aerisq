@@ -346,7 +346,7 @@ export default function AuditModal({
                       fontWeight: 600,
                     }}
                   >
-                    {isEn ? "⚡ Load from Device" : "⚡ Načíst z mobilu"}
+                    {isEn ? "Load from device" : "Načíst z mobilu"}
                   </button>
                 )}
               </div>

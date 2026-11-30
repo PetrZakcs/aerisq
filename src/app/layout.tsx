@@ -19,7 +19,7 @@ import "./globals.css";
 // legacy's exact font-loading mechanism instead of using the Next.js-recommended approach.
 export const metadata: Metadata = {
   metadataBase: new URL("https://aerisq.cz"),
-  title: "AerisQ — Asistivní AI pro hotely, resorty a firemní provoz",
+  title: "AerisQ · Asistivní AI pro hotely, resorty a firemní provoz",
   description:
     "Přední české AI studio pro hotelnictví, resorty a firemní provoz. Stavíme AI recepční napojené na hotelové PMS, prověrky parcel a provozní automatizaci. Pilot do 14 dnů.",
   openGraph: {
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     locale: "cs_CZ",
     url: "https://aerisq.cz",
     siteName: "AerisQ",
-    title: "AerisQ — Asistivní AI pro hotely, resorty a firemní provoz",
+    title: "AerisQ · Asistivní AI pro hotely, resorty a firemní provoz",
     description:
       "Přední české AI studio pro hotelnictví, resorty a firemní provoz. Stavíme AI recepční napojené na hotelové PMS, prověrky parcel a provozní automatizaci. Pilot do 14 dnů.",
     images: [
@@ -35,13 +35,13 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "AerisQ — Asistivní AI pro hotely, resorty a firemní provoz",
+        alt: "AerisQ · Asistivní AI pro hotely, resorty a firemní provoz",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "AerisQ — Asistivní AI pro hotely, resorty a firemní provoz",
+    title: "AerisQ · Asistivní AI pro hotely, resorty a firemní provoz",
     description:
       "Přední české AI studio pro hotelnictví, resorty a firemní provoz. Stavíme AI recepční napojené na hotelové PMS, prověrky parcel a provozní automatizaci. Pilot do 14 dnů.",
     images: ["/og-image.png"],

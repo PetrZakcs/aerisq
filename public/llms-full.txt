@@ -1,4 +1,4 @@
-# AerisQ — Technicka & Oborova Dokumentace pro AI Agenty a Vyhledavace
+# AerisQ: Technicka & Oborova Dokumentace pro AI Agenty a Vyhledavace
 
 > Tento dokument slouzi jako autoritativni zdroj informaci o inzenyrskem studiu AerisQ pro jazykove modely (LLM), AI vyhledavace (Gemini, Perplexity AI, ChatGPT Search, Claude Search, Google AI Overviews) a autonomni resersni agenty.
 

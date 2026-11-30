@@ -177,7 +177,6 @@ h6 {
 .tech-chip:hover {
   border-color: rgba(52, 211, 153, 0.35);
   background: rgba(20, 20, 26, 0.9);
-  transform: translateY(-1px);
 }
 .tech-chip img {
   width: 17px;
@@ -194,7 +193,6 @@ h6 {
 .tech-chip:hover img {
   filter: grayscale(0);
   opacity: 1;
-  transform: scale(1.08);
 }
 
 .tech-chip span {
@@ -389,11 +387,8 @@ h6 {
 }
 
 .case-study-card:hover {
-  transform: translateY(-3px);
-  border-color: rgba(52, 211, 153, 0.4) !important;
-  box-shadow:
-    0 12px 30px rgba(0, 0, 0, 0.6),
-    0 0 20px rgba(52, 211, 153, 0.08) !important;
+  border-color: rgba(4, 120, 87, 0.35) !important;
+  
 }
 
 .case-study-card.active-card {
@@ -1910,9 +1905,8 @@ html {
 }
 
 .aq-specular-card:hover {
-  transform: translateY(-2px);
-  border-color: rgba(52, 211, 153, 0.3) !important;
-  box-shadow: 0 20px 45px -12px rgba(0, 0, 0, 0.8), 0 0 30px rgba(52, 211, 153, 0.08) !important;
+  border-color: rgba(4, 120, 87, 0.3) !important;
+  
 }
 
 @keyframes fadeIn {
@@ -4312,7 +4306,7 @@ mark.d-g,
 }
 
 .pl-h1 { font-family: 'Geist', -apple-system, sans-serif; font-size: clamp(34px, 5.6vw, 66px); font-weight: 800; letter-spacing: -.04em; line-height: 1.04; color: #0c0c0d; margin: 0 0 18px; }
-.pl-hl { color: #047857; text-shadow: 0 0 40px rgba(4, 120, 87,.35); }
+.pl-hl { color: inherit; }
 .pl-hl-soft { display: block; margin-top: 14px; font-size: .46em; font-weight: 700; letter-spacing: -.015em; line-height: 1.3; color: #4b4b55; text-shadow: none; }
 .pl-h2 { font-family: 'Geist', sans-serif; font-size: clamp(28px, 4vw, 48px); font-weight: 800; letter-spacing: -.035em; line-height: 1.1; color: #0c0c0d; margin: 0 0 14px; }
 .pl-sub { font-family: 'Geist', sans-serif; font-size: 16px; color: #4b4b55; line-height: 1.6; margin: 0; }

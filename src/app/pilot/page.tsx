@@ -110,7 +110,7 @@ export default async function PilotPage({
       tag: tx("KONTROLA & KÓD", "HITL & CODE"),
       title: tx("Schvalovací rozhraní na 1 klik & 100% váš kód", "1-Click human review UI & 100% code ownership"),
       desc: tx(
-        "Asistent připraví podklad, váš člověk ho schválí jedním klikem. Kód i dokumentace jsou po úhradě vaše — bez licencí za uživatele.",
+        "Asistent připraví podklad, váš člověk ho schválí jedním klikem. Kód i dokumentace jsou po úhradě vaše, bez licencí za uživatele.",
         "The assistant drafts records; your staff signs off in 1 click. Source code and docs are 100% yours with zero per-seat fees.",
       ),
       points: [
@@ -194,7 +194,7 @@ export default async function PilotPage({
     {
       q: tx("Co přesně se dá za 14 pracovních dnů postavit?", "What can genuinely be built in 14 business days?"),
       a: tx(
-        "Jeden konkrétní proces na vašich datech — např. vytěžování dodacích listů do skladu, prověrka parcel z katastru ČÚZK nebo automatizace vratek. Funkční software, žádné slidy.",
+        "Jeden konkrétní proces na vašich datech, např. vytěžování dodacích listů do skladu, prověrka parcel z katastru ČÚZK nebo automatizace vratek. Funkční software, žádné slidy.",
         "One specific business process on your real data: delivery note OCR into POS, cadastral screening via Czech cadastre, or return processing into ERP. Working software, not slides.",
       ),
     },

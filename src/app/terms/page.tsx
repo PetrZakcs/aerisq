@@ -4,7 +4,7 @@ import { resolveLang } from "@/lib/i18n";
 import { LightPage } from "@/components/light/LightChrome";
 
 export const metadata: Metadata = {
-  title: "Obchodní podmínky — AerisQ",
+  title: "Obchodní podmínky · AerisQ",
   description:
     "Všeobecné obchodní podmínky pro poskytování inženýrských služeb, vývoje softwaru a procesních AI auditů AerisQ.",
   alternates: {
@@ -15,16 +15,16 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Obchodní podmínky — AerisQ",
+    title: "Obchodní podmínky · AerisQ",
     description: "Všeobecné obchodní podmínky pro poskytování inženýrských služeb, vývoje softwaru a procesních AI auditů AerisQ.",
     url: "https://aerisq.cz/terms",
     siteName: "AerisQ",
     type: "website",
-    images: [{ url: "https://aerisq.cz/og-image.png", width: 1200, height: 630, alt: "Obchodní podmínky — AerisQ" }],
+    images: [{ url: "https://aerisq.cz/og-image.png", width: 1200, height: 630, alt: "Obchodní podmínky · AerisQ" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Obchodní podmínky — AerisQ",
+    title: "Obchodní podmínky · AerisQ",
     description: "Všeobecné obchodní podmínky pro poskytování inženýrských služeb, vývoje softwaru a procesních AI auditů AerisQ.",
     images: ["https://aerisq.cz/og-image.png"],
   },
@@ -236,15 +236,15 @@ export default async function TermsPage({
             </h2>
             <ul style={{ paddingLeft: 20, margin: "10px 0" }}>
               <li>
-                <strong>{isEn ? "Phase 1 — Needs Analysis & Acceptance Criteria (part of the pilot):" : "Fáze 1 — Analýza potřeb a zadání (součást pilotu):"}</strong>{" "}
+                <strong>{isEn ? "Phase 1: Needs Analysis & Acceptance Criteria (part of the pilot):" : "Fáze 1: Analýza potřeb a zadání (součást pilotu):"}</strong>{" "}
                 {isEn ? "NDA execution, validation of read-only or test access to the Client\u2019s systems, and definition of measurable acceptance criteria for the pilot." : "Podpis NDA, prověření read-only či testovacího přístupu do systémů Objednatele a stanovení písemných akceptačních kritérií pilotu."}
               </li>
               <li>
-                <strong>{isEn ? "Phase 2 — Functional Pilot (14 business days):" : "Fáze 2 — Funkční pilot (14 pracovních dnů):"}</strong>{" "}
+                <strong>{isEn ? "Phase 2: Functional Pilot (14 business days):" : "Fáze 2: Funkční pilot (14 pracovních dnů):"}</strong>{" "}
                 {isEn ? "Deployment of the first assistive automation over real data with human approval, for the fixed price of 25,000 CZK, credited in full to the implementation as described in Section 2." : "Nasazení první asistivní automatizace nad reálnými daty s lidským schválením za pevnou cenu 25 000 Kč, která se při pokračování v plné výši započte do implementace podle čl. 2."}
               </li>
               <li>
-                <strong>{isEn ? "Phase 3 — Full Scale Deployment, Code Handover & SLA:" : "Fáze 3 — Škálování, předání kódu a servisní podpora:"}</strong>{" "}
+                <strong>{isEn ? "Phase 3: Full Scale Deployment, Code Handover & SLA:" : "Fáze 3: Škálování, předání kódu a servisní podpora:"}</strong>{" "}
                 {isEn ? "Full operational deployment, 100% source code transfer, end-to-end integration testing, team onboarding, and a recommended support agreement (SLA)." : "Kompletní nasazení systému, předání 100 % zdrojového kódu a dokumentace, zaškolení pracovníků a doporučená servisní smlouva (SLA)."}
               </li>
             </ul>

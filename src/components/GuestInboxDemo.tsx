@@ -164,7 +164,7 @@ const DELIVERY_NOTES: DeliveryNote[] = [
     subtotal: "11 158,50 Kč",
     totalWithVat: "12 497,50 Kč",
     storageTarget: { cs: "Chladicí box 02 · Maso a drůbež", en: "Cooler 02 · Meat & poultry" },
-    alert: { cs: "Hovězí svíčková má o +0,9 kg vyšší váhu než původní předobjednávka — kuchař potvrzuje skutečný převzatý stav.", en: "Beef tenderloin is +0.9 kg over the purchase order — chef confirms actual delivered weight." },
+    alert: { cs: "Hovězí svíčková má o +0,9 kg vyšší váhu než původní předobjednávka. Kuchař potvrzuje skutečný převzatý stav.", en: "Beef tenderloin is +0.9 kg over the purchase order, chef confirms actual delivered weight." },
   },
   {
     key: "produce-order",
@@ -180,7 +180,7 @@ const DELIVERY_NOTES: DeliveryNote[] = [
     subtotal: "7 145,00 Kč",
     totalWithVat: "8 002,40 Kč",
     storageTarget: { cs: "Sklad suchý 01 & Mléčný box", en: "Dry storage 01 & Dairy cooler" },
-    alert: { cs: "Cena smetany vzrostla o +4 Kč/l oproti ceníku dodavatele — systém automaticky přepočetl skladovou marži receptur.", en: "Cream unit cost rose +4 CZK/l vs contract — system automatically adjusted recipe cost margins." },
+    alert: { cs: "Cena smetany vzrostla o +4 Kč/l oproti ceníku dodavatele. Systém automaticky přepočetl skladovou marži receptur.", en: "Cream unit cost rose +4 CZK/l vs contract, system automatically adjusted recipe cost margins." },
   },
 ];
 
@@ -236,7 +236,7 @@ const OPERATIONS_FORECAST: OperationsDay[] = [
       { cs: "Čerstvé ryby: 16 porcí candáta (závoz pátek 11:00)", en: "Fresh fish: 16 pikeperch portions (del. 11 am)" },
       { cs: "Přílohová zelenina a brambory: 125 kg", en: "Side vegetables & potatoes: 125 kg" },
     ],
-    upsellConfirmed: { cs: "18 hostům s příjezdem v pátek odeslána automatická nabídka wellness — 12 z nich si rezervovalo proceduru či degustaci (+24 500 Kč doplňkových tržeb).", en: "18 arriving guests received automated spa offers — 12 booked treatments or tastings (+24,500 CZK ancillary revenue)." },
+    upsellConfirmed: { cs: "18 hostům s příjezdem v pátek odeslána automatická nabídka wellness. 12 z nich si rezervovalo proceduru či degustaci (+24 500 Kč doplňkových tržeb).", en: "18 arriving guests received automated spa offers, 12 booked treatments or tastings (+24,500 CZK ancillary revenue)." },
   },
   {
     key: "saturday",
@@ -324,8 +324,8 @@ const EVENT_PROJECTS: EventProject[] = [
       en: "Multichannel synthesis: 2 calls, online meeting notes and emails unified into binding Banquet Event Order.",
     },
     aiChangeAlert: {
-      cs: "Změna z hovoru v 09:14: čas odpoledního coffee breaku posunut na 15:30 (místo 14:00) a doplněny 3 veganské porce na večeři — šéfkuchař i obsluha sálu notifikováni.",
-      en: "Change from 09:14 call: afternoon coffee break shifted to 15:30 (was 14:00) and 3 vegan dinners added — head chef and staff notified.",
+      cs: "Změna z hovoru v 09:14: čas odpoledního coffee breaku posunut na 15:30 (místo 14:00) a doplněny 3 veganské porce na večeři. Šéfkuchař i obsluha sálu notifikováni.",
+      en: "Change from 09:14 call: afternoon coffee break shifted to 15:30 (was 14:00) and 3 vegan dinners added. Head chef and staff notified.",
     },
     timeline: [
       {
@@ -459,8 +459,8 @@ const EVENT_PROJECTS: EventProject[] = [
       en: "Phone call with bride, agency emails and sound limits mapped into one operational sheet.",
     },
     aiChangeAlert: {
-      cs: "Detekována celiakie u 1 dospělého a 6 dětských porcí těstovin — receptura v kuchyni upravena na bezlepkovou jíšku.",
-      en: "Celiac gluten-free diet detected for 1 adult and 6 kids pasta orders — kitchen soup base recipe switched to gluten-free.",
+      cs: "Detekována celiakie u 1 dospělého a 6 dětských porcí těstovin. Receptura v kuchyni upravena na bezlepkovou jíšku.",
+      en: "Celiac gluten-free diet detected for 1 adult and 6 kids pasta orders. Kitchen soup base recipe switched to gluten-free.",
     },
     timeline: [
       {
@@ -558,8 +558,8 @@ const EVENT_PROJECTS: EventProject[] = [
       en: "Requirements from call & emails: dedicated 500Mbps Wi-Fi, 1:00 am midnight pizza and 2 shuttle pick-ups.",
     },
     aiChangeAlert: {
-      cs: "Požadavek z ranního e-mailu: zajištění dedikované Wi-Fi sítě bez hotelového captive portálu pro 40 zařízení — IT správce nastaven.",
-      en: "Morning email requirement: dedicated Wi-Fi network without guest portal for 40 devices — IT admin notified.",
+      cs: "Požadavek z ranního e-mailu: zajištění dedikované Wi-Fi sítě bez hotelového captive portálu pro 40 zařízení. IT správce nastaven.",
+      en: "Morning email requirement: dedicated Wi-Fi network without guest portal for 40 devices, IT admin notified.",
     },
     timeline: [
       {
@@ -853,7 +853,7 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
                     transition: "all .15s ease",
                   }}
                 >
-                  🏨 {isEn ? "Resort (Standard)" : "Resort"}
+                  {isEn ? "Resort (Standard)" : "Resort"}
                 </button>
                 <button
                   type="button"
@@ -872,7 +872,7 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
                     transition: "all .15s ease",
                   }}
                 >
-                  ⚙️ {customConfig.clientName || (isEn ? "Custom" : "Vlastní")}
+                  {customConfig.clientName || (isEn ? "Custom" : "Vlastní")}
                 </button>
               </div>
             )}
@@ -1771,7 +1771,7 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
               <div>
                 <dt>{isEn ? "Zero communication chaos" : "Řešení rozporů a chaosu"}</dt>
                 <dd className="gi-fact">
-                  {isEn ? "Rooming list & phone calls cross-checked in seconds, zero missed dietary requirements." : "Rooming list z Excelu, hovory i maily se okamžitě porovnávají — nula zapomenutých diet či pokojů."}
+                  {isEn ? "Rooming list & phone calls cross-checked in seconds, zero missed dietary requirements." : "Rooming list z Excelu, hovory i maily se okamžitě porovnávají, nula zapomenutých diet či pokojů."}
                 </dd>
               </div>
               <div>

@@ -5,12 +5,12 @@ import LightHome from "@/components/light/LightHome";
 
 const META = {
   cs: {
-    title: "AerisQ — Asistivní AI pro firemní provoz & Integrace do ERP",
+    title: "AerisQ · Asistivní AI pro firemní provoz & Integrace do ERP",
     description:
       "AI automatizace firemních procesů bez výměny vašeho ERP. Asistivní AI pro hotely, developery a e-commerce s funkčním pilotem do 14 pracovních dnů.",
   },
   en: {
-    title: "AerisQ — Assistive AI for Company Operations & ERP Integration",
+    title: "AerisQ · Assistive AI for Company Operations & ERP Integration",
     description:
       "Operational AI automation without replacing your ERP. Assistive AI for hotels, developers, and e-commerce with a working pilot within 14 business days.",
   },
