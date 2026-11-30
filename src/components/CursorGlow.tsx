@@ -16,6 +16,7 @@ export default function CursorGlow({ children }: { children: ReactNode }) {
     <div onMouseMove={(e) => setPos({ x: e.clientX, y: e.clientY })} style={{ position: "relative" }}>
       <div
         aria-hidden
+        className="cg-glow"
         style={{
           position: "fixed",
           top: 0,
@@ -33,6 +34,7 @@ export default function CursorGlow({ children }: { children: ReactNode }) {
         }}
       />
       <div
+        className="cg-root"
         style={{
           background: "#0a0a0b",
           color: "#fafafa",

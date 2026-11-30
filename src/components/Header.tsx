@@ -157,8 +157,9 @@ export default function Header() {
 
   return (
     <>
-    <div style={{ height: 72 }} aria-hidden="true" />
+    <div className="site-header-spacer" style={{ height: 72 }} aria-hidden="true" />
     <header
+      className="site-header"
       style={{
         position: "fixed",
         top: isScrolled ? 10 : 14,

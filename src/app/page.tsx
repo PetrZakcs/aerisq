@@ -1,14 +1,7 @@
 import type { Metadata } from "next";
 import { getDictionary, resolveLang } from "@/lib/i18n";
-import Hero from "@/components/home/Hero";
-import TechMarquee from "@/components/home/TechMarquee";
-import SectorsPreview from "@/components/home/SectorsPreview";
-import ProcessPhases from "@/components/home/ProcessPhases";
-import CompareTable from "@/components/home/CompareTable";
-import HomeFaq from "@/components/home/HomeFaq";
-import AboutPeople from "@/components/home/AboutPeople";
-import AuditCta from "@/components/home/AuditCta";
 import { JsonLd, buildFaqPageSchema } from "@/components/seo/JsonLd";
+import LightHome from "@/components/light/LightHome";
 
 const META = {
   cs: {
@@ -58,15 +51,6 @@ export async function generateMetadata({
   };
 }
 
-function SectionDivider() {
-  return (
-    <div className="attio-divider-wrap" aria-hidden="true">
-      <span className="attio-crosshair-mark left">+</span>
-      <div className="attio-section-divider" />
-      <span className="attio-crosshair-mark right">+</span>
-    </div>
-  );
-}
 
 export default async function Home({
   searchParams,
@@ -78,31 +62,9 @@ export default async function Home({
   const faqSchema = buildFaqPageSchema(t.homeFaqItems);
 
   return (
-    <main className="attio-grid-bg">
+    <>
       {faqSchema && <JsonLd data={faqSchema} />}
-      {/* 01 // Hlavní message: Hero & interaktivní 3-kroková pipeline pro 4 obory */}
-      <Hero t={t} />
-      <SectionDivider />
-      {/* 02 // Důvěryhodné integrace do podnikového software stacku (ERP, WMS, PMS, e-commerce, SQL databáze) */}
-      <TechMarquee t={t} lang={lang} />
-      <SectionDivider />
-      {/* 03 // 4 specializované obory & měřitelný přínos s proklikem do ukázek */}
-      <SectorsPreview t={t} />
-      <SectionDivider />
-      {/* 04 // Jak pracujeme: 4 kroky od konzultace po provoz */}
-      <ProcessPhases />
-      <SectionDivider />
-      {/* 05 // Inženýrská expertíza & provozní praxe */}
-      <AboutPeople t={t} />
-      <SectionDivider />
-      {/* 06 // Pozice vůči trhu & Kdy pro vás nejsme vhodný partner */}
-      <CompareTable t={t} />
-      <SectionDivider />
-      {/* FAQPage JSON-LD above must match what visitors can read */}
-      <HomeFaq t={t} />
-      <SectionDivider />
-      {/* 07 // Konverzní blok: domluvení hovoru / technický audit */}
-      <AuditCta t={t} lang={lang} />
-    </main>
+      <LightHome t={t} lang={lang} />
+    </>
   );
 }

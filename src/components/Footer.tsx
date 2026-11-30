@@ -14,6 +14,7 @@ export default function Footer() {
 
   return (
     <footer
+      className="site-footer"
       style={{
         maxWidth: 1280,
         margin: "0 auto",
