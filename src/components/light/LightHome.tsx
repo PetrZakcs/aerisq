@@ -4,6 +4,8 @@ import AuditCta from "@/components/home/AuditCta";
 import type { getDictionary, Lang } from "@/lib/i18n";
 import { LightHeader, LightFooter } from "./LightChrome";
 import "./light.css";
+import { LightIntegrations } from "./LightIntegrations";
+import { LightDayScroll } from "./LightDayScroll";
 
 type Dict = ReturnType<typeof getDictionary>;
 
@@ -150,16 +152,10 @@ export default function LightHome({ t, lang }: { t: Dict; lang: Lang }) {
               <li>{tx("Kód je po úhradě váš", "The code is yours")}</li>
               <li>{tx("Data zůstávají pod vaší kontrolou", "Your data stays under your control")}</li>
             </ul>
-            <div className="lx-systems">
-              <span>{tx("Napojujeme se na", "We connect to")}</span>
-              <ul>
-                {[tx("Hotelové PMS", "Hotel PMS"), tx("Pokladny", "POS"), "ERP", tx("Účetnictví", "Accounting"), tx("Katastr ČÚZK", "Land registry"), tx("E-shopy", "E-shops"), tx("E-mail a WhatsApp", "Email & WhatsApp")].map((x) => (
-                  <li key={x}>{x}</li>
-                ))}
-              </ul>
-            </div>
           </div>
         </section>
+
+        <LightIntegrations en={en} />
 
         <section id="projekty" className="lx-section">
           <div className="lx-wrap">
@@ -215,6 +211,8 @@ export default function LightHome({ t, lang }: { t: Dict; lang: Lang }) {
             </div>
           </div>
         </section>
+
+        <LightDayScroll en={en} />
 
         <section className="lx-section">
           <div className="lx-wrap">

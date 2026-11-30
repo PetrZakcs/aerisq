@@ -232,7 +232,7 @@ export default async function PilotPage({
     <main className="pl-page" style={{ minHeight: "100vh", position: "relative" }}>
 
       <div style={{ position: "relative", zIndex: 1 }}>
-        <div style={{ maxWidth: 1240, margin: "0 auto", padding: "clamp(60px, 7vw, 88px) clamp(16px, 4vw, 48px) clamp(44px, 5vw, 72px)" }}>
+        <div style={{ maxWidth: 1240, margin: "0 auto", padding: "clamp(36px, 5vw, 64px) clamp(16px, 4vw, 48px) clamp(32px, 4vw, 52px)" }}>
           {/* ── BLOCK 1: HERO ── */}
           <section
             className="pl-hero"
@@ -378,7 +378,7 @@ export default async function PilotPage({
           </section>
 
           {/* ── BLOCK 2: CO PŘESNĚ VZNIKNE ZA 14 DNÍ ── */}
-          <section className="pl-section m-frame" style={{ marginBottom: "clamp(56px, 6vw, 84px)" }}>
+          <section className="pl-section m-frame" style={{ marginBottom: "clamp(36px, 4.5vw, 56px)" }}>
             <div className="pl-head" style={{ marginBottom: 24 }}>
               <Eyebrow>{tx("HMATATELNÝ VÝSTUP", "TANGIBLE DELIVERABLES")}</Eyebrow>
               <h2 className="pl-h2" style={{ margin: "10px 0 6px" }}>
@@ -461,7 +461,7 @@ export default async function PilotPage({
           </section>
 
           {/* ── BLOCK 3: SROVNÁNÍ BĚŽNÝ VÝVOJ VS. 14DENNÍ PILOT ── */}
-          <section className="pl-section m-frame" style={{ marginBottom: "clamp(56px, 6vw, 84px)" }}>
+          <section className="pl-section m-frame" style={{ marginBottom: "clamp(36px, 4.5vw, 56px)" }}>
             <div className="pl-head" style={{ marginBottom: 24 }}>
               <Eyebrow>{tx("SROVNÁNÍ", "COMPARISON")}</Eyebrow>
               <h2 className="pl-h2" style={{ margin: "10px 0 6px" }}>
@@ -494,7 +494,7 @@ export default async function PilotPage({
           </section>
 
           {/* ── BLOCK 4: TECHNICKÝ SPRINT DEN PO DNI ── */}
-          <section className="pl-section m-frame" style={{ marginBottom: "clamp(56px, 6vw, 84px)" }}>
+          <section className="pl-section m-frame" style={{ marginBottom: "clamp(36px, 4.5vw, 56px)" }}>
             <div className="pl-head" style={{ marginBottom: 24 }}>
               <Eyebrow>{tx("HARMONOGRAM", "TIMELINE")}</Eyebrow>
               <h2 className="pl-h2" style={{ margin: "10px 0 6px" }}>
@@ -556,7 +556,7 @@ export default async function PilotPage({
           </section>
 
           {/* ── BLOCK 5: PROOFS & ŽIVÉ SYSTÉMY V PROVOZU ── */}
-          <section className="pl-section m-frame" style={{ marginBottom: "clamp(56px, 6vw, 84px)" }}>
+          <section className="pl-section m-frame" style={{ marginBottom: "clamp(36px, 4.5vw, 56px)" }}>
             <div className="pl-head" style={{ marginBottom: 20 }}>
               <Eyebrow>{tx("DODANÉ PROJEKTY", "DELIVERED SYSTEMS")}</Eyebrow>
               <h2 className="pl-h2" style={{ margin: "10px 0 6px" }}>
@@ -578,7 +578,7 @@ export default async function PilotPage({
           </section>
 
           {/* ── BLOCK 6: GARANCE & FAQ ── */}
-          <section className="pl-section m-frame" style={{ marginBottom: "clamp(48px, 5vw, 68px)" }}>
+          <section className="pl-section m-frame" style={{ marginBottom: "clamp(32px, 4vw, 52px)" }}>
             <div
               style={{
                 border: "1px solid rgba(4, 120, 87,0.35)",

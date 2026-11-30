@@ -4208,7 +4208,7 @@ mark.d-g,
 
 
 /* ── /pilot landing page ─────────────────────────────────────────── */
-.pl-hero { max-width: 960px !important; margin: 0 auto clamp(48px, 6vw, 76px) !important; text-align: center !important; display: flex !important; flex-direction: column !important; align-items: center !important; }
+.pl-hero { max-width: 960px !important; margin: 0 auto clamp(32px, 4vw, 52px) !important; text-align: center !important; display: flex !important; flex-direction: column !important; align-items: center !important; }
 .pl-lead { font-family: 'Geist', sans-serif; font-size: clamp(15.5px, 1.3vw, 18px); line-height: 1.6; color: #4b4b55; margin: 0 auto 30px !important; max-width: 700px; text-align: center !important; }
 .pl-hero-visual { width: 100%; max-width: 760px; margin: 0 0 28px; }
 .pl-board { text-align: left; border-radius: 18px; border: 1px solid rgba(4, 120, 87,.3); background: radial-gradient(120% 120% at 50% 0%, rgba(4, 120, 87,.08) 0%, #ffffff 60%); box-shadow: 0 30px 70px -30px rgba(12, 12, 13, 0.16), 0 0 50px rgba(4, 120, 87,.1); padding: 22px clamp(18px, 3vw, 28px); }
@@ -4226,7 +4226,7 @@ mark.d-g,
 .pl-board-foot { margin-top: 14px; font-family: 'Geist', sans-serif; font-size: 13px; line-height: 1.5; color: #4b4b55; }
 .pl-trust { list-style: none; margin: 30px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .pl-trust li { font-family: 'Geist Mono', monospace; font-size: 11px; color: #4b4b55; letter-spacing: .04em; padding: 6px 11px; border-radius: 99px; border: 1px solid rgba(12, 12, 13,.1); background: rgba(12, 12, 13,.03); }
-.pl-section { margin: 0 0 88px; }
+.pl-section { margin: 0 0 56px; }
 .pl-compare { max-width: 900px; margin: 0 auto; border-radius: 18px; border: 1px solid rgba(12, 12, 13,.08); background: #ffffff; overflow: hidden; }
 .pl-compare-row { display: grid; grid-template-columns: 1.1fr 1.2fr 1.3fr; align-items: center; border-top: 1px solid rgba(12, 12, 13,.06); }
 .pl-compare-row > span { padding: 15px 18px; font-family: 'Geist', sans-serif; font-size: 14px; line-height: 1.4; }
@@ -4293,7 +4293,7 @@ mark.d-g,
   .pl-hero .pl-pill { margin-bottom: 12px; font-size: 10px; padding: 5px 12px; }
   .pl-cta { margin-top: 2px; }
   .pl-cta-btn { width: 100%; padding: 15px 18px; font-size: 15px; }
-  .pl-section { margin-bottom: 48px; }
+  .pl-section { margin-bottom: 36px; }
   .pl-hero-visual { width: 100%; margin-top: 24px; }
   .pl-board { padding: 16px 14px; }
   .pl-board-list { gap: 7px; }

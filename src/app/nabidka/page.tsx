@@ -3,7 +3,6 @@ import Link from "@/components/LangLink";
 import { getDictionary, resolveLang } from "@/lib/i18n";
 import { offeringMenuItems } from "@/lib/nav";
 import { offeringPages } from "@/lib/pageContent";
-import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import { LightPage } from "@/components/light/LightChrome";
 
 export async function generateMetadata({
@@ -54,8 +53,6 @@ export async function generateMetadata({
   };
 }
 
-const accent = "#047857";
-
 export default async function OfferingHubPage({
   searchParams,
 }: {
@@ -68,139 +65,63 @@ export default async function OfferingHubPage({
 
   return (
     <LightPage lang={lang}>
-    <main style={{ minHeight: "100vh", position: "relative" }}>
-      {/* Ambient Top Glow */}
-      
-
-      <div style={{ position: "relative", zIndex: 1, maxWidth: 1220, margin: "0 auto", padding: "clamp(36px,5vw,60px) clamp(20px,4vw,48px) clamp(48px,6vw,72px)" }}>
-        <div style={{ maxWidth: 760, marginBottom: 32 }}>
-          <div
-            style={{
-              fontFamily: "'Geist Mono', monospace",
-              fontSize: 11.5,
-              color: accent,
-              letterSpacing: ".08em",
-              textTransform: "uppercase",
-              display: "flex",
-              alignItems: "center",
-              gap: 8,
-              marginBottom: 12,
-            }}
-          >
-            <span style={{ width: 6, height: 6, borderRadius: "50%", background: accent, boxShadow: `0 0 8px ${accent}` }} />
-            {isCs ? "02 · SLUŽBY & DIGITÁLNÍ ARCHITEKTURA" : "02 · SERVICES & DIGITAL ARCHITECTURE"}
-          </div>
-          <h1
-            style={{
-              fontFamily: "'Geist', -apple-system, sans-serif",
-              fontSize: "clamp(28px,3.8vw,48px)",
-              fontWeight: 800,
-              letterSpacing: "-.03em",
-              margin: "0 0 14px",
-              lineHeight: 1.15,
-              color: "#0c0c0d",
-            }}
-          >
-            {t.navOffering}
-          </h1>
-          <p style={{ color: "#4b4b55", fontSize: 15, lineHeight: 1.6, maxWidth: 660, margin: 0, fontFamily: "'Geist', sans-serif" }}>
+      <main className="lx-sub">
+        <header className="lx-wrap lx-sub-hero">
+          <span className="lx-eyebrow">{isCs ? "Nabídka" : "Services"}</span>
+          <h1 className="lx-h1 is-left">{isCs ? "Jak s námi můžete pracovat" : "How you can work with us"}</h1>
+          <p className="lx-lead is-left">
             {isCs
-              ? "Od posouzení proveditelnosti přes 14denní pilot až po škálování a systémovou integraci s doporučeným SLA."
-              : "From an initial feasibility assessment and the 14-Day Pilot to scaling and system integration with recommended SLA."}
+              ? "Od posouzení proveditelnosti přes 14denní pilot až po provoz, napojení na další systémy a servisní podporu."
+              : "From a feasibility review and the 14-day pilot to operation, further integrations and support."}
           </p>
-        </div>
+        </header>
 
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(340px, 100%), 1fr))", gap: 20 }}>
-          {items.map((item) => {
+        <section className="lx-wrap lx-sector-list" aria-label={isCs ? "Služby" : "Services"}>
+          {items.map((item, i) => {
             const content = offeringPages[item.key]?.[lang];
+            const metrics = content?.metrics?.slice(0, 3) || [];
             return (
-              <Link
-                key={item.key}
-                href={item.href}
-                style={{ textDecoration: "none", color: "inherit", display: "flex" }}
-              >
-                <SpotlightCard
-                  style={{
-                    width: "100%",
-                    display: "flex",
-                    flexDirection: "column",
-                    justifyContent: "space-between",
-                    padding: "24px 22px",
-                    border: "1px solid rgba(12, 12, 13,.09)",
-                    borderRadius: 16,
-                    background: "#ffffff",
-                    gap: 16,
-                  }}
-                >
-                  <div>
-                    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, marginBottom: 14 }}>
-                      <span
-                        style={{
-                          fontFamily: "'Geist Mono', monospace",
-                          fontSize: 11,
-                          letterSpacing: ".06em",
-                          color: accent,
-                          textTransform: "uppercase",
-                          padding: "3px 8px",
-                          borderRadius: 4,
-                          background: "rgba(4, 120, 87,.1)",
-                          border: `1px solid ${accent}44`,
-                          fontWeight: 700,
-                        }}
-                      >
-                        {item.idx} {"//"} {item.label}
-                      </span>
-                      <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 13, color: accent, fontWeight: 700 }}>
-                        DETAIL →
-                      </span>
-                    </div>
-                    <h2 style={{ fontFamily: "'Geist', -apple-system, sans-serif", fontSize: 19, fontWeight: 700, margin: "0 0 10px", color: "#0c0c0d", lineHeight: 1.3 }}>
-                      {content?.title || item.label}
-                    </h2>
-                    <p style={{ color: "#4b4b55", fontSize: 13.5, lineHeight: 1.6, margin: 0, fontFamily: "'Geist', sans-serif" }}>
-                      {content?.heroSub || ""}
-                    </p>
-
-                    {content?.metrics && content.metrics.length > 0 && (
-                      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(90px, 100%), 1fr))", gap: 8, marginTop: 16 }}>
-                        {content.metrics.slice(0, 3).map((m) => (
-                          <div
-                            key={m.lbl}
-                            style={{
-                              padding: "8px 10px",
-                              borderRadius: 8,
-                              background: "rgba(12, 12, 13,0.03)",
-                              border: "1px solid rgba(12, 12, 13,0.06)",
-                            }}
-                          >
-                            <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 14.5, fontWeight: 800, color: accent }}>
-                              {m.val}
-                            </div>
-                            <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 11, color: "#4b4b55", marginTop: 2, lineHeight: 1.2 }}>
-                              {m.lbl}
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-
-                  <div style={{ paddingTop: 14, borderTop: "1px solid rgba(12, 12, 13,.08)", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, flexWrap: "wrap" }}>
-                    <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#4b4b55" }}>
-                      {content?.strip?.[0]?.k || (isCs ? "Discovery → Pilot → Provoz" : "Discovery → Pilot → Live")}
-                    </span>
-                    <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#74747f" }}>
-                      {isCs ? "PILOT: 14 PRAC. DNŮ" : "PILOT: 14 BUSINESS DAYS"}
-                    </span>
-                  </div>
-                </SpotlightCard>
+              <Link key={item.key} href={item.href} className="lx-sl-row">
+                <span className="lx-sl-n">{String(i + 1).padStart(2, "0")}</span>
+                <div className="lx-sl-main">
+                  <h2>{content?.title || item.label}</h2>
+                  <p>{content?.heroSub || ""}</p>
+                </div>
+                <ul className="lx-sl-metrics">
+                  {metrics.map((m) => (
+                    <li key={m.lbl}>
+                      <b>{m.val}</b>
+                      <span>{m.lbl}</span>
+                    </li>
+                  ))}
+                </ul>
+                <span className="lx-sl-go">
+                  {isCs ? "Detail" : "Details"} <i aria-hidden="true">→</i>
+                </span>
               </Link>
             );
           })}
-        </div>
-      </div>
-    </main>
+        </section>
+
+        <section className="lx-wrap lx-sub-cta">
+          <div>
+            <h2>{isCs ? "Nevíte, čím začít?" : "Not sure where to start?"}</h2>
+            <p>
+              {isCs
+                ? "Většina firem začíná 14denním pilotem na jednom procesu. Když pokračujete, celých 25 000 Kč odečteme z implementace."
+                : "Most companies start with the 14-day pilot on one process. If you continue, the full 25,000 CZK is credited to the implementation."}
+            </p>
+          </div>
+          <div className="lx-ctas">
+            <Link href="/pilot" className="lx-btn lx-btn-dark">
+              {isCs ? "14denní pilot" : "14-day pilot"} <i aria-hidden="true">→</i>
+            </Link>
+            <Link href="/#audit" className="lx-btn lx-btn-light">
+              {isCs ? "Domluvit 20 minut" : "Book 20 minutes"}
+            </Link>
+          </div>
+        </section>
+      </main>
     </LightPage>
   );
 }
-

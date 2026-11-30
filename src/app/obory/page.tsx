@@ -3,7 +3,6 @@ import Link from "@/components/LangLink";
 import { LockedTag } from "@/components/ui/LockedTag";
 import { getDictionary, resolveLang } from "@/lib/i18n";
 import { SECTOR_SLUGS_CS, SECTOR_SLUGS_EN, isLockedHref } from "@/lib/nav";
-import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import { LightPage } from "@/components/light/LightChrome";
 
 export async function generateMetadata({
@@ -54,8 +53,6 @@ export async function generateMetadata({
   };
 }
 
-const accent = "#047857";
-
 const CARD_LINKS: Record<string, { cs: string; en: string }> = {
   "E-Commerce & Logistika": { cs: `/obory/${SECTOR_SLUGS_CS.ecommerce}`, en: `/industries/${SECTOR_SLUGS_EN.ecommerce}` },
   "E-Commerce & Logistics": { cs: `/obory/${SECTOR_SLUGS_CS.ecommerce}`, en: `/industries/${SECTOR_SLUGS_EN.ecommerce}` },
@@ -81,127 +78,70 @@ export default async function SectorsHubPage({
 
   return (
     <LightPage lang={lang}>
-    <main style={{ minHeight: "100vh", position: "relative" }}>
-      {/* Ambient Top Glow */}
-      
-
-      <div style={{ position: "relative", zIndex: 1, maxWidth: 1220, margin: "0 auto", padding: "clamp(36px,5vw,60px) clamp(20px,4vw,48px) clamp(48px,6vw,72px)" }}>
-        <div style={{ maxWidth: 760, marginBottom: 32 }}>
-          <div
-            style={{
-              fontFamily: "'Geist Mono', monospace",
-              fontSize: 11.5,
-              color: accent,
-              letterSpacing: ".08em",
-              textTransform: "uppercase",
-              display: "flex",
-              alignItems: "center",
-              gap: 8,
-              marginBottom: 12,
-            }}
-          >
-            <span style={{ width: 6, height: 6, borderRadius: "50%", background: accent, boxShadow: `0 0 8px ${accent}` }} />
-            {t.sectorsHomeEyebrow || (isCs ? "03 · SPECIALIZOVANÁ ODVĚTVÍ" : "03 · SPECIALIZED VERTICALS")}
-          </div>
-          <h1
-            style={{
-              fontFamily: "'Geist', -apple-system, sans-serif",
-              fontSize: "clamp(28px,3.8vw,48px)",
-              fontWeight: 800,
-              letterSpacing: "-.03em",
-              margin: "0 0 14px",
-              lineHeight: 1.15,
-              color: "#0c0c0d",
-            }}
-          >
-            {t.navSectors}
-          </h1>
-          <p style={{ color: "#4b4b55", fontSize: 15, lineHeight: 1.6, maxWidth: 660, margin: 0, fontFamily: "'Geist', sans-serif" }}>
+      <main className="lx-sub">
+        <header className="lx-wrap lx-sub-hero">
+          <span className="lx-eyebrow">{isCs ? "Obory" : "Sectors"}</span>
+          <h1 className="lx-h1 is-left">{isCs ? "Kde už asistivní AI pracuje" : "Where assistive AI already works"}</h1>
+          <p className="lx-lead is-left">
             {isCs
-              ? "AI agenti a systémová integrace nasazená přímo do vašeho oborového provozu, bez zdlouhavých migrací a bez výměny zaběhnutých ERP systémů."
-              : "Specialized AI agents and automated workflow layers deployed directly into your production ERP and operational software."}
+              ? "Každý obor má jiné systémy a jiné úzké hrdlo. Napojíme se na ty vaše a začneme jedním procesem, který vás dnes stojí nejvíc času."
+              : "Every sector has different systems and a different bottleneck. We connect to yours and start with the one process that costs you the most time today."}
           </p>
-        </div>
+        </header>
 
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(340px, 100%), 1fr))", gap: 20 }}>
-          {t.oboryCards.map((card) => {
+        <section className="lx-wrap lx-sector-list" aria-label={isCs ? "Seznam oborů" : "Sector list"}>
+          {t.oboryCards.map((card, i) => {
             const link = CARD_LINKS[card.badge]?.[lang] || `/obory/${SECTOR_SLUGS_CS.ecommerce}`;
             const locked = isLockedHref(link);
-            const body = (
-                <SpotlightCard
-                  style={{
-                    width: "100%",
-                    display: "flex",
-                    flexDirection: "column",
-                    justifyContent: "space-between",
-                    padding: "24px 22px",
-                    border: "1px solid rgba(12, 12, 13,.09)",
-                    borderRadius: 16,
-                    background: "#ffffff",
-                    gap: 16,
-                  }}
-                >
-                  <div>
-                    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, marginBottom: 14 }}>
-                      <span
-                        style={{
-                          fontFamily: "'Geist Mono', monospace",
-                          fontSize: 11,
-                          letterSpacing: ".06em",
-                          color: accent,
-                          textTransform: "uppercase",
-                          padding: "3px 8px",
-                          borderRadius: 4,
-                          background: "rgba(4, 120, 87,.1)",
-                          border: `1px solid ${accent}44`,
-                          fontWeight: 700,
-                        }}
-                      >
-                        {card.badge}
-                      </span>
-                      {locked ? (
-                        <LockedTag isEn={!isCs} />
-                      ) : (
-                        <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 13, color: accent, fontWeight: 700 }}>
-                          PROZKOUMAT →
-                        </span>
-                      )}
-                    </div>
-                    <h2 style={{ fontFamily: "'Geist', -apple-system, sans-serif", fontSize: 19, fontWeight: 700, margin: "0 0 10px", color: "#0c0c0d", lineHeight: 1.3 }}>
-                      {card.title}
-                    </h2>
-                    <p style={{ color: "#4b4b55", fontSize: 13.5, lineHeight: 1.6, margin: 0, fontFamily: "'Geist', sans-serif" }}>
-                      {card.text}
-                    </p>
-                  </div>
-
-                  <div style={{ paddingTop: 14, borderTop: "1px solid rgba(12, 12, 13,.08)", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, flexWrap: "wrap" }}>
-                    <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#4b4b55" }}>
-                      {card.systems}
-                    </span>
-                    <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: locked ? "#eab308" : "#8e8e98" }}>
-                      {locked ? (isCs ? "KONCEPT / PŘIPRAVUJEME" : "CONCEPT / UPCOMING") : (isCs ? "PRODUKČNÍ PILOT" : "PRODUCTION PILOT")}
-                    </span>
-                  </div>
-                </SpotlightCard>
+            const systems = card.systems.split("·").map((s) => s.trim()).filter(Boolean);
+            const inner = (
+              <>
+                <span className="lx-sl-n">{String(i + 1).padStart(2, "0")}</span>
+                <div className="lx-sl-main">
+                  <h2>{card.title}</h2>
+                  <p>{card.text}</p>
+                </div>
+                <ul className="lx-sl-sys" aria-label={isCs ? "Napojené systémy" : "Connected systems"}>
+                  {systems.map((s) => (
+                    <li key={s}>{s}</li>
+                  ))}
+                </ul>
+                <span className="lx-sl-go">
+                  {locked ? <LockedTag isEn={!isCs} /> : <>{isCs ? "Projít obor" : "View sector"} <i aria-hidden="true">→</i></>}
+                </span>
+              </>
             );
             return locked ? (
-              <div key={card.badge} aria-disabled="true" style={{ display: "flex", opacity: 0.6 }}>
-                {body}
+              <div key={card.badge} className="lx-sl-row is-locked" aria-disabled="true">
+                {inner}
               </div>
             ) : (
-              <Link
-                key={card.badge}
-                href={link}
-                style={{ textDecoration: "none", color: "inherit", display: "flex" }}
-              >
-                {body}
+              <Link key={card.badge} href={link} className={`lx-sl-row${i === 0 ? " is-first" : ""}`}>
+                {inner}
               </Link>
             );
           })}
-        </div>
-      </div>
-    </main>
+        </section>
+
+        <section className="lx-wrap lx-sub-cta">
+          <div>
+            <h2>{isCs ? "Váš obor v seznamu není?" : "Your sector is not listed?"}</h2>
+            <p>
+              {isCs
+                ? "Na tom nezáleží tolik jako na procesu. Za 20 minut zjistíme, jestli se dá napojit a co by přinesl."
+                : "That matters less than the process. In 20 minutes we find out whether it can be connected and what it would bring."}
+            </p>
+          </div>
+          <div className="lx-ctas">
+            <Link href="/#audit" className="lx-btn lx-btn-dark">
+              {isCs ? "Domluvit 20 minut" : "Book 20 minutes"} <i aria-hidden="true">→</i>
+            </Link>
+            <Link href="/pilot" className="lx-btn lx-btn-light">
+              {isCs ? "Jak funguje pilot" : "How the pilot works"}
+            </Link>
+          </div>
+        </section>
+      </main>
     </LightPage>
   );
 }
