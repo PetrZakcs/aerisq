@@ -1,43 +1,49 @@
-AerisQ Studio
+How to run and deploy the AerisQ platform.
 
-Web platform of AerisQ, a Prague studio that builds AI agents and automations for real operations: hotels and resorts, real estate developers, e-commerce and manufacturing.
-
-Live: aerisq.cz
-
-What's inside
-Part	What it does
-Website (src/app)	Next.js App Router site: industries, case studies, pilot offer, blog with per-article SEO, careers. CZ / EN.
-Interactive demos (public/demo)	Four industry demos (developer, resort, e-commerce, manufacturing) that show how the agents work on realistic, fictional data.
-Admin (public/admin.html)	Internal panel: leads, clients, projects, milestones, invoices, documents, weekly updates. Role-based access and an audit log of every change.
-Client portal (public/portal.html)	Clients see their project status, documents and weekly updates.
-API routes (src/app/api)	Audit requests, demo leads, newsletter, job applications, VIP demo links.
-Integrations	Fakturoid (invoicing), Google Docs and Sheets, Resend (e-mail), Slack, Trello, Monday, Calendly webhooks, scheduled jobs.
-i18n pipeline (scripts)	Python scripts that extract UI strings from the demos, build translation dictionaries and check coverage.
-Stack
-
-Next.js 16 · React 19 · TypeScript · Tailwind 4 · Supabase (Postgres, auth, row-level security) · Vercel · Three.js / model-viewer for 3D demos · Python for build and verification scripts.
-
-Quality checks
-
-Every push to main runs CI (.github/workflows/ci.yml):
-
-npm run verify checks HTML templates and keeps the shared site chrome in sync,
-npm run build builds the Next.js app.
-
-Extra scripts: scripts/verify-rls.sql (row-level security), scripts/verify-seo-geo.py (SEO and AI-search visibility), scripts/smoke-test.js.
-
-Security notes
-The Supabase keys in the frontend are public anon keys by design. Access to data is enforced by row-level security on the database, not by hiding the key.
-The "VIP" mode in the public demos is a presentation convenience only. It unlocks extra UI during client calls and is not an access control. The demos contain no real client data.
-Run locally
+1. Requirements
+Node.js 20.9 or newer
+Python 3.11 (template checks and i18n scripts)
+A Supabase project (Postgres, auth, storage)
+Vercel for hosting
+2. Install and run
 bash
 npm ci
-npm run dev
+npm run dev        # local development
+npm run verify     # template checks (also runs in CI)
+npm run build      # production build (also runs in CI)
+3. Environment variables
 
-Create .env.local with at least NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY. Integrations (Fakturoid, Resend, Google, Slack…) need their own keys and are optional for local development.
+Set them in .env.local for local development and in Vercel → Settings → Environment Variables for production. Redeploy after changing them.
 
-Database migrations that need to be run once are listed in SETUP.md.
+Required
 
-Status
+Variable	Purpose
+NEXT_PUBLIC_SUPABASE_URL, SUPABASE_URL	Supabase project URL
+NEXT_PUBLIC_SUPABASE_ANON_KEY, SUPABASE_ANON_KEY	Public anon key (safe in the browser, access is enforced by RLS)
+SUPABASE_SERVICE_ROLE_KEY	Server-side only. Never put it in any HTML or client file.
 
-In active use. All client work runs under NDA, so case studies and demos are anonymised and use fictional data.
+Optional integrations
+
+Variable	Purpose
+RESEND_API_KEY, RESEND_FROM_EMAIL, ADMIN_EMAIL	Transactional e-mail and notifications
+FAKTUROID_CLIENT_ID, FAKTUROID_CLIENT_SECRET, FAKTUROID_SLUG	Invoices in the client portal
+GOOGLE_SERVICE_ACCOUNT_EMAIL, GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY, GOOGLE_DOC_TEMPLATE_ID, GOOGLE_SHEETS_WEBHOOK_URL	Reports in Google Docs, lead export to Sheets
+TRELLO_API_KEY, TRELLO_API_TOKEN, MONDAY_API_TOKEN	Project progress in the portal
+SLACK_WEBHOOK_URL	Internal notifications
+CALENDLY_WEBHOOK_SIGNING_KEY	Bookings from Calendly
+CRON_SECRET	Protects scheduled jobs
+PORTAL_URL	Base URL of the client portal
+NEXT_PUBLIC_META_PIXEL_ID, NEXT_PUBLIC_LINKEDIN_PARTNER_ID, NEXT_PUBLIC_LINKEDIN_CONVERSION_LEAD, NEXT_PUBLIC_LINKEDIN_CONVERSION_BOOKED	Analytics and conversion tracking
+4. Supabase
+Row-level security must be on for every table. Check it with scripts/verify-rls.sql in the Supabase SQL editor.
+Public forms write through the /api/* routes with the service role key, so anonymous clients need no insert policies.
+Storage bucket cvs: PDF only, max 8 MB, anonymous insert only.
+5. After every deploy
+bash
+node scripts/smoke-test.js https://www.aerisq.cz
+6. Scripts
+Path	Contents
+scripts/verify-templates.py	Template check (runs in CI)
+scripts/verify-rls.sql, scripts/verify-seo-geo.py, scripts/smoke-test.js	RLS, SEO and AI-search checks, smoke test
+scripts/*_dict.json, build_*, compile_demo_i18n.py	Pipeline that builds CZ/EN dictionaries for the demos
+scripts/site-chrome/ + scripts/sync-site-chrome.js	Shared header, footer and forms synced into the static pages
