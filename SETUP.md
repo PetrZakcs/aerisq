@@ -52,6 +52,16 @@ scripts/site-chrome/ + scripts/sync-site-chrome.js	Shared header, footer and for
 
 # Databázové změny (SQL) z redesignu
 
+## 10. 12. 2026 (5) — test pro uchazeče na /careers (spuštěno)
+
+alter table public.job_roles add column if not exists questions jsonb;
+alter table public.applications
+  add column if not exists answers jsonb,
+  add column if not exists test_meta jsonb,
+  add column if not exists role_id uuid references public.job_roles(id) on delete set null;
+
+## 10. 12. 2026 (4) — pozice na /careers a články na /blog se spravují v adminu
+
 Web teď čte pozice z `job_roles` a články z nové tabulky `articles` (obnova do 60 s). Dokud jsou
 tabulky prázdné, ukazuje původní obsah z kódu. V adminu: Web a kariéra → „Načíst pozice z webu“
 a „Načíst články z webu“ obsah jednou zkopíruje do databáze, pak jde upravovat.
