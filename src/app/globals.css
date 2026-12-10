@@ -2184,10 +2184,6 @@ html {
     display: inline;
   }
 
-  .aqx-time {
-    display: none;
-  }
-
   .aqx-stepnav {
     display: flex;
   }
@@ -2259,13 +2255,30 @@ html {
   }
 }
 
-/* Step controls exist only for the phone layout */
+/* The consultation form walks through its steps on every screen size. */
 .aqx-progress,
-.aqx-stepnav,
-.aqx-err-step,
 .side-card-toggle {
   display: none;
 }
+
+.aqx-form[data-current="1"] [data-step]:not([data-step="1"]),
+.aqx-form[data-current="2"] [data-step]:not([data-step="2"]),
+.aqx-form[data-current="3"] [data-step]:not([data-step="3"]) {
+  display: none !important;
+}
+
+.aqx-form { scroll-margin-top: 110px; }
+.aqx-stepnav { display: flex; }
+.aqx-stepnav .aqx-btn { flex: 1; margin: 0; }
+.aqx-err-step { display: block; }
+
+.aqx-bar { height: 4px; border-radius: 999px; background: rgba(12, 12, 13, 0.07); overflow: hidden; }
+.aqx-bar i { display: block; height: 100%; border-radius: inherit; background: #047857; transition: width .3s ease; }
+
+.aqx-est { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(4, 120, 87, 0.3); background: rgba(4, 120, 87, 0.05); }
+.aqx-est small { display: block; font: 600 12px 'Geist', sans-serif; color: #047857; }
+.aqx-est strong { font: 800 22px 'Geist', sans-serif; letter-spacing: -.02em; color: #0c0c0d; }
+.aqx-est p { margin: 0; font: 400 12.5px/1.45 'Geist', sans-serif; color: #4b4b55; }
 
 .aqx-progress {
   font-family: 'Geist Mono', monospace;
@@ -3142,13 +3155,13 @@ mark.d-g,
   padding: 7px 14px;
   border: 0;
   border-radius: 9999px;
-  background: #ffffff;
+  background: #0c0c0d;
   font-family: "Geist", sans-serif;
   font-size: 13px;
   font-weight: 600;
-  color: #0c0c0d;
+  color: #ffffff;
   cursor: pointer;
-  transition: opacity 0.2s ease, transform 0.15s ease;
+  transition: opacity 0.2s ease, transform 0.15s ease, background 0.15s ease;
 }
 
 .sd-approve:hover:not(:disabled) {
@@ -3842,11 +3855,11 @@ mark.d-g,
 }
 
 .sm-state.is-failed {
-  color: #fca5a5;
+  color: #b42318;
 }
 
 .sm-state.is-failed i {
-  background: #f87171;
+  background: #d92d20;
   animation: none;
 }
 
@@ -4150,12 +4163,17 @@ mark.d-g,
   padding: 8px 16px;
   border: 0;
   border-radius: 999px;
-  background: #ffffff;
+  background: #0c0c0d;
   font-family: "Geist", sans-serif;
   font-size: 13px;
   font-weight: 600;
-  color: #0c0c0d;
+  color: #ffffff;
   cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.gi-approve:hover {
+  background: #27272a;
 }
 
 .gi-approve:focus-visible {
@@ -4443,3 +4461,62 @@ mark.d-g,
     grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
   }
 }
+
+/* Needs picker: "Something else…" chip + own-words field */
+.aqx-opt-other span { border-style: dashed; }
+.aqx-opt-other.active span { border-style: solid; }
+.aqx-other-f { margin-top: 10px; animation: aqx-other-in .2s ease-out; }
+.aqx-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@keyframes aqx-other-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .aqx-other-f { animation: none; } }
+
+/* ── One primary CTA look everywhere: ink pill, white label, white circle with the arrow ──
+   (dark bands invert it: white pill, ink circle; see .lx-cta / .lx-pg-close-btn) */
+.aq-cta, .aqx-btn, .pl-cta-btn, .attio-btn-primary, .lx-btn-dark {
+  display: inline-flex !important; align-items: center !important; justify-content: center; gap: 10px !important;
+  padding: 13px 14px 13px 22px !important; border: 0 !important; border-radius: 999px !important;
+  background: #0c0c0d !important; color: #fff !important;
+  font-family: inherit !important; font-size: 15px; font-weight: 600 !important; letter-spacing: -.005em !important;
+  text-decoration: none; cursor: pointer;
+  box-shadow: 0 10px 26px -12px rgba(12,12,13,.55) !important; animation: none !important;
+  transition: transform .15s ease, box-shadow .15s ease, background .15s ease !important;
+}
+.aq-cta::after, .aqx-btn::after, .pl-cta-btn::after, .attio-btn-primary::after { display: none !important; }
+.aq-cta:hover, .aqx-btn:hover, .pl-cta-btn:hover, .attio-btn-primary:hover, .lx-btn-dark:hover {
+  background: #1f1f22 !important; transform: translateY(-1px); box-shadow: 0 14px 30px -12px rgba(12,12,13,.6) !important;
+}
+.aq-cta > i, .aqx-btn > i, .lx-btn-dark > i,
+.pl-cta-btn > svg, .attio-btn-primary > svg {
+  display: grid; place-items: center; flex-shrink: 0; box-sizing: border-box;
+  width: 26px !important; height: 26px !important; padding: 6px; border-radius: 50%;
+  background: #fff; color: #0c0c0d; font-style: normal; font-size: 14px; line-height: 1;
+}
+.aq-cta > span, .attio-btn-primary > span, .pl-cta-btn > span { color: #fff !important; }
+.aq-cta:disabled, .aqx-btn[disabled] { background: rgba(12,12,13,.12) !important; color: #75756e !important; box-shadow: none !important; transform: none; cursor: not-allowed; }
+.aq-cta:disabled > i { background: rgba(12,12,13,.08); color: #75756e; }
+.lx-cta .lx-btn-dark { background: #fff !important; color: #0c0c0d !important; }
+.lx-cta .lx-btn-dark > i { background: #0c0c0d; color: #fff; }
+.lx-btn-dark.lx-btn-sm { padding: 9px 10px 9px 18px !important; font-size: 14px; }
+.lx-btn-dark.lx-btn-sm > i { width: 22px !important; height: 22px !important; font-size: 12px; }
+.mobile-only-sticky-cta .aq-cta { padding: 9px 9px 9px 16px !important; font-size: 13px; }
+.mobile-only-sticky-cta .aq-cta > i { width: 22px !important; height: 22px !important; font-size: 12px; }
+
+/* CTA emphasis: green circle carries the arrow, arrow nudges forward on hover, soft green ring on focus/hover */
+.aq-cta > i, .aqx-btn > i, .lx-btn-dark > i,
+.pl-cta-btn > svg, .attio-btn-primary > svg {
+  background: #10b981 !important; color: #fff !important;
+  transition: transform .2s cubic-bezier(.16,1,.3,1), background .2s ease;
+}
+.aq-cta:hover > i, .aqx-btn:hover > i, .lx-btn-dark:hover > i,
+.pl-cta-btn:hover > svg, .attio-btn-primary:hover > svg { transform: translateX(3px); background: #34d399 !important; }
+.aq-cta:hover, .aqx-btn:hover, .pl-cta-btn:hover, .attio-btn-primary:hover, .lx-btn-dark:hover {
+  box-shadow: 0 0 0 4px rgba(16,185,129,.18), 0 14px 30px -12px rgba(12,12,13,.6) !important;
+}
+.aq-cta:focus-visible, .aqx-btn:focus-visible, .pl-cta-btn:focus-visible, .attio-btn-primary:focus-visible, .lx-btn-dark:focus-visible {
+  outline: none; box-shadow: 0 0 0 3px #fff, 0 0 0 5px #10b981 !important;
+}
+.lx-cta .lx-btn-dark > i { background: #047857 !important; color: #fff !important; }
+.aq-cta:disabled > i { background: rgba(12,12,13,.08) !important; color: #75756e !important; }
+/* the main hero CTA gets a little more presence */
+.lx-hero .lx-btn-dark, .lx-pg-ctas .lx-btn-dark { padding: 15px 15px 15px 26px !important; font-size: 16px; }
+.lx-hero .lx-btn-dark > i, .lx-pg-ctas .lx-btn-dark > i { width: 30px !important; height: 30px !important; }

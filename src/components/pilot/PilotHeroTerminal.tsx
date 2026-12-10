@@ -658,7 +658,7 @@ export default function PilotHeroTerminal({ lang }: PilotHeroTerminalProps) {
             </span>
           </div>
           <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 11, color: "#fafafa", fontWeight: 600, textAlign: "center" }}>
-            {isEn ? "14-Day Pilot in Operations" : "14denní pilot v ostrém provozu"}
+            {isEn ? "14-Day Pilot in Operations" : "14denní pilot přímo v provozu"}
           </div>
         </div>
       )}

@@ -39,8 +39,9 @@ export async function POST(request: Request) {
   }
 
   try {
+    let dbSaved = false;
     try {
-      await insertRow('audit_requests', {
+      dbSaved = await insertRow('audit_requests', {
         name: data.name,
         email: data.email,
         company: data.company,
@@ -120,7 +121,7 @@ export async function POST(request: Request) {
 
     await sendEmail({
       to: 'petr@aerisq.cz',
-      subject: `Nová žádost o audit: ${data.name.slice(0, 80)}${data.company ? ` (${data.company.slice(0, 80)})` : ''}`,
+      subject: `${dbSaved ? '' : '⚠️ NEULOŽENO V ADMINU – '}Nová žádost o audit: ${data.name.slice(0, 80)}${data.company ? ` (${data.company.slice(0, 80)})` : ''}`,
       html: `
         <div style="font-family:sans-serif;max-width:600px;margin:0 auto;color:#18181b">
           <h2 style="color:#059669;margin-bottom:12px">Nová žádost o audit procesů na webu AerisQ</h2>

@@ -11,6 +11,46 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://aerisq.cz/?obor=resort</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://aerisq.cz/?obor=resort"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aerisq.cz/?obor=resort&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aerisq.cz/?obor=resort"/>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://aerisq.cz/?obor=developer</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://aerisq.cz/?obor=developer"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aerisq.cz/?obor=developer&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aerisq.cz/?obor=developer"/>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://aerisq.cz/?obor=povrchy</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://aerisq.cz/?obor=povrchy"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aerisq.cz/?obor=povrchy&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aerisq.cz/?obor=povrchy"/>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://aerisq.cz/?obor=ecommerce</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://aerisq.cz/?obor=ecommerce"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aerisq.cz/?obor=ecommerce&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aerisq.cz/?obor=ecommerce"/>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://aerisq.cz/?obor=makleri</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://aerisq.cz/?obor=makleri"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aerisq.cz/?obor=makleri&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aerisq.cz/?obor=makleri"/>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://aerisq.cz/en</loc>
     <xhtml:link rel="alternate" hreflang="cs" href="https://aerisq.cz/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://aerisq.cz/en"/>
@@ -102,58 +142,10 @@
   </url>
 
   <!-- Industry: Real Estate & Development -->
-  <url>
-    <loc>https://aerisq.cz/obory/reality-development</loc>
-    <xhtml:link rel="alternate" hreflang="cs" href="https://aerisq.cz/obory/reality-development"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://aerisq.cz/industries/real-estate-development"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://aerisq.cz/industries/real-estate-development"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://aerisq.cz/industries/real-estate-development</loc>
-    <xhtml:link rel="alternate" hreflang="cs" href="https://aerisq.cz/obory/reality-development"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://aerisq.cz/industries/real-estate-development"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://aerisq.cz/industries/real-estate-development"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
 
   <!-- Industry: Hospitality & Restaurants -->
-  <url>
-    <loc>https://aerisq.cz/obory/hotelnictvi-restaurace</loc>
-    <xhtml:link rel="alternate" hreflang="cs" href="https://aerisq.cz/obory/hotelnictvi-restaurace"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://aerisq.cz/industries/hospitality-restaurants"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://aerisq.cz/industries/hospitality-restaurants"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://aerisq.cz/industries/hospitality-restaurants</loc>
-    <xhtml:link rel="alternate" hreflang="cs" href="https://aerisq.cz/obory/hotelnictvi-restaurace"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://aerisq.cz/industries/hospitality-restaurants"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://aerisq.cz/industries/hospitality-restaurants"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
 
   <!-- Industry: E-Commerce & Logistics -->
-  <url>
-    <loc>https://aerisq.cz/obory/ecommerce-logistika</loc>
-    <xhtml:link rel="alternate" hreflang="cs" href="https://aerisq.cz/obory/ecommerce-logistika"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://aerisq.cz/industries/ecommerce-logistics"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://aerisq.cz/industries/ecommerce-logistics"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://aerisq.cz/industries/ecommerce-logistics</loc>
-    <xhtml:link rel="alternate" hreflang="cs" href="https://aerisq.cz/obory/ecommerce-logistika"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://aerisq.cz/industries/ecommerce-logistics"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://aerisq.cz/industries/ecommerce-logistics"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
 
   <!-- Industry: Machining & Manufacturing -->
 
@@ -183,6 +175,14 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://aerisq.cz/case-studies/makleri</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://aerisq.cz/case-studies/makleri"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aerisq.cz/case-studies/makleri?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aerisq.cz/case-studies/makleri"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://aerisq.cz/case-studies/resort</loc>
     <xhtml:link rel="alternate" hreflang="cs" href="https://aerisq.cz/case-studies/resort"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://aerisq.cz/case-studies/resort?lang=en"/>
@@ -198,7 +198,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
-  <!-- Pilot & on-premise offering -->
+  <!-- Pilot -->
   <url>
     <loc>https://aerisq.cz/pilot</loc>
     <xhtml:link rel="alternate" hreflang="cs" href="https://aerisq.cz/pilot"/>
@@ -214,22 +214,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aerisq.cz/pilot"/>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://aerisq.cz/nabidka/on-premise-ai</loc>
-    <xhtml:link rel="alternate" hreflang="cs" href="https://aerisq.cz/nabidka/on-premise-ai"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://aerisq.cz/services/onprem"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://aerisq.cz/nabidka/on-premise-ai"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://aerisq.cz/services/onprem</loc>
-    <xhtml:link rel="alternate" hreflang="cs" href="https://aerisq.cz/nabidka/on-premise-ai"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://aerisq.cz/services/onprem"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://aerisq.cz/nabidka/on-premise-ai"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
   </url>
   <!-- Legal -->
   <url>

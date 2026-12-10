@@ -10,6 +10,19 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // One page per sector: the adaptive /?obor= pages replace the older /obory/<slug> detail pages (10 Dec 2026).
+      { source: "/obory/hotelnictvi-restaurace", destination: "/?obor=resort", permanent: false },
+      { source: "/obory/reality-development", destination: "/?obor=developer", permanent: false },
+      { source: "/obory/realitni-kancelare", destination: "/?obor=makleri", permanent: false },
+      // AI on own server is hidden until the offer is settled (10 Dec 2026); content stays in pageContent.ts.
+      { source: "/nabidka/on-premise-ai", destination: "/nabidka", permanent: false },
+      { source: "/nabidka/on-premise", destination: "/nabidka", permanent: false },
+      { source: "/nabidka/onprem", destination: "/nabidka", permanent: false },
+      { source: "/services/onprem", destination: "/services", permanent: false },
+      { source: "/obory/ecommerce-logistika", destination: "/?obor=ecommerce", permanent: false },
+      { source: "/industries/hospitality-restaurants", destination: "/?obor=resort&lang=en", permanent: false },
+      { source: "/industries/real-estate-development", destination: "/?obor=developer&lang=en", permanent: false },
+      { source: "/industries/ecommerce-logistics", destination: "/?obor=ecommerce&lang=en", permanent: false },
       { source: "/roadmap", destination: "/pilot", permanent: false },
       // Locked sector (see LOCKED_SECTORS in src/lib/nav.ts): temporary until its content is ready
       { source: "/obory/strojirenstvi-vyroba", destination: "/obory", permanent: false },
@@ -24,15 +37,15 @@ const nextConfig: NextConfig = {
       { source: "/case-studies/resort.html", destination: "/case-studies/resort", permanent: true },
       { source: "/14-denni-pilot", destination: "/pilot", permanent: true },
       { source: "/14-day-pilot", destination: "/pilot?lang=en", permanent: true },
-      { source: "/obory/reality", destination: "/obory/reality-development", permanent: true },
-      { source: "/obory/stavebnictvi", destination: "/obory/reality-development", permanent: true },
-      { source: "/obory/realizace-stavby", destination: "/obory/reality-development", permanent: true },
-      { source: "/industries/construction", destination: "/industries/real-estate-development", permanent: true },
+      { source: "/obory/reality", destination: "/?obor=developer", permanent: true },
+      { source: "/obory/stavebnictvi", destination: "/?obor=developer", permanent: true },
+      { source: "/obory/realizace-stavby", destination: "/?obor=developer", permanent: true },
+      { source: "/industries/construction", destination: "/?obor=developer&lang=en", permanent: true },
       { source: "/zasady-soukromi", destination: "/privacy", permanent: true },
       { source: "/obchodni-podminky", destination: "/terms", permanent: true },
       { source: "/privacy-policy", destination: "/privacy?lang=en", permanent: true },
       { source: "/terms-of-service", destination: "/terms?lang=en", permanent: true },
-      { source: "/obory/hotelnictvi-gastro", destination: "/obory/hotelnictvi-restaurace", permanent: true },
+      { source: "/obory/hotelnictvi-gastro", destination: "/?obor=resort", permanent: true },
       { source: "/nabidka/trenink-tymu", destination: "/nabidka/trenink-a-prednasky", permanent: true },
       { source: "/nabidka/ai-integrace", destination: "/nabidka", permanent: true },
       { source: "/nabidka/ai-integration", destination: "/services", permanent: true },
@@ -51,7 +64,7 @@ const nextConfig: NextConfig = {
       { source: "/offering/:slug", destination: "/services/:slug", permanent: true },
       { source: "/clients", destination: "/portal", permanent: true },
       { source: "/clients/:path*", destination: "/portal", permanent: true },
-      // The portal is a single page; deeper paths would load it with broken relative template URLs.
+      // The portal is a single page.
       { source: "/portal/:path+", destination: "/portal", permanent: false },
     ];
   },
@@ -62,13 +75,11 @@ const nextConfig: NextConfig = {
         {
           source: "/",
           has: [{ type: "host", value: "(?<subdomain>portal)\\.aerisq\\.(?:cz|tech)" }],
-          destination: "/portal.html",
+          destination: "/portal",
         },
       ],
       afterFiles: [
         { source: "/en", destination: "/?lang=en" },
-        { source: "/admin", destination: "/admin.html" },
-        { source: "/portal", destination: "/portal.html" },
         { source: "/offer", destination: "/offer.html" },
         { source: "/demo/:slug", destination: "/demo/:slug.html" },
         { source: "/industries", destination: "/obory?lang=en" },

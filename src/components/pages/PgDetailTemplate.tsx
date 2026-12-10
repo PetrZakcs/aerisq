@@ -1,17 +1,19 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, type ReactNode } from "react";
 import Link from "@/components/LangLink";
 import type { getDictionary, Lang } from "@/lib/i18n";
 import type { PgDetailContent } from "@/lib/pageContent";
 import AuditModal from "@/components/ui/AuditModal";
 import FloatingMobileCta from "@/components/ui/FloatingMobileCta";
-import SectorDemo, { type DemoSector } from "@/components/SectorDemo";
+import type { DemoSector } from "@/components/SectorDemo";
 import SectorIntegratedShowcase from "@/components/pages/SectorIntegratedShowcase";
-import WorkshopShowcase from "@/components/pages/WorkshopShowcase";
 
-const accent = "#047857";
-
+/**
+ * Service / sector detail page in the light editorial system (same building blocks as the
+ * sector pages on `/?obor=`): left-aligned hero, quiet fact row, light cards, numbered steps,
+ * FAQ accordion and a dark closing band. Content shape is unchanged (PgDetailContent).
+ */
 export default function PgDetailTemplate({
   t,
   lang,
@@ -19,9 +21,13 @@ export default function PgDetailTemplate({
   relatedLabel,
   relatedEyebrow,
   relatedLinks,
-  auditHref,
   demoSector,
-  isTraining,
+  ctaHref,
+  heroNote,
+  afterHero,
+  afterAudience,
+  hideClosing,
+  children,
 }: {
   t: ReturnType<typeof getDictionary>;
   lang: Lang;
@@ -29,512 +35,345 @@ export default function PgDetailTemplate({
   relatedLabel: string;
   relatedEyebrow: string;
   relatedLinks: { key: string; label: string; href: string }[];
-  auditHref: string;
+  auditHref?: string;
   demoSector?: DemoSector;
   isTraining?: boolean;
+  /** When set, CTAs jump to this anchor (e.g. an on-page form) instead of opening the modal. */
+  ctaHref?: string;
+  /** Short reassurance under the hero buttons (e.g. what happens after the call). */
+  heroNote?: ReactNode;
+  /** Rendered right after the hero, in place of the fixed sector demo. */
+  afterHero?: ReactNode;
+  /** Rendered after the "who it is for" section. */
+  afterAudience?: ReactNode;
+  hideClosing?: boolean;
+  /** Extra sections rendered after the FAQ (e.g. proof and the booking form). */
+  children?: ReactNode;
 }) {
   const isCs = lang === "cs";
   const [auditModalOpen, setAuditModalOpen] = useState(false);
 
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      const hash = window.location.hash;
-      if (hash === "#audit" || hash === "#hovor") {
-        setAuditModalOpen(true);
-      }
-    }
-  }, []);
+    if (ctaHref) return;
+    const hash = window.location.hash;
+    if (hash !== "#audit" && hash !== "#hovor") return;
+    const id = requestAnimationFrame(() => setAuditModalOpen(true));
+    return () => cancelAnimationFrame(id);
+  }, [ctaHref]);
+
+  const open = () => setAuditModalOpen(true);
+  const cs = content.caseStudy;
+  const cta = content.heroCtaLabel || t.bookCallBtn;
 
   return (
-    <main className="attio-grid-bg" style={{ minHeight: "100vh", position: "relative" }}>
-      {/* Ambient Top Glow */}
-      <div className="attio-mesh-glow" aria-hidden="true" />
-
-      <div style={{ position: "relative", zIndex: 1 }}>
-        <div className="pg-wrap">
-          <section className="pg-hero">
-            <div
-              className="pg-eyebrow"
-              style={{
-                fontFamily: "'Geist Mono', monospace",
-                fontSize: 11.5,
-                color: accent,
-                letterSpacing: ".08em",
-                textTransform: "uppercase",
-                display: "flex",
-                alignItems: "center",
-                gap: 8,
-              }}
-            >
-              <span style={{ width: 6, height: 6, borderRadius: "50%", background: accent, boxShadow: `0 0 8px ${accent}` }} />
-              {content.eyebrow}
-            </div>
-            <h1
-              style={{
-                fontFamily: "'Geist', -apple-system, sans-serif",
-                fontSize: "clamp(30px, 4.4vw, 52px)",
-                fontWeight: 800,
-                letterSpacing: "-.03em",
-                lineHeight: 1.12,
-                color: "#0c0c0d",
-                margin: "0 0 16px",
-              }}
-            >
-              {content.title}
-            </h1>
-            <p style={{ color: "#4b4b55", fontSize: 15.5, lineHeight: 1.65, fontFamily: "'Geist', sans-serif", margin: "0 0 24px", maxWidth: 640 }}>
-              {content.heroSub}
-            </p>
-            <div className="pg-hero-ctas">
-              <button
-                type="button"
-                onClick={() => setAuditModalOpen(true)}
-                className="attio-btn-primary"
-                style={{
-                  padding: "12px 26px",
-                  fontSize: 14,
-                  cursor: "pointer",
-                  border: "none",
-                }}
-              >
-                <span>{t.bookCallBtn}</span>
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <line x1="5" y1="12" x2="19" y2="12" />
-                  <polyline points="12 5 19 12 12 19" />
-                </svg>
-              </button>
-            </div>
-          </section>
-          {demoSector && (
-            <div className="pg-demo" id="demo">
-              <SectorIntegratedShowcase sector={demoSector} lang={lang} />
-            </div>
+    <main className="lx-pg">
+      {/* ── Hero ── */}
+      <section className="lx-wrap lx-pg-hero">
+        <span className="lx-eyebrow">{content.eyebrow}</span>
+        <h1 className="lx-h1 is-left lx-pg-h1">{content.title}</h1>
+        <p className="lx-lead is-left lx-pg-lead">{content.heroSub}</p>
+        <div className="lx-pg-ctas">
+          {ctaHref ? (
+            <a href={ctaHref} className="lx-btn lx-btn-dark">
+              {cta} <i aria-hidden="true">→</i>
+            </a>
+          ) : (
+            <button type="button" onClick={open} className="lx-btn lx-btn-dark">
+              {cta} <i aria-hidden="true">→</i>
+            </button>
+          )}
+          {content.heroSubLink && (
+            content.heroSubLink.href.startsWith("#") ? (
+              <a href={content.heroSubLink.href} className="lx-btn lx-btn-light">{content.heroSubLink.label}</a>
+            ) : (
+              <Link href={content.heroSubLink.href} className="lx-btn lx-btn-light">
+                {content.heroSubLink.label}
+              </Link>
+            )
           )}
         </div>
+        {heroNote && <p className="lx-pg-heronote">{heroNote}</p>}
 
-        <div className="attio-divider-wrap" aria-hidden="true">
-          <span className="attio-crosshair-mark left">+</span>
-          <div className="attio-section-divider" />
-          <span className="attio-crosshair-mark right">+</span>
-        </div>
-
-        <div className="pg-strip">
-          <div className="pg-strip-inner">
+        {content.strip.length > 0 && (
+          <ul className="lx-pg-facts">
             {content.strip.map((item) => (
-              <div className="pg-strip-item" key={item.k}>
-                <div className="k" style={{ fontFamily: "'Geist Mono', monospace", color: accent, fontSize: 11, letterSpacing: ".06em" }}>{item.k}</div>
-                <div className="v" style={{ fontFamily: "'Geist', sans-serif", fontSize: 14, color: "#4b4b55" }}>
-                  {item.pre}
-                  <span className="bold" style={{ color: "#0c0c0d", fontWeight: 700, marginLeft: item.pre ? 4 : 0 }}>{item.bold}</span>
-                </div>
-              </div>
+              <li key={item.k}>
+                <strong>{item.bold}</strong>
+                <span>{item.pre.replace(/\s*→\s*$/, "")}</span>
+              </li>
             ))}
-          </div>
-        </div>
+          </ul>
+        )}
+      </section>
 
-        <div className="pg-wrap">
-          {content.metrics && content.metrics.length > 0 && (
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(auto-fit, minmax(min(140px, 100%), 1fr))",
-                gap: 12,
-                marginTop: 28,
-                marginBottom: 24,
-              }}
-            >
+      {afterHero}
+
+      {demoSector && (
+        <section className="lx-wrap lx-pg-demo" id="demo">
+          <SectorIntegratedShowcase sector={demoSector} lang={lang} />
+        </section>
+      )}
+
+      {/* ── Key numbers ── */}
+      {content.metrics && content.metrics.length > 0 && (
+        <section className="lx-section">
+          <div className="lx-wrap">
+            <div className="lx-pg-metrics">
               {content.metrics.map((m) => (
-                <div
-                  key={m.lbl}
-                  style={{
-                    border: "1px solid rgba(12, 12, 13, 0.08)",
-                    borderRadius: 16,
-                    background: "radial-gradient(100% 100% at 50% 0%, rgba(4, 120, 87,0.06) 0%, #ffffff 100%)",
-                    backdropFilter: "blur(16px)",
-                    WebkitBackdropFilter: "blur(16px)",
-                    padding: "clamp(14px, 2.5vw, 22px)",
-                    display: "flex",
-                    flexDirection: "column",
-                    gap: 6,
-                    boxShadow: "0 10px 30px -10px rgba(12, 12, 13, 0.12)",
-                    position: "relative",
-                    overflow: "hidden",
-                  }}
-                >
-                  <div
-                    aria-hidden="true"
-                    style={{
-                      position: "absolute",
-                      top: 0,
-                      left: "15%",
-                      right: "15%",
-                      height: 1,
-                      background: `linear-gradient(90deg, transparent 0%, ${accent}55 50%, transparent 100%)`,
-                    }}
-                  />
-                  <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: "clamp(26px, 2.8vw, 36px)", fontWeight: 800, color: accent, letterSpacing: "-.03em", lineHeight: 1.1 }}>
-                    {m.val}
-                  </div>
-                  <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 13.5, fontWeight: 700, color: "#0c0c0d", letterSpacing: "-.01em" }}>
-                    {m.lbl}
-                  </div>
-                  {m.sub && (
-                    <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 12, color: "#4b4b55", lineHeight: 1.5 }}>
-                      {m.sub}
-                    </div>
-                  )}
+                <div key={m.lbl} className="lx-pg-metric">
+                  <strong>{m.val}</strong>
+                  <b>{m.lbl}</b>
+                  {m.sub && <span>{m.sub}</span>}
                 </div>
               ))}
             </div>
-          )}
+          </div>
+        </section>
+      )}
 
-          {content.caseStudy && (
-            <div
-              style={{
-                marginTop: 32,
-                marginBottom: 32,
-                border: "1px solid rgba(4, 120, 87,.3)",
-                borderRadius: 20,
-                background: "radial-gradient(120% 120% at 50% 0%, rgba(4, 120, 87,0.06) 0%, #ffffff 60%, #060807 100%)",
-                backdropFilter: "blur(24px)",
-                WebkitBackdropFilter: "blur(24px)",
-                padding: "clamp(24px, 3.5vw, 40px)",
-                boxShadow: "0 24px 60px -20px rgba(12, 12, 13, 0.16), 0 0 50px rgba(4, 120, 87,0.12), inset 0 1px 0 rgba(4, 120, 87,0.25)",
-                position: "relative",
-                overflow: "hidden",
-              }}
-            >
-              {/* Subtle top light ray */}
-              <div
-                aria-hidden="true"
-                style={{
-                  position: "absolute",
-                  top: 0,
-                  left: "20%",
-                  right: "20%",
-                  height: 1,
-                  background: "linear-gradient(90deg, transparent 0%, rgba(4, 120, 87,0.6) 50%, transparent 100%)",
-                }}
-              />
-
-              {/* Top Bar: Kicker + Title + KPI Metric */}
-              <div
-                style={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  alignItems: "flex-start",
-                  flexWrap: "wrap",
-                  gap: 16,
-                  marginBottom: 20,
-                }}
-              >
+      {/* ── Example / case ── */}
+      {cs && (
+        <section className="lx-section">
+          <div className="lx-wrap">
+            <article className="lx-pg-case lx-card-link">
+              <div className="lx-pg-case-head">
                 <div>
-                  <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 10 }}>
-                    <span style={{ position: "relative", display: "inline-flex", width: 7, height: 7 }}>
-                      <span style={{ position: "absolute", width: "100%", height: "100%", borderRadius: "50%", background: accent, opacity: 0.75, animation: "ping 1.6s cubic-bezier(0, 0, 0.2, 1) infinite" }} />
-                      <span style={{ position: "relative", width: 7, height: 7, borderRadius: "50%", background: accent, boxShadow: `0 0 8px ${accent}` }} />
-                    </span>
-                    <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: accent, letterSpacing: ".08em", textTransform: "uppercase", fontWeight: 700 }}>
-                      {content.caseStudy.kicker}
-                    </span>
-                  </div>
-                  <h2
-                    style={{
-                      fontFamily: "'Geist', -apple-system, sans-serif",
-                      fontSize: "clamp(22px, 2.5vw, 32px)",
-                      fontWeight: 800,
-                      color: "#0c0c0d",
-                      margin: "0 0 10px",
-                      lineHeight: 1.25,
-                      letterSpacing: "-.02em",
-                      maxWidth: 780,
-                    }}
-                  >
-                    {content.caseStudy.title}
-                  </h2>
-                  <p style={{ fontSize: 14.5, color: "#4b4b55", lineHeight: 1.65, fontFamily: "'Geist', sans-serif", margin: 0, maxWidth: 740 }}>
-                    {content.caseStudy.desc}
-                  </p>
+                  <span className="lx-eyebrow">{cs.kicker}</span>
+                  <h2 className="lx-pg-h3">{cs.title}</h2>
+                  <p className="lx-sub">{cs.desc}</p>
                 </div>
-
-                {content.caseStudy.kpi && (
-                  <div
-                    className="pg-kpi"
-                    style={{
-                      border: "1px solid rgba(4, 120, 87,0.35)",
-                      background: "rgba(4, 120, 87,0.06)",
-                      borderRadius: 14,
-                      padding: "12px 18px",
-                      textAlign: "right",
-                      alignSelf: "flex-start",
-                      flexShrink: 0,
-                      backdropFilter: "blur(12px)",
-                      boxShadow: "0 0 24px rgba(4, 120, 87,0.12)",
-                    }}
-                  >
-                    <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: "clamp(20px, 2.2vw, 28px)", fontWeight: 800, color: accent, letterSpacing: "-.02em", lineHeight: 1.1 }}>
-                      {content.caseStudy.kpi}
-                    </div>
-                    {content.caseStudy.kpiLabel && (
-                      <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#4b4b55", marginTop: 4, letterSpacing: ".04em", textTransform: "uppercase" }}>
-                        {content.caseStudy.kpiLabel}
-                      </div>
-                    )}
+                {cs.kpi && (
+                  <div className="lx-pg-case-kpi">
+                    <strong>{cs.kpi}</strong>
+                    {cs.kpiLabel && <span>{cs.kpiLabel}</span>}
                   </div>
                 )}
               </div>
-
-              {/* Problem vs Solution Comparison Panels */}
-              {(content.caseStudy.problem || content.caseStudy.solution) && (
-                <div
-                  style={{
-                    display: "grid",
-                    gridTemplateColumns: "repeat(auto-fit, minmax(min(320px, 100%), 1fr))",
-                    gap: 16,
-                    marginTop: 24,
-                    marginBottom: 24,
-                  }}
-                >
-                  {content.caseStudy.problem && (
-                    <div
-                      style={{
-                        borderLeft: "2px solid #8e8e98",
-                        background: "rgba(12, 12, 13, 0.02)",
-                        borderRadius: "0 12px 12px 0",
-                        padding: "16px 18px",
-                      }}
-                    >
-                      <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#74747f", marginBottom: 6, textTransform: "uppercase", letterSpacing: ".05em", fontWeight: 700 }}>
-                        {t.problemLabel || "PROBLÉM V BĚŽNÉM PROVOZU"}
-                      </div>
-                      <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 13.5, color: "#4b4b55", lineHeight: 1.6 }}>
-                        {content.caseStudy.problem}
-                      </div>
+              {(cs.problem || cs.solution) && (
+                <div className="lx-pg-case-split">
+                  {cs.problem && (
+                    <div>
+                      <b>{isCs ? "Dnes" : "Today"}</b>
+                      <p>{cs.problem}</p>
                     </div>
                   )}
-                  {content.caseStudy.solution && (
-                    <div
-                      style={{
-                        borderLeft: `2px solid ${accent}`,
-                        background: "rgba(4, 120, 87, 0.04)",
-                        borderRadius: "0 12px 12px 0",
-                        padding: "16px 18px",
-                      }}
-                    >
-                      <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: accent, marginBottom: 6, textTransform: "uppercase", letterSpacing: ".05em", fontWeight: 700 }}>
-                        {t.solutionLabel || "ŘEŠENÍ S AERISQ"}
-                      </div>
-                      <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 13.5, color: "#4b4b55", lineHeight: 1.6 }}>
-                        {content.caseStudy.solution}
-                      </div>
+                  {cs.solution && (
+                    <div className="is-after">
+                      <b>{isCs ? "S AerisQ" : "With AerisQ"}</b>
+                      <p>{cs.solution}</p>
                     </div>
                   )}
                 </div>
               )}
-
-              {/* Architecture & Integration Tags */}
-              {content.caseStudy.tags && content.caseStudy.tags.length > 0 && (
-                <div style={{ display: "flex", flexWrap: "wrap", gap: 7, marginBottom: 26, paddingTop: 14, borderTop: "1px solid rgba(12, 12, 13,0.06)" }}>
-                  {content.caseStudy.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      style={{
-                        border: "1px solid rgba(12, 12, 13,0.09)",
-                        borderRadius: 9999,
-                        padding: "4px 11px",
-                        fontFamily: "'Geist Mono', monospace",
-                        fontSize: 11,
-                        color: "#4b4b55",
-                        background: "rgba(12, 12, 13,0.02)",
-                      }}
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              )}
-
-              {/* Action Buttons: Case study read, 2D interactive demo, 3D digital twin */}
-              <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap", paddingTop: 10 }}>
-                <Link
-                  href={content.caseStudy.ctaUrl}
-                  style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: 8,
-                    padding: "11px 20px",
-                    background: accent,
-                    color: "#ffffff",
-                    fontWeight: 700,
-                    fontSize: 13.5,
-                    borderRadius: 9999,
-                    textDecoration: "none",
-                    fontFamily: "'Geist', sans-serif",
-                    boxShadow: "0 2px 16px rgba(4, 120, 87,.35)",
-                  }}
-                >
-                  {content.caseStudy.ctaText}
+              <div className="lx-pg-case-foot">
+                {cs.tags && cs.tags.length > 0 && (
+                  <ul className="lx-pg-tags">
+                    {cs.tags.map((tag) => (
+                      <li key={tag}>{tag}</li>
+                    ))}
+                  </ul>
+                )}
+                <Link href={cs.ctaUrl} className="lx-pg-link lx-stretch">
+                  {cs.ctaText.replace(/\s*→\s*$/, "")} <i aria-hidden="true">→</i>
                 </Link>
               </div>
-            </div>
-          )}
+            </article>
+          </div>
+        </section>
+      )}
 
-          {(isTraining || content.title.toLowerCase().includes("workshopy") || content.title.toLowerCase().includes("workshops")) && (
-            <WorkshopShowcase lang={lang} />
-          )}
-
-          <section className="pg-section">
-            <div className="pg-section-head">
-              <div className="pg-eyebrow" style={{ color: accent }}>
-                {t.pgApproachEyebrow}
-              </div>
-              <h2>{t.pgApproachTitle}</h2>
-              <p>{t.pgApproachSub}</p>
+      {/* ── Approach ── */}
+      {content.pillars.length > 0 && (
+        <section className="lx-section">
+          <div className="lx-wrap">
+            <div className="lx-head is-left">
+              <span className="lx-eyebrow">{content.approachEyebrow || t.pgApproachEyebrow}</span>
+              <h2 className="lx-h2">{content.approachTitle || t.pgApproachTitle}</h2>
+              <p className="lx-sub">{content.approachSub || t.pgApproachSub}</p>
             </div>
-            <div className="pg-pillars">
+            <div className="lx-pg-pillars">
               {content.pillars.map((p) => (
-                <div className="pg-pillar" key={p.tag}>
-                  <div className="tag">{p.tag}</div>
+                <div className="lx-card lx-pg-pillar" key={p.tag}>
+                  <span className="lx-pg-tag">{p.tag}</span>
                   <h3>{p.title}</h3>
                   <p>{p.desc}</p>
-                  <div className="pg-pillar-list">
+                  <ul>
                     {p.items.map((it) => (
-                      <div key={it} style={{ display: "flex", alignItems: "flex-start", gap: 8 }}>
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke={accent} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, marginTop: 4 }}>
-                          <polyline points="9 18 15 12 9 6" />
-                        </svg>
-                        <span>{it}</span>
-                      </div>
+                      <li key={it}>{it}</li>
                     ))}
-                  </div>
+                  </ul>
                 </div>
               ))}
             </div>
-          </section>
+            {content.formatCtaText && (
+              <button type="button" onClick={open} className="lx-pg-link lx-pg-link-btn">
+                {content.formatCtaText.replace(/\s*→\s*$/, "")} <i aria-hidden="true">→</i>
+              </button>
+            )}
+          </div>
+        </section>
+      )}
 
-          <section className="pg-section">
-            <div className="pg-section-head">
-              <div className="pg-eyebrow" style={{ color: accent }}>
-                {t.pgProcessEyebrow}
-              </div>
-              <h2>{t.pgProcessTitle}</h2>
+      {/* ── Who it is for ── */}
+      {content.audience && (
+        <section className="lx-section">
+          <div className="lx-wrap">
+            <div className="lx-head is-left">
+              {content.audience.eyebrow && <span className="lx-eyebrow">{content.audience.eyebrow}</span>}
+              {content.audience.title && <h2 className="lx-h2">{content.audience.title}</h2>}
             </div>
-            <div className="pg-process">
-              {content.process.map((step) => (
-                <div className="pg-pstep" key={step.phase}>
+            <div className="lx-pg-fit">
+              <div>
+                <b>{content.audience.fitTitle}</b>
+                <ul>
+                  {content.audience.fitItems.map((x) => (
+                    <li key={x}>{x}</li>
+                  ))}
+                </ul>
+              </div>
+              <div className="is-no">
+                <b>{content.audience.notFitTitle}</b>
+                <ul>
+                  {content.audience.notFitItems.map((x) => (
+                    <li key={x}>{x}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {afterAudience}
+
+      {/* ── Process ── */}
+      {content.process.length > 0 && (
+        <section className="lx-section">
+          <div className="lx-wrap lx-pg-two">
+            <div className="lx-head is-left">
+              <span className="lx-eyebrow">{content.processEyebrow || t.pgProcessEyebrow}</span>
+              <h2 className="lx-h2">{content.processTitle || t.pgProcessTitle}</h2>
+            </div>
+            <ol className="lx-pg-steps">
+              {content.process.map((step, i) => (
+                <li key={step.phase}>
+                  <span className="lx-pg-step-n">{String(i + 1).padStart(2, "0")}</span>
                   <div>
-                    <div className="ph">{step.phase}</div>
-                    <div className="ph" style={{ color: accent, marginTop: 4 }}>
-                      {step.time}
+                    <div className="lx-pg-step-meta">
+                      <span>{step.time}</span>
+                      {step.pill && <em>{step.pill}</em>}
                     </div>
-                  </div>
-                  <div>
                     <h3>{step.title}</h3>
                     <p>{step.desc}</p>
                   </div>
-                  <div className="pill">{step.pill}</div>
-                </div>
+                </li>
               ))}
-            </div>
-          </section>
+            </ol>
+          </div>
+        </section>
+      )}
 
-          <section className="pg-section">
-            <div className="pg-section-head">
-              <div className="pg-eyebrow" style={{ color: accent }}>
-                {t.pgDelivEyebrow}
-              </div>
-              <h2>{t.pgDelivTitle}</h2>
+      {/* ── Deliverables ── */}
+      {content.deliverables.length > 0 && (
+        <section className="lx-section">
+          <div className="lx-wrap">
+            <div className="lx-head is-left">
+              <span className="lx-eyebrow">{content.deliverablesEyebrow || t.pgDelivEyebrow}</span>
+              <h2 className="lx-h2">{content.deliverablesTitle || t.pgDelivTitle}</h2>
             </div>
-            <div className="pg-deliv">
-              <div className="pg-deliv-grid">
-                {content.deliverables.map((d) => (
-                  <div className="pg-deliv-item" key={d.title}>
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                      <polyline points="20 6 9 17 4 12" />
-                    </svg>
-                    <div>
-                      <b>{d.title}</b>
-                      <span>{d.desc}</span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </section>
+            <ul className="lx-pg-deliv" style={{ "--n": Math.min(content.deliverables.length, 4) } as React.CSSProperties}>
+              {content.deliverables.map((d) => (
+                <li key={d.title}>
+                  <b>{d.title}</b>
+                  <span>{d.desc}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
 
-          <section className="pg-section">
-            <div className="pg-section-head">
-              <div className="pg-eyebrow" style={{ color: accent }}>
-                {t.pgFaqEyebrow}
-              </div>
-              <h2>{t.pgFaqTitle}</h2>
+      {/* ── Pricing ── */}
+      {content.pricing && (
+        <section className="lx-section">
+          <div className="lx-wrap">
+            <div className="lx-head is-left">
+              <span className="lx-eyebrow">{content.pricing.eyebrow}</span>
+              <h2 className="lx-h2">{content.pricing.title}</h2>
             </div>
-            <div>
+            <ul className="lx-pg-price">
+              {content.pricing.items.map((it) => (
+                <li key={it.label}>
+                  <span>{it.label}</span>
+                  <strong>{it.price}</strong>
+                </li>
+              ))}
+            </ul>
+            {content.pricing.note && <p className="lx-pg-note">{content.pricing.note}</p>}
+          </div>
+        </section>
+      )}
+
+      {/* ── FAQ ── */}
+      {content.faq.length > 0 && (
+        <section className="lx-section">
+          <div className="lx-wrap">
+            <div className="lx-head">
+              <span className="lx-eyebrow">{content.faqEyebrow || t.pgFaqEyebrow}</span>
+              <h2 className="lx-h2">{content.faqTitle || t.pgFaqTitle}</h2>
+            </div>
+            <div className="lx-faq">
               {content.faq.map((item) => (
-                <details className="pg-faq-item" key={item.q}>
-                  <summary>
-                    {item.q}
-                    <span className="plus">+</span>
-                  </summary>
+                <details key={item.q}>
+                  <summary>{item.q}</summary>
                   <p>{item.a}</p>
                 </details>
               ))}
             </div>
-          </section>
+          </div>
+        </section>
+      )}
 
-          <section className="pg-section">
-            <div className="pg-closing">
-              <div>
-                <h2>{t.pgClosingTitle}</h2>
-                <p>{t.pgClosingSub}</p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setAuditModalOpen(true)}
-                className="attio-btn-primary"
-                style={{
-                  padding: "13px 26px",
-                  fontSize: 14,
-                  cursor: "pointer",
-                  border: "none",
-                }}
-              >
-                <span>{t.bookCallBtn}</span>
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <line x1="5" y1="12" x2="19" y2="12" />
-                  <polyline points="12 5 19 12 12 19" />
-                </svg>
-              </button>
-            </div>
-          </section>
+      {children}
 
-          <section className="pg-section" style={{ paddingTop: 0 }}>
-            <div className="pg-section-head" style={{ marginBottom: 20 }}>
-              <div className="pg-eyebrow" style={{ color: accent }}>
-                {relatedEyebrow}
-              </div>
-            </div>
-            <div className="pg-related">
-              {relatedLinks.map((l) => (
-                <Link href={l.href} key={l.key}>
-                  <span className="pg-related-eyebrow">{relatedLabel}</span>
-                  <span className="pg-related-label">{l.label}</span>
-                </Link>
-              ))}
-            </div>
-          </section>
+      {/* ── Closing band ── */}
+      {!hideClosing && (
+      <section className="lx-wrap lx-pg-close-wrap">
+        <div className="lx-pg-close">
+          <div>
+            <h2>{content.closingTitle || t.pgClosingTitle}</h2>
+            <p>{content.closingSub || t.pgClosingSub}</p>
+          </div>
+          <button type="button" onClick={open} className="lx-btn lx-pg-close-btn">
+            {content.closingCtaLabel || t.bookCallBtn} <i aria-hidden="true">→</i>
+          </button>
         </div>
-      </div>
+      </section>
+      )}
 
-      {/* Floating Sticky Conversion Bar for Mobile Traffic (Social Ads) */}
+      {/* ── Related ── */}
+      {relatedLinks.length > 0 && (
+        <section className="lx-wrap lx-pg-related-wrap">
+          <span className="lx-eyebrow">{relatedEyebrow}</span>
+          <div className="lx-pg-related">
+            {relatedLinks.map((l) => (
+              <Link href={l.href} key={l.key}>
+                <span>{relatedLabel}</span>
+                <strong>{l.label}</strong>
+                <i aria-hidden="true">→</i>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
       <FloatingMobileCta
         lang={lang}
-        onOpenAudit={() => setAuditModalOpen(true)}
+        onOpenAudit={open}
         badge={isCs ? "KONZULTACE · 20 MIN" : "20-MIN CONSULTATION"}
-        title={content.title.length > 32 ? (isCs ? "Na hovoru mluvíte přímo s architektem" : "Talk directly with the engineer") : content.title}
+        title={content.title.length > 32 ? (isCs ? "Na hovoru mluvíte přímo s tím, kdo to staví" : "Talk directly with the person who builds it") : content.title}
       />
 
-      {/* In-Place Audit & Calendly Modal */}
       <AuditModal
         isOpen={auditModalOpen}
         onClose={() => setAuditModalOpen(false)}

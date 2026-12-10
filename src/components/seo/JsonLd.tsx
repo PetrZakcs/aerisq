@@ -45,15 +45,14 @@ export function buildOrganizationSchema() {
       "Digitální dvojčata staveb a 3D fotogrammetrie",
       "Asistivní AI a Human-in-the-Loop systémy",
       "Integrace do ERP, CRM a provozních systémů",
-      "3D LiDAR výpočet ploch střech a povrchů (ČÚZK DMP 1G)",
+      "Výměra střech z leteckého 3D měření",
       "Dispečink terénních služeb a mobilních montážních part",
       "Automatizace fakturace a plateb",
       "RAG architektura",
-      "Zero Data Retention",
-      "On-Premise AI modely",
     ],
     sameAs: [
-      "https://www.linkedin.com/company/aerisq",
+      "https://www.linkedin.com/company/aerisqcz/",
+      "https://www.instagram.com/aerisq.cz/",
     ],
     areaServed: [
       { "@type": "Country", name: "Czech Republic" },

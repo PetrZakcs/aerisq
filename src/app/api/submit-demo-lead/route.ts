@@ -59,19 +59,21 @@ export async function POST(request: Request) {
       roi_context: data.roiContext,
     };
 
+    // false = the lead is NOT in the admin (insert failed, or local dev without a key); the e-mail then says so.
+    let dbSaved = false;
     try {
       if (data.details) {
         try {
-          await insertRow('demo_leads', { ...row, details: data.details });
+          dbSaved = await insertRow('demo_leads', { ...row, details: data.details });
         } catch (err) {
           console.warn('[submit-demo-lead] details column fallback:', err);
-          await insertRow('demo_leads', {
+          dbSaved = await insertRow('demo_leads', {
             ...row,
             roi_context: (data.roiContext ? `${data.roiContext} | ` : '') + data.details.slice(0, 300),
           });
         }
       } else {
-        await insertRow('demo_leads', row);
+        dbSaved = await insertRow('demo_leads', row);
       }
     } catch (dbErr) {
       console.warn('[submit-demo-lead] DB insert skipped or failed, continuing with email & sheets:', dbErr);
@@ -132,10 +134,11 @@ export async function POST(request: Request) {
 
     await sendEmail({
       to: 'petr@aerisq.cz',
-      subject: `Nový demo lead (${data.sector}): ${displayName.slice(0, 80)}`,
+      subject: `${dbSaved ? '' : '⚠️ NEULOŽENO V ADMINU – '}Nová poptávka z webu (${data.sector}): ${(displayName || '').slice(0, 80)}`,
       html: `
         <div style="font-family:sans-serif;max-width:600px;margin:0 auto;color:#18181b">
-          <h2 style="color:#059669;margin-bottom:12px">Nový kontakt z interaktivního dema (${e(data.sector)})</h2>
+          ${dbSaved ? '' : '<p style="background:#fef2f2;color:#b91c1c;padding:10px 12px;border-radius:6px;font-weight:600">Tahle poptávka se NEULOŽILA do databáze a v adminu ji neuvidíte. Zapište si ji odsud.</p>'}
+          <h2 style="color:#059669;margin-bottom:12px">Nová poptávka z webu (${e(data.sector)})</h2>
           <table style="width:100%;border-collapse:collapse;font-size:14px">${rows}</table>
           <hr style="margin:20px 0;border:0;border-top:1px solid #e4e4e7">
           <p style="font-size:12px;color:#a1a1aa">Odesláno automaticky z dema na webu AerisQ.</p>

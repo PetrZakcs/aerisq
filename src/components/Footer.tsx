@@ -1,7 +1,6 @@
 "use client";
 
 import Link, { useLang } from "@/components/LangLink";
-import { LockedTag } from "@/components/ui/LockedTag";
 import { getDictionary } from "@/lib/i18n";
 import CookieSettingsTrigger from "@/components/ui/CookieSettingsTrigger";
 
@@ -140,10 +139,6 @@ export default function Footer() {
               <Link href="/obory/ecommerce-logistika" style={{ color: "#d4d4d8", fontSize: 13, textDecoration: "none", fontFamily: "'Geist', sans-serif" }}>
                 {isEn ? "E-Commerce & Logistics" : "E-commerce & Logistika"}
               </Link>
-              <span aria-disabled="true" style={{ color: "#8e8e98", fontSize: 13, fontFamily: "'Geist', sans-serif", display: "inline-flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-                {isEn ? "Manufacturing & CNC" : "Strojírenství & Výroba"}
-                <LockedTag isEn={isEn} />
-              </span>
               <Link href="/case-studies" style={{ color: "#d4d4d8", fontSize: 13, textDecoration: "none", fontFamily: "'Geist', sans-serif" }}>
                 {isEn ? "All Showcases" : "Ukázky řešení"}
               </Link>
@@ -170,13 +165,10 @@ export default function Footer() {
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
               <Link href={isEn ? "/services/enterprise?lang=en" : "/nabidka/enterprise-software"} style={{ color: "#d4d4d8", fontSize: 13, textDecoration: "none", fontFamily: "'Geist', sans-serif" }}>
-                {isEn ? "Enterprise Software & Architecture" : "Podnikový software & architektura"}
+                {isEn ? "Tailored automation & apps" : "Automatizace a aplikace na míru"}
               </Link>
               <Link href={isEn ? "/services/training?lang=en" : "/nabidka/trenink-a-prednasky"} style={{ color: "#d4d4d8", fontSize: 13, textDecoration: "none", fontFamily: "'Geist', sans-serif" }}>
-                {isEn ? "Executive AI Keynotes & Workshops" : "AI Prezentace & Workshopy"}
-              </Link>
-              <Link href={isEn ? "/services/onprem?lang=en" : "/nabidka/on-premise-ai"} style={{ color: "#d4d4d8", fontSize: 13, textDecoration: "none", fontFamily: "'Geist', sans-serif" }}>
-                {isEn ? "On-Premise AI & Security" : "On-Premise AI & Bezpečnost"}
+                {isEn ? "Workshops and talks" : "Workshopy a přednášky"}
               </Link>
               <Link href="/pilot" style={{ color: "#34d399", fontSize: 13, textDecoration: "none", fontFamily: "'Geist', sans-serif", fontWeight: 600 }}>
                 {isEn ? "14-Day Pilot" : "14denní pilot"} →

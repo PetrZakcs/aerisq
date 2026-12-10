@@ -98,6 +98,29 @@ export const applicationSchema = z.object({
   whyUs: z.string().trim().max(4000).optional().default(''),
   message: z.string().trim().max(4000).optional().default(''),
   lang: z.enum(['cs', 'en']).optional().default('cs'),
+  roleId: z.string().trim().max(64).optional().default(''),
+  answers: z
+    .array(
+      z.object({
+        q: z.string().trim().max(600),
+        a: z.string().trim().max(4000),
+        kind: z.enum(['text', 'choice']),
+        ko: z.boolean().optional(),
+        pasted: z.number().int().min(0).max(1000).optional(),
+      })
+    )
+    .max(20)
+    .optional()
+    .default([]),
+  testMeta: z
+    .object({
+      seconds: z.number().int().min(0).max(86400),
+      pastes: z.number().int().min(0).max(10000),
+      noAi: z.boolean(),
+      koCount: z.number().int().min(0).max(20),
+      quizKey: z.string().max(40),
+    })
+    .optional(),
   website_hp: z.string().optional(),
 });
 

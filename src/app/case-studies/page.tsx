@@ -14,10 +14,10 @@ export async function generateMetadata({
   const isCs = lang === "cs";
 
   return {
-    title: isCs ? "Případové studie & Ukázková řešení | AerisQ" : "Case Studies & Solution Showcases | AerisQ",
+    title: isCs ? "Případové studie: systémy, které běží u klientů | AerisQ" : "Case studies: systems running at our clients | AerisQ",
     description: isCs
-      ? "Systémy asistivní AI nad podnikovými ERP, WMS a katastrem nemovitostí: řešení nasazená v ostrém provozu u klientů i interaktivní ukázky."
-      : "Assistive AI systems over enterprise ERP, WMS, and cadastral data: live production client deployments and interactive showcases.",
+      ? "Systémy, které běží u našich klientů: hotel, developer, realitní kancelář, firma na renovace a e-shop. U každého problém, řešení a ukázka na vyzkoušení."
+      : "Systems running at our clients: a hotel, a developer, an estate agency, a restoration company and an online store. Each with the problem, the solution and a demo to try.",
     alternates: {
       canonical: isCs ? "https://aerisq.cz/case-studies" : "https://aerisq.cz/case-studies?lang=en",
       languages: {
@@ -26,10 +26,10 @@ export async function generateMetadata({
       },
     },
     openGraph: {
-      title: isCs ? "Případové studie & Ukázková řešení | AerisQ" : "Case Studies & Solution Showcases | AerisQ",
+      title: isCs ? "Případové studie: systémy, které běží u klientů | AerisQ" : "Case studies: systems running at our clients | AerisQ",
       description: isCs
-        ? "Systémy asistivní AI nad podnikovými ERP, WMS a katastrem: řešení nasazená v ostrém provozu i interaktivní ukázky."
-        : "Assistive AI systems over enterprise ERP, WMS, and cadastre: live production client deployments and interactive showcases.",
+        ? "Systémy, které běží u našich klientů, s ukázkou na vyzkoušení."
+        : "Systems running at our clients, each with a demo to try.",
       url: "https://aerisq.cz/case-studies",
       siteName: "AerisQ",
       type: "website",
@@ -38,15 +38,15 @@ export async function generateMetadata({
           url: "https://aerisq.cz/og-image.png",
           width: 1200,
           height: 630,
-          alt: "Ukázková řešení AerisQ",
+          alt: "Případové studie AerisQ",
         },
       ],
     },
     twitter: {
       card: "summary_large_image",
-      title: isCs ? "Případové studie & Ukázková řešení | AerisQ" : "Case Studies & Solution Showcases | AerisQ",
+      title: isCs ? "Případové studie: systémy, které běží u klientů | AerisQ" : "Case studies: systems running at our clients | AerisQ",
       description: isCs
-        ? "Systémy asistivní AI: řešení nasazená v ostrém provozu i interaktivní ukázky."
+        ? "Systémy, které běží u našich klientů, s ukázkou na vyzkoušení."
         : "Assistive AI systems: live production deployments and interactive showcases.",
       images: ["https://aerisq.cz/og-image.png"],
     },
@@ -55,28 +55,28 @@ export async function generateMetadata({
 
 const CASE_METRICS: Record<string, Record<"cs" | "en", { kpi: string; label: string; payback: string }>> = {
   resort: {
-    cs: { kpi: "Návrh do 3 s", label: "Odpověď z PMS v jazyce hosta ke schválení recepcí", payback: "Návratnost spočítáme v pilotu" },
-    en: { kpi: "Draft in 3 s", label: "PMS guest reply draft for 1-click desk sign-off", payback: "Payback calculated in the pilot" },
+    cs: { kpi: "35–45 h měsíčně", label: "Ušetřeno malému týmu na recepci a v administrativě", payback: "Z ostrého provozu hotelu" },
+    en: { kpi: "35–45 h a month", label: "Saved by a small front-desk and back-office team", payback: "From the hotel's live operation" },
   },
   developer: {
-    cs: { kpi: "Rizika před koupí", label: "Cíl: katastr, záplavy a terén v jednom přehledu", payback: "Návratnost spočítáme v pilotu" },
-    en: { kpi: "Risks before purchase", label: "Target: cadastre, flood risk and terrain in one overview", payback: "Payback calculated in the pilot" },
+    cs: { kpi: "Prověrka do 2 min", label: "Sedm okruhů rizik u každé parcely, 3D stav stavby do 60 s", payback: "Naměřené časy systému" },
+    en: { kpi: "Check in 2 min", label: "Seven risk areas per parcel, a 3D site view within 60 s", payback: "Measured system times" },
   },
   ecommerce: {
-    cs: { kpi: "Vratka do 3 min", label: "Prověrka nákupu, stavu a vystavení dobropisu v ERP", payback: "Návratnost spočítáme v pilotu" },
-    en: { kpi: "Return in 3 min", label: "Purchase audit, condition check & ERP credit note", payback: "Payback calculated in the pilot" },
+    cs: { kpi: "Vratka do 3 min", label: "Cíl: prověrka nákupu, stavu a vystavení dobropisu v ERP", payback: "Výsledky po sezóně" },
+    en: { kpi: "Return in 3 min", label: "Target: purchase audit, condition check & ERP credit note", payback: "Results after the season" },
   },
   strojirenstvi: {
     cs: { kpi: "Návrh do 20 min", label: "Cíl: kalkulace běžného dílu ke kontrole", payback: "Návratnost spočítáme v pilotu" },
     en: { kpi: "Draft in 20 min", label: "Target: cost draft of a typical part for review", payback: "Payback calculated in the pilot" },
   },
   "renovace-povrchu": {
-    cs: { kpi: "3D plocha do 10 s", label: "Cíl: přesný výpočet ze sklonu a GIS, týdenní plán tras", payback: "Návratnost do 2 měsíců" },
-    en: { kpi: "3D area in 10 s", label: "Target: true 3D surface area from GIS & LiDAR, crew routing", payback: "Payback within 2 months" },
+    cs: { kpi: "3D plocha do 10 s", label: "Cíl: přesný výpočet ze sklonu a GIS, týdenní plán tras", payback: "Sezónu právě vyhodnocujeme" },
+    en: { kpi: "3D area in 10 s", label: "Target: true 3D surface area from GIS & LiDAR, crew routing", payback: "Evaluating the season now" },
   },
   makleri: {
-    cs: { kpi: "Prověření do 60 s", label: "Prověrka LV z ČÚZK, odhad tržní ceny a třídění zájemců", payback: "Návratnost spočítáme v pilotu" },
-    en: { kpi: "Audit in 60 s", label: "Title deed audit, CMA valuation & buyer triage", payback: "Payback calculated in the pilot" },
+    cs: { kpi: "Zájemci podle vhodnosti", label: "Cíl: financování, shoda s nemovitostí a vážnost zájmu u každého zájemce", payback: "Úsporu spočítáme v pilotu" },
+    en: { kpi: "Buyers ranked by fit", label: "Target: financing, fit with the property and seriousness for every enquirer", payback: "Savings calculated in the pilot" },
   },
 };
 
@@ -93,8 +93,8 @@ export default async function CaseStudiesPage({
     const slug = cs.safeUrl?.split("?")[0]?.replace("/case-studies/", "") || "strojirenstvi";
     return { cs, metric: (CASE_METRICS[slug] || CASE_METRICS.strojirenstvi)[lang], locked: !cs.safeUrl || isLockedHref(cs.safeUrl as string) };
   });
-  // Live systems first, concepts last
-  items.sort((a, b) => Number(a.locked) - Number(b.locked));
+  // Machining is hidden from Řešení (Petr, 10 Dec 2026); nothing locked is listed here any more.
+  const visible = items.filter((i) => !i.locked && !i.cs.safeUrl?.includes("strojirenstvi"));
 
   return (
     <LightPage lang={lang}>
@@ -106,8 +106,8 @@ export default async function CaseStudiesPage({
         </header>
 
         <section className="lx-wrap lx-cs-list" aria-label={isCs ? "Seznam řešení" : "Solutions list"}>
-          {items.map(({ cs, metric, locked }) => (
-            <article key={cs.title} className={`lx-cs-card${locked ? " is-locked" : ""}`}>
+          {visible.map(({ cs, metric, locked }) => (
+            <article key={cs.title} className={`lx-cs-card${locked ? " is-locked" : " lx-card-link"}`}>
               <div className="lx-cs-top">
                 <span className="lx-cs-kicker">{cs.kicker}</span>
                 <span className="lx-cs-tag">{cs.tag}</span>
@@ -139,7 +139,7 @@ export default async function CaseStudiesPage({
                 {locked ? (
                   <LockedTag isEn={!isCs} />
                 ) : (
-                  <Link href={cs.safeUrl as string} className="lx-btn lx-btn-dark lx-btn-sm">
+                  <Link href={cs.safeUrl as string} className="lx-btn lx-btn-dark lx-btn-sm lx-stretch">
                     {t.readCaseStudyCta.replace(/\s*→\s*$/, "")} <i aria-hidden="true">→</i>
                   </Link>
                 )}

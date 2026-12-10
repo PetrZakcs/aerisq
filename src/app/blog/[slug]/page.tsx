@@ -1,18 +1,21 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { articles, articleBySlug } from "@/lib/articles";
+import { loadArticle, loadArticles } from "@/lib/webContent";
 import { JsonLd, buildBreadcrumbSchema } from "@/components/seo/JsonLd";
 import { LightPage } from "@/components/light/LightChrome";
 
 const accent = "#047857";
 
-export function generateStaticParams() {
-  return articles.map((a) => ({ slug: a.slug }));
+// Articles are edited in the admin; new slugs are rendered on first visit, then cached.
+export const revalidate = 60;
+
+export async function generateStaticParams() {
+  return (await loadArticles()).map((a) => ({ slug: a.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const article = articleBySlug((await params).slug);
+  const article = await loadArticle((await params).slug);
   if (!article) return {};
   const url = `https://aerisq.cz/blog/${article.slug}`;
   return {
@@ -24,7 +27,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 export default async function ArticlePage({ params }: { params: Promise<{ slug: string }> }) {
-  const article = articleBySlug((await params).slug);
+  const article = await loadArticle((await params).slug);
   if (!article) notFound();
   const url = `https://aerisq.cz/blog/${article.slug}`;
 
@@ -72,7 +75,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               <p key={i}>{b.text}</p>
             ) : (
               <ul key={i}>
-                {b.items.map((it) => (
+                {(b.items || []).map((it) => (
                   <li key={it}>{it}</li>
                 ))}
               </ul>

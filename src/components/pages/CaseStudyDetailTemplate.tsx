@@ -21,6 +21,12 @@ const DEMO_BY_SLUG: Record<string, ShowcaseSector> = {
 
 const accent = "#047857";
 
+/** KPI strings are stored in capitals; cards show them in sentence case. */
+function sentenceCase(v: string) {
+  const lower = v.toLocaleLowerCase("cs");
+  return lower.charAt(0).toLocaleUpperCase("cs") + lower.slice(1);
+}
+
 export default function CaseStudyDetailTemplate({
   t,
   lang,
@@ -58,7 +64,7 @@ export default function CaseStudyDetailTemplate({
   }, []);
 
   return (
-    <main className="attio-grid-bg" style={{ minHeight: "100vh", position: "relative" }}>
+    <main className="attio-grid-bg lx-cs-page" style={{ minHeight: "100vh", position: "relative" }}>
       {/* Ambient Top Glow */}
       <div className="attio-mesh-glow" aria-hidden="true" />
 
@@ -140,8 +146,8 @@ export default function CaseStudyDetailTemplate({
               }}
             >
               {isCs
-                ? "Systém je nasazený v ostrém každodenním provozu u klienta pro čištění povrchů a koordinaci montážní techniky, jehož jméno nezveřejňujeme (ochrana obchodního tajemství). Řešení běží na reálných datech zakázek po celé ČR."
-                : "The system is deployed in daily live production at a surface restoration and equipment coordination client we do not disclose by name (protecting commercial privacy), operating on live business data across the Czech Republic."}
+                ? "Systém běží u firmy na renovace, jejíž jméno nezveřejňujeme. Pracuje s jejími skutečnými zakázkami po celé ČR."
+                : "The system runs at a restoration company we do not name. It works with its real jobs across the country."}
             </p>
           )}
 
@@ -158,30 +164,29 @@ export default function CaseStudyDetailTemplate({
             {detail.subhead}
           </p>
 
-          {/* High-Impact 4-Column KPI Strip */}
+          {/* KPI strip: one headline number, then results and status */}
           <div
             className="cs-kpi-strip"
             style={{
               display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(min(140px, 100%), 1fr))",
+              gridTemplateColumns: "repeat(auto-fit, minmax(min(220px, 100%), 1fr))",
               gap: 14,
               marginBottom: 32,
+              maxWidth: 960,
             }}
           >
             <div
               style={{
                 border: "1px solid rgba(4, 120, 87,0.35)",
                 borderRadius: 14,
-                background: "linear-gradient(180deg, rgba(4, 120, 87,0.1) 0%, #ffffff 100%)",
-                padding: "16px 20px",
-                backdropFilter: "blur(14px)",
-                boxShadow: "0 0 30px rgba(4, 120, 87,0.12)",
+                background: "linear-gradient(180deg, rgba(4, 120, 87,0.08) 0%, #ffffff 100%)",
+                padding: "18px 20px",
               }}
             >
-              <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: "clamp(22px, 2.5vw, 30px)", fontWeight: 800, color: accent, letterSpacing: "-.02em", lineHeight: 1.1, marginBottom: 4 }}>
+              <div style={{ fontFamily: "'Geist', sans-serif", fontSize: "clamp(22px, 2.4vw, 28px)", fontWeight: 800, color: accent, letterSpacing: "-.02em", lineHeight: 1.1, marginBottom: 8 }}>
                 {detail.kpi}
               </div>
-              <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#4b4b55", letterSpacing: ".04em", textTransform: "uppercase" }}>
+              <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 14, color: "#4b4b55", lineHeight: 1.45 }}>
                 {detail.kpiLabel}
               </div>
             </div>
@@ -191,60 +196,20 @@ export default function CaseStudyDetailTemplate({
                 border: "1px solid rgba(12, 12, 13,0.1)",
                 borderRadius: 14,
                 background: "rgba(12, 12, 13,0.02)",
-                padding: "16px 20px",
-                backdropFilter: "blur(14px)",
+                padding: "18px 20px",
               }}
             >
-              <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 18, fontWeight: 750, color: "#0c0c0d", lineHeight: 1.2, marginBottom: 6 }}>
-                {detail.payback}
+              <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#74747f", letterSpacing: ".06em", textTransform: "uppercase", marginBottom: 8 }}>
+                {isCs ? "Stav" : "Status"}
               </div>
-              <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#74747f", letterSpacing: ".04em", textTransform: "uppercase" }}>
-                {isCs ? "Návratnost" : "Payback"}
-              </div>
-            </div>
-
-            <div
-              style={{
-                border: "1px solid rgba(12, 12, 13,0.1)",
-                borderRadius: 14,
-                background: "rgba(12, 12, 13,0.02)",
-                padding: "16px 20px",
-                backdropFilter: "blur(14px)",
-              }}
-            >
-              <div style={{ display: "flex", alignItems: "center", gap: 7, marginBottom: 6 }}>
-                <span style={{ width: 6, height: 6, borderRadius: "50%", background: accent, boxShadow: `0 0 6px ${accent}` }} />
-                <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 14, fontWeight: 700, color: "#0c0c0d" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}>
+                <span style={{ width: 7, height: 7, borderRadius: "50%", background: accent, flex: "none" }} />
+                <span style={{ fontFamily: "'Geist', sans-serif", fontSize: 16, fontWeight: 700, color: "#0c0c0d", lineHeight: 1.3 }}>
                   {detail.status}
                 </span>
               </div>
-              <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#74747f", letterSpacing: ".04em", textTransform: "uppercase" }}>
-                {isCs ? "Stav" : "Status"}
-              </div>
-            </div>
-
-            <div
-              style={{
-                border: "1px solid rgba(12, 12, 13,0.1)",
-                borderRadius: 14,
-                background: "rgba(12, 12, 13,0.02)",
-                padding: "16px 20px",
-                backdropFilter: "blur(14px)",
-              }}
-            >
-              <div
-                style={{
-                  fontFamily: "'Geist Mono', monospace",
-                  fontSize: 14,
-                  fontWeight: 700,
-                  color: accent,
-                  marginBottom: 6,
-                }}
-              >
-                {detail.sectorLabel}
-              </div>
-              <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#74747f", letterSpacing: ".04em", textTransform: "uppercase" }}>
-                {isCs ? "Cílové odvětví" : "Target Industry"}
+              <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 14, color: "#4b4b55", lineHeight: 1.45 }}>
+                {detail.payback}
               </div>
             </div>
           </div>
@@ -272,7 +237,7 @@ export default function CaseStudyDetailTemplate({
         </section>
 
         {DEMO_BY_SLUG[detail.slug] && (
-          <div className="pg-demo" id="demo">
+          <div className="pg-demo lx-cs-demo" id="demo">
             <SectorIntegratedShowcase sector={DEMO_BY_SLUG[detail.slug]} lang={lang} />
           </div>
         )}
@@ -355,7 +320,7 @@ export default function CaseStudyDetailTemplate({
         <section className="m-frame" style={{ marginBottom: "clamp(36px, 4.5vw, 56px)" }}>
           <div style={{ marginBottom: 20 }}>
             <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11.5, color: accent, letterSpacing: ".08em", textTransform: "uppercase", marginBottom: 6 }}>
-              {isCs ? "02 · TECHNICKÁ ARCHITEKTURA" : "02 · TECHNICAL ARCHITECTURE"}
+              {isCs ? "02 · Jak to funguje" : "02 · How it works"}
             </div>
             <h2 style={{ fontFamily: "'Geist', -apple-system, sans-serif", fontSize: "clamp(22px, 2.5vw, 32px)", fontWeight: 800, letterSpacing: "-.02em", color: "#0c0c0d", margin: 0 }}>
               {detail.architectureTitle}
@@ -439,7 +404,7 @@ export default function CaseStudyDetailTemplate({
           <section className="m-frame" style={{ marginBottom: "clamp(36px, 4.5vw, 56px)" }}>
             <div style={{ marginBottom: 20 }}>
               <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11.5, color: accent, letterSpacing: ".08em", textTransform: "uppercase", marginBottom: 6 }}>
-                {sectionNo()} · {isCs ? "DŘÍV A TEĎ" : "BEFORE AND NOW"}
+                {sectionNo()} · {isCs ? "Dřív a teď" : "Before and now"}
               </div>
               <h2 style={{ fontFamily: "'Geist', -apple-system, sans-serif", fontSize: "clamp(22px, 2.5vw, 32px)", fontWeight: 800, letterSpacing: "-.02em", color: "#0c0c0d", margin: "0 0 8px" }}>
                 {detail.beforeAfter.title}
@@ -480,11 +445,11 @@ export default function CaseStudyDetailTemplate({
           <section className="m-frame" style={{ marginBottom: "clamp(36px, 4.5vw, 56px)" }}>
             <div style={{ marginBottom: 20 }}>
               <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11.5, color: accent, letterSpacing: ".08em", textTransform: "uppercase", marginBottom: 6 }}>
-                {sectionNo()} · {detail.live ? (isCs ? "ZAZNAMENANÉ VÝSLEDKY ŘEŠENÍ" : "MEASURED OPERATIONAL IMPACT") : (isCs ? "CÍLOVÉ PARAMETRY ŘEŠENÍ" : "TARGET PARAMETERS")}
+                {sectionNo()} · {detail.live ? (isCs ? "V provozu" : "In operation") : (isCs ? "Cílové parametry" : "Target parameters")}
               </div>
               <h2 style={{ fontFamily: "'Geist', -apple-system, sans-serif", fontSize: "clamp(22px, 2.5vw, 32px)", fontWeight: 800, letterSpacing: "-.02em", color: "#0c0c0d", margin: 0 }}>
                 {detail.live
-                  ? (isCs ? "Dopad nasazení a provozní metriky v ostrém běhu" : "Operational impact and measured production metrics")
+                  ? (isCs ? "Co systém v provozu dělá" : "What the system does in operation")
                   : (isCs ? "Modelové hodnoty, skutečný dopad změříme na vašich datech v pilotu" : "Modelled values; actual impact is measured on your data in the pilot")}
               </h2>
             </div>
@@ -541,7 +506,7 @@ export default function CaseStudyDetailTemplate({
             >
               <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 14, flexWrap: "wrap" }}>
                 <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: accent, letterSpacing: ".08em", textTransform: "uppercase", fontWeight: 700 }}>
-                  {isCs ? "REFERENCE KLIENTA" : "CLIENT REFERENCE"}
+                  {isCs ? "Reference klienta" : "Client reference"}
                 </span>
                 {detail.clientName && (
                   <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#4b4b55", border: "1px solid rgba(12, 12, 13,0.12)", background: "rgba(12, 12, 13,0.04)", padding: "2px 8px", borderRadius: 4 }}>
@@ -603,7 +568,7 @@ export default function CaseStudyDetailTemplate({
           <section className="m-frame" style={{ marginBottom: "clamp(36px, 4.5vw, 56px)" }}>
             <div style={{ marginBottom: 20 }}>
               <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11.5, color: accent, letterSpacing: ".08em", textTransform: "uppercase", marginBottom: 6 }}>
-                {sectionNo()} · {isCs ? "ČASTÉ DOTAZY K ZAVEDENÍ" : "FREQUENTLY ASKED QUESTIONS"}
+                {sectionNo()} · {isCs ? "Časté dotazy" : "Frequently asked questions"}
               </div>
               <h2 style={{ fontFamily: "'Geist', -apple-system, sans-serif", fontSize: "clamp(22px, 2.5vw, 32px)", fontWeight: 800, letterSpacing: "-.02em", color: "#0c0c0d", margin: 0 }}>
                 {isCs ? "Vše, co potřebujete vědět před pilotem" : "Everything to know before the pilot"}
@@ -623,112 +588,41 @@ export default function CaseStudyDetailTemplate({
           </section>
         )}
 
-        {/* Final Audit Booking CTA */}
-        <section
-          id="audit"
-          style={{
-            marginBottom: "clamp(36px, 4.5vw, 56px)",
-            border: "1px solid rgba(4, 120, 87,0.3)",
-            borderRadius: 18,
-            background: "radial-gradient(120% 120% at 50% 0%, rgba(4, 120, 87,0.08) 0%, #ffffff 70%, #060807 100%)",
-            padding: "clamp(28px, 4vw, 44px)",
-            textAlign: "center",
-            boxShadow: "0 24px 60px -20px rgba(12, 12, 13, 0.16), 0 0 40px rgba(4, 120, 87,0.12)",
-          }}
-        >
-          <div style={{ display: "inline-flex", alignItems: "center", gap: 7, marginBottom: 12 }}>
-            <span style={{ width: 6, height: 6, borderRadius: "50%", background: accent, boxShadow: `0 0 8px ${accent}` }} />
-            <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: accent, letterSpacing: ".08em", textTransform: "uppercase", fontWeight: 700 }}>
-              {isCs ? "OVĚŘTE PROVEDITELNOST VE VAŠEM PROVOZU" : "VERIFY FEASIBILITY IN YOUR OPERATIONS"}
-            </span>
-          </div>
-          <h2 style={{ fontFamily: "'Geist', -apple-system, sans-serif", fontSize: "clamp(24px, 3.2vw, 36px)", fontWeight: 800, color: "#0c0c0d", margin: "0 0 12px", lineHeight: 1.25 }}>
-            {isCs ? "Chcete podobné řešení nasadit i ve vaší firmě?" : "Want to deploy a similar system in your company?"}
-          </h2>
-          <p style={{ fontFamily: "'Geist', sans-serif", fontSize: 15, color: "#4b4b55", lineHeight: 1.6, maxWidth: 640, margin: "0 auto 24px" }}>
-            {isCs
-              ? "Během 20minutové konzultace zmapujeme 1 váš konkrétní proces a řekneme na rovinu, zda má smysl ho automatizovat a za kolik."
-              : "In a 20-minute consultation, we review 1 of your specific processes and tell you upfront whether and for how much it makes sense to automate."}
-          </p>
-          <button
-            type="button"
-            onClick={() => setAuditModalOpen(true)}
-            className="attio-btn-primary"
-            style={{
-              padding: "13px 28px",
-              fontSize: 14.5,
-              display: "inline-flex",
-              cursor: "pointer",
-              border: "none",
-            }}
-          >
-            <span>{isCs ? "Domluvit 20 minut →" : "Book 20 minutes →"}</span>
-          </button>
-        </section>
-        {/* Related Case Studies */}
-        <section className="m-frame" style={{ marginBottom: "clamp(32px, 4vw, 52px)" }}>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", flexWrap: "wrap", gap: 12, marginBottom: 18 }}>
+        {/* Final booking band (same look as the service pages) */}
+        <section id="audit" className="lx-pg-close-wrap lx-cs-close">
+          <div className="lx-pg-close">
             <div>
-              <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: accent, letterSpacing: ".08em", textTransform: "uppercase", marginBottom: 4 }}>
-                {sectionNo()} · {isCs ? "DALŠÍ UKÁZKOVÁ ŘEŠENÍ" : "OTHER SHOWCASES"}
-              </div>
-              <h2 style={{ fontFamily: "'Geist', -apple-system, sans-serif", fontSize: 22, fontWeight: 800, color: "#0c0c0d", margin: 0 }}>
-                {isCs ? "Co umíme postavit v dalších oborech" : "What we can build in other sectors"}
-              </h2>
+              <h2>{isCs ? "Chcete podobné řešení i ve vaší firmě?" : "Want something similar in your company?"}</h2>
+              <p>
+                {isCs
+                  ? "Za 20 minut projdeme jeden váš proces a řekneme na rovinu, jestli má smysl ho automatizovat a kolik by to stálo."
+                  : "In 20 minutes we go through one of your processes and tell you plainly whether automating it makes sense and what it would cost."}
+              </p>
             </div>
-            <Link
-              href="/case-studies"
-              style={{
-                fontFamily: "'Geist Mono', monospace",
-                fontSize: 11.5,
-                color: accent,
-                textDecoration: "none",
-                fontWeight: 700,
-              }}
-            >
-              {isCs ? "Všechny projekty →" : "All Projects →"}
+            <button type="button" onClick={() => setAuditModalOpen(true)} className="lx-btn lx-pg-close-btn">
+              {isCs ? "Domluvit 20 minut" : "Book 20 minutes"} <i aria-hidden="true">→</i>
+            </button>
+          </div>
+        </section>
+
+        {/* Related case studies */}
+        <section className="lx-cs-related">
+          <div className="lx-cs-related-head">
+            <div>
+              <span className="lx-eyebrow">{isCs ? "Další řešení" : "More solutions"}</span>
+              <h2>{isCs ? "Co jsme postavili v dalších oborech" : "What we built in other fields"}</h2>
+            </div>
+            <Link href="/case-studies" className="lx-cs-all">
+              {isCs ? "Všechna řešení" : "All solutions"} <span aria-hidden="true">→</span>
             </Link>
           </div>
-
-          <div
-            className="m-stack"
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(min(280px, 100%), 1fr))",
-              gap: 16,
-              width: "100%",
-              maxWidth: "100%",
-              boxSizing: "border-box",
-            }}
-          >
+          <div className="lx-cs-related-grid">
             {relatedCaseStudies.map((rc) => (
-              <Link
-                key={rc.slug}
-                href={rc.href}
-                style={{
-                  display: "block",
-                  textDecoration: "none",
-                  border: "1px solid rgba(12, 12, 13,0.08)",
-                  borderRadius: 14,
-                  background: "rgba(12, 12, 13,0.02)",
-                  padding: "18px 20px",
-                  transition: "all .15s ease",
-                }}
-              >
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
-                  <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: accent, textTransform: "uppercase", fontWeight: 700 }}>
-                    {rc.sectorLabel}
-                  </span>
-                  <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 12, fontWeight: 750, color: "#0c0c0d" }}>
-                    {rc.kpi}
-                  </span>
-                </div>
-                <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 14, fontWeight: 700, color: "#0c0c0d", lineHeight: 1.35, marginBottom: 8 }}>
-                  {rc.title}
-                </div>
-                <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: accent }}>
-                  {isCs ? "Prozkoumat ukázku →" : "Explore showcase →"}
-                </div>
+              <Link key={rc.slug} href={rc.href} className="lx-cs-rel">
+                <span className="lx-cs-rel-sector">{rc.sectorLabel}</span>
+                <strong>{rc.title}</strong>
+                <span className="lx-cs-rel-kpi">{sentenceCase(rc.kpi)}</span>
+                <span className="lx-cs-rel-go">{isCs ? "Prohlédnout" : "Take a look"} <i aria-hidden="true">→</i></span>
               </Link>
             ))}
           </div>

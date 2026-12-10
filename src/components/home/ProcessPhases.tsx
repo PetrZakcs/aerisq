@@ -47,7 +47,7 @@ const PHASES: PhaseItem[] = [
     badge: { cs: "25 000 KČ · 14 DNÍ", en: "25,000 CZK · 14 DAYS" },
     title: { cs: "14denní pilot na vašich datech", en: "14-Day Pilot on Your Data" },
     desc: {
-      cs: "Postavíme asistivní AI pro 1 proces nad vaším ERP. Pracuje v ostrém provozu a každý výstup schvaluje člověk.",
+      cs: "Postavíme automatizaci pro 1 proces nad systémy, které už máte. Běží přímo v provozu a každý výstup schvaluje člověk.",
       en: "We deploy assistive AI for 1 process over your ERP. It runs live in shadow mode with 1-click human sign-off.",
     },
     output: {

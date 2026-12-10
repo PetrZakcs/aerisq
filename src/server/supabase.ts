@@ -4,12 +4,13 @@ function getServiceKey(): string | null {
   return process.env.SUPABASE_SERVICE_ROLE_KEY || null;
 }
 
-export async function insertRow(table: string, payload: Record<string, unknown>): Promise<void> {
+/** Returns true when the row was saved, false when skipped in local dev (no service key). */
+export async function insertRow(table: string, payload: Record<string, unknown>): Promise<boolean> {
   const key = getServiceKey();
   if (!key) {
     if (process.env.NODE_ENV === 'development') {
-      console.warn(`[Supabase Dev Mock] insertRow called for table "${table}" without SUPABASE_SERVICE_ROLE_KEY.`);
-      return;
+      console.warn(`[Supabase Dev Mock] NOT SAVED: insertRow into "${table}" skipped — SUPABASE_SERVICE_ROLE_KEY is missing in .env.local.`);
+      return false;
     }
     throw new Error('SUPABASE_SERVICE_ROLE_KEY is not set in environment.');
   }
@@ -29,6 +30,7 @@ export async function insertRow(table: string, payload: Record<string, unknown>)
     const text = await res.text().catch(() => '');
     throw new Error(`Supabase insert into ${table} failed: ${res.status} ${text}`);
   }
+  return true;
 }
 
 export async function selectRows<T = Record<string, unknown>>(table: string, query: string): Promise<T[]> {

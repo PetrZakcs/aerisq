@@ -501,13 +501,13 @@ export default function AuditModal({
                     {(isEn
                       ? [
                           "Executive C-Level Keynote (60–90 min)",
-                          "Data Security & On-Premise Governance",
+                          "Data security",
                           "Hands-on Workshop with Prototype on Our Data",
                           "Team Training & Internal Playbooks",
                         ]
                       : [
                           "Exekutivní Keynote pro vedení (60–90 min)",
-                          "Bezpečnost & On-Premise governance",
+                          "Bezpečnost dat",
                           "Hands-on Workshop s prototypem na datech",
                           "Trénink týmu & interní playbooky",
                         ]
@@ -574,6 +574,7 @@ export default function AuditModal({
               <div style={{ display: "flex", flexDirection: "column", gap: 10, marginTop: 4 }}>
                 <button
                   type="submit"
+                  className="aq-cta"
                   disabled={submitting}
                   style={{
                     display: "inline-flex",
@@ -595,7 +596,7 @@ export default function AuditModal({
                 >
                   {submitting
                     ? (isEn ? "Submitting inquiry..." : "Odesílám poptávku...")
-                    : (isEn ? "Continue to Calendar & Select Slot →" : "Pokračovat na výběr termínu v kalendáři →")}
+                    : <>{isEn ? "Continue to calendar" : "Pokračovat na výběr termínu"} <i aria-hidden="true">→</i></>}
                 </button>
 
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: 6, marginTop: 4, paddingTop: 10, borderTop: "1px solid rgba(12, 12, 13, 0.08)" }}>

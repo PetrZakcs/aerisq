@@ -1681,6 +1681,11 @@
                         <option value="qualified">✅ Kvalifikováno</option>
                         <option value="resolved">🏁 Vyřešeno</option>
                         <option value="not_interested">❌ Nezájem</option>
+                      <option value="call_booked">📅 Hovor domluven</option>
+                      <option value="sketch_sent">✉️ Náčrt poslán</option>
+                      <option value="pilot">🚀 Pilot</option>
+                      <option value="won">🏁 Vyhráno</option>
+                      <option value="lost">❌ Ztraceno</option>
                       </select>
                     </div>
                   </sc-for>
@@ -1691,7 +1696,7 @@
         </div>
         <div>
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px">
-            <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;letter-spacing:.04em">AUDIT REQUESTS ({{ auditRequests.length }})</div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;letter-spacing:.04em">POPTÁVKY · VŠECHNY FORMULÁŘE ({{ auditRequests.length }})</div>
             <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;flex:1;justify-content:flex-end">
               <input placeholder="🔍 Hledat v leadech (jméno, firma, e-mail, tel, web)..." value="{{ leadSearchQuery }}" onChange="{{ setLeadSearchQuery }}" style="{{ inputStyle }};min-width:240px;max-width:380px;flex:1;padding:8px 12px;font-size:12px" />
               <button onClick="{{ exportLeadsToCsv }}" style="background:transparent;border:1px solid rgba(255,255,255,.14);color:#a1a1aa;border-radius:4px;padding:8px 14px;font-family:'JetBrains Mono',monospace;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px">📥 Export CSV</button>
@@ -1719,6 +1724,9 @@
                       <div><strong style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a">WEB:</strong> <span style="font-size:13px;color:#fafafa;display:block">{{ lead.website }}</span></div>
                     </sc-if>
                     <div><strong style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a">JAZYK:</strong> <span style="font-size:13px;color:#fafafa;display:block">{{ lead.lang }}</span></div>
+                    <sc-if value="{{ lead.hasSource }}" hint-placeholder-val="{{ false }}">
+                      <div><strong style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a">ZDROJ:</strong> <span style="font-size:13px;color:#fafafa;display:block">{{ lead.sourceLabel }}</span></div>
+                    </sc-if>
                   </div>
 
                   <sc-if value="{{ lead.hasQualification }}" hint-placeholder-val="{{ false }}">
@@ -1780,53 +1788,6 @@
               </details>
             </sc-for>
           </div>
-        </div>
-        <div>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-            <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399;letter-spacing:.04em">// DEMO LEADS — E-COMMERCE &amp; SEKTORY ({{ demoLeads.length }})</div>
-          </div>
-          <sc-if value="{{ hasNoDemoLeads }}" hint-placeholder-val="{{ false }}">
-            <div style="padding:20px;border:1px dashed rgba(255,255,255,.12);border-radius:6px;text-align:center;color:#71717a;font-size:13px">
-              Zatím žádné demo poptávky z interaktivních scénářů (E-commerce / Hospitality).
-            </div>
-          </sc-if>
-          <sc-if value="{{ hasDemoLeads }}" hint-placeholder-val="{{ true }}">
-            <div style="display:flex;flex-direction:column;gap:10px">
-              <sc-for list="{{ demoLeads }}" as="dl" hint-placeholder-count="2">
-                <div style="border:1px solid rgba(255,255,255,.1);border-radius:6px;background:#0a0a0a;padding:16px 20px">
-                  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px">
-                    <div>
-                      <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap">
-                        <h3 style="margin:0;font-size:15px;color:#fafafa">{{ dl.companyOrName }}</h3>
-                        <sc-if value="{{ dl.hasPlatform }}" hint-placeholder-val="{{ true }}">
-                          <span style="font-family:'JetBrains Mono',monospace;font-size:10px;padding:2px 8px;border-radius:4px;background:rgba(52,211,153,.15);color:#34d399;border:1px solid rgba(52,211,153,.3)">{{ dl.ecom_platform }}</span>
-                        </sc-if>
-                        <sc-if value="{{ dl.calendly_booked }}" hint-placeholder-val="{{ true }}">
-                          <span style="font-family:'JetBrains Mono',monospace;font-size:10px;padding:2px 8px;border-radius:4px;background:rgba(96,165,250,.15);color:#60a5fa;border:1px solid rgba(96,165,250,.3)">✓ CALENDLY REZERVOVÁNO</span>
-                        </sc-if>
-                      </div>
-                      <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#a1a1aa;display:flex;gap:12px;flex-wrap:wrap">
-                        <sc-if value="{{ dl.hasName }}" hint-placeholder-val="{{ true }}"><span>👤 {{ dl.name }}</span></sc-if>
-                        <sc-if value="{{ dl.hasEmail }}" hint-placeholder-val="{{ true }}"><span>✉ {{ dl.email }}</span></sc-if>
-                        <sc-if value="{{ dl.hasPhone }}" hint-placeholder-val="{{ true }}"><span>📞 {{ dl.phone }}</span></sc-if>
-                        <sc-if value="{{ dl.hasSector }}" hint-placeholder-val="{{ true }}"><span>🏷 Sektor: {{ dl.sector }}</span></sc-if>
-                        <span style="color:#71717a">{{ dl.created_at }}</span>
-                      </div>
-                      <sc-if value="{{ dl.hasRoiContext }}" hint-placeholder-val="{{ false }}">
-                        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#fbbf24;margin-top:6px">📊 {{ dl.roi_context }}</div>
-                      </sc-if>
-                      <sc-if value="{{ dl.hasDetails }}" hint-placeholder-val="{{ false }}">
-                        <div style="font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#38bdf8;margin-top:6px;line-height:1.5;background:rgba(56,189,248,.08);padding:6px 10px;border-radius:4px;border:1px solid rgba(56,189,248,.2)">📋 {{ dl.details }}</div>
-                      </sc-if>
-                    </div>
-                    <div style="display:flex;align-items:center;gap:8px">
-                      <button onClick="{{ dl.onDelete }}" style="background:transparent;border:1px solid rgba(248,113,113,.3);color:#f87171;border-radius:4px;padding:4px 10px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer">Smazat</button>
-                    </div>
-                  </div>
-                </div>
-              </sc-for>
-            </div>
-          </sc-if>
         </div>
         <div>
           <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#71717a;letter-spacing:.04em;margin-bottom:12px">NEWSLETTER SUBSCRIBERS ({{ newsletterSubs.length }})</div>
@@ -3155,8 +3116,38 @@ const LEAD_STATUS_META = {
   contacted: { label: '📞 Kontaktováno', bg: 'rgba(52,211,153,.12)', fg: '#34d399' },
   qualified: { label: '✅ Kvalifikováno', bg: 'rgba(52,211,153,.12)', fg: '#34d399' },
   resolved: { label: '🏁 Vyřešeno', bg: 'rgba(255,255,255,.06)', fg: '#71717a' },
-  not_interested: { label: '❌ Nezájem', bg: 'rgba(248,113,113,.12)', fg: '#f87171' }
+  not_interested: { label: '❌ Nezájem', bg: 'rgba(248,113,113,.12)', fg: '#f87171' },
+  // Statuses written by the new admin (/admin, 10 Dec 2026)
+  call_booked: { label: '📅 Hovor domluven', bg: 'rgba(52,211,153,.12)', fg: '#34d399' },
+  sketch_sent: { label: '✉️ Náčrt poslán', bg: 'rgba(52,211,153,.12)', fg: '#34d399' },
+  pilot: { label: '🚀 Pilot', bg: 'rgba(52,211,153,.18)', fg: '#34d399' },
+  won: { label: '🏁 Vyhráno', bg: 'rgba(255,255,255,.06)', fg: '#71717a' },
+  lost: { label: '❌ Ztraceno', bg: 'rgba(248,113,113,.12)', fg: '#f87171' }
 };
+// Web-form inquiries live in `demo_leads`; they are merged into the same lead list as
+// `audit_requests` so status, notes, assignment and the sales panel work for both (10 Dec 2026).
+const DEMO_SECTOR_LABELS = {
+  hospitality_case_study: 'Hotel a resort',
+  developer_case_study: 'Developer',
+  surface_dispatch_case_study: 'Renovace povrchů',
+  ecommerce_case_study: 'E-shop',
+  manufacturing_case_study: 'Výroba',
+  enterprise_audit: 'Firemní software',
+  general: 'Obecná'
+};
+function normalizeDemoLead(dl) {
+  const source = [dl.utm_source, dl.utm_medium, dl.utm_campaign].filter(Boolean).join(' / ');
+  return {
+    ...dl,
+    _table: 'demo_leads',
+    status: dl.status || 'new',
+    focus: DEMO_SECTOR_LABELS[dl.sector] || dl.sector || 'Web',
+    budget: source ? 'Reklama: ' + source : 'Web (bez reklamy)',
+    problem: [dl.details, dl.roi_context].filter(Boolean).join('\n'),
+    sourceLabel: (dl.calendly_booked ? '✓ Termín v Calendly · ' : '') + 'Webový formulář' + (source ? ' · ' + source : '')
+  };
+}
+
 const LEAD_KANBAN_STATUSES = [
   { key: 'new', label: '🆕 Nová' },
   { key: 'contacted', label: '📞 Kontaktováno' },
@@ -3681,9 +3672,10 @@ info@aerisq.cz`;
     }
 
     try {
+      const vipSession = await this.ensureFreshSession();
       const res = await fetch(apiEndpoint, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${vipSession?.access_token || ''}` },
         body: JSON.stringify({
           to,
           client: calc.client,
@@ -4616,11 +4608,14 @@ info@aerisq.cz`;
     if (!ok) this.loadAll(this.state.session);
   };
 
+  // Which table a lead row lives in (audit_requests or demo_leads, see normalizeDemoLead).
+  leadTable = (id) => (this.state.auditRequests.find(a => a.id === id)?._table) || 'audit_requests';
+
   updateLeadStatus = async (id, status) => {
     this.setState(s => ({
       auditRequests: s.auditRequests.map(a => a.id === id ? { ...a, status } : a)
     }));
-    const ok = await this.mutate('PATCH', `/rest/v1/audit_requests?id=eq.${id}`, { status });
+    const ok = await this.mutate('PATCH', `/rest/v1/${this.leadTable(id)}?id=eq.${id}`, { status });
     if (!ok) this.loadAll(this.state.session);
   };
 
@@ -4628,7 +4623,7 @@ info@aerisq.cz`;
     this.setState(s => ({
       auditRequests: s.auditRequests.map(a => a.id === id ? { ...a, notes } : a)
     }));
-    const ok = await this.mutate('PATCH', `/rest/v1/audit_requests?id=eq.${id}`, { notes });
+    const ok = await this.mutate('PATCH', `/rest/v1/${this.leadTable(id)}?id=eq.${id}`, { notes });
     if (!ok) this.loadAll(this.state.session);
   };
 
@@ -4644,8 +4639,9 @@ info@aerisq.cz`;
   // enough here; these aren't actions someone stumbles into from a single click).
   deleteLead = async (id) => {
     if (!window.confirm('Opravdu trvale smazat tuto poptávku? Tuto akci nelze vrátit.')) return;
-    const ok = await this.mutate('DELETE', `/rest/v1/audit_requests?id=eq.${id}`);
-    if (ok) this.logAudit('delete_lead', 'audit_requests', id);
+    const table = this.leadTable(id);
+    const ok = await this.mutate('DELETE', `/rest/v1/${table}?id=eq.${id}`);
+    if (ok) this.logAudit('delete_lead', table, id);
     this.loadAll(this.state.session);
   };
 
@@ -4667,7 +4663,7 @@ info@aerisq.cz`;
   // isn't rendered for a sales-role viewer, and RLS's sales_own_* policies wouldn't let a sales
   // row change assigned_to to anyone but itself anyway).
   updateLeadAssignment = async (id, repId) => {
-    await this.mutate('PATCH', `/rest/v1/audit_requests?id=eq.${id}`, { assigned_to: repId || null });
+    await this.mutate('PATCH', `/rest/v1/${this.leadTable(id)}?id=eq.${id}`, { assigned_to: repId || null });
     this.loadAll(this.state.session);
   };
   updateClientAssignment = async (id, repId) => {
@@ -4746,7 +4742,7 @@ info@aerisq.cz`;
       const createdClient = Array.isArray(data) && data.length > 0 ? data[0] : null;
 
       // Mark lead status as resolved/converted
-      await this.mutate('PATCH', `/rest/v1/audit_requests?id=eq.${leadId}`, { status: 'resolved' });
+      await this.mutate('PATCH', `/rest/v1/${this.leadTable(leadId)}?id=eq.${leadId}`, { status: 'resolved' });
 
       if (createdClient?.id) {
         this.logAudit('convert_lead_to_client', 'clients', createdClient.id);
@@ -4908,7 +4904,7 @@ info@aerisq.cz`;
     // policy — see SETUP.md), so whichever row's email matches this session is "me", regardless of
     // how many rows came back (one for sales, all of them for admin/editor).
     const userEmail = (session?.email || '').toLowerCase().trim();
-    const isSuperAdminEmail = ['petr@aerisq.tech', 'petr@aerisq.cz', 'info@aerisq.cz', 'info@aerisq.tech'].includes(userEmail);
+    const isSuperAdminEmail = ['petr@aerisq.cz'].includes(userEmail);
     const me = team.find(t => (t.email || '').toLowerCase().trim() === userEmail);
     const derivedRole = me?.role || (isSuperAdminEmail ? 'super_admin' : (this.state.myRole || 'admin'));
     const milestonesByProject = {};
@@ -4931,7 +4927,9 @@ info@aerisq.cz`;
     const ceo = cmsData.ceo_tools || {};
 
     this.setState({
-      auditRequests: audit, newsletterSubs: newsletter, applications: apps, bookings, demoLeads: demoLeadsRows || [],
+      auditRequests: [...(audit || []).map(a => ({ ...a, _table: 'audit_requests' })), ...(demoLeadsRows || []).map(normalizeDemoLead)]
+        .sort((x, y) => new Date(y.created_at || 0) - new Date(x.created_at || 0)),
+      newsletterSubs: newsletter, applications: apps, bookings, demoLeads: demoLeadsRows || [],
       clients, projects, milestonesByProject, invoicesByProject, documents: docs, messagesByProject, projectTeamByProject, weeklyUpdatesByProject, projectReportsByProject,
       blogPosts: blog, caseStudiesList: cases, jobRoles: roles.length > 0 ? roles : this.state.jobRoles, teamMembers: team,
       repRewards: rewards, myRole: derivedRole, myTeamMemberId: me?.id || null,
@@ -4986,7 +4984,7 @@ info@aerisq.cz`;
       try {
         localStorage.setItem('aerisq_superadmin_auth', JSON.stringify({
           isSuperAdmin: true,
-          email: session?.email || 'petr@aerisq.tech',
+          email: session?.email || 'petr@aerisq.cz',
           name: me?.full_name || 'Tým AerisQ (Super Admin)',
           role: 'super_admin',
           unlockedAt: Date.now()
@@ -5029,7 +5027,7 @@ info@aerisq.cz`;
 
   updateUserRole = async (id, role) => {
     const s = this.state;
-    const isSuperAdmin = s.myRole === 'super_admin' || s.session?.email === 'info@aerisq.cz' || s.session?.email === 'info@aerisq.tech';
+    const isSuperAdmin = s.myRole === 'super_admin' || (s.session?.email || '').toLowerCase().trim() === 'petr@aerisq.cz';
     if (role === 'super_admin' && !isSuperAdmin) {
       this.showToast('⚠️ Pouze Super Admin může povýšit uživatele na roli Super Admin.');
       return;
@@ -7236,7 +7234,7 @@ Vygenerováno z AerisQ Enterprise OS · https://www.aerisq.cz/admin`;
       mutationError: s.mutationError, dismissMutationError: this.dismissMutationError,
       isSalesRole: s.myRole === 'sales',
       isStaffRole: !!s.session && s.myRole !== 'sales',
-      isSuperAdminRole: s.myRole === 'super_admin' || ['petr@aerisq.tech', 'petr@aerisq.cz', 'info@aerisq.cz', 'info@aerisq.tech'].includes((s.session?.email || '').toLowerCase().trim()),
+      isSuperAdminRole: s.myRole === 'super_admin' || ['petr@aerisq.cz'].includes((s.session?.email || '').toLowerCase().trim()),
       isViewerRole: s.myRole === 'viewer',
       viewerReadonlyClass: s.myRole === 'viewer' ? 'readonly-mode' : '',
       tabs,
@@ -7597,6 +7595,7 @@ Vygenerováno z AerisQ Enterprise OS · https://www.aerisq.cz/admin`;
           statusBadgeLabel: statusMeta.label,
           statusBadgeStyle: `font-family:'JetBrains Mono',monospace;font-size:10px;padding:2px 8px;border-radius:10px;background:${statusMeta.bg};color:${statusMeta.fg}`,
           hasPhone: !!a.phone, hasWebsite: !!a.website, hasProblem: !!a.problem,
+          hasSource: !!a.sourceLabel,
           qualificationList, hasQualification: qualificationList.length > 0,
           hasRoi,
           // roi_currency is a newer column -- older leads predate it and default to CZK, which
@@ -7640,9 +7639,12 @@ Vygenerováno z AerisQ Enterprise OS · https://www.aerisq.cz/admin`;
           status: a.status || 'new',
           role_interest: a.role_interest || '—',
           comp_expectation: a.comp_expectation || '—',
-          hasCv: !!(a.cv_link && a.cv_link.trim().length > 0),
-          noCv: !(a.cv_link && a.cv_link.trim().length > 0),
-          hasLinkedin: !!a.linkedin,
+          // Only http(s) links may reach an <a href> (older rows could hold javascript: URLs).
+          cv_link: /^https?:\/\//i.test((a.cv_link || '').trim()) ? a.cv_link.trim() : '',
+          linkedin: /^https?:\/\//i.test((a.linkedin || '').trim()) ? a.linkedin.trim() : '',
+          hasCv: /^https?:\/\//i.test((a.cv_link || '').trim()),
+          noCv: !/^https?:\/\//i.test((a.cv_link || '').trim()),
+          hasLinkedin: /^https?:\/\//i.test((a.linkedin || '').trim()),
           hasWhyUs: !!a.why_us,
           hasMessage: !!a.message,
           notes: notesValue,

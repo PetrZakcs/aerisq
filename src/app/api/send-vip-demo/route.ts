@@ -3,6 +3,7 @@ import { sendEmail } from '@/server/resend';
 import { escapeHtml } from '@/server/text';
 import { checkRateLimit } from '@/server/rateLimit';
 import { validateRequestSecurity } from '@/server/security';
+import portalAuth from '@/server/legacyLib/portalAuth';
 
 interface SendVipDemoBody {
   to: string;
@@ -13,11 +14,11 @@ interface SendVipDemoBody {
   expDateStr: string;
 }
 
-const CORS_HEADERS = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Methods': 'POST, OPTIONS',
-  'Access-Control-Allow-Headers': 'Content-Type, Authorization',
-};
+// Same-origin only: the admin calls this from our own domain, so no CORS opening is needed.
+const CORS_HEADERS = {};
+
+// Only links to our own demo pages may be sent, so the endpoint can't mail arbitrary (phishing) links.
+const DEMO_URL = /^https:\/\/(www\.)?aerisq\.cz\/demo\/[a-z0-9-]+\.html\?/i;
 
 function jsonWithCors(data: unknown, init?: { status?: number }) {
   return NextResponse.json(data, {
@@ -37,6 +38,15 @@ export async function POST(request: Request) {
   const securityError = validateRequestSecurity(request);
   if (securityError) return securityError;
 
+  // Staff only: without this anyone could make AerisQ send branded e-mails to any address.
+  const caller = await portalAuth.getCallerStaff(
+    { headers: { authorization: request.headers.get('authorization') || '' } },
+    ['super_admin', 'admin', 'editor', 'sales'],
+  );
+  if (!caller) {
+    return jsonWithCors({ error: 'not_authenticated', message: 'Přihlaste se do adminu.' }, { status: 401 });
+  }
+
   if (!(await checkRateLimit(request, 'send-vip-demo'))) {
     return jsonWithCors({ error: 'rate_limited', message: 'Příliš mnoho požadavků. Zkuste to za chvíli.' }, { status: 429 });
   }
@@ -54,7 +64,7 @@ export async function POST(request: Request) {
     return jsonWithCors({ error: 'invalid_email', message: 'Zadejte platnou e-mailovou adresu příjemce.' }, { status: 400 });
   }
 
-  if (!url || typeof url !== 'string' || !url.startsWith('http')) {
+  if (!url || typeof url !== 'string' || !DEMO_URL.test(url)) {
     return jsonWithCors({ error: 'invalid_url', message: 'Neplatný odkaz na demo.' }, { status: 400 });
   }
 
@@ -135,7 +145,7 @@ export async function POST(request: Request) {
               </table>
 
               <p style="font-size:13.5px;color:#a1a1aa;margin-bottom:20px;">
-                V ukázce uvidíte konkrétní automatizované postupy a algoritmy nasazené v ostrém provozu. Žádná data z ukázky nemusíte nikam zadávat ani stahovat žádný software.
+                V ukázce uvidíte konkrétní automatizované postupy a postupy, které běží u našich klientů. Žádná data z ukázky nemusíte nikam zadávat ani stahovat žádný software.
               </p>
 
               <p style="font-size:13.5px;color:#a1a1aa;">

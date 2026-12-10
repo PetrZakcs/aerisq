@@ -277,7 +277,7 @@ export default function SurfaceDispatchDemo({ lang }: { lang: Lang }) {
                 <span style={{ fontFamily: "'Geist Mono', monospace" }}>{text(scenario.deductions)}</span>
               </div>
               <div style={{ display: "flex", justifyContent: "space-between", padding: "6px 0", borderBottom: "1px solid rgba(12, 12, 13,0.06)" }}>
-                <span>Reálná výměra díla (3D LiDAR):</span>
+                <span>Skutečná výměra (letecké 3D měření):</span>
                 <span style={{ fontFamily: "'Geist Mono', monospace", color: "#047857", fontWeight: 800, fontSize: 15 }}>{scenario.realArea3D} m²</span>
               </div>
               <div style={{ display: "flex", justifyContent: "space-between", padding: "6px 0", borderBottom: "1px solid rgba(12, 12, 13,0.06)" }}>
@@ -370,7 +370,7 @@ export default function SurfaceDispatchDemo({ lang }: { lang: Lang }) {
                 fontWeight: 600,
               }}
             >
-              {isEn ? "LIVE IN PRODUCTION" : "OSTRÝ PROVOZ"}
+              {isEn ? "LIVE" : "V PROVOZU"}
             </span>
           </div>
 
@@ -413,7 +413,7 @@ export default function SurfaceDispatchDemo({ lang }: { lang: Lang }) {
                   transition: "all .15s ease",
                 }}
               >
-                3D LiDAR Mesh
+                3D model
               </button>
               <button
                 type="button"
@@ -710,10 +710,10 @@ export default function SurfaceDispatchDemo({ lang }: { lang: Lang }) {
                             ? isPhotoHud
                               ? isEn
                                 ? "Real Site Photograph + Calibrated 3D LiDAR Projection"
-                                : "Reálná fotografie objektu + Kalibrovaná 3D LiDAR projekce"
+                                : "Fotka domu + letecké 3D měření"
                               : isEn
                                 ? "LiDAR DMP 1G Surface Mesh + Cadastral Polygon (True 3D Surface)"
-                                : "LiDAR DMP 1G Model povrchu + Katastrální polygon (Reálná 3D plocha)"
+                                : "Letecké 3D měření + hranice z katastru (skutečná plocha)"
                             : isEn
                               ? "Standard 2D Cadastral Footprint (Underestimated Flat Area)"
                               : "Standardní 2D půdorys z katastru (Podstřelená plochá výměra)"}
@@ -1100,7 +1100,7 @@ export default function SurfaceDispatchDemo({ lang }: { lang: Lang }) {
 
                               {/* Ridge label above photo */}
                               <text x="290" y="24" fill="#0c0c0d" fontSize="11" fontFamily="'Geist Mono', monospace" fontWeight="700">
-                                Hřeben střechy: 284 m n.m. (ČÚZK DMP 1G)
+                                Hřeben střechy: 284 m n.m.
                               </text>
                             </g>
                           ) : (
@@ -1782,7 +1782,7 @@ export default function SurfaceDispatchDemo({ lang }: { lang: Lang }) {
             </div>
 
             <div>
-              <dt>{isEn ? "3D LiDAR Area (DMP 1G)" : "Reálná 3D plocha (LiDAR DMP 1G)"}</dt>
+              <dt>{isEn ? "True 3D area" : "Skutečná plocha se sklonem"}</dt>
               <dd className="gi-fact is-flag" style={{ color: "#047857", fontWeight: 700 }}>
                 {scenario.realArea3D} m² ({scenario.pitchAngle > 0 ? `sklon ${scenario.pitchAngle}°` : "sklon 2,0°"})
               </dd>

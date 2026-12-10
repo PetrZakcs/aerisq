@@ -77,7 +77,7 @@ export const articles: Article[] = [
       },
       {
         type: "p",
-        text: "Data hostů přitom nemusí opustit kontrolu hotelu: nepoužívají se k trénování veřejných modelů a podle potřeby může systém běžet i na vlastním serveru.",
+        text: "Data hostů přitom nemusí opustit kontrolu hotelu: nepoužívají se k trénování veřejných modelů.",
       },
     ],
   },

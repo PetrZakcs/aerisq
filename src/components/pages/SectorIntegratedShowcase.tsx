@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { Lang } from "@/lib/i18n";
 import SectorDemo, { type DemoSector } from "@/components/SectorDemo";
 import GuestInboxDemo from "@/components/GuestInboxDemo";
@@ -14,13 +14,22 @@ export type ShowcaseSector = DemoSector | "dispatch";
 interface SectorIntegratedShowcaseProps {
   sector: ShowcaseSector;
   lang: Lang;
+  initialRealTab?: "cadastre" | "site3d";
 }
 
-export default function SectorIntegratedShowcase({ sector, lang }: SectorIntegratedShowcaseProps) {
+export default function SectorIntegratedShowcase({
+  sector,
+  lang,
+  initialRealTab = "cadastre",
+}: SectorIntegratedShowcaseProps) {
   const isEn = lang === "en";
 
   // Tab state for sectors with multi-view demonstrations
-  const [realTab, setRealTab] = useState<"cadastre" | "site3d">("cadastre");
+  const [realTab, setRealTab] = useState<"cadastre" | "site3d">(initialRealTab);
+
+  useEffect(() => {
+    setRealTab(initialRealTab);
+  }, [initialRealTab]);
   const [mfgTab, setMfgTab] = useState<"drawing" | "twin3d">("drawing");
   const [ecomTab, setEcomTab] = useState<"returns" | "warehouse3d">("returns");
 
@@ -330,7 +339,7 @@ export default function SectorIntegratedShowcase({ sector, lang }: SectorIntegra
                 transition: "all .15s ease",
               }}
             >
-              {isEn ? "1. Self-Service Returns & Invoicing" : "1. Samoobslužné vratky & ERP fakturace"}
+              {isEn ? "1. Self-Service Returns & Invoicing" : "1. Samoobslužné vratky & fakturace"}
             </button>
             <button
               type="button"

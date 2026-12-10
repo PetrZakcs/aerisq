@@ -3,11 +3,11 @@
 import { useEffect, useState, useRef } from "react";
 import Link from "@/components/LangLink";
 import type { getDictionary, Lang } from "@/lib/i18n";
-import { attributionNote, captureUtm, onCalendlyBooked, postToApi, trackEvent } from "@/lib/auditFunnel";
+import { attributionNote, captureUtm, currentVariant, onCalendlyBooked, postToApi, trackEvent } from "@/lib/auditFunnel";
 
 const accent = "#047857";
 
-type SectorKey = "mfg" | "hospitality" | "ecommerce" | "realestate" | "general";
+type SectorKey = "mfg" | "hospitality" | "ecommerce" | "realestate" | "brokers" | "surface" | "general";
 
 interface SectorConfig {
   key: SectorKey;
@@ -40,29 +40,29 @@ const SECTOR_CONFIGS: Record<Lang, Record<SectorKey, SectorConfig>> = {
     hospitality: {
       key: "hospitality",
       label: "Hotelnictví & Gastro",
-      badge: "HOTELNICTVÍ & REZORTY · PROVOZNÍ AUTOMATIZACE",
+      badge: "Hotelnictví & Resorty · 20min konzultace",
       dbSector: "hospitality_case_study",
-      needQuestion: "Co chcete vyřešit jako první?",
+      needQuestion: "Co chcete v hotelu vyřešit jako první?",
       needs: [
-        "Rezervace a obsazenost bez OTAs",
-        "Automatická komunikace s hosty",
-        "Obsluha restaurace a sklad",
-        "Manažerský reporting tržeb",
+        "Rychlé odpovědi hostům v 5 jazycích",
+        "Svatby a akce (hovory a e-maily v jedné kartě akce)",
+        "Přehled půjčeného majetku a skladu",
+        "Dodací listy z fotky a plán směn",
       ],
-      sizeQuestion: "Jak velký je váš hotel či rezort?",
-      sizes: ["Do 15 pokojů", "15–50 pokojů", "50+ pokojů / řetězec"],
+      sizeQuestion: "Jak velký je váš hotel či resort?",
+      sizes: ["Do 15 pokojů", "15–35 pokojů", "35+ pokojů / řetězec"],
     },
     ecommerce: {
       key: "ecommerce",
       label: "E-commerce & Logistika",
-      badge: "E-COMMERCE & LOGISTIKA · AUTOMATIZACE SKLADU",
+      badge: "E-commerce & Sklady · 20min konzultace",
       dbSector: "ecommerce_case_study",
-      needQuestion: "Co chcete vyřešit jako první?",
+      needQuestion: "Co chcete na e-shopu vyřešit jako první?",
       needs: [
-        "Automatizace vratek a reklamací",
-        "24/7 AI zákaznická podpora",
-        "Předpověď zásob a nákup",
-        "Integrace ERP a e-shopu",
+        "Samoobslužné vratky a dobropisy",
+        "Popisy a fotky z ceníků dodavatelů",
+        "Párování plateb a fakturace",
+        "Expedice a štítky dopravců",
       ],
       sizeQuestion: "Měsíční objem objednávek?",
       sizes: ["Do 500 objednávek", "500–3 000 objednávek", "3 000+ objednávek"],
@@ -70,17 +70,48 @@ const SECTOR_CONFIGS: Record<Lang, Record<SectorKey, SectorConfig>> = {
     realestate: {
       key: "realestate",
       label: "Reality & Development",
-      badge: "REALITY & DEVELOPMENT · INVESTIČNÍ SYSTÉM",
+      badge: "Reality & Development · 20min konzultace",
       dbSector: "developer_case_study",
-      needQuestion: "Co chcete vyřešit jako první?",
+      needQuestion: "Co chcete v developmentu vyřešit jako první?",
       needs: [
-        "Hledání nabídek a výpočet marže",
-        "Náklady a průběh staveb",
-        "Nájemníci a platby",
-        "Financování a banka",
+        "Prověrka pozemků před koupí do 2 min",
+        "Stav stavby ve 3D z fotek z mobilu",
+        "Akviziční list a semafor rizik",
+        "Rozpočty, faktury a stavební deník",
       ],
-      sizeQuestion: "Kolik projektů vedete najednou?",
+      sizeQuestion: "Kolik projektů nebo obchodů vedete najednou?",
       sizes: ["1–2 projekty", "3–5 projektů", "6 a více"],
+    },
+    brokers: {
+      key: "brokers",
+      label: "Realitní kanceláře & makléři",
+      badge: "Realitní kanceláře · 20min konzultace",
+      // Same DB sector as developers so existing admin labels and filters keep working.
+      dbSector: "developer_case_study",
+      needQuestion: "Co chcete v realitní kanceláři vyřešit jako první?",
+      needs: [
+        "Výběr vhodných zájemců",
+        "Prověrka listu vlastnictví před náběrem",
+        "Odhad ceny ze skutečných prodejů",
+        "Inzeráty, prohlídky a rezervace",
+      ],
+      sizeQuestion: "Kolik makléřů u vás pracuje?",
+      sizes: ["1–3 makléři", "4–15 makléřů", "16+ makléřů"],
+    },
+    surface: {
+      key: "surface",
+      label: "Renovace povrchů & Terén",
+      badge: "Renovace povrchů & Terén · 20min konzultace",
+      dbSector: "surface_dispatch_case_study",
+      needQuestion: "Co chcete v terénním provozu vyřešit jako první?",
+      needs: [
+        "Přesná 3D výměra střechy do 10 s",
+        "Rychlé cenové nabídky bez výjezdu",
+        "Plánování tras part a příjezdu techniky",
+        "Automatické zálohy a faktury v Pohodě",
+      ],
+      sizeQuestion: "Kolik zakázek měsíčně realizujete?",
+      sizes: ["Do 20 zakázek", "20–60 zakázek", "60+ zakázek"],
     },
     general: {
       key: "general",
@@ -91,7 +122,7 @@ const SECTOR_CONFIGS: Record<Lang, Record<SectorKey, SectorConfig>> = {
       needs: [
         "Automatizace manuální rutiny a přepisů",
         "AI asistenti a automatizace podpory",
-        "Integrace interních systémů a ERP",
+        "Propojení firemních systémů a účetnictví",
         "Vlastní zakázkový AI software",
       ],
       sizeQuestion: "Velikost vašeho týmu / firmy?",
@@ -117,29 +148,29 @@ const SECTOR_CONFIGS: Record<Lang, Record<SectorKey, SectorConfig>> = {
     hospitality: {
       key: "hospitality",
       label: "Hotels & Restaurants",
-      badge: "HOSPITALITY & RESORTS · OPERATIONS COPILOT",
+      badge: "Hotels & Resorts · 20-min consultation",
       dbSector: "hospitality_case_study",
-      needQuestion: "What is your primary bottleneck?",
+      needQuestion: "What would you like to solve first?",
       needs: [
-        "Guest messaging & multilingual inquiries",
-        "Direct bookings without OTA fees",
-        "Dining, delivery notes OCR & inventory",
-        "Seasonal shift rostering & staff coordination",
+        "Fast guest replies in 5 languages",
+        "Weddings & events (calls turned into tasks)",
+        "Equipment lending, maintenance & stock",
+        "Photo stock intake & shift planning",
       ],
       sizeQuestion: "What is the scale of your property?",
-      sizes: ["Up to 15 rooms", "15–50 rooms", "50+ rooms / chain"],
+      sizes: ["Up to 15 rooms", "15–35 rooms", "35+ rooms / chain"],
     },
     ecommerce: {
       key: "ecommerce",
       label: "E-Commerce & Logistics",
-      badge: "E-COMMERCE & WAREHOUSE · LOGISTICS AUTOMATION",
+      badge: "Online Retail & Stock · 20-min consultation",
       dbSector: "ecommerce_case_study",
       needQuestion: "What is your primary bottleneck?",
       needs: [
-        "Automated return and refund management",
-        "24/7 AI customer service copilot",
-        "Stock forecasting & automated purchasing",
-        "ERP, e-commerce & warehouse synchronization",
+        "Self-service returns & credit notes",
+        "Catalogue copy & photos from supplier sheets",
+        "Payment matching & invoicing",
+        "Dispatch & carrier labels",
       ],
       sizeQuestion: "Monthly order volume?",
       sizes: ["Up to 500 orders", "500–3,000 orders", "3,000+ orders"],
@@ -147,17 +178,47 @@ const SECTOR_CONFIGS: Record<Lang, Record<SectorKey, SectorConfig>> = {
     realestate: {
       key: "realestate",
       label: "Real Estate & Development",
-      badge: "REAL ESTATE & DEVELOPMENT · OPERATING SYSTEM",
+      badge: "Real Estate & Dev · 20-min consultation",
       dbSector: "developer_case_study",
-      needQuestion: "What is your primary bottleneck?",
+      needQuestion: "What do you want to solve first?",
       needs: [
-        "Deal sourcing & automated margin calculation",
-        "Construction cost tracking & receipt OCR",
-        "Tenant messaging & rent reconciliation",
-        "Bank financing & cash-flow forecasting",
+        "Plot checks before buying in 2 min",
+        "Live 3D build views from phone photos",
+        "Acquisition memo & risk traffic light",
+        "Budgets, invoices & site diary",
       ],
-      sizeQuestion: "How many projects do you run concurrently?",
+      sizeQuestion: "How many projects or deals do you run?",
       sizes: ["1–2 projects", "3–5 projects", "6+ projects"],
+    },
+    brokers: {
+      key: "brokers",
+      label: "Estate agencies & agents",
+      badge: "Estate agencies · 20-min consultation",
+      dbSector: "developer_case_study",
+      needQuestion: "What do you want to solve first?",
+      needs: [
+        "Picking suitable enquirers",
+        "Title deed check before listing",
+        "Price estimate from real sales",
+        "Listings, viewings & reservations",
+      ],
+      sizeQuestion: "How many agents work with you?",
+      sizes: ["1–3 agents", "4–15 agents", "16+ agents"],
+    },
+    surface: {
+      key: "surface",
+      label: "Surface Restoration & Field",
+      badge: "Surface Restoration · 20-min consultation",
+      dbSector: "surface_dispatch_case_study",
+      needQuestion: "What do you want to speed up in field operations?",
+      needs: [
+        "Exact 3D roof sizing within 10 s",
+        "Fast price quotes without a site visit",
+        "Regional crew routing & truck access checks",
+        "Automated deposits & invoicing in accounting",
+      ],
+      sizeQuestion: "Monthly field jobs?",
+      sizes: ["Up to 20 jobs", "20–60 jobs", "60+ jobs"],
     },
     general: {
       key: "general",
@@ -232,35 +293,35 @@ const SECTOR_METRICS: Record<SectorKey, SectorMetricConfig> = {
   hospitality: {
     needs: [
       {
-        baseHours: 16,
-        shortLabel: { cs: "Přímé rezervace", en: "Direct bookings" },
+        baseHours: 20,
+        shortLabel: { cs: "Recepce v 5 jazycích", en: "5-lang reception" },
         focusHighlight: {
-          cs: "Více přímých rezervací přes vlastní web",
-          en: "More direct bookings through your own website",
+          cs: "Návrhy odpovědí hostům z rezervačního systému (CS, EN, DE, PL, IT) do 3 s jedním klikem",
+          en: "PMS-checked guest reply drafts (EN, CS, DE, PL, IT) in 3 s",
         },
       },
       {
-        baseHours: 22,
-        shortLabel: { cs: "Odpovědi hostům", en: "Guest replies" },
+        baseHours: 18,
+        shortLabel: { cs: "Svatby & akce", en: "Weddings & events" },
         focusHighlight: {
-          cs: "Návrhy odpovědí hostům v 5 jazycích (CS, EN, DE, PL, IT) do 3 s",
-          en: "Guest reply drafts in 5 languages (EN, CS, DE, PL, IT) in under 3 s",
+          cs: "Přepisy hovorů a zpráv rovnou do to-do listů podle lidí a akcí",
+          en: "Call and email transcripts sorted into per-person event to-do lists",
         },
       },
       {
         baseHours: 14,
-        shortLabel: { cs: "OCR dodáků & sklad", en: "Delivery OCR" },
+        shortLabel: { cs: "Majetek & sklad", en: "Assets & stock" },
         focusHighlight: {
-          cs: "Příjemka z papírového dodáku během několika sekund",
-          en: "Stock receipt from a delivery note photo within seconds",
+          cs: "Evidence půjčeného majetku, údržby a stavu zásob bez výmluv",
+          en: "Clear borrowing log, maintenance tracking and inventory visibility",
         },
       },
       {
-        baseHours: 12,
-        shortLabel: { cs: "Manažerský reporting", en: "Daily reporting" },
+        baseHours: 14,
+        shortLabel: { cs: "Kuchyně, dodací listy & směny", en: "Kitchen OCR & shifts" },
         focusHighlight: {
-          cs: "Denní přehled tržeb pro vedení bez ručního skládání",
-          en: "Automated daily night-audit and manager revenue dashboard",
+          cs: "Příjemka z dodacího listu za 5 s a rozpis směn podle obsazenosti",
+          en: "5 s delivery-note OCR into POS stock and occupancy-driven shift plans",
         },
       },
     ],
@@ -269,34 +330,34 @@ const SECTOR_METRICS: Record<SectorKey, SectorMetricConfig> = {
     needs: [
       {
         baseHours: 20,
-        shortLabel: { cs: "Vratky & reklamace", en: "Returns portal" },
+        shortLabel: { cs: "Vratky & dobropisy", en: "Returns & ERP" },
         focusHighlight: {
-          cs: "Samoobslužné nahlášení vratky s kontrolou personálu",
-          en: "Self-service returns portal with human-in-the-loop review",
+          cs: "Samoobslužné vratky s kódem pro dopravce a dobropisem ke schválení",
+          en: "Self-service returns with a carrier code and a credit note for approval",
         },
       },
       {
-        baseHours: 24,
-        shortLabel: { cs: "Zákaznická podpora", en: "Customer care" },
+        baseHours: 22,
+        shortLabel: { cs: "Katalog & feedy", en: "Catalogue & feeds" },
         focusHighlight: {
-          cs: "Návrhy odpovědí na stav zásilky a dostupnost zboží",
-          en: "Reply drafts on order status and stock availability",
+          cs: "Popisy, parametry a fotky z ceníků dodavatelů ke schválení",
+          en: "Copy, attributes and photos from supplier price lists for sign-off",
+        },
+      },
+      {
+        baseHours: 16,
+        shortLabel: { cs: "Platby & faktury", en: "Payments & invoices" },
+        focusHighlight: {
+          cs: "Párování plateb z banky s objednávkami a faktury bez přepisování",
+          en: "Bank payments matched to orders and invoices without retyping",
         },
       },
       {
         baseHours: 14,
-        shortLabel: { cs: "Predikce zásob", en: "Stock forecast" },
+        shortLabel: { cs: "Expedice", en: "Dispatch" },
         focusHighlight: {
-          cs: "Podklady pro nákup a přehled ležáků na skladě",
-          en: "Purchasing input and an overview of slow-moving stock",
-        },
-      },
-      {
-        baseHours: 12,
-        shortLabel: { cs: "ERP & e-shop synchro", en: "ERP integration" },
-        focusHighlight: {
-          cs: "Tisk štítků a synchronizace e-shopu se skladem a ERP",
-          en: "Label printing and store, warehouse and ERP sync",
+          cs: "Návrh: štítky dopravců a plánování expedice",
+          en: "Design: carrier labels and dispatch planning",
         },
       },
     ],
@@ -304,35 +365,107 @@ const SECTOR_METRICS: Record<SectorKey, SectorMetricConfig> = {
   realestate: {
     needs: [
       {
-        baseHours: 18,
-        shortLabel: { cs: "Lustrace & akvizice", en: "Deal analysis" },
+        baseHours: 22,
+        shortLabel: { cs: "Prověrka parcel", en: "Parcel checks" },
         focusHighlight: {
-          cs: "První přehled o parcele z katastru a ISIR během několika minut",
-          en: "First plot overview from the land registry and ISIR in minutes",
+          cs: "ČÚZK, ISIR, záplavy, reliéf, územní plán, sítě a bezpečnost do 2 minut",
+          en: "ČÚZK, ISIR, floods, terrain, zoning, utilities & risk under 2 minutes",
         },
       },
       {
         baseHours: 16,
-        shortLabel: { cs: "Rozpočet & stavby", en: "Construction OCR" },
+        shortLabel: { cs: "Stavby ve 3D", en: "3D site views" },
         focusHighlight: {
-          cs: "Párování faktur subdodavatelů proti položkovému rozpočtu",
-          en: "Subcontractor invoice OCR reconciled against project budget",
+          cs: "Fotky z mobilu proměněné ve 3D pohled aktuální lokality do minuty",
+          en: "Phone photos rendered as an up-to-date 3D site view within 1 minute",
+        },
+      },
+      {
+        baseHours: 16,
+        shortLabel: { cs: "Akviziční list", en: "Deal memo" },
+        focusHighlight: {
+          cs: "Stavebně-inženýrské posouzení a výnosový model připravený pro investory",
+          en: "Civil engineering review and yield model compiled automatically",
         },
       },
       {
         baseHours: 14,
-        shortLabel: { cs: "Správa nájemníků", en: "Tenant billing" },
+        shortLabel: { cs: "Rozpočty a faktury", en: "Budgets & invoices" },
         focusHighlight: {
-          cs: "Automatické párování nájmů a vyúčtování energií",
-          en: "Automated rent matching and annual utility reconciliation",
+          cs: "Nabídky subdodavatelů položku po položce, faktury ke stavbě a hlídání lhůt",
+          en: "Subcontractor quotes line by line, invoices to the site and deadline tracking",
+        },
+      },
+    ],
+  },
+  brokers: {
+    needs: [
+      {
+        baseHours: 14,
+        shortLabel: { cs: "Výběr zájemců", en: "Enquirer ranking" },
+        focusHighlight: {
+          cs: "Každý zájemce vyhodnocený podle financování, shody s nemovitostí a vážnosti zájmu",
+          en: "Every enquirer assessed for financing, fit with the property and seriousness",
+        },
+      },
+      {
+        baseHours: 10,
+        shortLabel: { cs: "Prověrka LV", en: "Title deed check" },
+        focusHighlight: {
+          cs: "Vlastníci, zástavy, břemena a exekuce do 60 s před náběrem",
+          en: "Owners, liens, easements and enforcement within 60 s before the meeting",
+        },
+      },
+      {
+        baseHours: 8,
+        shortLabel: { cs: "Odhad ceny", en: "Price estimate" },
+        focusHighlight: {
+          cs: "Rozpětí ceny ze zapsaných prodejů v okolí, ne z inzerátů",
+          en: "A price range from recorded sales nearby, not from listings",
+        },
+      },
+      {
+        baseHours: 10,
+        shortLabel: { cs: "Inzerát a prohlídky", en: "Listing & viewings" },
+        focusHighlight: {
+          cs: "Text inzerátu ke schválení, prohlídkový den a předvyplněná smlouva",
+          en: "Listing copy for approval, a viewing day and a pre-filled agreement",
+        },
+      },
+    ],
+  },
+  surface: {
+    needs: [
+      {
+        baseHours: 20,
+        shortLabel: { cs: "3D výměra LiDAR", en: "3D LiDAR sizing" },
+        focusHighlight: {
+          cs: "Plocha střechy i se sklonem do 10 s bez měření na místě",
+          en: "True 3D roof surface from ČÚZK & DMP 1G in 10 s without a site visit",
+        },
+      },
+      {
+        baseHours: 18,
+        shortLabel: { cs: "Nabídky na místě", en: "Instant quotes" },
+        focusHighlight: {
+          cs: "Obchodník volá zákazníkovi rovnou s přesnou cenou místo odhadů",
+          en: "Sales reps call clients back immediately with exact 3D-based pricing",
+        },
+      },
+      {
+        baseHours: 16,
+        shortLabel: { cs: "Dispečink & trasy", en: "Crew routing" },
+        focusHighlight: {
+          cs: "Shlukování zakázek po regionech a ověření příjezdu techniky",
+          en: "Regional job batching and rig access checks before dispatch",
         },
       },
       {
         baseHours: 12,
-        shortLabel: { cs: "Cash-flow & banka", en: "Bank cashflow" },
+        shortLabel: { cs: "Zálohy v Pohodě", en: "ERP invoicing" },
         focusHighlight: {
-          cs: "Přehled čerpání úvěru a cash-flow projektu",
-          en: "Loan drawdown schedule and real-time project cash-flow",
+          cs: "Vystavení zálohové faktury a předání protokolů po schválení dispečera",
+          en: "Advance invoices and job sign-off synced to accounting on approval",
         },
       },
     ],
@@ -352,7 +485,7 @@ const SECTOR_METRICS: Record<SectorKey, SectorMetricConfig> = {
         shortLabel: { cs: "AI firemní asistent", en: "Private RAG" },
         focusHighlight: {
           cs: "Vyhledávání nad interními smlouvami v privátním prostředí",
-          en: "Private on-premise RAG assistant over company contracts",
+          en: "Search across internal contracts in a private environment",
         },
       },
       {
@@ -367,7 +500,7 @@ const SECTOR_METRICS: Record<SectorKey, SectorMetricConfig> = {
         baseHours: 16,
         shortLabel: { cs: "Zakázkový software", en: "Bespoke software" },
         focusHighlight: {
-          cs: "Software na míru, doporučené SLA a 100% vlastnictví kódu po zaplacení milníků",
+          cs: "Software na míru, servisní smlouva podle potřeby a kód patří vám po zaplacení milníků",
           en: "Custom-tailored software, recommended SLA, and 100% code ownership on milestone payment",
         },
       },
@@ -439,29 +572,39 @@ const SECTOR_AUDIT_FOCUS: Record<
 > = {
   cs: {
     mfg: {
-      analysis: "Probereme, kolik času dnes technologové a obchodníci tráví naceněním z výkresů a ručním přepisováním do podnikového ERP.",
+      analysis: "Probereme, kolik času dnes technologové a obchodníci tráví naceněním z výkresů a ručním přepisováním do firemního systému.",
       demo: "Ukážeme, jak v praxi funguje vytěžování PDF výkresů, vyhledávání v historických zakázkách a návrh kalkulace materiálu.",
       takeaway: "Posouzení proveditelnosti pro vaše výkresy a výrobní postupy a návrh 14denního pilotu s jasnými parametry úspěchu.",
     },
     hospitality: {
-      analysis: "Zmapujeme rutinní kroky na recepci, v restauraci a ve skladu, které vašim lidem berou čas od hostů a kde vznikají prodlevy.",
-      demo: "Ukážeme fungující systém z resortu: vícejazyčné návrhy odpovědí ověřené v PMS a mobilní čtení dodacích listů.",
-      takeaway: "Návrh integrace na váš stávající PMS (HotelTime, Previo, Mews) bez zásahu do chodu hotelu a přesné zadání 14denního pilotu.",
+      analysis: "Zmapujeme recepci, domlouvání akcí a svateb i evidenci majetku a skladu, kde dnes ztrácíte čas ručním přepisováním.",
+      demo: "Ukážeme systém, který běží v butikovém hotelu: odpovědi v 5 jazycích z rezervačního systému, kartu akce poskládanou z hovorů a e-mailů i příjemku z fotky dodacího listu.",
+      takeaway: "Návrh napojení na váš rezervační systém (HotelTime, Previo, Mews) a jasné zadání 14denního pilotu na jednom provozním úseku.",
     },
     ecommerce: {
-      analysis: "Probereme, kde v zákaznické péči, vratkách a expedici vzniká nejvíc manuálního přepisování, dotazů na stav a chyb.",
-      demo: "Ukážeme fungující samoobslužný portál a automatizovanou asistenci napojenou na e-shop a sklad z reálného provozu.",
-      takeaway: "Konkrétní plán propojení s vaším e-shopem, skladem a ERP a orientační vyčíslení časové a finanční úspory.",
+      analysis: "Probereme, kde ve vratkách, platbách a katalogu vzniká nejvíc ručního přepisování.",
+      demo: "Ukážeme, co jsme v e-shopu spustili: samoobslužné vratky s dobropisem ke schválení, párování plateb a popisy a fotky produktů z ceníků dodavatelů.",
+      takeaway: "Konkrétní plán propojení s vaším e-shopem, skladem a účetnictvím a návrh pilotu na vybrané agendě.",
     },
     realestate: {
-      analysis: "Zmapujeme, jak dnes řešíte prověrky parcel, rozpočty staveb či nájemní smlouvy a kde akviziční i technický tým ztrácí nejvíc hodin.",
-      demo: "Ukážeme vám na reálných projektech, jak v ostrém provozu funguje katastrální prověrka z ČÚZK, 3D stavby z fotek a vytěžování dokumentů.",
-      takeaway: "Řekneme na rovinu, zda má u vás automatizace smysl, jak by vypadalo napojení do stávajícího ERP a jaký 1 modul otestovat v pilotu.",
+      analysis: "Zmapujeme, kolik hodin trávíte prověřováním parcel (ČÚZK, ISIR, záplavy, sítě) a dohledem nad rozpracovanými stavbami.",
+      demo: "Ukážeme systém, který developer používá: prověrku pozemku v sedmi okruzích do 2 minut a 3D pohled na stavbu z běžných fotek z mobilu.",
+      takeaway: "Návrh napojení na vaše rozpočty, účetnictví a podklady a výběr jedné části pro 14denní pilot.",
+    },
+    brokers: {
+      analysis: "Projdeme, kolik času makléři tráví odpovídáním zájemcům, prověrkou listu vlastnictví, odhadem ceny a domlouváním prohlídek.",
+      demo: "Ukážeme systém, který běží v realitní kanceláři: zájemce seřazené podle vhodnosti, prověrku nemovitosti do minuty a odhad ceny ze skutečných prodejů.",
+      takeaway: "Návrh napojení na vaše portály a systém pro klienty a výběr jedné části pro 14denní pilot.",
+    },
+    surface: {
+      analysis: "Probereme, jak dnes měříte plochy střech a fasád, nacenění pro zákazníky a plánování tras montážních part.",
+      demo: "Ukážeme systém, který běžel celou sezónu: výměru střechy z 3D dat do 10 s, týdenní plán part a zakázku od zálohy po doplatek.",
+      takeaway: "Ověříme přesnost výpočtů na vašich zakázkách a připravíme rozsah 14denního pilotu pro dispečink.",
     },
     general: {
       analysis: "Zmapujeme administrativní procesy, kde vaši lidé tráví hodiny ručním přepisováním dat mezi tabulkami, e-maily a dokumenty.",
-      demo: "Ukážeme reálná řešení z provozu: privátní asistenty nad firemními PDF, OCR smluv a automatické validační pipeline.",
-      takeaway: "Řekneme na rovinu, zda má AI smysl, jak nastavit bezpečnost (on-premise / privátní cloud) a navrhneme rozsah 14denního pilotu.",
+      demo: "Ukážeme reálná řešení z provozu: asistenty nad firemními dokumenty, čtení smluv a automatickou kontrolu dat.",
+      takeaway: "Řekneme na rovinu, zda má AI smysl, jak ochránit vaše data, a navrhneme rozsah 14denního pilotu.",
     },
   },
   en: {
@@ -471,53 +614,105 @@ const SECTOR_AUDIT_FOCUS: Record<
       takeaway: "Feasibility assessment for your drawing formats and workflows, plus a 14-day pilot proposal with clear acceptance criteria.",
     },
     hospitality: {
-      analysis: "We map repetitive admin across front desk, dining, and inventory that takes your staff away from guests.",
-      demo: "We walk through a live resort production system: multilingual reply drafts checked in the PMS and mobile delivery note OCR.",
-      takeaway: "PMS integration blueprint for your existing property software with zero disruption to guest experience, plus a clear pilot scope.",
+      analysis: "We map front-desk messaging, wedding & event coordination, and asset/stock workflows where hours disappear into manual notes.",
+      demo: "We walk through our live resort system: 5-language PMS reply drafts, call-to-todo event lists, and delivery-note OCR.",
+      takeaway: "PMS integration blueprint for your existing property software with zero guest disruption, plus a focused 14-day pilot scope.",
     },
     ecommerce: {
-      analysis: "We review where customer support, returns, and fulfillment generate the most manual retyping and delayed responses.",
-      demo: "We demonstrate live self-service returns and operational support connected to e-commerce and WMS.",
-      takeaway: "Direct API integration plan with your store, warehouse, and ERP, plus estimated time and cost savings.",
+      analysis: "We review where returns, payments and the catalogue cause the most manual retyping.",
+      demo: "We show what we launched at an online store: self-service returns with credit notes for approval, payment matching, and product copy and photos from supplier price lists.",
+      takeaway: "Direct API integration plan with your store, warehouse, and ERP, plus a 14-day pilot proposal.",
     },
     realestate: {
-      analysis: "We map how your team handles site screening, construction budgets, and leases to pinpoint where hours are lost.",
-      demo: "We walk you through real production systems: cadastral screening, 3D site tracking from mobile photos, and automated document extraction.",
-      takeaway: "Honest feasibility review, legacy ERP integration requirements, and 1 high-impact module for the 14-day pilot.",
+      analysis: "We map how your team screens parcels across ČÚZK, ISIR, floods & utilities and tracks active builds across regions.",
+      demo: "We show the system a developer uses: a seven-part parcel check under 2 minutes and a 3D site view from ordinary phone photos.",
+      takeaway: "CRM & data-source integration plan plus 1 high-impact module selected for the 14-day pilot.",
+    },
+    brokers: {
+      analysis: "We go through how much time your agents spend answering enquirers, checking title deeds, estimating prices and arranging viewings.",
+      demo: "We show the system running at an estate agency: enquirers ranked by fit, a property check within a minute and a price estimate from real sales.",
+      takeaway: "A plan to connect your portals and client system, and one part picked for the 14-day pilot.",
+    },
+    surface: {
+      analysis: "We review how your team currently measures roofs & facades, prepares quotes, and schedules regional field crews.",
+      demo: "We show the system that ran all season: roof area from 3D data within 10 s, a weekly crew plan and every job from deposit to final bill.",
+      takeaway: "Measurement accuracy check on your real jobs and a clear 14-day dispatch pilot plan.",
     },
     general: {
       analysis: "We map operational workflows where your team spends hours manually syncing data across spreadsheets, emails, and PDFs.",
       demo: "We showcase live production systems: private document assistants, contract parsing, and automated validation pipelines.",
-      takeaway: "We candidly evaluate whether AI makes sense, define your security perimeter (on-premise / private cloud), and outline the 14-day pilot.",
+      takeaway: "We candidly evaluate whether AI makes sense, how to protect your data, and outline the 14-day pilot.",
     },
   },
 };
+
+function defaultNeedsForFocus(needs: string[], focus?: string): string[] {
+  if (!focus) return [needs[0], needs[1]].filter(Boolean);
+  const map: Record<string, number[]> = {
+    reception: [0],
+    events: [1, 2],
+    ops: [3],
+    parcels: [0, 2],
+    site3d: [1],
+    build: [3],
+    buyers: [0],
+    deed: [1, 2],
+    listing: [3],
+    lidar: [0, 1],
+    dispatch: [2],
+    jobs: [3],
+    returns: [0],
+    catalog: [1],
+    payments: [2],
+  };
+  const idxs = map[focus];
+  if (!idxs) return [needs[0], needs[1]].filter(Boolean);
+  return idxs.map((i) => needs[i]).filter(Boolean);
+}
 
 /**
  * `compact` is the short ad-landing version (/pilot): contact first, then one tap for the
  * industry and an optional note. The full version qualifies the visitor before the contact.
  */
-export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<typeof getDictionary>; lang: Lang; compact?: boolean }) {
+export default function AuditCta({
+  t,
+  lang,
+  compact = false,
+  preferredSector,
+  preferredFocus,
+  lockSector = false,
+}: {
+  t: ReturnType<typeof getDictionary>;
+  lang: Lang;
+  compact?: boolean;
+  preferredSector?: SectorKey;
+  preferredFocus?: string;
+  lockSector?: boolean;
+}) {
   const isCs = lang === "cs";
   const sectors = SECTOR_CONFIGS[lang];
   const sectorKeys: SectorKey[] = compact
-    ? ["hospitality", "realestate", "ecommerce", "general"]
-    : ["hospitality", "realestate", "ecommerce", "mfg", "general"];
+    ? ["hospitality", "realestate", "brokers", "surface", "ecommerce", "general"]
+    : ["hospitality", "realestate", "brokers", "surface", "ecommerce", "general"];
   const totalSteps = compact ? 2 : 3;
 
-  const [activeSector, setActiveSector] = useState<SectorKey>("hospitality");
-  const [selectedNeeds, setSelectedNeeds] = useState<string[]>([
-    sectors.hospitality.needs[0],
-    sectors.hospitality.needs[1],
-  ]);
-  const [selectedSize, setSelectedSize] = useState<string>(sectors.hospitality.sizes[1]);
-  const [selectedWhen, setSelectedWhen] = useState<string>(WHEN_OPTIONS[lang][0]);
+  const initialKey: SectorKey = preferredSector && sectors[preferredSector] && preferredSector !== "mfg" ? preferredSector : "hospitality";
+  const [activeSector, setActiveSector] = useState<SectorKey>(initialKey);
+  const [selectedNeeds, setSelectedNeeds] = useState<string[]>(() =>
+    defaultNeedsForFocus(sectors[initialKey].needs, preferredFocus),
+  );
+  const [selectedSize, setSelectedSize] = useState<string>(sectors[initialKey].sizes[1] || sectors[initialKey].sizes[0]);
+  const [selectedWhen, setSelectedWhen] = useState<string>("");
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
+  const [booked, setBooked] = useState(false);
   const [hp, setHp] = useState("");
   const [note, setNote] = useState("");
+  // "Something else" in the needs picker: the visitor writes their own problem.
+  const [otherOn, setOtherOn] = useState(false);
+  const [otherText, setOtherText] = useState("");
 
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -526,6 +721,29 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
   const [step, setStep] = useState(1);
   const [sideOpen, setSideOpen] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
+  const phoneTracked = useRef(false);
+
+  // Funnel: count each visitor who actually sees the form once, so step drop-off can be measured.
+  useEffect(() => {
+    const el = formRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((en) => en.isIntersecting)) {
+        trackEvent("audit_form_view", { form: compact ? "pilot_short" : "full" });
+        io.disconnect();
+      }
+    }, { threshold: 0.4 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [compact]);
+
+  useEffect(() => {
+    if (!preferredSector || !sectors[preferredSector]) return;
+    setActiveSector(preferredSector);
+    const cfg = sectors[preferredSector];
+    setSelectedNeeds(defaultNeedsForFocus(cfg.needs, preferredFocus));
+    setSelectedSize(cfg.sizes[1] || cfg.sizes[0]);
+  }, [preferredSector, preferredFocus, sectors]);
 
   // Restore contact profile from LocalStorage or URL parameters (Apple AutoFill / returning visitor)
   useEffect(() => {
@@ -552,6 +770,7 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
   const goToStep = (next: number) => {
     setStep(next);
     setErrorMsg("");
+    trackEvent("audit_step_view", { sector: activeSector, step: next, form: compact ? "pilot_short" : "full" });
     requestAnimationFrame(() => formRef.current?.scrollIntoView({ block: "start" }));
   };
 
@@ -578,6 +797,10 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
     setStep(1);
   };
 
+  const otherNeed = otherOn ? otherText.trim() : "";
+  const needsForLead = otherNeed ? [...selectedNeeds, `${isCs ? "Jiné" : "Other"}: ${otherNeed}`] : selectedNeeds;
+  const hasNeed = needsForLead.length > 0;
+
   const toggleNeed = (need: string) => {
     setErrorMsg("");
     setSelectedNeeds((prev) =>
@@ -593,25 +816,26 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
     const trimmedEmail = email.trim();
     const okMail = /^\S+@\S+\.\S+$/.test(trimmedEmail);
     const trimmedPhone = phone.trim().replace(/\D/g, "");
+    // Phone is required (10 Dec 2026): we call every inquiry back, so a full number is needed.
     const okPhone = trimmedPhone.length >= 9;
 
     const missing: string[] = [];
     if (compact) {
       if (!trimmedName) missing.push(isCs ? "jméno" : "name");
       if (!okMail) missing.push(isCs ? "platný e-mail" : "valid email");
-      if (!okPhone) missing.push(isCs ? "platné telefonní číslo" : "valid phone number");
+      if (!okPhone) missing.push(isCs ? "telefon" : "phone number");
     }
-    if (!compact && !selectedNeeds.length) missing.push(isCs ? "co chcete řešit" : "primary need");
+    if (!compact && !hasNeed) missing.push(isCs ? "co chcete řešit" : "primary need");
     if (!compact) {
       if (!selectedSize) missing.push(isCs ? "velikost provozu" : "operational scale");
       if (!selectedWhen) missing.push(isCs ? "kdy začít" : "timeline");
       if (!trimmedName) missing.push(isCs ? "jméno" : "name");
       if (!okMail) missing.push(isCs ? "platný e-mail" : "valid email");
-      if (!okPhone) missing.push(isCs ? "platné telefonní číslo" : "valid phone number");
+      if (!okPhone) missing.push(isCs ? "telefon" : "phone number");
     }
 
     if (missing.length) {
-      setStep(compact ? 1 : !selectedNeeds.length ? 1 : !selectedSize || !selectedWhen ? 2 : 3);
+      setStep(compact ? 1 : !hasNeed ? 1 : !selectedSize || !selectedWhen ? 2 : 3);
       setErrorMsg(
         isCs
           ? `Doplňte prosím: ${missing.join(", ")}.`
@@ -626,13 +850,16 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
     const utm = captureUtm();
     const isLater = !compact && selectedWhen === (isCs ? "Zatím se rozhlížím" : "Just exploring for now");
     const details = (compact
-      ? ["Formulář: /pilot (krátký)", `Sektor: ${currentCfg.label}`, note.trim() && `Brzdí: ${note.trim()}`, attributionNote(utm)]
+      ? ["Formulář: /pilot (krátký)", `Sektor: ${currentCfg.label}`, note.trim() && `Brzdí: ${note.trim()}`, attributionNote(utm), currentVariant() && `Varianta webu: ${currentVariant().toUpperCase()}`]
       : [
         `Sektor: ${currentCfg.label}`,
-        `Řeší: ${selectedNeeds.join(", ")}`,
+        `Řeší: ${needsForLead.join(", ")}`,
         `Velikost: ${selectedSize}`,
         `Začátek: ${selectedWhen}`,
+        note.trim() && `Brzdí: ${note.trim()}`,
+        `Odhad ukázaný klientovi: ${roiForecast.hoursText}`,
         attributionNote(utm),
+        currentVariant() && `Varianta webu: ${currentVariant().toUpperCase()}`,
       ]
     ).filter(Boolean).join(" | ");
 
@@ -656,7 +883,7 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
 
       trackEvent("audit_lead_submitted", compact
         ? { sector: activeSector, form: "pilot_short" }
-        : { sector: activeSector, needs: selectedNeeds.join(", "), size: selectedSize });
+        : { sector: activeSector, needs: needsForLead.join(", "), size: selectedSize });
 
       try {
         localStorage.setItem(
@@ -684,7 +911,10 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
 
   useEffect(() => {
     if (!submitted) return;
-    return onCalendlyBooked(() => trackEvent("consultation_booked", { sector: activeSector }));
+    return onCalendlyBooked(() => {
+      setBooked(true);
+      trackEvent("consultation_booked", { sector: activeSector });
+    });
   }, [submitted, activeSector]);
 
   const contactFields = (stepNo: number) => (
@@ -726,14 +956,20 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
       </label>
       <label className="aqx-f" htmlFor="aqx-phone">
         <span>
-          {isCs ? "Telefon *" : "Phone *"}
+          {isCs ? "Telefon" : "Phone"}
         </span>
         <input
           id="aqx-phone"
           name="tel"
           type="tel"
           required
+          aria-required="true"
           autoComplete="tel"
+          onFocus={() => {
+            if (phoneTracked.current) return;
+            phoneTracked.current = true;
+            trackEvent("audit_phone_focus", { sector: activeSector });
+          }}
           inputMode="tel"
           value={phone}
           onChange={(e) => {
@@ -748,7 +984,25 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
 
   const firstName = name.trim().split(" ")[0] || name.trim();
   const host = typeof window !== "undefined" ? window.location.hostname : "aerisq.cz";
-  const calUrl = `https://calendly.com/petr-aerisq/aerisq?embed_domain=${encodeURIComponent(host)}&embed_type=Inline&hide_gdpr_banner=1&name=${encodeURIComponent(name)}&email=${encodeURIComponent(email)}`;
+  // Calendly: prefilled contact, our own heading above it (so its event header is hidden),
+  // brand colours (ignored on plans without branding) and the ad source passed through.
+  const calUtm = typeof window !== "undefined" ? captureUtm() : null;
+  const calParams = new URLSearchParams({
+    embed_domain: host,
+    embed_type: "Inline",
+    hide_gdpr_banner: "1",
+    hide_event_type_details: "1",
+    primary_color: "047857",
+    text_color: "0c0c0d",
+    background_color: "ffffff",
+    name: name.trim(),
+    email: email.trim(),
+  });
+  if (calUtm?.source) calParams.set("utm_source", calUtm.source);
+  if (calUtm?.medium) calParams.set("utm_medium", calUtm.medium);
+  if (calUtm?.campaign) calParams.set("utm_campaign", calUtm.campaign);
+  if (calUtm?.content) calParams.set("utm_content", calUtm.content);
+  const calUrl = `https://calendly.com/petr-aerisq/aerisq?${calParams.toString()}`;
 
   return (
     <section
@@ -766,11 +1020,9 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
       <div style={{ maxWidth: 840, marginBottom: 18 }}>
         <div
           style={{
-            fontFamily: "'Geist Mono', monospace",
-            fontSize: 11.5,
+            fontSize: 13,
+            fontWeight: 600,
             color: accent,
-            letterSpacing: ".08em",
-            textTransform: "uppercase",
             marginBottom: 10,
             display: "flex",
             alignItems: "center",
@@ -778,7 +1030,7 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
           }}
         >
           <span style={{ width: 6, height: 6, borderRadius: "50%", background: accent }} />
-          {isCs ? "ONLINE KONZULTACE · 20 MINUT" : "20-MINUTE CONSULTATION"}
+          {isCs ? "Online konzultace · 20 minut" : "20-minute consultation"}
         </div>
         <h2
           style={{
@@ -792,22 +1044,32 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
           }}
         >
           {compact
-            ? isCs ? "Kam vám máme zavolat?" : "Where should we reach you?"
-            : isCs ? "Ukážeme vám to nad vaším provozem." : "See it modeled around your operations."}
+            ? isCs ? "Domluvme si 20 minut" : "Let us book 20 minutes"
+            : lockSector
+              ? isCs
+                ? "Domluvme 20 minut nad vaším provozem"
+                : "Let us spend 20 minutes on your operation"
+              : isCs
+                ? "Ukážeme vám to nad vaším provozem."
+                : "See it modeled around your operations."}
         </h2>
         <p style={{ color: "#4b4b55", fontSize: 14, lineHeight: 1.55, margin: 0, maxWidth: 680 }}>
           {compact
             ? isCs
               ? "Vyberte obor a termín 20minutové konzultace. Podíváme se na 1 váš proces a řekneme na rovinu, zda má AI smysl."
               : "Pick your industry and choose a 20-minute consultation slot. We assess feasibility for 1 of your processes."
-            : isCs
-              ? "Vyberte obor a termín 20minutové konzultace. Připravíme ji přesně na to, co v provozu řešíte vy."
-              : "Pick your industry and choose a slot for the 20-minute consultation tailored to your workflow."}
+            : lockSector
+              ? isCs
+                ? "Tři krátké otázky, pak si vyberete termín. Projdeme jeden proces a na rovinu řekneme, jestli se vyplatí."
+                : "Three short questions, then you pick a slot. We go through one process and tell you straight whether it pays off."
+              : isCs
+                ? "Tři krátké otázky, pak si vyberete termín. Připravíme se přesně na to, co v provozu řešíte vy."
+                : "Three short questions, then you pick a slot. We prepare for exactly what you deal with."}
         </p>
       </div>
 
-      {/* Sector Pill Switcher (STRV / Attio style) */}
-      {!compact && (
+      {/* Sector Pill Switcher (shown on general /pilot view; locked on sector pages) */}
+      {!compact && !lockSector && (
         <div style={{ marginBottom: 18 }}>
           <div
             style={{
@@ -857,25 +1119,27 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
             <form ref={formRef} className="aqx-form" data-current={step} onSubmit={handleSubmit} autoComplete="on" noValidate>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 8 }}>
                 <span className="aqx-time">
-                  {isCs ? "Zabere asi 20 vteřin" : "Takes about 20 seconds"}
-                </span>{" "}
-                <span className="aqx-progress">{isCs ? `Krok ${step} ze ${totalSteps}` : `Step ${step} of ${totalSteps}`}</span>
+                  {isCs ? `Krok ${step} ze ${totalSteps} · asi 30 vteřin` : `Step ${step} of ${totalSteps} · about 30 seconds`}
+                </span>
                 {!compact && (
                   <span
                     style={{
-                      fontFamily: "'Geist Mono', monospace",
-                      fontSize: 11,
+                      fontFamily: "'Geist', sans-serif",
+                      fontSize: 12,
+                      fontWeight: 600,
                       color: accent,
-                      letterSpacing: ".04em",
-                      background: "rgba(4, 120, 87,.08)",
-                      border: "1px solid rgba(4, 120, 87,.25)",
-                      padding: "3px 8px",
-                      borderRadius: 4,
+                      background: "rgba(4, 120, 87,.09)",
+                      border: "1px solid rgba(4, 120, 87,.22)",
+                      padding: "4px 11px",
+                      borderRadius: 9999,
                     }}
                   >
                     {currentCfg.badge}
                   </span>
                 )}
+              </div>
+              <div className="aqx-bar" aria-hidden="true">
+                <i style={{ width: `${(step / totalSteps) * 100}%` }} />
               </div>
 
               {compact && contactFields(1)}
@@ -904,7 +1168,7 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
                       autoComplete="off"
                       value={note}
                       onChange={(e) => setNote(e.target.value)}
-                      placeholder={isCs ? "Např. ruční přepis faktur do ERP" : "E.g. retyping invoices into the ERP"}
+                      placeholder={isCs ? "Např. ruční přepis faktur do účetnictví" : "E.g. retyping invoices into the ERP"}
                     />
                   </label>
                 </>
@@ -933,7 +1197,37 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
                           </label>
                         );
                       })}
+                      <label className={`aqx-opt aqx-opt-other ${otherOn ? "active" : ""}`}>
+                        <input
+                          type="checkbox"
+                          name="need_other"
+                          checked={otherOn}
+                          onChange={() => {
+                            setErrorMsg("");
+                            setOtherOn((v) => !v);
+                          }}
+                        />
+                        <span>{isCs ? "Něco jiného…" : "Something else…"}</span>
+                      </label>
                     </div>
+                    {otherOn && (
+                      <label className="aqx-f aqx-other-f" htmlFor="aqx-need-other">
+                        <span className="aqx-sr">{isCs ? "Co vás trápí" : "What bothers you"}</span>
+                        <input
+                          id="aqx-need-other"
+                          name="need_other_text"
+                          autoComplete="off"
+                          autoFocus
+                          maxLength={240}
+                          value={otherText}
+                          onChange={(e) => {
+                            setErrorMsg("");
+                            setOtherText(e.target.value);
+                          }}
+                          placeholder={isCs ? "Napište vlastními slovy, co vás trápí" : "Describe it in your own words"}
+                        />
+                      </label>
+                    )}
                   </fieldset>
 
                   {/* Question 2: Size (Single-select) */}
@@ -986,54 +1280,25 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
                     </div>
                   </fieldset>
 
+                  {/* The savings estimate is shown only after the contact is sent (see .aqx-done). */}
+
+                  <label className="aqx-f" htmlFor="aqx-note-full" data-step="2">
+                    <span>
+                      {isCs ? "Co vás nejvíc brzdí? " : "What slows you down the most? "}
+                      <small>({isCs ? "nepovinné" : "optional"})</small>
+                    </span>
+                    <input
+                      id="aqx-note-full"
+                      name="note"
+                      autoComplete="off"
+                      value={note}
+                      onChange={(e) => setNote(e.target.value)}
+                      placeholder={isCs ? "Jedna věta stačí" : "One sentence is enough"}
+                    />
+                  </label>
+
                   {contactFields(3)}
 
-
-                  {/* Sleek Teaser: Calculation unlocks upon submission */}
-                  {roiForecast.hasSelection && (
-                    <div
-                      data-step="3"
-                      style={{
-                        margin: "14px 0 8px",
-                        border: "1px dashed rgba(4, 120, 87, 0.35)",
-                        borderRadius: 12,
-                        background: "rgba(4, 120, 87, 0.04)",
-                        padding: "12px 16px",
-                        display: "flex",
-                        alignItems: "center",
-                        gap: 12,
-                      }}
-                    >
-                      <div
-                        style={{
-                          width: 32,
-                          height: 32,
-                          borderRadius: "50%",
-                          background: "rgba(4, 120, 87, 0.12)",
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "center",
-                          flexShrink: 0,
-                          color: "#047857",
-                        }}
-                      >
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                          <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
-                          <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-                        </svg>
-                      </div>
-                      <div style={{ flex: 1, minWidth: 0 }}>
-                        <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#047857", fontWeight: 700, letterSpacing: ".04em", textTransform: "uppercase" }}>
-                          {isCs ? "Orientační odhad úspory je připraven" : "Time-saving estimate is ready"}
-                        </div>
-                        <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 12.5, color: "#4b4b55", marginTop: 2, lineHeight: 1.4 }}>
-                          {isCs
-                            ? "Vyčíslení ušetřených hodin a rozpad procesů se vám odemkne ihned po odeslání."
-                            : "Your estimated hours saved and process breakdown will unlock immediately upon submitting."}
-                        </div>
-                      </div>
-                    </div>
-                  )}
 
                 </>
               )}
@@ -1062,11 +1327,15 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
                     className="aqx-btn"
                     onClick={() => {
                       if (compact && step === 1 && (!name.trim() || !/^\S+@\S+\.\S+$/.test(email.trim()) || phone.trim().replace(/\D/g, "").length < 9)) {
-                        setErrorMsg(isCs ? "Doplňte prosím jméno, platný e-mail a telefon." : "Please enter your name, a valid email, and phone.");
+                        setErrorMsg(isCs ? "Doplňte prosím jméno, platný e-mail a telefon." : "Please enter your name, a valid email and your phone.");
                         return;
                       }
-                      if (!compact && step === 1 && !selectedNeeds.length) {
+                      if (!compact && step === 1 && !hasNeed) {
                         setErrorMsg(isCs ? "Vyberte prosím alespoň jednu možnost." : "Please select at least one option.");
+                        return;
+                      }
+                      if (!compact && step === 2 && !selectedWhen) {
+                        setErrorMsg(isCs ? "Vyberte prosím, kdy byste chtěli začít." : "Please pick when you would like to start.");
                         return;
                       }
                       if (step === 1) {
@@ -1075,7 +1344,7 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
                       goToStep(step + 1);
                     }}
                   >
-                    {isCs ? "Pokračovat →" : "Continue →"}
+                    {isCs ? "Pokračovat" : "Continue"} <i aria-hidden="true">→</i>
                   </button>
                 )}
               </div>
@@ -1087,9 +1356,7 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
                     ? isCs
                       ? "Odesílám…"
                       : "Submitting…"
-                    : isCs
-                      ? "Odeslat a zobrazit odhad úspory →"
-                      : "Submit & reveal savings estimate →"}
+                    : <>{isCs ? "Odeslat a vybrat termín" : "Submit & pick a slot"} <i aria-hidden="true">→</i></>}
                 </button>
                 {errorMsg && <p className="aqx-err" role="alert">{errorMsg}</p>}
               </div>
@@ -1135,27 +1402,23 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
                     <polyline points="20 6 9 17 4 12" />
                   </svg>
                 </span>
-                <span
-                  style={{
-                    fontFamily: "'Geist Mono', monospace",
-                    fontSize: 11.5,
-                    color: accent,
-                    letterSpacing: ".06em",
-                    textTransform: "uppercase",
-                  }}
-                >
-                  {isCs ? "KONTAKT ULOŽEN" : "CONTACT SAVED"}
+                <span style={{ fontSize: 14, fontWeight: 600, color: accent }}>
+                  {booked ? (isCs ? "Termín je zarezervovaný" : "Your slot is booked") : (isCs ? "Kontakt máme · krok 2 ze 2" : "We have your contact · step 2 of 2")}
                 </span>
               </div>
               <h3>
-                {isCs
-                  ? `Díky, ${firstName}. Vyberte si termín.`
-                  : `Thank you, ${firstName}. Choose your slot.`}
+                {booked
+                  ? (isCs ? `Díky, ${firstName}. Těším se na hovor.` : `Thank you, ${firstName}. Looking forward to the call.`)
+                  : (isCs ? `Díky, ${firstName}. Vyberte si termín hovoru.` : `Thank you, ${firstName}. Pick a time for the call.`)}
               </h3>
               <p>
-                {isCs
-                  ? `Hovor trvá 20 minut a připravíme ho na to, co jste vybrali. Potvrzení vám přijde na ${email}.`
-                  : `The call takes 20 minutes and is tailored to your workflow. Confirmation has been sent to ${email}.`}
+                {booked
+                  ? (isCs
+                    ? `Pozvánka s odkazem na hovor vám přišla na ${email}. Kdyby vám termín nevyhovoval, změníte ho přímo v ní.`
+                    : `The invitation with the call link is in your inbox at ${email}. You can reschedule from it.`)
+                  : (isCs
+                    ? "20 minut online. Projdeme jeden váš proces a po hovoru vám pošleme náčrt řešení. Jméno a e-mail už jsou vyplněné."
+                    : "20 minutes online. We go through one of your processes and send a solution sketch afterwards. Your name and e-mail are already filled in.")}
               </p>
 
               {roiForecast.hasSelection && (
@@ -1177,7 +1440,7 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
                       <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
                         <span style={{ width: 7, height: 7, borderRadius: "50%", background: "#047857", boxShadow: "0 0 10px #047857" }} />
                         <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: accent, textTransform: "uppercase", letterSpacing: ".06em", fontWeight: 700 }}>
-                          {isCs ? "VÁŠ SPOČÍTANÝ POTENCIÁL ÚSPORY" : "YOUR CALCULATED TIME SAVINGS"}
+                          {isCs ? "ORIENTAČNÍ ODHAD ÚSPORY" : "ROUGH TIME-SAVING ESTIMATE"}
                         </span>
                       </div>
                       <div style={{ fontFamily: "'Geist', sans-serif", fontSize: 14, color: "#0c0c0d", fontWeight: 600 }}>
@@ -1237,9 +1500,9 @@ export default function AuditCta({ t, lang, compact = false }: { t: ReturnType<t
                 src={calUrl}
                 loading="lazy"
               />
-              <p style={{ marginTop: 12, textAlign: "center", fontFamily: "'Geist Mono', monospace", fontSize: 11.5 }}>
-                <a href={calUrl.replace("embed_type=Inline&", "")} target="_blank" rel="noopener noreferrer" style={{ color: accent, textDecoration: "underline" }}>
-                  {isCs ? "Nezobrazuje se kalendář? Otevřít výběr termínu v nové záložce ↗" : "Calendar not loading? Open the slot picker in a new tab ↗"}
+              <p style={{ marginTop: 12, textAlign: "center", fontSize: 13 }}>
+                <a href={calUrl.replace(/embed_type=Inline&|embed_domain=[^&]*&/g, "")} target="_blank" rel="noopener noreferrer" style={{ color: accent, textDecoration: "underline" }}>
+                  {isCs ? "Kalendář se nenačetl? Otevřít výběr termínu v nové záložce ↗" : "Calendar not loading? Open the slot picker in a new tab ↗"}
                 </a>
               </p>
             </div>

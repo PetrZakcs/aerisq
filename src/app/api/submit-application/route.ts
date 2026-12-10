@@ -33,18 +33,31 @@ export async function POST(request: Request) {
   }
 
   const data = parsed.data;
+  const base = {
+    name: data.name,
+    email: data.email,
+    linkedin: data.linkedin,
+    cv_link: data.cvLink,
+    role_interest: data.roleInterest,
+    comp_expectation: data.compExpectation,
+    why_us: data.whyUs,
+    message: data.message,
+    lang: data.lang,
+  };
   try {
-    await insertRow('applications', {
-      name: data.name,
-      email: data.email,
-      linkedin: data.linkedin,
-      cv_link: data.cvLink,
-      role_interest: data.roleInterest,
-      comp_expectation: data.compExpectation,
-      why_us: data.whyUs,
-      message: data.message,
-      lang: data.lang,
-    });
+    try {
+      await insertRow('applications', {
+        ...base,
+        answers: data.answers,
+        test_meta: data.testMeta ?? null,
+        role_id: /^[0-9a-f-]{36}$/i.test(data.roleId) ? data.roleId : null,
+      });
+    } catch (err) {
+      // Before the SQL adds the test columns, keep the application and put the answers into the message.
+      console.warn('[submit-application] test columns missing, saving answers as text', err);
+      const text = data.answers.map((x, i) => `${i + 1}. ${x.q}\n→ ${x.a}${x.ko ? ' [nesplňuje]' : ''}`).join('\n\n');
+      await insertRow('applications', { ...base, message: [data.message, text && `TEST:\n${text}`].filter(Boolean).join('\n\n') });
+    }
     return NextResponse.json({ ok: true });
   } catch (err) {
     console.error('[submit-application] failed', err);

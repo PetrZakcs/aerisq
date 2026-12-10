@@ -139,7 +139,8 @@ async function fetchNotifyDetail(event, projectId) {
 }
 
 async function handleNotifyClient(req, res) {
-  const staffUser = await requireStaff(req);
+  // Read-only viewers must not be able to e-mail clients.
+  const staffUser = await getCallerStaff(req, ['super_admin', 'admin', 'editor', 'sales', 'developer', 'product_manager']);
   if (!staffUser) {
     res.status(401).json({ error: 'not_authenticated' });
     return;
@@ -409,7 +410,8 @@ async function handleUpdateMyProfile(req, res) {
 // on an email that isn't arriving. Same account-creation-or-recovery logic as invite-client.js
 // when the client has no auth_user_id yet (duplicate-email recovery included).
 async function handleSetClientPassword(req, res) {
-  const staffUser = await requireStaffFull(req);
+  // Setting a client's password = taking over their portal account: CEO and admins only.
+  const staffUser = await getCallerStaff(req, ['super_admin', 'admin']);
   if (!staffUser) {
     res.status(401).json({ error: 'not_authenticated' });
     return;

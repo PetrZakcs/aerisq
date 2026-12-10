@@ -324,7 +324,7 @@ export default function WorkshopShowcase({ lang }: { lang: Lang }) {
                 <span style={{ color: "#0c0c0d", fontWeight: 700 }}>Nerozbaleno · Zlevněný obal (-10 %)</span>
               </div>
               <div style={{ display: "flex", justifyContent: "space-between", padding: "8px 12px", background: "rgba(12, 12, 13,0.03)", borderRadius: 6, fontSize: 13, fontFamily: "'Geist', sans-serif" }}>
-                <span style={{ color: "#4b4b55" }}>Automatické naskladnění v WMS</span>
+                <span style={{ color: "#4b4b55" }}>Automatické naskladnění</span>
                 <span style={{ color: "#0c0c0d", fontWeight: 700 }}>Lokace Sklad B-04-12</span>
               </div>
               <div style={{ display: "flex", justifyContent: "space-between", padding: "8px 12px", background: "rgba(4, 120, 87,0.08)", border: "1px solid rgba(4, 120, 87,0.25)", borderRadius: 8, fontSize: 14, fontFamily: "'Geist', sans-serif", marginTop: 4 }}>

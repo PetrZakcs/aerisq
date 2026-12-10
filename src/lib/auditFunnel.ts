@@ -26,7 +26,7 @@ export const FOCUS_META: Record<Lang, { key: FocusKey; label: string }[]> = {
     { key: "realestate", label: "Reality & Investiční development (Screening trhu, čistá výnosnost Yield)" },
     { key: "mfg", label: "Strojírenství & Výroba (Vytěžování výkresů, poptávky, kusovníky BOM)" },
     { key: "gastro", label: "Gastro & Restaurace (Vytěžování dodáků z fotky, směny, stoly, sklad)" },
-    { key: "ecommerce", label: "E-commerce & Logistika (synchronizace skladů, automatizace vratek, WMS)" },
+    { key: "ecommerce", label: "E-shopy & sklady (vratky, platby, katalog)" },
     { key: "ops", label: "Back-office, Finance & Právo (Vytěžování smluv, fakturace, reporting)" },
   ],
   en: [
@@ -34,7 +34,7 @@ export const FOCUS_META: Record<Lang, { key: FocusKey; label: string }[]> = {
     { key: "realestate", label: "Real Estate & Investments (Market Screening, Net Yield / NOI)" },
     { key: "mfg", label: "Manufacturing & Engineering (CAD/PDF Drawings, RFQs, BOM)" },
     { key: "gastro", label: "Restaurants & F&B (Delivery Note OCR, Table Flow, Inventory)" },
-    { key: "ecommerce", label: "E-commerce & Logistics (Warehouse Sync, Automated Returns, WMS)" },
+    { key: "ecommerce", label: "Online stores & stock (returns, payments, catalogue)" },
     { key: "ops", label: "Back-office, Finance & Legal (Contracts, Invoices, Reporting)" },
   ],
 };
@@ -107,7 +107,7 @@ export const FOCUS_QUALIFY_QUESTIONS: Record<Lang, Record<FocusKey, { key: strin
     ops: [
       { key: "ops_docs", question: "Kde dnes probíhá nejvíce manuálního přepisu dokumentů?", options: ["Smlouvy, dodatky, plné moci & právní dokumenty", "Faktury, objednávky, ISDOC & účetní doklady", "Zákaznická podpora, e-maily a tickety", "Slučování dat a reporting z více systémů"] },
       { key: "ops_data", question: "Kde se nachází vaše provozní data?", options: ["ERP a relační SQL databáze", "Cloudové disky (Google Drive, OneDrive, SharePoint)", "E-mailové schránky a sdílené složky", "Mix oddělených systémů a lokálních souborů"] },
-      { key: "ops_deployment", question: "Jaké jsou vaše bezpečnostní požadavky na nasazení?", options: ["Zabezpečený privátní cloud (GDPR, SOC2)", "Plně izolovaný On-Premise na vlastním firemním HW", "Dle doporučení technického auditu"] },
+      { key: "ops_deployment", question: "Jaké jsou vaše bezpečnostní požadavky na nasazení?", options: ["Zabezpečený privátní cloud (GDPR, SOC2)", "Dle doporučení technického auditu"] },
     ],
   },
   en: {
@@ -139,7 +139,7 @@ export const FOCUS_QUALIFY_QUESTIONS: Record<Lang, Record<FocusKey, { key: strin
     ops: [
       { key: "ops_docs", question: "Where does most manual data transcription happen?", options: ["Contracts, addenda & legal documents", "Invoices, purchase orders & accounting", "Customer support, email & ticketing", "Cross-system reporting & data consolidation"] },
       { key: "ops_data", question: "Where does your operational data live?", options: ["ERP / CRM databases", "Cloud drives (Google Drive, OneDrive, SharePoint)", "Email inboxes & shared folders", "Scattered across separate tools"] },
-      { key: "ops_deployment", question: "Preferred deployment architecture?", options: ["Secure private Cloud (GDPR, SOC2)", "Fully isolated On-Premise on own hardware", "Based on technical audit recommendation"] },
+      { key: "ops_deployment", question: "Preferred deployment architecture?", options: ["Secure private Cloud (GDPR, SOC2)", "Based on technical audit recommendation"] },
     ],
   },
 };
@@ -217,12 +217,16 @@ export interface Attribution {
   medium: string;
   campaign: string;
   gclid: string;
+  /** Which ad or creative (utm_content), so ad variants can be compared on real leads. */
+  content: string;
+  /** Meta (fbclid) or LinkedIn (li_fat_id) click id. */
+  clickId: string;
   landing: string;
 }
 
 /** Remembers where the visit came from for this tab, so moving between pages does not lose it. */
 export function captureUtm(): Attribution {
-  const empty: Attribution = { source: "", medium: "", campaign: "", gclid: "", landing: "" };
+  const empty: Attribution = { source: "", medium: "", campaign: "", gclid: "", content: "", clickId: "", landing: "" };
   if (typeof window === "undefined") return empty;
   const p = new URLSearchParams(window.location.search);
   const fresh: Attribution = {
@@ -230,9 +234,11 @@ export function captureUtm(): Attribution {
     medium: p.get("utm_medium") || "",
     campaign: p.get("utm_campaign") || "",
     gclid: p.get("gclid") || "",
+    content: p.get("utm_content") || "",
+    clickId: p.get("fbclid") ? `fbclid: ${p.get("fbclid")}` : p.get("li_fat_id") ? `li_fat_id: ${p.get("li_fat_id")}` : "",
     landing: window.location.pathname,
   };
-  const fromAd = Boolean(fresh.source || fresh.medium || fresh.campaign || fresh.gclid);
+  const fromAd = Boolean(fresh.source || fresh.medium || fresh.campaign || fresh.gclid || fresh.clickId);
   try {
     const stored = sessionStorage.getItem("aerisq_utm");
     if (stored && !fromAd) return { ...empty, ...JSON.parse(stored) };
@@ -247,7 +253,11 @@ export function captureUtm(): Attribution {
 export function attributionNote(utm: Attribution): string {
   const parts: string[] = [];
   if (utm.landing) parts.push(`Vstup: ${utm.landing}`);
-  if (utm.gclid && getStoredConsent()?.marketing) parts.push(`gclid: ${utm.gclid}`);
+  if (utm.source) parts.push(`Zdroj: ${[utm.source, utm.medium, utm.campaign].filter(Boolean).join(" / ")}`);
+  if (utm.content) parts.push(`Reklama: ${utm.content}`);
+  const marketing = getStoredConsent()?.marketing;
+  if (utm.gclid && marketing) parts.push(`gclid: ${utm.gclid}`);
+  if (utm.clickId && marketing) parts.push(utm.clickId);
   return parts.join(" | ");
 }
 
@@ -260,7 +270,19 @@ export function onCalendlyBooked(callback: () => void) {
   return () => window.removeEventListener("message", handler);
 }
 
-export function trackEvent(name: string, data?: Record<string, string | number | boolean>) {
+/** Design variant (A/B) of the sector page the visitor is on; empty elsewhere. */
+export function currentVariant(): "a" | "b" | "" {
+  try {
+    const v = document.querySelector("[data-variant]")?.getAttribute("data-variant");
+    return v === "a" || v === "b" ? v : "";
+  } catch {
+    return "";
+  }
+}
+
+export function trackEvent(name: string, rawData?: Record<string, string | number | boolean>) {
+  const v = typeof document !== "undefined" ? currentVariant() : "";
+  const data = v ? { ...rawData, variant: v } : rawData;
   try {
     const w = window as unknown as {
       va?: (...args: unknown[]) => void;

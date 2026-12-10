@@ -7,6 +7,7 @@
 // read-then-write from this function, specifically so concurrent demo completions under ad
 // traffic can't silently lose an increment to a race condition.
 const { selectRows, rpc, insertRow } = require('../../server/legacyLib/supabaseAdmin');
+const { checkRateLimit } = require('../../server/legacyLib/rateLimit');
 
 module.exports = async (req, res) => {
   try {
@@ -25,6 +26,11 @@ module.exports = async (req, res) => {
     }
 
     if (req.method === 'POST') {
+      // Public endpoint: cap writes per IP so nobody can inflate the counter or flood ab_test_events.
+      if (!(await checkRateLimit(req, 'demo-stat', { maxHits: 30, windowMinutes: 10 }))) {
+        res.status(429).json({ error: 'rate_limited' });
+        return;
+      }
       const count = await rpc('increment_demo_stat', { p_sector: sector });
       // Piggybacks the demo-gate-stage A/B test's "exposure" event onto this existing call (fired
       // right when a demo's reveal completes) rather than adding a new endpoint/table-insert path

@@ -28,7 +28,7 @@ module.exports = async (req, res) => {
     const fullName = String(body.fullName || '').trim();
     const email = String(body.email || '').trim();
     const password = String(body.password || '');
-    const requestedRole = ['super_admin', 'admin', 'developer', 'editor', 'viewer', 'sales'].includes(body.role) ? body.role : 'admin';
+    const requestedRole = ['admin', 'developer', 'product_manager', 'editor', 'viewer', 'sales'].includes(body.role) ? body.role : 'viewer';
 
     // Strict security rule: Only an existing super_admin can create or assign a super_admin account
     if (requestedRole === 'super_admin' && callerRole !== 'super_admin') {

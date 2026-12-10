@@ -114,6 +114,7 @@ export default function FloatingMobileCta({
         {/* 1-Tap Conversion Button */}
         <button
           type="button"
+          className="aq-cta"
           onClick={onOpenAudit}
           style={{
             flexShrink: 0,
@@ -136,7 +137,7 @@ export default function FloatingMobileCta({
           }}
         >
           <span>{isEn ? "Book Slot" : "Domluvit"}</span>
-          <span style={{ fontSize: 14, fontWeight: 800 }}>→</span>
+          <i aria-hidden="true">→</i>
         </button>
       </div>
     </aside>

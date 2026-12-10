@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { articles } from "@/lib/articles";
+import { loadArticles } from "@/lib/webContent";
 import { LightPage } from "@/components/light/LightChrome";
 
 const accent = "#047857";
+
+// Articles are edited in the admin (Web a kariéra → Články).
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Články: asistivní AI v provozu firmy | AerisQ",
@@ -11,7 +14,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://aerisq.cz/blog" },
 };
 
-export default function BlogIndex() {
+export default async function BlogIndex() {
+  const articles = await loadArticles();
   return (
     <LightPage lang={"cs"}>
     <main style={{ minHeight: "100vh" }}>

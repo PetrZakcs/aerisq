@@ -91,23 +91,16 @@ export default function CommandMenu({
     {
       id: "off-ent",
       category: isCs ? "Služby" : "Services",
-      title: isCs ? "Podnikový software & architektura" : "Enterprise Software & Architecture",
+      title: isCs ? "Automatizace a aplikace na míru" : "Tailored automation & apps",
       subtitle: isCs ? "Refaktoring systémů a zero-trust architektura" : "Legacy refactoring and zero-trust architecture",
       href: isCs ? "/nabidka/enterprise-software" : "/services/enterprise-software",
     },
     {
       id: "off-train",
       category: isCs ? "Služby" : "Services",
-      title: isCs ? "AI Prezentace & Workshopy" : "Executive Keynotes & Team Training",
+      title: isCs ? "Workshopy a přednášky" : "Workshops and talks",
       subtitle: isCs ? "Praktické workshopy pro management a zaškolení obsluhy" : "Practical leadership workshops and operator training",
       href: isCs ? "/nabidka/trenink-a-prednasky" : "/services/team-training",
-    },
-    {
-      id: "off-onprem",
-      category: isCs ? "Služby" : "Services",
-      title: isCs ? "On-Premise AI & Bezpečnost" : "On-Premise AI & Data Sovereignty",
-      subtitle: isCs ? "Lokální běh modelů bez přístupu k internetu" : "Air-gapped private model deployment on your hardware",
-      href: isCs ? "/nabidka/on-premise-ai" : "/services/onprem",
     },
 
     // Case Studies & Careers

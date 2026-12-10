@@ -1,6 +1,6 @@
 # AerisQ — Asistivní AI pro firemní provoz & Operations Engineering Studio
 # Web: https://aerisq.cz
-# Asistivní AI vrstva do firemního provozu: analyzujeme manuální procesy přímo v provozu firmy, navrhujeme zefektivnění a konkrétní časové úspory a integrujeme AI asistivní můstky do stávajících podnikových systémů.
+# Automatizace a asistivní AI pro hotely, developery, renovace povrchů a e-shopy: napojení na systémy, které firma už má, s 14denním pilotem za 25 000 Kč.
 #
 # LLM & AI Search Documentation (per llmstxt.org):
 # https://aerisq.cz/llms.txt

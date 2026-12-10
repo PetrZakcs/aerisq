@@ -44,11 +44,11 @@ const SECTORS: Record<DemoSector, SectorConfig> = {
       { key: "fleet", cs: "Alokace techniky", en: "Equipment allocated", value: "Iveco Daily · Servisní mycí souprava", valueEn: "Iveco Daily · Service wash rig", flag: { cs: "Před výjezdem ověřit příjezd a stání techniky", en: "Confirm vehicle access and staging before dispatch" } },
       { key: "route", cs: "Dispečink & Přejezd", en: "Route & Transit saving", value: "Kuřim ➔ Rosice (úspora 190 km)", valueEn: "Kurim ➔ Rosice (saved 190 km)" },
     ],
-    working: { cs: "Počítám 3D model z LiDARu", en: "Calculating 3D LiDAR elevation" },
+    working: { cs: "Počítám plochu z leteckého 3D měření", en: "Calculating 3D LiDAR elevation" },
     result: { cs: "3D kalkulace krytiny & Výjezd party #2026-01", en: "3D Roof Area & Crew Dispatch #2026-01" },
-    resultMeta: { cs: "Z 3D LiDARu (DMP 1G): čelní strana 118 m² + zadní 107 m² = 225 m² celkem k mytí & nátěru", en: "From 3D LiDAR (DMP 1G): front 118 m² + rear 107 m² = 225 m² total wash & coat" },
+    resultMeta: { cs: "Z leteckého 3D měření: čelní strana 118 m² + zadní 107 m² = 225 m² celkem k mytí & nátěru", en: "From 3D LiDAR (DMP 1G): front 118 m² + rear 107 m² = 225 m² total wash & coat" },
     approved: { cs: "Schváleno dispečerem · zálohová faktura v Pohodě a posádka naplánována", en: "Approved by dispatcher · advance invoice in Pohoda and crew routed" },
-    outcome: { cs: "Cíl: přesná 3D plocha střechy z LiDARu do 10 s, optimalizace tras a fakturace bez podseknutých metrů", en: "Target: accurate 3D roof area from LiDAR in 10s, route optimization and zero underestimated square meters" },
+    outcome: { cs: "Plocha střechy i se sklonem do 10 s, plán part a fakturace bez podseknutých metrů", en: "Target: accurate 3D roof area from LiDAR in 10s, route optimization and zero underestimated square meters" },
     demoUrl: "/demo/cisteni-povrchu.html",
     caseUrl: "/case-studies/renovace-povrchu",
   },
@@ -73,7 +73,7 @@ const SECTORS: Record<DemoSector, SectorConfig> = {
   },
   hosp: {
     tab: { cs: "Hotelnictví & Gastro", en: "Hotels & Restaurants" },
-    source: { cs: "Hotelový PMS & Gastro POS · Pokoj #302", en: "Hotel PMS & Dining POS · Room #302" },
+    source: { cs: "Rezervační systém a pokladna · Pokoj #302", en: "Hotel PMS & Dining POS · Room #302" },
     fields: [
       { key: "lang", cs: "Jazyk hosta & Kanál", en: "Guest language & Channel", value: "Němčina · Booking.com (ve 22:47)", valueEn: "German · Booking.com (at 10:47 pm)" },
       { key: "arrival", cs: "Příjezd & Noční přístup", en: "Arrival & Night access", value: "po 22:00 · PIN připraven", valueEn: "after 22:00 · PIN ready" },
@@ -98,7 +98,7 @@ const SECTORS: Record<DemoSector, SectorConfig> = {
       { key: "item", cs: "Položka vratky", en: "Returned item", value: "Bunda Softshell, vel. M", valueEn: "Softshell jacket, size M" },
       { key: "reason", cs: "Důvod vrácení", en: "Return reason", value: "Nesedí velikost (žádá L)", valueEn: "Wrong size (requests L)" },
       { key: "window", cs: "Zákonná lhůta 14 dnů", en: "14-day statutory window", value: "Den 6 ze 14 · V pořádku", valueEn: "Day 6 of 14 · Valid" },
-      { key: "serial", cs: "Sériové číslo & Štítek", en: "Serial number & Label", value: "Ověřeno ve WMS · Balíkobot", valueEn: "Verified in WMS · Carrier label" },
+      { key: "serial", cs: "Sériové číslo & Štítek", en: "Serial number & Label", value: "Ověřeno ve skladu · Balíkobot", valueEn: "Verified in WMS · Carrier label" },
       { key: "credit", cs: "Dobropis / Výměna", en: "Credit note / Exchange", value: "2 490 Kč (výměna za L)", valueEn: "€99 (exchange for L)", flag: { cs: "Zákazník žádá výměnu velikosti, operátor odešle skladové L", en: "Customer requests size exchange, operator dispatches in-stock L" } },
     ],
     working: { cs: "Kontroluji vratku", en: "Checking the return" },
@@ -460,7 +460,7 @@ function ReturnScene({ on, isEn }: { on: On; isEn: boolean }) {
   const checks = [
     { key: "order", cs: "Objednávka nalezena", en: "Order found", source: "e-shop" },
     { key: "window", cs: "Vratka je ve lhůtě, den 6 ze 14", en: "Within the window, day 6 of 14", source: "e-shop" },
-    { key: "serial", cs: "Sériové číslo odpovídá", en: "Serial number matches", source: "WMS" },
+    { key: "serial", cs: "Sériové číslo odpovídá", en: "Serial number matches", source: "sklad" },
     { key: "credit", cs: "Dobropis předvyplněn", en: "Credit note drafted", source: "ERP" },
   ];
   return (
@@ -589,10 +589,18 @@ const HOLD_LOOP_MS = 5200;
  * Without `sector` it rotates through all fields and lets the visitor pick theirs; with `sector`
  * (sector and ad landing pages) it stays on that field.
  */
-export default function SectorDemo({ sector: fixedSector, showTabs = true }: { sector?: DemoSector; showTabs?: boolean }) {
+export default function SectorDemo({
+  sector: fixedSector,
+  syncSector,
+  showTabs = true,
+}: {
+  sector?: DemoSector;
+  syncSector?: DemoSector;
+  showTabs?: boolean;
+}) {
   const isEn = useLang() === "en";
-  const [sector, setSector] = useState<DemoSector>(fixedSector ?? "hosp");
-  const [autoRotate, setAutoRotate] = useState(!fixedSector);
+  const [sector, setSector] = useState<DemoSector>(fixedSector ?? syncSector ?? "hosp");
+  const [autoRotate, setAutoRotate] = useState(!fixedSector && !syncSector);
   const config = SECTORS[sector];
   const total = config.fields.length;
   const approvedStep = total + 1;
@@ -607,6 +615,14 @@ export default function SectorDemo({ sector: fixedSector, showTabs = true }: { s
 
   const done = step >= total;
   const approved = step >= approvedStep;
+
+  useEffect(() => {
+    if (!syncSector || fixedSector) return;
+    setSector(syncSector);
+    setAutoRotate(false);
+    setHot(null);
+    setStep(SECTORS[syncSector].fields.length + 1);
+  }, [syncSector, fixedSector]);
 
   useEffect(() => {
     if (!rootRef.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -708,11 +724,11 @@ export default function SectorDemo({ sector: fixedSector, showTabs = true }: { s
               <span className="sd-sample">
                 {sector === "ecom"
                   ? isEn
-                    ? "Live in production · awaiting post-season data (BF & holidays)"
-                    : "V ostrém provozu · čekáme na data po sezóně (BF & Vánoce)"
+                    ? "Launched · results after the season"
+                    : "Spuštěno · výsledky po sezóně"
                   : isEn
-                    ? "Live in production"
-                    : "V ostrém provozu"}
+                    ? "Live"
+                    : "V provozu"}
               </span>
             </div>
             <div className="sd-scene" key={sector}>
@@ -778,7 +794,7 @@ export default function SectorDemo({ sector: fixedSector, showTabs = true }: { s
               <LockedTag isEn={isEn} />
             ) : (
               <Link href={withLang(config.caseUrl)} className="sd-link is-accent">
-                {isEn ? "Explore the showcase →" : "Prozkoumat ukázkové řešení →"}
+                {isEn ? "See the case study →" : "Detail řešení →"}
               </Link>
             )}
           </div>

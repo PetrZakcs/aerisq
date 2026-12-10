@@ -68,9 +68,7 @@ export async function generateMetadata({
 
   const detail = item[lang];
   const canonicalPath = `/case-studies/${detail.slug}`;
-  const kind = detail.live
-    ? (lang === "cs" ? "Případová studie" : "Case Study")
-    : (lang === "cs" ? "Ukázkové řešení" : "Solution Showcase");
+  const kind = lang === "cs" ? "Případová studie" : "Case Study";
   const pageTitle = `${detail.title} · ${kind} | AerisQ`;
 
   return {
@@ -138,7 +136,7 @@ export default async function CaseStudyDetailPage({
   });
   const breadcrumbSchema = buildBreadcrumbSchema([
     { name: "AerisQ", url: "https://aerisq.cz" },
-    { name: lang === "en" ? "Showcases" : "Ukázková řešení", url: "https://aerisq.cz/case-studies" },
+    { name: lang === "en" ? "Case studies" : "Případové studie", url: "https://aerisq.cz/case-studies" },
     { name: detail.title, url: canonicalUrl },
   ]);
 

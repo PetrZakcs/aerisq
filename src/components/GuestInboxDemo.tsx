@@ -61,7 +61,7 @@ const MESSAGES: Message[] = [
     },
     facts: [
       { label: { cs: "Kategorie zprávy", en: "Category" }, value: { cs: "Firemní akce & konference", en: "Corporate event & conference" } },
-      { label: { cs: "Všední dny v PMS", en: "Weekday PMS Check" }, value: { cs: "Středa–Čtvrtek · volno 14 z 29 pokojů", en: "Wed–Thu · 14 of 29 rooms free" } },
+      { label: { cs: "Všední dny v PMS", en: "Weekday PMS Check" }, value: { cs: "Středa–Čtvrtek · volno 14 z 30 pokojů", en: "Wed–Thu · 14 of 30 rooms free" } },
       { label: { cs: "Konferenční sál", en: "Conference Hall" }, value: { cs: "Sál Panorama volný po oba dny", en: "Panorama hall open both days" } },
       { label: { cs: "Předběžná kalkulace", en: "Pre-budget" }, value: { cs: "112 000 Kč · postoupeno obchodu", en: "112,000 CZK · escalated to sales" }, flag: true },
     ],
@@ -200,61 +200,61 @@ interface OperationsDay {
 const OPERATIONS_FORECAST: OperationsDay[] = [
   {
     key: "tuesday",
-    dayLabel: { cs: "Úterý & Středa · Všední dny (Propad 47 % → nárůst na 65 %)", en: "Tue & Wed · Weekdays (Slump 47% → lifted to 65%)" },
-    hotelOccupancy: "47 % → 65 %",
-    hotelRooms: "33 z 50 pokojů (+9 prodaných)",
-    restaurantCovers: "44 večeří",
+    dayLabel: { cs: "Úterý & Středa · Všední dny (45 % → nárůst na 66 %)", en: "Tue & Wed · Weekdays (45% → lifted to 66%)" },
+    hotelOccupancy: "45 % → 66 %",
+    hotelRooms: "19 z 30 pokojů (+6 prodaných)",
+    restaurantCovers: "36 večeří",
     peakHour: "19:00 – 20:30",
     wellnessUsage: "68 % kapacit (před kampaní 32 %)",
     shifts: [
       { role: { cs: "Plac a obsluha restaurace", en: "Floor & service staff" }, count: "2 číšníci", desc: { cs: "Optimální obsluha bez prostojů a bez přesčasů", en: "Optimal shift coverage with zero idle overtime" } },
-      { role: { cs: "Kuchyň a příprava", en: "Kitchen line & prep" }, count: "2 kuchaři", desc: { cs: "Příprava menu přesně na 44 večeří (odpad < 3 %)", en: "Menu prep scaled to 44 covers (food waste < 3%)" } },
-      { role: { cs: "Úklid a pokoje", en: "Housekeeping" }, count: "2 pokojské", desc: { cs: "Plynulý úklid 33 pokojů bez nárazových špiček", en: "Smooth turnover of 33 occupied rooms" } },
+      { role: { cs: "Kuchyň a příprava", en: "Kitchen line & prep" }, count: "2 kuchaři", desc: { cs: "Příprava menu přesně na 36 večeří (odpad < 3 %)", en: "Menu prep scaled to 36 covers (food waste < 3%)" } },
+      { role: { cs: "Úklid a pokoje", en: "Housekeeping" }, count: "2 pokojské", desc: { cs: "Plynulý úklid 19 obsazených pokojů bez nárazů", en: "Smooth turnover of 19 occupied rooms" } },
     ],
     shoppingList: [
-      { cs: "Suroviny pro všední dny: přesně dle 44 večeří (minimální odpisy)", en: "Weekday provisions: scaled to 44 covers (zero waste)" },
+      { cs: "Suroviny pro všední dny: přesně dle 36 večeří (minimální odpisy)", en: "Weekday provisions: scaled to 36 covers (zero waste)" },
       { cs: "Snídaňové mléčné výrobky a čerstvé pečivo z lokální pekárny", en: "Breakfast dairy batches & fresh bakery deliveries" },
-      { cs: "Degustační vína pro balíčky z databáze: 18 lahví naskladněno", en: "Selected tasting cellar bottles staged for campaigns" },
+      { cs: "Degustační vína pro balíčky z databáze: 14 lahví naskladněno", en: "Selected tasting cellar bottles staged for campaigns" },
     ],
     upsellConfirmed: { cs: "V ukázce: nabídka vracejícím se hostům obsadila +3 pokoje v úterý a ve středu (+12 300 Kč).", en: "In this demo: an offer to returning guests booked +3 rooms on Tue–Wed (+12,300 CZK)." },
   },
   {
     key: "friday",
     dayLabel: { cs: "Pátek · Příjezdový den a víkendová špička", en: "Friday · Arrival day & weekend peak" },
-    hotelOccupancy: "93 %",
-    hotelRooms: "46 z 50 pokojů",
-    restaurantCovers: "68 večeří",
+    hotelOccupancy: "83 %",
+    hotelRooms: "24 z 30 pokojů",
+    restaurantCovers: "52 večeří",
     peakHour: "18:30 – 21:00",
-    wellnessUsage: "88 % kapacit",
+    wellnessUsage: "84 % kapacit",
     shifts: [
-      { role: { cs: "Plac a obsluha restaurace", en: "Floor & service staff" }, count: "4 číšníci", desc: { cs: "Pokrytí špičky 18:00–22:00, bez čekání hostů", en: "Peak coverage 6–10 pm, zero guest wait time" } },
+      { role: { cs: "Plac a obsluha restaurace", en: "Floor & service staff" }, count: "3 číšníci", desc: { cs: "Pokrytí špičky 18:00–22:00, bez čekání hostů", en: "Peak coverage 6–10 pm, zero guest wait time" } },
       { role: { cs: "Kuchyň a příprava", en: "Kitchen line & prep" }, count: "3 kuchaři + 1 pomocník", desc: { cs: "Příprava večerního menu od 14:00", en: "Dinner prep commencing at 2 pm" } },
-      { role: { cs: "Úklid a pokoje", en: "Housekeeping" }, count: "3 pokojské", desc: { cs: "Příprava pokojů na check-in v 14:00", en: "Room turnover ready for 2 pm check-in" } },
+      { role: { cs: "Úklid a pokoje", en: "Housekeeping" }, count: "2 pokojské", desc: { cs: "Příprava pokojů na check-in v 14:00", en: "Room turnover ready for 2 pm check-in" } },
     ],
     shoppingList: [
-      { cs: "Hovězí svíčková a panenka: 21 kg (rezerva +5 %)", en: "Beef & pork cuts: 21 kg (+5% buffer)" },
-      { cs: "Čerstvé ryby: 16 porcí candáta (závoz pátek 11:00)", en: "Fresh fish: 16 pikeperch portions (del. 11 am)" },
-      { cs: "Přílohová zelenina a brambory: 125 kg", en: "Side vegetables & potatoes: 125 kg" },
+      { cs: "Hovězí svíčková a panenka: 14 kg (rezerva +5 %)", en: "Beef & pork cuts: 14 kg (+5% buffer)" },
+      { cs: "Čerstvé ryby: 12 porcí candáta (závoz pátek 11:00)", en: "Fresh fish: 12 pikeperch portions (del. 11 am)" },
+      { cs: "Přílohová zelenina a brambory: 85 kg", en: "Side vegetables & potatoes: 85 kg" },
     ],
-    upsellConfirmed: { cs: "18 hostům s příjezdem v pátek odeslána automatická nabídka wellness. 12 z nich si rezervovalo proceduru či degustaci (+24 500 Kč doplňkových tržeb).", en: "18 arriving guests received automated spa offers, 12 booked treatments or tastings (+24,500 CZK ancillary revenue)." },
+    upsellConfirmed: { cs: "14 hostům s příjezdem v pátek odeslána automatická nabídka wellness. 9 z nich si rezervovalo proceduru či degustaci (+18 400 Kč doplňkových tržeb).", en: "14 arriving guests received automated spa offers, 9 booked treatments or tastings (+18,400 CZK ancillary revenue)." },
   },
   {
     key: "saturday",
-    dayLabel: { cs: "Sobota · Plná kapacita resortu (Strop 95 %)", en: "Saturday · Full capacity resort ceiling (95%)" },
-    hotelOccupancy: "95 %",
-    hotelRooms: "48 z 50 pokojů",
-    restaurantCovers: "78 večeří",
+    dayLabel: { cs: "Sobota · Plná kapacita hotelu (90 %)", en: "Saturday · Full weekend hotel occupancy (90%)" },
+    hotelOccupancy: "90 %",
+    hotelRooms: "26 z 30 pokojů",
+    restaurantCovers: "64 večeří",
     peakHour: "18:00 – 21:30",
-    wellnessUsage: "96 % kapacit",
+    wellnessUsage: "92 % kapacit",
     shifts: [
-      { role: { cs: "Plac a obsluha restaurace", en: "Floor & service staff" }, count: "5 číšníků + 1 barman", desc: { cs: "Posílená večerní směna a bar do 01:00", en: "Reinforced evening crew & bar until 1 am" } },
-      { role: { cs: "Kuchyň a příprava", en: "Kitchen line & prep" }, count: "4 kuchaři + 2 pomocníci", desc: { cs: "Příprava degustačního menu a rautu", en: "Tasting menu & banquet prep" } },
-      { role: { cs: "Wellness & recepce", en: "Spa & front desk" }, count: "2 recepční + 3 maséři", desc: { cs: "Plné obsazení privátních zón i procedur", en: "Full private spa & therapist schedule" } },
+      { role: { cs: "Plac a obsluha restaurace", en: "Floor & service staff" }, count: "4 číšníci + 1 barman", desc: { cs: "Posílená večerní směna a bar do 01:00", en: "Reinforced evening crew & bar until 1 am" } },
+      { role: { cs: "Kuchyň a příprava", en: "Kitchen line & prep" }, count: "3 kuchaři + 2 pomocníci", desc: { cs: "Příprava degustačního menu a rautu", en: "Tasting menu & banquet prep" } },
+      { role: { cs: "Wellness & recepce", en: "Spa & front desk" }, count: "2 recepční + 2 maséři", desc: { cs: "Plné obsazení privátních zón i procedur", en: "Full private spa & therapist schedule" } },
     ],
     shoppingList: [
-      { cs: "Čerstvé pečivo z lokální pekárny: 160 ks (závoz 06:00)", en: "Fresh bakery batches: 160 pcs (del. 6 am)" },
-      { cs: "Sezónní zelenina a bylinky: 40 kg", en: "Seasonal herbs & greens: 40 kg" },
-      { cs: "Výběrová vína pro degustace: 24 lahví naskladněno", en: "Selected wine cellar bottles: 24 bottles staged" },
+      { cs: "Čerstvé pečivo z lokální pekárny: 120 ks (závoz 06:00)", en: "Fresh bakery batches: 120 pcs (del. 6 am)" },
+      { cs: "Sezónní zelenina a bylinky: 32 kg", en: "Seasonal herbs & greens: 32 kg" },
+      { cs: "Výběrová vína pro degustace: 18 lahví naskladněno", en: "Selected wine cellar bottles: 18 bottles staged" },
     ],
     upsellConfirmed: { cs: "Všechny ranní i odpolední wellness bloky obsazeny automatickou zprávou 48 h předem, 0 propadlých termínů.", en: "All morning & afternoon spa slots booked via automated pre-arrival SMS, zero wasted therapist slots." },
   },
@@ -445,8 +445,8 @@ const EVENT_PROJECTS: EventProject[] = [
   },
   {
     key: "wedding-novak",
-    badge: { cs: "Svatební akce · 55 hostů", en: "Resort Wedding · 55 guests" },
-    client: "Svatební hostina & obřad · Celý resort vč. zahrady",
+    badge: { cs: "Svatební akce · 55 hostů", en: "Hotel Wedding · 55 guests" },
+    client: "Svatební hostina & obřad · Celý hotel vč. zahrady",
     contactPerson: "Svatební koordinátorka & snoubenci",
     eventType: { cs: "Celodenní svatební pronájem (obřad v altánu, hostina, večerní raut)", en: "All-day wedding buyout (ceremony in gazebo, banquet, late reception)" },
     dateRange: { cs: "Sobota 23. května 2026", en: "Saturday 23 May 2026" },
@@ -519,9 +519,9 @@ const EVENT_PROJECTS: EventProject[] = [
       },
       {
         deptCode: "ROOMS",
-        deptName: { cs: "Recepce & Pokoje resortu", en: "Reception & Resort Rooms" },
+        deptName: { cs: "Recepce & pokoje hotelu", en: "Reception & Hotel Rooms" },
         items: [
-          { text: { cs: "Celý resort (26 pokojů): přednostní check-in pro rodinu od 10:30", en: "Full buyout (26 rooms): priority check-in for family from 10:30 am" }, highlight: true },
+          { text: { cs: "Celý hotel (26 pokojů): přednostní check-in pro rodinu od 10:30", en: "Full buyout (26 rooms): priority check-in for family from 10:30 am" }, highlight: true },
           { text: { cs: "Svatební apartmá #101: prosecco a květinová výzdoba připraveny", en: "Bridal Suite #101: prosecco and floral setup ready" } },
         ],
       },
@@ -829,7 +829,7 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
             <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
               <span style={{ display: "inline-block", width: 8, height: 8, borderRadius: "50%", background: "#047857", boxShadow: "0 0 8px rgba(4, 120, 87,0.6)" }} />
               <span className="sd-bar-title" style={{ fontFamily: "'Geist', sans-serif", fontSize: 13.5, fontWeight: 700, color: "#0c0c0d" }}>
-                {isEn ? "Resort Operations Suite · AerisQ" : "Operační systém resortu · AerisQ"}
+                {isEn ? "Hotel Operations Suite · AerisQ" : "Operační systém hotelu · AerisQ"}
               </span>
             </div>
 
@@ -900,7 +900,7 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
                 transition: "all .15s ease",
               }}
             >
-              {isEn ? "1. Front Desk & Inbound (PMS)" : "1. Recepce & Zprávy hostů (PMS)"}
+              {isEn ? "1. Front desk & guest mail" : "1. Recepce a zprávy hostů"}
             </button>
             <button
               type="button"
@@ -922,7 +922,7 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
                 transition: "all .15s ease",
               }}
             >
-              {isEn ? "2. Kitchen & Inventory (Mobile OCR)" : "2. Kuchyň & Sklad (Mobilní OCR dodáků)"}
+              {isEn ? "2. Kitchen & stock (delivery notes from a photo)" : "2. Kuchyň a sklad (dodací listy z fotky)"}
             </button>
             <button
               type="button"
@@ -944,7 +944,7 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
                 transition: "all .15s ease",
               }}
             >
-              {isEn ? "3. Shifts, Capacity & Upsell" : "3. Směny, Obsazenost & Wellness"}
+              {isEn ? "3. Shifts, occupancy & spa" : "3. Směny, obsazenost a wellness"}
             </button>
             <button
               type="button"
@@ -966,7 +966,7 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
                 transition: "all .15s ease",
               }}
             >
-              {isEn ? "4. B2B Event Hub (Calls, Meet, Emails)" : "4. Plánování akcí & Event Hub (Hovory, Meet, E-maily)"}
+              {isEn ? "4. Events second brain (calls, meetings, e-mails)" : "4. Druhý mozek pro akce (hovory, schůzky, e-maily)"}
             </button>
           </div>
         </div>
@@ -993,10 +993,10 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
           </div>
           <div>
             <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#4b4b55", textTransform: "uppercase", letterSpacing: ".04em" }}>
-              {isEn ? "Resort Size" : "Velikost resortu"}
+              {isEn ? "Hotel Size" : "Velikost hotelu"}
             </div>
             <div style={{ display: "flex", alignItems: "baseline", gap: 6, marginTop: 2 }}>
-              <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 14.5, fontWeight: 800, color: "#0c0c0d" }}>{isEn ? "29 rooms" : "29 pokojů"}</span>
+              <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 14.5, fontWeight: 800, color: "#0c0c0d" }}>{isEn ? "30 rooms" : "30 pokojů"}</span>
               <span style={{ fontSize: 11, color: "#74747f" }}>{isEn ? "Dining & halls" : "Restaurace & sály"}</span>
             </div>
           </div>
@@ -1203,8 +1203,8 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
               </div>
 
               {activeDelivery.alert && (
-                <div style={{ background: "rgba(251,191,36,0.08)", border: "1px solid rgba(251,191,36,0.25)", borderRadius: 8, padding: "10px 14px", fontSize: 12, color: "#fef3c7", lineHeight: 1.5 }}>
-                  <strong style={{ color: "#fbbf24", marginRight: 6 }}>{isEn ? "Chef Check:" : "Upozornění pro kuchaře:"}</strong>
+                <div style={{ background: "rgba(251,191,36,0.12)", border: "1px solid rgba(217,119,6,0.3)", borderRadius: 8, padding: "10px 14px", fontSize: 12, color: "#78350f", lineHeight: 1.5 }}>
+                  <strong style={{ color: "#b45309", marginRight: 6 }}>{isEn ? "Chef Check:" : "Upozornění pro kuchaře:"}</strong>
                   {text(activeDelivery.alert)}
                 </div>
               )}
@@ -1346,7 +1346,7 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
               </div>
 
               {/* Pre-arrival Wellness & Ancillary Upsell Banner */}
-              <div style={{ background: "rgba(4, 120, 87,0.06)", border: "1px solid rgba(4, 120, 87,0.2)", borderRadius: 8, padding: "10px 14px", fontSize: 12, color: "#d1fae5", lineHeight: 1.5 }}>
+              <div style={{ background: "rgba(4, 120, 87,0.07)", border: "1px solid rgba(4, 120, 87,0.22)", borderRadius: 8, padding: "10px 14px", fontSize: 12, color: "#064e3b", lineHeight: 1.5 }}>
                 <strong style={{ color: "#047857", marginRight: 6 }}>{isEn ? "Automated Ancillary Upsell:" : "Chytrý upsell wellness & degustačních stolů:"}</strong>
                 {text(activeOps.upsellConfirmed)}
               </div>
@@ -1470,13 +1470,13 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(130px, 1fr))", gap: 8 }}>
                 <div style={{ background: "rgba(12, 12, 13,0.03)", border: "1px solid rgba(12, 12, 13,0.08)", borderRadius: 8, padding: "8px 12px" }}>
                   <div style={{ fontSize: 10.5, color: "#4b4b55", textTransform: "uppercase" }}>{isEn ? "Guests / Covers" : "Počet hostů"}</div>
-                  <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 13.5, fontWeight: 700, color: isEventChaos && activeEvent.chaos ? "#fbbf24" : "#0c0c0d", marginTop: 2 }}>
+                  <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 13.5, fontWeight: 700, color: isEventChaos && activeEvent.chaos ? "#b45309" : "#0c0c0d", marginTop: 2 }}>
                     {isEventChaos && activeEvent.chaos ? activeEvent.chaos.paxAfter : activeEvent.pax}
                   </div>
                 </div>
                 <div style={{ background: "rgba(12, 12, 13,0.03)", border: "1px solid rgba(12, 12, 13,0.08)", borderRadius: 8, padding: "8px 12px" }}>
                   <div style={{ fontSize: 10.5, color: "#4b4b55", textTransform: "uppercase" }}>{isEn ? "Room allotment" : "Kapacita pokojů"}</div>
-                  <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 13.5, fontWeight: 700, color: isEventChaos && activeEvent.chaos ? "#fbbf24" : "#0c0c0d", marginTop: 2 }}>
+                  <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 13.5, fontWeight: 700, color: isEventChaos && activeEvent.chaos ? "#b45309" : "#0c0c0d", marginTop: 2 }}>
                     {isEventChaos && activeEvent.chaos ? "20 pokojů (+2)" : activeEvent.roomsCount}
                   </div>
                 </div>
@@ -1488,7 +1488,7 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
                 </div>
                 <div style={{ background: "rgba(12, 12, 13,0.03)", border: "1px solid rgba(12, 12, 13,0.08)", borderRadius: 8, padding: "8px 12px" }}>
                   <div style={{ fontSize: 10.5, color: "#4b4b55", textTransform: "uppercase" }}>{isEn ? "BEO Status" : "Stav schválení"}</div>
-                  <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 12, fontWeight: 700, color: isEventApproved ? "#047857" : "#f59e0b", marginTop: 3 }}>
+                  <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 12, fontWeight: 700, color: isEventApproved ? "#047857" : "#b45309", marginTop: 3 }}>
                     {isEventApproved ? (isEn ? "APPROVED" : "SCHVÁLENO") : (isEn ? "DRAFT PENDING" : "K AUTORIZACI")}
                   </div>
                 </div>
@@ -1514,9 +1514,9 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
                           fontWeight: 700,
                           padding: "2px 7px",
                           borderRadius: 4,
-                          background: isEventChaos ? "rgba(245,158,11,0.25)" : "rgba(12, 12, 13,0.06)",
-                          color: isEventChaos ? "#fbbf24" : "#4b4b55",
-                          border: isEventChaos ? "1px solid rgba(245,158,11,0.5)" : "1px solid rgba(12, 12, 13,0.1)",
+                          background: isEventChaos ? "rgba(245,158,11,0.18)" : "rgba(12, 12, 13,0.06)",
+                          color: isEventChaos ? "#b45309" : "#4b4b55",
+                          border: isEventChaos ? "1px solid rgba(217,119,6,0.45)" : "1px solid rgba(12, 12, 13,0.1)",
                         }}
                       >
                         [TEST KRIZOVÉ ZMĚNY · 3 HODINY PŘED AKCÍ]
@@ -1536,9 +1536,9 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
                         padding: "6px 14px",
                         borderRadius: 6,
                         cursor: "pointer",
-                        border: isEventChaos ? "1px solid rgba(245,158,11,0.4)" : "1px solid rgba(4, 120, 87,0.4)",
-                        background: isEventChaos ? "rgba(245,158,11,0.18)" : "rgba(4, 120, 87,0.12)",
-                        color: isEventChaos ? "#fbbf24" : "#047857",
+                        border: isEventChaos ? "1px solid rgba(217,119,6,0.45)" : "1px solid rgba(4, 120, 87,0.4)",
+                        background: isEventChaos ? "rgba(245,158,11,0.16)" : "rgba(4, 120, 87,0.12)",
+                        color: isEventChaos ? "#b45309" : "#047857",
                         transition: "all .15s ease",
                       }}
                     >
@@ -1552,8 +1552,8 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
 
                   {/* Operational cascade breakdown when crisis is triggered */}
                   {isEventChaos && (
-                    <div style={{ marginTop: 12, paddingTop: 12, borderTop: "1px dashed rgba(245,158,11,0.3)", display: "flex", flexDirection: "column", gap: 6 }}>
-                      <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: "#fbbf24", textTransform: "uppercase", letterSpacing: ".04em", marginBottom: 2 }}>
+                    <div style={{ marginTop: 12, paddingTop: 12, borderTop: "1px dashed rgba(217,119,6,0.35)", display: "flex", flexDirection: "column", gap: 6 }}>
+                      <div style={{ fontFamily: "'Geist Mono', monospace", fontSize: 10.5, color: "#b45309", textTransform: "uppercase", letterSpacing: ".04em", marginBottom: 2 }}>
                         {isEn ? "Automatic real-time sync across departments (3 seconds):" : "Automatická synchronizace hotelových středisek v reálném čase (3 sekundy):"}
                       </div>
                       <div style={{ fontSize: 11.5, color: "#4b4b55", display: "flex", alignItems: "flex-start", gap: 8, background: "#f4f4f1", padding: "6px 10px", borderRadius: 6 }}>
@@ -1561,15 +1561,15 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
                         <span>{text(activeEvent.chaos.pmsAction)}</span>
                       </div>
                       <div style={{ fontSize: 11.5, color: "#4b4b55", display: "flex", alignItems: "flex-start", gap: 8, background: "#f4f4f1", padding: "6px 10px", borderRadius: 6 }}>
-                        <span style={{ fontFamily: "'Geist Mono', monospace", color: "#fbbf24", fontWeight: 700, flexShrink: 0 }}>[KUCHYŇ F&B]</span>
+                        <span style={{ fontFamily: "'Geist Mono', monospace", color: "#b45309", fontWeight: 700, flexShrink: 0 }}>[KUCHYŇ F&B]</span>
                         <span>{text(activeEvent.chaos.kitchenAction)}</span>
                       </div>
                       <div style={{ fontSize: 11.5, color: "#4b4b55", display: "flex", alignItems: "flex-start", gap: 8, background: "#f4f4f1", padding: "6px 10px", borderRadius: 6 }}>
-                        <span style={{ fontFamily: "'Geist Mono', monospace", color: "#60a5fa", fontWeight: 700, flexShrink: 0 }}>[POHODA ERP]</span>
+                        <span style={{ fontFamily: "'Geist Mono', monospace", color: "#1d4ed8", fontWeight: 700, flexShrink: 0 }}>[POHODA ERP]</span>
                         <span>{text(activeEvent.chaos.billingAction)}</span>
                       </div>
                       <div style={{ fontSize: 11.5, color: "#4b4b55", display: "flex", alignItems: "flex-start", gap: 8, background: "#f4f4f1", padding: "6px 10px", borderRadius: 6 }}>
-                        <span style={{ fontFamily: "'Geist Mono', monospace", color: "#a78bfa", fontWeight: 700, flexShrink: 0 }}>[SMS KLIENT]</span>
+                        <span style={{ fontFamily: "'Geist Mono', monospace", color: "#6d28d9", fontWeight: 700, flexShrink: 0 }}>[SMS KLIENT]</span>
                         <span>{text(activeEvent.chaos.guestSmsAction)}</span>
                       </div>
                     </div>
@@ -1579,9 +1579,9 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
 
               {/* Alert pill if present and not simulating chaos */}
               {!isEventChaos && activeEvent.aiChangeAlert && (
-                <div style={{ background: "rgba(4, 120, 87,0.06)", border: "1px solid rgba(4, 120, 87,0.25)", borderRadius: 8, padding: "8px 12px", display: "flex", alignItems: "flex-start", gap: 8 }}>
+                <div style={{ background: "rgba(4, 120, 87,0.07)", border: "1px solid rgba(4, 120, 87,0.22)", borderRadius: 8, padding: "8px 12px", display: "flex", alignItems: "flex-start", gap: 8 }}>
                   <span style={{ fontFamily: "'Geist Mono', monospace", fontSize: 11, color: "#047857", fontWeight: 700 }}>[AUTODETEKCE ZMĚN]</span>
-                  <span style={{ fontSize: 12, color: "#d1fae5" }}>{text(activeEvent.aiChangeAlert)}</span>
+                  <span style={{ fontSize: 12, color: "#064e3b" }}>{text(activeEvent.aiChangeAlert)}</span>
                 </div>
               )}
 
@@ -1619,14 +1619,14 @@ export default function GuestInboxDemo({ lang }: { lang: Lang }) {
                               fontWeight: 800,
                               padding: "2px 6px",
                               borderRadius: 4,
-                              background: item.channelTag === "TEL" ? "rgba(4, 120, 87,0.15)"
-                                : item.channelTag === "MEET" ? "rgba(96,165,250,0.15)"
-                                : item.channelTag === "BANK" ? "rgba(245,158,11,0.15)"
-                                : "rgba(255,255,255,0.08)",
+                              background: item.channelTag === "TEL" ? "rgba(4, 120, 87,0.14)"
+                                : item.channelTag === "MEET" ? "rgba(29,78,216,0.12)"
+                                : item.channelTag === "BANK" ? "rgba(217,119,6,0.14)"
+                                : "rgba(12, 12, 13, 0.08)",
                               color: item.channelTag === "TEL" ? "#047857"
-                                : item.channelTag === "MEET" ? "#60a5fa"
-                                : item.channelTag === "BANK" ? "#fbbf24"
-                                : "#e4e4e7",
+                                : item.channelTag === "MEET" ? "#1d4ed8"
+                                : item.channelTag === "BANK" ? "#b45309"
+                                : "#3f3f46",
                             }}
                           >
                             [{item.channelTag}]

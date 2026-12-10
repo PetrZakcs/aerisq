@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import { resolveLang } from "@/lib/i18n";
-import { PUBLIC_SUPABASE_ANON_KEY, PUBLIC_SUPABASE_URL } from "@/lib/publicSupabase";
+import { loadTracks } from "@/lib/webContent";
 import CareersForm from "@/components/pages/CareersForm";
-import { CAREERS_COPY, type Track } from "@/lib/careersCopy";
+import { CAREERS_COPY } from "@/lib/careersCopy";
 import { LightPage } from "@/components/light/LightChrome";
 
 const accent = "#047857";
+
+// Positions are edited in the admin (Web a kariéra → Pozice na webu).
+export const revalidate = 60;
 
 export async function generateMetadata({ searchParams }: { searchParams: Promise<{ [key: string]: string | string[] | undefined }> }): Promise<Metadata> {
   const c = CAREERS_COPY[resolveLang((await searchParams).lang)];
@@ -41,37 +44,6 @@ export async function generateMetadata({ searchParams }: { searchParams: Promise
       images: ["https://aerisq.cz/og-image.png"],
     },
   };
-}
-
-const DEFAULT_TRACKS: Record<"cs" | "en", Track[]> = {
-  cs: [
-    { title: "AI / ML inženýr", stack: "Python · LangChain · RAG" },
-    { title: "Full-Stack inženýr", stack: "TypeScript · Next.js · Supabase" },
-    { title: "Business Development", stack: "Získávání klientů · Partnerství" },
-    { title: "Architekt / student stavební fakulty", stack: "Statika · CAD · Analýza dat ze stavby" },
-  ],
-  en: [
-    { title: "AI / ML Engineer", stack: "Python · LangChain · RAG" },
-    { title: "Full-Stack Engineer", stack: "TypeScript · Next.js · Supabase" },
-    { title: "Business Development", stack: "Client acquisition · Partnerships" },
-    { title: "Architect / Civil Engineering Student", stack: "Structural analysis · CAD · Site data" },
-  ],
-};
-
-// Open roles are managed in admin (job_roles, public read like on the legacy site); fall back to the defaults.
-async function loadTracks(lang: "cs" | "en"): Promise<Track[]> {
-  try {
-    const res = await fetch(`${PUBLIC_SUPABASE_URL}/rest/v1/job_roles?select=title,stack,description&order=created_at.desc`, {
-      headers: { apikey: PUBLIC_SUPABASE_ANON_KEY },
-      next: { revalidate: 300 },
-    });
-    if (!res.ok) return DEFAULT_TRACKS[lang];
-    const rows = (await res.json()) as { title?: string; stack?: string; description?: string }[];
-    const tracks = rows.filter((r) => r.title).map((r) => ({ title: r.title as string, stack: r.stack || r.description || "" }));
-    return tracks.length ? tracks : DEFAULT_TRACKS[lang];
-  } catch {
-    return DEFAULT_TRACKS[lang];
-  }
 }
 
 export default async function CareersPage({

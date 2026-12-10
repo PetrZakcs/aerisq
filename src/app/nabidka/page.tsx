@@ -14,10 +14,10 @@ export async function generateMetadata({
   const isCs = lang === "cs";
 
   return {
-    title: isCs ? "Nabídka služeb & Inženýrské modely · AerisQ" : "Services & Engineering Solutions · AerisQ",
+    title: isCs ? "Nabídka: workshopy a automatizace na míru · AerisQ" : "Services: workshops and tailored automation · AerisQ",
     description: isCs
-      ? "AI asistenti napojení na vaše ERP a další systémy, on-premise nasazení na vlastním hardwaru a praktické AI workshopy pro vedení firem."
-      : "AI assistants connected to your ERP and other systems, on-premise deployment on private hardware, and practical AI workshops for leadership.",
+      ? "Workshopy pro váš tým a automatizace napojená na systémy, které už máte."
+      : "Workshops for your team and automation connected to the systems you already have.",
     alternates: {
       canonical: isCs ? "https://aerisq.cz/nabidka" : "https://aerisq.cz/services",
       languages: {
@@ -26,10 +26,10 @@ export async function generateMetadata({
       },
     },
     openGraph: {
-      title: isCs ? "Nabídka služeb & Inženýrské modely · AerisQ" : "Services & Engineering Solutions · AerisQ",
+      title: isCs ? "Nabídka: workshopy a automatizace na míru · AerisQ" : "Services: workshops and tailored automation · AerisQ",
       description: isCs
-        ? "AI asistenti napojení na vaše ERP, on-premise nasazení a workshopy."
-        : "AI assistants connected to your ERP, on-premise deployment and workshops.",
+        ? "Workshopy a automatizace na míru."
+        : "Workshops and tailored automation.",
       url: isCs ? "https://aerisq.cz/nabidka" : "https://aerisq.cz/services",
       siteName: "AerisQ",
       type: "website",
@@ -44,10 +44,10 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title: isCs ? "Nabídka služeb & Inženýrské modely · AerisQ" : "Services & Engineering Solutions · AerisQ",
+      title: isCs ? "Nabídka: workshopy a automatizace na míru · AerisQ" : "Services: workshops and tailored automation · AerisQ",
       description: isCs
-        ? "AI asistenti napojení na vaše ERP, on-premise nasazení a workshopy."
-        : "AI assistants connected to your ERP, on-premise deployment and workshops.",
+        ? "Workshopy a automatizace na míru."
+        : "Workshops and tailored automation.",
       images: ["https://aerisq.cz/og-image.png"],
     },
   };

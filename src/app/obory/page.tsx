@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "@/components/LangLink";
 import { LockedTag } from "@/components/ui/LockedTag";
 import { getDictionary, resolveLang } from "@/lib/i18n";
-import { SECTOR_SLUGS_CS, SECTOR_SLUGS_EN, isLockedHref } from "@/lib/nav";
+import { SECTOR_SLUGS_CS, SECTOR_SLUGS_EN, isLockedHref, sectorHref } from "@/lib/nav";
 import { LightPage } from "@/components/light/LightChrome";
 
 export async function generateMetadata({
@@ -54,17 +54,17 @@ export async function generateMetadata({
 }
 
 const CARD_LINKS: Record<string, { cs: string; en: string }> = {
-  "E-Commerce & Logistika": { cs: `/obory/${SECTOR_SLUGS_CS.ecommerce}`, en: `/industries/${SECTOR_SLUGS_EN.ecommerce}` },
-  "E-Commerce & Logistics": { cs: `/obory/${SECTOR_SLUGS_CS.ecommerce}`, en: `/industries/${SECTOR_SLUGS_EN.ecommerce}` },
-  "Hotelnictví & Gastro": { cs: `/obory/${SECTOR_SLUGS_CS.hospitality}`, en: `/industries/${SECTOR_SLUGS_EN.hospitality}` },
-  "Hotels & Restaurants": { cs: `/obory/${SECTOR_SLUGS_CS.hospitality}`, en: `/industries/${SECTOR_SLUGS_EN.hospitality}` },
+  "E-Commerce & Logistika": { cs: sectorHref("ecommerce", "cs"), en: sectorHref("ecommerce", "en") },
+  "E-Commerce & Logistics": { cs: sectorHref("ecommerce", "cs"), en: sectorHref("ecommerce", "en") },
+  "Hotelnictví & Gastro": { cs: sectorHref("hospitality", "cs"), en: sectorHref("hospitality", "en") },
+  "Hotels & Restaurants": { cs: sectorHref("hospitality", "cs"), en: sectorHref("hospitality", "en") },
   "Strojírenství & Výroba": { cs: `/obory/${SECTOR_SLUGS_CS.manufacturing}`, en: `/industries/${SECTOR_SLUGS_EN.manufacturing}` },
   "Machining & Manufacturing": { cs: `/obory/${SECTOR_SLUGS_CS.manufacturing}`, en: `/industries/${SECTOR_SLUGS_EN.manufacturing}` },
-  "Reality, Development & Stavby": { cs: `/obory/${SECTOR_SLUGS_CS.realestate}`, en: `/industries/${SECTOR_SLUGS_EN.realestate}` },
-  "Real Estate, Development & Construction": { cs: `/obory/${SECTOR_SLUGS_CS.realestate}`, en: `/industries/${SECTOR_SLUGS_EN.realestate}` },
-  "Developeři & Reality": { cs: `/obory/${SECTOR_SLUGS_CS.realestate}`, en: `/industries/${SECTOR_SLUGS_EN.realestate}` },
-  "Real Estate Developers": { cs: `/obory/${SECTOR_SLUGS_CS.realestate}`, en: `/industries/${SECTOR_SLUGS_EN.realestate}` },
-  "Realizace & Stavby": { cs: `/obory/${SECTOR_SLUGS_CS.realestate}`, en: `/industries/${SECTOR_SLUGS_EN.realestate}` },
+  "Reality, Development & Stavby": { cs: sectorHref("realestate", "cs"), en: sectorHref("realestate", "en") },
+  "Real Estate, Development & Construction": { cs: sectorHref("realestate", "cs"), en: sectorHref("realestate", "en") },
+  "Developeři & Reality": { cs: sectorHref("realestate", "cs"), en: sectorHref("realestate", "en") },
+  "Real Estate Developers": { cs: sectorHref("realestate", "cs"), en: sectorHref("realestate", "en") },
+  "Realizace & Stavby": { cs: sectorHref("realestate", "cs"), en: sectorHref("realestate", "en") },
 };
 
 export default async function SectorsHubPage({
@@ -90,8 +90,9 @@ export default async function SectorsHubPage({
         </header>
 
         <section className="lx-wrap lx-sector-list" aria-label={isCs ? "Seznam oborů" : "Sector list"}>
-          {t.oboryCards.map((card, i) => {
-            const link = CARD_LINKS[card.badge]?.[lang] || `/obory/${SECTOR_SLUGS_CS.ecommerce}`;
+          {/* Locked sectors (machining) are not listed at all since 10 Dec 2026. */}
+          {t.oboryCards.filter((card) => !isLockedHref(CARD_LINKS[card.badge]?.[lang])).map((card, i) => {
+            const link = CARD_LINKS[card.badge]?.[lang] || sectorHref("ecommerce", "cs");
             const locked = isLockedHref(link);
             const systems = card.systems.split("·").map((s) => s.trim()).filter(Boolean);
             const inner = (
