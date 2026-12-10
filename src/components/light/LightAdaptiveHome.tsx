@@ -322,14 +322,18 @@ export function LightAdaptiveHome({
               <p className="lx-lead lx-lead-sector">{en ? spec.heroLead.en : spec.heroLead.cs}</p>
               {fitLine && <p className="lx-fit">{en ? fitLine.en : fitLine.cs}</p>}
               {selectedIndustry !== "all" && (
-                <p className="lx-offer">
-                  <span className="lx-offer-k">{tx("Co dostanete", "What you get")}</span>
-                  <span>
-                    {en ? OFFER_LINE[selectedIndustry].en : OFFER_LINE[selectedIndustry].cs}
-                    {" · "}<b>{tx("14 dní", "14 days")}</b>{" · "}<b>25 000 Kč</b>
+                <div className="lx-offer">
+                  <span className="lx-offer-k">
+                    {tx("Co dostanete za 14 dní", "What you get in 14 days")}
+                    {" · "}<b>25 000 Kč</b>
                     <small>{tx(" (odečteme z dalšího vývoje)", " (credited against further work)")}</small>
                   </span>
-                </p>
+                  <ol className="lx-offer-list">
+                    <li><b>{tx("Rozbor provozu", "Operations review")}</b> {tx("kde vám utíká nejvíc hodin a peněz", "where most of your hours and money go")}</li>
+                    <li><b>{tx("Plán dalších kroků", "Roadmap")}</b> {tx("co automatizovat a v jakém pořadí, s cenou a přínosem každého kroku", "what to automate and in what order, with the cost and benefit of each step")}</li>
+                    <li><b>{tx("První úkol, který už běží", "A first task already running")}</b> {en ? OFFER_LINE[selectedIndustry].en : OFFER_LINE[selectedIndustry].cs}</li>
+                  </ol>
+                </div>
               )}
               <div className="lx-ctas">
                 <a href="#audit" className="lx-btn lx-btn-dark">
@@ -712,13 +716,13 @@ const TEAM_AI_CARD: Partial<Record<IndustryId, { role: L; title: L }>> = {
   },
 };
 
-/** One-line offer under each sector hero: what the 14-day pilot builds for that sector. */
+/** The first running task the 14-day pilot delivers in each sector (third item of the offer box). */
 const OFFER_LINE: Record<Exclude<IndustryId, "all">, { cs: string; en: string }> = {
-  resort: { cs: "Asistent, který hostům připraví odpovědi z vašeho rezervačního systému", en: "An assistant that drafts guest replies from your booking system" },
-  developer: { cs: "Prověrka pozemků v sedmi okruzích rizik do 2 minut", en: "Parcel checks across seven risk areas in under 2 minutes" },
-  makleri: { cs: "Zájemci seřazení podle vhodnosti a prověrka nemovitosti před náběrem", en: "Enquirers ranked by fit and a property check before the listing meeting" },
-  povrchy: { cs: "Výměra střech z 3D dat a nabídka podle vašeho ceníku", en: "Roof measurement from 3D data and a quote from your price list" },
-  ecommerce: { cs: "Kontrola vratek a dobropisy připravené ke schválení", en: "Return checks and credit notes ready for approval" },
+  resort: { cs: "návrhy odpovědí hostům z vašeho rezervačního systému, ke schválení recepcí", en: "guest reply drafts from your booking system, approved by the front desk" },
+  developer: { cs: "prověrka vašich pozemků v sedmi okruzích rizik do 2 minut", en: "checks of your parcels across seven risk areas in under 2 minutes" },
+  makleri: { cs: "zájemci o vaše nabídky seřazení podle vhodnosti", en: "enquirers for your listings ranked by fit" },
+  povrchy: { cs: "výměra střechy z 3D dat a nabídka podle vašeho ceníku", en: "roof measurement from 3D data and a quote from your price list" },
+  ecommerce: { cs: "kontrola vratek a dobropisy připravené ke schválení", en: "return checks and credit notes ready for approval" },
 };
 
 /** Temporary A/B preview switch, shown only when the URL carries ?v=. */

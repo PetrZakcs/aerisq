@@ -801,6 +801,12 @@ a.lx-sl-row:hover { border-color: #bdbdb7; }
 .lx-hero-sector .lx-offer { flex-direction: column; align-items: center; gap: 2px; text-align: center; margin-left: auto; margin-right: auto; }
 .lx-hero-b .lx-offer { align-items: flex-start; text-align: left; margin-left: 0; }
 .lx-offer b { white-space: nowrap; }
+.lx-offer { flex-direction: column; align-items: flex-start; gap: 8px; max-width: min(640px, 100%); box-sizing: border-box; }
+.lx-offer .lx-offer-k { white-space: normal; }
+.lx-offer .lx-offer-k b { white-space: nowrap; }
+.lx-offer-list { margin: 0; padding: 0 0 0 20px; display: grid; gap: 4px; font-size: 14.5px; color: var(--lx-ink-2, var(--lx-ink)); text-align: left; }
+.lx-offer-list b { color: var(--lx-ink); white-space: normal; }
+.lx-hero-sector .lx-offer-list { text-align: left; }
 
 /* /pilot as an ad landing page */
 .lx-pg-heronote { margin: 14px 0 0; font-size: 14px; color: var(--lx-ink-2); display: flex; gap: 8px; align-items: center; }
