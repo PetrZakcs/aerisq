@@ -1,0 +1,18 @@
+/* AerisQ site look for the sector demos (11 Dec 2026). Loaded after each demo's own <style>;
+   the doubled :root beats the demos' dark-mode selectors, so demos always render light like the site. */
+html:root:root:root{
+  --bg:#f7f7f5; --panel:#f2f2ef; --panel-2:#eaeae6; --surface:#ffffff; --surface-2:#f7f7f5;
+  --ink:#0c0c0d; --ink-2:#4a4a45; --muted:#75756e; --faint:#a3a39c;
+  --line:#e6e6e2; --line-2:#efefec;
+  --accent:#047857; --accent-ink:#ffffff; --accent-soft:#e3f6ee; --accent-line:#b7e4cf;
+  --good:#047857; --good-soft:#e3f6ee; --warn:#a15c00; --warn-soft:#f7eedc; --bad:#c2341b; --bad-soft:#f8e7e3;
+  --data:#047857; --track:#e6e6e2;
+  --overlay:rgba(12,12,13,.28);
+  --device:#0c0c0d; --device-edge:#2c2c2a;
+  --f-ui:"Geist",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --f-num:"Geist Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --r:12px; --r-lg:18px;
+  color-scheme:light;
+}
+
+html:root:root:root{ --f-head:"Geist",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }

@@ -76,8 +76,8 @@ body.app-mode .pub-bar,body.app-mode .pub-fab{display:none}
 .brand{display:flex;align-items:center;gap:10px;padding:0 8px}
 .brand-mark{width:26px;height:26px;border-radius:6px;background:#34d399;color:#04140d;display:grid;place-items:center;flex:none}
 .brand-mark svg{width:15px;height:15px}
-.brand-name{font-weight:700;font-size:17px;letter-spacing:-.03em;font-family:'Unbounded',sans-serif}
-.brand-name b{font-weight:700;color:#34d399}
+.brand-name{font-weight:700;font-size:17px;letter-spacing:-.03em;font-family:var(--f-head)}
+.brand-name b{font-weight:700;color:var(--accent)}
 .ws{padding:0 8px;display:flex;flex-direction:column;gap:3px}
 .ws small{font-family:var(--f-num);font-size:10.5px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
 .ws span{font-weight:600;letter-spacing:-.015em}
@@ -101,7 +101,7 @@ body.app-mode .pub-bar,body.app-mode .pub-fab{display:none}
 
 .main{min-width:0;display:flex;flex-direction:column}
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:flex-end;gap:16px;padding:22px max(36px,env(safe-area-inset-right,0px)) 16px 36px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.top h1{margin:0;font-size:26px;font-weight:700;letter-spacing:-.035em;line-height:1.1;font-family:'Unbounded',sans-serif}
+.top h1{margin:0;font-size:26px;font-weight:700;letter-spacing:-.035em;line-height:1.1;font-family:var(--f-head)}
 .top .sub{color:var(--muted);font-size:13px;margin-top:4px}
 .top-title{min-width:0;display:flex;flex-direction:column}
 .top-r{margin-left:auto;display:flex;align-items:center;gap:10px}
@@ -112,7 +112,7 @@ body.app-mode .pub-bar,body.app-mode .pub-fab{display:none}
 .seg svg.i{width:14px;height:14px}
 .btn{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:6px;font-weight:600;font-size:13px;background:var(--panel);color:var(--ink);border:1px solid var(--line);cursor:pointer;transition:all .15s}
 .btn:hover{background:var(--panel-2)}
-.btn.primary{background:#34d399;color:#04140d;border-color:#34d399}
+.btn.primary{background:#34d399;color:#04140d;border-color:var(--accent)}
 .btn.primary:hover{filter:brightness(1.06)}
 .btn svg.i{width:15px;height:15px}
 
@@ -161,7 +161,7 @@ body.app-mode .pub-bar,body.app-mode .pub-fab{display:none}
 .audio-speed-chips{display:flex;gap:4px}
 .audio-speed-chips span{padding:2px 7px;border-radius:4px;font-family:var(--f-num);font-size:10px;background:#27272a;color:#a1a1aa;cursor:pointer}
 .audio-speed-chips span.on{background:#34d399;color:#04140d;font-weight:700}
-.sentiment-arc{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:600;background:rgba(52,211,153,.1);color:#34d399;border:1px solid rgba(52,211,153,.25)}
+.sentiment-arc{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:600;background:rgba(52,211,153,.1);color:var(--accent);border:1px solid rgba(52,211,153,.25)}
 
 /* LOGISTICS FULFILLMENT HUB */
 .arch-banner{background:linear-gradient(135deg,rgba(52,211,153,.08),transparent);border:1px solid rgba(52,211,153,.3);border-radius:var(--r-lg);padding:16px 20px;display:flex;flex-direction:column;gap:10px}
@@ -237,7 +237,7 @@ table.t tr:hover td{background:var(--panel)}
     padding:6px max(10px,env(safe-area-inset-left,0px)) max(8px,env(safe-area-inset-bottom,0px))!important;
   }
   .bnav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px;font-size:11px;color:var(--muted);font-weight:500}
-  .bnav button.on{color:#34d399;font-weight:700}
+  .bnav button.on{color:var(--accent);font-weight:700}
   .bnav button svg.i{width:18px;height:18px}
   body{padding-bottom:76px}
   .content{padding:16px 16px 90px}
@@ -361,6 +361,9 @@ body.app-mode .content{padding:0;gap:0}
   .bnav button span{white-space:nowrap}
 }
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/demo/demo-light.css">
+<meta name="color-scheme" content="light">
 </head>
 <body>
 
@@ -368,7 +371,7 @@ body.app-mode .content{padding:0;gap:0}
   <b>Veřejná ukázka</b>
   <span class="muted-s">smyšlená data · plnou verzi stavíme nad vaším e-shopem</span>
   <span class="sp">
-    <a href="/demo/ecommerce-3d.html" style="color:#34d399;font-weight:600;display:inline-flex;align-items:center;gap:4px">3D digitální dvojče skladu →</a>
+    <a href="/demo/ecommerce-3d.html" style="color:var(--accent);font-weight:600;display:inline-flex;align-items:center;gap:4px">3D digitální dvojče skladu →</a>
     <a href="/case-studies/ecommerce">← <span class="hide-m">Zpět na </span>popis řešení</a>
     <a class="hide-m" href="/">Web AerisQ</a>
     <a class="cta" href="/case-studies/ecommerce#hovor">Domluvit hovor</a>
@@ -385,7 +388,7 @@ body.app-mode .content{padding:0;gap:0}
       <div class="brand-name">Aeris<b>Q</b></div>
     </div>
     <div class="ws"><small>Pracovní prostor</small><span>E-commerce & Logistika</span></div>
-    <div class="sync"><i></i>Data aktuální · 14:02 · e-shop & ERP</div>
+    <div class="sync"><i></i>Synchronizace live · e-shop & ERP</div>
     
     <nav class="nav" id="nav"></nav>
     
@@ -1117,7 +1120,7 @@ function renderPhone() {
             ${idx === 0 ? `
               <div style="width:100%;height:170px;border-radius:12px;overflow:hidden;position:relative;background:#000;margin-bottom:4px">
                 <img src="${r.imgAudit}" alt="Foto vratky z PDA" style="width:100%;height:100%;object-fit:cover;display:block">
-                <span style="position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.75);backdrop-filter:blur(8px);color:#34d399;font-size:10.5px;font-weight:600;padding:3px 8px;border-radius:5px;font-family:var(--f-num)">PDA optika · 14:02</span>
+                <span style="position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.75);backdrop-filter:blur(8px);color:var(--accent);font-size:10.5px;font-weight:600;padding:3px 8px;border-radius:5px;font-family:var(--f-num)">PDA optika · 14:02</span>
               </div>
             ` : ''}
             <div class="m-row" style="align-items:flex-start">
@@ -1365,7 +1368,7 @@ function renderView() {
 
           <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:10px">
             <div style="border:1px solid var(--line);border-radius:var(--r);background:var(--panel);padding:14px;display:flex;flex-direction:column;gap:8px">
-              <div style="height:120px;background:#151820;border-radius:6px;display:grid;place-items:center;color:#34d399">
+              <div style="height:120px;background:#151820;border-radius:6px;display:grid;place-items:center;color:var(--accent)">
                 <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4l5 2 3-2 3 2 5-2v16l-5-1-3 1-3-1-5 1V4z"/><path d="M12 4v16"/><path d="M4 10h16"/></svg>
               </div>
               <div style="font-weight:700;font-size:14px">Bunda Trail Pro · Olivová · M</div>
@@ -1378,7 +1381,7 @@ function renderView() {
             </div>
 
             <div style="border:1px solid var(--line);border-radius:var(--r);background:var(--panel);padding:14px;display:flex;flex-direction:column;gap:8px">
-              <div style="height:120px;background:#151820;border-radius:6px;display:grid;place-items:center;color:#34d399">
+              <div style="height:120px;background:#151820;border-radius:6px;display:grid;place-items:center;color:var(--accent)">
                 <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h12l-1.5 18-4.5-2-4.5 2L6 3z"/><path d="M12 9v10"/></svg>
               </div>
               <div style="font-weight:700;font-size:14px">Legíny Run Speed · Černé · S</div>
@@ -1391,7 +1394,7 @@ function renderView() {
             </div>
 
             <div style="border:1px solid var(--line);border-radius:var(--r);background:var(--panel);padding:14px;display:flex;flex-direction:column;gap:8px">
-              <div style="height:120px;background:#151820;border-radius:6px;display:grid;place-items:center;color:#34d399">
+              <div style="height:120px;background:#151820;border-radius:6px;display:grid;place-items:center;color:var(--accent)">
                 <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 17l4-9 6 1 4 3 6 1v4H2z"/><path d="M6 8l3 4"/></svg>
               </div>
               <div style="font-weight:700;font-size:14px">Boty Trail Alpine · Šedé · 42</div>
@@ -1404,7 +1407,7 @@ function renderView() {
             </div>
 
             <div style="border:1px solid var(--line);border-radius:var(--r);background:var(--panel);padding:14px;display:flex;flex-direction:column;gap:8px">
-              <div style="height:120px;background:#151820;border-radius:6px;display:grid;place-items:center;color:#34d399">
+              <div style="height:120px;background:#151820;border-radius:6px;display:grid;place-items:center;color:var(--accent)">
                 <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 4L3 8l3 3 1-1v10h10V10l1 1 3-3-4-4-3 2-4-2z"/></svg>
               </div>
               <div style="font-weight:700;font-size:14px">Triko Basic Merino · Bílé · L</div>
@@ -1449,7 +1452,7 @@ function renderView() {
               <input type="text" value="Zákazník e-shopu · Brno" style="width:100%;height:36px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:0 10px;font-size:13px" />
             </div>
 
-            <div style="background:#0e1014;border:1px solid rgba(52,211,153,.3);border-radius:8px;padding:12px;font-family:var(--f-num);font-size:11.5px;color:#34d399">
+            <div style="background:#0e1014;border:1px solid rgba(52,211,153,.3);border-radius:8px;padding:12px;font-family:var(--f-num);font-size:11.5px;color:var(--accent)">
               <div style="color:var(--muted);font-size:10px;margin-bottom:4px">AUTOMATICKÝ WEBHOOK DISPATCH</div>
               <div>POST /api/orders/webhook</div>
               <div>Status: 200 OK (24 ms)</div>
@@ -1528,7 +1531,7 @@ function renderView() {
           <div class="audio-wave playing" id="audioWave">
             <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
           </div>
-          <div style="font-family:var(--f-num);font-size:12px;color:#34d399;font-weight:600">00:48 / 02:14</div>
+          <div style="font-family:var(--f-num);font-size:12px;color:var(--accent);font-weight:600">00:48 / 02:14</div>
           <div class="audio-speed-chips">
             <span class="on" onclick="setAudioSpeed('1.0x')">1.0x</span>
             <span onclick="setAudioSpeed('1.2x')">1.2x</span>

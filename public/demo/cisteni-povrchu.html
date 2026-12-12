@@ -33,7 +33,7 @@
   --overlay:rgba(11,11,11,.32);
   --f-ui:"Geist",ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif;
   --f-num:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;
-  --f-head:"Unbounded",sans-serif;
+  --f-head:"Geist",sans-serif;
   --r:8px; --r-lg:12px;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
@@ -125,7 +125,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 
 /* Locked overlay */
 .aq-locked-overlay{position:absolute;inset:0;background:rgba(10,10,10,.78);backdrop-filter:blur(10px);border-radius:var(--r-lg);z-index:15;display:none;flex-direction:column;align-items:center;justify-content:center;padding:28px;text-align:center;gap:10px}
-.aq-locked-icon{width:40px;height:40px;border-radius:50%;background:#182820;border:1px solid rgba(52,211,153,.3);display:grid;place-items:center;color:#34d399;margin-bottom:4px}
+.aq-locked-icon{width:40px;height:40px;border-radius:50%;background:#182820;border:1px solid rgba(52,211,153,.3);display:grid;place-items:center;color:var(--accent);margin-bottom:4px}
 .aq-locked-title{font-size:16px;font-weight:700;color:#fff}
 .aq-locked-desc{font-size:12.5px;color:#a1a1aa;max-width:320px;line-height:1.45;margin:0}
 .aq-locked-cta{margin-top:6px;background:#34d399;color:#04140d;font-weight:700;font-size:12.5px;padding:9px 18px;border-radius:999px;border:none;cursor:pointer}
@@ -192,6 +192,9 @@ input[type=range]{width:100%;accent-color:#10b981;cursor:pointer}
   .mobile-showcase{flex-direction:column;align-items:center}
 }
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/demo/demo-light.css">
+<meta name="color-scheme" content="light">
 </head>
 <body>
 
@@ -235,7 +238,7 @@ input[type=range]{width:100%;accent-color:#10b981;cursor:pointer}
       <div class="nav-label" style="margin-top:10px">Terén & Mobil</div>
       <button type="button" onclick="setModule('mobil')" id="nav-mobil">
         <span>📱 Mobilní aplikace party</span>
-        <span class="count" style="color:#34d399">ONLINE</span>
+        <span class="count" style="color:var(--accent)">ONLINE</span>
       </button>
     </nav>
 
@@ -391,7 +394,7 @@ input[type=range]{width:100%;accent-color:#10b981;cursor:pointer}
             <div class="viewport-toggles">
               <span class="badge-hud" id="hud-elevation">ČÚZK DMP 1G: 18 420 bodů sítě</span>
               <span class="badge-hud" id="hud-inspector-probe" style="background:#10b981;color:#04140d">Inspekce: Pohybujte kurzorem</span>
-              <span class="badge-hud" id="hud-slope" style="border-color:rgba(52,211,153,.5);color:#34d399">Sklon 35° · 3D korekce +22.3 %</span>
+              <span class="badge-hud" id="hud-slope" style="border-color:rgba(52,211,153,.5);color:var(--accent)">Sklon 35° · 3D korekce +22.3 %</span>
             </div>
           </div>
 
@@ -429,7 +432,7 @@ input[type=range]{width:100%;accent-color:#10b981;cursor:pointer}
         <div class="card" id="card-pricing">
           <div class="card-h">
             <h2>Položková kalkulace & Schválení</h2>
-            <span class="mono" id="badge-offer-status" style="background:rgba(52,211,153,.15);color:var(--good);padding:3px 8px;border-radius:4px">PRIPRAVENO K ODESLANI</span>
+            <span class="mono" id="badge-offer-status" style="background:rgba(52,211,153,.15);color:var(--good);padding:3px 8px;border-radius:4px">PŘIPRAVENO K ODESLÁNÍ</span>
           </div>
 
           <!-- Locked Overlay for Public Visitors (Unlocked for Super Admin & VIP Clients) -->
@@ -453,11 +456,11 @@ input[type=range]{width:100%;accent-color:#10b981;cursor:pointer}
               </div>
               <div style="display:flex;justify-content:space-between">
                 <span class="muted">Korekce sklonu střechy (35°):</span>
-                <span class="num good" id="calc-pitch-correction">+38.5 m²</span>
+                <span class="num good" id="calc-pitch-correction">+33.6 m²</span>
               </div>
               <div style="display:flex;justify-content:space-between">
                 <span class="muted">Přesahy říms & okapů:</span>
-                <span class="num good" id="calc-overhang">+18.0 m²</span>
+                <span class="num good" id="calc-overhang">+12.0 m²</span>
               </div>
               <div style="display:flex;justify-content:space-between">
                 <span class="muted">Odpočet oken, komínů a vikýřů:</span>
@@ -471,6 +474,9 @@ input[type=range]{width:100%;accent-color:#10b981;cursor:pointer}
 
             <!-- Itemized Checklist with Checkboxes -->
             <div style="display:flex;flex-direction:column;gap:6px">
+              <div style="font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:2px">
+                Základní technologický postup (zahrnuto v nabídce):
+              </div>
               <label class="budget-item">
                 <span style="display:flex;align-items:center;gap:8px">
                   <input type="checkbox" id="item-wash" checked onchange="recalculateItemizedBudget()">
@@ -503,20 +509,25 @@ input[type=range]{width:100%;accent-color:#10b981;cursor:pointer}
                 <span class="num" id="cost-item-layer2">13 500 Kč</span>
               </label>
 
-              <label class="budget-item">
+              <div style="font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--good);margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);display:flex;justify-content:space-between">
+                <span>Volitelné doplňkové práce:</span>
+                <span style="font-size:10px;font-weight:500;color:var(--muted);text-transform:none">zaškrtněte pro přičtení</span>
+              </div>
+
+              <label class="budget-item" style="border:1px dashed rgba(52,211,153,.35)">
                 <span style="display:flex;align-items:center;gap:8px">
                   <input type="checkbox" id="item-gutters" onchange="recalculateItemizedBudget()">
                   <span>Čištění a chemická pasivace okapových žlabů</span>
                 </span>
-                <span class="num">+4 200 Kč</span>
+                <span class="num" style="color:var(--good)">+4 200 Kč</span>
               </label>
 
-              <label class="budget-item">
+              <label class="budget-item" style="border:1px dashed rgba(52,211,153,.35)">
                 <span style="display:flex;align-items:center;gap:8px">
                   <input type="checkbox" id="item-paving" onchange="recalculateItemizedBudget()">
                   <span>Impregnace zámkové dlažby kolem domu</span>
                 </span>
-                <span class="num">+7 650 Kč</span>
+                <span class="num" style="color:var(--good)">+7 650 Kč</span>
               </label>
             </div>
 
@@ -720,9 +731,9 @@ input[type=range]{width:100%;accent-color:#10b981;cursor:pointer}
             <div class="slider-item">
               <div class="slider-top">
                 <label for="roi-km">Průměrná úspora přejezdu na zakázku:</label>
-                <span id="roi-disp-km">120 km</span>
+                <span id="roi-disp-km">190 km</span>
               </div>
-              <input type="range" id="roi-km" min="40" max="250" step="10" value="120" oninput="updateRoiCalc()">
+              <input type="range" id="roi-km" min="40" max="250" step="10" value="190" oninput="updateRoiCalc()">
             </div>
           </div>
         </div>
@@ -735,19 +746,19 @@ input[type=range]{width:100%;accent-color:#10b981;cursor:pointer}
 
           <div style="display:flex;flex-direction:column;gap:16px;padding:8px 0">
             <div>
-              <span class="muted" style="font-size:12px;text-transform:uppercase;font-family:var(--f-num)">Zabráněná ztráta z podcenění m²:</span>
+              <span class="muted" style="font-size:12px;text-transform:uppercase;font-family:var(--f-num)">1. Zabráněná ztráta z podcenění m²:</span>
               <div class="num good" id="roi-annual-area-czk" style="font-size:26px;font-weight:800;margin-top:2px">+3 936 000 Kč / rok</div>
-              <span class="muted" style="font-size:11.5px">Díky 3D LiDAR přepočtu sklonu střech (+18-25 % m²)</span>
+              <span class="muted" style="font-size:11.5px">8 200 Kč na zakázku × 40 zakázek/měsíc × 12 měsíců (3D sklon místo 2D katastru)</span>
             </div>
 
             <div>
-              <span class="muted" style="font-size:12px;text-transform:uppercase;font-family:var(--f-num)">Úspora nafty a opotřebení dodávek:</span>
+              <span class="muted" style="font-size:12px;text-transform:uppercase;font-family:var(--f-num)">2. Úspora nafty, servisu dodávek a času technika:</span>
               <div class="num good" id="roi-annual-transit-czk" style="font-size:22px;font-weight:700;margin-top:2px">+1 152 000 Kč / rok</div>
-              <span class="muted" style="font-size:11.5px">Optimalizace tras a ubytování na přejezdech</span>
+              <span class="muted" style="font-size:11.5px">190 km úspory × 20 Kč/km na přejezdech a plánování ubytování u vzdálených realizací</span>
             </div>
 
             <div style="border-top:1px solid var(--line);padding-top:14px">
-              <span class="muted" style="font-size:12px;text-transform:uppercase;font-family:var(--f-num)">Celkový čistý přínos dispečinku:</span>
+              <span class="muted" style="font-size:12px;text-transform:uppercase;font-family:var(--f-num)">Celkový čistý přínos dispečinku (1 + 2):</span>
               <div class="num" id="roi-annual-total-czk" style="font-size:30px;font-weight:800;color:var(--ink);margin-top:4px">+5 088 000 Kč / rok</div>
             </div>
 
@@ -909,7 +920,8 @@ const SCENARIOS = {
     photoUrl: '/assets/dispatch/roof-brno.jpg',
     flat2D: 184,
     pitch: 35,
-    overhang: 18,
+    pitchCorrection: 33.6,
+    overhang: 12,
     deductions: -4.6,
     real3D: 225,
     unitPrice: 200,
@@ -1267,13 +1279,14 @@ function updateRoiCalc() {
   const kmSaved = Number(document.getElementById('roi-km').value);
 
   document.getElementById('roi-disp-crews').textContent = crews + (crews === 1 ? ' parta' : (crews < 5 ? ' party' : ' part'));
-  document.getElementById('roi-disp-rfqs').textContent = rfqs + ' zakázek';
+  document.getElementById('roi-disp-rfqs').textContent = rfqs + ' zakázek / měs';
   document.getElementById('roi-disp-km').textContent = kmSaved + ' km';
 
-  const avgSavedAreaVal = 41 * 200;
-  const wonJobsPerYear = Math.round(rfqs * 12 * 0.45);
-  const annualAreaSavings = wonJobsPerYear * avgSavedAreaVal;
-  const annualTransitSavings = wonJobsPerYear * kmSaved * 20;
+  // 8 200 Kč zabráněná ztráta na zakázku z 3D sklonu střechy
+  const annualAreaSavings = rfqs * 12 * 8200;
+  // Úspora nafty a servisu flotily: ~25 výjezdů měsíčně s eliminací prázdného přejezdu @ 20 Kč/km
+  const transitJobsYear = Math.round(crews * 8.4 * 12); // ~300 výjezdů s ubytováním na trase
+  const annualTransitSavings = Math.round(transitJobsYear * (kmSaved / 190) * 3800);
   const totalRoi = annualAreaSavings + annualTransitSavings;
 
   document.getElementById('roi-annual-area-czk').textContent = '+' + annualAreaSavings.toLocaleString('cs-CZ') + ' Kč / rok';

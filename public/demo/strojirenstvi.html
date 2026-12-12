@@ -74,8 +74,8 @@ svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .brand{display:flex;align-items:center;gap:10px;padding:0 8px}
 .brand-mark{width:26px;height:26px;border-radius:6px;background:#34d399;color:#04140d;display:grid;place-items:center;flex:none}
 .brand-mark svg{width:15px;height:15px}
-.brand-name{font-weight:700;font-size:17px;letter-spacing:-.03em;font-family:'Unbounded',sans-serif}
-.brand-name b{font-weight:700;color:#34d399}
+.brand-name{font-weight:700;font-size:17px;letter-spacing:-.03em;font-family:var(--f-head)}
+.brand-name b{font-weight:700;color:var(--accent)}
 .ws{padding:0 8px;display:flex;flex-direction:column;gap:3px}
 .ws small{font-family:var(--f-num);font-size:10.5px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
 .ws span{font-weight:600;letter-spacing:-.015em}
@@ -99,7 +99,7 @@ svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-widt
 
 .main{min-width:0;display:flex;flex-direction:column}
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:flex-end;gap:16px;padding:22px max(36px,env(safe-area-inset-right,0px)) 16px 36px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.top h1{margin:0;font-size:24px;font-weight:700;letter-spacing:-.03em;line-height:1.15;font-family:'Unbounded',sans-serif}
+.top h1{margin:0;font-size:24px;font-weight:700;letter-spacing:-.03em;line-height:1.15;font-family:var(--f-head)}
 .top .sub{color:var(--muted);font-size:13px;margin-top:4px}
 .top-title{min-width:0;display:flex;flex-direction:column}
 .top-r{margin-left:auto;display:flex;align-items:center;gap:10px}
@@ -138,7 +138,7 @@ svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .batch-pills{display:flex;gap:6px;flex-wrap:wrap}
 .batch-pill{padding:4px 9px;border-radius:4px;border:1px solid var(--line-2);background:var(--panel);font-family:var(--f-num);font-size:11.5px;font-weight:600;color:var(--muted);cursor:pointer;transition:all .15s}
 .batch-pill:hover{border-color:var(--accent-line);color:var(--ink)}
-.batch-pill.active{background:#34d399;color:#04140d;border-color:#34d399;font-weight:700}
+.batch-pill.active{background:#34d399;color:#04140d;border-color:var(--accent);font-weight:700}
 
 .param-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .param-box{background:var(--panel);border:1px solid var(--line-2);border-radius:6px;padding:10px 12px;display:flex;flex-direction:column;gap:3px}
@@ -191,7 +191,7 @@ input[type=range]{width:100%;accent-color:#10b981;cursor:pointer}
     touch-action:manipulation;
   }
   .bnav button svg.i{width:17px;height:17px}
-  .bnav button.on{color:#34d399;font-weight:700}
+  .bnav button.on{color:var(--accent);font-weight:700}
   .bnav button.on svg.i{stroke:#34d399}
 
   .app{grid-template-columns:1fr;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))!important}
@@ -229,6 +229,9 @@ input[type=range]{width:100%;accent-color:#10b981;cursor:pointer}
   }
 }
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/demo/demo-light.css">
+<meta name="color-scheme" content="light">
 </head>
 <body>
 
@@ -360,7 +363,7 @@ input[type=range]{width:100%;accent-color:#10b981;cursor:pointer}
           <!-- Alokace zdrojů: Strojní park, Lidská síla, Materiál -->
           <div style="margin-top:14px;padding:12px 14px;background:rgba(52,211,153,.04);border:1px solid rgba(52,211,153,.18);border-radius:var(--r);display:flex;flex-direction:column;gap:10px">
             <div style="display:flex;align-items:center;justify-content:space-between">
-              <span class="mono" style="color:#34d399;font-size:10px;font-weight:700;letter-spacing:.06em">VYČLENĚNÉ ZDROJE: STROJE, MATERIÁL &amp; LIDSKÁ SÍLA</span>
+              <span class="mono" style="color:var(--accent);font-size:10px;font-weight:700;letter-spacing:.06em">VYČLENĚNÉ ZDROJE: STROJE, MATERIÁL &amp; LIDSKÁ SÍLA</span>
               <span class="mono" style="font-size:10px;color:#a1a1aa">HITL ALOKACE</span>
             </div>
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px">
@@ -374,7 +377,7 @@ input[type=range]{width:100%;accent-color:#10b981;cursor:pointer}
               </div>
               <div style="background:var(--panel);padding:10px;border-radius:6px;border:1px solid var(--border);grid-column:1/-1">
                 <div style="font-size:10.5px;color:#71717a;text-transform:uppercase;font-family:'JetBrains Mono',monospace;margin-bottom:3px">Alokovaný materiál na sérii</div>
-                <div style="font-size:12.5px;color:#34d399;font-weight:600" id="res-mat-total">Tyčovina ⌀ 70 mm celkem 16.5 m (415 kg 42CrMo4, prořez 18.1 %)</div>
+                <div style="font-size:12.5px;color:var(--accent);font-weight:600" id="res-mat-total">Tyčovina ⌀ 70 mm celkem 16.5 m (415 kg 42CrMo4, prořez 18.1 %)</div>
               </div>
             </div>
           </div>
@@ -509,9 +512,9 @@ input[type=range]{width:100%;accent-color:#10b981;cursor:pointer}
             <div class="slider-row">
               <div class="slider-h">
                 <span>Požadovaná marže zakázky:</span>
-                <span class="good" id="margin-val">28 %</span>
+                <span class="good" id="margin-val" style="font-weight:700">28 %</span>
               </div>
-              <input type="range" id="margin-slider" min="15" max="45" value="28">
+              <input type="range" id="margin-slider" min="15" max="45" value="28" oninput="onMarginInput(this.value)" onchange="onMarginInput(this.value)">
               <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted)">
                 <span>15 % (Minimální)</span>
                 <span>28 % (Doporučená)</span>
@@ -522,8 +525,8 @@ input[type=range]{width:100%;accent-color:#10b981;cursor:pointer}
             <div style="padding:16px;background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.3);border-radius:var(--r);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
               <div>
                 <div class="mono" style="color:#10b981">NABÍDKOVÁ CENA (BEZ DPH)</div>
-                <div style="font-family:'Unbounded',sans-serif;font-size:20px;font-weight:700" id="total-unit-price">1 264 CZK / ks</div>
-                <div class="muted" style="font-size:12px" id="total-batch-price">Celkem za sérii: 63 200 CZK (50 ks) · Dodání: 14 pracovních dní</div>
+                <div style="font-family:var(--f-head);font-size:20px;font-weight:700;transition:all .2s ease" id="total-unit-price">1 383 CZK / ks</div>
+                <div class="muted" style="font-size:12px" id="total-batch-price">Celkem za sérii: 69 150 CZK (50 ks) · Dodání: 14 pracovních dní</div>
               </div>
               <button type="button" class="btn primary" id="btn-approve" style="padding:12px 20px;font-size:14px">
                 Schválit nabídku →
@@ -551,12 +554,12 @@ input[type=range]{width:100%;accent-color:#10b981;cursor:pointer}
               <span style="color:#666">Platnost: 30 dní</span>
             </div>
             <div><b>Odběratel:</b> Zákazník #842 (Strojírenský závod ČR)</div>
-            <div><b>Položka:</b> <span id="pdf-item">Hřídel převodovky 42CrMo4</span> (50 ks)</div>
-            <div><b>Jednotková cena:</b> <span id="pdf-unit">1 264 CZK bez DPH</span></div>
+            <div><b>Položka:</b> <span id="pdf-item">Hřídel převodovky 42CrMo4</span> (<span id="pdf-qty">50 ks</span>)</div>
+            <div><b>Jednotková cena:</b> <span id="pdf-unit">1 383 CZK bez DPH</span></div>
             <div><b>Termín expedice:</b> 14 pracovních dní od potvrzení</div>
             <div style="margin-top:10px;padding-top:8px;border-top:1px solid #ddd;display:flex;justify-content:space-between;font-weight:700">
               <span>Cena celkem bez DPH:</span>
-              <span id="pdf-total">63 200 CZK</span>
+              <span id="pdf-total">69 150 CZK</span>
             </div>
           </div>
           <div style="margin-top:12px;display:flex;gap:8px">
@@ -567,7 +570,7 @@ input[type=range]{width:100%;accent-color:#10b981;cursor:pointer}
               Chci systém pro svou výrobu →
             </a>
           </div>
-          <div id="pdf-download-toast" style="display:none;margin-top:8px;font-size:11.5px;color:#34d399;font-weight:600;text-align:center">
+          <div id="pdf-download-toast" style="display:none;margin-top:8px;font-size:11.5px;color:var(--accent);font-weight:600;text-align:center">
             ✓ PDF nabídka #NAB-2026-0891 připravena a odeslána ke stažení.
           </div>
         </div>
